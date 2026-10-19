@@ -75,16 +75,9 @@ function init()
     if userLocaleName ~= 'false' and setLocale(userLocaleName) then
         pdebug('Using configured locale: ' .. userLocaleName)
     else
-        setLocale(defaultLocaleName)
-        if g_app.hasUpdater() then
-            connect(g_app, {
-                onUpdateFinished = createWindow,
-            })
-        else
-            connect(g_app, {
-                onRun = createWindow,
-            })
-        end
+        -- OT-MMO: español por defecto y sin la ventana «Select your language» (se puede cambiar en Opciones).
+        setLocale('es')
+        g_settings.set('locale', 'es')
     end
 
     ProtocolGame.registerExtendedOpcode(ExtendedIds.Locale, onExtendedLocales)
