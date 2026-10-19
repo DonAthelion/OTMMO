@@ -17,7 +17,7 @@
 | Dos jugadores visibles | ✅ | dos pestañas (dev1 y dev2): cada uno ve al otro y su lista de batalla lo muestra |
 | Movimiento sincronizado | ✅ | Uno camina 3 casillas en su pestaña y en la de Dos aparece 3 casillas a la derecha |
 | Persistencia | ✅ | tras desconectar: `posx/posy/posz = 5006/5002/7` en BD (templo: 5010/4998/7); al volver a entrar aparece ahí |
-| Acceso desde internet (HTTPS/WSS público) | ⏳ | falta una ruta en el Caddy compartido; necesita el OK del responsable |
+| Acceso desde internet (HTTPS/WSS público) | ✅ | https://cacas.duckhosting.com.mx/ot/otclient.html → login y entrada al mundo (`Prueba Dos has logged in`) |
 | Cliente descargable Windows | ⏳ | mismo código; falta compilarlo |
 
 
@@ -32,9 +32,8 @@
 
 ## Pendiente antes de la Fase 1
 
-- **Ruta pública** en el Caddy compartido (`/opt/canary/Caddyfile`) hacia el contenedor `web`, con `PUBLIC_HOST` = dominio y `PUBLIC_GAME_PORT=7172` (el cliente web lo convierte en 443). Toca infraestructura compartida con Eldervale: hacerlo con OK.
-- **Precargar servidor, versión y puerto** en el cliente (`Servers_init` en `init.lua`) para que el jugador solo escriba email y contraseña.
-- **Quitar el módulo «Bot/cavebot»** que trae OTClient (se ve en la interfaz). No debe estar en el cliente que se distribuye.
+- ✅ Ruta pública, servidores precargados y módulo de bot eliminado (19-oct).
+- Dejar solo el servidor público en `Servers_init` (hoy el primero que aparece es el del túnel, `localhost:7443`).
 - **D-SEC-1** (SHA1 en login-server) y **D-SEC-2** (cuenta `god`): ver `DECISIONS.md`.
 - Revisar por qué el log dice `RETRO-PVP` con `worldType = "pvp"`.
 - Apagar sistemas de Tibia real que no usaremos (fiendish/influenced, boosted creature, etc.).

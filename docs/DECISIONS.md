@@ -32,6 +32,11 @@ Formato: qué se decidió, por qué, y qué lo haría cambiar.
 - **Se conservaron** `canary-caddy` y `giga-captcha` (y `Caddyfile`, `caddy-data`, `caddy-config`): ese Caddy publica los puertos 80/443 de todos los demás proyectos. Respaldo del compose: `/opt/canary/docker-compose.yml.bak-pre-borrar-canary-20261019`.
 - Pendiente: el `handle` final de `cacas.duckhosting.com.mx` aún apunta a `canary-myaac` (ya estaba caído desde hace 2 semanas).
 
+## D-007 · Publicación por el Caddy compartido (19-oct-2026, con OK del usuario)
+- `/opt/canary/Caddyfile` (bloque `cacas.duckhosting.com.mx`): `/ot/*` → `otmmo-web:8080` y el WebSocket en la raíz exacta `/` (solo con `Upgrade: websocket`) → `otmmo-web:8080`. Respaldo: `Caddyfile.bak-2026-10-19-otmmo`.
+- ⚠ El Caddyfile está montado como **archivo**: si un editor lo reemplaza (nuevo inode), el contenedor sigue viendo el viejo y `caddy reload` recarga lo viejo. Se aplicó en caliente copiándolo a `caddy-config/Caddyfile.activo` (`/config` dentro del contenedor) y recargando desde ahí. Al reiniciar el contenedor lee el archivo del host, que es idéntico.
+- `deploy/.env`: `PUBLIC_HOST=cacas.duckhosting.com.mx`, `PUBLIC_GAME_PORT=7172` (el cliente web lo convierte en 443).
+
 ## Deuda conocida
 
 - **D-SEC-1 · Contraseñas en SHA1 sin sal.** login-server 1.1.4 solo compara `SHA1(password)` (`src/database/account.go:47-53`). Canary ya soporta Argon2 (`passwordType`). Arreglo: parchear login-server para Argon2 (es AGPL-3.0: si lo modificamos y lo servimos, hay que publicar el código). Bloquea abrir el servidor al público.

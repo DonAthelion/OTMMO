@@ -4,9 +4,7 @@
 	admin off
 }
 
-https://localhost:{$LOCAL_PORT} {
-	tls internal
-
+(juego) {
 	# El cliente abre wss://<host>:<puerto>/ (raíz, sin ruta) para el mundo.
 	@juego {
 		header Connection *Upgrade*
@@ -32,4 +30,15 @@ https://localhost:{$LOCAL_PORT} {
 		try_files {path} /otclient.html
 		file_server
 	}
+}
+
+# Local: https://localhost:{$LOCAL_PORT} con certificado interno de Caddy (dev / túnel SSH).
+https://localhost:{$LOCAL_PORT} {
+	tls internal
+	import juego
+}
+
+# Público: lo usa el Caddy compartido (canary-caddy) por la red canary_canary_net. El TLS lo pone él.
+http://:8080 {
+	import juego
 }

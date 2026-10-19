@@ -84,6 +84,16 @@ services:
       - ../web/dist-release:/srv/web:ro
       - web-data:/data
     depends_on: [login, ws]
+    networks:
+      default:
+      # El Caddy compartido (/opt/canary) publica /ot/ y el WebSocket del juego hacia aquí.
+      canary:
+        aliases: [otmmo-web]
+
+networks:
+  canary:
+    external: true
+    name: canary_canary_net
 
 volumes:
   db:
