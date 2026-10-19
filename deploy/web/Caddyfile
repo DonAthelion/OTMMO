@@ -1,0 +1,35 @@
+# Un solo origen para el navegador: cliente (estáticos), login HTTP y WebSocket del juego.
+# Local: https://localhost:{LOCAL_PORT} con certificado interno de Caddy (dev).
+{
+	admin off
+}
+
+https://localhost:{$LOCAL_PORT} {
+	tls internal
+
+	# El cliente abre wss://<host>:<puerto>/ (raíz, sin ruta) para el mundo.
+	@juego {
+		header Connection *Upgrade*
+		header Upgrade websocket
+	}
+	# Dentro de su propio handle: Caddy ejecuta los handle ANTES que un reverse_proxy suelto,
+	# y el handle final (estáticos) se tragaba el WebSocket.
+	handle @juego {
+		reverse_proxy ws:7900
+	}
+
+	# login-server atiende /, /login y /login.php; exponemos solo /login*.
+	handle /login* {
+		reverse_proxy login:8088
+	}
+
+	handle {
+		root * /srv/web
+		# SharedArrayBuffer (pthreads del wasm) exige aislamiento de origen.
+		header Cross-Origin-Opener-Policy same-origin
+		header Cross-Origin-Embedder-Policy require-corp
+		header Cross-Origin-Resource-Policy same-origin
+		try_files {path} /otclient.html
+		file_server
+	}
+}
