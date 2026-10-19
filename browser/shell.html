@@ -169,7 +169,10 @@
         document.getElementById("start").style.display = "none";
         document.getElementById("carga-estado").textContent = "Entrando…";
         // El cliente tarda un momento en dibujar su primer cuadro: ocultamos la carga con fundido.
-        setTimeout(function () { document.getElementById("carga").classList.add("fuera"); }, 1500);
+        setTimeout(function () {
+          const carga = document.getElementById("carga");
+          if (!carga.classList.contains("error")) carga.classList.add("fuera");
+        }, 1500);
         callMain();
         document.addEventListener("touchstart", function (ev) {
           ev.preventDefault();
@@ -246,6 +249,9 @@
         onAbort: function (reason) {
           reportRuntimeError("abort", reason || "unknown reason");
         },
+        onRuntimeInitialized: function () {
+          setTimeout(startGame, 0);
+        },
         setStatus: function (text) {
           console.log("status: " + text);
           // OT-MMO: el progreso va a la pantalla de carga y el juego arranca solo (sin botón «Start»).
@@ -253,8 +259,9 @@
           const barra = document.getElementById("carga-barra");
           const m = text.match(/\((\d+(?:\.\d+)?)\/(\d+)\)/);
           if (text.includes("Running...")) {
+            // Aún NO se puede llamar a main: el arranque real va en onRuntimeInitialized.
             barra.style.width = "100%";
-            startGame();
+            estado.textContent = "Preparando…";
           } else if (m) {
             const mb = function (b) { return Math.round(b / 1048576); };
             barra.style.width = Math.min(100, (100 * m[1]) / m[2]).toFixed(1) + "%";
