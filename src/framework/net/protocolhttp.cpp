@@ -27,6 +27,7 @@
 
 #include <algorithm>
 #ifdef __EMSCRIPTEN__
+#include "framework/core/asyncdispatcher.h"
 #include <cstring>
 #include <limits>
 #else
@@ -359,24 +360,25 @@ int Http::post(const std::string& url, const std::string& data, int timeout, boo
         context->headerPointers.push_back(header.c_str());
     context->headerPointers.push_back(nullptr);
 
+    // OT-MMO: el fetch asíncrono entrega su respuesta al hilo que lo pidió, y el hilo del juego nunca
+    // vuelve al bucle de eventos del navegador: onsuccess/onerror no llegaban jamás (la ventana
+    // «Crear cuenta» se quedaba esperando). Igual que httplogin.cpp: fetch SÍNCRONO en una tarea aparte
+    // y la respuesta vuelve por completeFetch -> g_dispatcher, como antes.
     emscripten_fetch_attr_t attr;
     emscripten_fetch_attr_init(&attr);
     std::strcpy(attr.requestMethod, "POST");
-    attr.attributes = EMSCRIPTEN_FETCH_LOAD_TO_MEMORY;
+    attr.attributes = EMSCRIPTEN_FETCH_LOAD_TO_MEMORY | EMSCRIPTEN_FETCH_SYNCHRONOUS;
     attr.timeoutMSecs = timeout * 1000;
     attr.requestHeaders = context->headerPointers.data();
     attr.requestData = context->body.data();
     attr.requestDataSize = context->body.size();
     attr.userData = context.get();
-    attr.onsuccess = &Http::onFetchSuccess;
-    attr.onerror = &Http::onFetchError;
-    attr.onprogress = &Http::onFetchProgress;
 
-    if (!emscripten_fetch(&attr, url.c_str())) {
-        completeFetch(context.release(), nullptr, "http_error::queue");
-    } else {
-        context.release();
-    }
+    auto* rawContext = context.release(); // completeFetch toma posesión y lo libera
+    g_asyncDispatcher->detach_task([this, rawContext, attr, url]() mutable {
+        emscripten_fetch_t* fetch = emscripten_fetch(&attr, url.c_str());
+        completeFetch(rawContext, fetch, fetch ? std::string{} : std::string{ "http_error::queue" });
+    });
 
     return operationId;
 }
