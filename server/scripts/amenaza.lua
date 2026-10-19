@@ -1,0 +1,189 @@
+-- Sistema de amenaza (aggro), controlado por el servidor.
+--
+-- Cada monstruo con el evento "Amenaza" guarda una tabla jugador -> amenaza y ataca al que más tiene.
+--   * Daño:      amenaza = daño × multiplicador de clase (Guardián ×2).
+--   * Curación:  amenaza = curación efectiva × 0,5, repartida entre los monstruos que pelean con el curado.
+--   * Provocar:  el Guardián pasa a tener 10 % más que el primero y el monstruo queda fijado en él 4 s.
+-- Para quitarle el monstruo al objetivo actual hay que superarlo en un 10 % (evita que salte cada golpe).
+-- Los monstruos nunca cambian de objetivo por su cuenta (changeTarget.chance = 0 en su definición).
+
+Amenaza = {}
+
+local GUARDIAN = 4
+local MULT_CLASE = { [GUARDIAN] = 2.0 }
+local MULT_CURACION = 0.5
+local MARGEN_CAMBIO = 1.10
+local BLOQUEO_PROVOCAR = 4000 -- ms
+local DISTANCIA_MAX = 12 -- más lejos que esto, el jugador sale de la tabla
+
+local tablas = {} -- [monsterId] = { [playerId] = amenaza }
+local bloqueos = {} -- [monsterId] = { jugador = playerId, hasta = systemTime() en ms }
+
+local function sigueEnPelea(monster, player)
+	if not player or player:getHealth() <= 0 then
+		return false
+	end
+	local a, b = monster:getPosition(), player:getPosition()
+	return a.z == b.z and math.max(math.abs(a.x - b.x), math.abs(a.y - b.y)) <= DISTANCIA_MAX
+end
+
+local function limpiar(monster)
+	local tabla = tablas[monster:getId()]
+	if not tabla then
+		return nil
+	end
+	for playerId in pairs(tabla) do
+		if not sigueEnPelea(monster, Player(playerId)) then
+			tabla[playerId] = nil
+		end
+	end
+	return tabla
+end
+
+function Amenaza.reevaluar(monster)
+	local tabla = limpiar(monster)
+	if not tabla then
+		return
+	end
+
+	local bloqueo = bloqueos[monster:getId()]
+	if bloqueo then
+		local fijado = Player(bloqueo.jugador)
+		if systemTime() < bloqueo.hasta and fijado and tabla[bloqueo.jugador] then
+			monster:selectTarget(fijado)
+			return
+		end
+		bloqueos[monster:getId()] = nil
+	end
+
+	local mejorId, mejor = nil, -1
+	for playerId, valor in pairs(tabla) do
+		if valor > mejor then
+			mejorId, mejor = playerId, valor
+		end
+	end
+	if not mejorId then
+		return
+	end
+
+	local actual = monster:getTarget()
+	local actualId = actual and actual:isPlayer() and actual:getId() or nil
+	if actualId and actualId ~= mejorId and tabla[actualId] and mejor <= tabla[actualId] * MARGEN_CAMBIO then
+		return -- el nuevo no supera al actual por el margen: se queda donde está
+	end
+	if actualId ~= mejorId then
+		monster:selectTarget(Player(mejorId))
+	end
+end
+
+function Amenaza.sumar(monster, player, cantidad)
+	if cantidad <= 0 then
+		return
+	end
+	local id = monster:getId()
+	tablas[id] = tablas[id] or {}
+	tablas[id][player:getId()] = (tablas[id][player:getId()] or 0) + cantidad
+end
+
+function Amenaza.provocar(monster, guardian)
+	local id = monster:getId()
+	tablas[id] = tablas[id] or {}
+	local primero = 0
+	for _, valor in pairs(tablas[id]) do
+		primero = math.max(primero, valor)
+	end
+	tablas[id][guardian:getId()] = math.max(primero * MARGEN_CAMBIO, (tablas[id][guardian:getId()] or 0) + 1)
+	bloqueos[id] = { jugador = guardian:getId(), hasta = systemTime() + BLOQUEO_PROVOCAR }
+	monster:selectTarget(guardian)
+end
+
+function Amenaza.curacion(curandero, curado, cantidad)
+	local enPelea = {}
+	for monsterId, tabla in pairs(tablas) do
+		if tabla[curado:getId()] then
+			local monster = Monster(monsterId)
+			if monster then
+				enPelea[#enPelea + 1] = monster
+			else
+				tablas[monsterId], bloqueos[monsterId] = nil, nil
+			end
+		end
+	end
+	if #enPelea == 0 then
+		return
+	end
+	local parte = cantidad * MULT_CURACION / #enPelea
+	for _, monster in ipairs(enPelea) do
+		Amenaza.sumar(monster, curandero, parte)
+		Amenaza.reevaluar(monster)
+	end
+end
+
+-- Para !amenaza (depuración): la tabla de un monstruo, de mayor a menor.
+function Amenaza.tabla(monster)
+	local filas = {}
+	for playerId, valor in pairs(limpiar(monster) or {}) do
+		local p = Player(playerId)
+		filas[#filas + 1] = { nombre = p and p:getName() or "?", valor = math.floor(valor) }
+	end
+	table.sort(filas, function(a, b)
+		return a.valor > b.valor
+	end)
+	return filas
+end
+
+-- Eventos -----------------------------------------------------------------------------------------
+
+local alRecibirDanio = CreatureEvent("Amenaza")
+function alRecibirDanio.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	if creature:isMonster() and attacker and attacker:isPlayer() and primaryType ~= COMBAT_HEALING then
+		local danio = math.abs(primaryDamage) + math.abs(secondaryDamage)
+		Amenaza.sumar(creature, attacker, danio * (MULT_CLASE[attacker:getVocation():getId()] or 1))
+		Amenaza.reevaluar(creature)
+	end
+	return primaryDamage, primaryType, secondaryDamage, secondaryType
+end
+alRecibirDanio:register()
+
+local alMorir = CreatureEvent("AmenazaMuerte")
+function alMorir.onDeath(creature)
+	tablas[creature:getId()], bloqueos[creature:getId()] = nil, nil
+	return true
+end
+alMorir:register()
+
+local alCurar = CreatureEvent("AmenazaCuracion")
+function alCurar.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	if primaryType == COMBAT_HEALING and attacker and attacker:isPlayer() then
+		-- Solo cuenta la vida que de verdad se recuperó (curar a alguien lleno no genera amenaza).
+		local efectiva = math.min(math.abs(primaryDamage), creature:getMaxHealth() - creature:getHealth())
+		Amenaza.curacion(attacker, creature, efectiva)
+	end
+	return primaryDamage, primaryType, secondaryDamage, secondaryType
+end
+alCurar:register()
+
+local alEntrar = CreatureEvent("AmenazaLogin")
+function alEntrar.onLogin(player)
+	player:registerEvent("AmenazaCuracion")
+	return true
+end
+alEntrar:register()
+
+-- !amenaza: muestra la tabla del monstruo que estás atacando (para probar y balancear).
+local verAmenaza = TalkAction("!amenaza")
+function verAmenaza.onSay(player, words, param)
+	local objetivo = player:getTarget()
+	if not objetivo or not objetivo:isMonster() then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Ataca a un monstruo y vuelve a escribir !amenaza.")
+		return true
+	end
+	local partes = {}
+	for i, fila in ipairs(Amenaza.tabla(objetivo)) do
+		partes[#partes + 1] = ("%d. %s: %d"):format(i, fila.nombre, fila.valor)
+	end
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, objetivo:getName() .. " | " .. (#partes > 0 and table.concat(partes, "  ") or "sin amenaza"))
+	return true
+end
+verAmenaza:groupType("normal")
+verAmenaza:register()

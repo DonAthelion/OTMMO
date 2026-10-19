@@ -8,6 +8,9 @@ do
 	combat:setArea(createCombatArea(AREA_CIRCLE3X3))
 
 	function onTargetCreatureProvocar(creature, target)
+		if target:isMonster() then
+			Amenaza.provocar(target, creature) -- server/scripts/amenaza.lua
+		end
 		return doChallengeCreature(creature, target)
 	end
 

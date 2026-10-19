@@ -2,7 +2,7 @@
 """Genera el mapa base vacío de OT-MMO: una isla de pasto con una plaza protegida y el templo al centro.
 
 Salida en server/world/ (montado en el servidor como data-canary/world/otmmo/):
-  otmmo.otbm + otmmo-monster.xml, otmmo-npc.xml, otmmo-house.xml, otmmo-zones.xml (vacíos)
+  otmmo.otbm, otmmo-monster.xml (enemigos de prueba) y otmmo-npc/house/zones.xml (vacíos)
 
 Es el lienzo para construir el mundo con un editor de mapas (Remere's Map Editor / Canary Map Editor).
 Formato: el mismo que lee server/canary/src/io/iomap.cpp (OTBM v2, items 3.62, como canary.otbm).
@@ -90,13 +90,34 @@ def generar() -> bytes:
     return b"\x00\x00\x00\x00" + raiz, sum(len(v) for v in areas.values())
 
 
+# Enemigos de prueba de la Fase 1 (definidos en server/scripts/monstruos/refugio.lua).
+# (centro x, y, radio, [(nombre, dx, dy)], reaparición en segundos)
+SPAWNS = [
+    (1015, 1000, 3, [("Esqueleto Errante", 0, 0), ("Esqueleto Errante", 2, -1), ("Esqueleto Errante", -1, 2)], 30),
+    (1000, 1016, 3, [("Necrofago", 0, 0), ("Necrofago", 2, 1)], 45),
+    (1000, 983, 2, [("Caballero Caido", 0, 0)], 120),  # élite: para probar el grupo completo
+]
+
+
+def xml_monstruos():
+    filas = ['<?xml version="1.0"?>', "<monsters>"]
+    for cx, cy, radio, monstruos, segundos in SPAWNS:
+        filas.append(f'\t<monster centerx="{cx}" centery="{cy}" centerz="{CENTRO[2]}" radius="{radio}">')
+        for nombre, dx, dy in monstruos:
+            filas.append(f'\t\t<monster name="{nombre}" x="{dx}" y="{dy}" z="{CENTRO[2]}" spawntime="{segundos}" />')
+        filas.append("\t</monster>")
+    filas.append("</monsters>")
+    return "\n".join(filas) + "\n"
+
+
 def main():
     SALIDA.mkdir(parents=True, exist_ok=True)
     data, n = generar()
     (SALIDA / f"{NOMBRE}.otbm").write_bytes(data)
-    vacios = {"monster": "<monsters />", "npc": "<npcs />", "house": "<houses />", "zones": "<zones />"}
+    vacios = {"npc": "<npcs />", "house": "<houses />", "zones": "<zones />"}
     for sufijo, raiz in vacios.items():
         (SALIDA / f"{NOMBRE}-{sufijo}.xml").write_text(f'<?xml version="1.0"?>\n{raiz}\n')
+    (SALIDA / f"{NOMBRE}-monster.xml").write_text(xml_monstruos())
     print(f"{SALIDA / (NOMBRE + '.otbm')}: {n} casillas, templo de «{CIUDAD[1]}» en {CENTRO}")
 
 
