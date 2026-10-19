@@ -61,38 +61,22 @@ if ENABLE_SERVERS then
     -- Each entry defines port, protocol, and authentication options.
     -- @table Servers_init
     --
+    -- OT-MMO: servidores precargados. El puerto NO puede ser 7171:
+    -- con 7171 el cliente usa el login TCP antiguo (entergame.lua) y en la web falla.
     Servers_init = {
-
-        -- Local login server
-        ---
-        -- Configuration for local login server.
-        -- @class table
-        -- @name local_login
-        -- @field port Port used for HTTP connection
-        -- @field protocol Protocol identifier used by the application
-        -- @field httpLogin Enables HTTP-based login on the server
-        -- @field useAuthenticator Enables additional authentication layer
-        --
-        ["http://127.0.0.1/login.php"] = {
-            port = 80,
-            protocol = 1511,
-            httpLogin = true,
+        -- Desarrollo: túnel SSH al puerto 7443 de la máquina (ver docs/SETUP.md del proyecto).
+        ["https://localhost:7443/login.php"] = {
+            port = 7443,
+            protocol = 1525,
+            httpLogin = false,
             useAuthenticator = false
         },
-
-        -- External server
-        ---
-        -- Configuration for external server ip.net.
-        -- @class table
-        -- @name ip_net
-        -- @field port TCP port used for connection
-        -- @field protocol Protocol identifier used by the server
-        -- @field httpLogin Indicates if the server allows HTTP login
-        --
-        ["ip.net"] = {
-            port = 7171,
-            protocol = 860,
-            httpLogin = false
+        -- Público (cuando exista la ruta en el Caddy compartido).
+        ["https://cacas.duckhosting.com.mx/ot/login.php"] = {
+            port = 443,
+            protocol = 1525,
+            httpLogin = false,
+            useAuthenticator = false
         }
     }
 end
