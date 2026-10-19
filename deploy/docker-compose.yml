@@ -40,6 +40,10 @@ services:
       - ./server/config.lua:/canary/config.lua:ro
       # Mapa propio (OT-MMO), fuera del submódulo de Canary.
       - ../server/world:/canary/data-canary/world/otmmo:ro
+      # Clases (Fase 1): vocaciones propias, hechizos propios y SIN los hechizos de Tibia (carpeta vacía encima).
+      - ../server/xml/vocations.xml:/canary/data/XML/vocations.xml:ro
+      - ../server/vacio:/canary/data/scripts/spells:ro
+      - ../server/scripts:/canary/data-canary/scripts/otmmo:ro
     depends_on:
       db:
         condition: service_healthy
@@ -60,6 +64,8 @@ services:
       SERVER_IP: ${PUBLIC_HOST}
       SERVER_PORT: ${PUBLIC_GAME_PORT}
       SERVER_LOCATION: MEX
+      # Nombres por id de vocación para la lista de personajes (deben coincidir con server/xml/vocations.xml).
+      VOCATIONS: "Sin clase,Hechicero,Druida,Paladin,Guardian"
       RATE_LIMITER_RATE: 2
       RATE_LIMITER_BURST: 5
     depends_on:

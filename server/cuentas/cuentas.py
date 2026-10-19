@@ -30,8 +30,14 @@ CREATE_LIMIT = int(os.environ.get("CREATE_LIMIT_PER_HOUR", "3"))  # cuentas CREA
 TRY_LIMIT = 30  # intentos de crear (con o sin éxito) por IP y hora: un error de tecleo no debe bloquear
 CHECK_LIMIT = 120  # consultas de validación por IP y minuto
 
-# Personaje inicial: ciudad 1 (Montag) del mapa canary.otbm. Sin vocación: las clases llegan en la Fase 1.
+# Personaje inicial: ciudad 1 («Refugio») del mapa propio server/world/otmmo.otbm.
 TOWN_ID = 1
+# Clases de la Fase 1. Los valores base deben coincidir con CLASES en server/scripts/talkactions/clase.lua.
+CLASES = {
+    "guardian": {"vocation": 4, "vida": 300, "mana": 40, "cap": 470},
+    "druida": {"vocation": 2, "vida": 200, "mana": 160, "cap": 420},
+    "hechicero": {"vocation": 1, "vida": 180, "mana": 180, "cap": 400},
+}
 # El cliente manda el TEXTO del botón elegido: «male/female» o, traducido en es.lua, «hombre/mujer».
 LOOKTYPE = {"male": 128, "female": 136, "hombre": 128, "mujer": 136}
 SEX = {"male": 1, "female": 0, "hombre": 1, "mujer": 0}
@@ -112,10 +118,13 @@ def name_error(name):
     return None
 
 
-def create(email, password, name, sex):
+def create(email, password, name, sex, clase):
     """Cuenta + personaje en una sola transacción: o se crean los dos o ninguno."""
     if sex not in SEX:
         return "Elige el sexo del personaje."
+    if clase not in CLASES:
+        return "Elige la clase del personaje."
+    base = CLASES[clase]
     err = email_error(email) or name_error(name)
     if err:
         return err
@@ -134,8 +143,9 @@ def create(email, password, name, sex):
             cur.execute(
                 "INSERT INTO players (name, group_id, account_id, level, vocation, health, healthmax, experience,"
                 " looktype, lookhead, lookbody, looklegs, lookfeet, mana, manamax, town_id, conditions, cap, sex)"
-                " VALUES (%s, 1, %s, 1, 0, 150, 150, 0, %s, 78, 106, 116, 95, 5, 5, %s, '', 400, %s)",
-                (name, account_id, LOOKTYPE[sex], TOWN_ID, SEX[sex]),
+                " VALUES (%s, 1, %s, 1, %s, %s, %s, 0, %s, 78, 106, 116, 95, %s, %s, %s, '', %s, %s)",
+                (name, account_id, base["vocation"], base["vida"], base["vida"], LOOKTYPE[sex],
+                 base["mana"], base["mana"], TOWN_ID, base["cap"], SEX[sex]),
             )
         c.commit()
         return None
@@ -186,7 +196,8 @@ def handle(req, ip):
                 "PasswordStrength": ok, "PasswordStrengthColor": "#76EE00" if ok == 5 else "#EC644B"}
     if kind == "createaccountandcharacter":
         err = create(str(req.get("EMail", "")).strip().lower(), str(req.get("Password", "")),
-                     str(req.get("CharacterName", "")).strip(), str(req.get("CharacterSex", "")).lower())
+                     str(req.get("CharacterName", "")).strip(), str(req.get("CharacterSex", "")).lower(),
+                     str(req.get("CharacterVocation", "")).lower())
         if err:
             return {"Success": False, "errorCode": 1, "errorMessage": err}
         allowed(ip, "create", CREATE_LIMIT, 3600)  # registra la cuenta creada
