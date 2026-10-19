@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no"
     />
-    <title>Loading</title>
+    <title>OT-MMO</title>
     <style>
       body {
         margin: 0;
@@ -52,6 +52,50 @@
         color: transparent;
         caret-color: transparent;
       }
+      /* OT-MMO: pantalla de carga propia (reemplaza el botón «Start» y el texto suelto). */
+      #carga {
+        position: fixed;
+        inset: 0;
+        z-index: 4;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        background: radial-gradient(ellipse at center, #1a1611 0%, #0b0a08 60%, #050404 100%);
+        color: #c9b48a;
+        font-family: Georgia, "Times New Roman", serif;
+        transition: opacity 0.8s ease;
+      }
+      #carga.fuera { opacity: 0; pointer-events: none; }
+      #carga h1 {
+        margin: 0;
+        font-weight: normal;
+        font-size: clamp(28px, 5vw, 56px);
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: #d8c49a;
+        text-shadow: 0 0 24px rgba(176, 141, 87, 0.35);
+      }
+      #carga .barra {
+        width: min(420px, 70vw);
+        height: 3px;
+        background: rgba(201, 180, 138, 0.15);
+        overflow: hidden;
+      }
+      #carga .barra > div {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(90deg, #6e5634, #c9a46a);
+        transition: width 0.3s ease;
+      }
+      #carga .estado {
+        min-height: 1.2em;
+        font-size: 14px;
+        letter-spacing: 0.08em;
+        color: #8f7f62;
+      }
+      #carga.error .estado { color: #c0665a; }
       #start {
         position: absolute;
         left: 50%;
@@ -70,6 +114,11 @@
       contenteditable
       virtualkeyboardpolicy="manual"
     ></div>
+    <div id="carga">
+      <h1>OT-MMO</h1>
+      <div class="barra"><div id="carga-barra"></div></div>
+      <div class="estado" id="carga-estado">Preparando…</div>
+    </div>
     <button id="start" onclick="startGame()">Start</button>
     <canvas
       class="backbuffer"
@@ -107,9 +156,20 @@
         if (title) {
           title.innerHTML = "Runtime error – check console";
         }
+        const carga = document.getElementById("carga");
+        if (carga && !carga.classList.contains("fuera")) {
+          carga.classList.add("error");
+          document.getElementById("carga-estado").textContent = "No se pudo iniciar el juego. Recarga la página.";
+        }
       }
+      var juegoIniciado = false;
       function startGame() {
+        if (juegoIniciado) return;
+        juegoIniciado = true;
         document.getElementById("start").style.display = "none";
+        document.getElementById("carga-estado").textContent = "Entrando…";
+        // El cliente tarda un momento en dibujar su primer cuadro: ocultamos la carga con fundido.
+        setTimeout(function () { document.getElementById("carga").classList.add("fuera"); }, 1500);
         callMain();
         document.addEventListener("touchstart", function (ev) {
           ev.preventDefault();
@@ -188,19 +248,24 @@
         },
         setStatus: function (text) {
           console.log("status: " + text);
-          let display = "";
+          // OT-MMO: el progreso va a la pantalla de carga y el juego arranca solo (sin botón «Start»).
+          const estado = document.getElementById("carga-estado");
+          const barra = document.getElementById("carga-barra");
+          const m = text.match(/\((\d+(?:\.\d+)?)\/(\d+)\)/);
           if (text.includes("Running...")) {
-            display = "Loading...";
-            document.getElementById("start").style.display = "block";
-          } else if (text.includes("Downloading data...")) {
-            display = text;
+            barra.style.width = "100%";
+            startGame();
+          } else if (m) {
+            const mb = function (b) { return Math.round(b / 1048576); };
+            barra.style.width = Math.min(100, (100 * m[1]) / m[2]).toFixed(1) + "%";
+            estado.textContent = "Descargando el mundo · " + mb(m[1]) + " / " + mb(m[2]) + " MB";
+          } else if (text.includes("Downloading")) {
+            estado.textContent = "Descargando…";
           }
-
-          document.getElementById("title-text").innerHTML = display;
         },
         monitorRunDependencies: function (left) {
           console.log("monitor run deps: " + left);
-          document.getElementById("title-text").innerHTML = "Initializing...";
+          if (!juegoIniciado && left > 0) document.getElementById("carga-estado").textContent = "Preparando…";
         },
       };
       window.onerror = function (message, source, lineno, colno, error) {
