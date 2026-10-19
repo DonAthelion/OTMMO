@@ -61,17 +61,10 @@ if ENABLE_SERVERS then
     -- Each entry defines port, protocol, and authentication options.
     -- @table Servers_init
     --
-    -- OT-MMO: servidores precargados. El puerto NO puede ser 7171:
+    -- OT-MMO: servidor precargado. El puerto NO puede ser 7171:
     -- con 7171 el cliente usa el login TCP antiguo (entergame.lua) y en la web falla.
     Servers_init = {
-        -- Desarrollo: túnel SSH al puerto 7443 de la máquina (ver docs/SETUP.md del proyecto).
-        ["https://localhost:7443/login.php"] = {
-            port = 7443,
-            protocol = 1525,
-            httpLogin = false,
-            useAuthenticator = false
-        },
-        -- Público (cuando exista la ruta en el Caddy compartido).
+        -- Un solo servidor => OTClient oculta Servidor/Versión/Puerto (EnterGame.setUniqueServer).
         ["https://cacas.duckhosting.com.mx/ot/login.php"] = {
             port = 443,
             protocol = 1525,

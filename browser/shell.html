@@ -47,6 +47,11 @@
         -ms-user-select: none; /* IE 10 and IE 11 */
         user-select: none; /* Standard syntax */
       }
+      /* OT-MMO: caja editable oculta (teclado móvil). Sin esto, lo pegado (p. ej. la contraseña) se ve arriba a la izquierda. */
+      #title-text {
+        color: transparent;
+        caret-color: transparent;
+      }
       #start {
         position: absolute;
         left: 50%;
@@ -74,6 +79,10 @@
     ></canvas>
     <script type="text/javascript">
       var canvas = document.getElementById("canvas");
+      // OT-MMO: el cliente ya leyó lo pegado del evento; vaciamos la caja para no dejar la contraseña en la página.
+      document.addEventListener("paste", function () {
+        setTimeout(function () { document.getElementById("title-text").textContent = ""; }, 0);
+      });
       function reportRuntimeError(prefix, error) {
         const payload = [prefix, error]
           .flat()
