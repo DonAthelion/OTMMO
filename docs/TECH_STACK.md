@@ -9,6 +9,7 @@ Versiones fijadas el 19-oct-2026. Cambiar una versión = actualizar esta tabla y
 | Login HTTP | [opentibiabr/login-server](https://github.com/opentibiabr/login-server) | imagen `ghcr.io/opentibiabr/login-server:1.1.4` (build 22-may-2026) | AGPL-3.0 | contenedor `login` |
 | Base de datos | MariaDB | `mariadb:11.4.13` | GPL-2.0 | contenedor `db` |
 | Puente WebSocket→TCP | [novnc/websockify](https://github.com/novnc/websockify) | `0.13.0` (pip) | LGPL-3.0 | contenedor `ws` |
+| Servicio de cuentas | propio (`server/cuentas`) | Python 3.12.12 + PyMySQL 1.2.3 | — / MIT | contenedor `cuentas` |
 | Web / TLS | Caddy | `caddy:2.11.2-alpine` | Apache-2.0 | contenedor `web` |
 | Compilador web | Emscripten (emsdk) | `6.0.11` | MIT/NCSA | `scripts/build-web.sh` |
 | Dependencias C++ | vcpkg | baseline `9e593bb18ea6` (la misma en Canary y OTClient) | MIT | caché en `.cache/` |

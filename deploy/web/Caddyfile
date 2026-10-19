@@ -2,9 +2,18 @@
 # Local: https://localhost:{LOCAL_PORT} con certificado interno de Caddy (dev).
 {
 	admin off
+	# Llegamos detrás del Caddy compartido: confiar en su X-Forwarded-For para ver la IP real del jugador.
+	servers {
+		trusted_proxies static private_ranges
+	}
 }
 
 (juego) {
+	# Registro de peticiones (sin cuerpo): útil en desarrollo para ver qué pide el cliente.
+	log {
+		output stdout
+		format console
+	}
 	# El cliente abre wss://<host>:<puerto>/ (raíz, sin ruta) para el mundo.
 	@juego {
 		header Connection *Upgrade*
@@ -14,6 +23,10 @@
 	# y el handle final (estáticos) se tragaba el WebSocket.
 	handle @juego {
 		reverse_proxy ws:7900
+	}
+
+	handle /crear-cuenta* {
+		reverse_proxy cuentas:8090
 	}
 
 	# login-server atiende /, /login y /login.php; exponemos solo /login*.

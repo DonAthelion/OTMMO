@@ -64,6 +64,20 @@ services:
       db:
         condition: service_healthy
 
+  # Creación de cuentas para la ventana «Crear cuenta» del cliente (POST /crear-cuenta).
+  cuentas:
+    build: ../server/cuentas
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_NAME: otmmo
+      DB_USER: otmmo
+      DB_PASSWORD: ${DB_PASSWORD}
+      SERVER_NAME: ${SERVER_NAME}
+    depends_on:
+      db:
+        condition: service_healthy
+
   # Puente WebSocket -> TCP para el puerto de juego (los navegadores no abren TCP crudo).
   ws:
     build: ./ws
@@ -83,7 +97,7 @@ services:
       - ./web/Caddyfile:/etc/caddy/Caddyfile:ro
       - ../web/dist-release:/srv/web:ro
       - web-data:/data
-    depends_on: [login, ws]
+    depends_on: [login, ws, cuentas]
     networks:
       default:
       # El Caddy compartido (/opt/canary) publica /ot/ y el WebSocket del juego hacia aquí.

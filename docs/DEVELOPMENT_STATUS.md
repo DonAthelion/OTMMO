@@ -11,7 +11,7 @@
 | Cliente web cargando | ✅ | OTClient WASM32 en Chrome 131 (WebGL2 por SwiftShader), `Startup done` |
 | Login | ✅ | `POST /login.php` → sesión + lista de personajes; contraseña mala → errorCode 3 |
 | Selección de personaje | ✅ | ventana «Select Character» con «Prueba Uno», nivel 8, mundo OT-MMO Dev |
-| Creación de personaje | ❌ | no hay AAC ni pantalla de creación; los personajes los crea `scripts/seed-dev.sh` |
+| Creación de cuenta y personaje | ✅ | botón «Crear cuenta» del login → `server/cuentas` → entra solo al juego (probado con «Rowena Ceniza», 20-oct) |
 | Entrada al mundo | ✅ | servidor: `Prueba Uno has logged in. (Protocol: 1525, Profile: current)` |
 | Movimiento | ✅ | flechas del teclado; el mapa y el personaje se desplazan |
 | Dos jugadores visibles | ✅ | dos pestañas (dev1 y dev2): cada uno ve al otro y su lista de batalla lo muestra |
@@ -29,6 +29,12 @@
 4. **El reempaquetado no ocurría**: ninja no vigila los archivos de `--preload-file` → `build-web.sh` borra `bin/otclient.*` antes de enlazar.
 5. **El WebSocket devolvía la página HTML**: en Caddy los `handle` corren antes que un `reverse_proxy` suelto → el WebSocket va en su propio `handle`.
 6. **ERROR 73 al ingresar**: con Puerto = 7171 el cliente usa el login TCP antiguo y abre `wss://https//localhost…:7171` → usar otro puerto (7443).
+
+## Identidad y cuentas (20-oct)
+- Pantalla de carga propia, arranque automático, login y «Crear cuenta» en español, sin textos de Tibia/reCAPTCHA.
+- Sin barra de Discord/YouTube, sin panel Boosted/Event Schedule, fondo oscuro provisional (falta el nombre y el arte definitivos).
+- Servicio `server/cuentas`: valida email, contraseña (8-64, mayúscula, minúscula, número) y nombre (A-Z, sin acentos), crea cuenta+personaje en una transacción; máx. 3 cuentas creadas por IP y hora.
+- Pendiente cosmético: botón «Sugerir» recortado; la lista de personajes aún muestra «Get Premium» y beneficios premium de Tibia.
 
 ## Pendiente antes de la Fase 1
 

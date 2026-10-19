@@ -37,6 +37,16 @@ Formato: qué se decidió, por qué, y qué lo haría cambiar.
 - ⚠ El Caddyfile está montado como **archivo**: si un editor lo reemplaza (nuevo inode), el contenedor sigue viendo el viejo y `caddy reload` recarga lo viejo. Se aplicó en caliente copiándolo a `caddy-config/Caddyfile.activo` (`/config` dentro del contenedor) y recargando desde ahí. Al reiniciar el contenedor lee el archivo del host, que es idéntico.
 - `deploy/.env`: `PUBLIC_HOST=cacas.duckhosting.com.mx`, `PUBLIC_GAME_PORT=7172` (el cliente web lo convierte en 443).
 
+## D-008 · Cuentas desde el cliente con un servicio propio (20-oct-2026)
+- OTClient ya trae la ventana «Crear cuenta» con el protocolo de MyAAC (`clientcreateaccount.php`). En vez de instalar MyAAC entero, `server/cuentas/cuentas.py` (Python + PyMySQL) implementa solo esas 6 peticiones.
+- `accounts.name` = `"e" + sha1(email)[:31]`: `accounts.email` no es único en el schema y `name` sí; así la BD impide dos cuentas con el mismo email.
+- Textos en **cp1252**: el cliente pinta cp1252; en UTF-8 «conexión» sale «conexiÃ³n». Por lo mismo los nombres de personaje van sin acentos ni ñ por ahora.
+- El cliente manda el sexo como el **texto** del botón («hombre/mujer» al estar traducido): el servicio acepta ambas formas.
+
+## D-009 · HTTP POST del cliente web: fetch síncrono en tarea aparte (20-oct-2026)
+- En WASM, `emscripten_fetch` asíncrono nunca entregaba la respuesta (el hilo del juego no vuelve al bucle de eventos del navegador). Se cambió `Http::post` (`src/framework/net/protocolhttp.cpp`) al mismo patrón que `httplogin.cpp`. `Http::get` y `Http::download` tienen el mismo problema; no se tocaron porque hoy no se usan en la web.
+- Arranque: `onRuntimeInitialized` se ignora (no está en `INCOMING_MODULE_JS_API`); el juego arranca desde `postRun`.
+
 ## Deuda conocida
 
 - **D-SEC-1 · Contraseñas en SHA1 sin sal.** login-server 1.1.4 solo compara `SHA1(password)` (`src/database/account.go:47-53`). Canary ya soporta Argon2 (`passwordType`). Arreglo: parchear login-server para Argon2 (es AGPL-3.0: si lo modificamos y lo servimos, hay que publicar el código). Bloquea abrir el servidor al público.
