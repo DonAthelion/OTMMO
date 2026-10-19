@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Genera el mapa base vacío de OT-MMO: una isla de pasto con una plaza protegida y el templo al centro.
+
+Salida en server/world/ (montado en el servidor como data-canary/world/otmmo/):
+  otmmo.otbm + otmmo-monster.xml, otmmo-npc.xml, otmmo-house.xml, otmmo-zones.xml (vacíos)
+
+Es el lienzo para construir el mundo con un editor de mapas (Remere's Map Editor / Canary Map Editor).
+Formato: el mismo que lee server/canary/src/io/iomap.cpp (OTBM v2, items 3.62, como canary.otbm).
+ponytail: sin bordes automáticos entre suelos; eso lo hace el editor al pintar.
+"""
+import struct
+import sys
+from pathlib import Path
+
+SALIDA = Path(__file__).resolve().parent.parent / "server" / "world"
+NOMBRE = "otmmo"
+
+# Coordenadas: lejos de 0,0 para dejar espacio a crecer en todas direcciones.
+CENTRO = (1000, 1000, 7)
+RADIO_ISLA = 32        # isla de 65x65 casillas
+RADIO_PLAZA = 4        # plaza 9x9, zona protegida
+CIUDAD = (1, "Refugio")  # id 1: los personajes existentes y nuevos usan town_id = 1
+
+PASTO = 4515           # «grass», el suelo más usado en canary.otbm
+MARMOL = 410           # «black marble floor»
+
+# Constantes de server/canary/src/io/io_definitions.hpp
+NODE_START, NODE_END, ESCAPE = 0xFE, 0xFF, 0xFD
+OTBM_MAP_DATA, OTBM_TILE_AREA, OTBM_TILE, OTBM_TOWNS, OTBM_TOWN, OTBM_WAYPOINTS = 2, 4, 5, 12, 13, 15
+ATTR_DESCRIPTION, ATTR_TILE_FLAGS, ATTR_ITEM = 1, 3, 9
+ATTR_MONSTER_FILE, ATTR_HOUSE_FILE, ATTR_NPC_FILE, ATTR_ZONE_FILE = 11, 13, 23, 24
+TILEFLAG_PROTECTIONZONE = 1
+
+
+def esc(data: bytes) -> bytes:
+    """Los bytes de datos que coinciden con marcas de nodo van precedidos de ESCAPE."""
+    out = bytearray()
+    for b in data:
+        if b in (NODE_START, NODE_END, ESCAPE):
+            out.append(ESCAPE)
+        out.append(b)
+    return bytes(out)
+
+
+def s(text: str) -> bytes:
+    raw = text.encode("latin-1")
+    return struct.pack("<H", len(raw)) + raw
+
+
+def nodo(tipo: int, datos: bytes, hijos=()) -> bytes:
+    return bytes([NODE_START, tipo]) + esc(datos) + b"".join(hijos) + bytes([NODE_END])
+
+
+def casilla(x, y, z):
+    cx, cy, _ = CENTRO
+    if max(abs(x - cx), abs(y - cy)) <= RADIO_PLAZA:
+        return MARMOL, TILEFLAG_PROTECTIONZONE
+    if (x - cx) ** 2 + (y - cy) ** 2 <= RADIO_ISLA ** 2:
+        return PASTO, 0
+    return None, 0
+
+
+def generar() -> bytes:
+    cx, cy, cz = CENTRO
+    areas = {}
+    for y in range(cy - RADIO_ISLA, cy + RADIO_ISLA + 1):
+        for x in range(cx - RADIO_ISLA, cx + RADIO_ISLA + 1):
+            suelo, flags = casilla(x, y, cz)
+            if suelo is None:
+                continue
+            base = (x & ~0xFF, y & ~0xFF)  # un TILE_AREA cubre 256x256; la casilla guarda el desplazamiento
+            datos = bytes([x - base[0], y - base[1]])
+            if flags:
+                datos += bytes([ATTR_TILE_FLAGS]) + struct.pack("<I", flags)
+            datos += bytes([ATTR_ITEM]) + struct.pack("<H", suelo)
+            areas.setdefault(base, []).append(nodo(OTBM_TILE, datos))
+
+    nodos_area = [nodo(OTBM_TILE_AREA, struct.pack("<HHB", bx, by, cz), tiles) for (bx, by), tiles in sorted(areas.items())]
+    pueblo = nodo(OTBM_TOWN, struct.pack("<I", CIUDAD[0]) + s(CIUDAD[1]) + struct.pack("<HHB", cx, cy, cz))
+    datos_mapa = (
+        bytes([ATTR_DESCRIPTION]) + s("OT-MMO: mapa base vacío (scripts/generar-mapa-vacio.py)")
+        + bytes([ATTR_MONSTER_FILE]) + s(f"{NOMBRE}-monster.xml")
+        + bytes([ATTR_NPC_FILE]) + s(f"{NOMBRE}-npc.xml")
+        + bytes([ATTR_HOUSE_FILE]) + s(f"{NOMBRE}-house.xml")
+        + bytes([ATTR_ZONE_FILE]) + s(f"{NOMBRE}-zones.xml")
+    )
+    mapa = nodo(OTBM_MAP_DATA, datos_mapa, nodos_area + [nodo(OTBM_TOWNS, b"", [pueblo]), nodo(OTBM_WAYPOINTS, b"")])
+    # Raíz: versión OTBM 2, ancho/alto 2048, items 3.62 (igual que canary.otbm).
+    raiz = nodo(0, struct.pack("<IHHII", 2, 2048, 2048, 3, 62), [mapa])
+    return b"\x00\x00\x00\x00" + raiz, sum(len(v) for v in areas.values())
+
+
+def main():
+    SALIDA.mkdir(parents=True, exist_ok=True)
+    data, n = generar()
+    (SALIDA / f"{NOMBRE}.otbm").write_bytes(data)
+    vacios = {"monster": "<monsters />", "npc": "<npcs />", "house": "<houses />", "zones": "<zones />"}
+    for sufijo, raiz in vacios.items():
+        (SALIDA / f"{NOMBRE}-{sufijo}.xml").write_text(f'<?xml version="1.0"?>\n{raiz}\n')
+    print(f"{SALIDA / (NOMBRE + '.otbm')}: {n} casillas, templo de «{CIUDAD[1]}» en {CENTRO}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

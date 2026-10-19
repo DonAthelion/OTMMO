@@ -424,7 +424,7 @@ pushWhenAttacking = false
 -- Note: If a map with the same name already exists in the world folder, the map will not be downloaded, even if toggleDownloadMap is set to true.
 toggleDownloadMap = false
 mapDownloadUrl = "https://github.com/opentibiabr/canary/releases/download/v3.6.1/otservbr.otbm"
-mapName = "canary"
+mapName = "otmmo/otmmo" -- server/world/ (scripts/generar-mapa-vacio.py), montado en world/otmmo/
 mapAuthor = "OpenTibiaBR"
 
 -- Party List limitations

@@ -38,6 +38,8 @@ services:
       - ../server/canary/data-canary:/canary/data-canary  # escritura: Canary crea world/custom/ al arrancar
       - ../server/canary/key.pem:/canary/key.pem:ro
       - ./server/config.lua:/canary/config.lua:ro
+      # Mapa propio (OT-MMO), fuera del submódulo de Canary.
+      - ../server/world:/canary/data-canary/world/otmmo:ro
     depends_on:
       db:
         condition: service_healthy
