@@ -61,6 +61,7 @@ local auxWidgets = {
 local Worlds = {}
 
 local sexModeGroup = nil
+local classModeGroup = nil -- OT-MMO: Guardian / Druida / Hechicero
 
 -- /*=============================================
 -- =            http post // receive             =
@@ -228,7 +229,8 @@ local function createAccountAndCharacter(array, callback)
         EMail = array.email,
         Password = array.password,
         CharacterName = array.characterName,
-        CharacterSex = array.characterSex
+        CharacterSex = array.characterSex,
+        CharacterVocation = array.characterVocation
     }), handleHttpResponse("createaccountandcharacter", callback), false)
 end
 
@@ -474,6 +476,7 @@ function onClickStartPlaying()
     globalInfo.password = UITextEdit.password:getText()
     globalInfo.characterName = UITextEdit.character:getText()
     globalInfo.characterSex = sexModeGroup:getSelectedWidget():getText():lower()
+    globalInfo.characterVocation = classModeGroup:getSelectedWidget():getId():lower()
     -- globalInfo.selectedWorld
 
     createAccountAndCharacter(globalInfo, function(data, err)
@@ -688,6 +691,12 @@ function createWidgetAccount()
             -- sexModeGroup.onSelectionChange = sexModeChange
             sexModeGroup:selectWidget(MainWindowsCreateAccount.createAccount.createYourCharacter.panelSex.Male)
 
+            classModeGroup = UIRadioGroup.create()
+            for _, id in ipairs({'Guardian', 'Druida', 'Hechicero'}) do
+                classModeGroup:addWidget(MainWindowsCreateAccount.createAccount.createYourCharacter.panelClass[id])
+            end
+            classModeGroup:selectWidget(MainWindowsCreateAccount.createAccount.createYourCharacter.panelClass.Guardian)
+
             -- world
             UIComboBox.world = MainWindowsCreateAccount.mainPanelSelectAGameWorldToPlayOn.panelSelectAGameWorldToPlayOn.panelSelectworldAndPvp.comboBoxWorld
             UIComboBox.pvp = MainWindowsCreateAccount.mainPanelSelectAGameWorldToPlayOn.panelSelectAGameWorldToPlayOn.panelSelectworldAndPvp.comboBoxPvp
@@ -755,6 +764,10 @@ function destroyCreateAccount()
         if sexModeGroup then
             sexModeGroup:destroy()
             sexModeGroup = nil
+        end
+        if classModeGroup then
+            classModeGroup:destroy()
+            classModeGroup = nil
         end
 
         for _, widget in pairs(UIComboBox or {}) do

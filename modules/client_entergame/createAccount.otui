@@ -167,7 +167,7 @@ MainWindow
             image-source: /images/ui/createaccount/icon-no
     MiniPanel
       id: createYourCharacter
-      height: 95
+      height: 100
       text: "Crea tu personaje"
       margin-top: 5
       anchors.top: prev.bottom
@@ -245,11 +245,44 @@ MainWindow
           $disabled:
             image-source: /images/ui/createaccount/icon-no
       Panel
-        id: panelRecommendedWorld
+        id: panelClass
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: prev.bottom
-        height: 20
+        height: 25
+        margin-top: 2
+        $!first:
+          margin-left:16
+        layout:
+          type: horizontalBox
+          spacing:16
+        Label
+          text: Clase:
+        CheckBoxCircle
+          id: Guardian
+          text-horizontal-auto-resize: true
+          text: Guardian
+          margin-bottom: -5
+          text-offset: 20 -3
+        CheckBoxCircle
+          id: Druida
+          text-horizontal-auto-resize: true
+          text: Druida
+          margin-bottom: -5
+          text-offset: 20 -3
+        CheckBoxCircle
+          id: Hechicero
+          text-horizontal-auto-resize: true
+          text: Hechicero
+          margin-bottom: -5
+          text-offset: 20 -3
+      Panel
+        id: panelRecommendedWorld
+        visible: false
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: prev.bottom
+        height: 0
         $!first:
           margin-left:10
         layout:
