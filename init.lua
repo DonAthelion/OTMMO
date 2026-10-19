@@ -6,7 +6,7 @@ Services = {
     --updater = "http://localhost/api/updater.php", --./updater
     --status = "http://localhost/login.php", --./client_entergame | ./client_topmenu
     --websites = "http://localhost/?subtopic=accountmanagement", --./client_entergame "Forgot password and/or email"
-    --createAccount = "http://localhost/clientcreateaccount.php", --./client_entergame -- createAccount.lua
+    createAccount = "https://cacas.duckhosting.com.mx/ot/crear-cuenta", -- OT-MMO: server/cuentas (botón «Crear cuenta»)
     --getCoinsUrl = "http://localhost/?subtopic=shop&step=terms", --./game_market
     clientAssets = {
         enabled = true,

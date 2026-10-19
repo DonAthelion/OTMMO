@@ -482,6 +482,7 @@ function onClickStartPlaying()
         end
         if err or not data then
             reportRequestWarning("createAccountAndCharacter", err, "fx onClickStartPlaying")
+            displayErrorBox(tr('Crear cuenta'), tr('No se pudo contactar al servidor. Intenta de nuevo.'))
             return
         end
         if data.Success then
@@ -497,6 +498,8 @@ function onClickStartPlaying()
             end
         else
             reportRequestWarning("createAccountAndCharacter", data.errorMessage, "fx onClickStartPlaying")
+            -- OT-MMO: que el jugador vea por qué no se creó la cuenta.
+            displayErrorBox(tr('Crear cuenta'), data.errorMessage or tr('No se pudo crear la cuenta.'))
         end
     end)
 end
