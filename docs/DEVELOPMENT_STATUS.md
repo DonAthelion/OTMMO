@@ -33,7 +33,7 @@
 ## Pendiente antes de la Fase 1
 
 - ✅ Ruta pública, servidores precargados y módulo de bot eliminado (19-oct).
-- Dejar solo el servidor público en `Servers_init` (hoy el primero que aparece es el del túnel, `localhost:7443`).
+- ✅ Login simplificado (solo email y contraseña), español por defecto y lo pegado ya no se ve en pantalla (20-oct).
 - **D-SEC-1** (SHA1 en login-server) y **D-SEC-2** (cuenta `god`): ver `DECISIONS.md`.
 - Revisar por qué el log dice `RETRO-PVP` con `worldType = "pvp"`.
 - Apagar sistemas de Tibia real que no usaremos (fiendish/influenced, boosted creature, etc.).

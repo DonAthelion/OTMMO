@@ -29,20 +29,12 @@ El servidor está listo cuando el log dice `OT-MMO Dev server online!`:
 `docker compose -f deploy/docker-compose.yml --env-file deploy/.env logs -f server`
 
 ## 5. Jugar desde el navegador
-1. Abrir `https://localhost:7443/otclient.html` (certificado local de Caddy: aceptar la advertencia) y pulsar **Start**.
-2. En la pantalla de login:
-   - **Versión del cliente: 1525**
-   - **Servidor:** `https://localhost:7443/login.php`
-   - **Puerto: 7443**. ⚠ Cualquier valor que **no sea 7171**: con 7171 el cliente intenta el login TCP antiguo y falla con «ERROR 73» (`modules/client_entergame/entergame.lua:827`).
-   - Email `dev1@local`, contraseña = `DEV_PASSWORD` de `deploy/.env`.
-3. El cliente borra email y contraseña después de un error: hay que volver a escribirlos.
+Público: **https://cacas.duckhosting.com.mx/ot/otclient.html** → **Start** → email y contraseña → **Ingresar**.
 
-Todos los puertos escuchan solo en `127.0.0.1`. Para abrirlo a internet ver `DEVELOPMENT_STATUS.md` (pendiente).
+El cliente ya trae fijo el servidor (`https://cacas.duckhosting.com.mx/ot/login.php`, versión 1525, puerto 443) y arranca en español,
+así que no muestra Servidor, Versión ni Puerto (modo `EnterGame.setUniqueServer` de OTClient al haber un solo servidor en `Servers_init`).
+Si el login falla, el cliente borra email y contraseña: hay que volver a escribirlos.
 
-## Probar desde otro PC sin abrir nada a internet (túnel SSH)
-```bash
-ssh -N -L 7443:127.0.0.1:7443 root@195.26.241.62
-```
-Con el túnel abierto, el navegador del PC usa `https://localhost:7443/otclient.html` como si fuera local.
-El cliente ya trae precargado el servidor `https://localhost:7443/login.php` (puerto 7443, versión 1525):
-solo hay que elegirlo en «Servidor» y escribir email y contraseña.
+Cuentas de prueba: `dev1@local` y `dev2@local`, contraseña = `DEV_PASSWORD` de `deploy/.env`.
+
+⚠ Si algún día se vuelve a mostrar el campo Puerto: **nunca 7171** (con 7171 el cliente usa el login TCP antiguo y falla con «ERROR 73», `entergame.lua:827`).
