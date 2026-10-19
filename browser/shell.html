@@ -232,7 +232,6 @@
             });
           },
         ],
-        postRun: [],
         print: (function () {
           return function (text) {
             text = Array.prototype.slice.call(arguments).join(" ");
@@ -249,9 +248,9 @@
         onAbort: function (reason) {
           reportRuntimeError("abort", reason || "unknown reason");
         },
-        onRuntimeInitialized: function () {
-          setTimeout(startGame, 0);
-        },
+        // Con INVOKE_RUN=0, postRun corre cuando el runtime ya está listo (onRuntimeInitialized no está
+        // permitido en INCOMING_MODULE_JS_API de src/CMakeLists.txt y se ignora).
+        postRun: [function () { setTimeout(startGame, 0); }],
         setStatus: function (text) {
           console.log("status: " + text);
           // OT-MMO: el progreso va a la pantalla de carga y el juego arranca solo (sin botón «Start»).
@@ -259,7 +258,7 @@
           const barra = document.getElementById("carga-barra");
           const m = text.match(/\((\d+(?:\.\d+)?)\/(\d+)\)/);
           if (text.includes("Running...")) {
-            // Aún NO se puede llamar a main: el arranque real va en onRuntimeInitialized.
+            // Aún NO se puede llamar a main: el arranque real va en postRun.
             barra.style.width = "100%";
             estado.textContent = "Preparando…";
           } else if (m) {
