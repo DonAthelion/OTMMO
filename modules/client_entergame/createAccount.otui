@@ -54,7 +54,7 @@ PanelCreateYourAccount < Panel
 MainWindow
   id: mainWindow
   size: 513 390
-  text: "Start Your Journey"
+  text: "Comienza tu viaje"
   @onEscape: destroyCreateAccount()
 
   Panel
@@ -100,7 +100,7 @@ MainWindow
     MiniPanel
       id: createYourAccount
       size: 712 123
-      text: "Create Your Account"
+      text: "Crea tu cuenta"
       anchors.top: parent.top
       anchors.left: parent.left
       anchors.right: parent.right
@@ -152,7 +152,7 @@ MainWindow
           spacing: 2
         QtCheckBox
           id: checkboxPrivacy
-          text: "I agree to the Tibia Service Agreement,\n Tibia Rules and Tibia Privacy Policy. "
+          text: "Acepto las reglas del servidor."
           width: 273
           margin-left: 50
 
@@ -168,7 +168,7 @@ MainWindow
     MiniPanel
       id: createYourCharacter
       height: 95
-      text: "Create Your Character"
+      text: "Crea tu personaje"
       margin-top: 5
       anchors.top: prev.bottom
       anchors.left: parent.left
@@ -207,7 +207,7 @@ MainWindow
             image-source: /images/ui/createaccount/icon-no
 
         Button
-          text: "Suggest Name"
+          text: "Sugerir"
           font: cipsoftFont
           @onClick: onClickSuggestName()
       Panel
@@ -223,7 +223,7 @@ MainWindow
           type: horizontalBox
           spacing:26
         Label
-          text: Character Sex:
+          text: Sexo:
         CheckBoxCircle
           id: Male
           text-horizontal-auto-resize: true
@@ -256,7 +256,7 @@ MainWindow
           type: horizontalBox
           spacing: 35
         Label
-          text: Recommended World:
+          text: Mundo:
         Label
           id: worldLabel
           margin-left:-25
@@ -270,7 +270,7 @@ MainWindow
           $disabled:
             image-source: /images/ui/createaccount/icon-no
         Button
-          text: "Change World"
+          text: "Cambiar"
           font: cipsoftFont
           margin-left: -30
           @onClick: toggleMainPanels(true)
@@ -281,7 +281,7 @@ MainWindow
       anchors.left: parent.left
       anchors.right: parent.right
     Button
-      text: "Already Registered"
+      text: "Ya tengo cuenta"
       size: 115 22
       margin-top: 15
       margin-left: 5
@@ -291,7 +291,7 @@ MainWindow
       @onClick: toggleCreateAccount(true)
     UIButton
       id: buttonStartPlaying
-      text: "Start Playing"
+      text: "Comenzar"
       size: 120 33
       margin-top: 10
       margin-right: 5
@@ -317,7 +317,7 @@ MainWindow
       anchors.left: parent.left
       anchors.right: parent.right
     Label
-      text: "This site is protected by ReCAPTCHA and  the google Privacy Policy and Terms of Services apply."
+      text: ""
       margin-top: 5
       font: cipsoftFont
       anchors.top: prev.bottom
@@ -408,7 +408,7 @@ MainWindow
         Label
           text-auto-resize: true
           color: #3F3F3F
-          text: Password Requirements
+          text: Requisitos de la contraseña
           text-offset: 5 5
       Panel
         height: 14
@@ -428,7 +428,7 @@ MainWindow
         Label
           text-auto-resize: true
           color: #3F3F3F
-          text: 10 - 29 Characters
+          text: Entre 8 y 64 caracteres
           text-offset: 10 2
 
       Panel
@@ -449,7 +449,7 @@ MainWindow
         Label
           text-auto-resize: true
           color: #3F3F3F
-          text: No invalid Character
+          text: Sin espacios ni caracteres raros
           text-offset: 10 2
 
       Panel
@@ -470,7 +470,7 @@ MainWindow
         Label
           text-auto-resize: true
           color: #3F3F3F
-          text: At least one lower case letter (a-z)
+          text: Al menos una minúscula (a-z)
           text-offset: 10 2
       Panel
         height: 14
@@ -490,7 +490,7 @@ MainWindow
         Label
           text-auto-resize: true
           color: #3F3F3F
-          text: At least one upper case letter (A-Z)
+          text: Al menos una mayúscula (A-Z)
           text-offset: 10 2
       Panel
         height: 14
@@ -510,7 +510,7 @@ MainWindow
         Label
           text-auto-resize: true
           color: #3F3F3F
-          text: At least one number(0-9)
+          text: Al menos un número (0-9)
           text-offset: 10 2
   Panel
     id: mainPanelSelectAGameWorldToPlayOn

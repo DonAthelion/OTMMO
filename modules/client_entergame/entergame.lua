@@ -146,9 +146,9 @@ end
 
 local function updateLabelText()
     if enterGame:getChildById('clientComboBox') and tonumber(enterGame:getChildById('clientComboBox'):getText()) > 1080 then
-        enterGame:setText("Journey Onwards")
-        enterGame:getChildById('emailLabel'):setText("Email:")
-        enterGame:getChildById('rememberEmailBox'):setText("Remember Email:")
+        enterGame:setText(tr("Journey Onwards"))
+        enterGame:getChildById('emailLabel'):setText(tr("Email:"))
+        enterGame:getChildById('rememberEmailBox'):setText(tr("Remember Email:"))
     else
         enterGame:setText("Enter Game")
         enterGame:getChildById('emailLabel'):setText("Acc Name:")
