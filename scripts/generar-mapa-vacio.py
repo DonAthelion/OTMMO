@@ -39,6 +39,14 @@ CRIPTA_SALAS = [                 # (x0, y0, x1, y1) relativos a la esquina de la
     (51, 10, 54, 12),            # pasillo
     (55, 3, 71, 19),             # 3. el trono del Rey Hueco
 ]
+# Las Tierras Grises (fase 3): región de expedición al este de la isla. Debe coincidir con
+# server/scripts/expedicion/expedicion.lua (REGION, CAMPAMENTO).
+TIERRA = 103           # «dirt»
+MADERA = 408           # «wooden floor»
+PUENTE = (1033, 999, 1039, 1001)
+CAMPAMENTO = (1040, 995, 1048, 1005)   # zona protegida: aquí se asegura la bolsa de expedición
+REGION = (1049, 960, 1130, 1040)
+
 # ponytail: las salas no tienen paredes; el vacío negro hace de muro (no se puede pisar). Las paredes y
 # la decoración fina se pintan luego con el editor de mapas.
 
@@ -91,12 +99,25 @@ def casillas_cripta():
                         yield p + (PIEDRA, 0)
 
 
+def rect(r, suelo, flags=0, z=7):
+    x0, y0, x1, y1 = r
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
+            yield x, y, z, suelo, flags
+
+
 def todas_las_casillas():
     cx, cy, cz = CENTRO
+    vistas = set()
+    for x, y, z, suelo, flags in (
+        list(rect(CAMPAMENTO, PIEDRA, TILEFLAG_PROTECTIONZONE)) + list(rect(PUENTE, MADERA)) + list(rect(REGION, TIERRA))
+    ):
+        vistas.add((x, y, z))
+        yield x, y, z, suelo, flags
     for y in range(cy - RADIO_ISLA, cy + RADIO_ISLA + 1):
         for x in range(cx - RADIO_ISLA, cx + RADIO_ISLA + 1):
             suelo, flags = casilla(x, y, cz)
-            if suelo is not None:
+            if suelo is not None and (x, y, cz) not in vistas:
                 yield x, y, cz, suelo, flags
     yield from casillas_cripta()
 
@@ -133,6 +154,17 @@ SPAWNS = [
     (1015, 1000, 3, [("Esqueleto Errante", 0, 0), ("Esqueleto Errante", 2, -1), ("Esqueleto Errante", -1, 2)], 30),
     (1000, 1016, 3, [("Necrofago", 0, 0), ("Necrofago", 2, 1)], 45),
     (1000, 983, 2, [("Caballero Caido", 0, 0)], 120),  # élite: para probar el grupo completo
+    # Las Tierras Grises (server/scripts/monstruos/tierras_grises.lua). Borde, medio y fondo según la
+    # distancia al campamento.
+    (1060, 985, 3, [("Esqueleto Ceniciento", 0, 0), ("Esqueleto Ceniciento", 2, 1)], 40),
+    (1062, 1015, 3, [("Esqueleto Ceniciento", 0, 0), ("Esqueleto Ceniciento", -1, 2)], 40),
+    (1068, 1000, 2, [("Esqueleto Ceniciento", 0, 0)], 40),
+    (1085, 975, 3, [("Lobo Gris", 0, 0), ("Lobo Gris", 1, 2), ("Lobo Gris", -2, 1)], 60),
+    (1090, 1005, 3, [("Bandido Gris", 0, 0), ("Bandido Gris", 2, -1)], 60),
+    (1088, 1030, 3, [("Lobo Gris", 0, 0), ("Bandido Gris", 2, 1)], 60),
+    (1112, 970, 3, [("Bandido Gris", 0, 0), ("Bandido Gris", 1, 1), ("Lobo Gris", -1, 2)], 75),
+    (1118, 1000, 2, [("Coloso de Ceniza", 0, 0)], 300),  # élite errante del fondo
+    (1110, 1028, 3, [("Lobo Gris", 0, 0), ("Lobo Gris", 2, 0), ("Bandido Gris", 0, 2)], 75),
 ]
 
 

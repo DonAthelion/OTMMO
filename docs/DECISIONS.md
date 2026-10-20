@@ -64,6 +64,16 @@ de estados con los tiempos en una tabla. Recompensa individual en la mochila, re
 Alternativa descartada: una sola copia con cola (un grupo a la vez). Límite: más grupos simultáneos que
 copias esperan; subir `CRIPTA_COPIAS` (y `CFG.COPIAS`) es regenerar el mapa.
 
+## D-012 · Expediciones: bolsa provisional en el servidor (20-oct)
+
+Lo recolectado en Las Tierras Grises no entra en la mochila: va a una bolsa por personaje en la tabla
+`otmmo_expedicion` (`server/scripts/expedicion/expedicion.lua`). Se asegura al pisar una zona protegida
+(Campamento o Refugio): primero se borra de la base de datos y después se entrega, para que un fallo a
+mitad pierda material en vez de duplicarlo. Al morir en la región se pierde el % de la dificultad
+(30/50/80), redondeado hacia abajo por material, y queda en una bolsa en el suelo. La dificultad no crea
+monstruos distintos: escala el daño recibido y divide el daño hecho (los enemigos «aguantan» más).
+Alternativa descartada: objetos reales marcados en la mochila (más fácil de duplicar al moverlos).
+
 ## Deuda conocida
 
 - **D-SEC-1 · Contraseñas en SHA1 sin sal.** login-server 1.1.4 solo compara `SHA1(password)` (`src/database/account.go:47-53`). Canary ya soporta Argon2 (`passwordType`). Arreglo: parchear login-server para Argon2 (es AGPL-3.0: si lo modificamos y lo servimos, hay que publicar el código). Bloquea abrir el servidor al público.
