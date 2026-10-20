@@ -221,8 +221,10 @@ return {
             panels.graphicsEffectsPanel:recursiveGetChildById('ambientLight'):setEnabled(value)
         end
     },
+    -- OT-MMO: encendido. A pantalla completa caben más casillas de las que envía el servidor (18x14):
+    -- sin límite, los bordes del mapa quedan sin dibujar.
     limitVisibleDimension             = {
-        value = false,
+        value = true,
         action = function(value, options, controller, panels, extraWidgets)
             panels.gameMapPanel:setLimitVisibleDimension(value)
         end

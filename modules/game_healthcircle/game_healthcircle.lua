@@ -29,8 +29,10 @@ manaShieldCircleOffsetY = 7
 
 optionPanel = nil
 
-isHealthCircle = not g_settings.getBoolean('healthcircle_hpcircle')
-isManaCircle = not g_settings.getBoolean('healthcircle_mpcircle')
+-- OT-MMO: sin arcos de vida y maná alrededor del personaje (pedido del usuario 20-oct): la vida y el
+-- maná ya están en el bloque central (game_vitals). Se pueden volver a encender en Opciones.
+isHealthCircle = g_settings.getBoolean('healthcircle_hpcircle_on', false)
+isManaCircle = g_settings.getBoolean('healthcircle_mpcircle_on', false)
 isExpCircle = g_settings.getBoolean('healthcircle_expcircle')
 isSkillCircle = g_settings.getBoolean('healthcircle_skillcircle')
 skillTypes = g_settings.getNode('healthcircle_skilltypes')
@@ -611,7 +613,7 @@ function setHealthCircle(value)
         resetManaCircleImages()
     end
 
-    g_settings.set('healthcircle_hpcircle', not value)
+    g_settings.set('healthcircle_hpcircle_on', value)
 end
 
 function setManaCircle(value)
@@ -626,7 +628,7 @@ function setManaCircle(value)
         manaCircleFront:setVisible(false)
     end
 
-    g_settings.set('healthcircle_mpcircle', not value)
+    g_settings.set('healthcircle_mpcircle_on', value)
 end
 
 function setExpCircle(value)

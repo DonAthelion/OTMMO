@@ -1,0 +1,9 @@
+Module
+  name: game_tablon
+  description: OT-MMO - tablon de contratos del Campamento y seguimiento del contrato
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_tablon ]
+  @onLoad: tablonController:init()
+  @onUnload: tablonController:terminate()

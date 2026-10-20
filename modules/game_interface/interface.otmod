@@ -20,6 +20,7 @@ Module
     - game_actionbar
     - game_vitals
     - game_grupo
+    - game_tablon
     - game_outfit
     - game_skills
     - game_containers
