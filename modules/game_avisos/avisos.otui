@@ -1,0 +1,114 @@
+// OT-MMO: avisos de jefe (Boss Warning System). Arriba al centro, debajo del seguimiento del contrato.
+// Lo mueve el servidor (server/scripts/combate/avisos.lua, opcode 106). Phantom: no tapa clics del mapa.
+BarraAviso < UIWidget
+  height: 18
+  phantom: true
+  background-color: #0e0d0bcc
+  border-width: 1
+  border-color: #302c24
+
+  UIWidget
+    id: fill
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    margin: 1
+    width: 1
+    background-color: #5c4a2a
+    phantom: true
+
+  Label
+    id: nombre
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    ttf-font: geistmono
+    ttf-font-size: 11
+    ttf-stroke: 1 #000000
+    color: #ebe5d8
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: tiempo
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 6
+    ttf-font: geistmono
+    ttf-font-size: 11
+    ttf-stroke: 1 #000000
+    color: #ebe5d8
+    text-auto-resize: true
+    phantom: true
+
+UIWidget
+  id: avisos
+  size: 340 200
+  phantom: true
+  focusable: false
+
+  UIWidget
+    id: principal
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 76
+    phantom: true
+    visible: false
+
+    Label
+      id: titulo
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      ttf-font: cinzel
+      ttf-font-size: 26
+      ttf-stroke: 2 #000000
+      color: #d9b44a
+      text-auto-resize: true
+      phantom: true
+
+    Label
+      id: habilidad
+      anchors.top: titulo.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 2
+      ttf-font: geistmono
+      ttf-font-size: 12
+      ttf-stroke: 1 #000000
+      color: #ebe5d8
+      text-auto-resize: true
+      phantom: true
+
+    UIWidget
+      id: barra
+      anchors.bottom: parent.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      size: 240 8
+      background-color: #0e0d0bcc
+      border-width: 1
+      border-color: #4b4539
+      phantom: true
+
+      UIWidget
+        id: fill
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        margin: 1
+        width: 1
+        background-color: #d9b44a
+        phantom: true
+
+  UIWidget
+    id: proximas
+    anchors.top: principal.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 8
+    margin-left: 50
+    margin-right: 50
+    phantom: true
+    layout:
+      type: verticalBox
+      spacing: 3
