@@ -1,5 +1,56 @@
 # Vigilia — progreso
 
+## Redecoración según la guía de mapping (21-oct-2026)
+
+Guía: vault `OT-MMO/mapas/guia-mapping-tibia.md` («Aplicar a Vigilia»). Script
+`tools/map-editor/scripts/decorar_vigilia.mts`, aplicado una vez sobre el mapa E5 (marca `[DECO]`, respaldo en
+`tools/map-editor/data/respaldos/*-DECO-*`). Después se regeneró `maps/staging/` con `combinar_mundo.py`.
+Medición reproducible: `python3 -I tools/map-editor/scripts/medir_deco.py maps/vigilia/vigilia.otbm`.
+
+| Cifra (isla, piso 7) | Antes | Después | Objetivo de la guía |
+|---|---|---|---|
+| Decoración sobre hierba | 0,03 / casilla | **0,32** | 0,30-0,45 (0,20-0,30 intramuros) |
+| Matas por 100 casillas de hierba | 0 | **17,0** | 15-20 |
+| Árboles + arbustos por 100 | 2,0 | **11,1** | 9-15 fuera, menos dentro |
+| Flores / piedras por 100 | 0 / 0 | 0,7 / 2,2 | 0,5-1 / 1-3 |
+| Decoración sobre calle | 0,06 | 0,09 | 0,06-0,15 |
+| Bordes de hierba encima del pavimento | 1,08 / casilla | **0** | 0 |
+| Bancos | 71 piezas sueltas | **22 pares**, 0 sueltas | pares, ≈ 30 |
+| Farolas 2109 | 19 (mediana 22 casillas) | **60** (mín. 7, mediana 11) | 6-10 |
+| Prueba del vacío (200 pantallas 15×11) | 0 % | **86 %** | — |
+
+Qué hizo cada paso (cifras exactas en `construccion.json` → `deco.cifras`):
+1. **Bancos**: fuera los 71 `2370` sueltos; 22 pares (`2370+2371` respaldo N, `2372+2373` respaldo W) en templo (4),
+   plaza (2), parque (3), plazas secundarias (3), malecón (3), paseo (2) y gradas del coliseo (5). Las sillas de la
+   taberna ya miraban a su mesa (2360 al N de la mesa, 2358 al S).
+2. **Casas**: techo a dos aguas (`wooden roof` up/horizontal/down o left/vertical/right) en 30 casas (2 de cada 3;
+   las sedes conservan el plano); tercer muro `wooden wall` en el barrio suroeste (6 casas, con su puerta de casa
+   repuesta); un objeto junto a cada puerta (barril de lluvia 8550, leña 2742 o cajas 8771, todos inamovibles);
+   lámpara de muro 2908 en el muro norte de 49 casas.
+3. **Plaza Central**: estatua 2027 desplazada del centro, 2 parches de hierba 3×3 con árbol + arbusto, 2 bancos
+   mirando a la estatua, papelera 2526, cartel 2012, farolas en las entradas.
+4. **Puerto y costa**: 7 bolardos, 6 amarras, 2 barcas; piedras y matas en la arena; 42 parches de tierra en el borde
+   hierba/arena. (Las «rocks 1100-1111» de la guía son piezas de borde: sueltas parecen trozos de muro; no se usan.)
+5. **Muralla**: hiedra cada 10-14 tramos con piedra y arbusto al pie por dentro.
+6. **Vegetación**: 82 abedules pasados a especies estándar; 298 árboles añadidos en grupos alrededor de los árboles
+   aislados de fuera; racimos de 2-3 arbustos 3681 / abetos pequeños 3682 (≈ 8,5 % de la hierba fuera, 3,5 % dentro).
+7. **Farolas** hasta 60, en la hierba pegada al bordillo de calles y malecón, a ≥ 7 casillas entre sí.
+8. **Matas** 6218 : 6217 : 21935 : 6215 = 7 : 6 : 5 : 1,5 al 15-18 % (27 % junto a calle, muro o casa); flores
+   3654/3656; piedras 1856 (+1857 al W) / 1855 / 1858; piedrecitas en el borde de las calles.
+9. **Pavimento sin borde de hierba**: quitados 1 865 bordes de hierba de las calles y losas (al final, tras todo el
+   cálculo de bordes).
+
+Reglas respetadas y comprobadas antes de escribir: solo objetos inamovibles; nada movible en casas; nada encima ni
+al lado de las casillas reservadas (NPC, portales 201-205, estaciones, lockers, puertas, entradas, escalera, camino
+de la tienda); **ninguna casilla que antes se alcanzaba desde la plaza queda encerrada** (14 objetos que encerraban
+algo se quitaron solos); todas las puertas, entradas, estaciones, lockers, portales, tablones y Maren accesibles.
+`validar_otbm.py` 0 errores; `probar-en-canary.sh maps/staging/otmmo.otbm` OK (312/312, 52 casas con puerta, 5
+estaciones, 2/2 escaleras, PvP del coliseo). Capturas: `vigilia-deco-*.png`.
+
+Pendiente de la lista de la guía: 8 (mercado: no se quitaron puestos porque sus zonas 101-130 las usa el script del
+mercado), 11 (interiores: Canary descarta las camas de casa y todo lo movible; habría que elegir muebles
+inamovibles) y los anexos/patios de casas (6c).
+
 ## Activación · mapa combinado candidato (21-oct-2026)
 
 `maps/staging/` tiene el mundo listo para el servidor, con **los mismos nombres de archivo** que usa hoy

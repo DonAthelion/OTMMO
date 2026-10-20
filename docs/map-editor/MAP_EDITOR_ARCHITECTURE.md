@@ -57,6 +57,9 @@ tools/map-editor/
 │   ├── generar_vigilia.mts    base del mapa de Vigilia con los pinceles de YATME (sin navegador)
 │   ├── construir_vigilia.mts  E3-E4: edificios, casas y bahía SOBRE el mapa existente (con BFS de accesibilidad)
 │   ├── completar_vigilia.mts  E5: coliseo PvP, parque, plazas, paseo, tienda, NPC (igual, sobre el mapa E3)
+│   ├── decorar_vigilia.mts    redecoración según la guía de mapping (sobre el mapa E5)
+│   ├── medir_deco.py          cifras de decoración y «prueba del vacío»
+│   ├── combinar_mundo.py      mapa combinado para el servidor (maps/staging/)
 │   ├── capturas_vigilia.cjs, vigilia_edicion.cjs   capturas y edición de prueba (puppeteer)
 ├── probar-en-canary.sh  Canary aislado (otmmo-mapas) que carga un OTBM y lo comprueba con una sonda Lua
 ├── sonda/prueba_mapa.lua   sonda: compara casillas de muestra, pueblos y número de casas dentro de Canary
