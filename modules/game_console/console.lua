@@ -441,9 +441,8 @@ function switchChatOnCall()
             if not isChatEnabled() then
                 -- opening chat from walk mode: make it temporary ('*') when returnDisablesChat is on,
                 -- so a single Enter later sends the message and returns to WASD (Tibia-like)
-                if modules.client_options.getOption('returnDisablesChat') then
-                    walkAfterSend = true
-                end
+                -- OT-MMO: siempre temporal (como en WoW): Enter, escribir, Enter y de vuelta a los atajos.
+                walkAfterSend = true
                 toggleChat()
             elseif walkAfterSend or modules.client_options.getOption('returnDisablesChat') then
                 -- empty Enter: cancel temporary chat / disable chat -> back to WASD
@@ -534,16 +533,19 @@ end
 function save()
     local settings = {}
     settings.messageHistory = messageHistory
-    settings.wasdMode = consoleToggleChat.isChecked
+    settings.modoAtajos = consoleToggleChat.isChecked
     settings.showHighlightedUnderline = showHighlightedUnderline
     g_settings.setNode('game_console', settings)
 end
 
 function load()
-    local settings = g_settings.getNode('game_console')
+    -- OT-MMO: sin ajustes guardados también se carga, para que el modo por defecto se aplique.
+    local settings = g_settings.getNode('game_console') or {}
     if settings then
         messageHistory = settings.messageHistory or {}
-        consoleToggleChat.isChecked = settings.wasdMode or false
+        -- OT-MMO: por defecto modo atajos (como en WoW): 1-0 lanzan habilidades, WASD camina y Enter abre
+        -- el chat para un mensaje. Clave nueva para que el «chat siempre abierto» guardado antes no se herede.
+        consoleToggleChat.isChecked = settings.modoAtajos ~= false
         showHighlightedUnderline = settings.showHighlightedUnderline or false
         if consoleToggleChat.isChecked then
             consoleToggleChat:setText(tr('Chat Off'))

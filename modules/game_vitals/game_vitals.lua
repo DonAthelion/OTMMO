@@ -49,59 +49,100 @@ local function onTargetHealth(creature)
     end
 end
 
--- Barra de lanzamiento: el servidor (server/scripts/lanzamiento.lua) avisa por el opcode 101
--- «I|nombre|ms» al empezar la carga y «F|ok» o «F|x» al terminar o interrumpirse.
+-- Barra de lanzamiento sobre la cabeza: el servidor (server/scripts/lanzamiento.lua) avisa por el opcode 101
+-- a todos los que ven al lanzador: «C|idCriatura|nombre|ms» al empezar y «X|idCriatura|ok» o «|x» al terminar.
+-- La barra va en el panel del mapa y se recoloca en cada paso sobre la casilla del lanzador (moverse interrumpe
+-- la carga, así que no hace falta seguir el paso). attachWidget daba coordenadas inválidas en la versión web.
 local OPCODE_LANZAMIENTO = 101
 local NOMBRES = { Regeneracion = 'Regeneración' } -- el servidor envía los nombres sin acentos
-local carga = nil -- { inicio, ms, evento }
+local ANCHO, ALTO = 100, 24 -- nombre (14 px) + barra (10 px): los hijos fuera del padre no se dibujan
+local cargas = {} -- [idCriatura] = { barra, inicio, ms, evento }
 
-local function pintarCarga()
-    local ui = vitalsController.ui and vitalsController.ui.cast
-    if not ui or not carga then
-        return
-    end
-    local frac = math.min(1, (g_clock.millis() - carga.inicio) / carga.ms)
-    ui.fill:setWidth(math.max(1, math.floor((ui:getWidth() - 2) * frac)))
+local function crearBarra()
+    local barra = g_ui.createWidget('UIWidget', modules.game_interface.getMapPanel())
+    barra:setSize({ width = ANCHO, height = ALTO })
+    barra:setPhantom(true)
+    local nombre = g_ui.createWidget('Label', barra)
+    nombre:setId('nombre')
+    nombre:addAnchor(AnchorTop, 'parent', AnchorTop)
+    nombre:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+    nombre:addAnchor(AnchorRight, 'parent', AnchorRight)
+    nombre:setHeight(14)
+    nombre:setTextAlign(AlignCenter)
+    nombre:setFont('verdana-11px-rounded')
+    nombre:setColor('#ebe5d8')
+    nombre:setPhantom(true)
+    local fondo = g_ui.createWidget('UIWidget', barra)
+    fondo:setId('fondo')
+    fondo:addAnchor(AnchorBottom, 'parent', AnchorBottom)
+    fondo:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+    fondo:addAnchor(AnchorRight, 'parent', AnchorRight)
+    fondo:setHeight(10)
+    fondo:setBackgroundColor('#0e0d0bcc')
+    fondo:setBorderWidth(1)
+    fondo:setBorderColor('#4b4539')
+    fondo:setPhantom(true)
+    local fill = g_ui.createWidget('UIWidget', fondo)
+    fill:setId('fill')
+    fill:addAnchor(AnchorTop, 'parent', AnchorTop)
+    fill:addAnchor(AnchorBottom, 'parent', AnchorBottom)
+    fill:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+    fill:setMargin(1)
+    fill:setWidth(1)
+    fill:setBackgroundColor('#d07a41')
+    fill:setPhantom(true)
+    barra.fill = fill
+    return barra
 end
 
-local function cerrarCarga(ok)
-    local ui = vitalsController.ui and vitalsController.ui.cast
-    if carga and carga.evento then
-        removeEvent(carga.evento)
-    end
-    carga = nil
-    if not ui then
+local function cerrarCarga(id, ok)
+    local c = cargas[id]
+    if not c then
         return
     end
+    cargas[id] = nil
+    removeEvent(c.evento)
     if ok then
-        ui:hide()
-    else -- interrumpida: se queda un momento en rojo
-        ui.fill:setBackgroundColor('#a5463b')
-        ui.name:setText('Interrumpido')
-        scheduleEvent(function()
-            if not carga then
-                ui:hide()
-            end
-        end, 600)
+        c.barra:destroy()
+        return
     end
+    -- interrumpida: se queda un momento en rojo
+    c.barra.fill:setBackgroundColor('#a5463b')
+    c.barra.fill:setWidth(ANCHO - 2)
+    c.barra.nombre:setText('Interrumpido')
+    scheduleEvent(function() c.barra:destroy() end, 600)
 end
 
 local function onLanzamiento(protocol, opcode, buffer)
     local partes = buffer:split('|')
-    local ui = vitalsController.ui and vitalsController.ui.cast
-    if not ui then
+    local id = tonumber(partes[2])
+    if not id then
         return
     end
-    if partes[1] == 'I' then
-        cerrarCarga(true)
-        carga = { inicio = g_clock.millis(), ms = tonumber(partes[3]) or 1000 }
-        ui.fill:setBackgroundColor('#d07a41')
-        ui.name:setText(NOMBRES[partes[2]] or partes[2])
-        ui:show()
-        pintarCarga()
-        carga.evento = cycleEvent(pintarCarga, 30)
-    elseif partes[1] == 'F' then
-        cerrarCarga(partes[2] == 'ok')
+    if partes[1] == 'C' then
+        cerrarCarga(id, true)
+        local criatura = g_map.getCreatureById(id)
+        if not criatura then
+            return
+        end
+        local c = { barra = crearBarra(), inicio = g_clock.millis(), ms = tonumber(partes[4]) or 1000 }
+        c.barra.nombre:setText(NOMBRES[partes[3]] or partes[3])
+        local mapa = modules.game_interface.getMapPanel()
+        local function paso()
+            local r = mapa:getTileRect(criatura:getPosition())
+            if r then
+                -- el personaje se dibuja desplazado 1/4 de casilla arriba a la izquierda; el nombre va encima
+                local d = r.width / 4
+                c.barra:setPosition({ x = r.x + r.width / 2 - d - ANCHO / 2, y = r.y - d - ALTO - 16 })
+            end
+            local frac = math.min(1, (g_clock.millis() - c.inicio) / c.ms)
+            c.barra.fill:setWidth(math.max(1, math.floor((ANCHO - 2) * frac)))
+        end
+        paso()
+        c.evento = cycleEvent(paso, 30)
+        cargas[id] = c
+    elseif partes[1] == 'X' then
+        cerrarCarga(id, partes[3] == 'ok')
     end
 end
 
@@ -111,7 +152,9 @@ end
 
 function vitalsController:onTerminate()
     ProtocolGame.unregisterExtendedOpcode(OPCODE_LANZAMIENTO)
-    cerrarCarga(true)
+    for id in pairs(cargas) do
+        cerrarCarga(id, true)
+    end
 end
 
 function vitalsController:onGameStart()

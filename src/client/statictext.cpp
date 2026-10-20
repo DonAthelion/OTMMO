@@ -121,22 +121,22 @@ void StaticText::compose()
 
     if (m_mode == Otc::MessageSay) {
         text += m_name;
-        text += " says:\n";
+        text += " dice:\n"; // OT-MMO: en español
         m_color = MESSAGE_COLOR1;
     } else if (m_mode == Otc::MessageWhisper) {
         text += m_name;
-        text += " whispers:\n";
+        text += " susurra:\n"; // OT-MMO
         m_color = MESSAGE_COLOR1;
     } else if (m_mode == Otc::MessageYell) {
         text += m_name;
-        text += " yells:\n";
+        text += " grita:\n"; // OT-MMO
         m_color = MESSAGE_COLOR1;
     } else if (m_mode == Otc::MessageMonsterSay || m_mode == Otc::MessageMonsterYell || m_mode == Otc::MessageSpell
                || m_mode == Otc::MessageBarkLow || m_mode == Otc::MessageBarkLoud) {
         m_color = MESSAGE_COLOR2;
     } else if (m_mode == Otc::MessageNpcFrom || m_mode == Otc::MessageNpcFromStartBlock) {
         text += m_name;
-        text += " says:\n";
+        text += " dice:\n"; // OT-MMO: en español
         m_color = MESSAGE_COLOR3;
     } else {
         g_logger.warning("Unknown speak type: {}", static_cast<uint8_t>(m_mode));

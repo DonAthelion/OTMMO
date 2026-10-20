@@ -148,35 +148,3 @@ UIWidget
       text-auto-resize: true
       phantom: true
 
-  // Barra de lanzamiento (hechizos con carga): la mueve el opcode 101 del servidor.
-  // Va dentro del bloque (arriba del objetivo): el cliente no dibuja hijos fuera del rectángulo del padre.
-  Panel
-    id: cast
-    anchors.top: parent.top
-    anchors.horizontalCenter: parent.horizontalCenter
-    size: 220 14
-    background-color: #0e0d0bcc
-    border-width: 1
-    border-color: #4b4539
-    visible: false
-    phantom: true
-
-    Panel
-      id: fill
-      anchors.top: parent.top
-      anchors.bottom: parent.bottom
-      anchors.left: parent.left
-      margin: 1
-      width: 1
-      background-color: #d07a41
-      phantom: true
-
-    Label
-      id: name
-      anchors.fill: parent
-      text-align: center
-      ttf-font: geistmono
-      ttf-font-size: 10
-      ttf-stroke: 1 #000000
-      color: #ebe5d8
-      phantom: true
