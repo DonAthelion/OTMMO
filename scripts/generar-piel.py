@@ -156,6 +156,13 @@ def dibujadas():
     d.line([(0, 16), (255, 16)], fill=GOLD_LINE)
     piezas["miniwindow_header"] = esquineras(cab, tam=3, abajo_der=False)
 
+    # MiniPanel (recuadros con título de crear cuenta y del vestuario): cabecera de 22 px
+    mp = caja(174, 103, I900, I700)
+    d = ImageDraw.Draw(mp)
+    d.rectangle([1, 1, 172, 21], fill=a(I950))
+    d.line([(1, 21), (172, 21)], fill=GOLD_LINE)
+    piezas["outfits/minipanel"] = mp
+
     sep_h = Image.new("RGBA", (32, 2))
     ImageDraw.Draw(sep_h).line([(0, 0), (31, 0)], fill=a(ASH))
     ImageDraw.Draw(sep_h).line([(0, 1), (31, 1)], fill=a(I700))
