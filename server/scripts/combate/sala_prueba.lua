@@ -13,6 +13,9 @@ local CFG = {
 	SALA = { 1200, 1000, 1214, 1010, 7 },
 	JEFE = Position(1203, 1005, 7),
 	ENTRADA = Position(1212, 1005, 7),
+	-- Portales para cualquier jugador (servidor de desarrollo): plaza de Refugio → sala, y salida en la sala.
+	PORTAL_IDA = Position(1004, 1004, 7), PORTAL_VUELTA = Position(1214, 1005, 7),
+	ITEM_PORTAL = 1949, AID_IDA = 45010, AID_VUELTA = 45011,
 	COLUMNAS = { Position(1207, 1003, 7), Position(1207, 1007, 7) },
 	ITEM_COLUMNA = 2152, -- «stone pillar»: sólida pero no bloquea proyectiles; la cobertura la da el actionid
 	ESPACIO = 6000, -- ms entre el final de una habilidad y el inicio de la siguiente
@@ -132,7 +135,7 @@ local HABILIDADES = {
 		end,
 	},
 	{
-		nombre = "Mazazo del Monarca", canaliza = 3000, danio = { 60, 70 }, defensas = { "muro" },
+		nombre = "Mazazo del Monarca", canaliza = 3000, danio = { 45, 55 }, defensas = { "muro" },
 		inicio = function(h, j, jugadores, c)
 			local obj = objetivoMazazo(j, jugadores)
 			c.objetivo = obj:getId()
@@ -241,6 +244,15 @@ local function aCiclo(jugadores)
 end
 
 local function tick()
+	for _, d in ipairs({ { CFG.PORTAL_IDA, CFG.AID_IDA }, { CFG.PORTAL_VUELTA, CFG.AID_VUELTA } }) do
+		local t = Tile(d[1])
+		if t and not t:getItemById(CFG.ITEM_PORTAL) then
+			local it = Game.createItem(CFG.ITEM_PORTAL, 1, d[1])
+			if it then
+				it:setActionId(d[2])
+			end
+		end
+	end
 	for _, p in ipairs(CFG.LUCES) do
 		local t = Tile(p)
 		if t and not t:getItemById(CFG.ITEM_LUZ) then
@@ -331,6 +343,15 @@ function arranque.onStartup()
 			logger.warn("[SalaPrueba] falta la casilla {}: regenera el mapa (scripts/generar-mapa-vacio.py)", p:toString())
 		end
 	end
+	for _, d in ipairs({ { CFG.PORTAL_IDA, CFG.AID_IDA }, { CFG.PORTAL_VUELTA, CFG.AID_VUELTA } }) do
+		local t = Tile(d[1])
+		if t and not t:getItemById(CFG.ITEM_PORTAL) then
+			local it = Game.createItem(CFG.ITEM_PORTAL, 1, d[1])
+			if it then
+				it:setActionId(d[2])
+			end
+		end
+	end
 	for _, p in ipairs(CFG.LUCES) do
 		local t = Tile(p)
 		if t and not t:getItemById(CFG.ITEM_LUZ) then
@@ -359,3 +380,21 @@ end
 cmd:separator(" ")
 cmd:groupType("normal")
 cmd:register()
+
+local portales = MoveEvent()
+function portales.onStepIn(creature, item, position, fromPosition)
+	local player = creature:getPlayer()
+	if not player then
+		return true
+	end
+	if item:getActionId() == CFG.AID_IDA then
+		player:teleportTo(CFG.ENTRADA)
+	else
+		player:teleportTo(player:getTown():getTemplePosition())
+	end
+	player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+	return true
+end
+portales:type("stepin")
+portales:aid(CFG.AID_IDA, CFG.AID_VUELTA)
+portales:register()
