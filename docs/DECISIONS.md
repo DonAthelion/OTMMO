@@ -74,6 +74,20 @@ mitad pierda material en vez de duplicarlo. Al morir en la región se pierde el 
 monstruos distintos: escala el daño recibido y divide el daño hecho (los enemigos «aguantan» más).
 Alternativa descartada: objetos reales marcados en la mochila (más fácil de duplicar al moverlos).
 
+## D-013 · Mercado: custodia en la base de datos y liquidación al abrir (20-oct)
+
+El mercado de Refugio (`server/scripts/mercado/mercado.lua`, tabla `otmmo_mercado`) es por ciudad. Publicar
+saca el objeto de la mochila primero y después escribe la fila; si la escritura falla, se devuelve. Se
+guardan el id, la cantidad y los atributos que escribe el crafteo (nombre, descripción, ataque, defensa,
+armadura); otros atributos de Tibia no se conservan. Se compra el lote completo al precio total; la
+compra corre en el hilo del juego con consultas síncronas, así que dos compradores no pueden llevarse la
+misma oferta. El vendedor no cobra en el momento: lo vendido (precio − 5 %), lo retirado y lo caducado
+(48 h) se le entregan al abrir el tablón, marcando la fila como liquidada antes de entregar (si algo falla
+a mitad se pierde en vez de duplicarse). Así no hay que tocar a un jugador desconectado. Límite: 10 ofertas
+activas por personaje; precio de 1 a 1.000.000. La comisión desaparece (salida de oro).
+Alternativa descartada: pagar al banco del vendedor al momento (el saldo en memoria de un jugador
+conectado pisaría el de la base de datos).
+
 ## Deuda conocida
 
 - **D-SEC-1 · Contraseñas en SHA1 sin sal.** login-server 1.1.4 solo compara `SHA1(password)` (`src/database/account.go:47-53`). Canary ya soporta Argon2 (`passwordType`). Arreglo: parchear login-server para Argon2 (es AGPL-3.0: si lo modificamos y lo servimos, hay que publicar el código). Bloquea abrir el servidor al público.
