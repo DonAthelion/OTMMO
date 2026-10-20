@@ -1,16 +1,16 @@
 local deathTexts = {
     regular = {
-        text = 'Alas! Brave adventurer, you have met a sad fate.\nBut do not despair, for the gods will bring you back\ninto this world in exchange for a small sacrifice\n\nSimply click on Ok to resume your journeys!',
+        text = 'Has caído, aventurero.\nPero no todo está perdido: los dioses te devolverán\na este mundo a cambio de un pequeño sacrificio.\n\nPulsa Aceptar para seguir tu viaje.',
         height = 140,
         width = 0
     },
     unfair = {
-        text = 'Alas! Brave adventurer, you have met a sad fate.\nBut do not despair, for the gods will bring you back\ninto this world in exchange for a small sacrifice\n\nThis death penalty has been reduced by %i%%\nbecause it was an unfair fight.\n\nSimply click on Ok to resume your journeys!',
+        text = 'Has caído, aventurero.\nPero no todo está perdido: los dioses te devolverán\na este mundo a cambio de un pequeño sacrificio.\n\nEl castigo se reduce un %i%%\nporque fue una pelea injusta.\n\nPulsa Aceptar para seguir tu viaje.',
         height = 185,
         width = 0
     },
     blessed = {
-        text = 'Alas! Brave adventurer, you have met a sad fate.\nBut do not despair, for the gods will bring you back into this world\n\nThis death penalty has been reduced by 100%\nbecause you are blessed with the Adventurer\'s Blessing\n\nSimply click on Ok to resume your journeys!',
+        text = 'Has caído, aventurero.\nPero no todo está perdido: los dioses te devolverán a este mundo.\n\nEsta vez no pierdes nada\nporque tienes la bendición del aventurero.\n\nPulsa Aceptar para seguir tu viaje.',
         height = 170,
         width = 90
     }

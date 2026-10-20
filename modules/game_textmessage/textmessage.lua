@@ -225,7 +225,66 @@ function calculateVisibleTime(text)
     return math.max(#text * 50, 4000)
 end
 
+-- OT-MMO: Canary escribe sus mensajes en inglés. Se traducen aquí al recibirlos (patrón Lua -> texto),
+-- así no hay que tocar ni recompilar el servidor. El primero que coincide gana.
+-- ponytail: lista a mano de los mensajes que de verdad salen en el juego; se amplía cuando aparezca otro.
+local TRADUCCIONES = {
+    { "^You have joined (.-)'s? party%. Open the party channel to communicate with your companions%.$", "Te uniste al grupo de %1. Abre el canal del grupo para hablar con tus compañeros." },
+    { "^(.-) has invited you to %a+ party %(Share range: (.-)%)%.$", "%1 te invitó a su grupo (experiencia compartida: %2)." },
+    { "^(.-) has invited you to %a+ party%.$", "%1 te invitó a su grupo." },
+    { "^(.-) has been invited to join the party.*$", "%1 fue invitado al grupo." },
+    { "^(.-) has been invited%..*$", "%1 fue invitado al grupo." },
+    { "^(.-) has joined the party%.$", "%1 se unió al grupo." },
+    { "^(.-) has left the party%.$", "%1 dejó el grupo." },
+    { "^You have left the party%.$", "Dejaste el grupo." },
+    { "^You are now the leader of the party%.$", "Ahora lideras el grupo." },
+    { "^(.-) is now the leader of the party%.$", "%1 ahora lidera el grupo." },
+    { "^Your party has been disbanded%.$", "El grupo se disolvió." },
+    { "^(.-) has revoked %a+ invitation%.$", "%1 retiró la invitación." },
+    { "^Target lost%.$", "Objetivo perdido." },
+    { "^You are exhausted%.$", "Estás agotado." },
+    { "^Sorry, not possible%.$", "No es posible." },
+    { "^You do not have enough mana%.$", "No tienes suficiente maná." },
+    { "^There is not enough room%.$", "No hay espacio suficiente." },
+    { "^You are dead%.$", "Has muerto." },
+    { "^You may not logout during or immediately after a fight!$", "No puedes salir durante un combate o justo después." },
+    { "^You may not logout during a fight%.$", "No puedes salir durante un combate." },
+    { "^You advanced from Level (%d+) to Level (%d+)%.$", "Subiste del nivel %1 al nivel %2." },
+    { "^You were downgraded from Level (%d+) to Level (%d+)%.$", "Bajaste del nivel %1 al nivel %2." },
+    { "^You advanced to magic level (%d+)%.$", "Tu nivel mágico sube a %1." },
+    { "^You advanced to (.-) level (%d+)%.$", "Tu habilidad (%1) sube al nivel %2." },
+    { "^You lose (%d+) hitpoints? due to an attack by (.-)%.$", "Pierdes %1 de vida por un ataque de %2." },
+    { "^You lose (%d+) hitpoints?%.$", "Pierdes %1 de vida." },
+    { "^You lose (%d+) mana due to an attack by (.-)%.$", "Pierdes %1 de maná por un ataque de %2." },
+    { "^You lose (%d+) mana%.$", "Pierdes %1 de maná." },
+    { "^(.-) loses (%d+) hitpoints? due to your attack%.$", "%1 pierde %2 de vida por tu ataque." },
+    { "^(.-) loses (%d+) hitpoints? due to an attack by (.-)%.$", "%1 pierde %2 de vida por un ataque de %3." },
+    { "^You heal yourself for (%d+) hitpoints?%.$", "Te curas %1 de vida." },
+    { "^You heal (.-) for (%d+) hitpoints?%.$", "Curas a %1: %2 de vida." },
+    { "^You were healed by (.-) for (%d+) hitpoints?%.$", "%1 te cura %2 de vida." },
+    { "^You were healed for (%d+) hitpoints?%.$", "Recuperas %1 de vida." },
+    { "^You gained (%d+) experience points?%.$", "Ganas %1 de experiencia." },
+    { "^Loot of (.-): nothing$", "Botín de %1: nada" },
+    { "^Loot of (.-): (.*)$", "Botín de %1: %2" },
+    { "^You see yourself%.(.*)$", "Te ves a ti mismo.%1" },
+    { "^You see (.*)$", "Ves %1" },
+}
+
+function traducirServidor(text)
+    if type(text) ~= 'string' then
+        return text
+    end
+    for _, par in ipairs(TRADUCCIONES) do
+        local nuevo, n = text:gsub(par[1], par[2])
+        if n > 0 then
+            return nuevo
+        end
+    end
+    return text
+end
+
 function displayMessage(mode, text)
+    text = traducirServidor(text)
 
     if not g_game.isOnline() then
         return
