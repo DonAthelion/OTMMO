@@ -47,6 +47,12 @@ Formato: qué se decidió, por qué, y qué lo haría cambiar.
 - En WASM, `emscripten_fetch` asíncrono nunca entregaba la respuesta (el hilo del juego no vuelve al bucle de eventos del navegador). Se cambió `Http::post` (`src/framework/net/protocolhttp.cpp`) al mismo patrón que `httplogin.cpp`. `Http::get` y `Http::download` tienen el mismo problema; no se tocaron porque hoy no se usan en la web.
 - Arranque: `onRuntimeInitialized` se ignora (no está en `INCOMING_MODULE_JS_API`); el juego arranca desde `postRun`.
 
+## D-010 · HUD flotante y cambio mínimo en C++ del cliente (20-oct-2026)
+- `data/setup.otml`: `extended-view-ui: true` (modo 2): mapa a pantalla completa, paneles laterales transparentes, chat arrastrable. La barra de habilidades va centrada abajo y el chat flota abajo a la izquierda (`layoutFloatingHud` en `gameinterface.lua`).
+- El chat se desvanece al 25 % tras 6 s sin uso (sondeo cada 400 ms; se despierta con el ratón, con texto escrito o con un mensaje nuevo).
+- **Cambio en C++ justificado** (`src/framework/ui/uiwidget.cpp`): la opacidad de un widget hijo se aplicaba al *pool* actual en todas las pasadas de dibujo; en la pasada del mapa ese pool es el del mapa, que se prepara en paralelo, y cualquier panel semitransparente dejaba el mapa negro u oscuro. Ahora solo se aplica en la pasada `FOREGROUND`.
+- 19 módulos de Tibia fuera de `game_interface/interface.otmod` (Store, Cyclopedia, Prey, Forja, Rueda, Market, Unjustified Points…); se conservan `game_ruleviolation` y `game_bugreport` porque el menú contextual los llama sin protección.
+
 ## Deuda conocida
 
 - **D-SEC-1 · Contraseñas en SHA1 sin sal.** login-server 1.1.4 solo compara `SHA1(password)` (`src/database/account.go:47-53`). Canary ya soporta Argon2 (`passwordType`). Arreglo: parchear login-server para Argon2 (es AGPL-3.0: si lo modificamos y lo servimos, hay que publicar el código). Bloquea abrir el servidor al público.
