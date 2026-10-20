@@ -375,7 +375,8 @@ function onExecuteAction(button, isPress)
     if action == UseTypes["chatText"] and button.cache.sendAutomatic then
         if button.cache.isSpell then
             spellGroupPressed[tostring(button.cache.primaryGroup)] = true
-            g_game.talk(button.cache.param)
+            -- OT-MMO: con un aliado elegido en el marco del grupo, la curación va a él (game_grupo).
+            g_game.talk(modules.game_grupo and modules.game_grupo.conAliado(button.cache.param) or button.cache.param)
         else
             modules.game_console.sendMessage(button.cache.param)
         end

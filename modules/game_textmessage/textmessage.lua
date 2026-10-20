@@ -269,12 +269,23 @@ local TRADUCCIONES = {
     { "^Loot of (.-): nothing$", "Botín de %1: nada" },
     { "^Loot of (.-): (.*)$", "Botín de %1: %2" },
     { "^You see yourself%.(.*)$", "Te ves a ti mismo.%1" },
+    { "^This object is too heavy for you to carry%.$", "Pesa demasiado para que lo cargues." },
+    { "^You cannot carry more%..*$", "No puedes cargar más." },
     { "^You see (.*)$", "Ves %1" },
+}
+
+-- Trozos que aparecen dentro de otros mensajes (p. ej. el peso al mirar un objeto): se cambian todos.
+local TROZOS = {
+    { "It weighs (.-) oz%.", "Pesa %1 oz." },
+    { "They weigh (.-) oz%.", "Pesan %1 oz." },
 }
 
 function traducirServidor(text)
     if type(text) ~= 'string' then
         return text
+    end
+    for _, par in ipairs(TROZOS) do
+        text = text:gsub(par[1], par[2])
     end
     for _, par in ipairs(TRADUCCIONES) do
         local nuevo, n = text:gsub(par[1], par[2])

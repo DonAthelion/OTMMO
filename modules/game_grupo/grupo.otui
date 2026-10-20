@@ -5,7 +5,10 @@ MarcoMiembro < Panel
   background-color: #0e0d0bcc
   border-width: 1
   border-color: #302c24
-  phantom: true
+  phantom: false
+  !tooltip: tr('Clic: elegir a quién curar. Otro clic: quitar.')
+  $hover:
+    background-color: #1a1813cc
 
   Label
     id: name

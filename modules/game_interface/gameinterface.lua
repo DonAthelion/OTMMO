@@ -2065,7 +2065,7 @@ end
 
 -- OT-MMO: el chat se desvanece cuando no se usa (como en WoW). Se enciende con el ratÃ³n encima,
 -- con texto escrito en la caja o al llegar un mensaje; tras CHAT_IDLE_MS sin uso baja a CHAT_IDLE_OPACITY.
-local CHAT_IDLE_OPACITY = 0.25
+local CHAT_IDLE_OPACITY = 0 -- invisible del todo; el ratón encima o un mensaje lo vuelven a mostrar
 local CHAT_IDLE_MS = 6000
 local chatLastActive = 0
 local chatCheckEvent, chatAnimEvent = nil, nil
@@ -2093,7 +2093,7 @@ end
 
 local function chatInUse()
     local edit = modules.game_console.consoleTextEdit
-    return gameBottomPanel:containsPoint(g_window.getMousePosition()) or (edit and edit:getText() ~= '')
+    return gameBottomPanel:containsPoint(g_window.getMousePosition()) or (edit and (edit:getText() ~= '' or edit:isVisible()))
 end
 
 function startChatFade()
