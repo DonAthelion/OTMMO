@@ -1,6 +1,7 @@
 -- Avisos (BossWarningManager): advertencias de habilidades peligrosas y temporizadores de jefe.
 -- El servidor manda; el cliente (modules/game_avisos) solo pinta. Opcode extendido 106:
---   «A|id|tipo|habilidad|msRestantes»  aviso principal (¡ESCÓNDETE!, ¡DEFIÉNDETE!...) con cuenta atrás
+--   «A|id|tipo|habilidad|msRestantes[|icono]»  aviso principal (¡ESCÓNDETE!, ¡DEFIÉNDETE!...) con cuenta atrás
+--                                      icono: clave del dibujo de la habilidad (arte/iconos-jefe), opcional
 --   «T|id|habilidad|msRestantes»       barra de «próximas habilidades» (el cliente las ordena por tiempo)
 --   «S|id|texto|msRestantes»           alerta secundaria: una línea pequeña para quien no es el afectado
 --                                      (p. ej. «Mazazo del Monarca sobre Prueba Uno»)
@@ -39,7 +40,7 @@ end
 local function mensaje(id, a)
 	local resta = math.max(0, a.fin - ahora())
 	if a.clase == "A" then
-		return ("A|%d|%s|%s|%d"):format(id, a.tipo, cp(a.habilidad), resta)
+		return ("A|%d|%s|%s|%d%s"):format(id, a.tipo, cp(a.habilidad), resta, a.icono and ("|" .. a.icono) or "")
 	elseif a.clase == "S" then
 		return ("S|%d|%s|%d"):format(id, cp(a.habilidad), resta)
 	elseif a.clase == "Z" then
@@ -48,7 +49,8 @@ local function mensaje(id, a)
 		end
 		return ("Z|%d|%s|%d|%d|%s"):format(id, a.tipo, resta, a.z, a.casillas)
 	end
-	return ("T|%d|%s|%d%s"):format(id, cp(a.habilidad), resta, a.tipo and ("|" .. a.tipo) or "")
+	local extra = (a.tipo or a.icono) and ("|" .. (a.tipo or "") .. (a.icono and ("|" .. a.icono) or "")) or ""
+	return ("T|%d|%s|%d%s"):format(id, cp(a.habilidad), resta, extra)
 end
 
 local function enviar(guids, texto)
@@ -77,7 +79,7 @@ local function registrar(clase, def)
 		guids[p:getGuid()] = true
 	end
 	local a = { clase = clase, tipo = def.tipo, habilidad = def.habilidad, fin = ahora() + def.ms, encuentro = def.encuentro, guids = guids,
-		sigue = def.sigue, radio = def.radio, z = def.z, casillas = def.casillas }
+		sigue = def.sigue, radio = def.radio, z = def.z, casillas = def.casillas, icono = def.icono }
 	activos[siguienteId] = a
 	enviar(guids, mensaje(siguienteId, a))
 	return siguienteId

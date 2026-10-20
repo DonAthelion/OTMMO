@@ -107,7 +107,7 @@ end
 -- mientras canaliza, fin() resuelve. Los valores son de prueba y configurables aquí mismo.
 local HABILIDADES = {
 	{
-		nombre = "Grito Sepulcral", tipo = "ESCONDETE", canaliza = 4000, danio = { 25, 35 },
+		nombre = "Grito Sepulcral", tipo = "ESCONDETE", icono = "grito", canaliza = 4000, danio = { 25, 35 },
 		inicio = function(h, j, jugadores, c)
 			-- En el suelo: rojo lo expuesto, verde lo tapado. Calculado con la misma LineaVision que el golpe.
 			local origen = j:getPosition()
@@ -120,7 +120,7 @@ local HABILIDADES = {
 				end
 			end
 			c.avisos = {
-				Avisos.anunciar({ encuentro = ENCUENTRO, tipo = "ESCONDETE", habilidad = h.nombre, ms = h.canaliza, jugadores = jugadores }),
+				Avisos.anunciar({ encuentro = ENCUENTRO, tipo = "ESCONDETE", habilidad = h.nombre, icono = h.icono, ms = h.canaliza, jugadores = jugadores }),
 				Avisos.zona({ encuentro = ENCUENTRO, tipo = "PELIGRO", ms = h.canaliza, casillas = peligro, jugadores = jugadores }),
 				Avisos.zona({ encuentro = ENCUENTRO, tipo = "SEGURO", ms = h.canaliza, casillas = seguras, jugadores = jugadores }),
 			}
@@ -144,7 +144,7 @@ local HABILIDADES = {
 		end,
 	},
 	{
-		nombre = "Mazazo del Monarca", tipo = "DEFIENDETE", canaliza = 3000, danio = { 45, 55 }, defensas = { "muro" },
+		nombre = "Mazazo del Monarca", tipo = "DEFIENDETE", icono = "mazazo", canaliza = 3000, danio = { 45, 55 }, defensas = { "muro" },
 		inicio = function(h, j, jugadores, c)
 			local obj = objetivoMazazo(j, jugadores)
 			c.objetivo = obj:getId()
@@ -155,7 +155,7 @@ local HABILIDADES = {
 				end
 			end
 			c.avisos = {
-				Avisos.anunciar({ encuentro = ENCUENTRO, tipo = "DEFIENDETE", habilidad = h.nombre, ms = h.canaliza, jugadores = { obj } }),
+				Avisos.anunciar({ encuentro = ENCUENTRO, tipo = "DEFIENDETE", habilidad = h.nombre, icono = h.icono, ms = h.canaliza, jugadores = { obj } }),
 				Avisos.secundario({ encuentro = ENCUENTRO, texto = h.nombre .. " sobre " .. obj:getName(), ms = h.canaliza, jugadores = otros }),
 				Avisos.zona({ encuentro = ENCUENTRO, tipo = "DEFIENDETE", ms = h.canaliza, sigue = obj, radio = 1, jugadores = jugadores }),
 			}
@@ -177,7 +177,7 @@ local HABILIDADES = {
 		end,
 	},
 	{
-		nombre = "Maldición", tipo = "INTERRUMPE", canaliza = 3000, danio = { 20, 25 },
+		nombre = "Maldición", tipo = "INTERRUMPE", icono = "maldicion", canaliza = 3000, danio = { 20, 25 },
 		inicio = function(h, j, jugadores, c)
 			local cortan, otros = {}, {}
 			for _, p in ipairs(jugadores) do
@@ -192,7 +192,7 @@ local HABILIDADES = {
 				cortan, otros = jugadores, {}
 			end
 			c.avisos = {
-				Avisos.anunciar({ encuentro = ENCUENTRO, tipo = "INTERRUMPE", habilidad = h.nombre, ms = h.canaliza, jugadores = cortan }),
+				Avisos.anunciar({ encuentro = ENCUENTRO, tipo = "INTERRUMPE", habilidad = h.nombre, icono = h.icono, ms = h.canaliza, jugadores = cortan }),
 				Avisos.secundario({ encuentro = ENCUENTRO, texto = h.nombre .. ": prepara curación", ms = h.canaliza, jugadores = otros }),
 				-- alcanza a toda la sala: el suelo entero se tiñe de morado
 				Avisos.zona({ encuentro = ENCUENTRO, tipo = "INTERRUMPE", ms = h.canaliza, casillas = casillasSala(), jugadores = jugadores }),
@@ -231,7 +231,7 @@ local function programar(jugadores)
 	estado.siguiente = h % #HABILIDADES + 1
 	estado.cola[#estado.cola + 1] = {
 		h = h, en = en,
-		barra = Avisos.temporizador({ encuentro = ENCUENTRO, habilidad = HABILIDADES[h].nombre, tipo = HABILIDADES[h].tipo, ms = en - ahora(), jugadores = jugadores }),
+		barra = Avisos.temporizador({ encuentro = ENCUENTRO, habilidad = HABILIDADES[h].nombre, tipo = HABILIDADES[h].tipo, icono = HABILIDADES[h].icono, ms = en - ahora(), jugadores = jugadores }),
 	}
 end
 
