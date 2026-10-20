@@ -1,7 +1,8 @@
 SpelllistSettings = {
     ['Default'] = {
-        iconFile = '/images/game/spells/spell-icons-32x32',
-        iconsForGameCooldown = '/images/game/spells/spell-icons-20x20',
+        -- OT-MMO: iconos propios (arte/iconos-habilidades/build.py); el orden de la tira = clientId
+        iconFile = '/images/game/spells/otmmo-32x32',
+        iconsForGameCooldown = '/images/game/spells/otmmo-20x20',
         iconSize = {
             width = 32,
             height = 32
@@ -245,18 +246,18 @@ SpellInfo = {
 }
 
 -- OT-MMO: solo las habilidades de nuestras clases (server/scripts/clases/*.lua). Reemplaza la lista de Tibia.
--- id = id del hechizo en el servidor (cooldowns); clientId = icono de Tibia que se reutiliza.
+-- id = id del hechizo en el servidor (cooldowns); clientId = posición en la tira de iconos propios.
 -- vocations: ids promovidos que usa translateVocation (Guardian=Knight 4->8, Druida 2->6, Hechicero 1->5).
 SpellInfo.Default = {
-    ['Golpe Aturdidor'] = { id = 61, name = 'Golpe Aturdidor', words = 'golpe aturdidor', type = 'Instant', level = 1, mana = 15, soul = 0, maglevel = 0, icon = '', clientId = 22, group = { [1] = 1000 }, needTarget = true, parameter = false, range = 1, exhaustion = 8000, premium = false, vocations = {4, 8}, special = false, source = 0 },
-    ['Provocación'] = { id = 93, name = 'Provocación', words = 'provocar', type = 'Instant', level = 1, mana = 10, soul = 0, maglevel = 0, icon = '', clientId = 96, group = { [3] = 1000 }, needTarget = false, parameter = false, range = -1, exhaustion = 8000, premium = false, vocations = {4, 8}, special = false, source = 0 },
-    ['Muro de Escudos'] = { id = 132, name = 'Muro de Escudos', words = 'muro de escudos', type = 'Instant', level = 1, mana = 20, soul = 0, maglevel = 0, icon = '', clientId = 121, group = { [3] = 1000 }, needTarget = false, parameter = false, range = -1, exhaustion = 20000, premium = false, vocations = {4, 8}, special = false, source = 0 },
-    ['Curación Directa'] = { id = 84, name = 'Curación Directa', words = 'curar', type = 'Instant', level = 1, mana = 15, soul = 0, maglevel = 0, icon = '', clientId = 7, group = { [2] = 1000 }, needTarget = true, parameter = true, range = 4, exhaustion = 2000, premium = false, vocations = {2, 6}, special = false, source = 0 },
-    ['Regeneración'] = { id = 160, name = 'Regeneración', words = 'regenerar', type = 'Instant', level = 1, mana = 25, soul = 0, maglevel = 0, icon = '', clientId = 8, group = { [2] = 1000 }, needTarget = false, parameter = false, range = -1, exhaustion = 10000, premium = false, vocations = {2, 6}, special = false, source = 0 },
-    ['Raíces'] = { id = 113, name = 'Raíces', words = 'raices', type = 'Instant', level = 1, mana = 15, soul = 0, maglevel = 0, icon = '', clientId = 34, group = { [3] = 1000 }, needTarget = true, parameter = false, range = 4, exhaustion = 12000, premium = false, vocations = {2, 6}, special = false, source = 0 },
-    ['Proyectil Arcano'] = { id = 88, name = 'Proyectil Arcano', words = 'proyectil arcano', type = 'Instant', level = 1, mana = 10, soul = 0, maglevel = 0, icon = '', clientId = 28, group = { [1] = 1000 }, needTarget = true, parameter = false, range = 4, exhaustion = 2000, premium = false, vocations = {1, 5}, special = false, source = 0 },
-    ['Nova de Hielo'] = { id = 118, name = 'Nova de Hielo', words = 'nova de hielo', type = 'Instant', level = 1, mana = 30, soul = 0, maglevel = 0, icon = '', clientId = 49, group = { [1] = 1000 }, needTarget = false, parameter = false, range = -1, exhaustion = 10000, premium = false, vocations = {1, 5}, special = false, source = 0 },
-    ['Escudo Arcano'] = { id = 44, name = 'Escudo Arcano', words = 'escudo arcano', type = 'Instant', level = 1, mana = 25, soul = 0, maglevel = 0, icon = '', clientId = 123, group = { [3] = 1000 }, needTarget = false, parameter = false, range = -1, exhaustion = 30000, premium = false, vocations = {1, 5}, special = false, source = 0 },
+    ['Golpe Aturdidor'] = { id = 61, name = 'Golpe Aturdidor', words = 'golpe aturdidor', type = 'Instant', level = 1, mana = 15, soul = 0, maglevel = 0, icon = '', clientId = 0, group = { [1] = 1000 }, needTarget = true, parameter = false, range = 1, exhaustion = 8000, premium = false, vocations = {4, 8}, special = false, source = 0 },
+    ['Provocación'] = { id = 93, name = 'Provocación', words = 'provocar', type = 'Instant', level = 1, mana = 10, soul = 0, maglevel = 0, icon = '', clientId = 1, group = { [3] = 1000 }, needTarget = false, parameter = false, range = -1, exhaustion = 8000, premium = false, vocations = {4, 8}, special = false, source = 0 },
+    ['Muro de Escudos'] = { id = 132, name = 'Muro de Escudos', words = 'muro de escudos', type = 'Instant', level = 1, mana = 20, soul = 0, maglevel = 0, icon = '', clientId = 2, group = { [3] = 1000 }, needTarget = false, parameter = false, range = -1, exhaustion = 20000, premium = false, vocations = {4, 8}, special = false, source = 0 },
+    ['Curación Directa'] = { id = 84, name = 'Curación Directa', words = 'curar', type = 'Instant', level = 1, mana = 15, soul = 0, maglevel = 0, icon = '', clientId = 3, group = { [2] = 1000 }, needTarget = true, parameter = true, range = 4, exhaustion = 2000, premium = false, vocations = {2, 6}, special = false, source = 0 },
+    ['Regeneración'] = { id = 160, name = 'Regeneración', words = 'regenerar', type = 'Instant', level = 1, mana = 25, soul = 0, maglevel = 0, icon = '', clientId = 4, group = { [2] = 1000 }, needTarget = false, parameter = false, range = -1, exhaustion = 10000, premium = false, vocations = {2, 6}, special = false, source = 0 },
+    ['Raíces'] = { id = 113, name = 'Raíces', words = 'raices', type = 'Instant', level = 1, mana = 15, soul = 0, maglevel = 0, icon = '', clientId = 5, group = { [3] = 1000 }, needTarget = true, parameter = false, range = 4, exhaustion = 12000, premium = false, vocations = {2, 6}, special = false, source = 0 },
+    ['Proyectil Arcano'] = { id = 88, name = 'Proyectil Arcano', words = 'proyectil arcano', type = 'Instant', level = 1, mana = 10, soul = 0, maglevel = 0, icon = '', clientId = 6, group = { [1] = 1000 }, needTarget = true, parameter = false, range = 4, exhaustion = 2000, premium = false, vocations = {1, 5}, special = false, source = 0 },
+    ['Nova de Hielo'] = { id = 118, name = 'Nova de Hielo', words = 'nova de hielo', type = 'Instant', level = 1, mana = 30, soul = 0, maglevel = 0, icon = '', clientId = 7, group = { [1] = 1000 }, needTarget = false, parameter = false, range = -1, exhaustion = 10000, premium = false, vocations = {1, 5}, special = false, source = 0 },
+    ['Escudo Arcano'] = { id = 44, name = 'Escudo Arcano', words = 'escudo arcano', type = 'Instant', level = 1, mana = 25, soul = 0, maglevel = 0, icon = '', clientId = 8, group = { [3] = 1000 }, needTarget = false, parameter = false, range = -1, exhaustion = 30000, premium = false, vocations = {1, 5}, special = false, source = 0 },
 }
 
 VocationNames = {
