@@ -189,6 +189,29 @@ Zonas PvP en Canary 3.6.1 (comprobado en el código y en el Canary aislado): el 
 La arena no lleva PZ; el resto de la ciudad conserva sus PZ (plaza, templo, depot, mercado, taberna, salas de
 preparación) y las calles quedan como antes (sin bandera).
 
+## El Último Faro (`construir_faro.mts`)
+
+Torre de 4 alturas en un islote de rocas al suroeste del puerto, unida al paseo marítimo por un espigón de losas
+(x 1375-1376, y 1477-1480). No es casa (sin house tiles); zona protegida y zona 15 «Ultimo Faro» en todos sus pisos,
+la base y el espigón.
+
+| Qué | Coordenadas |
+|---|---|
+| Centro de la torre | 1376,1486 (planta octogonal 7×7 sin esquinas: x 1373-1379, y 1483-1489) |
+| Puerta (cerrada normal, pública) | 1376,1483,7 (lado norte, frente al espigón) |
+| Base de rocas | anillo de `rocky ground` hasta 5 casillas del centro, con 2 rocas 2×2 (1783-1786) y piedras; oleaje = borde automático del mar |
+| z7 | entrada y almacén (barriles de lluvia 8550, cajas 8771/116), lámpara 2908 |
+| Escalera 1 | sube en 1377,1487,7 (1958) → 1377,1486,6; baja en 1377,1487,6 (413) → 1377,1488,7 |
+| z6 | cuarto del farero: cama 2487+2488 (1378,1485-1486), mesa y silla, lámpara, 3 ventanas |
+| Escalera 2 | sube en 1375,1487,6 → 1375,1486,5; baja en 1375,1487,5 → 1375,1488,6 |
+| z5 | almacén de aceite (4 barriles 8550, caja), lámpara, 3 ventanas |
+| Escalera 3 | sube en 1374,1486,5 → 1374,1485,4; baja en 1374,1486,4 → 1374,1487,5 |
+| z4 | linterna y balcón: barandilla baja (`low stone-wooden wall`) en el borde; en el centro hoguera **31150** «blazing bonfire» (luz 9, color 206), 4 braseros **2110** «coal basin» (luz 8, color 207) en cruz y 4 cuencos **31283** «fire bowl» (luz 12, color 199) en las diagonales |
+
+Luz (de `appearances.dat`, flag `light`: brillo/color): 31283 es el objeto inamovible con más brillo que no es de
+quest raro (12); no es campo de fuego (sin `type` ni daño en items.xml) y se puede pisar. 31150 y 2110 bloquean el
+paso. Recorrido comprobado desde la plaza hasta las 12 casillas del balcón y junto a la linterna.
+
 ## NPC y objetos de script (posiciones para cuando se active Vigilia)
 
 Casillas libres y transitables; los scripts los crean. También en `maps/vigilia/construccion.json` → `npc`.

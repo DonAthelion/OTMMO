@@ -14,6 +14,7 @@
 	<zone name="Coliseo - preparacion norte" zoneid="12" />
 	<zone name="Coliseo - preparacion sur" zoneid="13" />
 	<zone name="Paseo maritimo" zoneid="14" />
+	<zone name="Ultimo Faro" zoneid="15" />
 	<zone name="Plaza del Norte" zoneid="20" />
 	<zone name="Plaza de la Fuente" zoneid="21" />
 	<zone name="Plaza del Sur" zoneid="22" />

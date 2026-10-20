@@ -58,6 +58,7 @@ tools/map-editor/
 │   ├── construir_vigilia.mts  E3-E4: edificios, casas y bahía SOBRE el mapa existente (con BFS de accesibilidad)
 │   ├── completar_vigilia.mts  E5: coliseo PvP, parque, plazas, paseo, tienda, NPC (igual, sobre el mapa E3)
 │   ├── decorar_vigilia.mts    redecoración según la guía de mapping (sobre el mapa E5)
+│   ├── construir_faro.mts     el Último Faro (torre z7-z4) sobre el mapa decorado
 │   ├── medir_deco.py          cifras de decoración y «prueba del vacío»
 │   ├── combinar_mundo.py      mapa combinado para el servidor (maps/staging/)
 │   ├── capturas_vigilia.cjs, vigilia_edicion.cjs   capturas y edición de prueba (puppeteer)

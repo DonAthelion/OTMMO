@@ -1,5 +1,18 @@
 # Vigilia — progreso
 
+## El Último Faro (21-oct-2026)
+
+`tools/map-editor/scripts/construir_faro.mts` sobre el mapa decorado (marca `[FARO]`, respaldo `*-FARO-*`), y
+`maps/staging/` regenerado con `combinar_mundo.py`. Torre de 4 alturas (z7-z4) en un islote de rocas al suroeste del
+puerto, espigón desde el paseo marítimo, 3 escaleras reales, almacén, cuarto del farero, almacén de aceite y
+linterna con balcón (coordenadas y luces en `VIGILIA_CITY_DESIGN.md`).
+
+Comprobado: recorrido desde la plaza hasta la puerta, las 3 escaleras (subida, llegada y vuelta) y las 12 casillas
+del balcón; `validar_otbm.py` 0 errores (Vigilia y combinado); `probar-en-canary.sh maps/staging/otmmo.otbm` OK —
+316/316 casillas de muestra (incluidas 13 del faro en los 4 pisos), **8/8 cambios de piso** con destino transitable
+según las reglas de Canary (2 de la taberna + 6 del faro), 52 casas con puerta. Capturas `vigilia-faro-*.png`
+(el editor solo dibuja el piso elegido; el cliente dibuja los pisos de arriba desde fuera).
+
 ## Redecoración según la guía de mapping (21-oct-2026)
 
 Guía: vault `OT-MMO/mapas/guia-mapping-tibia.md` («Aplicar a Vigilia»). Script

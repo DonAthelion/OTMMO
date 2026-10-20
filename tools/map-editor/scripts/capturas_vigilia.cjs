@@ -11,7 +11,7 @@ const LISTA = process.env.CAPTURAS || 'e3-templo:1400,1377,7;e3-mercado:1381,141
       const [nombre, coords] = item.split(':'); const [x, y, z] = coords.split(',').map(Number)
       await p.keyboard.down('Control'); await p.keyboard.press('g'); await p.keyboard.up('Control'); await sleep(600)
       for (const [i, v] of [[0, x], [1, y], [2, z]]) { const el = (await p.$$('input[type=number]'))[i]; await el.click({ clickCount: 3 }); await p.keyboard.type(String(v)); await sleep(150) }
-      await p.keyboard.press('Enter'); await sleep(3500)
+      await p.keyboard.press('Enter'); await sleep(+(process.env.ESPERA || 3500))
       await p.screenshot({ path: OUT + `vigilia-${nombre}.png` }); log('captura', nombre)
     }
   } finally {
