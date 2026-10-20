@@ -19,6 +19,7 @@ local CFG = {
 	AID_SALIDA = 45002,
 	ITEM_PORTAL = 1949, -- «magic forcefield»
 	ITEM_COLUMNA = 2152, -- «stone pillar»; la cobertura la da el actionid LineaVision.AID_COBERTURA
+	ITEM_BARRERA = 25798, -- «energy barrier»: sella la sala del trono durante el combate (no caduca, da luz)
 	ITEM_LUZ = 171, -- «coal basin»: luz 8 anaranjada (bajo tierra no hay otra luz que la del jugador)
 	RADIO_GRUPO = 5, -- los del grupo a esta distancia del portal entran con el líder
 	MAX_GRUPO = 4,
@@ -43,7 +44,8 @@ local P = { -- puntos relativos
 	rey = { 66, 11 },
 	salida = { 69, 11 },
 	siervos = { { 60, 6 }, { 60, 16 }, { 70, 6 }, { 70, 16 } },
-	columnas = { { 62, 7 }, { 62, 15 }, { 58, 11 } }, -- cobertura del Grito Sepulcral (LineaVision)
+	columnas = { { 62, 7 }, { 62, 15 }, { 58, 11 } },
+	sello = { { 54, 10 }, { 54, 11 }, { 54, 12 } }, -- final del pasillo que entra al trono -- cobertura del Grito Sepulcral (LineaVision)
 	luces = {
 		{ 1, 9 }, { 5, 13 },
 		{ 11, 5 }, { 23, 5 }, { 11, 17 }, { 23, 17 },
@@ -208,6 +210,68 @@ local function linea(criatura, objetivo, largo)
 		lista[#lista + 1] = p
 	end
 	return lista
+end
+
+-- Cinemáticas y objetivos (estilo FFXIV) ---------------------------------------------------------------
+-- Solo presentación (combate/cine.lua). El encuentro no espera a las escenas para nada.
+
+local REY_LOOK = 300
+
+local function objetivos(inst)
+	Cine.objetivos(miembrosEnLinea(inst), "La Cripta del Rey Hueco", {
+		{ "Derrota a la Guardia de Huesos", inst.hecho.guardia },
+		{ "Supera el Osario", inst.hecho.osario },
+		{ "Derrota al Rey Hueco", inst.hecho.rey },
+	})
+end
+
+local function revisarObjetivos(inst)
+	local cambio = false
+	if not inst.hecho.guardia and not Creature(inst.capitanId or 0) then
+		inst.hecho.guardia, cambio = true, true
+	end
+	if not inst.hecho.osario and not Creature(inst.campeonId or 0) then
+		inst.hecho.osario, cambio = true, true
+	end
+	if cambio then
+		objetivos(inst)
+		Cine.dialogo(miembrosEnLinea(inst), "Rey Hueco", REY_LOOK,
+			inst.hecho.osario and "Mi campeón ha caído… Vengan, entonces. El trono los espera." or "Mis guardias eran polvo. Ustedes también lo serán.", 4000)
+	end
+end
+
+local function sellar(inst, si)
+	for _, rel in ipairs(P.sello) do
+		local p = pos(inst.copia, rel)
+		local t = Tile(p)
+		local b = t and t:getItemById(CFG.ITEM_BARRERA)
+		if si and t and not b then
+			Game.createItem(CFG.ITEM_BARRERA, 1, p)
+			p:sendMagicEffect(CONST_ME_ENERGYAREA)
+		elseif not si and b then
+			b:remove()
+			p:sendMagicEffect(CONST_ME_POFF)
+		end
+	end
+end
+
+-- Presentación del jefe la primera vez que alguien pisa el trono: franjas, la cámara va al rey, su nombre
+-- y su frase; luego vuelve todo. Dura unos 5 s.
+local function presentarRey(inst)
+	local rey = Creature(inst.reyId or 0)
+	if inst.presentado or not rey then
+		return
+	end
+	inst.presentado = true
+	local j = miembrosEnLinea(inst)
+	Cine.escena(j, {
+		{ en = 0, franjas = true },
+		{ en = 100, camara = rey:getPosition(), ms = 900 },
+		{ en = 900, titulo = { "Rey Hueco", "Señor de la Cripta", 3200 } },
+		{ en = 1400, dialogo = { "Rey Hueco", REY_LOOK, "¿Quién osa despertar al rey bajo la tierra? Arrodíllense… o únanse a mis huesos.", 3800 } },
+		{ en = 5000, camara = false },
+		{ en = 5200, franjas = false },
+	})
 end
 
 -- Encuentro 2: el Campeón Caído carga en línea cada 12 s (aviso de 2 s) -----------------------------
@@ -589,6 +653,8 @@ ESTADOS.FASE_1 = fase("FASE_1", "TRANSICION_2", REY.FASE_2)
 local entrarFase1 = ESTADOS.FASE_1.entrar
 ESTADOS.FASE_1.entrar = function(inst, rey)
 	rey:say("Arrodillense ante su rey.", TALKTYPE_MONSTER_YELL)
+	sellar(inst, true)
+	Avisos.secundario({ encuentro = encuentro(inst), texto = "La entrada del trono se ha sellado.", ms = 3000, jugadores = miembrosEnLinea(inst) })
 	entrarFase1(inst, rey)
 end
 
@@ -600,6 +666,7 @@ ESTADOS.TRANSICION_2 = {
 		rey:say("Mis muertos responden a su rey!", TALKTYPE_MONSTER_YELL)
 		rey:teleportTo(pos(inst.copia, P.rey), true)
 		anunciarFase(inst, "Fase 2: el Rey Hueco llama a los muertos. Busquen las columnas.")
+		Cine.dialogo(miembrosEnLinea(inst), "Rey Hueco", REY_LOOK, "¡Levántense, mis muertos! Que su rey no luche solo.", 3500)
 	end,
 	tick = function(inst)
 		if ahora() >= inst.finTransicion then
@@ -617,6 +684,7 @@ ESTADOS.TRANSICION_3 = {
 		inst.finTransicion = ahora() + REY.TRANSICION
 		rey:say("La tumba los reclama!", TALKTYPE_MONSTER_YELL)
 		anunciarFase(inst, "Fase 3: Furia del Rey Hueco. ¡Muévanse y sepárense!")
+		Cine.dialogo(miembrosEnLinea(inst), "Rey Hueco", REY_LOOK, "¡Basta! La tumba los reclama a todos.", 3500)
 		for _, s in ipairs(siervosVivos(inst)) do -- los siervos que quedan revientan
 			local o = s:getPosition()
 			local area = {}
@@ -658,7 +726,9 @@ local function reiniciarRey(inst, rey)
 	cortar(inst, rey)
 	limpiarMarcas(inst)
 	Avisos.limpiarEncuentro(encuentro(inst))
+	sellar(inst, false)
 	inst.siervos, inst.ronda = {}, 0
+	inst.presentado = false -- al volver tras un wipe, el rey se presenta otra vez
 	rey:addHealth(rey:getMaxHealth() - rey:getHealth())
 	rey:teleportTo(pos(inst.copia, P.rey), true)
 	cambiarEstado(inst, rey, "ESPERA")
@@ -787,6 +857,14 @@ function reyMuerte.onDeath(creature)
 	cortar(inst, creature)
 	limpiarMarcas(inst)
 	Avisos.limpiarEncuentro(encuentro(inst))
+	sellar(inst, false)
+	inst.hecho.rey = true
+	objetivos(inst)
+	local j = miembrosEnLinea(inst)
+	Cine.dialogo(j, "Rey Hueco", REY_LOOK, "Mi corona… vuelve… al polvo…", 3000)
+	Cine.escena(j, { { en = 2500, franjas = true }, { en = 2700, hacer = function()
+		Cine.victoria(j, "MISIÓN CUMPLIDA", 5500)
+	end }, { en = 6500, franjas = false } })
 	for _, s in ipairs(siervosVivos(inst)) do
 		s:remove()
 	end
@@ -808,7 +886,8 @@ local function poblar(inst)
 	for _, punto in ipairs(P.esqueletos) do
 		Game.createMonster("Esqueleto Errante", pos(c, punto), false, true)
 	end
-	Game.createMonster("Capitan Osario", pos(c, P.capitan), false, true)
+	local capitan = Game.createMonster("Capitan Osario", pos(c, P.capitan), false, true)
+	inst.capitanId = capitan and capitan:getId()
 	local campeon = Game.createMonster("Campeon Caido", pos(c, P.campeon), false, true)
 	inst.campeonId = campeon and campeon:getId()
 	local rey = Game.createMonster("Rey Hueco", pos(c, P.rey), false, true)
@@ -851,6 +930,7 @@ local function cerrar(copia, motivo)
 	end
 	if inst then
 		Avisos.limpiarEncuentro(encuentro(inst))
+		sellar(inst, false)
 	end
 	instancias[copia] = nil
 end
@@ -859,6 +939,7 @@ local function abrir(copia, lider)
 	local inst = {
 		id = siguienteId, copia = copia, lider = lider:getGuid(), miembros = {}, participantes = {},
 		inicio = ahora(), estado = "ESPERA", marcas = {}, siervos = {}, ronda = 0, turno = 0, proximo = 0,
+		hecho = { guardia = false, osario = false, rey = false },
 	}
 	siguienteId = siguienteId + 1
 	cerrar(copia) -- por si quedó algo de una instancia anterior
@@ -880,6 +961,14 @@ local function meter(inst, player)
 	inst.miembros[player:getGuid()] = player:getName()
 	player:teleportTo(pos(inst.copia, P.entrada))
 	player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+	local yo = player:getId()
+	addEvent(function() -- tras la carga del mapa nuevo
+		local p = Player(yo)
+		if p then
+			Cine.escena({ p }, { { en = 0, franjas = true }, { en = 300, titulo = { "La Cripta del Rey Hueco", "Mazmorra · de 1 a 4 aventureros", 4200 } }, { en = 4600, franjas = false } })
+			objetivos(inst)
+		end
+	end, 600)
 	if bloqueado(player:getGuid()) then
 		aviso(player, "Ya recibiste el botin del Rey Hueco hoy: puedes entrar, pero no habra botin para ti.")
 	end
@@ -943,6 +1032,10 @@ local function tickInstancia(copia, inst)
 		inst.vaciaDesde = nil
 	end
 	procesarMarcas(inst)
+	revisarObjetivos(inst)
+	if not inst.presentado and #jugadoresEnTrono(inst) > 0 then
+		presentarRey(inst)
+	end
 	tickCampeon(inst)
 	tickRey(inst)
 end
