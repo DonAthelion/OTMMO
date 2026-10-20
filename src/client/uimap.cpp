@@ -364,6 +364,8 @@ void UIMap::updateVisibleDimension()
         dimensionHeight = static_cast<int>(maxW / std::max(0.1f, ratio) + 0.5f);
         if (dimensionHeight % 2 == 0)
             dimensionHeight += 1;
+        // al menos 9 filas: en pantallas muy anchas mejor estirar algo las casillas que acercar demasiado
+        dimensionHeight = std::max(dimensionHeight, std::min(9, maxH));
     }
     if (dimensionHeight > maxH) {
         dimensionHeight = maxH;
