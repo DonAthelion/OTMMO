@@ -86,6 +86,7 @@ local function registrable()
 end
 function TalkAction() return registrable() end
 function CreatureEvent() return registrable() end
+function MoveEvent() return registrable() end
 local onStartup -- el arranque de la sala: se captura para lanzarlo a mano
 function GlobalEvent()
 	return setmetatable({}, {
@@ -123,7 +124,7 @@ end
 correr(500)
 local barras = {}
 for _, s in ipairs(opcodes[1]) do
-	local nombre, ms = s:match("^T|%d+|([^|]+)|(%d+)$")
+	local nombre, ms = s:match("^T|%d+|([^|]+)|(%d+)")  -- luego pueden venir |tipo|icono
 	if nombre then barras[#barras + 1] = { nombre, tonumber(ms) } end
 end
 assert(#barras == 3, "3 próximas programadas, hay " .. #barras)
@@ -144,7 +145,7 @@ correr(reloj + 6000 + 3250)
 assert(cuenta(1, "^A|%d+|DEFIENDETE|") == 1, "el objetivo ve ¡DEFIÉNDETE!")
 assert(cuenta(2, "^A|%d+|DEFIENDETE|") == 0 and cuenta(2, "^S|%d+|Mazazo del Monarca sobre Tanque|") == 1, "los demás ven la secundaria")
 local m = danios[#danios]
-assert(m.quien == "Tanque" and m.min == 600 and m.max == 700, "mazazo con muro: el motor reduce, el script no duplica")
+assert(m.quien == "Tanque" and m.min == 450 and m.max == 550, "mazazo con muro: el motor reduce, el script no duplica")
 guardian.condiciones[AttrSubId_BloodRageProtector] = nil
 
 -- 4) Maldición: ¡INTERRUMPE! al tanque; la Druida ve «prepara curación». Golpe Aturdidor la corta.

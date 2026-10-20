@@ -3,3 +3,5 @@ server/bin/
 web/dist-*/
 client/assets/
 deploy/.env
+__pycache__/
+arte/*/piezas/
