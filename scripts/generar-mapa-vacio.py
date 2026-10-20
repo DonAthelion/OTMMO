@@ -23,6 +23,24 @@ CIUDAD = (1, "Refugio")  # id 1: los personajes existentes y nuevos usan town_id
 
 PASTO = 4515           # «grass», el suelo más usado en canary.otbm
 MARMOL = 410           # «black marble floor»
+PIEDRA = 416           # «stone floor»
+
+# La Cripta del Rey Hueco (fase 2): N copias bajo tierra, una por instancia. Las salas y su posición
+# relativa deben coincidir con server/scripts/cripta/cripta.lua (Cripta.SALAS / Cripta.origen).
+CRIPTA_COPIAS = 4
+CRIPTA_ORIGEN = (1100, 900, 8)   # esquina de la copia 1; las siguientes van 40 casillas más al sur
+CRIPTA_PASO_Y = 40
+CRIPTA_SALAS = [                 # (x0, y0, x1, y1) relativos a la esquina de la copia
+    (0, 8, 6, 14),               # entrada
+    (7, 10, 10, 12),             # pasillo
+    (11, 5, 23, 17),             # 1. la Guardia de Huesos
+    (24, 10, 27, 12),            # pasillo
+    (28, 8, 50, 14),             # 2. el Osario
+    (51, 10, 54, 12),            # pasillo
+    (55, 3, 71, 19),             # 3. el trono del Rey Hueco
+]
+# ponytail: las salas no tienen paredes; el vacío negro hace de muro (no se puede pisar). Las paredes y
+# la decoración fina se pintan luego con el editor de mapas.
 
 # Constantes de server/canary/src/io/io_definitions.hpp
 NODE_START, NODE_END, ESCAPE = 0xFE, 0xFF, 0xFD
@@ -60,22 +78,41 @@ def casilla(x, y, z):
     return None, 0
 
 
-def generar() -> bytes:
+def casillas_cripta():
+    ox, oy, oz = CRIPTA_ORIGEN
+    vistas = set()
+    for copia in range(CRIPTA_COPIAS):
+        for x0, y0, x1, y1 in CRIPTA_SALAS:
+            for y in range(y0, y1 + 1):
+                for x in range(x0, x1 + 1):
+                    p = (ox + x, oy + copia * CRIPTA_PASO_Y + y, oz)
+                    if p not in vistas:
+                        vistas.add(p)
+                        yield p + (PIEDRA, 0)
+
+
+def todas_las_casillas():
     cx, cy, cz = CENTRO
-    areas = {}
     for y in range(cy - RADIO_ISLA, cy + RADIO_ISLA + 1):
         for x in range(cx - RADIO_ISLA, cx + RADIO_ISLA + 1):
             suelo, flags = casilla(x, y, cz)
-            if suelo is None:
-                continue
-            base = (x & ~0xFF, y & ~0xFF)  # un TILE_AREA cubre 256x256; la casilla guarda el desplazamiento
-            datos = bytes([x - base[0], y - base[1]])
-            if flags:
-                datos += bytes([ATTR_TILE_FLAGS]) + struct.pack("<I", flags)
-            datos += bytes([ATTR_ITEM]) + struct.pack("<H", suelo)
-            areas.setdefault(base, []).append(nodo(OTBM_TILE, datos))
+            if suelo is not None:
+                yield x, y, cz, suelo, flags
+    yield from casillas_cripta()
 
-    nodos_area = [nodo(OTBM_TILE_AREA, struct.pack("<HHB", bx, by, cz), tiles) for (bx, by), tiles in sorted(areas.items())]
+
+def generar() -> bytes:
+    cx, cy, cz = CENTRO
+    areas = {}
+    for x, y, z, suelo, flags in todas_las_casillas():
+        base = (x & ~0xFF, y & ~0xFF, z)  # un TILE_AREA cubre 256x256 de un piso; la casilla guarda el desplazamiento
+        datos = bytes([x - base[0], y - base[1]])
+        if flags:
+            datos += bytes([ATTR_TILE_FLAGS]) + struct.pack("<I", flags)
+        datos += bytes([ATTR_ITEM]) + struct.pack("<H", suelo)
+        areas.setdefault(base, []).append(nodo(OTBM_TILE, datos))
+
+    nodos_area = [nodo(OTBM_TILE_AREA, struct.pack("<HHB", bx, by, bz), tiles) for (bx, by, bz), tiles in sorted(areas.items())]
     pueblo = nodo(OTBM_TOWN, struct.pack("<I", CIUDAD[0]) + s(CIUDAD[1]) + struct.pack("<HHB", cx, cy, cz))
     datos_mapa = (
         bytes([ATTR_DESCRIPTION]) + s("OT-MMO: mapa base vacío (scripts/generar-mapa-vacio.py)")

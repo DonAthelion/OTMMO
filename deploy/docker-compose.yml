@@ -45,6 +45,7 @@ services:
       # Armas con los nombres de clase nuevos (scripts/generar-items.py).
       - ../server/xml/items.xml:/canary/data/items/items.xml:ro
       - ../server/vacio:/canary/data/scripts/spells:ro
+      - ../server/anulados/custom_monster_loot.lua:/canary/data/scripts/systems/custom_monster_loot.lua:ro
       - ../server/scripts:/canary/data-canary/scripts/otmmo:ro
     depends_on:
       db:

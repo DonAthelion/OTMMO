@@ -1,0 +1,2 @@
+-- OT-MMO: anula data/scripts/systems/custom_monster_loot.lua de Canary, un ejemplo que pone
+-- 1-10 «christmas tokens» en el cadáver de TODOS los monstruos. El botín lo decide cada script nuestro.

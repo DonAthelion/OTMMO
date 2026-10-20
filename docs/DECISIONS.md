@@ -53,6 +53,17 @@ Formato: qué se decidió, por qué, y qué lo haría cambiar.
 - **Cambio en C++ justificado** (`src/framework/ui/uiwidget.cpp`): la opacidad de un widget hijo se aplicaba al *pool* actual en todas las pasadas de dibujo; en la pasada del mapa ese pool es el del mapa, que se prepara en paralelo, y cualquier panel semitransparente dejaba el mapa negro u oscuro. Ahora solo se aplica en la pasada `FOREGROUND`.
 - 19 módulos de Tibia fuera de `game_interface/interface.otmod` (Store, Cyclopedia, Prey, Forja, Rueda, Market, Unjustified Points…); se conservan `game_ruleviolation` y `game_bugreport` porque el menú contextual los llama sin protección.
 
+## D-011 · Instancias de dungeon = copias fijas del mapa (20-oct)
+
+Canary no tiene instancias. La Cripta del Rey Hueco está dibujada **4 veces** bajo tierra
+(`scripts/generar-mapa-vacio.py`, `CRIPTA_COPIAS`) y `server/scripts/cripta/cripta.lua` asigna una copia
+libre a cada grupo, la puebla al abrirla y la limpia al terminar, al quedar vacía 5 min o a los 45 min.
+Todo lo de dentro (administrador, cargas, jefe) lo mueve un único reloj de 500 ms; el jefe es una máquina
+de estados con los tiempos en una tabla. Recompensa individual en la mochila, registrada en la tabla
+`otmmo_recompensas` (la crea el servidor al arrancar), con bloqueo de 24 h por personaje.
+Alternativa descartada: una sola copia con cola (un grupo a la vez). Límite: más grupos simultáneos que
+copias esperan; subir `CRIPTA_COPIAS` (y `CFG.COPIAS`) es regenerar el mapa.
+
 ## Deuda conocida
 
 - **D-SEC-1 · Contraseñas en SHA1 sin sal.** login-server 1.1.4 solo compara `SHA1(password)` (`src/database/account.go:47-53`). Canary ya soporta Argon2 (`passwordType`). Arreglo: parchear login-server para Argon2 (es AGPL-3.0: si lo modificamos y lo servimos, hay que publicar el código). Bloquea abrir el servidor al público.
