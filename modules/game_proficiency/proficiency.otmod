@@ -3,7 +3,8 @@ Module
   description: Weapon Proficiency System
   sandboxed: true
   scripts: [ const, proficiency_data, proficiency ]
-  autoload: true
+  // OT-MMO: sistema de Tibia retirado
+  autoload: false
   autoload-priority: 1200
   minClientVersion: 1511
   dependencies:
