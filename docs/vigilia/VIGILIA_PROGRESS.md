@@ -1,5 +1,40 @@
 # Vigilia — progreso
 
+## Activación · mapa combinado candidato (21-oct-2026)
+
+`maps/staging/` tiene el mundo listo para el servidor, con **los mismos nombres de archivo** que usa hoy
+(`mapName = "otmmo/otmmo"` en `deploy/server/config.lua`; el `.otbm` referencia sus XML por nombre):
+`otmmo.otbm`, `otmmo-house.xml`, `otmmo-zones.xml`, `otmmo-monster.xml`, `otmmo-npc.xml`.
+
+Contenido (66 394 casillas, pisos 5-8):
+- **Vigilia tal cual** (48 228 casillas): casas, zonas, pueblo 1 «Vigilia» con templo (1400,1377,7).
+- **Del mundo actual** (`server/world/`, solo lectura): Tierras Grises 1049-1130 × 960-1040 (6 642), Campamento
+  1040-1048 × 995-1005 (99, PZ), las 4 copias de la Cripta del piso 8 (2 816) y la sala de prueba
+  1200-1214 × 1000-1010 (165). Casilla por casilla idénticas al origen salvo la reserva nueva del Campamento.
+- **Quitado**: la isla de Refugio, el puente 1033-1039 × 999-1001 y el mar viejo. El Campamento queda rodeado de
+  agua por el oeste.
+- **Mar**: agua 622 en todo el piso 7 a menos de 14 casillas de cualquier casilla pisable (8 444 casillas nuevas),
+  también entre las zonas: desde ningún borde transitable se ve vacío.
+- **Spawns**: 9 conservados (Tierras Grises; la Cripta los crea por script), 3 del entorno de Refugio quitados.
+- **Reservas nuevas** (zonas, casillas libres y pisables):
+
+  | Zona | Para qué | Casilla |
+  |---|---|---|
+  | 201 | Portal a la Cripta | 1418,1470,7 (malecón) |
+  | 202 | Portal de expediciones | 1413,1470,7 (malecón) |
+  | 203 | Portal a la sala de prueba | **1411,1470,7** (malecón) |
+  | 204 | Salida de reserva | **1420,1470,7** (malecón) |
+  | 205 | Portal de vuelta a Vigilia | **1041,1000,7** (Campamento, lado oeste; el tablón sigue en 1047,997) |
+
+Comprobado: `validar_otbm.py` 0 errores, 0 avisos; `probar-en-canary.sh maps/staging/otmmo.otbm` OK — 318/318
+casillas de muestra (incluidas Vigilia, Tierras Grises, Campamento, las 4 Criptas, la sala, el mar del antiguo puente
+y las 5 reservas), pueblo «Vigilia», 52 casas con puerta, 5 estaciones, 2/2 escaleras, PvP del coliseo.
+
+Regenerar (si cambia Vigilia o el mundo viejo): `python3 -I tools/map-editor/scripts/combinar_mundo.py`
+y volver a pasar `validar_otbm.py` y `probar-en-canary.sh`. El paso a `server/world/` lo hace el responsable del
+servidor (no este script). Ojo: desde la activación, la fuente de verdad del mundo pasa a ser este combinado (o lo
+que se edite a partir de él en el editor); `scripts/generar-mapa-vacio.py` ya no debe regenerar `server/world/`.
+
 ## E5 · terminar la ciudad (20-oct-2026)
 
 Hecho (`tools/map-editor/scripts/completar_vigilia.mts`, aplicado una vez sobre el mapa E3; respaldo previo):

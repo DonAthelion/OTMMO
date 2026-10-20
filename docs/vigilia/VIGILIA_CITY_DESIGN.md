@@ -203,6 +203,9 @@ Casillas libres y transitables; los scripts los crean. También en `maps/vigilia
 | Tablón de contratos / expediciones | 1406,1468,7 | ya puesto (letrero 2012); en el malecón |
 | Portal a la Cripta | 1418,1470,7 | casilla reservada en el malecón (zona 201) |
 | Portal de expediciones | 1413,1470,7 | casilla reservada en el malecón (zona 202) |
+| Portal a la sala de prueba | 1411,1470,7 | zona 203 (solo en el mapa combinado `maps/staging/`) |
+| Salida de reserva | 1420,1470,7 | zona 204 (solo en el combinado) |
+| Portal de vuelta a Vigilia (Campamento) | 1041,1000,7 | zona 205 (solo en el combinado) |
 
 ## Pendiente (edición en el editor, no por script)
 
