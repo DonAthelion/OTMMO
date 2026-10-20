@@ -33,6 +33,7 @@ avisosController = Controller:new()
 
 local panel = nil
 local marco = nil -- bordes de pantalla del aviso principal
+local proximas = nil -- barras de próximas habilidades (esquina del mapa)
 local evento = nil
 local principal = nil -- { id, tipo, habilidad, fin, total }
 local secundario = nil -- { id, texto, fin }
@@ -53,7 +54,7 @@ end
 
 local function verPrincipal(si)
     panel.principal:setVisible(si)
-    panel.principal:setHeight(si and 96 or 0)
+    panel.principal:setHeight(si and 56 or 0)
     if marco then
         marco:setVisible(si)
     end
@@ -66,7 +67,7 @@ local function ordenarBarras()
     end
     table.sort(lista, function(a, b) return a.fin < b.fin end)
     for i, b in ipairs(lista) do
-        panel.proximas:moveChildToIndex(b.widget, i)
+        proximas:moveChildToIndex(b.widget, i)
     end
 end
 
@@ -125,14 +126,14 @@ local function pintarZona(id, z, t)
     local fondo, borde, relleno
     if z.destello then
         local f = 1 - math.min(1, (t - z.destello) / DESTELLO)
-        fondo = '#ffffff' .. hex2(200 * f)
+        fondo = '#ffffff' .. hex2(120 * f)
         borde, relleno = fondo, '#ffffff00'
     else
         -- late suave y se intensifica al acercarse el golpe
         local latido = 0.5 + 0.5 * math.sin(t / 110)
-        fondo = '#' .. color .. hex2(40 + 70 * avance + 25 * latido)
-        borde = '#' .. color .. hex2(150 + 100 * avance)
-        relleno = '#' .. color .. hex2(70 + 60 * avance)
+        fondo = '#' .. color .. hex2(z.suave and (10 + 18 * latido) or (24 + 46 * avance + 14 * latido))
+        borde = '#' .. color .. hex2(z.suave and (80 + 80 * avance) or (130 + 110 * avance))
+        relleno = '#' .. color .. hex2(z.suave and 0 or (45 + 55 * avance))
     end
     for i, w in ipairs(z.widgets) do
         local c = casillas[i]
@@ -180,7 +181,7 @@ local function pintar()
             p.icono.dibujo:setOpacity(rapido and (0.75 + 0.25 * latido) or 1)
             p.cuenta:setColor(rapido and color or '#ffffff')
             if marco then
-                marco:setBorderColor(color .. hex2((rapido and 120 or 60) + (rapido and 120 or 70) * latido))
+                marco:setBorderColor(color .. hex2((rapido and 70 or 25) + (rapido and 90 or 35) * latido))
             end
         end
     end
@@ -273,7 +274,7 @@ local function onOpcode(protocol, opcode, buffer)
         end
         local ms = tonumber(p[4]) or 0
         local tipo = TIPOS[p[5] or ''] or { '', '#c7a86b', '·' }
-        local w = g_ui.createWidget('BarraAviso', panel.proximas)
+        local w = g_ui.createWidget('BarraAviso', proximas)
         w.nombre:setText(p[3] or '')
         local ic = ICONOS[p[6] or '']
         if ic then
@@ -303,6 +304,7 @@ local function onOpcode(protocol, opcode, buffer)
                 end
             end
         end
+        z.suave = z.casillas ~= nil and #z.casillas > 60 -- áreas enormes: tenues, que no tapen el mapa
         zonas[id] = z
         arrancar()
     elseif p[1] == 'C' then
@@ -357,6 +359,10 @@ function avisosController:onTerminate()
         marco:destroy()
         marco = nil
     end
+    if proximas then
+        proximas:destroy()
+        proximas = nil
+    end
 end
 
 function avisosController:onGameStart()
@@ -365,13 +371,18 @@ function avisosController:onGameStart()
         panel = g_ui.loadUI('avisos', modules.game_interface.getRootPanel())
         panel:addAnchor(AnchorTop, 'parent', AnchorTop)
         panel:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
-        panel:setMarginTop(84)
+        panel:setMarginTop(48)
         -- bordes de la pantalla: un marco del tamaño del mapa que late con el color del aviso
         marco = g_ui.createWidget('UIWidget', mapa())
         marco:fill('parent')
         marco:setPhantom(true)
-        marco:setBorderWidth(10)
+        marco:setBorderWidth(4)
         marco:setBackgroundColor('#00000000')
+        -- compactas debajo del aviso (a la derecha el mapa sigue por debajo del panel lateral y se taparían)
+        proximas = g_ui.createWidget('ProximasAvisos', panel)
+        proximas:addAnchor(AnchorTop, 'secundario', AnchorBottom)
+        proximas:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+        proximas:setMarginTop(4)
         verPrincipal(false)
     end
 end

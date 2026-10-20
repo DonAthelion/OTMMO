@@ -1,7 +1,7 @@
 // OT-MMO: avisos de jefe (Boss Warning System), estilo DBM. Lo mueve el servidor (opcode 106).
 // Phantom: no tapa clics del mapa. Los telegrafiados del suelo se crean desde Lua sobre el panel del mapa.
 BarraAviso < UIWidget
-  height: 22
+  height: 18
   phantom: true
   background-color: #0b0a08c8
   border-width: 1
@@ -29,7 +29,7 @@ BarraAviso < UIWidget
     anchors.left: franja.right
     anchors.verticalCenter: parent.verticalCenter
     margin-left: 3
-    size: 18 18
+    size: 14 14
     image-source: /images/game/avisos/jefe-32
     phantom: true
 
@@ -47,9 +47,9 @@ BarraAviso < UIWidget
     id: nombre
     anchors.left: icono.right
     anchors.verticalCenter: parent.verticalCenter
-    margin-left: 6
+    margin-left: 5
     ttf-font: geistmono
-    ttf-font-size: 12
+    ttf-font-size: 10
     ttf-stroke: 1 #000000
     color: #ebe5d8
     text-auto-resize: true
@@ -59,9 +59,9 @@ BarraAviso < UIWidget
     id: tiempo
     anchors.right: parent.right
     anchors.verticalCenter: parent.verticalCenter
-    margin-right: 8
+    margin-right: 6
     ttf-font: geistmono
-    ttf-font-size: 12
+    ttf-font-size: 10
     ttf-stroke: 1 #000000
     color: #ebe5d8
     text-auto-resize: true
@@ -69,7 +69,7 @@ BarraAviso < UIWidget
 
 UIWidget
   id: avisos
-  size: 560 260
+  size: 400 160
   phantom: true
   focusable: false
 
@@ -78,25 +78,25 @@ UIWidget
     anchors.top: parent.top
     anchors.left: parent.left
     anchors.right: parent.right
-    height: 96
+    height: 56
     phantom: true
     visible: false
-    background-color: #0b0a08d0
-    border-width: 2
+    background-color: #0b0a08b0
+    border-width: 1
 
     UIWidget
       id: icono
       anchors.left: parent.left
       anchors.verticalCenter: parent.verticalCenter
-      margin-left: 14
-      size: 60 60
-      border-width: 2
+      margin-left: 8
+      size: 42 42
+      border-width: 1
       phantom: true
 
       UIWidget
         id: dibujo
         anchors.centerIn: parent
-        size: 56 56
+        size: 38 38
         image-source: /images/game/avisos/jefe-64
         phantom: true
 
@@ -105,7 +105,7 @@ UIWidget
         anchors.fill: parent
         text-align: center
         ttf-font: cinzel
-        ttf-font-size: 34
+        ttf-font-size: 24
         ttf-stroke: 2 #000000
         color: #ffffff
         phantom: true
@@ -114,9 +114,9 @@ UIWidget
       id: titulo
       anchors.top: parent.top
       anchors.left: icono.right
-      margin: 12 0 0 16
+      margin: 6 0 0 10
       ttf-font: cinzel
-      ttf-font-size: 30
+      ttf-font-size: 20
       ttf-stroke: 2 #000000
       text-auto-resize: true
       phantom: true
@@ -125,9 +125,9 @@ UIWidget
       id: habilidad
       anchors.top: titulo.bottom
       anchors.left: titulo.left
-      margin-top: 2
+      margin-top: 1
       ttf-font: geistmono
-      ttf-font-size: 13
+      ttf-font-size: 11
       ttf-stroke: 1 #000000
       color: #ebe5d8
       text-auto-resize: true
@@ -137,9 +137,9 @@ UIWidget
       id: cuenta
       anchors.right: parent.right
       anchors.verticalCenter: parent.verticalCenter
-      margin-right: 18
+      margin-right: 12
       ttf-font: cinzel
-      ttf-font-size: 40
+      ttf-font-size: 26
       ttf-stroke: 2 #000000
       color: #ffffff
       text-auto-resize: true
@@ -150,7 +150,7 @@ UIWidget
       anchors.bottom: parent.bottom
       anchors.left: parent.left
       anchors.right: parent.right
-      height: 6
+      height: 3
       background-color: #00000099
       phantom: true
 
@@ -169,23 +169,19 @@ UIWidget
     anchors.horizontalCenter: parent.horizontalCenter
     margin-top: 4
     ttf-font: geistmono
-    ttf-font-size: 13
+    ttf-font-size: 11
     ttf-stroke: 1 #000000
     color: #d9b44a
     text-auto-resize: true
     phantom: true
     visible: false
 
-  UIWidget
-    id: proximas
-    anchors.top: secundario.bottom
-    anchors.left: parent.left
-    anchors.right: parent.right
-    anchors.bottom: parent.bottom
-    margin-top: 8
-    margin-left: 110
-    margin-right: 110
-    phantom: true
-    layout:
-      type: verticalBox
-      spacing: 3
+
+// Próximas habilidades: arriba a la derecha del mapa (lo coloca game_avisos.lua), como las barras de DBM.
+ProximasAvisos < UIWidget
+  width: 210
+  phantom: true
+  layout:
+    type: verticalBox
+    spacing: 2
+    fit-children: true
