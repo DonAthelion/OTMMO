@@ -1,29 +1,46 @@
-// OT-MMO: avisos de jefe (Boss Warning System). Arriba al centro, debajo del seguimiento del contrato.
-// Lo mueve el servidor (server/scripts/combate/avisos.lua, opcode 106). Phantom: no tapa clics del mapa.
+// OT-MMO: avisos de jefe (Boss Warning System), estilo DBM. Lo mueve el servidor (opcode 106).
+// Phantom: no tapa clics del mapa. Los telegrafiados del suelo se crean desde Lua sobre el panel del mapa.
 BarraAviso < UIWidget
-  height: 18
+  height: 22
   phantom: true
-  background-color: #0e0d0bcc
+  background-color: #0b0a08c8
   border-width: 1
-  border-color: #302c24
+  border-color: #2a2620
 
   UIWidget
     id: fill
     anchors.top: parent.top
     anchors.bottom: parent.bottom
     anchors.left: parent.left
-    margin: 1
+    margin: 1 1 1 5
     width: 1
-    background-color: #5c4a2a
+    phantom: true
+
+  UIWidget
+    id: franja
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    width: 4
+    phantom: true
+
+  Label
+    id: icono
+    anchors.left: franja.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    width: 14
+    text-align: center
+    font: verdana-11px-rounded
     phantom: true
 
   Label
     id: nombre
-    anchors.left: parent.left
+    anchors.left: icono.right
     anchors.verticalCenter: parent.verticalCenter
     margin-left: 6
     ttf-font: geistmono
-    ttf-font-size: 11
+    ttf-font-size: 12
     ttf-stroke: 1 #000000
     color: #ebe5d8
     text-auto-resize: true
@@ -33,9 +50,9 @@ BarraAviso < UIWidget
     id: tiempo
     anchors.right: parent.right
     anchors.verticalCenter: parent.verticalCenter
-    margin-right: 6
+    margin-right: 8
     ttf-font: geistmono
-    ttf-font-size: 11
+    ttf-font-size: 12
     ttf-stroke: 1 #000000
     color: #ebe5d8
     text-auto-resize: true
@@ -43,7 +60,7 @@ BarraAviso < UIWidget
 
 UIWidget
   id: avisos
-  size: 340 200
+  size: 560 260
   phantom: true
   focusable: false
 
@@ -52,41 +69,73 @@ UIWidget
     anchors.top: parent.top
     anchors.left: parent.left
     anchors.right: parent.right
-    height: 76
+    height: 96
     phantom: true
     visible: false
+    background-color: #0b0a08d0
+    border-width: 2
+
+    UIWidget
+      id: icono
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 14
+      size: 60 60
+      border-width: 2
+      phantom: true
+
+      Label
+        id: simbolo
+        anchors.fill: parent
+        text-align: center
+        ttf-font: cinzel
+        ttf-font-size: 34
+        ttf-stroke: 2 #000000
+        color: #ffffff
+        phantom: true
 
     Label
       id: titulo
       anchors.top: parent.top
-      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.left: icono.right
+      margin: 12 0 0 16
       ttf-font: cinzel
-      ttf-font-size: 26
+      ttf-font-size: 30
       ttf-stroke: 2 #000000
-      color: #d9b44a
       text-auto-resize: true
       phantom: true
 
     Label
       id: habilidad
       anchors.top: titulo.bottom
-      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.left: titulo.left
       margin-top: 2
       ttf-font: geistmono
-      ttf-font-size: 12
+      ttf-font-size: 13
       ttf-stroke: 1 #000000
       color: #ebe5d8
+      text-auto-resize: true
+      phantom: true
+
+    Label
+      id: cuenta
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 18
+      ttf-font: cinzel
+      ttf-font-size: 40
+      ttf-stroke: 2 #000000
+      color: #ffffff
       text-auto-resize: true
       phantom: true
 
     UIWidget
       id: barra
       anchors.bottom: parent.bottom
-      anchors.horizontalCenter: parent.horizontalCenter
-      size: 240 8
-      background-color: #0e0d0bcc
-      border-width: 1
-      border-color: #4b4539
+      anchors.left: parent.left
+      anchors.right: parent.right
+      height: 6
+      background-color: #00000099
       phantom: true
 
       UIWidget
@@ -94,9 +143,7 @@ UIWidget
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         anchors.left: parent.left
-        margin: 1
         width: 1
-        background-color: #d9b44a
         phantom: true
 
   // Alerta secundaria: para quien no es el afectado («Mazazo del Monarca sobre Prueba Uno»).
@@ -104,9 +151,9 @@ UIWidget
     id: secundario
     anchors.top: principal.bottom
     anchors.horizontalCenter: parent.horizontalCenter
-    margin-top: 2
+    margin-top: 4
     ttf-font: geistmono
-    ttf-font-size: 12
+    ttf-font-size: 13
     ttf-stroke: 1 #000000
     color: #d9b44a
     text-auto-resize: true
@@ -120,8 +167,8 @@ UIWidget
     anchors.right: parent.right
     anchors.bottom: parent.bottom
     margin-top: 8
-    margin-left: 50
-    margin-right: 50
+    margin-left: 110
+    margin-right: 110
     phantom: true
     layout:
       type: verticalBox

@@ -1,45 +1,61 @@
--- OT-MMO: avisos de jefe (Boss Warning System). Solo pinta: el servidor (server/scripts/combate/avisos.lua)
--- decide qué, a quién y cuándo, y resuelve el golpe con su propio reloj. Opcode extendido 106:
---   «A|id|tipo|habilidad|msRestantes»  aviso principal con cuenta atrás
---   «T|id|habilidad|msRestantes»       barra de «próximas habilidades» (se ordenan por tiempo restante)
---   «S|id|texto|msRestantes»           alerta secundaria, una línea (quien no es el afectado)
+-- OT-MMO: avisos de jefe (Boss Warning System), estilo DBM. Solo pinta: el servidor
+-- (server/scripts/combate/avisos.lua) decide qué, a quién y cuándo, y resuelve el golpe con su reloj.
+-- Opcode extendido 106:
+--   «A|id|tipo|habilidad|ms»           aviso principal: banda grande, cuenta atrás y bordes de pantalla
+--   «T|id|habilidad|ms[|tipo]»         barra de «próximas habilidades», con el color de su tipo
+--   «S|id|texto|ms»                    alerta secundaria (quien no es el afectado)
+--   «Z|id|tipo|ms|z|x,y;x,y…»          telegrafiado en el suelo: casillas que se llenan hasta el impacto
+--   «Z|id|tipo|ms|@idCriatura|radio»   telegrafiado que sigue a una criatura
 --   «C|id»                             quitar (cancelado o resuelto)
--- Llegan milisegundos RESTANTES: el fin se calcula con el reloj local al recibir, así no importa que el
--- reloj del navegador y el del servidor no coincidan.
+-- Llegan milisegundos RESTANTES: el fin se calcula con el reloj local al recibir.
 local OPCODE = 106
-local PASO = 50
+local PASO = 40
 local GRACIA = 1500 -- ms que el aviso sigue en pantalla tras llegar a 0 si el servidor no lo quitó
+local DESTELLO = 220 -- ms del destello blanco del suelo al impactar
 
--- Títulos por tipo (§18 del diseño) y color del texto.
+-- Por tipo: título, color, símbolo del icono.
 local TIPOS = {
-    ESCONDETE = { '¡ESCÓNDETE!', '#d9b44a' },
-    DEFIENDETE = { '¡DEFIÉNDETE!', '#d07a41' },
-    INTERRUMPE = { '¡INTERRUMPE!', '#b06ad0' },
-    MUEVETE = { '¡SAL DEL ÁREA!', '#d04a3b' },
-    SEPARENSE = { '¡ALÉJATE DE TUS COMPAÑEROS!', '#5aa0d0' },
-    AGRUPENSE = { '¡AGRÚPENSE!', '#6ac08a' },
+    ESCONDETE = { '¡ESCÓNDETE!', '#e8c050', '!' },
+    DEFIENDETE = { '¡DEFIÉNDETE!', '#e8823a', '§' },
+    INTERRUMPE = { '¡INTERRUMPE!', '#b56ae0', '×' },
+    MUEVETE = { '¡SAL DEL ÁREA!', '#e04a3b', '»' },
+    SEPARENSE = { '¡ALÉJATE DE TUS COMPAÑEROS!', '#5aa8e0', '«' },
+    AGRUPENSE = { '¡AGRÚPENSE!', '#6ac08a', '+' },
 }
+-- Color del suelo por tipo de zona (PELIGRO y SEGURO son solo de suelo).
+local SUELO = { PELIGRO = 'd8402f', SEGURO = '48c27a', DEFIENDETE = 'e8823a', INTERRUMPE = 'a855e0',
+                MUEVETE = 'd8402f', SEPARENSE = '5aa8e0', AGRUPENSE = '6ac08a' }
 
 avisosController = Controller:new()
 
 local panel = nil
+local marco = nil -- bordes de pantalla del aviso principal
 local evento = nil
 local principal = nil -- { id, tipo, habilidad, fin, total }
 local secundario = nil -- { id, texto, fin }
-local barras = {} -- [id] = { widget, fin, total }
-local ALTO_PRINCIPAL = 76
+local barras = {} -- [id] = { widget, fin, total, color }
+local zonas = {} -- [id] = { tipo, fin, total, casillas = { {x,y,z} }, sigue, radio, widgets = {}, destello }
+
+local function hex2(v)
+    return string.format('%02x', math.max(0, math.min(255, math.floor(v))))
+end
 
 local function segundos(ms)
-    return string.format('%.1f s', math.max(0, ms) / 1000)
+    return string.format('%.1f', math.max(0, ms) / 1000)
 end
 
--- El aviso principal oculto no debe dejar hueco: la alerta secundaria y las barras suben.
+local function mapa()
+    return modules.game_interface.getMapPanel()
+end
+
 local function verPrincipal(si)
     panel.principal:setVisible(si)
-    panel.principal:setHeight(si and ALTO_PRINCIPAL or 0)
+    panel.principal:setHeight(si and 96 or 0)
+    if marco then
+        marco:setVisible(si)
+    end
 end
 
--- Las barras se ordenan por lo que les falta: la primera es la próxima habilidad.
 local function ordenarBarras()
     local lista = {}
     for _, b in pairs(barras) do
@@ -50,6 +66,92 @@ local function ordenarBarras()
         panel.proximas:moveChildToIndex(b.widget, i)
     end
 end
+
+-- Suelo -------------------------------------------------------------------------------------------
+
+local function borrarZona(id)
+    local z = zonas[id]
+    if not z then
+        return
+    end
+    for _, w in ipairs(z.widgets) do
+        w:destroy()
+    end
+    zonas[id] = nil
+end
+
+-- Al impactar: destello blanco breve y fuera.
+local function impacto(id)
+    local z = zonas[id]
+    if z and not z.destello then
+        z.destello = g_clock.millis()
+    end
+end
+
+local function casillasDe(z)
+    if not z.sigue then
+        return z.casillas
+    end
+    local c = g_map.getCreatureById(z.sigue)
+    if not c then
+        return {}
+    end
+    local p, lista = c:getPosition(), {}
+    for dy = -z.radio, z.radio do
+        for dx = -z.radio, z.radio do
+            lista[#lista + 1] = { x = p.x + dx, y = p.y + dy, z = p.z }
+        end
+    end
+    return lista
+end
+
+local function pintarZona(id, z, t)
+    local m = mapa()
+    local color = SUELO[z.tipo] or 'd8402f'
+    local casillas = casillasDe(z)
+    -- un widget por casilla, reutilizados entre pasos
+    while #z.widgets < #casillas do
+        local w = g_ui.createWidget('UIWidget', m)
+        w:setPhantom(true)
+        local fill = g_ui.createWidget('UIWidget', w)
+        fill:setPhantom(true)
+        w.fill = fill
+        z.widgets[#z.widgets + 1] = w
+    end
+    local avance = math.max(0, math.min(1, 1 - (z.fin - t) / z.total)) -- 0 al anunciar, 1 al impactar
+    local fondo, borde, relleno
+    if z.destello then
+        local f = 1 - math.min(1, (t - z.destello) / DESTELLO)
+        fondo = '#ffffff' .. hex2(200 * f)
+        borde, relleno = fondo, '#ffffff00'
+    else
+        -- late suave y se intensifica al acercarse el golpe
+        local latido = 0.5 + 0.5 * math.sin(t / 110)
+        fondo = '#' .. color .. hex2(40 + 70 * avance + 25 * latido)
+        borde = '#' .. color .. hex2(150 + 100 * avance)
+        relleno = '#' .. color .. hex2(70 + 60 * avance)
+    end
+    for i, w in ipairs(z.widgets) do
+        local c = casillas[i]
+        local r = c and m:getTileRect(c)
+        if r and r.width > 0 then
+            w:setVisible(true)
+            w:setRect(r)
+            w:setBackgroundColor(fondo)
+            w:setBorderWidth(1)
+            w:setBorderColor(borde)
+            -- el relleno crece desde el centro: cuando llena la casilla, llega el golpe
+            local lado = math.floor(r.width * avance)
+            w.fill:setRect({ x = r.x + math.floor((r.width - lado) / 2), y = r.y + math.floor((r.height - lado) / 2),
+                             width = lado, height = lado })
+            w.fill:setBackgroundColor(relleno)
+        else
+            w:setVisible(false)
+        end
+    end
+end
+
+-- Pantalla ----------------------------------------------------------------------------------------
 
 local function pintar()
     if not panel then
@@ -62,9 +164,20 @@ local function pintar()
             principal = nil
             verPrincipal(false)
         else
-            panel.principal.habilidad:setText(principal.habilidad .. ' · ' .. (resta > 0 and segundos(resta) or '¡ya!'))
+            local color = principal.color
+            local p = panel.principal
+            p.cuenta:setText(resta > 0 and segundos(resta) or '¡YA!')
             local frac = math.max(0, math.min(1, resta / principal.total))
-            panel.principal.barra.fill:setWidth(math.max(1, math.floor((panel.principal.barra:getWidth() - 2) * frac)))
+            p.barra.fill:setWidth(math.max(1, math.floor(p.barra:getWidth() * frac)))
+            -- latido: más rápido y fuerte en el último segundo y medio
+            local rapido = resta < 1500
+            local latido = 0.5 + 0.5 * math.sin(t / (rapido and 70 or 160))
+            p:setBorderColor(color .. hex2(140 + 115 * latido))
+            p.icono:setBackgroundColor(color .. hex2(rapido and (90 + 120 * latido) or 90))
+            p.cuenta:setColor(rapido and color or '#ffffff')
+            if marco then
+                marco:setBorderColor(color .. hex2((rapido and 120 or 60) + (rapido and 120 or 70) * latido))
+            end
         end
     end
     if secundario then
@@ -73,7 +186,7 @@ local function pintar()
             secundario = nil
             panel.secundario:hide()
         else
-            panel.secundario:setText(secundario.texto .. ' · ' .. segundos(resta))
+            panel.secundario:setText(secundario.texto .. ' · ' .. segundos(resta) .. ' s')
         end
     end
     for id, b in pairs(barras) do
@@ -82,12 +195,29 @@ local function pintar()
             b.widget:destroy()
             barras[id] = nil
         else
-            b.widget.tiempo:setText(segundos(resta))
+            local w = b.widget
+            w.tiempo:setText(segundos(resta) .. ' s')
             local frac = math.max(0, math.min(1, resta / b.total))
-            b.widget.fill:setWidth(math.max(1, math.floor((b.widget:getWidth() - 2) * frac)))
+            w.fill:setWidth(math.max(1, math.floor((w:getWidth() - 6) * frac)))
+            local cerca = resta < 5000 -- las inminentes se encienden
+            w.fill:setBackgroundColor(b.color .. (cerca and '70' or '38'))
+            w.franja:setBackgroundColor(b.color .. (cerca and hex2(170 + 85 * (0.5 + 0.5 * math.sin(t / 120))) or 'a0'))
+            w.nombre:setColor(cerca and '#ffffff' or '#b9b1a1')
         end
     end
-    if not principal and not secundario and next(barras) == nil then
+    for id, z in pairs(zonas) do
+        if z.destello and t - z.destello > DESTELLO then
+            borrarZona(id)
+        elseif not z.destello and z.fin - t < -GRACIA then
+            borrarZona(id)
+        else
+            if not z.destello and t >= z.fin then
+                impacto(id)
+            end
+            pintarZona(id, z, t)
+        end
+    end
+    if not principal and not secundario and next(barras) == nil and next(zonas) == nil then
         removeEvent(evento)
         evento = nil
     end
@@ -109,17 +239,22 @@ local function onOpcode(protocol, opcode, buffer)
     if not id then
         return
     end
+    local ahora = g_clock.millis()
     if p[1] == 'A' then
-        local tipo = TIPOS[p[3]] or { p[3], '#ebe5d8' }
+        local tipo = TIPOS[p[3]] or { p[3], '#ebe5d8', '!' }
         local ms = tonumber(p[5]) or 0
-        principal = { id = id, habilidad = p[4] or '', fin = g_clock.millis() + ms, total = math.max(1, ms) }
-        panel.principal.titulo:setText(tipo[1])
-        panel.principal.titulo:setColor(tipo[2])
-        panel.principal.barra.fill:setBackgroundColor(tipo[2])
+        principal = { id = id, color = tipo[2], fin = ahora + ms, total = math.max(1, ms) }
+        local w = panel.principal
+        w.titulo:setText(tipo[1])
+        w.titulo:setColor(tipo[2])
+        w.habilidad:setText(p[4] or '')
+        w.icono.simbolo:setText(tipo[3])
+        w.icono:setBorderColor(tipo[2])
+        w.barra.fill:setBackgroundColor(tipo[2])
         verPrincipal(true)
         arrancar()
     elseif p[1] == 'S' then
-        secundario = { id = id, texto = p[3] or '', fin = g_clock.millis() + (tonumber(p[4]) or 0) }
+        secundario = { id = id, texto = p[3] or '', fin = ahora + (tonumber(p[4]) or 0) }
         panel.secundario:show()
         arrancar()
     elseif p[1] == 'T' then
@@ -127,10 +262,31 @@ local function onOpcode(protocol, opcode, buffer)
             barras[id].widget:destroy()
         end
         local ms = tonumber(p[4]) or 0
+        local tipo = TIPOS[p[5] or ''] or { '', '#c7a86b', '·' }
         local w = g_ui.createWidget('BarraAviso', panel.proximas)
         w.nombre:setText(p[3] or '')
-        barras[id] = { widget = w, fin = g_clock.millis() + ms, total = math.max(1, ms) }
+        w.icono:setText(tipo[3])
+        w.icono:setColor(tipo[2])
+        barras[id] = { widget = w, fin = ahora + ms, total = math.max(1, ms), color = tipo[2] }
         ordenarBarras()
+        arrancar()
+    elseif p[1] == 'Z' then
+        borrarZona(id)
+        local ms = tonumber(p[4]) or 0
+        local z = { tipo = p[3], fin = ahora + ms, total = math.max(1, ms), widgets = {} }
+        if (p[5] or ''):sub(1, 1) == '@' then
+            z.sigue, z.radio = tonumber(p[5]:sub(2)), tonumber(p[6]) or 1
+        else
+            local nivel = tonumber(p[5]) or 7
+            z.casillas = {}
+            for _, par in ipairs((p[6] or ''):split(';')) do
+                local x, y = par:match('(%d+),(%d+)')
+                if x then
+                    z.casillas[#z.casillas + 1] = { x = tonumber(x), y = tonumber(y), z = nivel }
+                end
+            end
+        end
+        zonas[id] = z
         arrancar()
     elseif p[1] == 'C' then
         if principal and principal.id == id then
@@ -145,6 +301,10 @@ local function onOpcode(protocol, opcode, buffer)
             barras[id].widget:destroy()
             barras[id] = nil
         end
+        if zonas[id] then
+            impacto(id) -- resuelto o cancelado: destello y fuera
+            arrancar()
+        end
     end
 end
 
@@ -153,6 +313,9 @@ local function limpiar()
     for id, b in pairs(barras) do
         b.widget:destroy()
         barras[id] = nil
+    end
+    for id in pairs(zonas) do
+        borrarZona(id)
     end
     if panel then
         verPrincipal(false)
@@ -173,6 +336,10 @@ function avisosController:onTerminate()
         panel:destroy()
         panel = nil
     end
+    if marco then
+        marco:destroy()
+        marco = nil
+    end
 end
 
 function avisosController:onGameStart()
@@ -181,7 +348,13 @@ function avisosController:onGameStart()
         panel = g_ui.loadUI('avisos', modules.game_interface.getRootPanel())
         panel:addAnchor(AnchorTop, 'parent', AnchorTop)
         panel:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
-        panel:setMarginTop(90)
+        panel:setMarginTop(84)
+        -- bordes de la pantalla: un marco del tamaño del mapa que late con el color del aviso
+        marco = g_ui.createWidget('UIWidget', mapa())
+        marco:fill('parent')
+        marco:setPhantom(true)
+        marco:setBorderWidth(10)
+        marco:setBackgroundColor('#00000000')
         verPrincipal(false)
     end
 end
