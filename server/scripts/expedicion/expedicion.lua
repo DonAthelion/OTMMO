@@ -176,6 +176,9 @@ local function recolectar(player, pos, aid)
 	guardarMaterial(player:getGuid(), nodo.material, bolsa.items[nodo.material])
 	agotados[clave(pos)] = ahora() + math.random(CFG.AGOTADO[1], CFG.AGOTADO[2])
 	pos:sendMagicEffect(CONST_ME_POFF)
+	if Tablon then
+		Tablon.recolectado(player, nodo.material, cantidad)
+	end
 	aviso(player, ("Recolectas %d %s%s. Bolsa: %d/%d."):format(cantidad, MATERIAL[nodo.material], rica and " (veta rica)" or "", total(bolsa), CFG.LIMITE_BOLSA))
 end
 
@@ -472,6 +475,10 @@ function cmdDificultad.onSay(player, words, param)
 	end
 	if not enZonaSegura(player) then
 		aviso(player, "Solo puedes cambiar la dificultad en una zona segura (el Campamento o Refugio).")
+		return true
+	end
+	if Tablon and Tablon.activo(player) then
+		aviso(player, "Tienes un contrato del tablon: su rango fija la dificultad. Abandonalo para cambiarla.")
 		return true
 	end
 	player:setStorageValue(CFG.STORAGE_DIFICULTAD, n)
