@@ -1,0 +1,13 @@
+# Assets propietarios de Tibia y mapas de trabajo: NUNCA en git.
+data/
+yatme/tibia/
+yatme/maps/*
+!yatme/maps/.gitkeep
+# Dependencias y compilados
+yatme/node_modules/
+yatme/dist/
+yatme/coverage/
+*.otbm
+*.otbm.tmp
+*.bmp.lzma
+*.dat
