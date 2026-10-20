@@ -39,6 +39,8 @@ npcConfig.shop = {
 	{ itemName = "madera", clientId = 5901, sell = 2 },
 	{ itemName = "hierba estrella", clientId = 3736, sell = 3 },
 	{ itemName = "hueso", clientId = 3115, sell = 2 },
+	{ itemName = "cuero", clientId = 5878, sell = 3 },
+	{ itemName = "carne", clientId = 3577, sell = 1 },
 }
 
 local keywordHandler = KeywordHandler:new()

@@ -32,7 +32,7 @@ local function definir(def)
 		defenses = { defense = def.defensa or 3, armor = def.armadura or 3 },
 		elements = {},
 		immunities = {},
-		events = { "Amenaza", "AmenazaMuerte", "ExpedicionDa", "TablonMuerte" },
+		events = { "Amenaza", "AmenazaMuerte", "ExpedicionDa", "TablonMuerte", "ExpedicionBotin" },
 	})
 end
 

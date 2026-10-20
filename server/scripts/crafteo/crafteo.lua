@@ -28,9 +28,11 @@ local PROFESIONES = {
 	herreria = { nombre = "Herrería", storage = 47100, estacion = { item = 3458, pos = Position(997, 997, 7), aid = 46101 } },
 	alquimia = { nombre = "Alquimia", storage = 47101, estacion = { item = 27665, pos = Position(1003, 997, 7), aid = 46102 } },
 	carpinteria = { nombre = "Carpintería", storage = 47102, estacion = { item = 2319, pos = Position(997, 1003, 7), aid = 46103 } },
+	sastreria = { nombre = "Sastrería", storage = 47103, estacion = { item = 24414, pos = Position(996, 1000, 7), aid = 46104 } },
+	cocina = { nombre = "Cocina", storage = 47104, estacion = { item = 2002, pos = Position(1004, 1000, 7), aid = 46105 } },
 }
 
-local M = { mineral = 5880, madera = 5901, hierba = 3736, hueso = 3115, lingote = 3110, mango = 5941 }
+local M = { mineral = 5880, madera = 5901, hierba = 3736, hueso = 3115, lingote = 3110, mango = 5941, cuero = 5878, carne = 3577 }
 
 -- equipo = «arma» | «escudo» | «armadura»: tira calidad y aplica el bono al atributo que toca.
 local RECETAS = {
@@ -47,6 +49,16 @@ local RECETAS = {
 	{ id = 21, prof = "alquimia", nombre = "Poción de vida pequeña", nivel = 1, resultado = 7876, cantidad = 1, xp = 6, ing = { { M.hierba, 2 } } },
 	{ id = 22, prof = "alquimia", nombre = "Poción de vida", nivel = 4, resultado = 266, cantidad = 1, xp = 15, ing = { { M.hierba, 3 }, { M.hueso, 1 } } },
 	{ id = 23, prof = "alquimia", nombre = "Poción de maná", nivel = 4, resultado = 268, cantidad = 1, xp = 15, ing = { { M.hierba, 3 }, { M.mineral, 1 } } },
+	-- Sastrería: armadura ligera (Druida y Hechicero). El cuero lo sueltan los Lobos Grises.
+	{ id = 31, prof = "sastreria", nombre = "Gorro de cuero", nivel = 1, resultado = 3355, cantidad = 1, xp = 10, equipo = "armadura", ing = { { M.cuero, 2 } } },
+	{ id = 32, prof = "sastreria", nombre = "Botas de cuero", nivel = 2, resultado = 3552, cantidad = 1, xp = 15, equipo = "armadura", ing = { { M.cuero, 3 } } },
+	{ id = 33, prof = "sastreria", nombre = "Pantalones de cuero", nivel = 3, resultado = 3559, cantidad = 1, xp = 20, equipo = "armadura", ing = { { M.cuero, 4 } } },
+	{ id = 34, prof = "sastreria", nombre = "Armadura de cuero", nivel = 4, resultado = 3361, cantidad = 1, xp = 25, equipo = "armadura", ing = { { M.cuero, 6 } } },
+	{ id = 35, prof = "sastreria", nombre = "Armadura tachonada", nivel = 8, resultado = 3378, cantidad = 1, xp = 45, equipo = "armadura", ing = { { M.cuero, 6 }, { M.lingote, 2 } } },
+	-- Cocina: platos que se comen (comida = efecto en server/scripts/crafteo/comida.lua, por actionid).
+	{ id = 41, prof = "cocina", nombre = "Jamón asado", nivel = 1, resultado = 3582, cantidad = 1, xp = 6, comida = 46301, ing = { { M.carne, 2 } } },
+	{ id = 42, prof = "cocina", nombre = "Caldo de huesos", nivel = 3, resultado = 9079, cantidad = 1, xp = 12, comida = 46302, ing = { { M.hueso, 2 }, { M.hierba, 2 } } },
+	{ id = 43, prof = "cocina", nombre = "Asado del cazador", nivel = 5, resultado = 22187, cantidad = 1, xp = 20, comida = 46303, ing = { { M.carne, 3 }, { M.hierba, 2 } } },
 }
 local POR_ID = {}
 for _, r in ipairs(RECETAS) do
@@ -175,6 +187,11 @@ local function fabricarUna(player, receta)
 	if item and calidad then
 		aplicarCalidad(item, receta, calidad, player:getName())
 	end
+	if item and receta.comida then
+		item:setActionId(receta.comida)
+		item:setAttribute(ITEM_ATTRIBUTE_NAME, cp(receta.nombre:lower()))
+		item:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, cp(Comida and Comida.describir(receta.comida) or ""))
+	end
 	-- 3) experiencia de profesión y registro
 	local xp = xpDe(player, receta.prof) + receta.xp
 	player:setStorageValue(PROFESIONES[receta.prof].storage, xp)
@@ -222,7 +239,7 @@ function usar.onUse(player, item)
 	end
 	return true
 end
-usar:aid(46101, 46102, 46103)
+usar:aid(46101, 46102, 46103, 46104, 46105)
 usar:register()
 
 local opcode = CreatureEvent("CrafteoOpcode")
@@ -269,7 +286,7 @@ arranque:register()
 local cmd = TalkAction("!oficios")
 function cmd.onSay(player)
 	local partes = {}
-	for _, clave in ipairs({ "herreria", "carpinteria", "alquimia" }) do
+	for _, clave in ipairs({ "herreria", "carpinteria", "alquimia", "sastreria", "cocina" }) do
 		local xp = xpDe(player, clave)
 		partes[#partes + 1] = ("%s %d"):format(PROFESIONES[clave].nombre, nivel(xp))
 	end
@@ -287,7 +304,7 @@ function cmdMat.onSay(player)
 		return false
 	end
 	-- la madera pesa 5 oz: poca, para que quepa
-	for _, par in ipairs({ { M.mineral, 60 }, { M.madera, 10 }, { M.hierba, 20 }, { M.hueso, 5 } }) do
+	for _, par in ipairs({ { M.mineral, 60 }, { M.madera, 10 }, { M.hierba, 20 }, { M.hueso, 5 }, { M.cuero, 20 }, { M.carne, 20 } }) do
 		player:addItem(par[1], par[2])
 	end
 	aviso(player, "Materiales de prueba entregados.")

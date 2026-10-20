@@ -22,7 +22,9 @@ local ORO = { 3031, 3035, 3043 } -- monedas: no se venden
 local ATRIBUTOS = { -- lo que el crafteo escribe en un objeto; se guarda y se restaura tal cual
 	{ "nombre", ITEM_ATTRIBUTE_NAME, true }, { "descripcion", ITEM_ATTRIBUTE_DESCRIPTION, true },
 	{ "ataque", ITEM_ATTRIBUTE_ATTACK }, { "defensa", ITEM_ATTRIBUTE_DEFENSE }, { "armadura", ITEM_ATTRIBUTE_ARMOR },
+	{ "aid", ITEM_ATTRIBUTE_ACTIONID }, -- los platos de la Cocina comen por actionid (crafteo/comida.lua)
 }
+local NUMERICOS = { "ataque", "defensa", "armadura", "aid" } -- -1 en la base = sin ese atributo
 
 local CP = { ["á"] = "\225", ["é"] = "\233", ["í"] = "\237", ["ó"] = "\243", ["ú"] = "\250", ["ñ"] = "\241",
 	["Á"] = "\193", ["É"] = "\201", ["Í"] = "\205", ["Ó"] = "\211", ["Ú"] = "\218", ["¡"] = "\161", ["¿"] = "\191", ["·"] = "\183" }
@@ -49,7 +51,7 @@ end
 -- ponytail: lista a mano; se amplía cuando aparezca otro objeto común en el mercado.
 local NOMBRES = { [5880] = "mineral de hierro", [5901] = "madera", [3736] = "hierba estrella", [3115] = "hueso",
 	[3110] = "lingote de hierro", [5941] = "mango", [7876] = "poción de vida pequeña", [266] = "poción de vida",
-	[268] = "poción de maná", [3457] = "pala", [3003] = "cuerda" }
+	[268] = "poción de maná", [3457] = "pala", [3003] = "cuerda", [5878] = "cuero", [3577] = "carne" }
 
 local function tipoNombre(id)
 	return NOMBRES[id] and cp(NOMBRES[id]) or ItemType(id):getName()
@@ -135,7 +137,7 @@ local function liquidar(player)
 			cantidad = Result.getNumber(q, "cantidad"), precio = Result.getNumber(q, "precio"),
 			attrs = {
 				nombre = Result.getString(q, "nombre"), descripcion = Result.getString(q, "descripcion"),
-				ataque = Result.getNumber(q, "ataque"), defensa = Result.getNumber(q, "defensa"), armadura = Result.getNumber(q, "armadura"),
+				ataque = Result.getNumber(q, "ataque"), defensa = Result.getNumber(q, "defensa"), armadura = Result.getNumber(q, "armadura"), aid = Result.getNumber(q, "aid"),
 			},
 		}
 	until not Result.next(q)
@@ -143,7 +145,7 @@ local function liquidar(player)
 	for _, f in ipairs(filas) do
 		-- marcar primero: si algo fallara al entregar, no se paga dos veces
 		db.query(("UPDATE `otmmo_mercado` SET `liquidada` = 1 WHERE `id` = %d"):format(f.id))
-		for _, k in ipairs({ "ataque", "defensa", "armadura" }) do
+		for _, k in ipairs(NUMERICOS) do
 			if f.attrs[k] == -1 then
 				f.attrs[k] = nil
 			end
@@ -212,9 +214,9 @@ local function publicar(player, clave, itemId, cantidad, precio)
 	if not item:remove(cantidad) then
 		return aviso(player, "No se pudo sacar el objeto.")
 	end
-	local ok = db.query(("INSERT INTO `otmmo_mercado` (`ciudad`, `vendedor`, `vendedor_nombre`, `item_id`, `cantidad`, `precio`, `nombre`, `descripcion`, `ataque`, `defensa`, `armadura`, `creado`) VALUES (%s, %d, %s, %d, %d, %d, %s, %s, %d, %d, %d, %d)")
+	local ok = db.query(("INSERT INTO `otmmo_mercado` (`ciudad`, `vendedor`, `vendedor_nombre`, `item_id`, `cantidad`, `precio`, `nombre`, `descripcion`, `ataque`, `defensa`, `armadura`, `aid`, `creado`) VALUES (%s, %d, %s, %d, %d, %d, %s, %s, %d, %d, %d, %d, %d)")
 		:format(db.escapeString(CIUDAD), player:getGuid(), db.escapeString(player:getName()), itemId, cantidad, precio,
-			db.escapeString(nombre), db.escapeString(a.descripcion or ""), a.ataque or -1, a.defensa or -1, a.armadura or -1, os.time()))
+			db.escapeString(nombre), db.escapeString(a.descripcion or ""), a.ataque or -1, a.defensa or -1, a.armadura or -1, a.aid or -1, os.time()))
 	if not ok then
 		dar(player, itemId, cantidad, a)
 		return aviso(player, "El mercado no está disponible; te devolvemos el objeto.")
@@ -233,7 +235,7 @@ local function comprar(player, id)
 		vendedor = Result.getNumber(q, "vendedor"), creado = Result.getNumber(q, "creado"),
 		attrs = {
 			nombre = Result.getString(q, "nombre"), descripcion = Result.getString(q, "descripcion"),
-			ataque = Result.getNumber(q, "ataque"), defensa = Result.getNumber(q, "defensa"), armadura = Result.getNumber(q, "armadura"),
+			ataque = Result.getNumber(q, "ataque"), defensa = Result.getNumber(q, "defensa"), armadura = Result.getNumber(q, "armadura"), aid = Result.getNumber(q, "aid"),
 		},
 	}
 	Result.free(q)
@@ -248,7 +250,7 @@ local function comprar(player, id)
 		return aviso(player, ("Te faltan %d de oro."):format(f.precio - player:getMoney() - player:getBankBalance()))
 	end
 	db.query(("UPDATE `otmmo_mercado` SET `estado` = 1, `comprador` = %d, `vendido` = %d WHERE `id` = %d"):format(player:getGuid(), os.time(), id))
-	for _, k in ipairs({ "ataque", "defensa", "armadura" }) do
+	for _, k in ipairs(NUMERICOS) do
 		if f.attrs[k] == -1 then
 			f.attrs[k] = nil
 		end
@@ -318,6 +320,7 @@ function arranque.onStartup()
 		`creado` INT NOT NULL, `estado` TINYINT NOT NULL DEFAULT 0, `liquidada` TINYINT NOT NULL DEFAULT 0,
 		`comprador` INT NOT NULL DEFAULT 0, `vendido` INT NOT NULL DEFAULT 0,
 		KEY `ciudad_estado` (`ciudad`, `estado`), KEY `vendedor` (`vendedor`, `estado`))]])
+	db.query("ALTER TABLE `otmmo_mercado` ADD COLUMN IF NOT EXISTS `aid` INT NOT NULL DEFAULT -1")
 	local tile = Tile(POS)
 	if tile and not tile:getItemById(ITEM) then
 		local t = Game.createItem(ITEM, 1, POS)

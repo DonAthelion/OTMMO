@@ -36,7 +36,13 @@ local DIFICULTAD = {
 }
 local POR_NOMBRE = { normal = 1, peligrosa = 2, mortal = 3 }
 
-local MATERIAL = { [5880] = "mineral de hierro", [3736] = "hierba estrella", [5901] = "madera" }
+local MATERIAL = { [5880] = "mineral de hierro", [3736] = "hierba estrella", [5901] = "madera", [5878] = "cuero", [3577] = "carne" }
+-- Lo que sueltan los monstruos de la región, directo a la bolsa de quien los mata (como lo recolectado):
+-- { material, probabilidad %, mínimo, máximo }. La dificultad multiplica la cantidad igual que al recolectar.
+local BOTIN = {
+	["Lobo Gris"] = { { 5878, 60, 1, 1 }, { 3577, 80, 1, 2 } },
+	["Bandido Gris"] = { { 5878, 25, 1, 1 } },
+}
 local NODO = { -- actionid -> objeto del nodo, material y rendimiento base
 	[46001] = { item = 1822, material = 5880, base = { 1, 2 }, nombre = "veta" },
 	[46002] = { item = 3681, material = 3736, base = { 1, 3 }, nombre = "hierba" },
@@ -181,6 +187,32 @@ local function recolectar(player, pos, aid)
 	end
 	aviso(player, ("Recolectas %d %s%s. Bolsa: %d/%d."):format(cantidad, MATERIAL[nodo.material], rica and " (veta rica)" or "", total(bolsa), CFG.LIMITE_BOLSA))
 end
+
+local botin = CreatureEvent("ExpedicionBotin")
+function botin.onDeath(creature, corpse, killer, mostDamageKiller)
+	local tabla = BOTIN[creature:getName()]
+	local player = mostDamageKiller and mostDamageKiller:getPlayer() or (killer and killer:getPlayer())
+	if not tabla or not player then
+		return true
+	end
+	local bolsa = bolsaDe(player)
+	local d = DIFICULTAD[dificultad(player)]
+	local partes = {}
+	for _, b in ipairs(tabla) do
+		local espacio = CFG.LIMITE_BOLSA - total(bolsa)
+		if espacio > 0 and math.random(100) <= b[2] then
+			local n = math.min(espacio, math.max(1, math.floor(math.random(b[3], b[4]) * d.rend)))
+			bolsa.items[b[1]] = (bolsa.items[b[1]] or 0) + n
+			guardarMaterial(player:getGuid(), b[1], bolsa.items[b[1]])
+			partes[#partes + 1] = ("%d %s"):format(n, MATERIAL[b[1]])
+		end
+	end
+	if #partes > 0 then
+		aviso(player, ("Despiezas: %s. Bolsa: %d/%d."):format(table.concat(partes, ", "), total(bolsa), CFG.LIMITE_BOLSA))
+	end
+	return true
+end
+botin:register()
 
 local usar = Action()
 function usar.onUse(player, item, fromPosition, target, toPosition, isHotkey)
