@@ -164,7 +164,9 @@ void UIWidget::drawChildren(const Rect& visibleRect, const DrawPoolType drawPane
         const float oldOpacity = g_drawPool.getOpacity();
 
         // decrease to self opacity
-        if (child->getOpacity() < oldOpacity)
+        // OT-MMO: only on the UI pane. On the MAP/LIGHT passes the current pool is the map's (drawn in
+        // parallel), so a semi-transparent sibling (e.g. a faded chat) leaked its opacity and blacked out the map.
+        if (drawPane == DrawPoolType::FOREGROUND && child->getOpacity() < oldOpacity)
             g_drawPool.setOpacity(child->getOpacity());
 
         child->draw(childVisibleRect, drawPane);

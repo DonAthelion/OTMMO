@@ -2047,6 +2047,65 @@ function layoutFloatingHud()
     gameBottomPanel:setMarginLeft(10)
     gameBottomPanel:setMarginBottom(10)
     gameBottomPanel:setSize(HUD_CHAT_SIZE)
+    startChatFade()
+end
+
+-- OT-MMO: el chat se desvanece cuando no se usa (como en WoW). Se enciende con el ratón encima,
+-- con texto escrito en la caja o al llegar un mensaje; tras CHAT_IDLE_MS sin uso baja a CHAT_IDLE_OPACITY.
+local CHAT_IDLE_OPACITY = 0.25
+local CHAT_IDLE_MS = 6000
+local chatLastActive = 0
+local chatCheckEvent, chatAnimEvent = nil, nil
+
+local function animateChatOpacity(target)
+    removeEvent(chatAnimEvent)
+    local function step()
+        local current = gameBottomPanel:getOpacity()
+        if math.abs(target - current) < 0.04 then
+            gameBottomPanel:setOpacity(target)
+            return
+        end
+        gameBottomPanel:setOpacity(current + (target - current) * 0.3)
+        chatAnimEvent = scheduleEvent(step, 30)
+    end
+    step()
+end
+
+function wakeChat()
+    chatLastActive = g_clock.millis()
+    if gameBottomPanel and gameBottomPanel:getOpacity() < 1 then
+        animateChatOpacity(1)
+    end
+end
+
+local function chatInUse()
+    local edit = modules.game_console.consoleTextEdit
+    return gameBottomPanel:containsPoint(g_window.getMousePosition()) or (edit and edit:getText() ~= '')
+end
+
+function startChatFade()
+    if not modules.game_console.otmmoWakeHooked then
+        -- Cada mensaje nuevo despierta el chat (las llamadas internas del módulo pasan por esta tabla).
+        local addTabText = modules.game_console.addTabText
+        modules.game_console.addTabText = function(...)
+            wakeChat()
+            return addTabText(...)
+        end
+        modules.game_console.otmmoWakeHooked = true
+    end
+    wakeChat()
+    removeEvent(chatCheckEvent)
+    -- ponytail: un sondeo cada 400 ms; barato y sin depender de eventos de hover de cada hijo del chat.
+    chatCheckEvent = cycleEvent(function()
+        if not g_game.isOnline() then
+            return
+        end
+        if chatInUse() then
+            wakeChat()
+        elseif g_clock.millis() - chatLastActive > CHAT_IDLE_MS and gameBottomPanel:getOpacity() > CHAT_IDLE_OPACITY then
+            animateChatOpacity(CHAT_IDLE_OPACITY)
+        end
+    end, 400)
 end
 
 function toggleInternalFocus()
