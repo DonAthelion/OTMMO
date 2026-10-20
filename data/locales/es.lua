@@ -8,6 +8,11 @@ locale = {
   thousandsSeperator = '.',
 
   translation = {
+    -- OT-MMO: textos cortos del chat flotante
+    ["Local Chat"] = "Local",
+    ["Chat Off"] = "Chat no",
+    ["Chat On"] = "Chat sí",
+    ["Type here to chat"] = "Escribe aquí para hablar",
     ["%d of experience per hour"] = "%d de experiencia por hora",
     ["%s XP for next level"] = "%s XP para el siguiente nivel",
     ["%s has finished the request"] = "%s ha terminado la solicitud",
@@ -413,7 +418,7 @@ locale = {
     ["Send automatically"] = "Enviar automáticamente",
     ["Server"] = "Servidor",
     ["Server List"] = "Lista de Servidores",
-    ["Server Log"] = "Registro del Servidor",
+    ["Server Log"] = "Servidor",
     ["Server list"] = "Lista de servidores",
     ["Server: %s"] = "Servidor: %s",
     ["Set Outfit"] = "Escoger vestimenta",
