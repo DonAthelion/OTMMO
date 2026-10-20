@@ -65,7 +65,7 @@ end
 local function buildTalkingToEntry(npcName, timestamp)
     local prefix = timestamp and (timestamp .. " ") or ""
     return {
-        text = prefix .. "talking to " .. npcName,
+        text = prefix .. "hablando con " .. npcName,
         color = NPC_DIALOG_HEADER_COLOR
     }
 end
@@ -208,7 +208,7 @@ function onNpcTalk(name, level, mode, text, channelId, creaturePos)
             end
             local fullText = text
             if mode == MessageModes.NpcFrom or mode == MessageModes.NpcFromStartBlock then
-                fullText = name .. " says: " .. text
+                fullText = name .. " dice: " .. text
             elseif mode == MessageModes.NpcTo then
                 fullText = name .. ": " .. text
             end

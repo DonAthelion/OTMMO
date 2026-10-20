@@ -56,7 +56,7 @@
 
     /* Chat & Console */
     .panelConsole { margin-top: 80px; --image-border: 4; padding: 1; padding-right: 12; padding-left: 4; padding-top: 4; padding-bottom: 4; height: 238px; --image-source: /images/ui/3pixel_frame_borderimage; }
-    .inputConsole { margin-bottom: 10px; display: inline-block; width: 288px; margin-left: 15px; margin-top: 5px; --placeholder: "Type here to chat"; --placeholder-color: #6E706F}
+    .inputConsole { margin-bottom: 10px; display: inline-block; width: 288px; margin-left: 15px; margin-top: 5px; --placeholder: "Escribe aquí para hablar"; --placeholder-color: #6E706F}
     .bottonChat { display: inline; margin-left: 308px; margin-bottom: 10px; font: cipsoftFont; }
     
     /* Buttons Panel */
@@ -71,8 +71,8 @@
     .currencySection { display: block; width: 100px; }
     .tradeCurrencyName { margin-top: 2px; }
     .tradeCurrencyIcon { margin-right: 5px; }
-    .tradeTabs { width: 50px; height: 34px; display: block; margin-left: auto; }
-    .tradeTab { width: 30px; height: -5px;  }
+    .tradeTabs { width: 62px; height: 34px; display: block; margin-left: auto; }
+    .tradeTab { width: 42px; height: -5px;  }
     .bottonTrade { --image-clip: 28 0 14 14; margin-right: 40px; }
     .bottonTrade:hover { --image-clip: 28 14 14 14; }
     .bottonTrade:active { --image-clip: 28 28 14 14; }
@@ -92,7 +92,7 @@
 
     /* Search Bar */
     .tradeSearchRow { height: 21px; margin: 2px 5px; }
-    .tradeSearchInput {  margin-left: -5px; --placeholder: "Type to search"; --placeholder-color: #6E706F; width: 100%;display: block; float: left;}
+    .tradeSearchInput {  margin-left: -5px; --placeholder: "Buscar..."; --placeholder-color: #6E706F; width: 100%;display: block; float: left;}
     .tradeSearchClear { --image-source: /game_cyclopedia/images/button_clear_search; float: right; margin-right: 5px; }
 
     /* Trade Footer & Controls */
@@ -100,7 +100,7 @@
     .tradeTopRow { padding-right: 56px; height: 14px; }
     #amountScrollBar { width: 130px; }
     .tradePreviewBox { background: #1a1a1a; position: absolute; right: 4px; top: 4px; }
-    .tradeBuyButton { width: 29px; height: -15px; position: absolute; right: 2px; bottom: 0px; }
+    .tradeBuyButton { width: 41px; height: -15px; position: absolute; right: 2px; bottom: 0px; }
     .tradeRows { margin-top: 2px; padding-right: 56px; }
     .tradeRow { height: 14px; }
     .tradeFooterLabel { width: 55px; }
@@ -150,13 +150,13 @@
         <!-- Header -->
         <div class="tradeHeader flex">
             <div class="currencySection">
-                <label class="fontText colorGrey" text="Currency:"></label>
-                <label class="tradeCurrencyName fontText colorWhite" text="Gold Coin"></label>
+                <label class="fontText colorGrey" text="Moneda:"></label>
+                <label class="tradeCurrencyName fontText colorWhite" text="Oro"></label>
             </div>
             <UIItem class="tradeCurrencyIcon iconBox sunkenBorder" item-id="3031" item-count="100" always-show-count="false" />
             <div class="tradeTabs">
-                <button id="tabBuy" class="tradeTab fontTitle" text="Buy" onclick="self:setTradeMode(self.BUY)"></button>
-                <button id="tabSell" class="tradeTab fontTitle" style="display:block;margin-top: 5px;" text="Sell" onclick="self:setTradeMode(self.SELL)"></button>
+                <button id="tabBuy" class="tradeTab fontTitle" text="Comprar" onclick="self:setTradeMode(self.BUY)"></button>
+                <button id="tabSell" class="tradeTab fontTitle" style="display:block;margin-top: 5px;" text="Vender" onclick="self:setTradeMode(self.SELL)"></button>
             </div>
         </div>
 
@@ -168,7 +168,7 @@
                 <UIItem class="iconBox item" *item="item.ptr" />
                 <div class="itemInfoBlock">
                     <label id="nameLabel" class="tradeItemName fontText" *text="short_text(item.name, 18)"></label>
-                    <label id="infoLabel" class="tradeItemInfo fontText" *text="short_text('Price ' .. item.price .. ', ' .. item.weight .. ' oz', 22)"></label>
+                    <label id="infoLabel" class="tradeItemInfo fontText" *text="short_text('Precio ' .. item.price .. ', ' .. item.weight .. ' oz', 22)"></label>
                 </div>
             </div>
         </div>
@@ -192,22 +192,22 @@
             <UIItem class="tradePreviewBox item borderGrey iconBox sunkenBorder" *item="self.selectedItem and self.selectedItem.ptr or nil" />
 
             <!-- Buy button (bottom right) -->
-            <button id="toggleButton" class="tradeBuyButton fontTitle" text="Buy" onclick="self:executeTrade()"></button>
+            <button id="toggleButton" class="tradeBuyButton fontTitle" text="Comprar" onclick="self:executeTrade()"></button>
 
             <!-- Rows (left) -->
             <div class="tradeRows">
                 <div class="tradeRow">
-                    <div class="tradeFooterLabel fontText colorGrey inlineBlock">Amount:</div>
+                    <div class="tradeFooterLabel fontText colorGrey inlineBlock">Cantidad:</div>
                     <input id="amountInput" class="tradeFooterAmountInput fontText colorWhite bgDark borderGrey inlineBlock" *text="self.amount" onchange="self:onAmountInputChange(event)" />
                 </div>
 
                 <div class="tradeRow">
-                    <div class="tradeFooterLabel fontText colorGrey inlineBlock">Price:</div>
+                    <div class="tradeFooterLabel fontText colorGrey inlineBlock">Precio:</div>
                     <label class="tradeFooterValue fontText colorWhite inlineBlock">{{self.totalPrice}}</label>
                 </div>
 
                 <div class="tradeRow">
-                    <div class="tradeFooterLabel fontText colorGrey inlineBlock">Gold:</div>
+                    <div class="tradeFooterLabel fontText colorGrey inlineBlock">Oro:</div>
                     <label id="playerMoneyDisplay" class="tradeFooterValue fontText colorWhite inlineBlock" text="0"></label>
                 </div>
             </div>
