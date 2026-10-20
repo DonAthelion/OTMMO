@@ -1,0 +1,297 @@
+-- Crafteo (fase 4): profesiones, estaciones, recetas, calidad y antiduplicación. Plan: vault OT-MMO/fase4/fase4.md.
+--
+-- Estaciones en la plaza de Refugio (creadas al arrancar): yunque (Herrería), mesa de alquimia (Alquimia) y
+-- banco de carpintero (Carpintería). Usarlas abre la ventana de crafteo del cliente (modules/game_crafteo).
+-- El servidor manda; el cliente solo pide. Opcode extendido 103:
+--   servidor -> cliente  «R|profesion|nombre|nivel|xp|xpNivel|xpSiguiente|r1~r2~...»   recetas de una estación
+--                        receta: id^nombre^nivel^resultado^cantidad^ingredientes^xp^equipo
+--                        ingredientes: «id:necesita:tiene,id:necesita:tiene»
+--   cliente -> servidor  «F|receta|veces»  fabricar (cada una es una carga de 2 s que moverse interrumpe)
+-- Antiduplicación: se quitan los ingredientes ANTES de crear el resultado; si no cabe, va al buzón.
+
+Crafteo = {}
+
+local OPCODE = 103
+local CARGA = 2000
+local NIVEL_MAX = 20
+
+-- El cliente pinta cp1252 y este archivo es UTF-8.
+local CP = { ["á"] = "\225", ["é"] = "\233", ["í"] = "\237", ["ó"] = "\243", ["ú"] = "\250", ["ñ"] = "\241",
+	["Á"] = "\193", ["É"] = "\201", ["Í"] = "\205", ["Ó"] = "\211", ["Ú"] = "\218", ["¡"] = "\161", ["¿"] = "\191", ["·"] = "\183" }
+local function cp(s)
+	return (s:gsub("[\194-\226][\128-\191]+", function(c)
+		return CP[c] or c
+	end))
+end
+
+local PROFESIONES = {
+	herreria = { nombre = "Herrería", storage = 47100, estacion = { item = 3458, pos = Position(997, 997, 7), aid = 46101 } },
+	alquimia = { nombre = "Alquimia", storage = 47101, estacion = { item = 27665, pos = Position(1003, 997, 7), aid = 46102 } },
+	carpinteria = { nombre = "Carpintería", storage = 47102, estacion = { item = 2319, pos = Position(997, 1003, 7), aid = 46103 } },
+}
+
+local M = { mineral = 5880, madera = 5901, hierba = 3736, hueso = 3115, lingote = 3110, mango = 5941 }
+
+-- equipo = «arma» | «escudo» | «armadura»: tira calidad y aplica el bono al atributo que toca.
+local RECETAS = {
+	{ id = 1, prof = "herreria", nombre = "Lingote de hierro", nivel = 1, resultado = M.lingote, cantidad = 1, xp = 5, ing = { { M.mineral, 2 } } },
+	{ id = 2, prof = "herreria", nombre = "Hacha de hierro", nivel = 2, resultado = 3274, cantidad = 1, xp = 20, equipo = "arma", ing = { { M.lingote, 3 }, { M.mango, 1 } } },
+	{ id = 3, prof = "herreria", nombre = "Espada de hierro", nivel = 3, resultado = 3264, cantidad = 1, xp = 25, equipo = "arma", ing = { { M.lingote, 3 }, { M.mango, 1 } } },
+	{ id = 4, prof = "herreria", nombre = "Yelmo de hierro", nivel = 4, resultado = 3353, cantidad = 1, xp = 25, equipo = "armadura", ing = { { M.lingote, 3 } } },
+	{ id = 5, prof = "herreria", nombre = "Escudo de acero", nivel = 6, resultado = 3409, cantidad = 1, xp = 40, equipo = "escudo", ing = { { M.lingote, 5 }, { M.madera, 2 } } },
+	{ id = 6, prof = "herreria", nombre = "Cota de mallas", nivel = 8, resultado = 3358, cantidad = 1, xp = 60, equipo = "armadura", ing = { { M.lingote, 6 } } },
+	{ id = 11, prof = "carpinteria", nombre = "Mango", nivel = 1, resultado = M.mango, cantidad = 1, xp = 5, ing = { { M.madera, 2 } } },
+	{ id = 12, prof = "carpinteria", nombre = "Lanza", nivel = 2, resultado = 3277, cantidad = 1, xp = 15, equipo = "arma", ing = { { M.madera, 2 }, { M.lingote, 1 } } },
+	{ id = 13, prof = "carpinteria", nombre = "Escudo de madera", nivel = 3, resultado = 3412, cantidad = 1, xp = 20, equipo = "escudo", ing = { { M.madera, 5 } } },
+	{ id = 14, prof = "carpinteria", nombre = "Arco", nivel = 5, resultado = 3350, cantidad = 1, xp = 35, equipo = "arma", ing = { { M.madera, 6 }, { M.hierba, 1 } } },
+	{ id = 21, prof = "alquimia", nombre = "Poción de vida pequeña", nivel = 1, resultado = 7876, cantidad = 1, xp = 6, ing = { { M.hierba, 2 } } },
+	{ id = 22, prof = "alquimia", nombre = "Poción de vida", nivel = 4, resultado = 266, cantidad = 1, xp = 15, ing = { { M.hierba, 3 }, { M.hueso, 1 } } },
+	{ id = 23, prof = "alquimia", nombre = "Poción de maná", nivel = 4, resultado = 268, cantidad = 1, xp = 15, ing = { { M.hierba, 3 }, { M.mineral, 1 } } },
+}
+local POR_ID = {}
+for _, r in ipairs(RECETAS) do
+	POR_ID[r.id] = r
+end
+
+-- Calidad: probabilidades a nivel 1 y a nivel 20 (se interpola) y bono al atributo.
+local CALIDADES = {
+	{ nombre = "común", n1 = 85, n20 = 40, bono = 0 },
+	{ nombre = "poco común", n1 = 14, n20 = 40, bono = 1 },
+	{ nombre = "rara", n1 = 1, n20 = 17, bono = 2 },
+	{ nombre = "épica", n1 = 0, n20 = 3, bono = 3 },
+}
+
+-- Nivel de profesión a partir de la experiencia: para pasar del nivel n al n+1 hacen falta 25·n puntos.
+local function xpParaNivel(n)
+	return 25 * n * (n - 1) / 2
+end
+
+local function nivel(xp)
+	local n = 1
+	while n < NIVEL_MAX and xp >= xpParaNivel(n + 1) do
+		n = n + 1
+	end
+	return n
+end
+
+local function xpDe(player, prof)
+	return math.max(0, player:getStorageValue(PROFESIONES[prof].storage))
+end
+
+local function cuenta(player, id)
+	return player:getItemCount(id)
+end
+
+local function aviso(player, texto)
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp(texto))
+end
+
+local function enviarRecetas(player, prof)
+	local p = PROFESIONES[prof]
+	local xp = xpDe(player, prof)
+	local n = nivel(xp)
+	local filas = {}
+	for _, r in ipairs(RECETAS) do
+		if r.prof == prof then
+			local ing = {}
+			for _, i in ipairs(r.ing) do
+				ing[#ing + 1] = ("%d:%d:%d"):format(i[1], i[2], cuenta(player, i[1]))
+			end
+			filas[#filas + 1] = table.concat({ r.id, r.nombre, r.nivel, r.resultado, r.cantidad, table.concat(ing, ","), r.xp, r.equipo and 1 or 0 }, "^")
+		end
+	end
+	player:sendExtendedOpcode(OPCODE, cp(("R|%s|%s|%d|%d|%d|%d|%s"):format(prof, p.nombre, n, xp, xpParaNivel(n),
+		n < NIVEL_MAX and xpParaNivel(n + 1) or xpParaNivel(n), table.concat(filas, "~"))))
+end
+
+local function tirarCalidad(n)
+	local t = (n - 1) / (NIVEL_MAX - 1)
+	local tirada, acum = math.random() * 100, 0
+	for i = #CALIDADES, 1, -1 do -- de la mejor a la peor: la común se queda con el resto
+		local c = CALIDADES[i]
+		acum = acum + c.n1 + (c.n20 - c.n1) * t
+		if i > 1 and tirada < acum then
+			return c
+		end
+	end
+	return CALIDADES[1]
+end
+
+local function aplicarCalidad(item, receta, calidad, autor)
+	if calidad.bono > 0 then
+		local tipo = ItemType(receta.resultado)
+		if receta.equipo == "arma" then
+			if tipo:getAttack() > 0 then
+				item:setAttribute(ITEM_ATTRIBUTE_ATTACK, tipo:getAttack() + calidad.bono)
+			end
+		elseif receta.equipo == "escudo" then
+			item:setAttribute(ITEM_ATTRIBUTE_DEFENSE, tipo:getDefense() + calidad.bono)
+		elseif receta.equipo == "armadura" then
+			item:setAttribute(ITEM_ATTRIBUTE_ARMOR, tipo:getArmor() + calidad.bono)
+		end
+	end
+	item:setAttribute(ITEM_ATTRIBUTE_NAME, cp(receta.nombre:lower() .. " (" .. calidad.nombre .. ")"))
+	item:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, cp(("Calidad %s. Hecho por %s."):format(calidad.nombre, autor)))
+end
+
+local function puedeFabricar(player, receta)
+	local n = nivel(xpDe(player, receta.prof))
+	if n < receta.nivel then
+		return false, ("Necesitas %s nivel %d."):format(PROFESIONES[receta.prof].nombre, receta.nivel)
+	end
+	for _, i in ipairs(receta.ing) do
+		if cuenta(player, i[1]) < i[2] then
+			return false, "Te faltan materiales."
+		end
+	end
+	local e = PROFESIONES[receta.prof].estacion.pos
+	if player:getPosition():getDistance(e) > 2 or player:getPosition().z ~= e.z then
+		return false, "Acércate a la estación."
+	end
+	return true
+end
+
+local function fabricarUna(player, receta)
+	local ok, motivo = puedeFabricar(player, receta)
+	if not ok then
+		aviso(player, motivo)
+		return false
+	end
+	-- 1) quitar ingredientes; si algo falla aquí, no se crea nada
+	for _, i in ipairs(receta.ing) do
+		if not player:removeItem(i[1], i[2]) then
+			aviso(player, "Te faltan materiales.")
+			return false
+		end
+	end
+	-- 2) crear el resultado
+	local antes = nivel(xpDe(player, receta.prof))
+	local calidad = receta.equipo and tirarCalidad(antes) or nil
+	local item = player:addItem(receta.resultado, receta.cantidad, false)
+	if not item then
+		item = player:getInbox():addItem(receta.resultado, receta.cantidad)
+		aviso(player, "No cabía en tu mochila: está en tu buzón.")
+	end
+	if item and calidad then
+		aplicarCalidad(item, receta, calidad, player:getName())
+	end
+	-- 3) experiencia de profesión y registro
+	local xp = xpDe(player, receta.prof) + receta.xp
+	player:setStorageValue(PROFESIONES[receta.prof].storage, xp)
+	local despues = nivel(xp)
+	db.query(("INSERT INTO `otmmo_crafteo` (`player_id`, `receta`, `calidad`, `fecha`) VALUES (%d, %d, %s, %d)")
+		:format(player:getGuid(), receta.id, db.escapeString(calidad and calidad.nombre or ""), os.time()))
+	player:getPosition():sendMagicEffect(CONST_ME_BLOCKHIT)
+	aviso(player, ("Fabricas %s%s. +%d de %s."):format(receta.nombre, calidad and (" (" .. calidad.nombre .. ")") or "",
+		receta.xp, PROFESIONES[receta.prof].nombre))
+	if despues > antes then
+		aviso(player, ("¡%s sube a nivel %d!"):format(PROFESIONES[receta.prof].nombre, despues))
+		player:getPosition():sendMagicEffect(CONST_ME_FIREWORK_YELLOW)
+	end
+	return true
+end
+
+local function fabricar(player, receta, veces)
+	local ok, motivo = puedeFabricar(player, receta)
+	if not ok then
+		aviso(player, motivo)
+		return
+	end
+	Lanzamiento.iniciar(player, nil, 0, receta.nombre, CARGA, function(p)
+		local hecho = fabricarUna(p, receta)
+		enviarRecetas(p, receta.prof)
+		if hecho and veces > 1 then
+			addEvent(function(id)
+				local pp = Player(id)
+				if pp then
+					fabricar(pp, receta, veces - 1)
+				end
+			end, 100, p:getId())
+		end
+	end)
+end
+
+-- Eventos -----------------------------------------------------------------------------------------
+
+local usar = Action()
+function usar.onUse(player, item)
+	for clave, p in pairs(PROFESIONES) do
+		if p.estacion.aid == item:getActionId() then
+			enviarRecetas(player, clave)
+		end
+	end
+	return true
+end
+usar:aid(46101, 46102, 46103)
+usar:register()
+
+local opcode = CreatureEvent("CrafteoOpcode")
+function opcode.onExtendedOpcode(player, op, buffer)
+	if op ~= OPCODE then
+		return
+	end
+	local id, veces = buffer:match("^F|(%d+)|(%d+)")
+	local receta = POR_ID[tonumber(id)]
+	if receta then
+		fabricar(player, receta, math.max(1, math.min(10, tonumber(veces) or 1)))
+	end
+end
+opcode:register()
+
+local login = CreatureEvent("CrafteoLogin")
+function login.onLogin(player)
+	player:registerEvent("CrafteoOpcode")
+	return true
+end
+login:register()
+
+local arranque = GlobalEvent("CrafteoArranque")
+function arranque.onStartup()
+	db.query([[CREATE TABLE IF NOT EXISTS `otmmo_crafteo` (
+		`id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+		`player_id` INT NOT NULL, `receta` INT NOT NULL, `calidad` VARCHAR(16) NOT NULL, `fecha` INT NOT NULL,
+		KEY `jugador` (`player_id`))]])
+	for _, p in pairs(PROFESIONES) do
+		local e = p.estacion
+		local tile = Tile(e.pos)
+		if tile and not tile:getItemById(e.item) then
+			local it = Game.createItem(e.item, 1, e.pos)
+			if it then
+				it:setActionId(e.aid)
+			end
+		end
+	end
+	return true
+end
+arranque:register()
+
+-- !oficios: nivel de cada profesión.
+local cmd = TalkAction("!oficios")
+function cmd.onSay(player)
+	local partes = {}
+	for _, clave in ipairs({ "herreria", "carpinteria", "alquimia" }) do
+		local xp = xpDe(player, clave)
+		partes[#partes + 1] = ("%s %d"):format(PROFESIONES[clave].nombre, nivel(xp))
+	end
+	aviso(player, "Oficios: " .. table.concat(partes, " · ") .. ".")
+	return true
+end
+cmd:groupType("normal")
+cmd:register()
+
+-- ponytail: !materiales da un montón de cada material, solo a los personajes de prueba; quitar antes de abrir.
+local PROBADORES = { ["Prueba Uno"] = true, ["Prueba Dos"] = true }
+local cmdMat = TalkAction("!materiales")
+function cmdMat.onSay(player)
+	if not PROBADORES[player:getName()] then
+		return false
+	end
+	-- la madera pesa 5 oz: poca, para que quepa
+	for _, par in ipairs({ { M.mineral, 60 }, { M.madera, 10 }, { M.hierba, 20 }, { M.hueso, 5 } }) do
+		player:addItem(par[1], par[2])
+	end
+	aviso(player, "Materiales de prueba entregados.")
+	return true
+end
+cmdMat:groupType("normal")
+cmdMat:register()
