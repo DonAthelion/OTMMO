@@ -15,7 +15,9 @@ local CFG = {
 	ITEM_COLUMNA = 2152, -- «stone pillar»: sólida pero no bloquea proyectiles; la cobertura la da el actionid
 	CADA = 12000, -- ms entre gritos
 	CANALIZA = 4000, -- ms de aviso ¡ESCÓNDETE!
-	DANIO = { 60, 90 },
+	DANIO = { 25, 35 }, -- % de la vida máxima: castiga igual a un nivel 7 que a un nivel 50
+	LUCES = { Position(1200, 1000, 7), Position(1214, 1000, 7), Position(1200, 1010, 7), Position(1214, 1010, 7), Position(1207, 1000, 7), Position(1207, 1010, 7) },
+	ITEM_LUZ = 171, -- «coal basin», como en la Cripta
 	PASO = 250, -- ms del reloj de la sala
 	PROBADORES = { ["Prueba Uno"] = true, ["Prueba Dos"] = true },
 }
@@ -90,7 +92,8 @@ local function resolver(j, jugadores)
 	origen:sendMagicEffect(CONST_ME_MORTAREA)
 	for _, p in ipairs(jugadores) do
 		if LineaVision.expuesto(origen, p:getPosition()) then
-			doTargetCombatHealth(j, p, COMBAT_DEATHDAMAGE, -CFG.DANIO[1], -CFG.DANIO[2], CONST_ME_MORTAREA)
+			local m = p:getMaxHealth()
+			doTargetCombatHealth(j, p, COMBAT_DEATHDAMAGE, -math.floor(m * CFG.DANIO[1] / 100), -math.floor(m * CFG.DANIO[2] / 100), CONST_ME_MORTAREA)
 			p:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp("El Grito Sepulcral te alcanzó: no estabas a cubierto."))
 			logger.info("[SalaPrueba] {} expuesto en {}", p:getName(), p:getPosition():toString())
 		else
@@ -102,6 +105,12 @@ local function resolver(j, jugadores)
 end
 
 local function tick()
+	for _, p in ipairs(CFG.LUCES) do
+		local t = Tile(p)
+		if t and not t:getItemById(CFG.ITEM_LUZ) then
+			Game.createItem(CFG.ITEM_LUZ, 1, p)
+		end
+	end
 	addEvent(tick, CFG.PASO)
 	local jugadores = jugadoresEnSala()
 	if #jugadores == 0 then
@@ -170,6 +179,12 @@ function arranque.onStartup()
 			end
 		elseif not tile then
 			logger.warn("[SalaPrueba] falta la casilla {}: regenera el mapa (scripts/generar-mapa-vacio.py)", p:toString())
+		end
+	end
+	for _, p in ipairs(CFG.LUCES) do
+		local t = Tile(p)
+		if t and not t:getItemById(CFG.ITEM_LUZ) then
+			Game.createItem(CFG.ITEM_LUZ, 1, p)
 		end
 	end
 	addEvent(tick, CFG.PASO)
