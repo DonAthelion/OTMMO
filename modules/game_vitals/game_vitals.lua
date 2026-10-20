@@ -49,7 +49,69 @@ local function onTargetHealth(creature)
     end
 end
 
+-- Barra de lanzamiento: el servidor (server/scripts/lanzamiento.lua) avisa por el opcode 101
+-- «I|nombre|ms» al empezar la carga y «F|ok» o «F|x» al terminar o interrumpirse.
+local OPCODE_LANZAMIENTO = 101
+local NOMBRES = { Regeneracion = 'Regeneración' } -- el servidor envía los nombres sin acentos
+local carga = nil -- { inicio, ms, evento }
+
+local function pintarCarga()
+    local ui = vitalsController.ui and vitalsController.ui.cast
+    if not ui or not carga then
+        return
+    end
+    local frac = math.min(1, (g_clock.millis() - carga.inicio) / carga.ms)
+    ui.fill:setWidth(math.max(1, math.floor((ui:getWidth() - 2) * frac)))
+end
+
+local function cerrarCarga(ok)
+    local ui = vitalsController.ui and vitalsController.ui.cast
+    if carga and carga.evento then
+        removeEvent(carga.evento)
+    end
+    carga = nil
+    if not ui then
+        return
+    end
+    if ok then
+        ui:hide()
+    else -- interrumpida: se queda un momento en rojo
+        ui.fill:setBackgroundColor('#a5463b')
+        ui.name:setText('Interrumpido')
+        scheduleEvent(function()
+            if not carga then
+                ui:hide()
+            end
+        end, 600)
+    end
+end
+
+local function onLanzamiento(protocol, opcode, buffer)
+    local partes = buffer:split('|')
+    local ui = vitalsController.ui and vitalsController.ui.cast
+    if not ui then
+        return
+    end
+    if partes[1] == 'I' then
+        cerrarCarga(true)
+        carga = { inicio = g_clock.millis(), ms = tonumber(partes[3]) or 1000 }
+        ui.fill:setBackgroundColor('#d07a41')
+        ui.name:setText(NOMBRES[partes[2]] or partes[2])
+        ui:show()
+        pintarCarga()
+        carga.evento = cycleEvent(pintarCarga, 30)
+    elseif partes[1] == 'F' then
+        cerrarCarga(partes[2] == 'ok')
+    end
+end
+
 function vitalsController:onInit()
+    ProtocolGame.registerExtendedOpcode(OPCODE_LANZAMIENTO, onLanzamiento)
+end
+
+function vitalsController:onTerminate()
+    ProtocolGame.unregisterExtendedOpcode(OPCODE_LANZAMIENTO)
+    cerrarCarga(true)
 end
 
 function vitalsController:onGameStart()
