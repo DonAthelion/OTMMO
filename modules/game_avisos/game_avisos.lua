@@ -1,8 +1,8 @@
 -- OT-MMO: avisos de jefe (Boss Warning System), estilo DBM. Solo pinta: el servidor
 -- (server/scripts/combate/avisos.lua) decide qué, a quién y cuándo, y resuelve el golpe con su reloj.
 -- Opcode extendido 106:
---   «A|id|tipo|habilidad|ms»           aviso principal: banda grande, cuenta atrás y bordes de pantalla
---   «T|id|habilidad|ms[|tipo]»         barra de «próximas habilidades», con el color de su tipo
+--   «A|id|tipo|habilidad|ms[|icono]»   aviso principal: banda grande, cuenta atrás y bordes de pantalla
+--   «T|id|habilidad|ms[|tipo[|icono]]» barra de «próximas habilidades», con el color de su tipo
 --   «S|id|texto|ms»                    alerta secundaria (quien no es el afectado)
 --   «Z|id|tipo|ms|z|x,y;x,y…»          telegrafiado en el suelo: casillas que se llenan hasta el impacto
 --   «Z|id|tipo|ms|@idCriatura|radio»   telegrafiado que sigue a una criatura
@@ -22,6 +22,9 @@ local TIPOS = {
     SEPARENSE = { '¡ALÉJATE DE TUS COMPAÑEROS!', '#5aa8e0', '«' },
     AGRUPENSE = { '¡AGRÚPENSE!', '#6ac08a', '+' },
 }
+-- Dibujo de cada habilidad (arte/iconos-jefe/build.py): posición en la tira jefe-32 / jefe-64.
+local ICONOS = { grito = 0, mazazo = 1, maldicion = 2 }
+
 -- Color del suelo por tipo de zona (PELIGRO y SEGURO son solo de suelo).
 local SUELO = { PELIGRO = 'd8402f', SEGURO = '48c27a', DEFIENDETE = 'e8823a', INTERRUMPE = 'a855e0',
                 MUEVETE = 'd8402f', SEPARENSE = '5aa8e0', AGRUPENSE = '6ac08a' }
@@ -174,6 +177,7 @@ local function pintar()
             local latido = 0.5 + 0.5 * math.sin(t / (rapido and 70 or 160))
             p:setBorderColor(color .. hex2(140 + 115 * latido))
             p.icono:setBackgroundColor(color .. hex2(rapido and (90 + 120 * latido) or 90))
+            p.icono.dibujo:setOpacity(rapido and (0.75 + 0.25 * latido) or 1)
             p.cuenta:setColor(rapido and color or '#ffffff')
             if marco then
                 marco:setBorderColor(color .. hex2((rapido and 120 or 60) + (rapido and 120 or 70) * latido))
@@ -248,6 +252,12 @@ local function onOpcode(protocol, opcode, buffer)
         w.titulo:setText(tipo[1])
         w.titulo:setColor(tipo[2])
         w.habilidad:setText(p[4] or '')
+        local ic = ICONOS[p[6] or '']
+        w.icono.dibujo:setVisible(ic ~= nil)
+        w.icono.simbolo:setVisible(ic == nil)
+        if ic then
+            w.icono.dibujo:setImageClip({ x = ic * 64, y = 0, width = 64, height = 64 })
+        end
         w.icono.simbolo:setText(tipo[3])
         w.icono:setBorderColor(tipo[2])
         w.barra.fill:setBackgroundColor(tipo[2])
@@ -265,8 +275,15 @@ local function onOpcode(protocol, opcode, buffer)
         local tipo = TIPOS[p[5] or ''] or { '', '#c7a86b', '·' }
         local w = g_ui.createWidget('BarraAviso', panel.proximas)
         w.nombre:setText(p[3] or '')
-        w.icono:setText(tipo[3])
-        w.icono:setColor(tipo[2])
+        local ic = ICONOS[p[6] or '']
+        if ic then
+            w.dibujo:setImageClip({ x = ic * 32, y = 0, width = 32, height = 32 })
+            w.icono:setText('')
+        else
+            w.dibujo:hide()
+            w.icono:setText(tipo[3])
+            w.icono:setColor(tipo[2])
+        end
         barras[id] = { widget = w, fin = ahora + ms, total = math.max(1, ms), color = tipo[2] }
         ordenarBarras()
         arrancar()

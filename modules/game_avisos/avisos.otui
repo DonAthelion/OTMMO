@@ -24,12 +24,21 @@ BarraAviso < UIWidget
     width: 4
     phantom: true
 
+  UIWidget
+    id: dibujo
+    anchors.left: franja.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 3
+    size: 18 18
+    image-source: /images/game/avisos/jefe-32
+    phantom: true
+
   Label
     id: icono
     anchors.left: franja.right
     anchors.verticalCenter: parent.verticalCenter
     margin-left: 6
-    width: 14
+    width: 18
     text-align: center
     font: verdana-11px-rounded
     phantom: true
@@ -83,6 +92,13 @@ UIWidget
       size: 60 60
       border-width: 2
       phantom: true
+
+      UIWidget
+        id: dibujo
+        anchors.centerIn: parent
+        size: 56 56
+        image-source: /images/game/avisos/jefe-64
+        phantom: true
 
       Label
         id: simbolo
