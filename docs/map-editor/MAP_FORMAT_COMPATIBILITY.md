@@ -87,6 +87,7 @@ Resultados (20-oct-2026):
 | `maps/vigilia/vigilia.otbm` (base E2) | OK, 301/301 casillas, `casas=52` |
 | `maps/vigilia/vigilia.otbm` (E3-E4) | OK, 303/303, `casas=52 con_puerta=52 aids=5`, `cambios_de_piso=2/2` |
 | ese mismo guardado por el editor con una casilla NUEVA en el piso 6 | OK, 48 181 casillas (la nueva incluida) |
+| `maps/vigilia/vigilia.otbm` (E5) | OK, 308/308 con banderas, `casillas_pvp_comprobadas=3`, 52 casas con puerta, 5 aids, 2/2 escaleras |
 
 La sonda además comprueba (E3): casas con puerta reconocida por Canary (`House:getDoorCount`), casilla del templo de
 cada pueblo transitable, objetos con actionId (estaciones) y cada cambio de piso (escaleras, agujeros): que Canary
@@ -94,7 +95,12 @@ vea el flag y que el destino calculado con las reglas de `Tile::queryDestination
 contar puertas materializa las casillas de casa, porque **Canary crea las casillas de forma perezosa** (`MapCache`):
 una puerta o cama solo se registra en su casa cuando su casilla se crea.
 
+Desde E5 cada casilla de muestra lleva también sus banderas OTBM y la sonda comprueba que Canary aplique la misma
+(PZ / sin PvP / PvP). Ojo: Canary usa **LuaJIT 2.1** (Lua 5.1): nada de operadores de bits `&`, se usa `bit.band`.
+
 Reglas de Canary 3.6.1 que afectan al mapa (de `iomap.cpp`):
+- Banderas de zona: PZ (1), sin PvP (4), PvP (16), sin logout (8). Si hay varias, **solo una** de las tres de zona:
+  PZ > sin PvP > PvP.
 - En casillas de **casa** se descartan los objetos **movibles** (aviso en el log) y las **camas y papeleras** (sin
   aviso: viven en la base de datos). `validar_otbm.py` da error con objetos movibles en casas.
 - Puerta de casa = objeto `type="door"` en una casilla de casa con house door id (atributo 14) distinto de 0.

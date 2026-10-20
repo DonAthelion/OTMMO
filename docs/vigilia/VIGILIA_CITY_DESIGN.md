@@ -162,15 +162,49 @@ Estaciones de crafteo (cuando Vigilia sea el mapa activo hay que cambiar las `po
 | Estación | Item | actionId | Posición |
 |---|---|---|---|
 | Herrería | 3458 (yunque) | 46101 | 1344,1405,7 |
-| Carpintería | 2319 (banco) | 46103 | 1349,1405,7 |
+| Carpintería | **2743** (block of wood; antes 2319) | 46103 | 1349,1405,7 |
 | Sastrería | 24414 (mesa de costura) | 46104 | 1355,1405,7 |
-| Alquimia | 27665 (mesa de alquimia) | 46102 | 1346,1415,7 |
+| Alquimia | **8995** (alchemical apparatus; antes 27665) | 46102 | 1346,1415,7 |
 | Cocina | 2535 (horno) | 46105 | 1354,1415,7 |
 
-Ojo: 2319 y 27665 son **movibles** en Tibia (sin flag `unmove`); sobre casillas públicas un jugador podría
-empujarlos. Si molesta, el script de crafteo puede recolocarlos al arrancar (ya conoce la posición).
+**E5**: 2319 y 27665 eran **movibles** (sin flag `unmove` en appearances.dat): un jugador podía empujarlas. Se
+cambiaron por equivalentes inamovibles del mismo oficio: **2743 «block of wood»** (carpintería, con leña 2742 al lado)
+y **8995 «alchemical apparatus»** (alquimia); mismo actionId. **Al activar Vigilia, en `crafteo.lua` poner
+`carpinteria.estacion.item = 2743` y `alquimia.estacion.item = 8995`** (el arranque recrea la estación si no encuentra
+ese id en su posición: con el id viejo pondría un duplicado).
+
+## E5: coliseo, parque, plazas, paseo y tienda (`completar_vigilia.mts`)
+
+| Qué | Dónde | Detalle |
+|---|---|---|
+| **Coliseo** | reserva 1469-1493 × 1385-1411, centro 1481,1398 | Muro exterior `stone wall` con **entrada de espectadores** al oeste (1469-1470 × 1397-1399, frente al camino del Coliseo). Gradas (`dark stone floor`) en anillo con 32 bancos y 3 braseros. Barrera baja (`low stone-wooden wall`) alrededor de la arena: los espectadores no entran. **Arena**: 105 casillas (y 1395-1401) con el flag **PVPZONE** (zona 11). **2 salas de preparación** (norte y sur, 38 casillas cada una, **PZ**, zonas 12 y 13): se entra desde las gradas por (1481,1389) / (1481,1407) y se pasa a la arena por las puertas (1481,1394) / (1481,1402). |
+| **Parque del Faro** | 1382-1418 × 1318-1336 (zona 8) | Paseos de 3 en cruz (y 1326-1328, x 1399-1401) unidos a la calle del Faro, plazoleta con fuente 2×2 en (1400,1327), 12 bancos, 4 farolas, los árboles de la base |
+| **Plazas secundarias** | (1363,1373) estatua · (1435,1372) fuente · (1435,1424) estatua | Disco de losas r = 3, 4 bancos, farola, vereda a la calle; zonas 20-22 |
+| **Paseo marítimo** | costa sur, de (1330,1458) a (1470,1448), 415 casillas (zona 14) | Losas grises entre la hierba y la playa, farolas y bancos cada 9 casillas; pasa junto al puerto |
+| **Tienda de Maren** | 1411-1418 × 1353-1358 (zona 10) | `framework wall`, puerta (1412,1358) con camino a la calle, mostrador y estantes; techo |
+| **Tablones** | mercado (1381,1404) · puerto (1406,1468) | Letrero 2012 con texto («Tablon del mercado de jugadores», «Tablon de contratos y expediciones») |
+
+Zonas PvP en Canary 3.6.1 (comprobado en el código y en el Canary aislado): el OTBM marca cada casilla con
+`OTBM_ATTR_TILE_FLAGS`; `iomap.cpp` aplica **una sola**: PZ (1) > sin PvP (4) > PvP (16) → `TILESTATE_PVPZONE`.
+La arena no lleva PZ; el resto de la ciudad conserva sus PZ (plaza, templo, depot, mercado, taberna, salas de
+preparación) y las calles quedan como antes (sin bandera).
+
+## NPC y objetos de script (posiciones para cuando se active Vigilia)
+
+Casillas libres y transitables; los scripts los crean. También en `maps/vigilia/construccion.json` → `npc`.
+
+| Quién / qué | Posición | Nota |
+|---|---|---|
+| Sacerdote | 1400,1371,7 | detrás del altar del templo |
+| Banquero | 1422,1380,7 | detrás del mostrador del banco |
+| Tabernero | 1422,1414,7 | detrás de la barra |
+| Tendera Maren | 1414,1354,7 | detrás del mostrador de su tienda (se llega por el extremo libre) |
+| Tablón del mercado de jugadores | 1381,1404,7 | ya puesto (letrero 2012); al norte del mercado |
+| Tablón de contratos / expediciones | 1406,1468,7 | ya puesto (letrero 2012); en el malecón |
+| Portal a la Cripta | 1418,1470,7 | casilla reservada en el malecón (zona 201) |
+| Portal de expediciones | 1413,1470,7 | casilla reservada en el malecón (zona 202) |
 
 ## Pendiente (edición en el editor, no por script)
 
-Coliseo (gradas, accesos), Parque, NPC (sacerdote, banquero, tabernero, vendedores), decoración de calles y plaza,
-interiores de casas (los pone cada dueño), spawns fuera de la ciudad. Ver `VIGILIA_PROGRESS.md`.
+Scripts de NPC/portales/tablones (posiciones arriba), decoración fina de calles, interiores de casas (los pone cada
+dueño), spawns fuera de la ciudad. Ver `VIGILIA_PROGRESS.md`.

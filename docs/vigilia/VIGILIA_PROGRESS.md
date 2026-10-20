@@ -1,5 +1,22 @@
 # Vigilia — progreso
 
+## E5 · terminar la ciudad (20-oct-2026)
+
+Hecho (`tools/map-editor/scripts/completar_vigilia.mts`, aplicado una vez sobre el mapa E3; respaldo previo):
+- [x] Coliseo: arena con **zona PvP real** (flag de casilla PVPZONE), gradas con bancos, barrera, 2 salas de
+      preparación (PZ) con puerta a la arena, entrada de espectadores fuera de la arena.
+- [x] Parque del Faro (paseos, fuente, bancos, farolas), 3 plazas secundarias, paseo marítimo por la costa sur.
+- [x] Tienda general de Maren (edificio nuevo), tablones del mercado y del puerto, reservas de los 2 portales.
+- [x] Estaciones inamovibles: carpintería 2319 → **2743**, alquimia 27665 → **8995** (actualizar `crafteo.lua`).
+- [x] Posiciones de NPC documentadas (sin scripts): sacerdote, banquero, tabernero, Maren, tablones, portales.
+- [x] `validar_otbm.py` 0 errores; `probar-en-canary.sh` OK: 308/308 casillas de muestra **incluidas sus banderas de
+      zona** (PvP en la arena, PZ en las salas), 52 casas con puerta, 5 estaciones (ids nuevos), 2/2 escaleras.
+- [x] Accesibilidad: objetivos nuevos + todas las puertas de casa y estaciones de E3 siguen accesibles.
+
+Nota técnica: la hierba (y la hierba «lush») dibuja su borde encima de un camino de 1 casilla y lo «tapa» (se puede
+pisar, pero no se ve): los caminos nuevos son de 2-3 de ancho. Y `light wooden floor` pone fuera de sus bordes piezas
+«clip + unpass» que bloquean una puerta: la tienda usa `wooden floor`.
+
 ## E3-E4 · edificios y casas (20-oct-2026)
 
 Hecho (`tools/map-editor/scripts/construir_vigilia.mts`, aplicado UNA vez sobre `maps/vigilia/vigilia.otbm`; respaldo
@@ -27,7 +44,6 @@ Hallazgos:
   `yatme/src/lib/otbm.ts` (`OT-MMO:`); sin el parche, este paso habría perdido 2 505 casillas (pisos 5 y 6).
 
 Siguiente:
-- [ ] Coliseo (gradas en altura, vestuarios), Parque, NPC y su diálogo (sacerdote, banquero, tabernero, vendedores).
 - [ ] Al activar Vigilia: mover las `pos` de `crafteo.lua` a las de `VIGILIA_CITY_DESIGN.md`, revisar scripts con
       coordenadas de Refugio, cargar `vigilia-house.xml`.
 - [ ] Decoración fina a mano en el editor (calles, plaza, interiores públicos).

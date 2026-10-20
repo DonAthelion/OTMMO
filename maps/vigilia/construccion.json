@@ -14,13 +14,15 @@
   {
    "prof": "carpinteria",
    "nombre": "Carpintería",
-   "item": 2319,
+   "item": 2743,
    "aid": 46103,
    "pos": [
     1349,
     1405,
     7
-   ]
+   ],
+   "antes": 2319,
+   "item_nombre": "block of wood (bloque de carpintero)"
   },
   {
    "prof": "sastreria",
@@ -36,13 +38,15 @@
   {
    "prof": "alquimia",
    "nombre": "Alquimia",
-   "item": 27665,
+   "item": 8995,
    "aid": 46102,
    "pos": [
     1346,
     1415,
     7
-   ]
+   ],
+   "antes": 27665,
+   "item_nombre": "alchemical apparatus"
   },
   {
    "prof": "cocina",
@@ -2798,5 +2802,393 @@
    1473,
    7
   ]
+ },
+ "e5": {
+  "escaleras": [
+   {
+    "sube": [
+     1414,
+     1417,
+     7
+    ],
+    "llega": [
+     1414,
+     1416,
+     6
+    ],
+    "baja": [
+     1414,
+     1417,
+     6
+    ],
+    "vuelve": [
+     1414,
+     1418,
+     7
+    ]
+   }
+  ],
+  "coliseo": {
+   "centro": [
+    1481,
+    1398,
+    7
+   ],
+   "arena_pvp": 105,
+   "sala_norte": 38,
+   "sala_sur": 38,
+   "entrada_espectadores": [
+    "1469,1397",
+    "1469,1398",
+    "1469,1399",
+    "1470,1397",
+    "1470,1398",
+    "1470,1399"
+   ],
+   "bancos": 32,
+   "puertas_arena": [
+    [
+     1481,
+     1394,
+     7
+    ],
+    [
+     1481,
+     1402,
+     7
+    ]
+   ],
+   "pasos_a_salas": [
+    "1481,1389",
+    "1481,1407"
+   ],
+   "flags": "arena = PVPZONE (16); salas = PROTECTIONZONE (1); gradas sin flag"
+  },
+  "parque": {
+   "rect": {
+    "zona": 8,
+    "nombre": "Parque del Faro",
+    "x0": 1382,
+    "y0": 1318,
+    "x1": 1418,
+    "y1": 1336,
+    "pz": false
+   },
+   "fuente": [
+    1400,
+    1327,
+    7
+   ],
+   "paseos": {
+    "este_oeste": 1327,
+    "norte_sur": 1400
+   }
+  },
+  "plazas": [
+   {
+    "centro": [
+     1363,
+     1373,
+     7
+    ],
+    "radio": 3,
+    "decoracion": "estatua 2026",
+    "zona": 20
+   },
+   {
+    "centro": [
+     1435,
+     1372,
+     7
+    ],
+    "radio": 3,
+    "decoracion": "fuente 2x2",
+    "zona": 21
+   },
+   {
+    "centro": [
+     1435,
+     1424,
+     7
+    ],
+    "radio": 3,
+    "decoracion": "estatua 2026",
+    "zona": 22
+   }
+  ],
+  "paseo_maritimo": {
+   "casillas": 415,
+   "extremo_oeste": [
+    1330,
+    1458
+   ],
+   "extremo_este": [
+    1470,
+    1448
+   ]
+  },
+  "tienda_maren": {
+   "rect": {
+    "x0": 1411,
+    "y0": 1353,
+    "x1": 1418,
+    "y1": 1358
+   },
+   "puerta": [
+    1412,
+    1358,
+    7
+   ],
+   "entrada": [
+    1412,
+    1359,
+    7
+   ],
+   "camino": [
+    [
+     1412,
+     1359
+    ],
+    [
+     1412,
+     1360
+    ],
+    [
+     1412,
+     1361
+    ],
+    [
+     1412,
+     1362
+    ],
+    [
+     1412,
+     1363
+    ],
+    [
+     1412,
+     1364
+    ],
+    [
+     1412,
+     1365
+    ]
+   ]
+  },
+  "estaciones": [
+   {
+    "prof": "herreria",
+    "nombre": "Herrería",
+    "item": 3458,
+    "aid": 46101,
+    "pos": [
+     1344,
+     1405,
+     7
+    ]
+   },
+   {
+    "prof": "carpinteria",
+    "nombre": "Carpintería",
+    "item": 2743,
+    "aid": 46103,
+    "pos": [
+     1349,
+     1405,
+     7
+    ],
+    "antes": 2319,
+    "item_nombre": "block of wood (bloque de carpintero)"
+   },
+   {
+    "prof": "sastreria",
+    "nombre": "Sastrería",
+    "item": 24414,
+    "aid": 46104,
+    "pos": [
+     1355,
+     1405,
+     7
+    ]
+   },
+   {
+    "prof": "alquimia",
+    "nombre": "Alquimia",
+    "item": 8995,
+    "aid": 46102,
+    "pos": [
+     1346,
+     1415,
+     7
+    ],
+    "antes": 27665,
+    "item_nombre": "alchemical apparatus"
+   },
+   {
+    "prof": "cocina",
+    "nombre": "Cocina",
+    "item": 2535,
+    "aid": 46105,
+    "pos": [
+     1354,
+     1415,
+     7
+    ]
+   }
+  ],
+  "npc": {
+   "tendera_maren": {
+    "pos": [
+     1414,
+     1354,
+     7
+    ],
+    "edificio": {
+     "x0": 1411,
+     "y0": 1353,
+     "x1": 1418,
+     "y1": 1358
+    },
+    "puerta": [
+     1412,
+     1358,
+     7
+    ],
+    "nota": "detrás del mostrador; se llega por el extremo libre del mostrador"
+   },
+   "tablon_mercado": {
+    "pos": [
+     1381,
+     1404,
+     7
+    ],
+    "item": 2012
+   },
+   "tablon_contratos": {
+    "pos": [
+     1406,
+     1468,
+     7
+    ],
+    "item": 2012
+   },
+   "portal_cripta": {
+    "pos": [
+     1418,
+     1470,
+     7
+    ],
+    "nota": "casilla libre del malecón reservada; el script crea el teletransporte"
+   },
+   "portal_expediciones": {
+    "pos": [
+     1413,
+     1470,
+     7
+    ],
+    "nota": "casilla libre del malecón reservada; el script crea el teletransporte"
+   },
+   "sacerdote": {
+    "pos": [
+     1400,
+     1371,
+     7
+    ],
+    "nota": "detrás del altar del templo"
+   },
+   "banquero": {
+    "pos": [
+     1422,
+     1380,
+     7
+    ],
+    "nota": "detrás del mostrador del banco"
+   },
+   "tabernero": {
+    "pos": [
+     1422,
+     1414,
+     7
+    ],
+    "nota": "detrás de la barra"
+   }
+  }
+ },
+ "npc": {
+  "tendera_maren": {
+   "pos": [
+    1414,
+    1354,
+    7
+   ],
+   "edificio": {
+    "x0": 1411,
+    "y0": 1353,
+    "x1": 1418,
+    "y1": 1358
+   },
+   "puerta": [
+    1412,
+    1358,
+    7
+   ],
+   "nota": "detrás del mostrador; se llega por el extremo libre del mostrador"
+  },
+  "tablon_mercado": {
+   "pos": [
+    1381,
+    1404,
+    7
+   ],
+   "item": 2012
+  },
+  "tablon_contratos": {
+   "pos": [
+    1406,
+    1468,
+    7
+   ],
+   "item": 2012
+  },
+  "portal_cripta": {
+   "pos": [
+    1418,
+    1470,
+    7
+   ],
+   "nota": "casilla libre del malecón reservada; el script crea el teletransporte"
+  },
+  "portal_expediciones": {
+   "pos": [
+    1413,
+    1470,
+    7
+   ],
+   "nota": "casilla libre del malecón reservada; el script crea el teletransporte"
+  },
+  "sacerdote": {
+   "pos": [
+    1400,
+    1371,
+    7
+   ],
+   "nota": "detrás del altar del templo"
+  },
+  "banquero": {
+   "pos": [
+    1422,
+    1380,
+    7
+   ],
+   "nota": "detrás del mostrador del banco"
+  },
+  "tabernero": {
+   "pos": [
+    1422,
+    1414,
+    7
+   ],
+   "nota": "detrás de la barra"
+  }
  }
 }

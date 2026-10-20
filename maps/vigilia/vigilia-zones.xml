@@ -9,6 +9,14 @@
 	<zone name="Puerto" zoneid="7" />
 	<zone name="Parque del Faro" zoneid="8" />
 	<zone name="Plaza Central" zoneid="9" />
+	<zone name="Tienda de Maren" zoneid="10" />
+	<zone name="Coliseo - arena PvP" zoneid="11" />
+	<zone name="Coliseo - preparacion norte" zoneid="12" />
+	<zone name="Coliseo - preparacion sur" zoneid="13" />
+	<zone name="Paseo maritimo" zoneid="14" />
+	<zone name="Plaza del Norte" zoneid="20" />
+	<zone name="Plaza de la Fuente" zoneid="21" />
+	<zone name="Plaza del Sur" zoneid="22" />
 	<zone name="Mercado puesto 01" zoneid="101" />
 	<zone name="Mercado puesto 02" zoneid="102" />
 	<zone name="Mercado puesto 03" zoneid="103" />
@@ -39,4 +47,6 @@
 	<zone name="Mercado puesto 28" zoneid="128" />
 	<zone name="Mercado puesto 29" zoneid="129" />
 	<zone name="Mercado puesto 30" zoneid="130" />
+	<zone name="Portal Cripta (reserva)" zoneid="201" />
+	<zone name="Portal expediciones (reserva)" zoneid="202" />
 </zones>
