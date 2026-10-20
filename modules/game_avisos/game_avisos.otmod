@@ -1,0 +1,9 @@
+Module
+  name: game_avisos
+  description: OT-MMO - avisos de jefe (Boss Warning System) y barras de proximas habilidades
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_avisos ]
+  @onLoad: avisosController:init()
+  @onUnload: avisosController:terminate()
