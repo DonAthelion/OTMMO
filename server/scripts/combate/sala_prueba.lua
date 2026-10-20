@@ -72,15 +72,14 @@ local function avisar(texto, jugadores)
 	end
 end
 
--- Casillas de la sala tapadas desde el jefe: se pintan en verde durante ¡ESCÓNDETE!. Las calcula la misma
--- función que resuelve el golpe, así lo que se ve y lo que cuenta no pueden diferir.
-local function casillasSeguras(origen)
+-- Casillas transitables de la sala (para pintar el suelo en los telegrafiados).
+local function casillasSala()
 	local s, lista = CFG.SALA, {}
 	for y = s[2], s[4] do
 		for x = s[1], s[3] do
 			local p = Position(x, y, s[5])
 			local tile = Tile(p)
-			if tile and not tile:hasFlag(TILESTATE_BLOCKSOLID) and not LineaVision.expuesto(origen, p) then
+			if tile and not tile:hasFlag(TILESTATE_BLOCKSOLID) then
 				lista[#lista + 1] = p
 			end
 		end
@@ -108,15 +107,25 @@ end
 -- mientras canaliza, fin() resuelve. Los valores son de prueba y configurables aquí mismo.
 local HABILIDADES = {
 	{
-		nombre = "Grito Sepulcral", canaliza = 4000, danio = { 25, 35 },
+		nombre = "Grito Sepulcral", tipo = "ESCONDETE", canaliza = 4000, danio = { 25, 35 },
 		inicio = function(h, j, jugadores, c)
-			c.avisos = { Avisos.anunciar({ encuentro = ENCUENTRO, tipo = "ESCONDETE", habilidad = h.nombre, ms = h.canaliza, jugadores = jugadores }) }
-			c.seguras = casillasSeguras(j:getPosition())
+			-- En el suelo: rojo lo expuesto, verde lo tapado. Calculado con la misma LineaVision que el golpe.
+			local origen = j:getPosition()
+			local seguras, peligro = {}, {}
+			for _, p in ipairs(casillasSala()) do
+				if LineaVision.expuesto(origen, p) then
+					peligro[#peligro + 1] = p
+				else
+					seguras[#seguras + 1] = p
+				end
+			end
+			c.avisos = {
+				Avisos.anunciar({ encuentro = ENCUENTRO, tipo = "ESCONDETE", habilidad = h.nombre, ms = h.canaliza, jugadores = jugadores }),
+				Avisos.zona({ encuentro = ENCUENTRO, tipo = "PELIGRO", ms = h.canaliza, casillas = peligro, jugadores = jugadores }),
+				Avisos.zona({ encuentro = ENCUENTRO, tipo = "SEGURO", ms = h.canaliza, casillas = seguras, jugadores = jugadores }),
+			}
 		end,
 		paso = function(h, j, jugadores, c)
-			for _, p in ipairs(c.seguras) do
-				p:sendMagicEffect(CONST_ME_MAGIC_GREEN) -- aquí estás a cubierto
-			end
 		end,
 		fin = function(h, j, jugadores, c)
 			local origen = j:getPosition()
@@ -135,7 +144,7 @@ local HABILIDADES = {
 		end,
 	},
 	{
-		nombre = "Mazazo del Monarca", canaliza = 3000, danio = { 45, 55 }, defensas = { "muro" },
+		nombre = "Mazazo del Monarca", tipo = "DEFIENDETE", canaliza = 3000, danio = { 45, 55 }, defensas = { "muro" },
 		inicio = function(h, j, jugadores, c)
 			local obj = objetivoMazazo(j, jugadores)
 			c.objetivo = obj:getId()
@@ -148,13 +157,10 @@ local HABILIDADES = {
 			c.avisos = {
 				Avisos.anunciar({ encuentro = ENCUENTRO, tipo = "DEFIENDETE", habilidad = h.nombre, ms = h.canaliza, jugadores = { obj } }),
 				Avisos.secundario({ encuentro = ENCUENTRO, texto = h.nombre .. " sobre " .. obj:getName(), ms = h.canaliza, jugadores = otros }),
+				Avisos.zona({ encuentro = ENCUENTRO, tipo = "DEFIENDETE", ms = h.canaliza, sigue = obj, radio = 1, jugadores = jugadores }),
 			}
 		end,
 		paso = function(h, j, jugadores, c)
-			local obj = Player(c.objetivo)
-			if obj then
-				obj:getPosition():sendMagicEffect(CONST_ME_REDSMOKE) -- el golpe va a por él
-			end
 		end,
 		fin = function(h, j, jugadores, c)
 			local obj = Player(c.objetivo)
@@ -171,7 +177,7 @@ local HABILIDADES = {
 		end,
 	},
 	{
-		nombre = "Maldición", canaliza = 3000, danio = { 20, 25 },
+		nombre = "Maldición", tipo = "INTERRUMPE", canaliza = 3000, danio = { 20, 25 },
 		inicio = function(h, j, jugadores, c)
 			local cortan, otros = {}, {}
 			for _, p in ipairs(jugadores) do
@@ -188,6 +194,8 @@ local HABILIDADES = {
 			c.avisos = {
 				Avisos.anunciar({ encuentro = ENCUENTRO, tipo = "INTERRUMPE", habilidad = h.nombre, ms = h.canaliza, jugadores = cortan }),
 				Avisos.secundario({ encuentro = ENCUENTRO, texto = h.nombre .. ": prepara curación", ms = h.canaliza, jugadores = otros }),
+				-- alcanza a toda la sala: el suelo entero se tiñe de morado
+				Avisos.zona({ encuentro = ENCUENTRO, tipo = "INTERRUMPE", ms = h.canaliza, casillas = casillasSala(), jugadores = jugadores }),
 			}
 			Combate.registrarInterrumpible(j, function(fuente)
 				c.interrumpida = fuente and fuente:getName() or "alguien"
@@ -223,7 +231,7 @@ local function programar(jugadores)
 	estado.siguiente = h % #HABILIDADES + 1
 	estado.cola[#estado.cola + 1] = {
 		h = h, en = en,
-		barra = Avisos.temporizador({ encuentro = ENCUENTRO, habilidad = HABILIDADES[h].nombre, ms = en - ahora(), jugadores = jugadores }),
+		barra = Avisos.temporizador({ encuentro = ENCUENTRO, habilidad = HABILIDADES[h].nombre, tipo = HABILIDADES[h].tipo, ms = en - ahora(), jugadores = jugadores }),
 	}
 end
 

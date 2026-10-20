@@ -4,7 +4,9 @@
 --   «T|id|habilidad|msRestantes»       barra de «próximas habilidades» (el cliente las ordena por tiempo)
 --   «S|id|texto|msRestantes»           alerta secundaria: una línea pequeña para quien no es el afectado
 --                                      (p. ej. «Mazazo del Monarca sobre Prueba Uno»)
---   «C|id»                             quita un aviso, una barra o una alerta (cancelado o ya resuelto)
+--   «Z|id|tipo|ms|z|x,y;x,y…»          telegrafiado en el suelo: casillas que se llenan hasta el impacto
+--   «Z|id|tipo|ms|@idCriatura|radio»   telegrafiado que sigue a una criatura (golpe dirigido a alguien)
+--   «C|id»                             quita un aviso, una barra, una alerta o una zona
 -- Se envían milisegundos RESTANTES, nunca una hora: el reloj del navegador no decide nada, y el error por
 -- latencia es solo el retardo de un mensaje. El impacto lo resuelve siempre el servidor con su reloj.
 -- La fuente de verdad del tiempo es el encuentro: quien llama a anunciar() usa el mismo `ms` para
@@ -40,8 +42,13 @@ local function mensaje(id, a)
 		return ("A|%d|%s|%s|%d"):format(id, a.tipo, cp(a.habilidad), resta)
 	elseif a.clase == "S" then
 		return ("S|%d|%s|%d"):format(id, cp(a.habilidad), resta)
+	elseif a.clase == "Z" then
+		if a.sigue then
+			return ("Z|%d|%s|%d|@%d|%d"):format(id, a.tipo, resta, a.sigue, a.radio or 1)
+		end
+		return ("Z|%d|%s|%d|%d|%s"):format(id, a.tipo, resta, a.z, a.casillas)
 	end
-	return ("T|%d|%s|%d"):format(id, cp(a.habilidad), resta)
+	return ("T|%d|%s|%d%s"):format(id, cp(a.habilidad), resta, a.tipo and ("|" .. a.tipo) or "")
 end
 
 local function enviar(guids, texto)
@@ -69,7 +76,8 @@ local function registrar(clase, def)
 	for _, p in ipairs(def.jugadores) do
 		guids[p:getGuid()] = true
 	end
-	local a = { clase = clase, tipo = def.tipo, habilidad = def.habilidad, fin = ahora() + def.ms, encuentro = def.encuentro, guids = guids }
+	local a = { clase = clase, tipo = def.tipo, habilidad = def.habilidad, fin = ahora() + def.ms, encuentro = def.encuentro, guids = guids,
+		sigue = def.sigue, radio = def.radio, z = def.z, casillas = def.casillas }
 	activos[siguienteId] = a
 	enviar(guids, mensaje(siguienteId, a))
 	return siguienteId
@@ -90,6 +98,29 @@ end
 -- def = { encuentro, texto, ms, jugadores }: alerta secundaria (los que no son el objetivo principal).
 function Avisos.secundario(def)
 	return registrar("S", { encuentro = def.encuentro, habilidad = def.texto, ms = def.ms, jugadores = def.jugadores })
+end
+
+-- Colores de zona que entiende el cliente: PELIGRO (rojo), SEGURO (verde) y los tipos de aviso.
+Avisos.ZONAS = { PELIGRO = true, SEGURO = true, DEFIENDETE = true, INTERRUMPE = true, MUEVETE = true, SEPARENSE = true, AGRUPENSE = true }
+
+-- def = { encuentro, tipo, ms, jugadores, casillas = { Position... } } o { ..., sigue = criatura, radio = 1 }.
+-- Es solo el dibujo: quien llama resuelve el golpe con las MISMAS casillas, para que lo visto y lo que cuenta
+-- no puedan diferir.
+function Avisos.zona(def)
+	assert(Avisos.ZONAS[def.tipo], "tipo de zona desconocido: " .. tostring(def.tipo))
+	local d = { encuentro = def.encuentro, tipo = def.tipo, ms = def.ms, jugadores = def.jugadores, radio = def.radio }
+	if def.sigue then
+		d.sigue = def.sigue:getId()
+	else
+		local partes = {}
+		for _, p in ipairs(def.casillas) do
+			d.z = p.z
+			partes[#partes + 1] = p.x .. "," .. p.y
+		end
+		d.casillas = table.concat(partes, ";")
+		d.z = d.z or 7
+	end
+	return registrar("Z", d)
 end
 
 function Avisos.cancelar(id)

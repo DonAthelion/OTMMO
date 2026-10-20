@@ -23,6 +23,8 @@ CIUDAD = (1, "Refugio")  # id 1: los personajes existentes y nuevos usan town_id
 
 PASTO = 4515           # «grass», el suelo más usado en canary.otbm
 MARMOL = 410           # «black marble floor»
+AGUA = 622             # «water»: agua profunda, no se puede pisar
+MARGEN_MAR = 14        # casillas de mar más allá de lo último que hay en tierra
 PIEDRA = 416           # «stone floor»
 
 # La Cripta del Rey Hueco (fase 2): N copias bajo tierra, una por instancia. Las salas y su posición
@@ -122,7 +124,16 @@ def todas_las_casillas():
         for x in range(cx - RADIO_ISLA, cx + RADIO_ISLA + 1):
             suelo, flags = casilla(x, y, cz)
             if suelo is not None and (x, y, cz) not in vistas:
+                vistas.add((x, y, cz))
                 yield x, y, cz, suelo, flags
+    # Mar alrededor de todo lo del piso 7: sin esto, lo que no tiene casilla se ve azul (vacío del cliente)
+    # y «se va dibujando» al caminar cerca de los bordes. MARGEN_MAR cubre la vista del cliente y algo más.
+    xs = [x for (x, y, z) in vistas if z == cz]
+    ys = [y for (x, y, z) in vistas if z == cz]
+    for y in range(min(ys) - MARGEN_MAR, max(ys) + MARGEN_MAR + 1):
+        for x in range(min(xs) - MARGEN_MAR, max(xs) + MARGEN_MAR + 1):
+            if (x, y, cz) not in vistas:
+                yield x, y, cz, AGUA, 0
     yield from casillas_cripta()
 
 
