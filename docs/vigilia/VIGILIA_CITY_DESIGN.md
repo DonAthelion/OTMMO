@@ -6,10 +6,11 @@ Mapa **nuevo y separado** en `maps/vigilia/`. No reemplaza a Refugio: el servido
 | Archivo | Qué es |
 |---|---|
 | `maps/vigilia/vigilia.otbm` | El mapa (OTBM v2, ~447 KB, 45 675 casillas, piso 7). **Se edita en el editor web.** |
-| `vigilia-house.xml` | 44 casas + 8 sedes de gremio (reservas: suelo y casilla de entrada, sin paredes) |
+| `vigilia-house.xml` | 44 casas + 8 sedes de gremio, cerradas con puerta de casa (ver `VIGILIA_HOUSING.md`) |
 | `vigilia-zones.xml` | Zonas de reserva (ids 1-9) y los 30 puestos del mercado (ids 101-130) |
 | `vigilia-monster.xml`, `vigilia-npc.xml` | Vacíos |
 | `reservas.json` | Coordenadas exactas de todo lo de abajo (lo escribe el generador; es la referencia para scripts) |
+| `construccion.json` | Lo que añadió E3: edificios, puertas, lockers, estaciones, escalera, casas (lo escribe `construir_vigilia.mts`) |
 
 La base la produjo `tools/map-editor/scripts/generar_vigilia.mts` con los pinceles de YATME (bordes automáticos,
 muralla con paredes alineadas, árboles). **Es solo el punto de partida**: desde ahora la fuente de verdad es el
@@ -76,8 +77,8 @@ Puesto *n* (1-30): columna `c = (n-1) % 6`, fila `f = (n-1) // 6`, esquina `(137
 52 lotes **mezclados** por toda la ciudad intramuros: sedes y casas compiten por los mismos huecos barajados (semilla
 fija), así que no hay «barrio de gremios». Cada lote está a 1-2 casillas de una calle y su casilla de entrada
 (`entryx/entryy` en `vigilia-house.xml`) está pavimentada y unida a la calle. Suelo: casas `wooden floor`, sedes
-`dark wooden floor`. Alquiler provisional: tamaño × 10 (casas) o × 20 (sedes). **Sin paredes, puertas ni camas**: es
-trabajo de edición.
+`dark wooden floor`. Alquiler provisional: tamaño × 10 (casas) o × 20 (sedes). Desde E4 tienen paredes, puerta y techo: ver `VIGILIA_HOUSING.md` (la tabla de abajo es la de los lotes de la
+base; la de `VIGILIA_HOUSING.md` tiene la puerta real).
 
 | Id | Tipo | x0-x1 | y0-y1 | Entrada |
 |---|---|---|---|---|
@@ -144,7 +145,32 @@ Leyenda: `~` mar · `:` playa · `.` hierba · `#` muralla · `=` calle · `_` c
 
 Ver `docs/vigilia/plano-vigilia.txt`.
 
+## Edificios construidos (E3, `construir_vigilia.mts` sobre el mapa existente)
+
+| Edificio | Qué tiene | Accesos |
+|---|---|---|
+| **Templo del Último Faro** (1393-1407 × 1370-1384) | `marble wall`; altar de piedra (1399-1401,1372), braseros encendidos a los lados, cuenco de fuego «el último faro» (1400,1374), velas en el muro norte, 6 columnas (x 1395/1405, y 1375/1378/1381), 8 bancos (y 1379 y 1381), fuente 2×2 (1405-1406,1371-1372). **Templo del pueblo (1400,1377,7) libre y transitable** | Entrada abierta de 3 (1399-1401,1384) al atrio |
+| **Depot + Banco** (1413-1425 × 1378-1388) | `stone wall` con tabique en x 1419. Depot: 5 **lockers reales** (3497, tipo `depot` en items.xml) en (1414-1418,1379) con **depot id 1** (= pueblo Vigilia). Banco: mostrador (1420-1424,1382), sitio del cajero (1422,1380) | Puertas (1416,1388) y (1422,1388) |
+| **Gran Mercado** | 30 puestos con mostrador y toldo; ver `VIGILIA_MARKET.md` | Abierto |
+| **Taberna del Faro** (1413-1424 × 1410-1419) | Planta baja: barra (1421,1412-1416), 2 mesas con 4 sillas cada una, cajas. **Escalera real**: «wooden stairs» 1958 (floorchange north) en (1414,1417,7) → sube a (1414,1416,6); en (1414,1417,6) el suelo «stairs» 413 (floorchange down) → baja a (1414,1418,7). Planta alta: dos salas (tabique x 1419 con puerta), 2 camas de posada. Techo plano en el piso 5 | Puerta (1417,1410) |
+| **Talleres** (1342-1358 × 1402-1418) | `stone wall`, pasillo y = 1410 y 5 salas con puerta, cada una con **la estación que usa `server/scripts/crafteo/crafteo.lua`** y su actionId (tabla abajo) | Puerta exterior (1358,1410) |
+| **Puerto** | Almacén `framework wall` (1379-1386 × 1464-1470) con cajas, puerta (1383,1470) al malecón; grúa (1395,1473); farolas en el malecón; muelles de la base | — |
+| **Bahía** | 36 casillas de hierba pasadas a arena alrededor de la bahía; bordes arena/agua automáticos | — |
+
+Estaciones de crafteo (cuando Vigilia sea el mapa activo hay que cambiar las `pos` de `crafteo.lua` por estas):
+
+| Estación | Item | actionId | Posición |
+|---|---|---|---|
+| Herrería | 3458 (yunque) | 46101 | 1344,1405,7 |
+| Carpintería | 2319 (banco) | 46103 | 1349,1405,7 |
+| Sastrería | 24414 (mesa de costura) | 46104 | 1355,1405,7 |
+| Alquimia | 27665 (mesa de alquimia) | 46102 | 1346,1415,7 |
+| Cocina | 2535 (horno) | 46105 | 1354,1415,7 |
+
+Ojo: 2319 y 27665 son **movibles** en Tibia (sin flag `unmove`); sobre casillas públicas un jugador podría
+empujarlos. Si molesta, el script de crafteo puede recolocarlos al arrancar (ya conoce la posición).
+
 ## Pendiente (edición en el editor, no por script)
 
-Paredes, puertas y techos de casas/sedes y de los edificios reservados; mobiliario; NPC; decoración de la plaza y
-del puerto; segundo piso/escaleras; afinar costa y bahía; spawns fuera de la ciudad. Ver `VIGILIA_PROGRESS.md`.
+Coliseo (gradas, accesos), Parque, NPC (sacerdote, banquero, tabernero, vendedores), decoración de calles y plaza,
+interiores de casas (los pone cada dueño), spawns fuera de la ciudad. Ver `VIGILIA_PROGRESS.md`.

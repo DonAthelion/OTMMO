@@ -54,7 +54,9 @@ tools/map-editor/
 │   ├── lib.cjs, flujo.cjs, recarga.cjs   prueba E2E con puppeteer (editar→guardar→recargar)
 │   ├── vigilia_capturas.cjs   capturas de Vigilia + edición de prueba
 │   ├── generar_criaturas.py   monsters.xml del editor con los monstruos propios
-│   └── generar_vigilia.mts    base del mapa de Vigilia con los pinceles de YATME (sin navegador)
+│   ├── generar_vigilia.mts    base del mapa de Vigilia con los pinceles de YATME (sin navegador)
+│   ├── construir_vigilia.mts  E3-E4: edificios, casas y bahía SOBRE el mapa existente (con BFS de accesibilidad)
+│   ├── capturas_vigilia.cjs, vigilia_edicion.cjs   capturas y edición de prueba (puppeteer)
 ├── probar-en-canary.sh  Canary aislado (otmmo-mapas) que carga un OTBM y lo comprueba con una sonda Lua
 ├── sonda/prueba_mapa.lua   sonda: compara casillas de muestra, pueblos y número de casas dentro de Canary
 ├── yatme/               copia de knobik/yatme 0.2.4 (MIT) con parches OT-MMO
@@ -80,6 +82,7 @@ Parches a YATME (todos marcados `OT-MMO:`):
 | `server/config.ts`, `server/index.ts` | `HOST` (por defecto `127.0.0.1`) en `app.listen`; `ITEMS_XML` para servir el `items.xml` del servidor | El original escuchaba en todas las interfaces; los assets son propietarios. Nuestro `items.xml` tiene objetos que el de YATME no (22333, 25140, 45394-45398…). |
 | `src/components/MapPropertiesModal.tsx` | Deshabilita las versiones OTBM 3 y 5 | Escriben `OTBM_ATTR_ATTRIBUTE_MAP` (128), que Canary 3.6.1 no lee: un objeto con actionId/uniqueId/texto rompería la carga. |
 | `server/config.ts`, `server/index.ts` (2) | `CREATURES_XML`: sirve `/data/creatures/monsters.xml` generado con los monstruos propios | Antes salían «desconocidos» y sin aspecto. |
+| `src/lib/otbm.ts` (serializador) | Escribe también las casillas que no estaban en el mapa leído | **Fallo de YATME**: con `_areaSequence` solo escribía las casillas del orden original; todo lo pintado donde no había casilla (otro piso, nuevas zonas) se perdía en silencio al guardar. Comprobado en el navegador: casilla nueva en el piso 6 → guardar → persiste. |
 | `src/lib/sidecars.ts` | Escribe siempre `clientid` en las casas | Canary 3.6.1 hace `pugi::cast` sin comprobar y registra «[cast] Invalid argument» por casa. |
 | `tsconfig.test.json` | incluye `src/types` | Sin eso `npm run build` falla (`stats.js` sin tipos) en este entorno. |
 | (borrados) `.claude/`, `.mcp.json`; `CLAUDE.md` → `UPSTREAM_CLAUDE.md` | | Configuración de agente del autor original (incluía `npx chrome-devtools-mcp@latest`). |

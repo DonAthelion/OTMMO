@@ -22,6 +22,14 @@ const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
     await p.mouse.click(c[0], c[1]); await sleep(800)
     await p.mouse.move(c[0] + 200, c[1] + 150); await sleep(800)
     await p.screenshot({ path: OUT + 'vigilia-07-edicion-barril.png' }); log('captura')
+    if (process.env.NUEVA_CASILLA) {
+      // Casilla NUEVA (no existía en el mapa leído): suelo 408 en el piso 6 sobre la plaza. Prueba el parche del
+      // serializador (antes YATME perdía al guardar las casillas creadas después de leer el mapa).
+      await p.keyboard.press('PageUp'); await sleep(1500)
+      await inp.click({ clickCount: 3 }); await inp.type('408'); await sleep(1500)
+      await p.click('div.item-cell[title$="(ID: 408)"]'); await sleep(500)
+      await p.mouse.click(c[0], c[1]); await sleep(800); log('suelo nuevo en piso 6:', await pos(p))
+    }
     const resp = p.waitForResponse(r => r.url().endsWith('/api/map') && r.request().method() === 'POST', { timeout: 120000 })
     await p.keyboard.down('Control'); await p.keyboard.press('s'); await p.keyboard.up('Control')
     const r = await resp; log('guardado:', r.status(), await r.text()); await sleep(3000)

@@ -1050,6 +1050,7 @@ export async function serializeOtbm(
   let tileCount = 0
 
   if (map._areaSequence) {
+    const escritas = new Set<string>()
     for (const area of map._areaSequence) {
       writer.startNode(OTBM_TILE_AREA)
       writer.writeU16(area.baseX)
@@ -1060,6 +1061,7 @@ export async function serializeOtbm(
         const tile = map.tiles.get(key)
         if (tile) {
           serializeTile(writer, tile, saveVersion)
+          escritas.add(key)
           tileCount++
           if (tileCount % YIELD_EVERY === 0) {
             onProgress?.(tileCount, totalTiles)
@@ -1068,6 +1070,31 @@ export async function serializeOtbm(
         }
       }
 
+      writer.endNode()
+    }
+    // OT-MMO: las casillas CREADAS después de leer el mapa (pintar donde no había nada, otro piso…) no están en
+    // _areaSequence; sin esto se perdían en silencio al guardar. Se escriben agrupadas por área de 256×256.
+    const nuevas = new Map<string, OtbmTile[]>()
+    for (const [key, tile] of map.tiles) {
+      if (escritas.has(key)) continue
+      const ak = `${tile.x & 0xFF00},${tile.y & 0xFF00},${tile.z}`
+      if (!nuevas.has(ak)) nuevas.set(ak, [])
+      nuevas.get(ak)!.push(tile)
+    }
+    for (const [ak, tiles] of nuevas) {
+      const [bx, by, bz] = ak.split(',').map(Number)
+      writer.startNode(OTBM_TILE_AREA)
+      writer.writeU16(bx)
+      writer.writeU16(by)
+      writer.writeU8(bz)
+      for (const tile of tiles) {
+        serializeTile(writer, tile, saveVersion)
+        tileCount++
+        if (tileCount % YIELD_EVERY === 0) {
+          onProgress?.(tileCount, totalTiles)
+          await yieldToMain()
+        }
+      }
       writer.endNode()
     }
   } else {

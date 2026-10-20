@@ -1,5 +1,37 @@
 # Vigilia — progreso
 
+## E3-E4 · edificios y casas (20-oct-2026)
+
+Hecho (`tools/map-editor/scripts/construir_vigilia.mts`, aplicado UNA vez sobre `maps/vigilia/vigilia.otbm`; respaldo
+previo en `tools/map-editor/data/respaldos/`):
+- [x] Templo del Último Faro con altar, columnas, velas, braseros, fuente y bancos; templo del pueblo transitable.
+- [x] Depot (5 lockers reales con depot id 1) + Banco (mostrador).
+- [x] Gran Mercado: 30 puestos con mostrador, lado vendedor/cliente y toldo en el piso 6; zonas conservadas.
+- [x] Taberna del Faro de 2 plantas con escalera real (sube y baja, comprobado dentro de Canary) y techo.
+- [x] Talleres: Herrería, Carpintería, Sastrería, Alquimia y Cocina con las estaciones de `crafteo.lua` y su actionId.
+- [x] Puerto: almacén, grúa, farolas.
+- [x] 44 casas + 8 sedes: paredes, puerta de casa real (house door id), ventanas, techo; cerradas y transitables.
+- [x] Bahía con arena entre hierba y agua.
+- [x] `validar_otbm.py`: 0 errores, 0 avisos. `probar-en-canary.sh`: OK — 52 casas, **52 con puerta reconocida**,
+      5 estaciones con su actionId, 2/2 cambios de piso con destino transitable, templo transitable, 300+ casillas.
+- [x] Accesibilidad (BFS del script): 1 137 objetivos (puertas, interiores, lockers, estaciones, puestos, planta alta) sin fallos.
+- [x] Editor: abrir, editar (barril) y **crear una casilla nueva** (piso 6) → guardar → la casilla nueva persiste
+      (arreglado un fallo de YATME que las perdía) → validar y Canary OK.
+
+Hallazgos:
+- **Camas en casas**: Canary 3.6.1 ignora las camas de casillas de casa al cargar el OTBM (viven en `tile_store`).
+  Las casas se entregan sin camas; las 2 camas de la posada (no es casa) sí cargan.
+- **Canary crea las casillas de forma perezosa**: puertas y camas se registran en la casa al materializar su casilla;
+  la sonda las materializa antes de contar.
+- **YATME perdía casillas nuevas al guardar** (solo escribía las del orden original de áreas). Parcheado en
+  `yatme/src/lib/otbm.ts` (`OT-MMO:`); sin el parche, este paso habría perdido 2 505 casillas (pisos 5 y 6).
+
+Siguiente:
+- [ ] Coliseo (gradas en altura, vestuarios), Parque, NPC y su diálogo (sacerdote, banquero, tabernero, vendedores).
+- [ ] Al activar Vigilia: mover las `pos` de `crafteo.lua` a las de `VIGILIA_CITY_DESIGN.md`, revisar scripts con
+      coordenadas de Refugio, cargar `vigilia-house.xml`.
+- [ ] Decoración fina a mano en el editor (calles, plaza, interiores públicos).
+
 ## E2 · base (20-oct-2026)
 
 Hecho:

@@ -41,7 +41,65 @@ function arranque.onStartup()
 		mal = mal + 1
 		logger.error("[PruebaMapa] casas cargadas {}, el mapa tiene {}", casas, M.casas)
 	end
-	logger.info("[PruebaMapa] casas={}", casas)
+	for _, c in ipairs(M.casillas_casa or {}) do Tile(Position(c[1], c[2], c[3])) end   -- materializar (MapCache perezoso)
+	local conPuerta, camas = 0, 0
+	for _, h in ipairs(Game.getHouses()) do
+		if h:getDoorCount() > 0 then conPuerta = conPuerta + 1 end
+		camas = camas + h:getBedCount()
+	end
+	if M.casas_con_puerta and conPuerta ~= M.casas_con_puerta then
+		mal = mal + 1
+		logger.error("[PruebaMapa] casas con puerta reconocida por Canary {}, en el mapa {}", conPuerta, M.casas_con_puerta)
+	end
+	-- Casilla del templo de cada pueblo: tiene que poder pisarse
+	for _, t in ipairs(M.pueblos) do
+		local tile = Tile(Position(t[3], t[4], t[5]))
+		if not tile or not tile:getGround() or tile:hasFlag(TILESTATE_BLOCKSOLID) then
+			mal = mal + 1
+			logger.error("[PruebaMapa] el templo del pueblo {} ({},{},{}) no es transitable", t[2], t[3], t[4], t[5])
+		end
+	end
+	-- Objetos con actionId esperados (estaciones de crafteo)
+	for _, a in ipairs(M.aids or {}) do
+		local tile = Tile(Position(a[1], a[2], a[3]))
+		local item = tile and tile:getItemById(a[4])
+		if not item or item:getActionId() ~= a[5] then
+			mal = mal + 1
+			logger.error("[PruebaMapa] ({},{},{}): falta {} con actionId {}", a[1], a[2], a[3], a[4], a[5])
+		end
+	end
+	-- Escaleras/agujeros: Canary debe ver el cambio de piso y el destino (reglas de Tile::queryDestination) debe
+	-- existir y poder pisarse. Sube: z-1 desplazado según la dirección; baja: z+1 desplazado según la casilla de abajo.
+	local escalerasOk = 0
+	local d = { north = { 0, -1 }, south = { 0, 1 }, east = { 1, 0 }, west = { -1, 0 } }
+	for _, f in ipairs(M.floorchange or {}) do
+		local x, y, z, dir = f[1], f[2], f[3], f[4]
+		local tile = Tile(Position(x, y, z))
+		local destino
+		if not tile or not tile:hasFlag(TILESTATE_FLOORCHANGE) then
+			destino = nil
+		elseif dir == "down" then
+			local abajo = Tile(Position(x, y, z + 1))
+			local dx, dy = 0, 0
+			if abajo then
+				if abajo:hasFlag(TILESTATE_FLOORCHANGE_NORTH) then dy = 1 end
+				if abajo:hasFlag(TILESTATE_FLOORCHANGE_SOUTH) then dy = -1 end
+				if abajo:hasFlag(TILESTATE_FLOORCHANGE_EAST) then dx = -1 end
+				if abajo:hasFlag(TILESTATE_FLOORCHANGE_WEST) then dx = 1 end
+			end
+			destino = Tile(Position(x + dx, y + dy, z + 1))
+		elseif d[dir] then
+			destino = Tile(Position(x + d[dir][1], y + d[dir][2], z - 1))
+		end
+		if destino and destino:getGround() and not destino:hasFlag(TILESTATE_BLOCKSOLID) then
+			escalerasOk = escalerasOk + 1
+		else
+			mal = mal + 1
+			logger.error("[PruebaMapa] cambio de piso ({},{},{}) «{}» sin destino transitable", x, y, z, dir)
+		end
+	end
+	logger.info("[PruebaMapa] cambios_de_piso={}/{}", escalerasOk, #(M.floorchange or {}))
+	logger.info("[PruebaMapa] casas={} con_puerta={} camas={} aids={}", casas, conPuerta, camas, #(M.aids or {}))
 	logger.info("[PruebaMapa] RESUMEN casillas_ok={} fallos={} muestra={} total_mapa={}", bien, mal, #M.casillas, M.total)
 	return true
 end

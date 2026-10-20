@@ -84,7 +84,21 @@ Resultados (20-oct-2026):
 | `otmmo.otbm` original | OK, 300/300 casillas |
 | `otmmo.otbm` guardado por el editor (suelo cambiado + barril) | OK, 302/302 (incluidas las 2 editadas) |
 | `otmmo.otbm` truncado a 60 KB (control negativo, `SIN_VALIDAR=1`) | **FALLO** detectado («missing or corrupted») |
-| `maps/vigilia/vigilia.otbm` | OK, 301/301 casillas, `casas=52` |
+| `maps/vigilia/vigilia.otbm` (base E2) | OK, 301/301 casillas, `casas=52` |
+| `maps/vigilia/vigilia.otbm` (E3-E4) | OK, 303/303, `casas=52 con_puerta=52 aids=5`, `cambios_de_piso=2/2` |
+| ese mismo guardado por el editor con una casilla NUEVA en el piso 6 | OK, 48 181 casillas (la nueva incluida) |
+
+La sonda además comprueba (E3): casas con puerta reconocida por Canary (`House:getDoorCount`), casilla del templo de
+cada pueblo transitable, objetos con actionId (estaciones) y cada cambio de piso (escaleras, agujeros): que Canary
+vea el flag y que el destino calculado con las reglas de `Tile::queryDestination` exista y se pueda pisar. Antes de
+contar puertas materializa las casillas de casa, porque **Canary crea las casillas de forma perezosa** (`MapCache`):
+una puerta o cama solo se registra en su casa cuando su casilla se crea.
+
+Reglas de Canary 3.6.1 que afectan al mapa (de `iomap.cpp`):
+- En casillas de **casa** se descartan los objetos **movibles** (aviso en el log) y las **camas y papeleras** (sin
+  aviso: viven en la base de datos). `validar_otbm.py` da error con objetos movibles en casas.
+- Puerta de casa = objeto `type="door"` en una casilla de casa con house door id (atributo 14) distinto de 0.
+- Locker = objeto `type="depot"` con depot id (atributo 10) = id del pueblo.
 
 Matiz de 15.x: el pincel de arena de RME/YATME pone en la orilla objetos «shallow water» que también son suelo
 (`ground_equivalent`). YATME deja la arena debajo; Canary se queda con el **último** suelo, así que en el juego queda

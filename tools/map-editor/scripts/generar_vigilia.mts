@@ -258,7 +258,7 @@ function colocar(n: number, gremio: boolean, base: number, prefijo: string) {
       if (!entrada) continue
       hechos++
       const id = base + hechos
-      lotes.push({ id, nombre: `${prefijo} ${String(hechos).padStart(2, '0')} (reserva)`, r, gremio, entrada })
+      lotes.push({ id, nombre: `${prefijo} ${String(hechos).padStart(2, '0')}`, r, gremio, entrada })
       for (let yy = r.y0; yy <= r.y1; yy++) for (let xx = r.x0; xx <= r.x1; xx++) poner(xx, yy, gremio ? 'dark wooden floor' : 'wooden floor', gremio ? 'G' : 'c')
       // La entrada (frente a la calle) se pavimenta para que quede unida a la calle
       poner(entrada[0], entrada[1], 'cobblestone', '=')

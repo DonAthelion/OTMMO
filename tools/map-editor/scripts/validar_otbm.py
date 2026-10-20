@@ -21,6 +21,25 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[3]
 APPEARANCES = RAIZ / "server" / "canary" / "data" / "items" / "appearances.dat"
+ITEMS_XML = RAIZ / "server" / "xml" / "items.xml"   # el que monta el servidor real (deploy/docker-compose.yml)
+
+
+def cargar_floorchange():
+    """{id: dirección} de items.xml (floorchange down/north/south/east/west…): escaleras, rampas, agujeros."""
+    import xml.etree.ElementTree as ET
+    fc = {}
+    try:
+        raiz = ET.parse(ITEMS_XML).getroot()
+    except OSError:
+        return fc
+    for it in raiz:
+        v = next((a.get("value") for a in it.findall("attribute") if a.get("key") == "floorchange"), None)
+        if not v:
+            continue
+        ids = [int(it.get("id"))] if it.get("id") else range(int(it.get("fromid")), int(it.get("toid")) + 1)
+        for i in ids:
+            fc[i] = v
+    return fc
 
 NODE_START, NODE_END, ESCAPE = 0xFE, 0xFF, 0xFD
 OTBM_MAP_DATA, OTBM_TILE_AREA, OTBM_TILE, OTBM_ITEM = 2, 4, 5, 6
@@ -257,20 +276,27 @@ def _campos(b):
         yield f, v
 
 
+INAMOVIBLES = set()   # ids con el flag «unmove» (lo rellena cargar_objetos)
+
+
 def cargar_objetos(ruta: Path):
-    """{id: es_suelo} para los «object» (items) de appearances.dat."""
+    """{id: es_suelo} para los «object» (items) de appearances.dat; de paso rellena INAMOVIBLES."""
     objetos = {}
     for f, v in _campos(ruta.read_bytes()):
         if f != 1:
             continue
-        iid, suelo = None, False
+        iid, suelo, inmovil = None, False, False
         for f2, v2 in _campos(v):
             if f2 == 1:
                 iid = v2
             elif f2 == 3:
-                suelo = any(f3 == 1 for f3, _ in _campos(v2))
+                fl = {f3 for f3, _ in _campos(v2)}
+                suelo = 1 in fl
+                inmovil = 14 in fl
         if iid is not None:
             objetos[iid] = suelo
+            if inmovil:
+                INAMOVIBLES.add(iid)
     return objetos
 
 
@@ -283,6 +309,10 @@ def validar(ruta: Path, objetos):
                 errores.append(f"{pos}: id {iid} no existe en appearances.dat")
             elif n == 0 and not objetos[iid]:
                 avisos.append(f"{pos}: el primer objeto ({iid}) no es suelo; la casilla queda sin suelo")
+        if casa is not None:
+            for iid, _, _ in items:
+                if iid in objetos and not objetos[iid] and iid not in INAMOVIBLES:
+                    errores.append(f"{pos}: objeto movible {iid} en la casa {casa}: Canary lo descarta al cargar")
         n_suelos = sum(1 for iid, _, _ in items if objetos.get(iid))
         if n_suelos > 1:
             mapa.setdefault("multisuelo", 0)
@@ -328,6 +358,16 @@ def muestra_lua(mapa, ruta: Path, n: int, objetos, incluir=()):
     filas.append("\t},")
     filas.append(f"\ttotal = {len(pos)},")
     filas.append(f"\tcasas = {len({v[1] for v in mapa['casillas'].values() if v[1] is not None})},")
+    con_puerta = {v[1] for v in mapa["casillas"].values() if v[1] is not None and any(dict(a).get("door") for _, a, _ in v[2])}
+    filas.append(f"\tcasas_con_puerta = {len(con_puerta)},")
+    # Canary crea las casillas de forma perezosa (MapCache): las puertas y camas de una casa solo se registran
+    # cuando su casilla se materializa. La sonda toca estas posiciones antes de contar.
+    fc = cargar_floorchange()
+    cambios = [(p, fc[i]) for p, v in mapa["casillas"].items() for i, _, _ in v[2] if i in fc]
+    filas.append("\tfloorchange = {" + ", ".join(f'{{ {p[0]}, {p[1]}, {p[2]}, "{d}" }}' for p, d in cambios) + "},")
+    filas.append("\tcasillas_casa = {" + ", ".join(f"{{ {p[0]}, {p[1]}, {p[2]} }}" for p, v in mapa["casillas"].items() if v[1] is not None) + "},")
+    aids = [(p, iid, dict(a)["aid"]) for p, v in mapa["casillas"].items() for iid, a, _ in v[2] if dict(a).get("aid")]
+    filas.append("\taids = {" + ", ".join(f"{{ {p[0]}, {p[1]}, {p[2]}, {iid}, {aid} }}" for p, iid, aid in aids) + "},")
     filas.append("\tpueblos = {" + ", ".join(f'{{ {t[0]}, "{t[1]}", {t[2]}, {t[3]}, {t[4]} }}' for t in mapa["pueblos"]) + "},")
     filas.append("}")
     ruta.write_text("\n".join(filas) + "\n", encoding="utf-8")
