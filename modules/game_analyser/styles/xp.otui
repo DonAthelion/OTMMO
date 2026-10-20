@@ -25,9 +25,10 @@ MiniWindow
     margin-top: 2
     margin-left: 20
     margin-right: 50
-    font: verdana-11px-monochrome
+    ttf-font: cinzel
+    ttf-font-size: 11
     height: 13
-    color: #9d9d9dff
+    color: #c7a86b
     !text: tr('XP Analyser')
 
   ScrollablePanel

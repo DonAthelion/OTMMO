@@ -1,8 +1,10 @@
 Window < UIWindow
   font: verdana-11px-antialised
+  ttf-font: cinzel
+  ttf-font-size: 13
   size: 200 200
   opacity: 1
-  color: #dfdfdf
+  color: #c7a86b
   text-offset: 0 6
   text-align: top
   image-source: /images/ui/window

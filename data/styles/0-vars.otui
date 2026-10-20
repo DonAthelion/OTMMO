@@ -12,8 +12,8 @@
 &var-cip-font-ttf: verdana-ttf
 
 // Colors
-&var-text-color: #dfdfdf
-&var-text-color-disabled: #dfdfdf88
+&var-text-color: #ebe5d8
+&var-text-color-disabled: #ebe5d888
 &var-text-cip-color: #c0c0c0
 &var-cip-inactive-color: #707070
 &var-text-cip-color-green: #44ad25
