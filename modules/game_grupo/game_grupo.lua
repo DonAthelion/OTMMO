@@ -1,31 +1,43 @@
--- OT-MMO: marcos del grupo (etapa 5 del rediseño). Tibia solo informa de los miembros que están a la
--- vista (escudo de grupo, % de vida y vocación), así que el marco muestra a esos; el maná de los demás
--- no tiene evento en el cliente y no se muestra.
-local CLASES = { [1] = 'Guardián', [3] = 'Hechicero', [4] = 'Druida' }
--- Clic en un marco = ese aliado queda elegido para las curaciones (como en WoW). La barra de habilidades
--- añade su nombre a los hechizos de CON_ALIADO; el servidor valida alcance y objetivo como siempre.
+-- OT-MMO: marcos de grupo estilo WoW. El servidor (server/scripts/grupo.lua) manda por el opcode 105 la
+-- lista completa del grupo con vida y maná, también de quienes no están a la vista:
+--   «G|id^nombre^vocacion^vida%^mana%^lider^cerca~...»  («G|» = sin grupo)
+-- Clic izquierdo en un marco: elegir aliado (la Curación Directa de la barra irá a él).
+-- Clic derecho: curarlo ya. La cabecera se arrastra; el botón cambia entre columna, fila y cuadrícula.
+-- Posición y forma se guardan en los ajustes.
+local OPCODE = 105
+local ANCHO, ALTO, HUECO = 150, 38, 3
+-- vocación del servidor -> clase, rol, color de la clase, fondo (el mismo, oscuro) y símbolo de rol
+local CLASES = {
+    [4] = { nombre = 'Guardián', rol = 'Tanque', color = '#9c7a4c', fondo = '#2e2418dd', simbolo = 'T' },
+    [2] = { nombre = 'Druida', rol = 'Sanador', color = '#5f8f4f', fondo = '#1c2a18dd', simbolo = '+' },
+    [1] = { nombre = 'Hechicero', rol = 'Daño', color = '#5571a8', fondo = '#18202edd', simbolo = 'D' },
+}
+local FORMAS = { 'columna', 'fila', 'cuadricula' }
+local ETIQUETA = { columna = 'Columna', fila = 'Fila', cuadricula = 'Rejilla' }
+local SIN_CLASE = { nombre = '', rol = '', color = '#6b6458', fondo = '#141210dd', simbolo = '' }
+-- Hechizos que van al aliado elegido.
 local CON_ALIADO = { curar = true }
-local aliado = nil -- nombre del aliado elegido
 
 grupoController = Controller:new()
 grupoController:setUI('grupo', modules.game_interface.getRootPanel())
 
--- Escudos 3 a 10: miembro o líder de un grupo (1 y 2 son invitaciones; 11, otro grupo).
-local function enGrupo(creature)
-    local s = creature:getShield()
-    return s >= ShieldBlue and s <= ShieldYellowNoSharedExp
+local miembros = {}
+local aliado = nil -- nombre del aliado elegido
+local forma = 'columna'
+
+local function guardar()
+    local ui = grupoController.ui
+    g_settings.setNode('game_grupo', { forma = forma, x = ui:getX(), y = ui:getY() })
+    g_settings.save()
 end
 
-local function esLider(creature)
-    local s = creature:getShield()
-    return s == ShieldYellow or s == ShieldYellowSharedExp or s == ShieldYellowNoSharedExpBlink or s == ShieldYellowNoSharedExp
-end
-
-local refresh
-
-local function elegir(nombre)
-    aliado = aliado ~= nombre and nombre or nil
-    refresh()
+local function columnas(n)
+    if forma == 'fila' then
+        return math.max(1, n)
+    elseif forma == 'cuadricula' then
+        return math.min(n, 3)
+    end
+    return 1
 end
 
 -- Lo llama la barra de habilidades: «curar» pasa a «curar "Nombre» si hay aliado elegido.
@@ -36,59 +48,138 @@ function conAliado(palabras)
     return palabras
 end
 
-refresh = function()
+local dibujar
+
+local function elegir(nombre)
+    aliado = aliado ~= nombre and nombre or nil
+    dibujar()
+end
+
+local function curar(nombre)
+    g_game.talk(string.format('curar "%s', nombre))
+end
+
+dibujar = function()
     local ui = grupoController.ui
-    local player = g_game.getLocalPlayer()
-    if not ui or not player then
+    if not ui then
         return
     end
-    ui:destroyChildren()
-    if not enGrupo(player) then
+    local lista = ui.lista
+    lista:destroyChildren()
+    ui:setVisible(#miembros > 0)
+    if #miembros == 0 then
         aliado = nil
         return
     end
-    local miembros = { player }
-    for _, c in ipairs(g_map.getSpectators(player:getPosition(), false) or {}) do
-        if c ~= player and c:isPlayer() and enGrupo(c) then
-            table.insert(miembros, c)
-        end
-    end
+    local cols = columnas(#miembros)
+    local filas = math.ceil(#miembros / cols)
     local sigue = false
-    for _, c in ipairs(miembros) do
-        local marco = g_ui.createWidget('MarcoMiembro', ui)
-        local nombre = c:getName()
-        if nombre == aliado then
-            sigue = true
-            marco:setBorderColor('#c7a86b')
-            marco:setBorderWidth(2)
+    for i, m in ipairs(miembros) do
+        local clase = CLASES[m.voc] or SIN_CLASE
+        local marco = g_ui.createWidget('MarcoMiembro', lista)
+        local col, fila = (i - 1) % cols, math.floor((i - 1) / cols)
+        marco:addAnchor(AnchorTop, 'parent', AnchorTop)
+        marco:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+        marco:setMarginTop(fila * (ALTO + HUECO))
+        marco:setMarginLeft(col * (ANCHO + HUECO))
+        marco.vida:setBackgroundColor(m.vida > 0 and clase.color or '#2a2622')
+        marco.vida:setWidth(math.max(1, math.floor((ANCHO - 2) * m.vida / 100)))
+        marco.mana:setWidth(math.max(1, math.floor((ANCHO - 2) * m.mana / 100)))
+        marco:setBackgroundColor(clase.fondo)
+        marco.rol:setText(clase.simbolo)
+        marco.nombre:setText((m.lider and '* ' or '') .. m.nombre)
+        marco.pct:setText(m.vida > 0 and (m.vida .. '%') or 'Muerto')
+        marco:setOpacity(m.cerca and 1 or 0.45) -- lejos: no se le puede curar
+        marco:setTooltip(string.format('%s · %s (%s)\nClic: elegir · Clic derecho: curar', m.nombre, clase.nombre, clase.rol))
+        if m.vida > 0 and m.vida < 35 then
+            marco:setBorderColor('#b0443a')
         end
-        marco.onClick = function() elegir(nombre) end
-        local pct = math.max(0, math.min(100, c:getHealthPercent()))
-        marco.name:setText(c:getName())
-        marco.name:setColor(esLider(c) and '#c7a86b' or '#ebe5d8')
-        marco.clase:setText(CLASES[c:getVocation()] or '')
-        marco.bar.fill:setWidth(math.floor((marco:getWidth() - 12) * pct / 100))
+        if m.nombre == aliado then
+            sigue = true
+            marco:setBorderWidth(2)
+            marco:setBorderColor('#e0c27a')
+        end
+        local nombre = m.nombre
+        marco.onMouseRelease = function(w, pos, boton)
+            if not w:containsPoint(pos) then
+                return false
+            end
+            if boton == MouseRightButton then
+                curar(nombre)
+            else
+                elegir(nombre)
+            end
+            return true
+        end
     end
-    if not sigue then -- salió del grupo o de la vista
+    if not sigue then
         aliado = nil
     end
+    local w = cols * ANCHO + (cols - 1) * HUECO
+    local h = filas * ALTO + (filas - 1) * HUECO
+    lista:setSize({ width = w, height = h })
+    ui:setSize({ width = math.max(w, ANCHO), height = h + 18 })
+    ui.cabecera.forma:setText(ETIQUETA[forma])
+end
+
+local function onOpcode(protocol, opcode, buffer)
+    miembros = {}
+    for _, fila in ipairs((buffer:sub(3)):split('~')) do
+        local f = fila:split('^')
+        if #f >= 7 then
+            miembros[#miembros + 1] = { id = tonumber(f[1]), nombre = f[2], voc = tonumber(f[3]),
+                                        vida = tonumber(f[4]) or 0, mana = tonumber(f[5]) or 0,
+                                        lider = f[6] == '1', cerca = f[7] == '1' }
+        end
+    end
+    dibujar()
+end
+
+function cambiarForma()
+    for i, f in ipairs(FORMAS) do
+        if f == forma then
+            forma = FORMAS[i % #FORMAS + 1]
+            break
+        end
+    end
+    dibujar()
+    guardar()
 end
 
 function grupoController:onInit()
+    ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
+    local ui = self.ui
+    local ajustes = g_settings.getNode('game_grupo') or {}
+    forma = ajustes.forma or 'columna'
+    if ajustes.x and ajustes.y then
+        ui:breakAnchors()
+        ui:setPosition({ x = ajustes.x, y = ajustes.y })
+    end
+    -- arrastrar por la cabecera mueve todo el panel
+    local cab = ui.cabecera
+    cab.onMousePress = function() return true end -- sin esto no queda «presionada» y no se arrastra
+    cab.onDragEnter = function(w, pos)
+        ui:breakAnchors()
+        w.ref = { x = pos.x - ui:getX(), y = pos.y - ui:getY() }
+        return true
+    end
+    cab.onDragMove = function(w, pos)
+        ui:setPosition({ x = pos.x - w.ref.x, y = pos.y - w.ref.y })
+        ui:bindRectToParent()
+        return true
+    end
+    cab.onDragLeave = function()
+        guardar()
+        return true
+    end
 end
 
-function grupoController:onGameStart()
-    self:registerEvents(Creature, {
-        onShieldChange = refresh,
-        onHealthPercentChange = refresh,
-        onAppear = refresh,
-        onDisappear = refresh
-    }):execute()
-    scheduleEvent(refresh, 200)
+function grupoController:onTerminate()
+    ProtocolGame.unregisterExtendedOpcode(OPCODE)
 end
 
 function grupoController:onGameEnd()
-    if self.ui then
-        self.ui:destroyChildren()
-    end
+    miembros = {}
+    aliado = nil
+    dibujar()
 end
