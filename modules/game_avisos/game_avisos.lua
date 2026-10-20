@@ -23,7 +23,7 @@ local TIPOS = {
     AGRUPENSE = { '¡AGRÚPENSE!', '#6ac08a', '+' },
 }
 -- Dibujo de cada habilidad (arte/iconos-jefe/build.py): posición en la tira jefe-32 / jefe-64.
-local ICONOS = { grito = 0, mazazo = 1, maldicion = 2 }
+local ICONOS = { grito = 0, mazazo = 1, maldicion = 2, golpe = 3, llamado = 4, marca = 5, estallido = 6 }
 
 -- Color del suelo por tipo de zona (PELIGRO y SEGURO son solo de suelo).
 local SUELO = { PELIGRO = 'd8402f', SEGURO = '48c27a', DEFIENDETE = 'e8823a', INTERRUMPE = 'a855e0',
