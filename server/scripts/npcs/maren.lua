@@ -66,10 +66,15 @@ npcHandler:setMessage(MESSAGE_SENDTRADE, cp("Mira lo que tengo."))
 
 local foco = FocusModule:new()
 npcHandler:addModule(foco, npcConfig.name, true, true, true)
--- Palabras en español, además de las de Tibia que registra el módulo.
+-- Palabras en español, además de las de Tibia que registra el módulo. Solo el mensaje exacto («hola» o
+-- «hola maren»): saludar a otros jugadores cerca de la tienda no debe abrir el diálogo.
+local function exacto(keywords, message)
+	local m = message:lower():gsub("^%s+", ""):gsub("[%s%.!¡]+$", "")
+	return m == keywords[1] or m == keywords[1] .. " maren"
+end
 local function palabras(lista, accion)
 	for _, w in ipairs(lista) do
-		keywordHandler:addKeyword({ cp(w), callback = FocusModule.messageMatcher }, accion, { module = foco })
+		keywordHandler:addKeyword({ cp(w), callback = exacto }, accion, { module = foco })
 	end
 end
 palabras({ "hola", "buenas" }, FocusModule.onGreet)

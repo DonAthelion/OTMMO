@@ -1,8 +1,10 @@
 -- Lanzamientos con carga (channeling): el hechizo no sale al decir sus palabras, sino al terminar la carga.
 -- Moverse, morir o desconectarse lo interrumpe: se devuelve el maná y se quita el tiempo de espera.
--- El cliente muestra la barra de lanzamiento con el opcode extendido OPCODE (modules/game_vitals):
---   "I|<nombre>|<ms>"  empieza una carga de <ms> milisegundos
---   "F|ok" / "F|x"     termina (lanzado / interrumpido)
+-- Todos los jugadores cercanos (y el que lanza) ven una barra sobre su cabeza; opcode extendido OPCODE
+-- (modules/game_vitals):
+--   "C|<idCriatura>|<nombre>|<ms>"  empieza una carga de <ms> milisegundos
+--   "X|<idCriatura>|ok" / "|x"      termina (lanzado / interrumpido)
+-- ponytail: quien llega a la vista a mitad de una carga no la ve; basta para cargas de 1-3 s.
 -- Uso desde un hechizo:  return Lanzamiento.iniciar(player, spellId, mana, "Nova de Hielo", 1500, function(p) ... end)
 -- opciones.danio = true: recibir daño también la interrumpe (recolectar, Piedra de Retorno).
 -- spellId puede ser nil (cargas que no son hechizos): entonces no hay tiempo de espera que quitar.
@@ -13,9 +15,16 @@ local OPCODE = 101
 local PASO = 100 -- ms entre comprobaciones de movimiento
 local activos = {} -- [playerId] = { fin, pos, nombre, spellId, mana }
 
+-- Envía a los jugadores que ven al lanzador (el rango de la pantalla del cliente, más un margen).
+local function avisar(player, msg)
+	for _, espectador in ipairs(Game.getSpectators(player:getPosition(), false, true, 9, 9, 7, 7)) do
+		espectador:sendExtendedOpcode(OPCODE, msg)
+	end
+end
+
 local function terminar(player, ok)
 	activos[player:getId()] = nil
-	player:sendExtendedOpcode(OPCODE, ok and "F|ok" or "F|x")
+	avisar(player, ("X|%d|%s"):format(player:getId(), ok and "ok" or "x"))
 end
 
 local function vigilar(playerId)
@@ -61,7 +70,7 @@ function Lanzamiento.iniciar(player, spellId, mana, nombre, ms, alTerminar, opci
 		spellId = spellId, mana = mana or 0, alTerminar = alTerminar,
 		danio = opciones and opciones.danio, vida = player:getHealth(),
 	}
-	player:sendExtendedOpcode(OPCODE, ("I|%s|%d"):format(nombre, ms))
+	avisar(player, ("C|%d|%s|%d"):format(player:getId(), nombre, ms))
 	addEvent(vigilar, PASO, player:getId())
 	return true
 end
@@ -69,3 +78,18 @@ end
 function Lanzamiento.cargando(player)
 	return activos[player:getId()] ~= nil
 end
+
+-- !carga: SOLO PRUEBAS, quitar antes de abrir (como !evento y !materiales). Carga de 3 s sin hechizo
+-- para ver la barra sobre la cabeza sin gastar maná.
+local PROBADORES = { ["Prueba Uno"] = true, ["Prueba Dos"] = true }
+local cmdCarga = TalkAction("!carga")
+function cmdCarga.onSay(player)
+	if not PROBADORES[player:getName()] then
+		return false
+	end
+	Lanzamiento.iniciar(player, nil, 0, "Prueba", 3000, function() end)
+	return false
+end
+cmdCarga:separator(" ")
+cmdCarga:groupType("normal")
+cmdCarga:register()
