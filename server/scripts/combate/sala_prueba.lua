@@ -1,10 +1,12 @@
--- Sala de prueba del primer Boss Warning (§35 paso 5): el Centinela de Prueba prepara «Grito Sepulcral»,
--- avisa «¡ESCÓNDETE!» con cuenta atrás y, al terminar, el servidor comprueba con LineaVision quién quedó
--- tapado por una columna. El tapado no recibe daño; el expuesto sí.
--- Sala aislada en (1200..1214, 1000..1010, 7), fuera de la isla (scripts/generar-mapa-vacio.py, SALA_PRUEBA).
--- Se entra con !sala (solo personajes de prueba) y se sale con !sala otra vez.
--- Máquina de estados: ESPERA (nadie en la sala) → CICLO (barra «próximo grito») → AVISO (canalización)
--- → resolución → CICLO. Si la sala se vacía, se cancela todo y vuelve a ESPERA.
+-- Sala de prueba del Boss Warning System: el Centinela de Prueba rota tres habilidades, cada una con su aviso.
+--   Grito Sepulcral   ¡ESCÓNDETE!   4 s  → LineaVision decide quién quedó tapado por una columna.
+--   Mazazo del Monarca ¡DEFIÉNDETE! 3 s  → golpe fuerte al objetivo; Muro de Escudos lo reduce (lo declara).
+--   Maldición          ¡INTERRUMPE!  3 s  → Golpe Aturdidor la corta; si nadie la corta, daña a toda la sala.
+-- Avisos por rol (Combate.rol): el afectado ve el aviso principal; los demás, una alerta secundaria.
+-- Las «próximas habilidades» son una cola de las 3 siguientes YA programadas: su hora es la que usará el
+-- encuentro, así barra y golpe salen de la misma fuente.
+-- Sala aislada en (1200..1214, 1000..1010, 7) (scripts/generar-mapa-vacio.py, SALA_PRUEBA). Se entra y sale
+-- con !sala (solo personajes de prueba). Si la sala se vacía, se cancela todo y vuelve a ESPERA.
 -- ponytail: una sola sala y un solo jefe; el BossEncounterManager general sale de aquí cuando haya dos.
 
 local CFG = {
@@ -13,9 +15,8 @@ local CFG = {
 	ENTRADA = Position(1212, 1005, 7),
 	COLUMNAS = { Position(1207, 1003, 7), Position(1207, 1007, 7) },
 	ITEM_COLUMNA = 2152, -- «stone pillar»: sólida pero no bloquea proyectiles; la cobertura la da el actionid
-	CADA = 12000, -- ms entre gritos
-	CANALIZA = 4000, -- ms de aviso ¡ESCÓNDETE!
-	DANIO = { 25, 35 }, -- % de la vida máxima: castiga igual a un nivel 7 que a un nivel 50
+	ESPACIO = 6000, -- ms entre el final de una habilidad y el inicio de la siguiente
+	PROXIMAS = 3, -- barras de «próximas habilidades» visibles
 	LUCES = { Position(1200, 1000, 7), Position(1214, 1000, 7), Position(1200, 1010, 7), Position(1214, 1010, 7), Position(1207, 1000, 7), Position(1207, 1010, 7) },
 	ITEM_LUZ = 171, -- «coal basin», como en la Cripta
 	PASO = 250, -- ms del reloj de la sala
@@ -31,7 +32,8 @@ local function cp(s)
 	end))
 end
 
-local estado = { nombre = "ESPERA", jefe = nil, hasta = 0, aviso = nil, barra = nil }
+-- estado.nombre: ESPERA | CICLO (esperando la próxima de la cola) | CANAL (una habilidad avisando)
+local estado = { nombre = "ESPERA", jefe = nil, cola = {}, actual = nil, siguiente = 1 }
 
 local function ahora()
 	return systemTime()
@@ -61,17 +63,13 @@ local function jefe()
 	return j
 end
 
-local function aEspera()
-	Avisos.limpiarEncuentro(ENCUENTRO)
-	estado.nombre, estado.aviso, estado.barra = "ESPERA", nil, nil
+local function avisar(texto, jugadores)
+	for _, p in ipairs(jugadores) do
+		p:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp(texto))
+	end
 end
 
-local function aCiclo(jugadores)
-	estado.nombre, estado.hasta = "CICLO", ahora() + CFG.CADA
-	estado.barra = Avisos.temporizador({ encuentro = ENCUENTRO, habilidad = "Grito Sepulcral", ms = CFG.CADA, jugadores = jugadores })
-end
-
--- Casillas de la sala tapadas desde el jefe: se pintan en verde durante el aviso. Las calcula la misma
+-- Casillas de la sala tapadas desde el jefe: se pintan en verde durante ¡ESCÓNDETE!. Las calcula la misma
 -- función que resuelve el golpe, así lo que se ve y lo que cuenta no pueden diferir.
 local function casillasSeguras(origen)
 	local s, lista = CFG.SALA, {}
@@ -87,20 +85,158 @@ local function casillasSeguras(origen)
 	return lista
 end
 
-local function resolver(j, jugadores)
-	local origen = j:getPosition()
-	origen:sendMagicEffect(CONST_ME_MORTAREA)
+-- Objetivo del Mazazo: el objetivo actual del jefe si está en la sala; si no, el tanque; si no, cualquiera.
+local function objetivoMazazo(j, jugadores)
+	local t = j:getTarget()
 	for _, p in ipairs(jugadores) do
-		if LineaVision.expuesto(origen, p:getPosition()) then
-			local m = p:getMaxHealth()
-			doTargetCombatHealth(j, p, COMBAT_DEATHDAMAGE, -math.floor(m * CFG.DANIO[1] / 100), -math.floor(m * CFG.DANIO[2] / 100), CONST_ME_MORTAREA)
-			p:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp("El Grito Sepulcral te alcanzó: no estabas a cubierto."))
-			logger.info("[SalaPrueba] {} expuesto en {}", p:getName(), p:getPosition():toString())
-		else
-			p:getPosition():sendMagicEffect(CONST_ME_BLOCKHIT)
-			p:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp("Te cubriste tras la columna: el grito no te alcanza."))
-			logger.info("[SalaPrueba] {} a cubierto en {}", p:getName(), p:getPosition():toString())
+		if t and p:getId() == t:getId() then
+			return p
 		end
+	end
+	for _, p in ipairs(jugadores) do
+		if Combate.rol(p) == "tanque" then
+			return p
+		end
+	end
+	return jugadores[1]
+end
+
+-- Habilidades del Centinela. inicio() anuncia (y puede guardar datos en `c`), paso() corre cada segundo
+-- mientras canaliza, fin() resuelve. Los valores son de prueba y configurables aquí mismo.
+local HABILIDADES = {
+	{
+		nombre = "Grito Sepulcral", canaliza = 4000, danio = { 25, 35 },
+		inicio = function(h, j, jugadores, c)
+			c.avisos = { Avisos.anunciar({ encuentro = ENCUENTRO, tipo = "ESCONDETE", habilidad = h.nombre, ms = h.canaliza, jugadores = jugadores }) }
+			c.seguras = casillasSeguras(j:getPosition())
+		end,
+		paso = function(h, j, jugadores, c)
+			for _, p in ipairs(c.seguras) do
+				p:sendMagicEffect(CONST_ME_MAGIC_GREEN) -- aquí estás a cubierto
+			end
+		end,
+		fin = function(h, j, jugadores, c)
+			local origen = j:getPosition()
+			origen:sendMagicEffect(CONST_ME_MORTAREA)
+			for _, p in ipairs(jugadores) do
+				if LineaVision.expuesto(origen, p:getPosition()) then
+					Combate.golpe(j, p, h.danio, COMBAT_DEATHDAMAGE, CONST_ME_MORTAREA, {}) -- imparable: solo vale esconderse
+					avisar("El Grito Sepulcral te alcanzó: no estabas a cubierto.", { p })
+					logger.info("[SalaPrueba] Grito: {} expuesto en {}", p:getName(), p:getPosition():toString())
+				else
+					p:getPosition():sendMagicEffect(CONST_ME_BLOCKHIT)
+					avisar("Te cubriste tras la columna: el grito no te alcanza.", { p })
+					logger.info("[SalaPrueba] Grito: {} a cubierto en {}", p:getName(), p:getPosition():toString())
+				end
+			end
+		end,
+	},
+	{
+		nombre = "Mazazo del Monarca", canaliza = 3000, danio = { 60, 70 }, defensas = { "muro" },
+		inicio = function(h, j, jugadores, c)
+			local obj = objetivoMazazo(j, jugadores)
+			c.objetivo = obj:getId()
+			local otros = {}
+			for _, p in ipairs(jugadores) do
+				if p:getId() ~= obj:getId() then
+					otros[#otros + 1] = p
+				end
+			end
+			c.avisos = {
+				Avisos.anunciar({ encuentro = ENCUENTRO, tipo = "DEFIENDETE", habilidad = h.nombre, ms = h.canaliza, jugadores = { obj } }),
+				Avisos.secundario({ encuentro = ENCUENTRO, texto = h.nombre .. " sobre " .. obj:getName(), ms = h.canaliza, jugadores = otros }),
+			}
+		end,
+		paso = function(h, j, jugadores, c)
+			local obj = Player(c.objetivo)
+			if obj then
+				obj:getPosition():sendMagicEffect(CONST_ME_REDSMOKE) -- el golpe va a por él
+			end
+		end,
+		fin = function(h, j, jugadores, c)
+			local obj = Player(c.objetivo)
+			if not obj or not enSala(obj:getPosition()) then
+				return -- se fue de la sala: el golpe cae en el vacío
+			end
+			local usada = Combate.golpe(j, obj, h.danio, COMBAT_PHYSICALDAMAGE, CONST_ME_GROUNDSHAKER, h.defensas)
+			if usada then
+				avisar(("%s absorbe parte del Mazazo."):format(usada), { obj })
+			else
+				avisar("El Mazazo te golpea de lleno: no te defendiste.", { obj })
+			end
+			logger.info("[SalaPrueba] Mazazo: {} {}", obj:getName(), usada and ("defendido con " .. usada) or "sin defensa")
+		end,
+	},
+	{
+		nombre = "Maldición", canaliza = 3000, danio = { 20, 25 },
+		inicio = function(h, j, jugadores, c)
+			local cortan, otros = {}, {}
+			for _, p in ipairs(jugadores) do
+				local rol = Combate.rol(p)
+				if rol == "tanque" or rol == "danio" then
+					cortan[#cortan + 1] = p
+				else
+					otros[#otros + 1] = p
+				end
+			end
+			if #cortan == 0 then -- nadie puede cortarla: que todos lo sepan igual
+				cortan, otros = jugadores, {}
+			end
+			c.avisos = {
+				Avisos.anunciar({ encuentro = ENCUENTRO, tipo = "INTERRUMPE", habilidad = h.nombre, ms = h.canaliza, jugadores = cortan }),
+				Avisos.secundario({ encuentro = ENCUENTRO, texto = h.nombre .. ": prepara curación", ms = h.canaliza, jugadores = otros }),
+			}
+			Combate.registrarInterrumpible(j, function(fuente)
+				c.interrumpida = fuente and fuente:getName() or "alguien"
+				return true
+			end)
+		end,
+		paso = function(h, j, jugadores, c)
+			j:getPosition():sendMagicEffect(CONST_ME_PURPLEENERGY)
+		end,
+		fin = function(h, j, jugadores, c)
+			Combate.quitarInterrumpible(j)
+			if c.interrumpida then
+				return -- ya se resolvió al interrumpir
+			end
+			j:getPosition():sendMagicEffect(CONST_ME_MORTAREA)
+			for _, p in ipairs(jugadores) do
+				Combate.golpe(j, p, h.danio, COMBAT_DEATHDAMAGE, CONST_ME_SMALLCLOUDS, {})
+			end
+			avisar("Nadie interrumpió la Maldición: os alcanza a todos.", jugadores)
+			logger.info("[SalaPrueba] Maldicion: no interrumpida, {} jugadores dañados", #jugadores)
+		end,
+	},
+}
+
+-- Cola de próximas: { habilidad, en (ms del servidor), barra }. Siempre CFG.PROXIMAS programadas.
+local function programar(jugadores)
+	local ultima = estado.cola[#estado.cola]
+	local en = ultima and (ultima.en + HABILIDADES[ultima.h].canaliza + CFG.ESPACIO) or (ahora() + CFG.ESPACIO)
+	if estado.actual and not ultima then
+		en = estado.actual.hasta + CFG.ESPACIO
+	end
+	local h = estado.siguiente
+	estado.siguiente = h % #HABILIDADES + 1
+	estado.cola[#estado.cola + 1] = {
+		h = h, en = en,
+		barra = Avisos.temporizador({ encuentro = ENCUENTRO, habilidad = HABILIDADES[h].nombre, ms = en - ahora(), jugadores = jugadores }),
+	}
+end
+
+local function aEspera()
+	Avisos.limpiarEncuentro(ENCUENTRO)
+	local j = estado.jefe and Creature(estado.jefe)
+	if j then
+		Combate.quitarInterrumpible(j)
+	end
+	estado.nombre, estado.cola, estado.actual, estado.siguiente = "ESPERA", {}, nil, 1
+end
+
+local function aCiclo(jugadores)
+	estado.nombre = "CICLO"
+	while #estado.cola < CFG.PROXIMAS do
+		programar(jugadores)
 	end
 end
 
@@ -125,27 +261,41 @@ local function tick()
 	end
 	if estado.nombre == "ESPERA" then
 		aCiclo(jugadores)
-	elseif estado.nombre == "CICLO" and ahora() >= estado.hasta then
-		Avisos.cancelar(estado.barra)
-		estado.nombre, estado.hasta = "AVISO", ahora() + CFG.CANALIZA
-		estado.aviso = Avisos.anunciar({ encuentro = ENCUENTRO, tipo = "ESCONDETE", habilidad = "Grito Sepulcral", ms = CFG.CANALIZA, jugadores = jugadores })
-		j:say(cp("¡Grito Sepulcral!"), TALKTYPE_MONSTER_YELL)
-		estado.seguras = casillasSeguras(j:getPosition())
-	elseif estado.nombre == "AVISO" then
-		if ahora() >= estado.hasta then
-			Avisos.cancelar(estado.aviso)
-			resolver(j, jugadores)
-			aCiclo(jugadores)
-		elseif (estado.hasta - ahora()) % 1000 < CFG.PASO then
-			j:getPosition():sendMagicEffect(CONST_ME_REDSMOKE) -- canalizando
-			for _, p in ipairs(estado.seguras or {}) do
-				p:sendMagicEffect(CONST_ME_MAGIC_GREEN) -- aquí estás a cubierto
+	elseif estado.nombre == "CICLO" and estado.cola[1] and ahora() >= estado.cola[1].en then
+		local sig = table.remove(estado.cola, 1)
+		Avisos.cancelar(sig.barra)
+		local h = HABILIDADES[sig.h]
+		local c = {}
+		estado.nombre, estado.actual = "CANAL", { h = h, c = c, hasta = ahora() + h.canaliza }
+		j:say(cp("¡" .. h.nombre .. "!"), TALKTYPE_MONSTER_YELL)
+		h.inicio(h, j, jugadores, c)
+		programar(jugadores) -- la cola vuelve a tener CFG.PROXIMAS
+	elseif estado.nombre == "CANAL" then
+		local a = estado.actual
+		if a.c.interrumpida then
+			for _, id in ipairs(a.c.avisos or {}) do
+				Avisos.cancelar(id)
 			end
+			j:getPosition():sendMagicEffect(CONST_ME_STUN)
+			avisar(("%s interrumpe la %s."):format(a.c.interrumpida, a.h.nombre), jugadores)
+			logger.info("[SalaPrueba] {} interrumpida por {}", a.h.nombre, a.c.interrumpida)
+			a.h.fin(a.h, j, jugadores, a.c)
+			estado.nombre, estado.actual = "CICLO", nil
+		elseif ahora() >= a.hasta then
+			for _, id in ipairs(a.c.avisos or {}) do
+				Avisos.cancelar(id)
+			end
+			a.h.fin(a.h, j, jugadores, a.c)
+			estado.nombre, estado.actual = "CICLO", nil
+		elseif (a.hasta - ahora()) % 1000 < CFG.PASO then
+			j:getPosition():sendMagicEffect(CONST_ME_REDSMOKE) -- canalizando
+			a.h.paso(a.h, j, jugadores, a.c)
 		end
 	end
 end
 
--- Jefe de prueba: no se mueve ni pega cuerpo a cuerpo; solo grita. Mucha vida para no morir por accidente.
+-- Jefe de prueba: no se mueve ni pega cuerpo a cuerpo; solo usa sus tres habilidades. Mucha vida para no
+-- morir por accidente.
 local mType = Game.createMonsterType(NOMBRE)
 mType:register({
 	description = "el centinela de prueba",

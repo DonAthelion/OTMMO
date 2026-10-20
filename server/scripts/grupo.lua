@@ -66,12 +66,22 @@ local login = CreatureEvent("GrupoLogin")
 function login.onLogin(player)
 	local id = player:getId()
 	ultimo[id] = nil
+	player:registerEvent("GrupoOpcode")
 	addEvent(function()
 		ultimo[id] = nil
 	end, 3000)
 	return true
 end
 login:register()
+
+-- El cliente pide la lista al entrar («P»): se olvida lo último enviado y el próximo paso la manda entera.
+local pide = CreatureEvent("GrupoOpcode")
+function pide.onExtendedOpcode(player, op, buffer)
+	if op == OPCODE and buffer == "P" then
+		ultimo[player:getId()] = nil
+	end
+end
+pide:register()
 
 local logout = CreatureEvent("GrupoLogout")
 function logout.onLogout(player)

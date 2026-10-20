@@ -84,7 +84,11 @@ do
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
-		return combat:execute(creature, variant)
+		local ok = combat:execute(creature, variant)
+		if ok and Combate then -- corta la canalización del objetivo si el encuentro la declaró interrumpible
+			Combate.interrumpir(creature:getTarget(), creature) -- server/scripts/combate/combate.lua
+		end
+		return ok
 	end
 	spell:name("Golpe Aturdidor")
 	spell:words("golpe aturdidor")

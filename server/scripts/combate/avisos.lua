@@ -1,8 +1,10 @@
 -- Avisos (BossWarningManager): advertencias de habilidades peligrosas y temporizadores de jefe.
 -- El servidor manda; el cliente (modules/game_avisos) solo pinta. Opcode extendido 106:
 --   «A|id|tipo|habilidad|msRestantes»  aviso principal (¡ESCÓNDETE!, ¡DEFIÉNDETE!...) con cuenta atrás
---   «T|id|habilidad|msRestantes»       barra de «próximas habilidades»
---   «C|id»                             quita un aviso o una barra (cancelado o ya resuelto)
+--   «T|id|habilidad|msRestantes»       barra de «próximas habilidades» (el cliente las ordena por tiempo)
+--   «S|id|texto|msRestantes»           alerta secundaria: una línea pequeña para quien no es el afectado
+--                                      (p. ej. «Mazazo del Monarca sobre Prueba Uno»)
+--   «C|id»                             quita un aviso, una barra o una alerta (cancelado o ya resuelto)
 -- Se envían milisegundos RESTANTES, nunca una hora: el reloj del navegador no decide nada, y el error por
 -- latencia es solo el retardo de un mensaje. El impacto lo resuelve siempre el servidor con su reloj.
 -- La fuente de verdad del tiempo es el encuentro: quien llama a anunciar() usa el mismo `ms` para
@@ -36,6 +38,8 @@ local function mensaje(id, a)
 	local resta = math.max(0, a.fin - ahora())
 	if a.clase == "A" then
 		return ("A|%d|%s|%s|%d"):format(id, a.tipo, cp(a.habilidad), resta)
+	elseif a.clase == "S" then
+		return ("S|%d|%s|%d"):format(id, cp(a.habilidad), resta)
 	end
 	return ("T|%d|%s|%d"):format(id, cp(a.habilidad), resta)
 end
@@ -83,6 +87,11 @@ function Avisos.temporizador(def)
 	return registrar("T", def)
 end
 
+-- def = { encuentro, texto, ms, jugadores }: alerta secundaria (los que no son el objetivo principal).
+function Avisos.secundario(def)
+	return registrar("S", { encuentro = def.encuentro, habilidad = def.texto, ms = def.ms, jugadores = def.jugadores })
+end
+
 function Avisos.cancelar(id)
 	local a = id and activos[id]
 	if a then
@@ -103,10 +112,15 @@ end
 local login = CreatureEvent("AvisosLogin")
 function login.onLogin(player)
 	purgar()
+	local ids = {}
 	for id, a in pairs(activos) do
 		if a.guids[player:getGuid()] and a.fin > ahora() then
-			player:sendExtendedOpcode(OPCODE, mensaje(id, a))
+			ids[#ids + 1] = id
 		end
+	end
+	table.sort(ids) -- en el orden en que se crearon, como los vio el jugador
+	for _, id in ipairs(ids) do
+		player:sendExtendedOpcode(OPCODE, mensaje(id, activos[id]))
 	end
 	return true
 end
