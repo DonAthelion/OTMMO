@@ -25,6 +25,30 @@ local function refresh()
     ui.crest.level:setText('Nv ' .. player:getLevel())
 end
 
+-- Objetivo: se muestra mientras se ataca a algo.
+local function refreshTarget()
+    local ui = vitalsController.ui and vitalsController.ui.target
+    if not ui then
+        return
+    end
+    local creature = g_game.getAttackingCreature()
+    if not creature then
+        ui:hide()
+        return
+    end
+    local pct = math.max(0, math.min(100, creature:getHealthPercent()))
+    ui.name:setText(creature:getName())
+    ui.percent:setText(pct .. '%')
+    ui.fill:setWidth(math.floor((ui:getWidth() - 2) * pct / 100))
+    ui:show()
+end
+
+local function onTargetHealth(creature)
+    if creature == g_game.getAttackingCreature() then
+        refreshTarget()
+    end
+end
+
 function vitalsController:onInit()
 end
 
@@ -42,6 +66,9 @@ function vitalsController:onGameStart()
         onLevelChange = refresh,
         onVocationChange = refresh
     }):execute()
+    self:registerEvents(g_game, { onAttackingCreatureChange = refreshTarget }):execute()
+    self:registerEvents(Creature, { onHealthPercentChange = onTargetHealth }):execute()
+    refreshTarget()
     -- El ancho de las barras se conoce tras el primer acomodo de la interfaz.
     scheduleEvent(refresh, 100)
 
