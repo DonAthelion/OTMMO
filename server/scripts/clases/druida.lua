@@ -35,7 +35,7 @@ do
 	spell:register()
 end
 
--- Regeneración: el druida y los jugadores a su alrededor recuperan vida durante 12 segundos.
+-- Regeneración: el druida y los jugadores a su alrededor recuperan vida durante 12 segundos. Tiene carga.
 do
 	local regen = Condition(CONDITION_REGENERATION)
 	regen:setParameter(CONDITION_PARAM_SUBID, 1)
@@ -59,9 +59,16 @@ do
 
 	combat:setCallback(CALLBACK_PARAM_TARGETCREATURE, "onTargetCreatureRegenerar")
 
+	-- Con carga de 2 s (server/scripts/lanzamiento.lua): moverse la interrumpe.
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
-		return combat:execute(creature, variant)
+		local player = creature:getPlayer()
+		if not player then
+			return combat:execute(creature, variant)
+		end
+		return Lanzamiento.iniciar(player, 160, 25, "Regeneracion", 2000, function(p)
+			combat:execute(p, variant)
+		end)
 	end
 	spell:name("Regeneracion")
 	spell:words("regenerar")

@@ -32,7 +32,7 @@ do
 	spell:register()
 end
 
--- Nova de Hielo: daño de hielo alrededor del hechicero y ralentiza 3 segundos.
+-- Nova de Hielo: daño de hielo alrededor del hechicero y ralentiza 3 segundos. Tiene carga.
 do
 	local combat = Combat()
 	combat:setParameter(COMBAT_PARAM_TYPE, COMBAT_ICEDAMAGE)
@@ -50,9 +50,16 @@ do
 
 	combat:setCallback(CALLBACK_PARAM_LEVELMAGICVALUE, "onGetFormulaValuesNova")
 
+	-- Con carga de 1,5 s (server/scripts/lanzamiento.lua): moverse la interrumpe.
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
-		return combat:execute(creature, variant)
+		local player = creature:getPlayer()
+		if not player then
+			return combat:execute(creature, variant)
+		end
+		return Lanzamiento.iniciar(player, 118, 30, "Nova de Hielo", 1500, function(p)
+			combat:execute(p, variant)
+		end)
 	end
 	spell:name("Nova de Hielo")
 	spell:words("nova de hielo")
