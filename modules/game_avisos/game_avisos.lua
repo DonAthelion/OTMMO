@@ -1,7 +1,8 @@
 -- OT-MMO: avisos de jefe (Boss Warning System). Solo pinta: el servidor (server/scripts/combate/avisos.lua)
 -- decide qué, a quién y cuándo, y resuelve el golpe con su propio reloj. Opcode extendido 106:
 --   «A|id|tipo|habilidad|msRestantes»  aviso principal con cuenta atrás
---   «T|id|habilidad|msRestantes»       barra de «próximas habilidades»
+--   «T|id|habilidad|msRestantes»       barra de «próximas habilidades» (se ordenan por tiempo restante)
+--   «S|id|texto|msRestantes»           alerta secundaria, una línea (quien no es el afectado)
 --   «C|id»                             quitar (cancelado o resuelto)
 -- Llegan milisegundos RESTANTES: el fin se calcula con el reloj local al recibir, así no importa que el
 -- reloj del navegador y el del servidor no coincidan.
@@ -24,10 +25,30 @@ avisosController = Controller:new()
 local panel = nil
 local evento = nil
 local principal = nil -- { id, tipo, habilidad, fin, total }
+local secundario = nil -- { id, texto, fin }
 local barras = {} -- [id] = { widget, fin, total }
+local ALTO_PRINCIPAL = 76
 
 local function segundos(ms)
     return string.format('%.1f s', math.max(0, ms) / 1000)
+end
+
+-- El aviso principal oculto no debe dejar hueco: la alerta secundaria y las barras suben.
+local function verPrincipal(si)
+    panel.principal:setVisible(si)
+    panel.principal:setHeight(si and ALTO_PRINCIPAL or 0)
+end
+
+-- Las barras se ordenan por lo que les falta: la primera es la próxima habilidad.
+local function ordenarBarras()
+    local lista = {}
+    for _, b in pairs(barras) do
+        lista[#lista + 1] = b
+    end
+    table.sort(lista, function(a, b) return a.fin < b.fin end)
+    for i, b in ipairs(lista) do
+        panel.proximas:moveChildToIndex(b.widget, i)
+    end
 end
 
 local function pintar()
@@ -39,11 +60,20 @@ local function pintar()
         local resta = principal.fin - t
         if resta < -GRACIA then
             principal = nil
-            panel.principal:hide()
+            verPrincipal(false)
         else
             panel.principal.habilidad:setText(principal.habilidad .. ' · ' .. (resta > 0 and segundos(resta) or '¡ya!'))
             local frac = math.max(0, math.min(1, resta / principal.total))
             panel.principal.barra.fill:setWidth(math.max(1, math.floor((panel.principal.barra:getWidth() - 2) * frac)))
+        end
+    end
+    if secundario then
+        local resta = secundario.fin - t
+        if resta < -GRACIA then
+            secundario = nil
+            panel.secundario:hide()
+        else
+            panel.secundario:setText(secundario.texto .. ' · ' .. segundos(resta))
         end
     end
     for id, b in pairs(barras) do
@@ -57,7 +87,7 @@ local function pintar()
             b.widget.fill:setWidth(math.max(1, math.floor((b.widget:getWidth() - 2) * frac)))
         end
     end
-    if not principal and next(barras) == nil then
+    if not principal and not secundario and next(barras) == nil then
         removeEvent(evento)
         evento = nil
     end
@@ -86,7 +116,11 @@ local function onOpcode(protocol, opcode, buffer)
         panel.principal.titulo:setText(tipo[1])
         panel.principal.titulo:setColor(tipo[2])
         panel.principal.barra.fill:setBackgroundColor(tipo[2])
-        panel.principal:show()
+        verPrincipal(true)
+        arrancar()
+    elseif p[1] == 'S' then
+        secundario = { id = id, texto = p[3] or '', fin = g_clock.millis() + (tonumber(p[4]) or 0) }
+        panel.secundario:show()
         arrancar()
     elseif p[1] == 'T' then
         if barras[id] then
@@ -96,11 +130,16 @@ local function onOpcode(protocol, opcode, buffer)
         local w = g_ui.createWidget('BarraAviso', panel.proximas)
         w.nombre:setText(p[3] or '')
         barras[id] = { widget = w, fin = g_clock.millis() + ms, total = math.max(1, ms) }
+        ordenarBarras()
         arrancar()
     elseif p[1] == 'C' then
         if principal and principal.id == id then
             principal = nil
-            panel.principal:hide()
+            verPrincipal(false)
+        end
+        if secundario and secundario.id == id then
+            secundario = nil
+            panel.secundario:hide()
         end
         if barras[id] then
             barras[id].widget:destroy()
@@ -110,13 +149,14 @@ local function onOpcode(protocol, opcode, buffer)
 end
 
 local function limpiar()
-    principal = nil
+    principal, secundario = nil, nil
     for id, b in pairs(barras) do
         b.widget:destroy()
         barras[id] = nil
     end
     if panel then
-        panel.principal:hide()
+        verPrincipal(false)
+        panel.secundario:hide()
     end
     removeEvent(evento)
     evento = nil
@@ -142,6 +182,7 @@ function avisosController:onGameStart()
         panel:addAnchor(AnchorTop, 'parent', AnchorTop)
         panel:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
         panel:setMarginTop(90)
+        verPrincipal(false)
     end
 end
 
