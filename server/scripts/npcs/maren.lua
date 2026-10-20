@@ -1,4 +1,4 @@
--- Maren, la tendera de Refugio (fase 4): tienda NPC con la ventana de comercio de Tibia.
+-- Maren, la tendera de Vigilia (fase 4): tienda NPC con la ventana de comercio de Tibia.
 -- Vende lo básico (pociones, herramientas, mochila) y compra materiales a precio bajo: es la fuente de oro
 -- mínima y el «suelo» de precios; el mercado entre jugadores (mercado.lua) debería pagar más.
 -- No compra equipo ni lingotes: comprar lo fabricado abriría un bucle de oro (mineral → lingote → venta).
@@ -6,7 +6,7 @@
 -- ponytail: precios provisionales a mano; revisar con el usuario cuando haya datos de juego.
 
 local NOMBRE = "Maren"
-local POS = Position(1000, 1003, 7) -- borde sur de la plaza
+local POS = Position(1414, 1354, 7) -- su tienda en Vigilia
 
 local CP = { ["á"] = "\225", ["é"] = "\233", ["í"] = "\237", ["ó"] = "\243", ["ú"] = "\250", ["ñ"] = "\241",
 	["Á"] = "\193", ["É"] = "\201", ["Í"] = "\205", ["Ó"] = "\211", ["Ú"] = "\218", ["¡"] = "\161", ["¿"] = "\191", ["·"] = "\183" }
@@ -19,7 +19,7 @@ end
 local npcType = Game.createNpcType(NOMBRE)
 local npcConfig = {
 	name = NOMBRE,
-	description = cp("Maren, la tendera de Refugio"),
+	description = cp("Maren, la tendera de Vigilia"),
 	health = 100, maxHealth = 100,
 	walkInterval = 0, walkRadius = 0,
 	outfit = { lookType = 136, lookHead = 78, lookBody = 58, lookLegs = 95, lookFeet = 115 },

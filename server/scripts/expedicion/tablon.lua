@@ -38,7 +38,7 @@ local CONTRATOS = {
 	{ id = 3, nombre = "Manada gris", imagen = "c:27", rango = 2, tipo = "cazar", objetivo = "Lobo Gris", texto = "Lobos grises", cantidad = 10,
 		exp = 800, oro = 120, items = { { 5901, 3 } }, descripcion = "Una manada caza a los recolectores. Rómpela antes de que crezca." },
 	{ id = 4, nombre = "Hierro para la forja", imagen = "i:5880", rango = 2, tipo = "recolectar", objetivo = 5880, texto = "Mineral de hierro", cantidad = 15,
-		exp = 700, oro = 100, items = { { 3736, 3 } }, descripcion = "El herrero de Refugio necesita mineral. Las vetas del este rinden más." },
+		exp = 700, oro = 100, items = { { 3736, 3 } }, descripcion = "El herrero de Vigilia necesita mineral. Las vetas del este rinden más." },
 	{ id = 5, nombre = "Caminos seguros", imagen = "c:129:78:78:78:78", rango = 2, tipo = "cazar", objetivo = "Bandido Gris", texto = "Bandidos grises", cantidad = 8,
 		exp = 900, oro = 150, items = {}, descripcion = "Los bandidos asaltan a quien vuelve con la bolsa llena. Que no vuelvan a hacerlo." },
 	{ id = 6, nombre = "El Coloso de Ceniza", imagen = "c:67", rango = 3, tipo = "cazar", objetivo = "Coloso de Ceniza", texto = "Coloso de Ceniza", cantidad = 1,

@@ -206,4 +206,9 @@ def main():
 
 
 if __name__ == "__main__":
+    # Desde el 21-oct-2026 el mundo es Vigilia + Tierras Grises + Cripta (maps/staging, combinar_mundo.py).
+    # Este generador pondría otra vez Refugio y borraría Vigilia: solo con --forzar y nunca sobre server/world.
+    import sys as _sys
+    if "--forzar" not in _sys.argv:
+        _sys.exit("generar-mapa-vacio.py está retirado: el mundo se genera con tools/map-editor/scripts/combinar_mundo.py")
     sys.exit(main())

@@ -1,0 +1,170 @@
+-- NPC de Vigilia: la sacerdotisa del templo, el banquero y el tabernero. Posiciones en
+-- maps/vigilia/construccion.json («npc»). Se habla con «hola» (o «hi») como con Maren.
+-- ponytail: textos y precios provisionales; revisar con el usuario.
+
+local CP = { ["á"] = "\225", ["é"] = "\233", ["í"] = "\237", ["ó"] = "\243", ["ú"] = "\250", ["ñ"] = "\241",
+	["Á"] = "\193", ["É"] = "\201", ["Í"] = "\205", ["Ó"] = "\211", ["Ú"] = "\218", ["¡"] = "\161", ["¿"] = "\191" }
+local function cp(s)
+	return (s:gsub("[\194-\226][\128-\191]+", function(c)
+		return CP[c] or c
+	end))
+end
+
+local function sinAcentos(s)
+	return (s:lower():gsub("[\225\233\237\243\250]", { ["\225"] = "a", ["\233"] = "e", ["\237"] = "i", ["\243"] = "o", ["\250"] = "u" }))
+end
+
+-- Crea un NPC con saludo/despedida en español y un callback para lo demás.
+-- def = { nombre, descripcion, pos, outfit, voz, saludo, adios, tienda (opcional), responder(npc, player, msg, handler) }
+local function crear(def)
+	local npcType = Game.createNpcType(def.nombre)
+	local config = {
+		name = def.nombre, description = cp(def.descripcion), health = 100, maxHealth = 100,
+		walkInterval = 0, walkRadius = 0, outfit = def.outfit, flags = { floorchange = false },
+		voices = def.voz and { interval = 40000, chance = 20, { text = cp(def.voz) } } or nil,
+		shop = def.tienda,
+	}
+	local keywordHandler = KeywordHandler:new()
+	local npcHandler = NpcHandler:new(keywordHandler)
+	npcType.onThink = function(npc, interval) npcHandler:onThink(npc, interval) end
+	npcType.onAppear = function(npc, creature) npcHandler:onAppear(npc, creature) end
+	npcType.onDisappear = function(npc, creature) npcHandler:onDisappear(npc, creature) end
+	npcType.onMove = function(npc, creature, from, to) npcHandler:onMove(npc, creature, from, to) end
+	npcType.onSay = function(npc, creature, type, message) npcHandler:onSay(npc, creature, type, message) end
+	npcType.onCloseChannel = function(npc, player) npcHandler:onCloseChannel(npc, player) end
+	if def.tienda then
+		npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)
+			npc:sellItem(player, itemId, amount, subType, 0, ignore, inBackpacks)
+		end
+		npcType.onSellItem = function(npc, player, itemId, subtype, amount, ignore, name, totalCost)
+			player:sendTextMessage(MESSAGE_TRADE, cp(("Vendes %dx %s por %d de oro."):format(amount, name, totalCost)))
+		end
+		npcType.onCheckItem = function() end
+		npcHandler:setMessage(MESSAGE_SENDTRADE, cp("Mira lo que tengo."))
+	end
+	npcHandler:setMessage(MESSAGE_GREET, cp(def.saludo))
+	npcHandler:setMessage(MESSAGE_FAREWELL, cp(def.adios))
+	npcHandler:setMessage(MESSAGE_WALKAWAY, cp(def.adios))
+	if def.responder then
+		npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(npc, player, type, msg)
+			if not npcHandler:checkInteraction(npc, player) then
+				return false
+			end
+			return def.responder(npc, player, sinAcentos(msg), npcHandler)
+		end)
+	end
+	local foco = FocusModule:new()
+	npcHandler:addModule(foco, config.name, true, true, def.tienda ~= nil)
+	local function exacto(keywords, message)
+		local m = message:lower():gsub("^%s+", ""):gsub("[%s%.!\161]+$", "")
+		return m == keywords[1] or m == keywords[1] .. " " .. def.nombre:lower()
+	end
+	for _, w in ipairs({ "hola", "buenas" }) do
+		keywordHandler:addKeyword({ w, callback = exacto }, FocusModule.onGreet, { module = foco })
+	end
+	for _, w in ipairs({ "adios", "chao" }) do
+		keywordHandler:addKeyword({ w, callback = exacto }, FocusModule.onFarewell, { module = foco })
+	end
+	if def.tienda then
+		for _, w in ipairs({ "comerciar", "comprar", "tienda" }) do
+			keywordHandler:addKeyword({ w, callback = exacto }, FocusModule.onTradeRequest, { module = foco })
+		end
+	end
+	npcType:register(config)
+	return def
+end
+
+local function decir(npc, player, handler, texto)
+	handler:say(cp(texto), npc, player)
+	return true
+end
+
+local NPCS = {
+	crear({
+		nombre = "Hermana Lys", descripcion = "la Hermana Lys, guardiana del Último Faro", pos = Position(1400, 1371, 7),
+		outfit = { lookType = 138, lookHead = 0, lookBody = 0, lookLegs = 0, lookFeet = 0 },
+		voz = "La llama del Faro guía a los que vuelven.",
+		saludo = "La luz te reciba, |PLAYERNAME|. Puedo {sanarte} o contarte del {faro}.",
+		adios = "Que el Faro te traiga de vuelta.",
+		responder = function(npc, player, msg, h)
+			if msg:find("sana") or msg:find("cura") then
+				if player:isPzLocked() or player:hasCondition(CONDITION_INFIGHT) then
+					return decir(npc, player, h, "Aún llevas la sangre del combate encima. Descansa un momento y vuelve.")
+				end
+				player:addHealth(player:getMaxHealth())
+				player:addMana(player:getMaxMana())
+				player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+				return decir(npc, player, h, "Ya está. Que la luz te acompañe.")
+			elseif msg:find("faro") then
+				return decir(npc, player, h, "Vigilia nació alrededor de este faro. Quien cae en las expediciones despierta aquí, a su luz.")
+			end
+			return false
+		end,
+	}),
+	crear({
+		nombre = "Oren", descripcion = "Oren, el banquero de Vigilia", pos = Position(1422, 1380, 7),
+		outfit = { lookType = 128, lookHead = 115, lookBody = 76, lookLegs = 95, lookFeet = 114, lookAddons = 1 },
+		saludo = "Bienvenido al banco, |PLAYERNAME|. Puedes {depositar}, {retirar} o ver tu {saldo}.",
+		adios = "Tu oro está a salvo.",
+		responder = function(npc, player, msg, h)
+			if msg:find("saldo") then
+				return decir(npc, player, h, ("Tienes %d de oro en el banco."):format(player:getBankBalance()))
+			end
+			local cuanto = tonumber(msg:match("(%d+)"))
+			if msg:find("deposit") then
+				local monto = msg:find("todo") and player:getMoney() or cuanto
+				if not monto or monto <= 0 then
+					return decir(npc, player, h, "Di «depositar todo» o «depositar» y la cantidad.")
+				end
+				if monto > player:getMoney() then
+					return decir(npc, player, h, "No llevas tanto oro encima.")
+				end
+				if Bank.deposit(player, monto) then
+					return decir(npc, player, h, ("Depositados %d. Tu saldo es %d."):format(monto, player:getBankBalance()))
+				end
+				return decir(npc, player, h, "No pude hacer el depósito.")
+			elseif msg:find("retir") then
+				if not cuanto or cuanto <= 0 then
+					return decir(npc, player, h, "Di «retirar» y la cantidad.")
+				end
+				if cuanto > player:getBankBalance() then
+					return decir(npc, player, h, "No tienes tanto en el banco.")
+				end
+				if Bank.withdraw(player, cuanto) then
+					return decir(npc, player, h, ("Aquí tienes %d. Tu saldo es %d."):format(cuanto, player:getBankBalance()))
+				end
+				return decir(npc, player, h, "No pude darte el oro: mira si te cabe en la mochila.")
+			end
+			return false
+		end,
+	}),
+	crear({
+		nombre = "Brann", descripcion = "Brann, el tabernero del Faro", pos = Position(1422, 1414, 7),
+		outfit = { lookType = 128, lookHead = 78, lookBody = 58, lookLegs = 58, lookFeet = 76 },
+		voz = "¡Pan caliente y jamón para el camino!",
+		saludo = "¡Pasa, |PLAYERNAME|! ¿Quieres {comerciar} o te cuento un {rumor}?",
+		adios = "¡Vuelve con historias!",
+		tienda = {
+			{ itemName = "pan", clientId = 3600, buy = 4 },
+			{ itemName = cp("jamón"), clientId = 3582, buy = 8 },
+			{ itemName = "pescado", clientId = 3578, buy = 6 },
+		},
+		responder = function(npc, player, msg, h)
+			if msg:find("rumor") then
+				return decir(npc, player, h, "Dicen que bajo la cripta del puerto un rey de huesos se niega a morir. Y que en las Tierras Grises un coloso de ceniza camina de noche.")
+			end
+			return false
+		end,
+	}),
+}
+
+local arranque = GlobalEvent("VigiliaNpcArranque")
+function arranque.onStartup()
+	for _, n in ipairs(NPCS) do
+		if not Game.createNpc(n.nombre, n.pos) then
+			logger.error("[Vigilia] no se pudo crear a {} en {}", n.nombre, n.pos:toString())
+		end
+	end
+	return true
+end
+arranque:register()

@@ -1,2 +1,55 @@
-<?xml version="1.0"?>
-<houses />
+<?xml version="1.0" encoding="UTF-8"?>
+<houses>
+	<house houseid="101" name="Sede de gremio 01" entryx="1446" entryy="1403" entryz="7" rent="1140" townid="1" size="57" clientid="0" guildhall="true" />
+	<house houseid="102" name="Sede de gremio 02" entryx="1374" entryy="1387" entryz="7" rent="1140" townid="1" size="57" clientid="0" guildhall="true" />
+	<house houseid="103" name="Sede de gremio 03" entryx="1366" entryy="1429" entryz="7" rent="1140" townid="1" size="57" clientid="0" guildhall="true" />
+	<house houseid="104" name="Sede de gremio 04" entryx="1438" entryy="1378" entryz="7" rent="1140" townid="1" size="57" clientid="0" guildhall="true" />
+	<house houseid="105" name="Sede de gremio 05" entryx="1408" entryy="1435" entryz="7" rent="1140" townid="1" size="57" clientid="0" guildhall="true" />
+	<house houseid="106" name="Sede de gremio 06" entryx="1438" entryy="1415" entryz="7" rent="1140" townid="1" size="57" clientid="0" guildhall="true" />
+	<house houseid="107" name="Sede de gremio 07" entryx="1361" entryy="1382" entryz="7" rent="1140" townid="1" size="57" clientid="0" guildhall="true" />
+	<house houseid="108" name="Sede de gremio 08" entryx="1421" entryy="1367" entryz="7" rent="1140" townid="1" size="57" clientid="0" guildhall="true" />
+	<house houseid="1" name="Casa 01" entryx="1444" entryy="1391" entryz="7" rent="130" townid="1" size="13" clientid="0" />
+	<house houseid="2" name="Casa 02" entryx="1455" entryy="1395" entryz="7" rent="160" townid="1" size="16" clientid="0" />
+	<house houseid="3" name="Casa 03" entryx="1407" entryy="1363" entryz="7" rent="130" townid="1" size="13" clientid="0" />
+	<house houseid="4" name="Casa 04" entryx="1433" entryy="1413" entryz="7" rent="160" townid="1" size="16" clientid="0" />
+	<house houseid="5" name="Casa 05" entryx="1430" entryy="1428" entryz="7" rent="130" townid="1" size="13" clientid="0" />
+	<house houseid="6" name="Casa 06" entryx="1400" entryy="1362" entryz="7" rent="210" townid="1" size="21" clientid="0" />
+	<house houseid="7" name="Casa 07" entryx="1438" entryy="1391" entryz="7" rent="130" townid="1" size="13" clientid="0" />
+	<house houseid="8" name="Casa 08" entryx="1365" entryy="1403" entryz="7" rent="100" townid="1" size="10" clientid="0" />
+	<house houseid="9" name="Casa 09" entryx="1389" entryy="1435" entryz="7" rent="170" townid="1" size="17" clientid="0" />
+	<house houseid="10" name="Casa 10" entryx="1401" entryy="1424" entryz="7" rent="170" townid="1" size="17" clientid="0" />
+	<house houseid="11" name="Casa 11" entryx="1422" entryy="1401" entryz="7" rent="170" townid="1" size="17" clientid="0" />
+	<house houseid="12" name="Casa 12" entryx="1406" entryy="1424" entryz="7" rent="170" townid="1" size="17" clientid="0" />
+	<house houseid="13" name="Casa 13" entryx="1368" entryy="1363" entryz="7" rent="130" townid="1" size="13" clientid="0" />
+	<house houseid="14" name="Casa 14" entryx="1348" entryy="1395" entryz="7" rent="130" townid="1" size="13" clientid="0" />
+	<house houseid="15" name="Casa 15" entryx="1378" entryy="1365" entryz="7" rent="170" townid="1" size="17" clientid="0" />
+	<house houseid="16" name="Casa 16" entryx="1379" entryy="1432" entryz="7" rent="210" townid="1" size="21" clientid="0" />
+	<house houseid="17" name="Casa 17" entryx="1382" entryy="1373" entryz="7" rent="100" townid="1" size="10" clientid="0" />
+	<house houseid="18" name="Casa 18" entryx="1390" entryy="1354" entryz="7" rent="100" townid="1" size="10" clientid="0" />
+	<house houseid="19" name="Casa 19" entryx="1415" entryy="1401" entryz="7" rent="130" townid="1" size="13" clientid="0" />
+	<house houseid="20" name="Casa 20" entryx="1377" entryy="1395" entryz="7" rent="170" townid="1" size="17" clientid="0" />
+	<house houseid="21" name="Casa 21" entryx="1415" entryy="1365" entryz="7" rent="130" townid="1" size="13" clientid="0" />
+	<house houseid="22" name="Casa 22" entryx="1395" entryy="1445" entryz="7" rent="130" townid="1" size="13" clientid="0" />
+	<house houseid="23" name="Casa 23" entryx="1437" entryy="1431" entryz="7" rent="160" townid="1" size="16" clientid="0" />
+	<house houseid="24" name="Casa 24" entryx="1364" entryy="1366" entryz="7" rent="100" townid="1" size="10" clientid="0" />
+	<house houseid="25" name="Casa 25" entryx="1385" entryy="1397" entryz="7" rent="130" townid="1" size="13" clientid="0" />
+	<house houseid="26" name="Casa 26" entryx="1400" entryy="1445" entryz="7" rent="100" townid="1" size="10" clientid="0" />
+	<house houseid="27" name="Casa 27" entryx="1399" entryy="1413" entryz="7" rent="170" townid="1" size="17" clientid="0" />
+	<house houseid="28" name="Casa 28" entryx="1367" entryy="1390" entryz="7" rent="130" townid="1" size="13" clientid="0" />
+	<house houseid="29" name="Casa 29" entryx="1413" entryy="1397" entryz="7" rent="130" townid="1" size="13" clientid="0" />
+	<house houseid="30" name="Casa 30" entryx="1433" entryy="1381" entryz="7" rent="100" townid="1" size="10" clientid="0" />
+	<house houseid="31" name="Casa 31" entryx="1367" entryy="1435" entryz="7" rent="100" townid="1" size="10" clientid="0" />
+	<house houseid="32" name="Casa 32" entryx="1406" entryy="1417" entryz="7" rent="130" townid="1" size="13" clientid="0" />
+	<house houseid="33" name="Casa 33" entryx="1415" entryy="1370" entryz="7" rent="100" townid="1" size="10" clientid="0" />
+	<house houseid="34" name="Casa 34" entryx="1400" entryy="1348" entryz="7" rent="100" townid="1" size="10" clientid="0" />
+	<house houseid="35" name="Casa 35" entryx="1346" entryy="1389" entryz="7" rent="130" townid="1" size="13" clientid="0" />
+	<house houseid="36" name="Casa 36" entryx="1360" entryy="1397" entryz="7" rent="130" townid="1" size="13" clientid="0" />
+	<house houseid="37" name="Casa 37" entryx="1437" entryy="1366" entryz="7" rent="130" townid="1" size="13" clientid="0" />
+	<house houseid="38" name="Casa 38" entryx="1435" entryy="1363" entryz="7" rent="100" townid="1" size="10" clientid="0" />
+	<house houseid="39" name="Casa 39" entryx="1388" entryy="1430" entryz="7" rent="130" townid="1" size="13" clientid="0" />
+	<house houseid="40" name="Casa 40" entryx="1427" entryy="1395" entryz="7" rent="130" townid="1" size="13" clientid="0" />
+	<house houseid="41" name="Casa 41" entryx="1458" entryy="1401" entryz="7" rent="130" townid="1" size="13" clientid="0" />
+	<house houseid="42" name="Casa 42" entryx="1441" entryy="1385" entryz="7" rent="170" townid="1" size="17" clientid="0" />
+	<house houseid="43" name="Casa 43" entryx="1434" entryy="1402" entryz="7" rent="130" townid="1" size="13" clientid="0" />
+	<house houseid="44" name="Casa 44" entryx="1434" entryy="1435" entryz="7" rent="210" townid="1" size="21" clientid="0" />
+</houses>

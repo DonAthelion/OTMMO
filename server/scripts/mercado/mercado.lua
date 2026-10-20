@@ -1,4 +1,4 @@
--- Mercado de Refugio (fase 4): un tablón de ventas entre jugadores, uno por ciudad.
+-- Mercado de Vigilia (fase 4): un tablón de ventas entre jugadores, uno por ciudad.
 -- Publicar saca el objeto de la mochila y lo deja en custodia del servidor (tabla `otmmo_mercado`).
 -- Comprar paga el precio completo del lote; el vendedor cobra el precio menos la comisión (5 %), que
 -- desaparece de la economía. Lo vendido, retirado o caducado (48 h) se liquida cuando el vendedor abre
@@ -10,9 +10,9 @@
 -- estado: 0 en venta · 1 vendida · 2 retirada o caducada.  liquidada: 1 cuando el vendedor ya recibió lo suyo.
 
 local OPCODE = 104
-local CIUDAD = "refugio"
+local CIUDAD = "refugio" -- ponytail: clave histórica de las filas de otmmo_mercado; no se renombra
 local ITEM = 23548 -- «arena leaderboard», el mismo tablero de pie que el tablón de contratos
-local POS = Position(1000, 996, 7) -- borde norte de la plaza
+local POS = Position(1381, 1404, 7) -- Gran Mercado de Vigilia (el letrero ya está en el mapa)
 local AID = 46201
 local COMISION = 5 -- %
 local MAX_OFERTAS = 10
@@ -262,7 +262,7 @@ local function comprar(player, id)
 		f.cantidad, f.precio, buzon and "; está en tu buzón" or ""))
 	local v = Player(f.vendedor)
 	if v then
-		aviso(v, "Se vendió una de tus ofertas: cóbrala en el mercado de Refugio.")
+		aviso(v, "Se vendió una de tus ofertas: cóbrala en el Gran Mercado de Vigilia.")
 	end
 end
 

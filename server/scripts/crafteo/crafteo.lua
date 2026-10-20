@@ -25,11 +25,11 @@ local function cp(s)
 end
 
 local PROFESIONES = {
-	herreria = { nombre = "Herrería", storage = 47100, estacion = { item = 3458, pos = Position(997, 997, 7), aid = 46101 } },
-	alquimia = { nombre = "Alquimia", storage = 47101, estacion = { item = 27665, pos = Position(1003, 997, 7), aid = 46102 } },
-	carpinteria = { nombre = "Carpintería", storage = 47102, estacion = { item = 2319, pos = Position(997, 1003, 7), aid = 46103 } },
-	sastreria = { nombre = "Sastrería", storage = 47103, estacion = { item = 24414, pos = Position(996, 1000, 7), aid = 46104 } },
-	cocina = { nombre = "Cocina", storage = 47104, estacion = { item = 2535, pos = Position(1004, 1000, 7), aid = 46105 } },
+	herreria = { nombre = "Herrería", storage = 47100, estacion = { item = 3458, pos = Position(1344, 1405, 7), aid = 46101 } },
+	alquimia = { nombre = "Alquimia", storage = 47101, estacion = { item = 8995, pos = Position(1346, 1415, 7), aid = 46102 } },
+	carpinteria = { nombre = "Carpintería", storage = 47102, estacion = { item = 2743, pos = Position(1349, 1405, 7), aid = 46103 } },
+	sastreria = { nombre = "Sastrería", storage = 47103, estacion = { item = 24414, pos = Position(1355, 1405, 7), aid = 46104 } },
+	cocina = { nombre = "Cocina", storage = 47104, estacion = { item = 2535, pos = Position(1354, 1415, 7), aid = 46105 } },
 }
 
 local M = { mineral = 5880, madera = 5901, hierba = 3736, hueso = 3115, lingote = 3110, mango = 5941, cuero = 5878, carne = 3577 }

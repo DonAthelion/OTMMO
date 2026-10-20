@@ -15,6 +15,9 @@ Expedicion = {}
 local CFG = {
 	REGION = { 1049, 960, 1130, 1040, 7 }, -- igual que REGION en generar-mapa-vacio.py
 	CAMPAMENTO = Position(1044, 1000, 7),
+	-- Viaje Vigilia <-> Campamento (Refugio y su puente ya no existen): portales en el malecón y en el Campamento.
+	PORTAL_IDA = Position(1413, 1470, 7), PORTAL_VUELTA = Position(1041, 1000, 7),
+	ITEM_PORTAL = 1949, AID_IDA = 46030, AID_VUELTA = 46031,
 	LIMITE_BOLSA = 100,
 	CARGA_RECOLECTAR = 3000,
 	CARGA_VOLVER = 10000,
@@ -506,7 +509,7 @@ function cmdDificultad.onSay(player, words, param)
 		return true
 	end
 	if not enZonaSegura(player) then
-		aviso(player, "Solo puedes cambiar la dificultad en una zona segura (el Campamento o Refugio).")
+		aviso(player, "Solo puedes cambiar la dificultad en una zona segura (el Campamento o Vigilia).")
 		return true
 	end
 	if Tablon and Tablon.activo(player) then
@@ -552,3 +555,38 @@ end
 cmdEvento:separator(" ")
 cmdEvento:groupType("normal")
 cmdEvento:register()
+
+-- Portales Vigilia <-> Campamento ---------------------------------------------------------------
+local viaje = MoveEvent()
+function viaje.onStepIn(creature, item)
+	local player = creature:getPlayer()
+	if not player then
+		return true
+	end
+	if item:getActionId() == CFG.AID_IDA then
+		player:teleportTo(CFG.CAMPAMENTO)
+		aviso(player, "Llegas al Campamento, a las puertas de Las Tierras Grises.")
+	else
+		player:teleportTo(player:getTown():getTemplePosition())
+	end
+	player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+	return true
+end
+viaje:type("stepin")
+viaje:aid(CFG.AID_IDA, CFG.AID_VUELTA)
+viaje:register()
+
+local portalesArranque = GlobalEvent("ExpedicionPortales")
+function portalesArranque.onStartup()
+	for _, d in ipairs({ { CFG.PORTAL_IDA, CFG.AID_IDA }, { CFG.PORTAL_VUELTA, CFG.AID_VUELTA } }) do
+		local t = d[1] and Tile(d[1])
+		if t and not t:getItemById(CFG.ITEM_PORTAL) then
+			local it = Game.createItem(CFG.ITEM_PORTAL, 1, d[1])
+			if it then
+				it:setActionId(d[2])
+			end
+		end
+	end
+	return true
+end
+portalesArranque:register()

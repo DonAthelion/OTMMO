@@ -14,7 +14,7 @@ local CFG = {
 	COPIAS = 4,
 	ORIGEN = { x = 1100, y = 900, z = 8 }, -- igual que CRIPTA_ORIGEN en generar-mapa-vacio.py
 	PASO_Y = 40,
-	PORTAL = Position(1003, 1003, 7), -- en la plaza de Refugio
+	PORTAL = Position(1418, 1470, 7), -- en el malecón del puerto de Vigilia
 	AID_PORTAL = 45001,
 	AID_SALIDA = 45002,
 	ITEM_PORTAL = 1949, -- «magic forcefield»
@@ -89,7 +89,7 @@ end
 
 local function alTemplo(player)
 	local town = player:getTown()
-	local destino = town and town:getTemplePosition() or Position(1000, 1000, 7)
+	local destino = town and town:getTemplePosition() or Position(1400, 1377, 7)
 	player:teleportTo(destino)
 	destino:sendMagicEffect(CONST_ME_TELEPORT)
 end
@@ -1002,7 +1002,7 @@ function Cripta.entrar(player)
 			logger.info("[Cripta] copia {} abierta por {} ({} jugadores)", copia, player:getName(), #grupo)
 			for _, m in ipairs(grupo) do
 				meter(inst, m)
-				aviso(m, "Entras en la Cripta del Rey Hueco. Escribe !salir para volver a Refugio.")
+				aviso(m, "Entras en la Cripta del Rey Hueco. Escribe !salir para volver a Vigilia.")
 			end
 			return
 		end
