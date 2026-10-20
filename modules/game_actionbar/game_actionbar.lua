@@ -388,6 +388,12 @@ function ActionBarController:onGameStart()
     dragButton = nil
     cachedItemWidget = {}
     player = g_game.getLocalPlayer()
+    -- OT-MMO: perfil de teclas por clase (Guardian = Knight, Druida = Druid, Hechicero = Sorcerer).
+    local perfilPorVocacion = { [1] = "Knight", [11] = "Knight", [4] = "Druid", [14] = "Druid", [3] = "Sorcerer", [13] = "Sorcerer" }
+    local perfil = player and perfilPorVocacion[player:getVocation()]
+    if perfil and ApiJson and ApiJson.setCurrentHotkeySetName then
+        ApiJson.setCurrentHotkeySetName(perfil)
+    end
     hotkeyItemList = {}
     spellGroupPressed = {}
     spellGroupCooldownCache = {}

@@ -120,7 +120,7 @@ function resizeLockButtons()
     bottomLockPanel:setVisible(true)
     updateLockIcon(bottomLockPanel, "actionBarBottomLocked")
     if bottomCount >= 1 and bottomCount <= 3 then
-        bottomLockPanel:setHeight(34 + (bottomCount - 1) * 36)
+        bottomLockPanel:setHeight(44 + (bottomCount - 1) * 46) -- OT-MMO: botones de 44 px
     else
         bottomLockPanel:setHeight(0)
         bottomLockPanel:setVisible(false)
@@ -145,7 +145,7 @@ function updateVisibleWidgets()
             local tabBar = actionBar.tabBar
             local children = tabBar:getChildren()
             local dimension = actionBar.isVertical and tabBar:getHeight() or tabBar:getWidth()
-            local visibleCount = math.max(1, math.floor(dimension / 36))
+            local visibleCount = math.max(1, math.floor(dimension / (actionBar.isVertical and 36 or 46))) -- OT-MMO: barra inferior a 46 px
             local firstIndex = actionBar.firstVisibleIndex or 1
             local totalChildren = #children
             
@@ -233,7 +233,7 @@ function moveActionButtons(widget)
     local children = tabBar:getChildren()
     local reverseChildren = tabBar.getReverseChildren and tabBar:getReverseChildren() or {}
     local dimension = actionBar.isVertical and tabBar:getHeight() or tabBar:getWidth()
-    local visibleCount = math.max(1, math.floor(dimension / 36))
+    local visibleCount = math.max(1, math.floor(dimension / (actionBar.isVertical and 36 or 46))) -- OT-MMO: barra inferior a 46 px
     if dir == "next" then
         local firstVisible = getFirstVisibleButton(actionBar)
         if not firstVisible then
@@ -246,7 +246,7 @@ function moveActionButtons(widget)
         end
         firstVisible:setVisible(false)
         nextInvisible:setVisible(true)
-        scroll:increment(36)
+        scroll:increment(actionBar.isVertical and 36 or 46)
         actionBar.firstVisibleIndex = tabBar:getChildIndex(firstVisible) + 1
         actionBar.lastVisibleIndex = tabBar:getChildIndex(nextInvisible)
     elseif dir == "prev" then
@@ -257,7 +257,7 @@ function moveActionButtons(widget)
         end
         prevInvisible:setVisible(true)
         lastVisible:setVisible(false)
-        scroll:decrement(36)
+        scroll:decrement(actionBar.isVertical and 36 or 46)
         actionBar.firstVisibleIndex = tabBar:getChildIndex(prevInvisible)
         actionBar.lastVisibleIndex = tabBar:getChildIndex(lastVisible) - 1
     elseif dir == "first" then

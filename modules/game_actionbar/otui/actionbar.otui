@@ -1,12 +1,13 @@
+// OT-MMO: boton de 44 px con el estilo de la maqueta (hierro, borde fino, tecla arriba a la izquierda).
 ActionButton < UIButton
   font: cipsoftFont
-  size: 34 34
+  size: 44 44
   margin-left: 2
-  image-source: /images/game/actionbar/actionbarslot
+  image-source: /images/game/actionbar/otmmo-slot-empty
   Item
     id: item
     anchors.fill: parent
-    padding: 1
+    padding: 6
     virtual: true
     draggable: true
     &selectable: true
@@ -14,24 +15,23 @@ ActionButton < UIButton
     font: verdana-8px-rounded
     always-show-count: true
     $!on:
-      image-source: /images/game/actionbar/actionbarslot
-      image-color: #dfdfdf
-      image-clip: 0 0 34 34
+      image-source: /images/game/actionbar/otmmo-slot-empty
+      image-color: #ffffff
       image-border: 0
     $on:
-      image-source: /images/ui/button
-      image-color: #dfdfdf
-      image-clip: 0 0 22 23
-      image-border: 3
+      image-source: /images/game/actionbar/otmmo-slot
+      image-color: #ffffff
+      image-border: 0
     $pressed on:
-      image-clip: 0 46 22 23
+      image-color: #c8c8c8
+      margin-top: 1
     $checked on:
-      image-clip: 0 46 22 23
+      image-color: #c8c8c8
 
     Panel
       id: gray
       anchors.fill: parent
-      image-source: /images/ui/ditherpattern
+      image-source: /images/game/actionbar/otmmo-nomana
       visible: false
     Label
       id: text
@@ -45,16 +45,17 @@ ActionButton < UIButton
       Panel
         id: gray
         anchors.fill: parent
-        image-source: /images/ui/ditherpattern
+        image-source: /images/game/actionbar/otmmo-nomana
         visible: false
 
   Label
     id: hotkeyLabel
     anchors.top: parent.top
-    anchors.right: parent.right
-    margin-right: 2
-    text-offset: 0 2
-    text-allign: right
+    anchors.left: parent.left
+    margin-left: 3
+    text-offset: 0 1
+    color: #b7b2a9
+    text-allign: left
     text-auto-resize: true
     text-wrap: false
     phantom: true
@@ -74,20 +75,21 @@ ActionButton < UIButton
 
   UIProgressRect
     id: cooldown
-    background: #101010aa
+    background: #09090bc2
     percent: 100
     focusable: false
     phantom: true
     anchors.fill: parent
+    margin: 1
     font: verdana-11px-rounded
-    color: white
-    border-color: #9fa0a0
+    color: #f4efe6
+    border-color: #c7a86b
   
   Panel
     id: activeSpell
     anchors.fill: parent
     margin: 1 1 1 1
-    image-source: /images/game/actionbar/border_activespell
+    image-source: /images/game/actionbar/otmmo-activespell
     phantom: true
     visible: false
 
@@ -191,14 +193,14 @@ RightSliders < Panel
 Panel
   id: actionBar
   focusable: false
-  image-source: /images/ui/actionbar/actionbar_background-light
-  image-border: 1
+  image-source: /images/game/actionbar/otmmo-bar
+  image-border: 16
   //margin-top: 2
   padding-top: 3
   padding-bottom: 1
 
   $on:
-    height: 36
+    height: 46
     visible: true
 
   $!on:
@@ -230,7 +232,7 @@ Panel
     anchors.top: parent.top
     anchors.bottom: parent.bottom
     anchors.right: parent.right
-    step: 37
+    step: 46
     pixels-scroll: true
     visible: false
 

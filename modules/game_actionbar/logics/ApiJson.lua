@@ -8,7 +8,7 @@ local state = {
     bootstrapComplete = false
 }
 
-local DEFAULT_SETTINGS_FILE = "/settings/clientoptions.json"
+local DEFAULT_SETTINGS_FILE = "/settings/otmmo-clientoptions.json" -- OT-MMO: nombre propio para no heredar la config de Tibia
 local DEFAULT_OPTIONS_FILE = "/modules/game_actionbar/json/cipsoft-default-options-minimal.json"
 
 local SAVED_TOP_LEVEL_KEYS = {
