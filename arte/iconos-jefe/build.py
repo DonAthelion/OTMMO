@@ -84,7 +84,74 @@ def maldicion():
     return s
 
 
-ICONOS = [grito_sepulcral, mazazo_del_monarca, maldicion]
+HIELO_AZ = ["#0f1e30", "#1e3c66", "#3d6fb0", "#5aa8e0", "#cfe8ff"]
+VERDE_M = ["#0f2416", "#1f4a2c", "#3f8a55", "#6ac08a", "#c8f0d4"]
+
+
+def golpe_del_monarca():
+    s = base(FUEGO)
+    # espada ancha en diagonal con un abanico de corte delante (el cono)
+    for r, c in [(12, FUEGO[1]), (10, FUEGO[2]), (8, FUEGO[3])]:
+        for dy in range(-r + 1, r):
+            x = 6 + int((r * r - dy * dy) ** 0.5)
+            if x < 30:
+                s.px(x, 16 + dy, c)
+    s.line(4, 27, 20, 11, I300); s.line(5, 27, 21, 11, BONE); s.line(4, 26, 20, 10, I500)   # hoja
+    s.line(21, 10, 26, 5, I700); s.line(22, 10, 27, 5, I500)                              # punta
+    s.rect(3, 24, 8, 25, FUEGO[3]); s.rect(5, 22, 6, 27, FUEGO[3])                         # guarda
+    s.px(3, 28, FUEGO[4]); s.px(2, 29, FUEGO[2])                                           # pomo
+    return s
+
+
+def llamado_de_los_muertos():
+    s = base(VERDE_M)
+    # mano esquelética que sale de la tierra
+    s.rect(2, 26, 29, 29, "#3a2a1a"); s.line(2, 26, 29, 26, "#5a4128")
+    for x, top in [(10, 9), (13, 6), (16, 5), (19, 7)]:          # dedos
+        s.rect(x, top, x + 1, 19, BONE); s.px(x, top + 4, I300); s.px(x, top + 8, I300)
+    s.line(22, 18, 25, 13, BONE); s.line(23, 18, 26, 13, BONE)    # pulgar
+    s.rect(9, 18, 23, 21, BONE); s.rect(12, 21, 19, 26, BONE)      # palma y muñeca
+    s.line(12, 22, 12, 26, I300)
+    for x, y in [(6, 12), (26, 8), (5, 20), (27, 22)]:            # almas verdes
+        s.px(x, y, VERDE_M[4]); s.px(x, y + 1, VERDE_M[3])
+    return s
+
+
+def marca_de_la_muerte():
+    s = base(HIELO_AZ)
+    # cráneo pequeño dentro de una diana
+    for r, c in [(13, HIELO_AZ[2]), (10, HIELO_AZ[1]), (7, HIELO_AZ[3])]:
+        s.circle(16, 16, r, c)
+    for x in (2, 29):
+        s.line(x, 16, x + (3 if x == 2 else -3), 16, HIELO_AZ[4])
+    for y in (2, 29):
+        s.line(16, y, 16, y + (3 if y == 2 else -3), HIELO_AZ[4])
+    s.circle(16, 15, 4, BONE, fill=True)
+    s.rect(14, 18, 18, 20, BONE)
+    s.px(14, 15, ASH); s.px(15, 15, ASH); s.px(17, 15, ASH); s.px(18, 15, ASH)
+    s.px(16, 17, ASH)
+    return s
+
+
+def estallido_de_la_cripta():
+    s = base(SANGRE_R)
+    # suelo que revienta: grietas y llamarada
+    s.rect(2, 24, 29, 29, I700)
+    for x0, x1 in [(4, 9), (12, 20), (23, 28)]:
+        s.line(x0, 24, x1, 29, ASH)
+    for r, c in [(11, SANGRE_R[1]), (8, SANGRE_R[2]), (5, SANGRE_R[3]), (2, SANGRE_R[4])]:
+        s.circle(16, 22, r, c, fill=True)
+    s.rect(2, 25, 29, 29, I700)
+    s.line(2, 25, 29, 25, I500)
+    for x, y in [(6, 8), (25, 6), (10, 4), (21, 11), (16, 3)]:     # escombros
+        s.rect(x, y, x + 1, y + 1, I300)
+    return s
+
+
+SANGRE_R = ["#2a0c0a", "#6a1a14", "#b0362a", "#e04a3b", "#ffb0a0"]
+
+ICONOS = [grito_sepulcral, mazazo_del_monarca, maldicion, golpe_del_monarca, llamado_de_los_muertos,
+          marca_de_la_muerte, estallido_de_la_cripta]
 
 if __name__ == "__main__":
     tmp = AQUI / "piezas"; tmp.mkdir(exist_ok=True)

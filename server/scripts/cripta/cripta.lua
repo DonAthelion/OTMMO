@@ -18,6 +18,7 @@ local CFG = {
 	AID_PORTAL = 45001,
 	AID_SALIDA = 45002,
 	ITEM_PORTAL = 1949, -- «magic forcefield»
+	ITEM_COLUMNA = 2152, -- «stone pillar»; la cobertura la da el actionid LineaVision.AID_COBERTURA
 	ITEM_LUZ = 171, -- «coal basin»: luz 8 anaranjada (bajo tierra no hay otra luz que la del jugador)
 	RADIO_GRUPO = 5, -- los del grupo a esta distancia del portal entran con el líder
 	MAX_GRUPO = 4,
@@ -42,6 +43,7 @@ local P = { -- puntos relativos
 	rey = { 66, 11 },
 	salida = { 69, 11 },
 	siervos = { { 60, 6 }, { 60, 16 }, { 70, 6 }, { 70, 16 } },
+	columnas = { { 62, 7 }, { 62, 15 }, { 58, 11 } }, -- cobertura del Grito Sepulcral (LineaVision)
 	luces = {
 		{ 1, 9 }, { 5, 13 },
 		{ 11, 5 }, { 23, 5 }, { 11, 17 }, { 23, 17 },
@@ -112,11 +114,26 @@ end
 -- Una marca = casillas fijas + momento del golpe. Mientras dura el aviso, cada tick pinta humo rojo en
 -- esas casillas; al llegar el momento, golpea SOLO a quien esté sobre ellas.
 
-local function marcar(inst, origenId, casillas, avisoMs, golpe)
-	inst.marcas[#inst.marcas + 1] = { origen = origenId, casillas = casillas, en = ahora() + avisoMs, golpe = golpe }
+local function encuentro(inst)
+	return "cripta" .. inst.copia
+end
+
+-- tipoZona: color del suelo en el cliente (Avisos.ZONAS), PELIGRO por defecto.
+local function marcar(inst, origenId, casillas, avisoMs, golpe, tipoZona)
+	local zona = Avisos.zona({ encuentro = encuentro(inst), tipo = tipoZona or "PELIGRO", ms = avisoMs, casillas = casillas,
+		jugadores = miembrosEnLinea(inst) })
+	inst.marcas[#inst.marcas + 1] = { origen = origenId, casillas = casillas, en = ahora() + avisoMs, golpe = golpe, zona = zona }
+end
+
+local function limpiarMarcas(inst)
+	for _, m in ipairs(inst.marcas) do
+		Avisos.cancelar(m.zona)
+	end
+	inst.marcas = {}
 end
 
 local function golpear(marca)
+	Avisos.cancelar(marca.zona)
 	local origen = Creature(marca.origen)
 	for _, p in ipairs(marca.casillas) do
 		p:sendMagicEffect(marca.golpe.efecto)
@@ -138,10 +155,7 @@ local function procesarMarcas(inst)
 		if ahora() >= m.en then
 			golpear(m)
 		else
-			for _, p in ipairs(m.casillas) do
-				p:sendMagicEffect(CONST_ME_REDSMOKE)
-			end
-			quedan[#quedan + 1] = m
+			quedan[#quedan + 1] = m -- el suelo lo pinta el cliente (Avisos.zona)
 		end
 	end
 	inst.marcas = quedan
@@ -232,11 +246,11 @@ end
 -- estado o nil para quedarse. Los tiempos viven en REY.
 
 local REY = {
-	CONO_CADA = 10000, CONO_AVISO = 1500, CONO_MIN = 40, CONO_MAX = 80,
 	TRANSICION = 3000,
-	INVOCAR_CADA = 20000,
-	MARCA_CADA = 8000, MARCA_AVISO = 2000, MARCA_MIN = 60, MARCA_MAX = 110, MARCA_BASE = 6, MARCA_TOPE = 14,
 	FASE_2 = 70, FASE_3 = 35, -- % de vida
+	ESPACIO = 5000, -- ms entre habilidades (fase 3: baja con la Furia hasta ESPACIO_MIN)
+	ESPACIO_MIN = 2500, FURIA = 400,
+	MARCA_BASE = 6, MARCA_TOPE = 14,
 }
 
 local function pct(c)
@@ -268,33 +282,324 @@ local function jugadoresEnTrono(inst)
 	return lista
 end
 
-local ESTADOS = {}
-
-ESTADOS.ESPERA = {} -- no hace nada; el primer golpe lo despierta (ReyHuecoDanio)
-
-ESTADOS.FASE_1 = {
-	entrar = function(inst, rey)
-		inst.proximo = ahora() + 4000
-		rey:say("Arrodillense ante su rey.", TALKTYPE_MONSTER_YELL)
-	end,
-	tick = function(inst, rey)
-		if pct(rey) <= REY.FASE_2 then
-			return "TRANSICION_2"
+local function casillasTrono(inst)
+	local lista = {}
+	for x = TRONO[1], TRONO[3] do
+		for y = TRONO[2], TRONO[4] do
+			local p = pos(inst.copia, { x, y })
+			local t = Tile(p)
+			if t and t:getGround() and not t:hasFlag(TILESTATE_BLOCKSOLID) then
+				lista[#lista + 1] = p
+			end
 		end
-		if ahora() >= inst.proximo then
-			inst.proximo = ahora() + REY.CONO_CADA
-			marcar(inst, rey:getId(), cono(rey), REY.CONO_AVISO,
-				{ tipo = COMBAT_PHYSICALDAMAGE, min = REY.CONO_MIN, max = REY.CONO_MAX, efecto = CONST_ME_HITAREA })
+	end
+	return lista
+end
+
+local function menos(lista, quien)
+	local r = {}
+	for _, p in ipairs(lista) do
+		if p:getId() ~= quien:getId() then
+			r[#r + 1] = p
+		end
+	end
+	return r
+end
+
+-- Habilidades del Rey Hueco (BOSS_REY_HUECO.md). inicio() anuncia y guarda datos en `c`, fin() resuelve.
+-- Toda pista visual (banda, barras, suelo) sale de las MISMAS casillas/objetivos con que se resuelve.
+local HAB = {}
+
+HAB.golpe = { -- Golpe del Monarca: cono delante del rey; se evita apartándose del frente
+	nombre = "Golpe del Monarca", icono = "golpe", canaliza = 1500,
+	inicio = function(inst, rey, j, c)
+		marcar(inst, rey:getId(), cono(rey), 1500, { tipo = COMBAT_PHYSICALDAMAGE, min = 40, max = 80, efecto = CONST_ME_HITAREA })
+	end,
+	fin = function() end,
+}
+
+HAB.mazazo = { -- Mazazo del Monarca: al objetivo; ¡DEFIÉNDETE! (Muro de Escudos lo reduce)
+	nombre = "Mazazo del Monarca", tipo = "DEFIENDETE", icono = "mazazo", canaliza = 3000,
+	inicio = function(inst, rey, j, c)
+		local t = rey:getTarget()
+		local obj = nil
+		for _, p in ipairs(j) do
+			if t and p:getId() == t:getId() then obj = p end
+		end
+		for _, p in ipairs(j) do
+			if not obj and Combate.rol(p) == "tanque" then obj = p end
+		end
+		obj = obj or j[1]
+		c.objetivo = obj:getId()
+		c.avisos = {
+			Avisos.anunciar({ encuentro = encuentro(inst), tipo = "DEFIENDETE", habilidad = c.h.nombre, icono = c.h.icono, ms = c.h.canaliza, jugadores = { obj } }),
+			Avisos.secundario({ encuentro = encuentro(inst), texto = c.h.nombre .. " sobre " .. obj:getName(), ms = c.h.canaliza, jugadores = menos(j, obj) }),
+			Avisos.zona({ encuentro = encuentro(inst), tipo = "DEFIENDETE", ms = c.h.canaliza, sigue = obj, radio = 1, jugadores = j }),
+		}
+	end,
+	fin = function(inst, rey, j, c)
+		local obj = Player(c.objetivo)
+		if obj and enRect(inst.copia, obj:getPosition(), TRONO) then
+			local usada = Combate.golpe(rey, obj, { 45, 55 }, COMBAT_PHYSICALDAMAGE, CONST_ME_GROUNDSHAKER, { "muro" })
+			aviso(obj, usada and (usada .. " absorbe parte del Mazazo.") or "El Mazazo te golpea de lleno: no te defendiste.")
 		end
 	end,
 }
 
+HAB.grito = { -- Grito Sepulcral: desde el trono; ¡ESCÓNDETE! tras una columna
+	nombre = "Grito Sepulcral", tipo = "ESCONDETE", icono = "grito", canaliza = 4000,
+	inicio = function(inst, rey, j, c)
+		c.origen = pos(inst.copia, P.rey)
+		rey:teleportTo(c.origen, true) -- grita desde el trono: el origen no se mueve durante la canalización
+		rey:say("Silencio ante el rey!", TALKTYPE_MONSTER_YELL)
+		local peligro, seguras = {}, {}
+		for _, p in ipairs(casillasTrono(inst)) do
+			if LineaVision.expuesto(c.origen, p) then peligro[#peligro + 1] = p else seguras[#seguras + 1] = p end
+		end
+		c.avisos = {
+			Avisos.anunciar({ encuentro = encuentro(inst), tipo = "ESCONDETE", habilidad = c.h.nombre, icono = c.h.icono, ms = c.h.canaliza, jugadores = j }),
+			Avisos.zona({ encuentro = encuentro(inst), tipo = "PELIGRO", ms = c.h.canaliza, casillas = peligro, jugadores = j }),
+			Avisos.zona({ encuentro = encuentro(inst), tipo = "SEGURO", ms = c.h.canaliza, casillas = seguras, jugadores = j }),
+		}
+	end,
+	fin = function(inst, rey, j, c)
+		c.origen:sendMagicEffect(CONST_ME_MORTAREA)
+		for _, p in ipairs(jugadoresEnTrono(inst)) do
+			if LineaVision.expuesto(c.origen, p:getPosition()) then
+				Combate.golpe(rey, p, { 30, 40 }, COMBAT_DEATHDAMAGE, CONST_ME_MORTAREA, {})
+				aviso(p, "El Grito Sepulcral te alcanzo: no estabas a cubierto.")
+			else
+				p:getPosition():sendMagicEffect(CONST_ME_BLOCKHIT)
+			end
+		end
+	end,
+}
+
+HAB.llamado = { -- Llamado de los Muertos: dos siervos; mientras vivan, el rey recibe la mitad de daño
+	nombre = "Llamado de los Muertos", icono = "llamado", canaliza = 2000,
+	inicio = function(inst, rey, j, c)
+		rey:say("Levantense, mis siervos!", TALKTYPE_MONSTER_YELL)
+		c.avisos = { Avisos.secundario({ encuentro = encuentro(inst), texto = "Llamado de los Muertos: ¡cambia de objetivo a los siervos!", ms = c.h.canaliza, jugadores = j }) }
+	end,
+	fin = function(inst, rey, j, c)
+		inst.ronda = inst.ronda + 1
+		for i = 1, 2 do
+			local punto = P.siervos[((inst.ronda * 2 + i) % #P.siervos) + 1]
+			local s = Game.createMonster("Siervo Hueco", pos(inst.copia, punto), false, true)
+			if s then
+				inst.siervos[#inst.siervos + 1] = s:getId()
+			end
+		end
+		avisarGrupo(inst, "El Rey Hueco invoca siervos: mientras vivan, recibe la mitad de dano.")
+	end,
+}
+
+HAB.maldicion = { -- Maldición del Sepulcro: ¡INTERRUMPE! (Golpe Aturdidor); si no, daña a todos
+	nombre = "Maldición del Sepulcro", tipo = "INTERRUMPE", icono = "maldicion", canaliza = 3000,
+	inicio = function(inst, rey, j, c)
+		local cortan, otros = {}, {}
+		for _, p in ipairs(j) do
+			local rol = Combate.rol(p)
+			if rol == "tanque" or rol == "danio" then cortan[#cortan + 1] = p else otros[#otros + 1] = p end
+		end
+		if #cortan == 0 then cortan, otros = j, {} end
+		c.avisos = {
+			Avisos.anunciar({ encuentro = encuentro(inst), tipo = "INTERRUMPE", habilidad = c.h.nombre, icono = c.h.icono, ms = c.h.canaliza, jugadores = cortan }),
+			Avisos.secundario({ encuentro = encuentro(inst), texto = c.h.nombre .. ": prepara curación", ms = c.h.canaliza, jugadores = otros }),
+			Avisos.zona({ encuentro = encuentro(inst), tipo = "INTERRUMPE", ms = c.h.canaliza, casillas = casillasTrono(inst), jugadores = j }),
+		}
+		Combate.registrarInterrumpible(rey, function(fuente)
+			c.interrumpida = fuente and fuente:getName() or "alguien"
+			inst.cast.hasta = ahora() -- se resuelve en el próximo tick
+			return true
+		end)
+	end,
+	fin = function(inst, rey, j, c)
+		Combate.quitarInterrumpible(rey)
+		if c.interrumpida then
+			avisarGrupo(inst, c.interrumpida .. " interrumpe la Maldicion del Sepulcro.")
+			logger.info("[Cripta] copia {}: Maldicion interrumpida por {}", inst.copia, c.interrumpida)
+			return
+		end
+		for _, p in ipairs(jugadoresEnTrono(inst)) do
+			Combate.golpe(rey, p, { 20, 25 }, COMBAT_DEATHDAMAGE, CONST_ME_SMALLCLOUDS, {})
+		end
+		avisarGrupo(inst, "Nadie interrumpio la Maldicion del Sepulcro: los alcanza a todos.")
+	end,
+}
+
+HAB.marca = { -- Marca de la Muerte: ¡ALÉJATE DE TUS COMPAÑEROS! Explota en 3x3 alrededor del marcado
+	nombre = "Marca de la Muerte", tipo = "SEPARENSE", icono = "marca", canaliza = 5000,
+	inicio = function(inst, rey, j, c)
+		local candidatos = {}
+		for _, p in ipairs(j) do
+			if Combate.rol(p) ~= "tanque" then candidatos[#candidatos + 1] = p end
+		end
+		if #candidatos == 0 then candidatos = j end
+		local obj = candidatos[math.random(#candidatos)]
+		c.objetivo = obj:getId()
+		c.avisos = {
+			Avisos.anunciar({ encuentro = encuentro(inst), tipo = "SEPARENSE", habilidad = c.h.nombre, icono = c.h.icono, ms = c.h.canaliza, jugadores = { obj } }),
+			Avisos.secundario({ encuentro = encuentro(inst), texto = c.h.nombre .. " sobre " .. obj:getName() .. ": ¡aléjate de él!", ms = c.h.canaliza, jugadores = menos(j, obj) }),
+			Avisos.zona({ encuentro = encuentro(inst), tipo = "SEPARENSE", ms = c.h.canaliza, sigue = obj, radio = 1, jugadores = j }),
+		}
+	end,
+	fin = function(inst, rey, j, c)
+		local obj = Player(c.objetivo)
+		if not obj then return end
+		local o = obj:getPosition()
+		for dx = -1, 1 do
+			for dy = -1, 1 do
+				Position(o.x + dx, o.y + dy, o.z):sendMagicEffect(CONST_ME_MORTAREA)
+			end
+		end
+		for _, p in ipairs(jugadoresEnTrono(inst)) do
+			local q = p:getPosition()
+			if q.z == o.z and math.abs(q.x - o.x) <= 1 and math.abs(q.y - o.y) <= 1 then
+				if p:getId() == obj:getId() then
+					Combate.golpe(rey, p, { 15, 20 }, COMBAT_DEATHDAMAGE, CONST_ME_NONE, {})
+				else
+					Combate.golpe(rey, p, { 40, 50 }, COMBAT_DEATHDAMAGE, CONST_ME_NONE, {})
+					aviso(p, "Estabas junto al marcado: la Marca de la Muerte te alcanza.")
+				end
+			end
+		end
+	end,
+}
+
+HAB.estallido = { -- Estallido de la Cripta: ¡SAL DEL ÁREA! Una casilla bajo cada jugador + varias al azar
+	nombre = "Estallido de la Cripta", tipo = "MUEVETE", icono = "estallido", canaliza = 2500,
+	inicio = function(inst, rey, j, c)
+		local n = math.min(REY.MARCA_BASE + 2 * inst.ronda, REY.MARCA_TOPE)
+		inst.ronda = inst.ronda + 1
+		local casillas, usadas = {}, {}
+		local function anadir(p)
+			local k = p.x .. ":" .. p.y
+			if not usadas[k] and pisable(p) then
+				usadas[k] = true
+				casillas[#casillas + 1] = p
+			end
+		end
+		for _, p in ipairs(j) do
+			anadir(p:getPosition())
+		end
+		local objetivo = #casillas + n
+		for _ = 1, n * 3 do
+			if #casillas >= objetivo then break end
+			anadir(pos(inst.copia, { math.random(TRONO[1], TRONO[3]), math.random(TRONO[2], TRONO[4]) }))
+		end
+		c.avisos = { Avisos.anunciar({ encuentro = encuentro(inst), tipo = "MUEVETE", habilidad = c.h.nombre, icono = c.h.icono, ms = c.h.canaliza, jugadores = j }) }
+		marcar(inst, rey:getId(), casillas, c.h.canaliza, { tipo = COMBAT_DEATHDAMAGE, min = 60, max = 110, efecto = CONST_ME_MORTAREA })
+	end,
+	fin = function() end,
+}
+
+-- Rotación por fase y ms entre habilidades.
+local ROTACION = {
+	FASE_1 = { HAB.golpe, HAB.mazazo, HAB.golpe },
+	FASE_2 = { HAB.grito, HAB.llamado, HAB.maldicion, HAB.mazazo },
+	FASE_3 = { HAB.marca, HAB.estallido, HAB.golpe, HAB.estallido },
+}
+
+local function espacio(inst)
+	if inst.estado == "FASE_3" then -- Furia del Rey Hueco: cada vez más seguido
+		return math.max(REY.ESPACIO_MIN, REY.ESPACIO - REY.FURIA * inst.ronda)
+	end
+	return REY.ESPACIO
+end
+
+-- Anuncia la próxima habilidad (barra) con el mismo tiempo con que se lanzará.
+local function programar(inst, ms)
+	local lista = ROTACION[inst.estado]
+	local h = lista[inst.turno % #lista + 1]
+	inst.proximo = ahora() + ms
+	Avisos.cancelar(inst.barra)
+	inst.barra = Avisos.temporizador({ encuentro = encuentro(inst), habilidad = h.nombre, tipo = h.tipo, icono = h.icono, ms = ms,
+		jugadores = miembrosEnLinea(inst) })
+end
+
+local function cortar(inst, rey)
+	if inst.cast then
+		for _, id in ipairs(inst.cast.c.avisos or {}) do
+			Avisos.cancelar(id)
+		end
+		inst.cast = nil
+	end
+	if rey then
+		Combate.quitarInterrumpible(rey)
+	end
+	Avisos.cancelar(inst.barra)
+	inst.barra = nil
+end
+
+local function tickHabilidades(inst, rey)
+	if inst.cast then
+		if ahora() >= inst.cast.hasta then
+			local cast = inst.cast
+			inst.cast = nil
+			for _, id in ipairs(cast.c.avisos or {}) do
+				Avisos.cancelar(id)
+			end
+			cast.h.fin(inst, rey, jugadoresEnTrono(inst), cast.c)
+			programar(inst, espacio(inst))
+		end
+		return
+	end
+	if ahora() < inst.proximo then
+		return
+	end
+	local j = jugadoresEnTrono(inst)
+	if #j == 0 then
+		return
+	end
+	local lista = ROTACION[inst.estado]
+	local h = lista[inst.turno % #lista + 1]
+	inst.turno = inst.turno + 1
+	Avisos.cancelar(inst.barra)
+	inst.barra = nil
+	local c = { h = h }
+	inst.cast = { h = h, hasta = ahora() + h.canaliza, c = c }
+	h.inicio(inst, rey, j, c)
+end
+
+local function anunciarFase(inst, texto)
+	Avisos.secundario({ encuentro = encuentro(inst), texto = texto, ms = REY.TRANSICION, jugadores = miembrosEnLinea(inst) })
+end
+
+local ESTADOS = {}
+
+ESTADOS.ESPERA = {} -- no hace nada; el primer golpe lo despierta (ReyHuecoDanio)
+
+local function fase(nombre, siguiente, umbral)
+	return {
+		entrar = function(inst, rey)
+			inst.turno = 0
+			programar(inst, 3000)
+		end,
+		tick = function(inst, rey)
+			if umbral and pct(rey) <= umbral then
+				return siguiente
+			end
+			tickHabilidades(inst, rey)
+		end,
+	}
+end
+
+ESTADOS.FASE_1 = fase("FASE_1", "TRANSICION_2", REY.FASE_2)
+local entrarFase1 = ESTADOS.FASE_1.entrar
+ESTADOS.FASE_1.entrar = function(inst, rey)
+	rey:say("Arrodillense ante su rey.", TALKTYPE_MONSTER_YELL)
+	entrarFase1(inst, rey)
+end
+
 ESTADOS.TRANSICION_2 = {
 	entrar = function(inst, rey)
+		cortar(inst, rey)
+		limpiarMarcas(inst)
 		inst.finTransicion = ahora() + REY.TRANSICION
-		inst.marcas = {}
-		rey:say("Levantense, mis siervos!", TALKTYPE_MONSTER_YELL)
+		rey:say("Mis muertos responden a su rey!", TALKTYPE_MONSTER_YELL)
 		rey:teleportTo(pos(inst.copia, P.rey), true)
+		anunciarFase(inst, "Fase 2: el Rey Hueco llama a los muertos. Busquen las columnas.")
 	end,
 	tick = function(inst)
 		if ahora() >= inst.finTransicion then
@@ -303,33 +608,15 @@ ESTADOS.TRANSICION_2 = {
 	end,
 }
 
-ESTADOS.FASE_2 = {
-	entrar = function(inst)
-		inst.proximo = ahora()
-	end,
-	tick = function(inst, rey)
-		if pct(rey) <= REY.FASE_3 then
-			return "TRANSICION_3"
-		end
-		if ahora() >= inst.proximo then
-			inst.proximo = ahora() + REY.INVOCAR_CADA
-			inst.ronda = inst.ronda + 1
-			for i = 1, 2 do
-				local punto = P.siervos[((inst.ronda * 2 + i) % #P.siervos) + 1]
-				local s = Game.createMonster("Siervo Hueco", pos(inst.copia, punto), false, true)
-				if s then
-					inst.siervos[#inst.siervos + 1] = s:getId()
-				end
-			end
-			avisarGrupo(inst, "El Rey Hueco invoca siervos: mientras vivan, recibe la mitad de dano.")
-		end
-	end,
-}
+ESTADOS.FASE_2 = fase("FASE_2", "TRANSICION_3", REY.FASE_3)
 
 ESTADOS.TRANSICION_3 = {
 	entrar = function(inst, rey)
+		cortar(inst, rey)
+		limpiarMarcas(inst)
 		inst.finTransicion = ahora() + REY.TRANSICION
 		rey:say("La tumba los reclama!", TALKTYPE_MONSTER_YELL)
+		anunciarFase(inst, "Fase 3: Furia del Rey Hueco. ¡Muévanse y sepárense!")
 		for _, s in ipairs(siervosVivos(inst)) do -- los siervos que quedan revientan
 			local o = s:getPosition()
 			local area = {}
@@ -342,6 +629,7 @@ ESTADOS.TRANSICION_3 = {
 			golpear({ origen = rey:getId(), casillas = area, golpe = { tipo = COMBAT_DEATHDAMAGE, min = 20, max = 40, efecto = CONST_ME_MORTAREA } })
 		end
 		inst.siervos = {}
+		inst.ronda = 0
 	end,
 	tick = function(inst)
 		if ahora() >= inst.finTransicion then
@@ -350,40 +638,7 @@ ESTADOS.TRANSICION_3 = {
 	end,
 }
 
-ESTADOS.FASE_3 = {
-	entrar = function(inst)
-		inst.proximo = ahora() + 2000
-		inst.ronda = 0
-	end,
-	tick = function(inst, rey)
-		if ahora() < inst.proximo then
-			return
-		end
-		inst.proximo = ahora() + REY.MARCA_CADA
-		local n = math.min(REY.MARCA_BASE + 2 * inst.ronda, REY.MARCA_TOPE)
-		inst.ronda = inst.ronda + 1
-		local casillas, usadas = {}, {}
-		local function anadir(p)
-			local k = p.x .. ":" .. p.y
-			if not usadas[k] and pisable(p) then
-				usadas[k] = true
-				casillas[#casillas + 1] = p
-			end
-		end
-		for _, j in ipairs(jugadoresEnTrono(inst)) do -- siempre una bajo cada jugador: hay que moverse
-			anadir(j:getPosition())
-		end
-		local objetivo = #casillas + n -- las de los jugadores + n al azar
-		for _ = 1, n * 3 do
-			if #casillas >= objetivo then
-				break
-			end
-			anadir(pos(inst.copia, { math.random(TRONO[1], TRONO[3]), math.random(TRONO[2], TRONO[4]) }))
-		end
-		marcar(inst, rey:getId(), casillas, REY.MARCA_AVISO,
-			{ tipo = COMBAT_DEATHDAMAGE, min = REY.MARCA_MIN, max = REY.MARCA_MAX, efecto = CONST_ME_MORTAREA })
-	end,
-}
+ESTADOS.FASE_3 = fase("FASE_3")
 
 ESTADOS.DERROTA = {}
 
@@ -400,7 +655,10 @@ local function reiniciarRey(inst, rey)
 	for _, s in ipairs(siervosVivos(inst)) do
 		s:remove()
 	end
-	inst.siervos, inst.marcas, inst.ronda = {}, {}, 0
+	cortar(inst, rey)
+	limpiarMarcas(inst)
+	Avisos.limpiarEncuentro(encuentro(inst))
+	inst.siervos, inst.ronda = {}, 0
 	rey:addHealth(rey:getMaxHealth() - rey:getHealth())
 	rey:teleportTo(pos(inst.copia, P.rey), true)
 	cambiarEstado(inst, rey, "ESPERA")
@@ -526,7 +784,9 @@ function reyMuerte.onDeath(creature)
 		return true
 	end
 	inst.estado = "DERROTA"
-	inst.marcas = {}
+	cortar(inst, creature)
+	limpiarMarcas(inst)
+	Avisos.limpiarEncuentro(encuentro(inst))
 	for _, s in ipairs(siervosVivos(inst)) do
 		s:remove()
 	end
@@ -589,13 +849,16 @@ local function cerrar(copia, motivo)
 	if inst and inst.reyId then
 		porMonstruo[inst.reyId] = nil
 	end
+	if inst then
+		Avisos.limpiarEncuentro(encuentro(inst))
+	end
 	instancias[copia] = nil
 end
 
 local function abrir(copia, lider)
 	local inst = {
 		id = siguienteId, copia = copia, lider = lider:getGuid(), miembros = {}, participantes = {},
-		inicio = ahora(), estado = "ESPERA", marcas = {}, siervos = {}, ronda = 0,
+		inicio = ahora(), estado = "ESPERA", marcas = {}, siervos = {}, ronda = 0, turno = 0, proximo = 0,
 	}
 	siguienteId = siguienteId + 1
 	cerrar(copia) -- por si quedó algo de una instancia anterior
@@ -718,6 +981,16 @@ function arranque.onStartup()
 				Game.createItem(CFG.ITEM_LUZ, 1, p)
 			end
 		end
+		for _, rel in ipairs(P.columnas) do
+			local p = pos(copia, rel)
+			local t = Tile(p)
+			if t and not t:getItemById(CFG.ITEM_COLUMNA) then
+				local c = Game.createItem(CFG.ITEM_COLUMNA, 1, p)
+				if c then
+					c:setActionId(LineaVision.AID_COBERTURA)
+				end
+			end
+		end
 	end
 	addEvent(Cripta.tick, CFG.TICK)
 	return true
@@ -773,3 +1046,24 @@ function login.onLogin(player)
 	return true
 end
 login:register()
+
+-- !trono: SOLO PRUEBAS (Prueba Uno/Dos), quitar antes de abrir como !sala, !evento, !materiales y !carga.
+-- Lleva a la sala del trono de la instancia propia (hay que haber entrado por el portal).
+local PROBADORES = { ["Prueba Uno"] = true, ["Prueba Dos"] = true }
+local trono = TalkAction("!trono")
+function trono.onSay(player)
+	if not PROBADORES[player:getName()] then
+		return false
+	end
+	local inst = instanciaDe(player)
+	if not inst then
+		aviso(player, "Primero entra a la cripta por el portal.")
+		return false
+	end
+	player:teleportTo(pos(inst.copia, { 57, 11 }))
+	player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+	return false
+end
+trono:separator(" ")
+trono:groupType("normal")
+trono:register()
