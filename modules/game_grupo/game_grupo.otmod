@@ -1,0 +1,9 @@
+Module
+  name: game_grupo
+  description: OT-MMO - marcos del grupo (vida y clase de los miembros a la vista)
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_grupo ]
+  @onLoad: grupoController:init()
+  @onUnload: grupoController:terminate()
