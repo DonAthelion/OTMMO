@@ -11,3 +11,4 @@ yatme/coverage/
 *.otbm.tmp
 *.bmp.lzma
 *.dat
+__pycache__/

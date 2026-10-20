@@ -1,7 +1,7 @@
 import express from 'express'
 import path from 'node:path'
 import fs from 'node:fs'
-import { loadConfig, assetsDir, dataDir, distDir, itemsXml } from './config.ts'
+import { loadConfig, assetsDir, dataDir, distDir, itemsXml, creaturesXml } from './config.ts'
 import { createMapRouter } from './routes/map.ts'
 
 const config = loadConfig()
@@ -19,6 +19,10 @@ app.use('/sprites-png', express.static(assetsDir))
 if (itemsXml) {
   const archivoItems = itemsXml
   app.get('/data/items.xml', (_req, res) => res.sendFile(archivoItems))
+}
+if (creaturesXml) {
+  const archivoCriaturas = creaturesXml
+  app.get('/data/creatures/monsters.xml', (_req, res) => res.sendFile(archivoCriaturas))
 }
 app.use('/data', express.static(dataDir))
 

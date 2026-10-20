@@ -12,6 +12,7 @@ el primer objeto de cada casilla sea un suelo (flag «bank»), como espera Canar
 Uso:
   validar_otbm.py MAPA.otbm [--appearances RUTA.dat]
   validar_otbm.py ORIGINAL.otbm EXPORTADO.otbm      # además, diff semántico casilla a casilla
+  validar_otbm.py MAPA.otbm --muestra-lua SALIDA.lua [N]   # tabla Lua con N casillas de muestra (probar-en-canary.sh)
 Sale con código 1 si hay errores.
 """
 import struct
@@ -282,6 +283,10 @@ def validar(ruta: Path, objetos):
                 errores.append(f"{pos}: id {iid} no existe en appearances.dat")
             elif n == 0 and not objetos[iid]:
                 avisos.append(f"{pos}: el primer objeto ({iid}) no es suelo; la casilla queda sin suelo")
+        n_suelos = sum(1 for iid, _, _ in items if objetos.get(iid))
+        if n_suelos > 1:
+            mapa.setdefault("multisuelo", 0)
+            mapa["multisuelo"] += 1
     return mapa, errores, avisos
 
 
@@ -306,7 +311,40 @@ def diff(a, b):
     return difs, otros, attrs
 
 
+def muestra_lua(mapa, ruta: Path, n: int, objetos, incluir=()):
+    """N casillas repartidas por todo el mapa (y todos los pueblos) para comprobarlas dentro de Canary."""
+    pos = sorted(mapa["casillas"])
+    paso = max(1, len(pos) // n)
+    filas = ["-- generado por validar_otbm.py --muestra-lua", "return {", "\tcasillas = {"]
+    elegidas = pos[::paso][:n] + [p for p in incluir if p in mapa["casillas"]]
+    for p in elegidas:
+        _, _, items, _ = mapa["casillas"][p]
+        ids = [i for i, _, _ in items]
+        # Canary (iomap.cpp): cada objeto «suelo» reemplaza a tile.ground; gana el ÚLTIMO.
+        suelos = [i for i in ids if objetos.get(i)]
+        suelo = suelos[-1] if suelos else 0
+        resto = [i for i in ids if not objetos.get(i)]
+        filas.append(f"\t\t{{ {p[0]}, {p[1]}, {p[2]}, {suelo}, {{ {', '.join(map(str, resto))} }} }},")
+    filas.append("\t},")
+    filas.append(f"\ttotal = {len(pos)},")
+    filas.append(f"\tcasas = {len({v[1] for v in mapa['casillas'].values() if v[1] is not None})},")
+    filas.append("\tpueblos = {" + ", ".join(f'{{ {t[0]}, "{t[1]}", {t[2]}, {t[3]}, {t[4]} }}' for t in mapa["pueblos"]) + "},")
+    filas.append("}")
+    ruta.write_text("\n".join(filas) + "\n", encoding="utf-8")
+
+
 def main(argv):
+    lua = None
+    incluir = []
+    if "--incluir" in argv:
+        i = argv.index("--incluir")
+        incluir = [tuple(int(v) for v in t.split(",")) for t in argv[i + 1].split(";") if t]
+        argv = argv[:i] + argv[i + 2:]
+    if "--muestra-lua" in argv:
+        i = argv.index("--muestra-lua")
+        lua = Path(argv[i + 1])
+        n_muestra = int(argv[i + 2]) if len(argv) > i + 2 and argv[i + 2].isdigit() else 200
+        argv = argv[:i] + argv[i + 2 + (1 if len(argv) > i + 2 and argv[i + 2].isdigit() else 0):]
     args = [x for x in argv if not x.startswith("--")]
     app = APPEARANCES
     if "--appearances" in argv:
@@ -330,9 +368,14 @@ def main(argv):
             print("  ERROR", e)
         for w in avisos[:10]:
             print("  aviso", w)
+        if mapa.get("multisuelo"):
+            print(f"  info: {mapa['multisuelo']} casillas con 2+ objetos «suelo» (p. ej. orilla sobre arena): Canary se queda con el último")
         print(f"  -> {'OK' if not errores else 'CON ERRORES'}: {len(errores)} errores, {len(avisos)} avisos")
         ok &= not errores
         mapas.append(mapa)
+    if lua and mapas:
+        muestra_lua(mapas[0], lua, n_muestra, objetos, incluir)
+        print(f"Muestra para Canary: {lua}")
     if len(mapas) == 2:
         difs, otros, attrs = diff(*mapas)
         print(f"Diferencias de casillas: {len(difs)}")

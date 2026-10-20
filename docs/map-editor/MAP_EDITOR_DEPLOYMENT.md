@@ -31,6 +31,13 @@ tools/map-editor/arrancar.sh            # http://127.0.0.1:5180
 PORT=5190 tools/map-editor/arrancar.sh  # otro puerto
 ```
 
+Abrir otro mapa (p. ej. Vigilia, sobre una copia):
+```bash
+mkdir -p tools/map-editor/data/vigilia-prueba && cp maps/vigilia/vigilia* tools/map-editor/data/vigilia-prueba/
+MAP_DIR=$PWD/tools/map-editor/data/vigilia-prueba MAP_FILE=vigilia.otbm tools/map-editor/arrancar.sh
+```
+Para editar el Vigilia del repo directamente: `MAP_DIR=$PWD/maps/vigilia MAP_FILE=vigilia.otbm` (Ctrl+S escribe ahí).
+
 Variables: `HOST` (127.0.0.1), `PORT` (5180), `MAP_DIR` (`data/maps`; se niega si apunta dentro de `server/`),
 `MAP_FILE` (`otmmo.otbm`). `ITEMS_XML` apunta al `items.xml` del servidor (solo lectura).
 
@@ -51,6 +58,13 @@ ssh -L 5180:127.0.0.1:5180 usuario@servidor   # y abrir http://127.0.0.1:5180 en
 | Cambiar suelo / poner objeto | paleta → pestaña RAW → buscar por id o nombre → clic en el mapa |
 | Deshacer / rehacer | Ctrl + Z / Ctrl + Y |
 | Guardar | Ctrl + S (escribe `data/maps/otmmo.otbm` y sus XML, de forma atómica) |
+
+## Probar en un Canary aislado
+
+```bash
+tools/map-editor/probar-en-canary.sh maps/vigilia/vigilia.otbm   # ~1 min; deja el log en data/canary-check/<fecha>/
+```
+Ver `MAP_FORMAT_COMPATIBILITY.md`. No toca el proyecto `otmmo` ni publica puertos.
 
 ## Validar antes de proponer un mapa
 

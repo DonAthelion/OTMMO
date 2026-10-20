@@ -52,6 +52,11 @@ tools/map-editor/
 │   ├── validar_otbm.py  validador independiente que imita IOMap de Canary + diff semántico
 │   ├── roundtrip.mts    leer→escribir→releer con el parser de YATME, sin navegador
 │   ├── lib.cjs, flujo.cjs, recarga.cjs   prueba E2E con puppeteer (editar→guardar→recargar)
+│   ├── vigilia_capturas.cjs   capturas de Vigilia + edición de prueba
+│   ├── generar_criaturas.py   monsters.xml del editor con los monstruos propios
+│   └── generar_vigilia.mts    base del mapa de Vigilia con los pinceles de YATME (sin navegador)
+├── probar-en-canary.sh  Canary aislado (otmmo-mapas) que carga un OTBM y lo comprueba con una sonda Lua
+├── sonda/prueba_mapa.lua   sonda: compara casillas de muestra, pueblos y número de casas dentro de Canary
 ├── yatme/               copia de knobik/yatme 0.2.4 (MIT) con parches OT-MMO
 └── data/                (ignorado) maps/ = copia de trabajo, original/ = copia intacta,
                          sprites-png/ = hojas convertidas (163 MB), pruebas/
@@ -74,6 +79,8 @@ Parches a YATME (todos marcados `OT-MMO:`):
 |---|---|---|
 | `server/config.ts`, `server/index.ts` | `HOST` (por defecto `127.0.0.1`) en `app.listen`; `ITEMS_XML` para servir el `items.xml` del servidor | El original escuchaba en todas las interfaces; los assets son propietarios. Nuestro `items.xml` tiene objetos que el de YATME no (22333, 25140, 45394-45398…). |
 | `src/components/MapPropertiesModal.tsx` | Deshabilita las versiones OTBM 3 y 5 | Escriben `OTBM_ATTR_ATTRIBUTE_MAP` (128), que Canary 3.6.1 no lee: un objeto con actionId/uniqueId/texto rompería la carga. |
+| `server/config.ts`, `server/index.ts` (2) | `CREATURES_XML`: sirve `/data/creatures/monsters.xml` generado con los monstruos propios | Antes salían «desconocidos» y sin aspecto. |
+| `src/lib/sidecars.ts` | Escribe siempre `clientid` en las casas | Canary 3.6.1 hace `pugi::cast` sin comprobar y registra «[cast] Invalid argument» por casa. |
 | `tsconfig.test.json` | incluye `src/types` | Sin eso `npm run build` falla (`stats.js` sin tipos) en este entorno. |
 | (borrados) `.claude/`, `.mcp.json`; `CLAUDE.md` → `UPSTREAM_CLAUDE.md` | | Configuración de agente del autor original (incluía `npx chrome-devtools-mcp@latest`). |
 
@@ -82,7 +89,7 @@ Parches a YATME (todos marcados `OT-MMO:`):
 Probado en Chrome headless (capturas en el informe): abrir el mapa, render con sprites reales, zoom (rueda, 1,00×→1,75×), panorámica (botón central), cambio de piso (PageDown, Cripta en z=8), Ir a posición (Ctrl+G), seleccionar casilla, cambiar suelo (mármol 410 → madera 408 en 998,998,7), colocar objeto (barril 2523 en 1002,998,7), guardar (Ctrl+S → `200 {"ok":true}`), recargar y ver el cambio; validador: exactamente 2 casillas distintas.
 
 Limitaciones conocidas:
-- **Monstruos propios desconocidos**: los 7 nombres de `otmmo-monster.xml` no están en el XML de criaturas de YATME → se dibujan sin aspecto. Se conservan al guardar (comprobado: mismos 12 spawns y 25 criaturas; solo cambia el orden dentro de cada spawn y la cabecera `encoding="UTF-8"`). Para E2: generar un `monsters.xml` de editor desde `server/scripts/monstruos/*.lua` (nombre + looktype).
+- **Monstruos propios**: resuelto en E2. `scripts/generar_criaturas.py` lee nombre y outfit de `server/scripts/monstruos/*.lua`, `cripta/monstruos.lua` y `combate/sala_prueba.lua` (12 monstruos), los antepone a la lista de YATME y `arrancar.sh` lo regenera en cada arranque. Al guardar se conservan los spawns (mismos 12 spawns y 25 criaturas; cambia el orden dentro de cada spawn).
 - Al guardar, la primera descripción del mapa pasa a «Saved with YATME» e items 3.62 → 4.4 (Canary solo exige ≥3). Inofensivo.
 - Cadenas con acentos: YATME lee y escribe UTF-8; el generador Python escribía latin-1. Hoy solo afecta a la descripción (que se reemplaza). Si un pueblo o casa lleva acentos, decidir una sola codificación (ver compatibilidad).
 - Sin autenticación ni multiusuario: es una herramienta local. Dos pestañas guardando a la vez → gana la última.

@@ -11,5 +11,7 @@ export MAP_DIR="${MAP_DIR:-$AQUI/data/maps}"
 export MAP_FILE="${MAP_FILE:-otmmo.otbm}"
 export ASSETS_DIR="$AQUI/data/sprites-png"
 export ITEMS_XML="$RAIZ/server/canary/data/items/items.xml"
+python3 -I "$AQUI/scripts/generar_criaturas.py" >/dev/null   # monstruos propios, siempre al día
+export CREATURES_XML="$AQUI/data/editor/monsters.xml"
 case "$MAP_DIR" in "$RAIZ"/server/*) echo "MAP_DIR no puede estar dentro de server/ (trabajar sobre copias)"; exit 1;; esac
 exec npx tsx server/index.ts

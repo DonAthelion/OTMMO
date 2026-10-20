@@ -184,7 +184,9 @@ export function serializeHousesXml(houses: HouseData[]): string {
     let attrs = `houseid="${h.id}" name="${escapeXml(h.name)}"`
     attrs += ` entryx="${h.entryX}" entryy="${h.entryY}" entryz="${h.entryZ}"`
     attrs += ` rent="${h.rent}" townid="${h.townId}" size="${h.size}"`
-    if (h.clientId) attrs += ` clientid="${h.clientId}"`
+    // OT-MMO: Canary 3.6.1 hace pugi::cast de clientid sin comprobar si existe: si falta, registra
+    // «[cast] Invalid argument» por cada casa. Se escribe siempre (0 = sin id de cliente).
+    attrs += ` clientid="${h.clientId ?? 0}"`
     if (h.guildhall) attrs += ` guildhall="true"`
     if (h.beds) attrs += ` beds="${h.beds}"`
     lines.push(`\t<house ${attrs} />`)

@@ -13,6 +13,8 @@ export const assetsDir = path.resolve(root, process.env['ASSETS_DIR']!)
 export const dataDir = path.resolve(root, './data')
 export const distDir = path.resolve(root, './dist')
 // OT-MMO: items.xml del servidor propio (server/canary/data/items/items.xml) en vez del que trae YATME.
+// OT-MMO: monsters.xml del editor con los monstruos propios (scripts/generar_criaturas.py).
+export const creaturesXml = process.env['CREATURES_XML'] ? path.resolve(root, process.env['CREATURES_XML']) : undefined
 export const itemsXml = process.env['ITEMS_XML'] ? path.resolve(root, process.env['ITEMS_XML']) : undefined
 
 export function loadConfig(): ServerConfig {

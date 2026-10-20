@@ -1,0 +1,150 @@
+# Vigilia — diseño de la ciudad (base E2)
+
+Mapa **nuevo y separado** en `maps/vigilia/`. No reemplaza a Refugio: el servidor sigue usando
+`server/world/otmmo.otbm` hasta que el usuario decida el cambio.
+
+| Archivo | Qué es |
+|---|---|
+| `maps/vigilia/vigilia.otbm` | El mapa (OTBM v2, ~447 KB, 45 675 casillas, piso 7). **Se edita en el editor web.** |
+| `vigilia-house.xml` | 44 casas + 8 sedes de gremio (reservas: suelo y casilla de entrada, sin paredes) |
+| `vigilia-zones.xml` | Zonas de reserva (ids 1-9) y los 30 puestos del mercado (ids 101-130) |
+| `vigilia-monster.xml`, `vigilia-npc.xml` | Vacíos |
+| `reservas.json` | Coordenadas exactas de todo lo de abajo (lo escribe el generador; es la referencia para scripts) |
+
+La base la produjo `tools/map-editor/scripts/generar_vigilia.mts` con los pinceles de YATME (bordes automáticos,
+muralla con paredes alineadas, árboles). **Es solo el punto de partida**: desde ahora la fuente de verdad es el
+`.otbm` editado en el editor. El generador se niega a sobrescribirlo salvo con `--forzar`.
+
+## Ubicación
+
+- Isla de ~204 × 180 casillas centrada en **(1400, 1398, 7)**; caja con mar: x 1288-1512, y 1298-1500.
+- No choca con nada existente: Refugio 968-1032, Tierras Grises 1033-1130 × 960-1040, Cripta 1100+ × 900+ z8,
+  sala de prueba 1200-1214 × 1000-1010. El hueco mínimo es de 74 casillas en x (1214 → 1288).
+- Pueblo: **id 1 «Vigilia»**, templo en **(1400, 1377, 7)** (dentro del Templo del Último Faro). Se eligió id 1 para
+  que, si algún día se cambia de mapa, los personajes con `town_id = 1` sigan siendo válidos.
+
+## Estructura
+
+```
+            mar / playa
+          Parque del Faro (fuera de la muralla, al norte)
+     ┌──────── puerta N (1398-1400,1342) ────────┐
+     │   anillo exterior: casas, gremios, parque │
+     │   ┌──── calle de ronda (elipse 40×35) ───┐ │
+ W ──┤   │ Templo · Plaza · Depot · Mercado ·    │ ├── E ── Coliseo
+puerta│   │ Taberna (barrio central)             │ │ puerta
+(1335,│   └──────────────────────────────────────┘ │ (1464-1465,1397-1399)
+1394-95)  Talleres (oeste)                         │
+     └──────── puerta S (1399-1400,1454) ────────┘
+                 Calle del Muelle → Puerto (bahía al sur)
+```
+
+- **Costa**: elipse 102×90 con ondulación (tres senos) → costa orgánica; playa de arena en el borde (bordes
+  arena/mar automáticos).
+- **Muralla**: `stone wall`, elipse 64×56 ondulada, 477 tramos, cerrada salvo 4 puertas donde la cruzan las calles
+  principales (el generador comprueba con un recorrido BFS que desde la plaza solo se sale por las puertas).
+- **Calles** (adoquín `cobblestone`, ancho 3; callejones ancho 2): trazadas con curvas Catmull-Rom, no en cuadrícula.
+
+| Calle | Recorrido (puntos de control) |
+|---|---|
+| Calle del Faro (N) | plaza (1394,1392) → rodea el templo por el oeste → puerta N → parque (1400,1330) |
+| Calle de la Arena (E) | plaza (1407,1398) → puerta E (1464,1398) → camino de tierra al Coliseo |
+| Calle del Muelle (S) | plaza (1400,1405) → puerta S (1400,1454) → malecón (1400,1466) |
+| Calle de Poniente (W) | plaza (1393,1396) → puerta W (1335,1394) → camino de tierra a la costa oeste (1306,1400) |
+| Calle de ronda | elipse 40×35 ondulada alrededor del barrio central |
+| Callejones NE, SE, SW, NW | de la ronda hacia la muralla, sin salida |
+
+## Reservas (coordenadas absolutas, piso 7; rectángulos inclusivos)
+
+| Zona (id) | Reserva | x0-x1 | y0-y1 | Suelo base | PZ |
+|---|---|---|---|---|---|
+| 9 | **Plaza Central** | círculo r = 8 en (1400,1398) + atrio 1397-1403 × 1385-1390 | | gray stone tiles | sí |
+| 1 | **Templo del Último Faro** | 1393-1407 | 1370-1384 | white marble floor | sí |
+| 2 | **Depot + Banco** | 1413-1425 | 1378-1388 | black marble floor | sí |
+| 3 | **Gran Mercado** (30 puestos) | 1372-1390 | 1405-1420 | dark cobblestone | sí |
+| 101-130 | Puestos del mercado 2×2 (6 col × 5 filas, pasillos de 1) | 1373+3·col … | 1406+3·fila … | light tiled stone floor | sí |
+| 4 | **Talleres** | 1342-1358 | 1402-1418 | small tiled gray stone | no |
+| 5 | **Taberna** | 1413-1424 | 1410-1419 | light wooden floor | sí |
+| 6 | **Coliseo** (graderío elipse 12,5×13,5, arena de 0,62) | 1469-1493 | 1385-1411 | dark stone floor + arena | no |
+| 7 | **Puerto** (malecón 1378-1422 × 1467-1473, muelles x 1390-1391 y 1408-1409 hasta y 1488, espigón y 1487-1488) | 1376-1424 | 1465-1494 | gray stone tiles + wooden floor | no |
+| 8 | **Parque del Faro** (fuera de la muralla, árboles) | 1382-1418 | 1318-1336 | grass (lush) | no |
+
+Puesto *n* (1-30): columna `c = (n-1) % 6`, fila `f = (n-1) // 6`, esquina `(1373 + 3c, 1406 + 3f)`, 2×2.
+
+## Casas y sedes de gremio
+
+52 lotes **mezclados** por toda la ciudad intramuros: sedes y casas compiten por los mismos huecos barajados (semilla
+fija), así que no hay «barrio de gremios». Cada lote está a 1-2 casillas de una calle y su casilla de entrada
+(`entryx/entryy` en `vigilia-house.xml`) está pavimentada y unida a la calle. Suelo: casas `wooden floor`, sedes
+`dark wooden floor`. Alquiler provisional: tamaño × 10 (casas) o × 20 (sedes). **Sin paredes, puertas ni camas**: es
+trabajo de edición.
+
+| Id | Tipo | x0-x1 | y0-y1 | Entrada |
+|---|---|---|---|---|
+| 101 | Sede de gremio 01 | 1445-1454 | 1404-1412 | 1446,1403 |
+| 102 | Sede de gremio 02 | 1373-1382 | 1378-1386 | 1374,1387 |
+| 103 | Sede de gremio 03 | 1356-1365 | 1422-1430 | 1366,1430 |
+| 104 | Sede de gremio 04 | 1439-1448 | 1371-1379 | 1438,1379 |
+| 105 | Sede de gremio 05 | 1407-1416 | 1436-1444 | 1408,1435 |
+| 106 | Sede de gremio 06 | 1439-1448 | 1414-1422 | 1438,1414 |
+| 107 | Sede de gremio 07 | 1351-1360 | 1376-1384 | 1361,1382 |
+| 108 | Sede de gremio 08 | 1420-1429 | 1358-1366 | 1420,1367 |
+| 1 | Casa 01 | 1445-1449 | 1389-1394 | 1444,1391 |
+| 2 | Casa 02 | 1452-1458 | 1390-1394 | 1455,1395 |
+| 3 | Casa 03 | 1405-1409 | 1357-1362 | 1407,1363 |
+| 4 | Casa 04 | 1426-1432 | 1410-1414 | 1433,1414 |
+| 5 | Casa 05 | 1425-1429 | 1427-1432 | 1430,1427 |
+| 6 | Casa 06 | 1397-1403 | 1356-1361 | 1400,1362 |
+| 7 | Casa 07 | 1433-1437 | 1389-1394 | 1438,1391 |
+| 8 | Casa 08 | 1366-1370 | 1400-1404 | 1365,1403 |
+| 9 | Casa 09 | 1387-1392 | 1436-1441 | 1389,1435 |
+| 10 | Casa 10 | 1395-1400 | 1422-1427 | 1401,1424 |
+| 11 | Casa 11 | 1421-1426 | 1402-1407 | 1422,1401 |
+| 12 | Casa 12 | 1407-1412 | 1422-1427 | 1406,1424 |
+| 13 | Casa 13 | 1367-1372 | 1358-1362 | 1367,1363 |
+| 14 | Casa 14 | 1347-1352 | 1396-1400 | 1348,1395 |
+| 15 | Casa 15 | 1374-1379 | 1359-1364 | 1378,1365 |
+| 16 | Casa 16 | 1374-1380 | 1433-1438 | 1379,1432 |
+| 17 | Casa 17 | 1377-1381 | 1371-1375 | 1382,1373 |
+| 18 | Casa 18 | 1385-1389 | 1351-1355 | 1390,1355 |
+| 19 | Casa 19 | 1413-1418 | 1402-1406 | 1415,1401 |
+| 20 | Casa 20 | 1373-1378 | 1396-1401 | 1378,1395 |
+| 21 | Casa 21 | 1413-1418 | 1360-1364 | 1415,1365 |
+| 22 | Casa 22 | 1390-1394 | 1444-1449 | 1395,1445 |
+| 23 | Casa 23 | 1438-1444 | 1428-1432 | 1437,1431 |
+| 24 | Casa 24 | 1359-1363 | 1365-1369 | 1364,1365 |
+| 25 | Casa 25 | 1382-1386 | 1398-1403 | 1385,1397 |
+| 26 | Casa 26 | 1401-1405 | 1443-1447 | 1400,1445 |
+| 27 | Casa 27 | 1393-1398 | 1412-1417 | 1399,1413 |
+| 28 | Casa 28 | 1365-1369 | 1391-1396 | 1367,1390 |
+| 29 | Casa 29 | 1411-1416 | 1392-1396 | 1413,1397 |
+| 30 | Casa 30 | 1428-1432 | 1380-1384 | 1433,1381 |
+| 31 | Casa 31 | 1368-1372 | 1434-1438 | 1367,1435 |
+| 32 | Casa 32 | 1407-1411 | 1415-1420 | 1406,1417 |
+| 33 | Casa 33 | 1413-1417 | 1371-1375 | 1415,1370 |
+| 34 | Casa 34 | 1401-1405 | 1347-1351 | 1400,1347 |
+| 35 | Casa 35 | 1343-1347 | 1383-1388 | 1347,1389 |
+| 36 | Casa 36 | 1354-1359 | 1395-1399 | 1360,1397 |
+| 37 | Casa 37 | 1438-1443 | 1365-1369 | 1437,1365 |
+| 38 | Casa 38 | 1432-1436 | 1358-1362 | 1435,1363 |
+| 39 | Casa 39 | 1386-1390 | 1424-1429 | 1388,1430 |
+| 40 | Casa 40 | 1425-1430 | 1390-1394 | 1427,1395 |
+| 41 | Casa 41 | 1456-1460 | 1402-1407 | 1458,1401 |
+| 42 | Casa 42 | 1442-1447 | 1381-1386 | 1441,1386 |
+| 43 | Casa 43 | 1431-1435 | 1403-1408 | 1434,1402 |
+| 44 | Casa 44 | 1427-1433 | 1434-1439 | 1434,1434 |
+
+Las 52 casas las carga Canary (comprobado: `Game.getHouses()` = 52 en el Canary aislado).
+
+## Plano (1 carácter = 2×2 casillas; generado con `--plano`)
+
+Leyenda: `~` mar · `:` playa · `.` hierba · `#` muralla · `=` calle · `_` camino de tierra · `P` plaza/atrio ·
+`T` templo · `D` depot+banco · `M`/`m` mercado/puesto · `W` talleres · `B` taberna · `C`/`a` coliseo/arena ·
+`H`/`h` malecón/muelles · `p` parque · `c` casa · `G` sede de gremio.
+
+Ver `docs/vigilia/plano-vigilia.txt`.
+
+## Pendiente (edición en el editor, no por script)
+
+Paredes, puertas y techos de casas/sedes y de los edificios reservados; mobiliario; NPC; decoración de la plaza y
+del puerto; segundo piso/escaleras; afinar costa y bahía; spawns fuera de la ciudad. Ver `VIGILIA_PROGRESS.md`.

@@ -58,18 +58,37 @@ python3 -I scripts/validar_otbm.py data/original/otmmo.otbm data/maps/otmmo.otbm
 (cd yatme && npx tsx ../scripts/roundtrip.mts ../data/original/otmmo.otbm ../data/rt.otbm)
 ```
 
-## ¿Lo cargaría Canary? Cómo comprobarlo sin tocar el servidor compartido
+## ¿Lo carga Canary? `probar-en-canary.sh` (hecho en E2)
 
-El validador da una respuesta estática fiel al código de lectura. La prueba definitiva es cargar el mapa en **otro**
-Canary. **No se hizo** (regla: no tocar `otmmo`). Procedimiento propuesto para E2:
+```bash
+tools/map-editor/probar-en-canary.sh RUTA/mapa.otbm                       # mapa + sus XML del mismo directorio
+INCLUIR="998,998,7;1002,998,7" tools/map-editor/probar-en-canary.sh ...    # casillas que se comprueban sí o sí
+```
 
-1. Proyecto Compose aparte (`docker compose -p otmmo-mapcheck`), **sin puertos publicados**, con la misma imagen del
-   servidor y su propia base MariaDB vacía (`schema.sql`), en una red interna.
-2. Montar una copia de `data-canary/` con `world/otmmo/otmmo.otbm` reemplazado por el exportado, y `config.lua` copiado
-   con `mapName`/credenciales de la base de pruebas.
-3. Arrancar, esperar «Map Loaded … in N milliseconds» o una `IOMapException` en el log, y apagar (`down -v`).
-   Opcional: `canary --check-map` no existe; el log de arranque es la señal.
-4. Automatizable como `tools/map-editor/scripts/probar-en-canary.sh` (no creado todavía).
+- Proyecto Compose **`otmmo-mapas`**, red `internal: true` (sin salida), **sin puertos publicados**, MariaDB efímera
+  (tmpfs + `schema.sql`) con contraseña aleatoria por ejecución (no se escribe en ningún archivo).
+- Mismo binario `server/bin/canary`, misma imagen `otmmo-server`, mismos montajes que el servidor real, todo en solo
+  lectura; el mapa se copia a una carpeta temporal y se monta como `data-canary/world/otmmo/otmmo.otbm`.
+- **Hallazgo importante**: Canary **no se detiene** con un mapa corrupto: `Map::load` captura la excepción, registra
+  `The map in folder … is missing or corrupted` y arranca con el mundo vacío («server online» igual). Por eso «arrancó»
+  no prueba nada, y el script exige además una **sonda Lua** (`sonda/prueba_mapa.lua`, copiada solo en el Canary
+  aislado) que, al arrancar, compara ~300 casillas de muestra (suelo final + objetos, extraídas del propio `.otbm` por
+  `validar_otbm.py --muestra-lua`), los pueblos y el número de casas con lo que Canary tiene en memoria.
+- Éxito = `[PruebaMapa] RESUMEN … fallos=0` + `server online` y ninguna línea de mapa corrupto / XML que falte.
+- Al terminar: `down -v` (no queda nada). Un arranque tarda ~15-20 s.
+
+Resultados (20-oct-2026):
+
+| Mapa | Resultado |
+|---|---|
+| `otmmo.otbm` original | OK, 300/300 casillas |
+| `otmmo.otbm` guardado por el editor (suelo cambiado + barril) | OK, 302/302 (incluidas las 2 editadas) |
+| `otmmo.otbm` truncado a 60 KB (control negativo, `SIN_VALIDAR=1`) | **FALLO** detectado («missing or corrupted») |
+| `maps/vigilia/vigilia.otbm` | OK, 301/301 casillas, `casas=52` |
+
+Matiz de 15.x: el pincel de arena de RME/YATME pone en la orilla objetos «shallow water» que también son suelo
+(`ground_equivalent`). YATME deja la arena debajo; Canary se queda con el **último** suelo, así que en el juego queda
+igual que con RME. `validar_otbm.py` lo cuenta como «info» y la muestra usa el último suelo, como Canary.
 
 ## Codificación de textos
 

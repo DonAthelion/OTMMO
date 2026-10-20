@@ -6,8 +6,9 @@ require('fs').mkdirSync(OUT, { recursive: true });
 const EDITOR = process.env.EDITOR_URL || 'http://127.0.0.1:5180/';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function abrir() {
-  const b = await puppeteer.connect({ browserURL: process.env.CHROME_URL || 'http://127.0.0.1:9333', defaultViewport: null });
+  const b = await puppeteer.connect({ browserURL: process.env.CHROME_URL || 'http://127.0.0.1:9333', defaultViewport: null, protocolTimeout: 240000 });
   const p = await b.newPage();
+  abiertas.add(p);
   await p.setViewport({ width: 1600, height: 950 });
   p.logs = [];
   p.on('console', m => p.logs.push(m.type() + ': ' + m.text()));
@@ -19,5 +20,8 @@ async function abrir() {
   return { b, p };
 }
 async function pos(p) { return p.evaluate(() => (document.body.innerText.match(/POS\s*\n?\s*([^\n]+)/) || [])[1]); }
-async function cerrar({ b, p }) { await p.close(); b.disconnect(); }
+async function cerrar({ b, p }) { abiertas.delete(p); await p.close().catch(() => {}); b.disconnect(); }
+// Si el script revienta, cerrar igualmente las pestañas propias (nunca las de otros).
+const abiertas = new Set();
+process.on('unhandledRejection', async e => { console.error('ERROR', e && e.message); for (const p of abiertas) await p.close().catch(() => {}); process.exit(1); });
 module.exports = { abrir, cerrar, pos, sleep, OUT };
