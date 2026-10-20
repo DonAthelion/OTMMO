@@ -1,0 +1,9 @@
+Module
+  name: game_vitals
+  description: OT-MMO - vida, mana, clase y nivel junto a la barra de habilidades
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_vitals ]
+  @onLoad: vitalsController:init()
+  @onUnload: vitalsController:terminate()

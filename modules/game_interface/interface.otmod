@@ -18,6 +18,7 @@ Module
     - game_textmessage
     - game_console
     - game_actionbar
+    - game_vitals
     - game_outfit
     - game_skills
     - game_containers
