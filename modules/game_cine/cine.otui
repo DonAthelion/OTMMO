@@ -1,0 +1,192 @@
+// OT-MMO: escenas de mazmorra estilo FFXIV. Lo mueve el servidor (server/scripts/combate/cine.lua, opcode 107).
+// Todo phantom: nunca tapa clics del mapa.
+FilaObjetivo < UIWidget
+  height: 16
+  phantom: true
+
+  UIWidget
+    id: marca
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    size: 9 9
+    border-width: 1
+    border-color: #c7a86b
+    phantom: true
+
+  Label
+    id: texto
+    anchors.left: marca.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    ttf-font: geistmono
+    ttf-font-size: 11
+    ttf-stroke: 1 #000000
+    color: #ebe5d8
+    text-auto-resize: true
+    phantom: true
+
+CineCapa < UIWidget
+  phantom: true
+  focusable: false
+
+  UIWidget
+    id: franjaArriba
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 0
+    background-color: #000000f0
+    phantom: true
+
+  UIWidget
+    id: franjaAbajo
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 0
+    background-color: #000000f0
+    phantom: true
+
+  // Cartel de título: línea dorada, nombre grande y subtítulo.
+  UIWidget
+    id: titulo
+    anchors.centerIn: parent
+    margin-top: -60
+    size: 640 110
+    phantom: true
+    visible: false
+
+    UIWidget
+      id: linea1
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      size: 360 1
+      background-color: #c7a86bc0
+      phantom: true
+
+    Label
+      id: nombre
+      anchors.top: linea1.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 10
+      ttf-font: cinzel
+      ttf-font-size: 36
+      ttf-stroke: 2 #000000
+      color: #ecd9a6
+      text-auto-resize: true
+      phantom: true
+
+    Label
+      id: sub
+      anchors.top: nombre.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 4
+      ttf-font: cinzel
+      ttf-font-size: 14
+      ttf-stroke: 1 #000000
+      color: #b9b1a1
+      text-auto-resize: true
+      phantom: true
+
+    UIWidget
+      id: linea2
+      anchors.top: sub.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 10
+      size: 360 1
+      background-color: #c7a86bc0
+      phantom: true
+
+  // Diálogo: abajo al centro, encima de la barra de acciones.
+  UIWidget
+    id: dialogo
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-bottom: 130
+    size: 560 78
+    background-color: #0b0a08e0
+    border-width: 1
+    border-color: #6b5230
+    phantom: true
+    visible: false
+
+    UIWidget
+      id: marco
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      size: 62 62
+      background-color: #1a1612
+      border-width: 1
+      border-color: #a3824c
+      phantom: true
+
+      UICreature
+        id: retrato
+        anchors.centerIn: parent
+        size: 64 64
+        phantom: true
+
+    Label
+      id: nombre
+      anchors.top: parent.top
+      anchors.left: marco.right
+      margin: 8 0 0 12
+      ttf-font: cinzel
+      ttf-font-size: 14
+      ttf-stroke: 1 #000000
+      color: #ecd9a6
+      text-auto-resize: true
+      phantom: true
+
+    Label
+      id: texto
+      anchors.top: nombre.bottom
+      anchors.left: nombre.left
+      anchors.right: parent.right
+      margin: 4 12 0 0
+      ttf-font: geistmono
+      ttf-font-size: 12
+      ttf-stroke: 1 #000000
+      color: #ebe5d8
+      text-wrap: true
+      text-auto-resize: false
+      height: 36
+      phantom: true
+
+  // Objetivos de la mazmorra: a la izquierda, bajo el grupo.
+  UIWidget
+    id: objetivos
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 14
+    margin-top: 230
+    width: 260
+    phantom: true
+    visible: false
+    layout:
+      type: verticalBox
+      fit-children: true
+      spacing: 2
+
+    Label
+      id: cabecera
+      ttf-font: cinzel
+      ttf-font-size: 12
+      ttf-stroke: 1 #000000
+      color: #c7a86b
+      text-auto-resize: true
+      phantom: true
+
+  // Victoria.
+  Label
+    id: victoria
+    anchors.centerIn: parent
+    margin-top: -40
+    ttf-font: cinzel
+    ttf-font-size: 44
+    ttf-stroke: 3 #000000
+    color: #ecd9a6
+    text-auto-resize: true
+    phantom: true
+    visible: false

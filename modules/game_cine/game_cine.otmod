@@ -1,0 +1,9 @@
+Module
+  name: game_cine
+  description: OT-MMO - escenas de mazmorra (titulo, dialogos, camara, objetivos)
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_cine ]
+  @onLoad: cineController:init()
+  @onUnload: cineController:terminate()
