@@ -99,9 +99,23 @@ UIWidget
         background-color: #d9b44a
         phantom: true
 
+  // Alerta secundaria: para quien no es el afectado («Mazazo del Monarca sobre Prueba Uno»).
+  Label
+    id: secundario
+    anchors.top: principal.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 2
+    ttf-font: geistmono
+    ttf-font-size: 12
+    ttf-stroke: 1 #000000
+    color: #d9b44a
+    text-auto-resize: true
+    phantom: true
+    visible: false
+
   UIWidget
     id: proximas
-    anchors.top: principal.bottom
+    anchors.top: secundario.bottom
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.bottom: parent.bottom
