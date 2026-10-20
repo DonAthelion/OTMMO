@@ -1,0 +1,9 @@
+Module
+  name: game_crafteo
+  description: OT-MMO - ventana de crafteo de las estaciones de Refugio
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_crafteo ]
+  @onLoad: crafteoController:init()
+  @onUnload: crafteoController:terminate()

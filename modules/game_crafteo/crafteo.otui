@@ -1,0 +1,240 @@
+// OT-MMO: ventana de crafteo. La abre el servidor al usar una estación (yunque, mesa de alquimia, banco).
+FilaReceta < UIWidget
+  height: 40
+  background-color: alpha
+  focusable: true
+  padding: 3 6
+  $focus:
+    background-color: #302c24
+  $hover !focus:
+    background-color: #1a1813
+
+  UIItem
+    id: icono
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    size: 32 32
+    virtual: true
+    phantom: true
+
+  Label
+    id: nombre
+    anchors.top: parent.top
+    anchors.left: icono.right
+    anchors.right: parent.right
+    margin-left: 8
+    margin-top: 3
+    ttf-font: cinzel
+    ttf-font-size: 12
+    color: #ebe5d8
+    phantom: true
+
+  Label
+    id: nivel
+    anchors.bottom: parent.bottom
+    anchors.left: nombre.left
+    margin-bottom: 3
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #8a8170
+    text-auto-resize: true
+    phantom: true
+
+FilaIngrediente < Panel
+  height: 36
+  margin-bottom: 4
+
+  Item
+    id: icono
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    size: 34 34
+    virtual: true
+
+  Label
+    id: nombre
+    anchors.left: icono.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
+    ttf-font: geistmono
+    ttf-font-size: 11
+    color: #ebe5d8
+    text-auto-resize: true
+
+  Label
+    id: cuenta
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 6
+    ttf-font: geistmono
+    ttf-font-size: 11
+    text-auto-resize: true
+
+TextoCrafteo < Label
+  ttf-font: geistmono
+  ttf-font-size: 11
+  color: #b9b1a1
+  text-wrap: true
+  text-vertical-auto-resize: true
+
+MainWindow
+  id: crafteo
+  text: Crafteo
+  size: 640 440
+  @onEscape: modules.game_crafteo.cerrar()
+
+  Label
+    id: oficio
+    anchors.top: parent.top
+    anchors.left: parent.left
+    ttf-font: cinzel
+    ttf-font-size: 14
+    color: #c7a86b
+    text-auto-resize: true
+
+  Panel
+    id: barra
+    anchors.top: oficio.bottom
+    anchors.left: parent.left
+    margin-top: 4
+    size: 240 10
+    background-color: #13110e
+    border-width: 1
+    border-color: #4b4539
+
+    Panel
+      id: fill
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      margin: 1
+      width: 1
+      background-color: #c7a86b
+
+  Label
+    id: xpTexto
+    anchors.verticalCenter: barra.verticalCenter
+    anchors.left: barra.right
+    margin-left: 8
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #8a8170
+    text-auto-resize: true
+
+  TextList
+    id: lista
+    anchors.top: barra.bottom
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    margin-top: 10
+    width: 240
+    background-color: #13110e
+    border-width: 1
+    border-color: #4b4539
+    padding: 2
+    vertical-scrollbar: listaScroll
+
+  VerticalScrollBar
+    id: listaScroll
+    anchors.top: lista.top
+    anchors.bottom: lista.bottom
+    anchors.left: lista.right
+    step: 40
+    pixels-scroll: true
+
+  Panel
+    id: detalle
+    anchors.top: lista.top
+    anchors.left: listaScroll.right
+    anchors.right: parent.right
+    anchors.bottom: botones.top
+    margin-left: 14
+    margin-bottom: 8
+
+    Panel
+      id: marco
+      anchors.top: parent.top
+      anchors.left: parent.left
+      size: 72 72
+      background-color: #13110e
+      border-width: 1
+      border-color: #4b4539
+
+      Item
+        id: resultado
+        anchors.centerIn: parent
+        size: 34 34
+        virtual: true
+
+    Label
+      id: nombre
+      anchors.top: parent.top
+      anchors.left: marco.right
+      anchors.right: parent.right
+      margin-left: 12
+      height: 24
+      ttf-font: cinzel
+      ttf-font-size: 16
+      color: #c7a86b
+
+    TextoCrafteo
+      id: requisito
+      anchors.top: nombre.bottom
+      anchors.left: nombre.left
+      anchors.right: parent.right
+      margin-top: 4
+
+    TextoCrafteo
+      id: calidad
+      anchors.top: requisito.bottom
+      anchors.left: nombre.left
+      anchors.right: parent.right
+      margin-top: 4
+      color: #93ae97
+
+    Label
+      id: tituloIngredientes
+      anchors.top: marco.bottom
+      anchors.left: parent.left
+      margin-top: 14
+      text: Materiales
+      ttf-font: cinzel
+      ttf-font-size: 12
+      color: #c7a86b
+      text-auto-resize: true
+
+    Panel
+      id: ingredientes
+      anchors.top: tituloIngredientes.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-top: 6
+      layout:
+        type: verticalBox
+
+  Panel
+    id: botones
+    anchors.left: detalle.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 24
+    layout:
+      type: horizontalBox
+      spacing: 6
+
+    Button
+      id: uno
+      text: Fabricar
+      width: 96
+      @onClick: modules.game_crafteo.fabricar(1)
+    Button
+      id: cinco
+      text: Fabricar x5
+      width: 96
+      @onClick: modules.game_crafteo.fabricar(5)
+    Button
+      id: cerrarBoton
+      text: Cerrar
+      width: 80
+      @onClick: modules.game_crafteo.cerrar()
