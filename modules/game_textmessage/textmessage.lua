@@ -244,6 +244,8 @@ local TRADUCCIONES = {
     { "^Target lost%.$", "Objetivo perdido." },
     { "^You are exhausted%.$", "Estás agotado." },
     { "^Sorry, not possible%.$", "No es posible." },
+    { "^Paid (%d+) gold from inventory%.$", "Pagas %1 de oro." },
+    { "^Paid (.-) from inventory and (.-) gold from bank account%..*$", "Pagas %1 de oro de la mochila y %2 del banco." },
     { "^You do not have enough mana%.$", "No tienes suficiente maná." },
     { "^There is not enough room%.$", "No hay espacio suficiente." },
     { "^You are dead%.$", "Has muerto." },

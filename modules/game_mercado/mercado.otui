@@ -1,0 +1,262 @@
+// OT-MMO: mercado de Refugio. La abre el servidor al usar el tablón de ventas de la plaza.
+FilaOferta < UIWidget
+  height: 40
+  background-color: alpha
+  focusable: true
+  padding: 3 6
+  $focus:
+    background-color: #302c24
+  $hover !focus:
+    background-color: #1a1813
+
+  UIItem
+    id: icono
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    size: 32 32
+    virtual: true
+
+  Button
+    id: accion
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 70
+
+  Label
+    id: precio
+    anchors.right: accion.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+    ttf-font: geistmono
+    ttf-font-size: 12
+    color: #c7a86b
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: nombre
+    anchors.top: parent.top
+    anchors.left: icono.right
+    anchors.right: precio.left
+    margin-left: 8
+    margin-top: 3
+    ttf-font: cinzel
+    ttf-font-size: 12
+    color: #ebe5d8
+    phantom: true
+
+  Label
+    id: info
+    anchors.bottom: parent.bottom
+    anchors.left: nombre.left
+    margin-bottom: 3
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #8a8170
+    text-auto-resize: true
+    phantom: true
+
+FilaMochila < UIWidget
+  height: 36
+  background-color: alpha
+  focusable: true
+  padding: 2 4
+  $focus:
+    background-color: #302c24
+  $hover !focus:
+    background-color: #1a1813
+
+  UIItem
+    id: icono
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    size: 32 32
+    virtual: true
+    phantom: true
+
+  Label
+    id: nombre
+    anchors.left: icono.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    ttf-font: geistmono
+    ttf-font-size: 11
+    color: #ebe5d8
+    phantom: true
+
+EtiquetaMercado < Label
+  ttf-font: geistmono
+  ttf-font-size: 11
+  color: #b9b1a1
+  text-auto-resize: true
+
+MainWindow
+  id: mercado
+  text: Mercado de Refugio
+  size: 720 470
+  @onEscape: modules.game_mercado.cerrar()
+
+  Label
+    id: titulo
+    anchors.top: parent.top
+    anchors.left: parent.left
+    text: En venta
+    ttf-font: cinzel
+    ttf-font-size: 14
+    color: #c7a86b
+    text-auto-resize: true
+
+  TextEdit
+    id: buscar
+    anchors.verticalCenter: titulo.verticalCenter
+    anchors.left: titulo.right
+    margin-left: 14
+    width: 180
+    placeholder: Buscar...
+    placeholder-color: #6b6458
+    @onTextChange: modules.game_mercado.filtrar()
+
+  EtiquetaMercado
+    id: oro
+    anchors.verticalCenter: titulo.verticalCenter
+    anchors.right: lista.right
+    color: #c7a86b
+
+  TextList
+    id: lista
+    anchors.top: titulo.bottom
+    anchors.left: parent.left
+    anchors.bottom: cerrarBoton.top
+    margin-top: 10
+    margin-bottom: 8
+    width: 430
+    background-color: #13110e
+    border-width: 1
+    border-color: #4b4539
+    padding: 2
+    vertical-scrollbar: listaScroll
+
+  VerticalScrollBar
+    id: listaScroll
+    anchors.top: lista.top
+    anchors.bottom: lista.bottom
+    anchors.left: lista.right
+    step: 40
+    pixels-scroll: true
+
+  EtiquetaMercado
+    id: vacio
+    anchors.centerIn: lista
+    text: Nadie vende nada todavía.
+    color: #6b6458
+
+  Panel
+    id: vender
+    anchors.top: parent.top
+    anchors.left: listaScroll.right
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-left: 14
+
+    Label
+      id: tituloVender
+      anchors.top: parent.top
+      anchors.left: parent.left
+      text: Vender
+      ttf-font: cinzel
+      ttf-font-size: 14
+      color: #c7a86b
+      text-auto-resize: true
+
+    TextList
+      id: mochila
+      anchors.top: tituloVender.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-right: 14
+      height: 196
+      margin-top: 10
+      background-color: #13110e
+      border-width: 1
+      border-color: #4b4539
+      padding: 2
+      vertical-scrollbar: mochilaScroll
+
+    VerticalScrollBar
+      id: mochilaScroll
+      anchors.top: mochila.top
+      anchors.bottom: mochila.bottom
+      anchors.left: mochila.right
+      step: 36
+      pixels-scroll: true
+
+    EtiquetaMercado
+      id: etCantidad
+      anchors.top: mochila.bottom
+      anchors.left: parent.left
+      margin-top: 12
+      text: Cantidad
+
+    TextEdit
+      id: cantidad
+      anchors.top: etCantidad.bottom
+      anchors.left: parent.left
+      margin-top: 3
+      width: 70
+      @onTextChange: modules.game_mercado.calcular()
+
+    EtiquetaMercado
+      id: etPrecio
+      anchors.top: mochila.bottom
+      anchors.left: cantidad.right
+      margin-top: 12
+      margin-left: 12
+      text: Precio total
+
+    TextEdit
+      id: precio
+      anchors.top: etPrecio.bottom
+      anchors.left: etPrecio.left
+      anchors.right: parent.right
+      margin-top: 3
+      @onTextChange: modules.game_mercado.calcular()
+
+    EtiquetaMercado
+      id: recibes
+      anchors.top: precio.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8
+      text-auto-resize: false
+      text-wrap: true
+      height: 30
+
+    Button
+      id: publicar
+      anchors.top: recibes.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 4
+      text: Publicar
+      @onClick: modules.game_mercado.publicar()
+
+    EtiquetaMercado
+      id: reglas
+      anchors.top: publicar.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8
+      text-auto-resize: false
+      text-wrap: true
+      height: 66
+      color: #6b6458
+      text: El objeto queda en custodia. Comisión del 5 % al vender. Máximo 10 ofertas; caducan a las 48 h.
+
+  Button
+    id: cerrarBoton
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    text: Cerrar
+    width: 80
+    @onClick: modules.game_mercado.cerrar()
