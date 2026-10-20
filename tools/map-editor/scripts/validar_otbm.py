@@ -354,7 +354,8 @@ def muestra_lua(mapa, ruta: Path, n: int, objetos, incluir=()):
         suelos = [i for i in ids if objetos.get(i)]
         suelo = suelos[-1] if suelos else 0
         resto = [i for i in ids if not objetos.get(i)]
-        filas.append(f"\t\t{{ {p[0]}, {p[1]}, {p[2]}, {suelo}, {{ {', '.join(map(str, resto))} }} }},")
+        fl = mapa["casillas"][p][0]
+        filas.append(f"\t\t{{ {p[0]}, {p[1]}, {p[2]}, {suelo}, {{ {', '.join(map(str, resto))} }}, {fl} }},")
     filas.append("\t},")
     filas.append(f"\ttotal = {len(pos)},")
     filas.append(f"\tcasas = {len({v[1] for v in mapa['casillas'].values() if v[1] is not None})},")

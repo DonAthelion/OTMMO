@@ -23,7 +23,7 @@ local function cp(s)
 end
 
 local function limpio(s)
-	return cp(s):gsub("[|^~]", "")
+	return (cp(s):gsub("[|^~]", ""))
 end
 
 local function enviar(jugadores, texto)

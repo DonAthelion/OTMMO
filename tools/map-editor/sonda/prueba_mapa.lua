@@ -7,7 +7,7 @@ function arranque.onStartup()
 		logger.error("[PruebaMapa] no se pudo leer la muestra: {}", tostring(M))
 		return true
 	end
-	local bien, mal = 0, 0
+	local bien, mal, pvp = 0, 0, 0
 	for _, c in ipairs(M.casillas) do
 		local pos = Position(c[1], c[2], c[3])
 		local tile = Tile(pos)
@@ -18,6 +18,13 @@ function arranque.onStartup()
 			local suelo = tile:getGround()
 			local id = suelo and suelo:getId() or 0
 			if id ~= c[4] then fallo = string.format("suelo %d, se esperaba %d", id, c[4]) end
+			-- Banderas de zona (OTBM: 1 = PZ, 4 = sin PvP, 16 = PvP); Canary aplica solo una (PZ > sin PvP > PvP)
+			local f = c[6] or 0
+			local quiere = bit.band(f, 1) ~= 0 and TILESTATE_PROTECTIONZONE or bit.band(f, 4) ~= 0 and TILESTATE_NOPVPZONE or bit.band(f, 16) ~= 0 and TILESTATE_PVPZONE or nil
+			for _, est in ipairs({ TILESTATE_PROTECTIONZONE, TILESTATE_NOPVPZONE, TILESTATE_PVPZONE }) do
+				if not fallo and tile:hasFlag(est) ~= (est == quiere) then fallo = string.format("bandera de zona %d distinta (OTBM %d)", est, f) end
+			end
+			if not fallo and quiere == TILESTATE_PVPZONE then pvp = pvp + 1 end
 			for _, iid in ipairs(c[5]) do
 				if not fallo and not tile:getItemById(iid) then fallo = string.format("falta el objeto %d", iid) end
 			end
@@ -98,7 +105,7 @@ function arranque.onStartup()
 			logger.error("[PruebaMapa] cambio de piso ({},{},{}) «{}» sin destino transitable", x, y, z, dir)
 		end
 	end
-	logger.info("[PruebaMapa] cambios_de_piso={}/{}", escalerasOk, #(M.floorchange or {}))
+	logger.info("[PruebaMapa] cambios_de_piso={}/{} casillas_pvp_comprobadas={}", escalerasOk, #(M.floorchange or {}), pvp)
 	logger.info("[PruebaMapa] casas={} con_puerta={} camas={} aids={}", casas, conPuerta, camas, #(M.aids or {}))
 	logger.info("[PruebaMapa] RESUMEN casillas_ok={} fallos={} muestra={} total_mapa={}", bien, mal, #M.casillas, M.total)
 	return true
