@@ -785,7 +785,7 @@ function createThingMenu(menuPosition, lookThing, useThing, creatureThing)
                 g_game.requestOutfit()
             end)
 
-            if g_game.getFeature(GamePrey) then
+            if g_game.getFeature(GamePrey) and modules.game_prey then
                 menu:addOption(tr('Prey Dialog'), function()
                     modules.game_prey.show()
                 end)
@@ -2014,6 +2014,10 @@ function applyExtendedViewLayout(extendedView)
         end
     end
 
+    if extendedView and not g_platform.isMobile() then
+        layoutFloatingHud()
+    end
+
     addEvent(function()
         modules.game_console.setExtendedView(extendedView)
         modules.game_minimap.extendedView(extendedView)
@@ -2022,6 +2026,27 @@ function applyExtendedViewLayout(extendedView)
         modules.client_topmenu.extendedView(extendedView)
         modules.game_mainpanel.toggleExtendedViewButtons(extendedView)
     end)
+end
+
+-- OT-MMO: HUD flotante. El mundo ocupa la pantalla; la barra de habilidades va centrada abajo
+-- con el ancho de 10 botones y el chat flota abajo a la izquierda (se puede arrastrar).
+local HUD_BAR_WIDTH = 10 * 46 + 44 -- 10 botones de 46 px + flechas de la barra
+local HUD_CHAT_SIZE = { width = 400, height = 170 }
+function layoutFloatingHud()
+    bottomSplitter:hide() -- la división fija de la vista clásica no tiene sentido sobre el mapa
+    gameBottomActionPanel:breakAnchors()
+    gameBottomActionPanel:addAnchor(AnchorBottom, 'parent', AnchorBottom)
+    gameBottomActionPanel:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+    gameBottomActionPanel:setWidth(HUD_BAR_WIDTH)
+    gameBottomActionPanel:setMarginBottom(10)
+    gameBottomActionPanel:setMarginRight(0)
+
+    gameBottomPanel:breakAnchors()
+    gameBottomPanel:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+    gameBottomPanel:addAnchor(AnchorBottom, 'parent', AnchorBottom)
+    gameBottomPanel:setMarginLeft(10)
+    gameBottomPanel:setMarginBottom(10)
+    gameBottomPanel:setSize(HUD_CHAT_SIZE)
 end
 
 function toggleInternalFocus()

@@ -1062,8 +1062,9 @@ function StatsBar.loadSettings()
         placement = DEFAULT_PLACEMENT
     end
 
+    -- OT-MMO: sin barras de vida/maná arriba ni abajo; la vida y el maná van junto a la barra de habilidades.
     currentStats = {
-        dimension = dimension,
+        dimension = "hide",
         placement = placement
     }
 end

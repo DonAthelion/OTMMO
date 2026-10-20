@@ -171,8 +171,7 @@ optionsController = Controller:new()
 optionsController:setUI('mainoptionspanel', modules.game_interface.getMainRightPanel())
 
 function optionsController:onInit()
-    createButton_large('Store shop', tr('Store shop'), '/images/options/store_large', toggleStore,
-    false, 8)
+    -- OT-MMO: sin tienda (no se crea el botón «Store shop»).
 
     if not optionPanel then
         optionPanel = g_ui.loadUI('option_control_buttons', modules.client_options:getPanel())
@@ -181,6 +180,7 @@ function optionsController:onInit()
 end
 
 function toggleStore()
+    if not modules.game_store and not modules.game_shop then return end -- OT-MMO: sin tienda
     if  g_game.getFeature(GameIngameStore) then
         modules.game_store.toggle() -- cipsoft packets
     else

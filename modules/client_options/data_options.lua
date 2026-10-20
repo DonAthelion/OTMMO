@@ -537,7 +537,7 @@ return {
         end
     },
     showSpellGroupCooldowns           = {
-        value = true,
+        value = false, -- OT-MMO: la barra de habilidades ya muestra las recargas
         action = function(value, options, controller, panels, extraWidgets)
             modules.game_cooldown.setSpellGroupCooldownsVisible(value)
         end
