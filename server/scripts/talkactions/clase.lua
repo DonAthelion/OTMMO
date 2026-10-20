@@ -1,16 +1,25 @@
 -- !clase guardian | druida | hechicero
 -- Para personajes sin clase (vocación 0), p. ej. los creados antes de que existieran las clases.
 -- Los valores base deben coincidir con CLASES en server/cuentas/cuentas.py.
+-- arma/escudo: los del kit inicial de Tibia para esa vocación (send_first_items.lua), equipados en mano.
 local CLASES = {
-	guardian = { vocacion = 4, nombre = "Guardian", vida = 300, mana = 40 },
-	druida = { vocacion = 2, nombre = "Druida", vida = 200, mana = 160 },
-	hechicero = { vocacion = 1, nombre = "Hechicero", vida = 180, mana = 180 },
+	guardian = { vocacion = 4, nombre = "Guardian", vida = 300, mana = 40, arma = 7773, escudo = 3425 }, -- steel axe, dwarven shield
+	druida = { vocacion = 2, nombre = "Druida", vida = 200, mana = 160, arma = 3066 }, -- snakebite rod
+	hechicero = { vocacion = 1, nombre = "Hechicero", vida = 180, mana = 180, arma = 3074 }, -- wand of vortex
 }
 
 local elegirClase = TalkAction("!clase")
 
 function elegirClase.onSay(player, words, param)
 	if player:getVocation():getId() ~= 0 then
+		-- Ya tiene clase: solo le devolvemos el arma si no lleva ninguna (personajes de antes del kit).
+		for _, c in pairs(CLASES) do
+			if c.vocacion == player:getVocation():getId() and not player:getSlotItem(CONST_SLOT_LEFT) then
+				player:addItem(c.arma, 1, true, 1, CONST_SLOT_LEFT)
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Recibes el arma de tu clase.")
+				return true
+			end
+		end
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Ya tienes clase: " .. player:getVocation():getName() .. ".")
 		return true
 	end
@@ -26,6 +35,13 @@ function elegirClase.onSay(player, words, param)
 	player:addHealth(clase.vida)
 	player:setMaxMana(clase.mana)
 	player:addMana(clase.mana)
+	-- Sin arma no hay daño (la armadura bloquea el puño) y sin daño no hay amenaza.
+	if not player:getSlotItem(CONST_SLOT_LEFT) then
+		player:addItem(clase.arma, 1, true, 1, CONST_SLOT_LEFT)
+	end
+	if clase.escudo and not player:getSlotItem(CONST_SLOT_RIGHT) then
+		player:addItem(clase.escudo, 1, true, 1, CONST_SLOT_RIGHT)
+	end
 	player:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Ahora eres " .. clase.nombre .. ". Tus habilidades aparecen en la lista de hechizos.")
 	return true

@@ -53,10 +53,10 @@ base({
 	descripcion = "un esqueleto errante",
 	experiencia = 30,
 	outfit = { lookType = 33 },
-	vida = 90,
+	vida = 60, -- balance 20-oct: con 90 y golpes de 18, tres a la vez mataban a un Guardián nivel 8
 	cadaver = 5972,
 	velocidad = 75,
-	ataques = { { name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -18 } },
+	ataques = { { name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -10 } },
 })
 
 base({
@@ -70,8 +70,8 @@ base({
 	defensa = 12,
 	armadura = 12,
 	ataques = {
-		{ name = "melee", interval = 2000, chance = 100, minDamage = -5, maxDamage = -35 },
-		{ name = "combat", interval = 2000, chance = 15, type = COMBAT_LIFEDRAIN, minDamage = -10, maxDamage = -20, range = 1, target = true },
+		{ name = "melee", interval = 2000, chance = 100, minDamage = -3, maxDamage = -22 },
+		{ name = "combat", interval = 2000, chance = 15, type = COMBAT_LIFEDRAIN, minDamage = -5, maxDamage = -12, range = 1, target = true },
 	},
 })
 

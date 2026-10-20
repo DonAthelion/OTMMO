@@ -42,6 +42,8 @@ services:
       - ../server/world:/canary/data-canary/world/otmmo:ro
       # Clases (Fase 1): vocaciones propias, hechizos propios y SIN los hechizos de Tibia (carpeta vacía encima).
       - ../server/xml/vocations.xml:/canary/data/XML/vocations.xml:ro
+      # Armas con los nombres de clase nuevos (scripts/generar-items.py).
+      - ../server/xml/items.xml:/canary/data/items/items.xml:ro
       - ../server/vacio:/canary/data/scripts/spells:ro
       - ../server/scripts:/canary/data-canary/scripts/otmmo:ro
     depends_on:
