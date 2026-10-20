@@ -2048,6 +2048,19 @@ function layoutFloatingHud()
     gameBottomPanel:setMarginBottom(10)
     gameBottomPanel:setSize(HUD_CHAT_SIZE)
     startChatFade()
+    scheduleEvent(hideDevButtons, 500) -- algunos módulos crean su botón al entrar al juego
+end
+
+-- OT-MMO: botones de desarrollo o duplicados que un jugador no necesita. Siguen sus atajos
+-- (Ctrl+T terminal, Ctrl+Alt+U editor OTUI).
+local HIDDEN_TOP_BUTTONS = { 'terminalButton', 'debugInfoButton', 'otuiEditorButton', 'healthMana', 'controButtons' }
+function hideDevButtons()
+    for _, id in ipairs(HIDDEN_TOP_BUTTONS) do
+        local button = rootWidget:recursiveGetChildById(id)
+        if button then
+            button:hide()
+        end
+    end
 end
 
 -- OT-MMO: el chat se desvanece cuando no se usa (como en WoW). Se enciende con el ratÃ³n encima,

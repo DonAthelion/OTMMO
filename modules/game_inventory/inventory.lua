@@ -333,8 +333,9 @@ function inventoryController:onGameStart()
         {inventoryController.ui.onPanel.redFistBox}
     }
     
-    local showBlessings = g_game.getClientVersion() >= 1000
-    local showPVPMode = g_game.getFeature(GamePVPMode)
+    -- OT-MMO: sin bendiciones (módulo retirado) ni modos de PvP (no hay PvP en la fase 1)
+    local showBlessings = false
+    local showPVPMode = false
     
     for i, elementGroup in ipairs(elements) do
         local show = (i == 1 and showBlessings) or (i > 1 and showPVPMode)
