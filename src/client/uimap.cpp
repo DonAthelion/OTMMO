@@ -353,6 +353,22 @@ void UIMap::updateVisibleDimension()
     if (dimensionWidth % 2 == 0)
         dimensionWidth += 1;
 
+    // OT-MMO: nunca mostrar más casillas de las que manda el servidor (aware range). En pantallas anchas
+    // el ancho pedido se pasaba y los costados quedaban vacíos (azules); se acerca la vista para que quepa,
+    // aunque el jugador haya guardado la opción «limitar dimensión visible» apagada.
+    const auto& aware = g_map.getAwareRange();
+    const int maxW = std::max(3, aware.left * 2 - 1);
+    const int maxH = std::max(3, aware.top * 2 - 1);
+    if (dimensionWidth > maxW) {
+        dimensionWidth = maxW;
+        dimensionHeight = static_cast<int>(maxW / std::max(0.1f, ratio) + 0.5f);
+        if (dimensionHeight % 2 == 0)
+            dimensionHeight += 1;
+    }
+    if (dimensionHeight > maxH) {
+        dimensionHeight = maxH;
+    }
+
     m_mapView->setVisibleDimension(Size(dimensionWidth, dimensionHeight));
 
     if (m_keepAspectRatio)
