@@ -19,6 +19,9 @@ NOMBRES = {"Sorcerer": "Hechicero", "Druid": "Druida", "Knight": "Guardian"}  # 
 KIT_NIVEL_1 = {"3074", "3066"}  # wand of vortex, snakebite rod
 
 
+ESTACIONES = [3458, 27665, 2319]  # yunque, mesa de alquimia, banco de carpintero
+
+
 def renombrar(m):
     valor = m.group(2)
     for viejo, nuevo in NOMBRES.items():
@@ -39,8 +42,16 @@ def main():
     for item_id in KIT_NIVEL_1:
         xml, n = re.subn(rf'<item id="{item_id}".*?</item>', nivel_1, xml, count=1, flags=re.S)
         n_kit += n
+    # Estaciones de crafteo (server/scripts/crafteo/crafteo.lua): sin «Rotar» ni «Envolver» de mueble.
+    def fija(m):
+        return re.sub(r'\s*<attribute key="(wrapableto|rotateto)" value="\d+"/>', "", m.group(0))
+
+    n_est = 0
+    for item_id in ESTACIONES:
+        xml, n = re.subn(rf'<item id="{item_id}".*?</item>', fija, xml, count=1, flags=re.S)
+        n_est += n
     DESTINO.write_text(xml, encoding="utf-8")
-    print(f"{DESTINO}: {n_voc} restricciones de vocación revisadas, {n_kit} armas del kit a nivel 1")
+    print(f"{DESTINO}: {n_voc} restricciones de vocación revisadas, {n_kit} armas del kit a nivel 1, {n_est} estaciones fijas")
 
 
 if __name__ == "__main__":

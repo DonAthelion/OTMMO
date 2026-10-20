@@ -52633,8 +52633,6 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 	</item>
 	<item id="27665" article="an" name="alchemistic table">
 		<attribute key="primarytype" value="furniture"/>
-		<attribute key="wrapableto" value="23398"/>
-		<attribute key="rotateto" value="27666"/>
 	</item>
 	<item id="27666" article="an" name="alchemistic table">
 		<attribute key="primarytype" value="furniture"/>
