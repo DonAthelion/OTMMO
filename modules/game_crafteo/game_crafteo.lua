@@ -5,7 +5,7 @@
 local OPCODE = 103
 -- Nombres en español de los materiales (los de Tibia vienen en inglés).
 local NOMBRES = { [5880] = 'Mineral de hierro', [5901] = 'Madera', [3736] = 'Hierba estrella', [3115] = 'Hueso',
-                  [3110] = 'Lingote de hierro', [5941] = 'Mango' }
+                  [3110] = 'Lingote de hierro', [5941] = 'Mango', [5878] = 'Cuero', [3577] = 'Carne' }
 
 crafteoController = Controller:new()
 
