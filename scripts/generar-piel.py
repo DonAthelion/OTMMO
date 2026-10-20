@@ -224,6 +224,15 @@ def main():
         guardar(recolorear(original(f"{UI}/{archivo}")), f"{UI}/{archivo}")
         teñidas += 1
 
+    # Iconos del menú superior, botones del panel e inventario: el gris y la piedra pasan a hierro
+    for carpeta in ("data/images/topbuttons", "data/images/options", "data/images/inventory"):
+        nombres = subprocess.run(["git", "-C", str(CLIENTE), "ls-tree", "--name-only", f"{UPSTREAM}:{carpeta}/"],
+                                 capture_output=True, check=True, text=True).stdout.split()
+        for archivo in nombres:
+            if archivo.endswith(".png"):
+                guardar(recolorear(original(f"{carpeta}/{archivo}")), f"{carpeta}/{archivo}")
+                teñidas += 1
+
     ttf = CLIENTE / "data/fonts/ttf"
     for origen, destino in [("Cinzel.ttf", "cinzel.ttf"), ("GeistMono.ttf", "geistmono.ttf"),
                             ("OFL-Cinzel.txt", "OFL-Cinzel.txt"), ("OFL-GeistMono.txt", "OFL-GeistMono.txt")]:
