@@ -7,7 +7,7 @@ Particle
   velocity: 200
   min-velocity-angle: 210
   max-velocity-angle: 235
-  colors: #4080FF80 #2060FF40  
+  colors: #e0782080 #a0401840
   colors-stops: 0 1  
   size: 20 20
   texture: /particles/particle2

@@ -26,7 +26,7 @@ EnterGameWindow
   &authenticatorHeight: 44
   &stayLoggedBoxEnabled: false
   &stayLoggedBoxHeight: 24
-  size: 280 285
+  size: 280 237
   @onEnter: EnterGame.doLogin()
 
   Label
@@ -120,6 +120,7 @@ EnterGameWindow
       margin-top: 8
 
   HorizontalSeparator
+    id: sepCuenta
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
@@ -190,12 +191,12 @@ EnterGameWindow
   QtCheckBox
     id: autoLoginBox
     enabled: false
+    visible: false
+    height: 0
     !text: tr('Auto login')
-    !tooltip: tr('Open charlist automatically when starting client')
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
-    margin-top: 10
 
   QtCheckBox
     id: httpLoginBox
@@ -210,8 +211,7 @@ EnterGameWindow
   HorizontalSeparator
     anchors.left: parent.left
     anchors.right: parent.right
-    anchors.top: prev.bottom
-    margin-top: 6
+    anchors.top: sepCuenta.top
 
   QtButton
     !text: tr('Login')

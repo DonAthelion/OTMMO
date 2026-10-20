@@ -11,6 +11,7 @@ locale = {
     -- OT-MMO: textos cortos del chat flotante
     ["Local Chat"] = "Local",
     ["Chat Off"] = "Chat no",
+    ["Select Character"] = "Elige tu personaje",
     ["Chat On"] = "Chat sí",
     ["Type here to chat"] = "Escribe aquí para hablar",
     ["%d of experience per hour"] = "%d de experiencia por hora",
@@ -115,7 +116,7 @@ locale = {
     ["Channel appended to %s"] = "Canal añadido a %s",
     ["Channels"] = "Canales",
     ["Character"] = "Personaje",
-    ["Character List"] = "Lista de caracteres",
+    ["Character List"] = "Personajes",
     ["Classic control"] = "Controles clásicos",
     ["Clear Messages"] = "Limpiar mensajes",
     ["Clear current message window"] = "Limpiar ventana de mensajes actual",

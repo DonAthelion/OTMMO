@@ -931,6 +931,11 @@ function EnterGame.setUniqueServer(host, port, protocol, windowWidth, windowHeig
     serverListButton:setHeight(0)
     serverListButton:setWidth(0)
 
+    -- OT-MMO: sin servidor que elegir, los márgenes de esos campos ocultos dejaban un hueco
+    for _, id in ipairs({ 'serverLabel', 'serverHostTextEdit', 'clientLabel', 'clientComboBox', 'portLabel', 'httpLoginBox' }) do
+        enterGame:getChildById(id):setMarginTop(0)
+    end
+
     local rememberEmailBox = enterGame:getChildById('rememberEmailBox')
     rememberEmailBox:setMarginTop(5)
 
@@ -939,7 +944,7 @@ function EnterGame.setUniqueServer(host, port, protocol, windowWidth, windowHeig
     end
     enterGame:setWidth(windowWidth)
     if not windowHeight then
-        windowHeight = 229
+        windowHeight = 181
     end
 
     enterGame:setHeight(windowHeight)

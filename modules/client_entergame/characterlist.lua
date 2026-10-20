@@ -51,7 +51,7 @@ local PINNED_CHARACTERS_SETTING = 'characterlist-pinned-characters'
     true  -> panel is displayed
     false -> panel is hidden
 ]]
-local SHOW_PREMIUM_WIDGETS = true
+local SHOW_PREMIUM_WIDGETS = false -- OT-MMO: sin pagos
 
 -- autoReconnect Button
 local autoReconnectButton
@@ -777,8 +777,8 @@ function CharacterList.rebuildCharactersList()
 
     local showAppearance = shouldShowAppearance()
     local showOutfits = showAppearance and getShowOutfits()
-    local oddRowColor = showAppearance and '#484848' or '#565656'
-    local evenRowColor = showAppearance and '#414141' or '#4f4f4f'
+    local oddRowColor = showAppearance and '#1a1813' or '#565656'
+    local evenRowColor = showAppearance and '#13110e' or '#4f4f4f'
     local focused = characterList:getFocusedChild()
     local focusName = focused and focused.characterName or g_settings.get('last-used-character')
     local focusWorld = focused and focused.worldName or g_settings.get('last-used-world')

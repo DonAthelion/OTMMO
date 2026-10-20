@@ -10,9 +10,9 @@ CharacterWidget < UIWidget
       end
       if self.rowColor then
         if focused then
-          self:setBackgroundColor("#696767")
+          self:setBackgroundColor("#302c24")
           self:setBorderWidth(1)
-          self:setBorderColor("#696767")
+          self:setBorderColor("#c7a86b80")
         else
           self:setBackgroundColor(self.rowColor)
           self:setBorderWidth(0)
@@ -193,7 +193,7 @@ MainWindow
     g_keyboard.bindKeyPress('Down', function() self:getChildById('characters'):focusNextChild(KeyboardFocusReason) end, self)
     if g_game.getFeature(GamePreviewState) then
       if g_game.getFeature(GameEnterGameShowAppearance) then
-        self:setSize({width = 745, height = 430})
+        self:setSize({width = 745, height = 270})
         self:setText(tr('Select Character'))
         self:setColor("#c0c0c0")
       else
@@ -206,7 +206,7 @@ MainWindow
 
   TextList
     id: characters
-    background-color: #404040
+    background-color: #13110e
     border-width-top: 1
     border-color-top: black
     border-width-left: 1
@@ -227,7 +227,7 @@ MainWindow
     auto-focus: first
     @onSetup: |
       if g_game.getFeature(GameEnterGameShowAppearance) then
-        self:setBackgroundColor("#404040")
+        self:setBackgroundColor("#13110e")
         self:setPaddingTop(20)
       else
         self:setBackgroundColor("#565656")
@@ -244,7 +244,7 @@ MainWindow
     border-color-left: #1B1B1A
     border-color-right: #6b6b6b
     border-color-bottom: #6b6b6b
-    background-color: #363636
+    background-color: #1a1813
     @onSetup: |
       if not(g_game.getFeature(GameEnterGameShowAppearance)) then
         self:hide()
@@ -430,6 +430,8 @@ MainWindow
 
   Label
     id: accountStatusCaption
+    visible: false
+    height: 0
     !text: tr('Account Status') .. ':'
     anchors.left: parent.left
     anchors.right: parent.right
@@ -443,6 +445,8 @@ MainWindow
 
   Label
     id: accountStatusIcon
+    visible: false
+    height: 0
     size: 22 20
     anchors.left: parent.left
     anchors.bottom: next.bottom
@@ -455,6 +459,8 @@ MainWindow
 
   Label
     id: accountStatusLabel
+    visible: false
+    height: 0
     !text: tr('Free Account')
     anchors.left: parent.left
     text-auto-resize: true
@@ -475,6 +481,8 @@ MainWindow
 
   Button
     id: premiumButton
+    visible: false
+    height: 0
     !text: tr('Get Premium')
     anchors.right: parent.right
     text-auto-resize: true
@@ -508,12 +516,9 @@ MainWindow
     anchors.bottom: buttonHidden.top
 
     @onSetup: |
-      if not(g_game.getFeature(GameEnterGameShowAppearance)) then
-        self:setHeight(0)
-        self:setMarginBottom(0)
-        self:hide()
-      end
-
+      self:setHeight(0)
+      self:setMarginBottom(0)
+      self:hide()
 
     Label
       id: premiumBenefitsTitle
@@ -643,14 +648,9 @@ MainWindow
     border-width-right: 1
     border-color-right: #747474
     @onSetup: |
-      if not(g_game.getFeature(GameEnterGameShowAppearance)) then
-        self:setHeight(0)
-        self:setMarginBottom(0)
-        self:hide()
-      else
-        self:setHeight(22)
-        self:setMarginBottom(6)
-      end
+      self:setHeight(0)
+      self:setMarginBottom(0)
+      self:hide()
     CheckBox
       id: checkBoxHidden
       anchors.left: parent.left
@@ -679,12 +679,8 @@ MainWindow
     border-color-right: #747474
     padding: 1 1 1 1
     @onSetup: |
-      if not(g_game.getFeature(GameEnterGameShowAppearance)) then
-        self:setHeight(0)
-        self:hide()
-      else
-        self:setHeight(22)
-      end
+      self:setHeight(0)
+      self:hide()
     CheckBox
       id: checkBoxOutfit
       anchors.left: parent.left
@@ -697,6 +693,7 @@ MainWindow
 
   Button
     id: autoReconnect
+    visible: false
     anchors.left: parent.left
     anchors.bottom: parent.bottom
     @onSetup: |

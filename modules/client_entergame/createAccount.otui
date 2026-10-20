@@ -53,7 +53,7 @@ PanelCreateYourAccount < Panel
 
 MainWindow
   id: mainWindow
-  size: 513 390
+  size: 513 318
   text: "Comienza tu viaje"
   @onEscape: destroyCreateAccount()
 
@@ -63,7 +63,8 @@ MainWindow
     anchors.left: parent.left
     margin-left: 39
     anchors.top: parent.top
-    height: 40
+    height: 0
+    visible: false
     layout:
       type: horizontalBox
     UIWidget
@@ -208,6 +209,7 @@ MainWindow
 
         Button
           text: "Sugerir"
+          visible: false
           font: cipsoftFont
           @onClick: onClickSuggestName()
       Panel
@@ -261,7 +263,7 @@ MainWindow
         CheckBoxCircle
           id: Guardian
           text-horizontal-auto-resize: true
-          text: Guardian
+          text: Guardián
           margin-bottom: -5
           text-offset: 20 -3
         CheckBoxCircle
@@ -322,21 +324,17 @@ MainWindow
       anchors.left: parent.left
       font: cipsoftFont
       @onClick: toggleCreateAccount(true)
-    UIButton
+    Button
       id: buttonStartPlaying
       text: "Comenzar"
-      size: 120 33
-      margin-top: 10
+      size: 115 22
+      margin-top: 15
       margin-right: 5
       anchors.top: separatorOne.bottom
       anchors.right: parent.right
       font: cipsoftFont
-      image-source: /images/ui/createaccount/button_startplaying
       enabled:false
       @onClick: onClickStartPlaying()
-      $pressed:
-        image-source: /images/ui/createaccount/button_startplaying_down
-        text-offset: 1 1
 
       $disabled:
         color: #dfdfdf88
