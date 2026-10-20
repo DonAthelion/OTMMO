@@ -46,6 +46,9 @@ MADERA = 408           # «wooden floor»
 PUENTE = (1033, 999, 1039, 1001)
 CAMPAMENTO = (1040, 995, 1048, 1005)   # zona protegida: aquí se asegura la bolsa de expedición
 REGION = (1049, 960, 1130, 1040)
+# Sala de prueba del Boss Warning System (server/scripts/combate/sala_prueba.lua, CFG.SALA): aislada, fuera
+# de la isla y de las Tierras Grises; solo se llega con !sala. Las columnas las pone el script al arrancar.
+SALA_PRUEBA = (1200, 1000, 1214, 1010)
 
 # ponytail: las salas no tienen paredes; el vacío negro hace de muro (no se puede pisar). Las paredes y
 # la decoración fina se pintan luego con el editor de mapas.
@@ -111,6 +114,7 @@ def todas_las_casillas():
     vistas = set()
     for x, y, z, suelo, flags in (
         list(rect(CAMPAMENTO, PIEDRA, TILEFLAG_PROTECTIONZONE)) + list(rect(PUENTE, MADERA)) + list(rect(REGION, TIERRA))
+        + list(rect(SALA_PRUEBA, PIEDRA))
     ):
         vistas.add((x, y, z))
         yield x, y, z, suelo, flags
