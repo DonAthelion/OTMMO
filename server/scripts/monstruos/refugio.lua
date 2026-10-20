@@ -53,10 +53,14 @@ base({
 	descripcion = "un esqueleto errante",
 	experiencia = 30,
 	outfit = { lookType = 33 },
-	vida = 60, -- balance 20-oct: con 90 y golpes de 18, tres a la vez mataban a un Guardián nivel 8
+	-- balance 20-oct (2): con armadura 10 el Guardián nivel 7 (hacha, habilidad 10) le quitaba ~2 de vida
+	-- por segundo y tardaba medio minuto en matarlo. Armadura y defensa casi nulas: el golpe entra entero.
+	vida = 50,
 	cadaver = 5972,
 	velocidad = 75,
-	ataques = { { name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -10 } },
+	defensa = 2,
+	armadura = 2,
+	ataques = { { name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -8 } },
 })
 
 base({
@@ -64,13 +68,13 @@ base({
 	descripcion = "un necrofago",
 	experiencia = 60,
 	outfit = { lookType = 18 },
-	vida = 180,
+	vida = 150,
 	cadaver = 5976,
 	velocidad = 85,
-	defensa = 12,
-	armadura = 12,
+	defensa = 5,
+	armadura = 5,
 	ataques = {
-		{ name = "melee", interval = 2000, chance = 100, minDamage = -3, maxDamage = -22 },
+		{ name = "melee", interval = 2000, chance = 100, minDamage = -3, maxDamage = -18 },
 		{ name = "combat", interval = 2000, chance = 15, type = COMBAT_LIFEDRAIN, minDamage = -5, maxDamage = -12, range = 1, target = true },
 	},
 })
