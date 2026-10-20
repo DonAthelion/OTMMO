@@ -87,6 +87,7 @@ XpBoostButton < UIWidget
 MiniWindow
   id: skillWindow
   height: 150
+  visible: false
   @onOpen: modules.game_skills.onMiniWindowOpen()
   @onClose: modules.game_skills.onMiniWindowClose()
   &save: true
@@ -144,9 +145,10 @@ MiniWindow
 
     XpBoostButton
       id: xpBoos
+      visible: false
+      height: 0
 
     SkillButton
-      margin-top: -12
       id: health
       height: 15
       SkillNameLabel

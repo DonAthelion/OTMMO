@@ -768,7 +768,6 @@ function update()
     local xpBoostButton = skillsWindow:recursiveGetChildById('xpBoostButton')
     local xpGainRate = skillsWindow:recursiveGetChildById('xpGainRate')
     if g_game.getFeature(GameExperienceBonus) then
-        xpBoostButton:show()
         xpGainRate:show()
     else
         xpBoostButton:setVisible(false)

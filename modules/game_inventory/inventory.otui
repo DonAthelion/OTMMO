@@ -143,6 +143,7 @@ PhantomMiniWindow
 
     UICheckBox
       id: pvp
+      visible: false
       image-source: /images/game/combatmodes/onPanel
       size: 44 21
       image-clip: 0 0 44 21
@@ -334,6 +335,7 @@ PhantomMiniWindow
 
     UIWidget
       id: soulPanel
+      visible: false
       image-source: /images/inventory/containerslot
       image-border: 3
       phantom: false
@@ -546,6 +548,7 @@ PhantomMiniWindow
         image-clip: 20 20 20 20
     SafeFightBox
       id: pvp
+      visible: false
       anchors.left: followPosture.right
       anchors.top: standPosture.top
       margin-left: 1

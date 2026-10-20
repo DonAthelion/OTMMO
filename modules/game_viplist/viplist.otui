@@ -42,6 +42,7 @@ VipGroupList < UIWidget
 MiniWindow
   id: vipWindow
   height: 150
+  visible: false
   @onOpen: modules.game_viplist.onMiniWindowOpen()
   @onClose: modules.game_viplist.onMiniWindowClose()
   &save: true
