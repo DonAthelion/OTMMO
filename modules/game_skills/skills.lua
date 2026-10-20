@@ -777,6 +777,7 @@ end
 
 function skillController:onGameStart()
     skillsWindow:setupOnStart()
+    skillsWindow:close(true) -- OT-MMO: empieza cerrada siempre (antes reaparecía al morir y volver)
     refresh()
 
     local newWindowButton = skillsWindow:recursiveGetChildById('newWindowButton')

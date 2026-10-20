@@ -174,6 +174,16 @@ function grupoController:onInit()
     end
 end
 
+-- Al entrar se pide la lista: lo que el servidor manda en el primer instante del login puede perderse.
+function grupoController:onGameStart()
+    scheduleEvent(function()
+        local protocol = g_game.getProtocolGame()
+        if protocol then
+            protocol:sendExtendedOpcode(OPCODE, 'P')
+        end
+    end, 1000)
+end
+
 function grupoController:onTerminate()
     ProtocolGame.unregisterExtendedOpcode(OPCODE)
 end

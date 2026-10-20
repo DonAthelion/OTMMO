@@ -112,6 +112,7 @@ function controllerVip:onGameStart()
         vipInfo = {}
     end
     vipWindow:setupOnStart() -- load character window configuration
+    vipWindow:close(true) -- OT-MMO: empieza cerrada siempre (antes reaparecía al morir y volver)
     refresh()
     vipButton:setOn(vipButton:isOn())
 end

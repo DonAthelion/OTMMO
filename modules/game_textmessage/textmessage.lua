@@ -271,6 +271,9 @@ local TRADUCCIONES = {
     { "^You see yourself%.(.*)$", "Te ves a ti mismo.%1" },
     { "^This object is too heavy for you to carry%.$", "Pesa demasiado para que lo cargues." },
     { "^You cannot carry more%..*$", "No puedes cargar más." },
+    { "^A player with this name is not online%.$", "Ese jugador no está conectado." },
+    { "^This action is not permitted in a protection zone%.$", "No se puede hacer en una zona protegida." },
+    { "^You may not attack this person%.$", "No puedes atacar a esa persona." },
     { "^You see (.*)$", "Ves %1" },
 }
 
