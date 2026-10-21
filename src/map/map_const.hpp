@@ -13,6 +13,9 @@ static constexpr int32_t MAP_MAX_CLIENT_VIEW_PORT_X = 15; // OT-MMO: vista más 
 static constexpr int32_t MAP_MAX_CLIENT_VIEW_PORT_Y = 9; // OT-MMO: era 6
 static constexpr int32_t MAP_MAX_VIEW_PORT_X = MAP_MAX_CLIENT_VIEW_PORT_X + 3; // min value: maxClientViewportX + 1
 static constexpr int32_t MAP_MAX_VIEW_PORT_Y = MAP_MAX_CLIENT_VIEW_PORT_Y + 5; // min value: maxClientViewportY + 1
+// OT-MMO: los monstruos siguen viendo como en Tibia (8+3 y 6+5); si usaran la vista ampliada, se lanzan desde 18 casillas.
+static constexpr int32_t MAP_MONSTER_VIEW_PORT_X = 11;
+static constexpr int32_t MAP_MONSTER_VIEW_PORT_Y = 11;
 
 static constexpr int8_t MAP_MAX_LAYERS = 16;
 static constexpr int8_t MAP_INIT_SURFACE_LAYER = 7; // (MAP_MAX_LAYERS / 2) -1

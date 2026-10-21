@@ -158,6 +158,7 @@ public:
 	bool isHostile() const;
 	bool isFamiliar() const;
 	bool canSeeInvisibility() const override;
+	bool canSee(const Position &pos) override; // OT-MMO: alcance de Tibia, no el de la vista ampliada
 	uint32_t getManaCost() const;
 	RespawnType getRespawnType() const;
 	void setSpawnMonster(const std::shared_ptr<SpawnMonster> &newSpawnMonster);

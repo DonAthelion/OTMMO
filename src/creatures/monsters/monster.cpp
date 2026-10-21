@@ -300,6 +300,10 @@ bool Monster::isFamiliar() const {
 	return m_monsterType->info.isFamiliar;
 }
 
+bool Monster::canSee(const Position &pos) {
+	return Creature::canSee(getPosition(), pos, MAP_MONSTER_VIEW_PORT_X, MAP_MONSTER_VIEW_PORT_Y);
+}
+
 bool Monster::canSeeInvisibility() const {
 	return isImmune(CONDITION_INVISIBLE);
 }
