@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+/* OT-MMO · panel: oscuro tipo Eldervale: carbón (no negro puro) + un solo acento dorado #c7a86b.
+   Verde/rojo/ámbar son SEMÁNTICOS (estado), no marca. */
+:root {
+  /* Neutros teñidos hacia el tono del oro (h≈82), nunca negro ni blanco puros. */
+  --bg-shell: oklch(0.165 0.006 82);
+  --bg-sidebar: oklch(0.145 0.006 82);
+  --bg-surface: oklch(0.2 0.007 82);
+  --bg-surface-2: oklch(0.235 0.008 82);
+  --bg-inset: oklch(0.185 0.007 82);
+  --fg-strong: oklch(0.96 0.006 85);
+  --fg: oklch(0.86 0.008 85);
+  --fg-muted: oklch(0.7 0.01 85);
+  --fg-faint: oklch(0.58 0.01 85);
+  --border: oklch(0.96 0.01 85 / 0.08);
+  --border-strong: oklch(0.96 0.01 85 / 0.15);
+  --accent: #c7a86b;
+  --accent-soft: oklch(0.74 0.08 82 / 0.13);
+  --accent-fg: oklch(0.86 0.07 85);
+  --warn: oklch(0.74 0.13 60);
+  --danger: oklch(0.66 0.16 15);
+  --success: oklch(0.72 0.12 150);
+  --shadow-card: 0 18px 40px -28px oklch(0.05 0.01 82 / 0.9), 0 1px 0 oklch(0.96 0.01 85 / 0.04) inset;
+  --radius-card: 18px;
+  --radius-control: 10px;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-shell: var(--bg-shell);
+  --color-surface: var(--bg-surface);
+  --color-surface-2: var(--bg-surface-2);
+  --color-inset: var(--bg-inset);
+  --color-fg-strong: var(--fg-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-faint: var(--fg-faint);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-warn: var(--warn);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+}
+
+html,
+body {
+  background: var(--bg-shell);
+  color: var(--fg);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: oklch(0.74 0.08 82 / 0.3);
+  color: var(--fg-strong);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@layer components {
+  .tarjeta {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 1.25rem;
+    min-width: 0;
+  }
+  .ceja {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+  }
+  .mono {
+    font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .num {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Sección sin caja: título + regla superior. Las cajas (.tarjeta) quedan para paneles de acción. */
+  .seccion {
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+    min-width: 0;
+  }
+  .seccion-titulo {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--fg-strong);
+  }
+  .esqueleto {
+    background: linear-gradient(90deg, var(--bg-surface) 0%, var(--bg-surface-2) 50%, var(--bg-surface) 100%);
+    background-size: 200% 100%;
+    animation: brillo 1.4s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+    border-radius: 8px;
+  }
+  @keyframes brillo {
+    from { background-position: 100% 0; }
+    to { background-position: -100% 0; }
+  }
+  .campo {
+    background: var(--bg-inset);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-control);
+    padding: 0.55rem 0.8rem;
+    color: var(--fg-strong);
+    outline: none;
+    width: 100%;
+  }
+  .campo:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-radius: var(--radius-control);
+    padding: 0.55rem 1rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface-2);
+    color: var(--fg-strong);
+    transition: border-color 0.15s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.15s cubic-bezier(0.25, 1, 0.5, 1), transform 0.1s;
+    cursor: pointer;
+  }
+  .boton:hover:not(:disabled) {
+    border-color: var(--accent);
+  }
+  .boton:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .boton:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .boton-oro {
+    background: var(--accent);
+    color: oklch(0.2 0.02 82);
+    border-color: var(--accent);
+  }
+  .boton-oro:hover:not(:disabled) {
+    background: var(--accent-fg);
+  }
+  .boton-peligro {
+    border-color: rgba(226, 89, 106, 0.5);
+    color: #f3b2bb;
+  }
+  .boton-peligro:hover:not(:disabled) {
+    border-color: var(--danger);
+    background: rgba(226, 89, 106, 0.1);
+  }
+  .tabla {
+    width: 100%;
+    font-size: 0.875rem;
+    border-collapse: collapse;
+  }
+  .tabla th {
+    text-align: left;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .tabla td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .tabla tr:last-child td {
+    border-bottom: 0;
+  }
+  .tabla a {
+    color: var(--accent-fg);
+  }
+  .tabla a:hover {
+    text-decoration: underline;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    padding: 0.1rem 0.55rem;
+    font-size: 0.75rem;
+    border: 1px solid var(--border-strong);
+    color: var(--fg-muted);
+    white-space: nowrap;
+  }
+  .chip-ok {
+    color: #9fdcb2;
+    border-color: rgba(95, 184, 122, 0.4);
+    background: rgba(95, 184, 122, 0.08);
+  }
+  .chip-mal {
+    color: #f3b2bb;
+    border-color: rgba(226, 89, 106, 0.45);
+    background: rgba(226, 89, 106, 0.08);
+  }
+  .chip-aviso {
+    color: #f2c39a;
+    border-color: rgba(224, 136, 60, 0.45);
+    background: rgba(224, 136, 60, 0.08);
+  }
+  .chip-oro {
+    color: var(--accent-fg);
+    border-color: rgba(199, 168, 107, 0.45);
+    background: var(--accent-soft);
+  }
+  .desplazable {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}

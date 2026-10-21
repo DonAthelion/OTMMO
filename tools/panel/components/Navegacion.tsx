@@ -1,0 +1,37 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+type Item = { href: string; texto: string; min: "viewer" | "mapper" | "admin" };
+const ITEMS: Item[] = [
+  { href: "/", texto: "Resumen", min: "viewer" },
+  { href: "/personajes", texto: "Personajes", min: "viewer" },
+  { href: "/cuentas", texto: "Cuentas", min: "viewer" },
+  { href: "/baneos", texto: "Baneos", min: "viewer" },
+  { href: "/mapas", texto: "Mapas", min: "viewer" },
+  { href: "/mapas/publicar", texto: "Publicar mapa", min: "mapper" },
+  { href: "/registro", texto: "Registro", min: "admin" },
+];
+const NIVEL = { viewer: 1, mapper: 2, admin: 3 };
+
+export function Navegacion({ rol }: { rol: "viewer" | "mapper" | "admin" }) {
+  const ruta = usePathname() || "/";
+  const activo = (h: string) =>
+    h === "/" ? ruta === "/" : h === "/mapas" ? ruta === "/mapas" : ruta === h || ruta.startsWith(h + "/");
+  return (
+    <nav aria-label="Secciones" className="flex gap-1 overflow-x-auto lg:flex-col lg:gap-0.5 lg:overflow-visible">
+      {ITEMS.filter((i) => NIVEL[rol] >= NIVEL[i.min]).map((i) => (
+        <Link
+          key={i.href}
+          href={i.href}
+          aria-current={activo(i.href) ? "page" : undefined}
+          className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm transition-colors duration-150 ${
+            activo(i.href) ? "bg-accent-soft font-medium text-accent-fg" : "text-fg-muted hover:bg-surface-2 hover:text-fg-strong"
+          }`}
+        >
+          {i.texto}
+        </Link>
+      ))}
+    </nav>
+  );
+}
