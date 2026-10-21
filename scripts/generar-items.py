@@ -19,7 +19,12 @@ NOMBRES = {"Sorcerer": "Hechicero", "Druid": "Druida", "Knight": "Guardian"}  # 
 KIT_NIVEL_1 = {"3074", "3066"}  # wand of vortex, snakebite rod
 
 
-ESTACIONES = [3458, 27665, 2319]  # yunque, mesa de alquimia, banco de carpintero
+ESTACIONES = [3458, 27665, 2319, 8995, 2743, 24414, 2535]  # Refugio (yunque, alquimia, carpintero) y talleres de Vigilia
+
+# Materiales de crafteo (server/scripts/crafteo/crafteo.lua) más livianos: con los pesos de Tibia
+# (hueso 9,5 oz, carne 13 oz) unas pocas recolecciones llenaban la capacidad de un personaje nuevo.
+# Peso en centésimas de oz.
+PESOS = {"5880": 50, "5901": 100, "3115": 100, "3577": 100}  # mineral de hierro, madera, hueso, carne
 
 
 def renombrar(m):
@@ -50,8 +55,12 @@ def main():
     for item_id in ESTACIONES:
         xml, n = re.subn(rf'<item id="{item_id}".*?</item>', fija, xml, count=1, flags=re.S)
         n_est += n
+    n_peso = 0
+    for item_id, peso in PESOS.items():
+        xml, n = re.subn(rf'(<item id="{item_id}".*?<attribute key="weight" value=")\d+(")', rf"\g<1>{peso}\2", xml, count=1, flags=re.S)
+        n_peso += n
     DESTINO.write_text(xml, encoding="utf-8")
-    print(f"{DESTINO}: {n_voc} restricciones de vocación revisadas, {n_kit} armas del kit a nivel 1, {n_est} estaciones fijas")
+    print(f"{DESTINO}: {n_voc} restricciones de vocación revisadas, {n_kit} armas del kit a nivel 1, {n_est} estaciones fijas, {n_peso} pesos")
 
 
 if __name__ == "__main__":

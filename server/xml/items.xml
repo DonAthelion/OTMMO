@@ -7537,7 +7537,7 @@
 	</item>
 	<item id="3115" article="a" name="bone">
 		<attribute key="primarytype" value="rubbish"/>
-		<attribute key="weight" value="950"/>
+		<attribute key="weight" value="100"/>
 	</item>
 	<item id="3116" article="a" name="big bone">
 		<attribute key="primarytype" value="rubbish"/>
@@ -11338,7 +11338,7 @@
 	<item id="3577" name="meat" plural="meat">
 		<attribute key="primarytype" value="food"/>
 		<attribute key="showCount" value="0"/>
-		<attribute key="weight" value="1300"/>
+		<attribute key="weight" value="100"/>
 	</item>
 	<item id="3578" article="a" name="fish" plural="fish">
 		<attribute key="primarytype" value="food"/>
@@ -15746,7 +15746,7 @@
 	<item id="5880" article="an" name="iron ore">
 		<attribute key="primarytype" value="creature products"/>
 		<attribute key="showCount" value="0"/>
-		<attribute key="weight" value="200"/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="5881" article="a" name="lizard scale">
 		<attribute key="primarytype" value="creature products"/>
@@ -15838,7 +15838,7 @@
 	<item id="5901" name="wood">
 		<attribute key="primarytype" value="creature products"/>
 		<attribute key="showCount" value="0"/>
-		<attribute key="weight" value="500"/>
+		<attribute key="weight" value="100"/>
 	</item>
 	<item id="5902" article="a" name="honeycomb">
 		<attribute key="primarytype" value="creature products"/>
