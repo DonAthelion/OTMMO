@@ -12,7 +12,7 @@
 local OPCODE = 104
 local CIUDAD = "refugio" -- ponytail: clave histórica de las filas de otmmo_mercado; no se renombra
 local ITEM = 23548 -- «arena leaderboard», el mismo tablero de pie que el tablón de contratos
-local POS = Position(1381, 1404, 7) -- Gran Mercado de Vigilia (el letrero ya está en el mapa)
+local POS = Position(1504, 1417, 7) -- tablón del mercado en la Plaza del Faro (lo crea este script)
 local AID = 46201
 local COMISION = 5 -- %
 local MAX_OFERTAS = 10
@@ -92,6 +92,10 @@ local function dar(player, id, cantidad, attrs)
 				item:setAttribute(a[2], a[3] and v or tonumber(v))
 			end
 		end
+		if (tonumber(attrs.calidad) or 0) > 0 then
+			item:setCustomAttribute("calidad", tonumber(attrs.calidad))
+			item:setCustomAttribute("eq", 1)
+		end
 	end
 	return item ~= nil, alBuzon
 end
@@ -119,6 +123,7 @@ local function attrsDe(item)
 			t[a[1]] = item:getAttribute(a[2])
 		end
 	end
+	t.calidad = tonumber(item:getCustomAttribute("calidad")) -- equipo/equipo.lua
 	return t
 end
 
@@ -137,7 +142,7 @@ local function liquidar(player)
 			cantidad = Result.getNumber(q, "cantidad"), precio = Result.getNumber(q, "precio"),
 			attrs = {
 				nombre = Result.getString(q, "nombre"), descripcion = Result.getString(q, "descripcion"),
-				ataque = Result.getNumber(q, "ataque"), defensa = Result.getNumber(q, "defensa"), armadura = Result.getNumber(q, "armadura"), aid = Result.getNumber(q, "aid"),
+				ataque = Result.getNumber(q, "ataque"), defensa = Result.getNumber(q, "defensa"), armadura = Result.getNumber(q, "armadura"), aid = Result.getNumber(q, "aid"), calidad = Result.getNumber(q, "calidad"),
 			},
 		}
 	until not Result.next(q)
@@ -214,9 +219,9 @@ local function publicar(player, clave, itemId, cantidad, precio)
 	if not item:remove(cantidad) then
 		return aviso(player, "No se pudo sacar el objeto.")
 	end
-	local ok = db.query(("INSERT INTO `otmmo_mercado` (`ciudad`, `vendedor`, `vendedor_nombre`, `item_id`, `cantidad`, `precio`, `nombre`, `descripcion`, `ataque`, `defensa`, `armadura`, `aid`, `creado`) VALUES (%s, %d, %s, %d, %d, %d, %s, %s, %d, %d, %d, %d, %d)")
+	local ok = db.query(("INSERT INTO `otmmo_mercado` (`ciudad`, `vendedor`, `vendedor_nombre`, `item_id`, `cantidad`, `precio`, `nombre`, `descripcion`, `ataque`, `defensa`, `armadura`, `aid`, `calidad`, `creado`) VALUES (%s, %d, %s, %d, %d, %d, %s, %s, %d, %d, %d, %d, %d, %d)")
 		:format(db.escapeString(CIUDAD), player:getGuid(), db.escapeString(player:getName()), itemId, cantidad, precio,
-			db.escapeString(nombre), db.escapeString(a.descripcion or ""), a.ataque or -1, a.defensa or -1, a.armadura or -1, a.aid or -1, os.time()))
+			db.escapeString(nombre), db.escapeString(a.descripcion or ""), a.ataque or -1, a.defensa or -1, a.armadura or -1, a.aid or -1, a.calidad or 0, os.time()))
 	if not ok then
 		dar(player, itemId, cantidad, a)
 		return aviso(player, "El mercado no está disponible; te devolvemos el objeto.")
@@ -235,7 +240,7 @@ local function comprar(player, id)
 		vendedor = Result.getNumber(q, "vendedor"), creado = Result.getNumber(q, "creado"),
 		attrs = {
 			nombre = Result.getString(q, "nombre"), descripcion = Result.getString(q, "descripcion"),
-			ataque = Result.getNumber(q, "ataque"), defensa = Result.getNumber(q, "defensa"), armadura = Result.getNumber(q, "armadura"), aid = Result.getNumber(q, "aid"),
+			ataque = Result.getNumber(q, "ataque"), defensa = Result.getNumber(q, "defensa"), armadura = Result.getNumber(q, "armadura"), aid = Result.getNumber(q, "aid"), calidad = Result.getNumber(q, "calidad"),
 		},
 	}
 	Result.free(q)
@@ -321,6 +326,7 @@ function arranque.onStartup()
 		`comprador` INT NOT NULL DEFAULT 0, `vendido` INT NOT NULL DEFAULT 0,
 		KEY `ciudad_estado` (`ciudad`, `estado`), KEY `vendedor` (`vendedor`, `estado`))]])
 	db.query("ALTER TABLE `otmmo_mercado` ADD COLUMN IF NOT EXISTS `aid` INT NOT NULL DEFAULT -1")
+	db.query("ALTER TABLE `otmmo_mercado` ADD COLUMN IF NOT EXISTS `calidad` TINYINT NOT NULL DEFAULT 0")
 	local tile = Tile(POS)
 	if tile and not tile:getItemById(ITEM) then
 		local t = Game.createItem(ITEM, 1, POS)

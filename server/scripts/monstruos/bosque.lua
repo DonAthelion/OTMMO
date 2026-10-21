@@ -4,7 +4,7 @@
 -- Solo sueltan materiales y oro: el equipo sale de los dungeons y del crafteo.
 -- Nombres sin acentos: el cliente pinta cp1252 y Canary envía el nombre tal cual. Spawns: maps/vigilia/vigilia-monster.xml.
 
-local ORO, CARNE, CUERO, HUESO, MADERA, MINERAL = 3031, 3577, 5878, 3115, 5901, 5880
+local ORO, CARNE, CUERO, HUESO, MADERA, MINERAL, TELA = 3031, 3577, 5878, 3115, 5901, 5880, 5909 -- tela: Sastrería de los magos
 
 local function base(def)
 	local mType = Game.createMonsterType(def.nombre)
@@ -104,7 +104,7 @@ base({
 	armadura = 4,
 	voces = { interval = 6000, chance = 15, { text = "El Tuerto cobra peaje.", yell = false }, { text = "Tu bolsa o tu vida.", yell = false } },
 	ataques = { melee(45) },
-	botin = { { id = ORO, chance = 90000, maxCount = 25 }, { id = CUERO, chance = 20000 }, { id = MADERA, chance = 15000 } },
+	botin = { { id = ORO, chance = 90000, maxCount = 25 }, { id = CUERO, chance = 20000 }, { id = MADERA, chance = 15000 }, { id = TELA, chance = 25000, maxCount = 2 } },
 })
 
 -- Cueva de los Contrabandistas (piso 8, niveles 7-10) --------------------------------------------------------
@@ -121,7 +121,7 @@ base({
 	armadura = 3,
 	voces = { interval = 6000, chance = 10, { text = "Nadie sale de aqu\237 con la mercanc\237a.", yell = false } },
 	ataques = { melee(60) },
-	botin = { { id = ORO, chance = 95000, maxCount = 30 }, { id = MINERAL, chance = 30000, maxCount = 3 }, { id = MADERA, chance = 20000 } },
+	botin = { { id = ORO, chance = 95000, maxCount = 30 }, { id = MINERAL, chance = 30000, maxCount = 3 }, { id = MADERA, chance = 20000 }, { id = TELA, chance = 20000 } },
 })
 
 base({

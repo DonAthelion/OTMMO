@@ -1,68 +1,184 @@
 #!/usr/bin/env python3
-"""Genera server/xml/items.xml a partir del de Canary, adaptado a las clases de OT-MMO.
+"""Genera server/xml/items.xml a partir del de Canary, adaptado a OT-MMO, y la semilla del equipo por clase.
 
-- Las armas piden la vocación por NOMBRE (<attribute key="vocation" value="Sorcerer;true, Master Sorcerer"/>).
-  Como las vocaciones se renombraron (server/xml/vocations.xml), sin esto el Hechicero y el Druida no
-  podrían usar varitas ni varas.
-- Las armas del kit inicial pasan a nivel 1 (en Tibia la varita y la vara piden nivel 6).
+- Equipo (todo objeto con evento de equipar): se le quitan la vocación, el nivel y los bonus de Tibia (nivel mágico,
+  habilidades, velocidad). Quién puede usar cada pieza y qué bonus da lo decide la tabla otmmo_equipo, que se edita en
+  el panel (server/scripts/equipo/equipo.lua). Los valores de Tibia pasan a la semilla
+  server/scripts/equipo/semilla.lua, con la que se llena la tabla la primera vez.
+- Reparto por tipo de armadura, como en WoW (decisión del 21-oct): tela = Hechicero y Druida, cuero = Cazador,
+  placas = Guardián; cada clase con sus armas; anillos y amuletos para todos.
 
 Volver a correrlo cada vez que se actualice el submódulo de Canary.
 """
 import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 ORIGEN = RAIZ / "server/canary/data/items/items.xml"
 DESTINO = RAIZ / "server/xml/items.xml"
-
-NOMBRES = {"Sorcerer": "Hechicero", "Druid": "Druida", "Knight": "Guardian", "Paladin": "Cazador"}  # deben coincidir con vocations.xml
-KIT_NIVEL_1 = {"3074", "3066"}  # wand of vortex, snakebite rod
-# Botín de la Fortaleza de los Bandidos (dungeon de nivel 8-12, server/scripts/fortaleza): en Tibia piden nivel 13
-NIVEL_8 = {"3070", "3075"}  # moonlight rod, wand of dragonbreath
-
+SEMILLA = RAIZ / "server/scripts/equipo/semilla.lua"
 
 ESTACIONES = [3458, 27665, 2319, 8995, 2743, 24414, 2535]  # Refugio (yunque, alquimia, carpintero) y talleres de Vigilia
 
 # Materiales de crafteo (server/scripts/crafteo/crafteo.lua) más livianos: con los pesos de Tibia
 # (hueso 9,5 oz, carne 13 oz) unas pocas recolecciones llenaban la capacidad de un personaje nuevo.
 # Peso en centésimas de oz.
-PESOS = {"5880": 50, "5901": 100, "3115": 100, "3577": 100}  # mineral de hierro, madera, hueso, carne
+PESOS = {"5880": 50, "5901": 100, "3115": 100, "3577": 100, "5909": 50}  # mineral de hierro, madera, hueso, carne, tela
+
+# Vocaciones de Tibia -> id de clase de OT-MMO (server/xml/vocations.xml). El Monje no existe en el juego.
+CLASE = {"sorcerer": 1, "druid": 2, "paladin": 3, "knight": 4}
+TIPO_CLASES = {"tela": "1,2", "cuero": "3", "placas": "4", "libro": "1,2", "escudo": "4", "accesorio": ""}
+RANURA = {"head": "cabeza", "armor": "cuerpo", "body": "cuerpo", "legs": "piernas", "feet": "pies", "necklace": "collar",
+          "ring": "anillo", "hand": "mano", "shield": "mano", "right-hand": "mano", "two-handed": "mano",
+          "dualwielding": "mano", "ammo": "municion"}
+# Bonus de Tibia que pasan a la tabla (columna de otmmo_equipo).
+BONUS_TIBIA = {"magiclevelpoints": "nivel_magico", "skilldist": "distancia", "skillsword": "cuerpo", "skillaxe": "cuerpo",
+               "skillclub": "cuerpo", "skillshield": "escudo", "speed": "velocidad"}
+COLUMNAS = ["nivel_magico", "distancia", "cuerpo", "escudo", "vida", "mana", "velocidad", "armadura", "defensa", "ataque"]
+
+# Palabras del nombre (en orden: la primera que coincide manda).
+TELA = r"\b(robe|mage|magician|wizard|mystic|witch|batwing|hat|hood|turban|cap|tiara|cowl|cape|coat|jacket|tunic|dress|gown|shirt|mantle|kilt|skirt|sandals|slippers|shoes|monocle|headband|wreath|shroud|spectacles)\b"
+CUERO = r"\b(leather|studded|ranger|hunter|bandana|pirate|fur|crocodile|native|lederhosen|zaoan|boots|knee)\b"
+PLACAS = r"\b(plate|brass|steel|iron|chain|scale|mail|knight|crown|golden|warrior|dwarven|legion|soldier|viking|demon|dragon|helmet|helm|greaves|cuirass|spats|alloy|metal|horseman|devil|amazon|bonelord|crusader|noble|royal|paladin armor)\b"
+
+# Ajustes a mano sobre la clasificación automática. nivel = nivel para equipar; el resto, bonus de OT-MMO.
+AJUSTES = {
+    # kit inicial (nivel 1)
+    3074: {"nivel": 1}, 3066: {"nivel": 1},                                   # wand of vortex, snakebite rod
+    3560: {"tipo": "tela"}, 3551: {"tipo": "tela"}, 3552: {"tipo": "cuero"},  # bast skirt, sandals, leather boots
+    3079: {"tipo": "accesorio"},                                              # boots of haste: para todos
+    # Fortaleza de los Bandidos (dungeon de nivel 8-12, server/scripts/fortaleza)
+    3316: {"nivel": 8, "cuerpo": 1}, 3409: {"nivel": 8, "escudo": 1}, 3359: {"nivel": 8, "vida": 20},
+    3351: {"nivel": 8, "vida": 10}, 3372: {"nivel": 8, "vida": 10},
+    3070: {"nivel": 8, "nivel_magico": 1}, 3075: {"nivel": 8, "nivel_magico": 1},
+    7991: {"nivel": 8, "mana": 25}, 7992: {"nivel": 8, "nivel_magico": 1}, 3401: {"tipo": "tela", "nivel": 8, "mana": 15},
+    7438: {"nivel": 8, "distancia": 1}, 3571: {"tipo": "cuero", "nivel": 8, "vida": 15},
+    3575: {"tipo": "cuero", "nivel": 8}, 8095: {"tipo": "cuero", "nivel": 8, "vida": 10},
+}
 
 
-def renombrar(m):
-    valor = m.group(2)
-    for viejo, nuevo in NOMBRES.items():
-        # Solo la clase base: «Master Sorcerer», «Elder Druid», «Elite Knight», «Royal Paladin» quedan como están.
-        valor = re.sub(rf"(?<!Master )(?<!Elder )(?<!Elite )(?<!Royal )\b{viejo}\b", nuevo, valor)
-    return m.group(1) + valor + m.group(3)
+def clases_de(voc):
+    return sorted({CLASE[v] for v in re.findall(r"(\w+);true", voc.lower()) if v in CLASE})
+
+
+def clasificar(nombre, ranura, arma, clases_tibia):
+    """(tipo, clases) por defecto; clases = ids separados por coma, '' = todas."""
+    n = nombre.lower()
+    if "quiver" in n:
+        return "arma", "3"
+    if arma == "wand":
+        return "arma", "2" if "rod" in n else "1"
+    if arma in ("distance", "ammunition", "ammo", "missile"):
+        return "arma", "3"
+    if arma in ("sword", "axe", "club"):
+        return "arma", "4"
+    if arma == "shield":
+        return "escudo", "4"
+    if arma == "spellbook":
+        return "libro", "1,2"
+    if ranura in ("collar", "anillo"):
+        return "accesorio", ""
+    if clases_tibia and set(clases_tibia) <= {1, 2}:
+        return "tela", "1,2"
+    if clases_tibia == [3]:
+        return "cuero", "3"
+    if clases_tibia == [4]:
+        return "placas", "4"
+    for tipo, patron in (("tela", TELA), ("cuero", CUERO), ("placas", PLACAS)):
+        if re.search(patron, n):
+            return tipo, TIPO_CLASES[tipo]
+    return "", ""
+
+
+def semilla():
+    """Lee el items.xml de Canary y devuelve las filas de otmmo_equipo y los ids de equipo."""
+    filas, equipo = [], set()
+    for it in ET.parse(ORIGEN).getroot():
+        if it.get("id") is None:
+            continue
+        at = {a.get("key"): a for a in it.findall("attribute")}
+        script = at.get("script")
+        if script is None or "moveevent" not in (script.get("value") or ""):
+            continue
+        sub = {a.get("key"): a.get("value") for a in script.findall("attribute")}
+        arma = (at["weaponType"].get("value") if "weaponType" in at else sub.get("weaponType")) or ""
+        ranura = RANURA.get(sub.get("slot") or (at["slotType"].get("value") if "slotType" in at else ""), "")
+        if not ranura and arma and arma != "fist":
+            ranura = "municion" if arma in ("ammunition", "ammo") else "mano"
+        voc = sub.get("vocation", "")
+        if not ranura or ("monk;true" in voc.lower() and not clases_de(voc)):
+            continue  # mochilas y equipo del Monje
+        item_id = int(it.get("id"))
+        equipo.add(item_id)
+        nombre = it.get("name") or ""
+        tipo, clases = clasificar(nombre, ranura, arma, clases_de(voc))
+        b = dict.fromkeys(COLUMNAS, 0)
+        for clave, col in BONUS_TIBIA.items():
+            if clave in at:
+                b[col] = max(b[col], int(at[clave].get("value")))
+        fila = {"id": item_id, "nombre": nombre, "ranura": ranura, "tipo": tipo, "clases": clases,
+                "nivel": int(sub.get("level", 0) or 0), **b,
+                "base_armadura": int(at["armor"].get("value")) if "armor" in at else 0,
+                "base_ataque": int(at["attack"].get("value")) if "attack" in at else 0,
+                "base_defensa": int(at["defense"].get("value")) if "defense" in at else 0}
+        ajuste = AJUSTES.get(item_id, {})
+        if "tipo" in ajuste and "clases" not in ajuste:
+            fila["clases"] = TIPO_CLASES.get(ajuste["tipo"], "")
+        fila.update(ajuste)
+        filas.append(fila)
+    return filas, equipo
+
+
+def escribir_semilla(filas):
+    orden = ["id", "nombre", "ranura", "tipo", "clases", "nivel", *COLUMNAS, "base_armadura", "base_ataque", "base_defensa"]
+    lineas = ["-- GENERADO por scripts/generar-items.py: no editar a mano. Valores iniciales de otmmo_equipo; después manda el panel.",
+              "-- Orden: " + ", ".join(orden), "EquipoSemilla = {"]
+    for f in filas:
+        lineas.append("\t{ " + ", ".join(f'"{f[c]}"' if isinstance(f[c], str) else str(f[c]) for c in orden) + " },")
+    lineas.append("}")
+    SEMILLA.parent.mkdir(parents=True, exist_ok=True)
+    SEMILLA.write_text("\n".join(lineas) + "\n", encoding="utf-8")
+
+
+QUITAR_EQUIPO = re.compile(r'\s*<attribute key="(vocation|level|' + "|".join(BONUS_TIBIA) + r')" value="[^"]*"\s*/>')
 
 
 def main():
+    filas, equipo = semilla()
     xml = ORIGEN.read_text(encoding="utf-8")
-    xml, n_voc = re.subn(r'(<attribute key="vocation" value=")([^"]*)(")', renombrar, xml)
 
-    def a_nivel(nuevo):
-        return lambda m: re.sub(r'(<attribute key="level" value=")\d+(")', rf"\g<1>{nuevo}\2", m.group(0), count=1)
+    n_equipo = 0
 
-    n_kit = 0
-    for ids, nuevo in ((KIT_NIVEL_1, 1), (NIVEL_8, 8)):
-        for item_id in ids:
-            xml, n = re.subn(rf'<item id="{item_id}".*?</item>', a_nivel(nuevo), xml, count=1, flags=re.S)
-            n_kit += n
+    def limpiar(m):
+        nonlocal n_equipo
+        if int(m.group(1)) not in equipo:
+            return m.group(0)
+        n_equipo += 1
+        return QUITAR_EQUIPO.sub("", m.group(0))
+
+    # (?<!/)> evita que un <item .../> sin cuerpo se trague el siguiente
+    xml = re.sub(r'<item id="(\d+)"[^>]*(?<!/)>.*?</item>', limpiar, xml, flags=re.S)
+
     # Estaciones de crafteo (server/scripts/crafteo/crafteo.lua): sin «Rotar» ni «Envolver» de mueble.
     def fija(m):
         return re.sub(r'\s*<attribute key="(wrapableto|rotateto)" value="\d+"/>', "", m.group(0))
 
     n_est = 0
     for item_id in ESTACIONES:
-        xml, n = re.subn(rf'<item id="{item_id}".*?</item>', fija, xml, count=1, flags=re.S)
+        xml, n = re.subn(rf'<item id="{item_id}"[^>]*(?<!/)>.*?</item>', fija, xml, count=1, flags=re.S)
         n_est += n
     n_peso = 0
     for item_id, peso in PESOS.items():
-        xml, n = re.subn(rf'(<item id="{item_id}".*?<attribute key="weight" value=")\d+(")', rf"\g<1>{peso}\2", xml, count=1, flags=re.S)
+        xml, n = re.subn(rf'(<item id="{item_id}"[^>]*(?<!/)>.*?<attribute key="weight" value=")\d+(")', rf"\g<1>{peso}\2", xml, count=1, flags=re.S)
         n_peso += n
     DESTINO.write_text(xml, encoding="utf-8")
-    print(f"{DESTINO}: {n_voc} restricciones de vocación revisadas, {n_kit} armas con nivel bajado (kit a 1, botín de la fortaleza a 8), {n_est} estaciones fijas, {n_peso} pesos")
+    escribir_semilla(filas)
+    tipos = {}
+    for f in filas:
+        tipos[f["tipo"] or "sin tipo"] = tipos.get(f["tipo"] or "sin tipo", 0) + 1
+    print(f"{DESTINO}: {n_equipo} piezas de equipo sin vocación/nivel/bonus de Tibia, {n_est} estaciones fijas, {n_peso} pesos")
+    print(f"{SEMILLA}: {len(filas)} piezas — " + ", ".join(f"{k} {v}" for k, v in sorted(tipos.items())))
 
 
 if __name__ == "__main__":

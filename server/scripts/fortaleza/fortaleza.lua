@@ -15,7 +15,7 @@ Fortaleza = {}
 
 local CFG = {
 	COPIAS = 4,
-	ORIGEN = { x = 1590, y = 1180, z = 7 }, -- igual que en construir_fortaleza.mts
+	ORIGEN = { x = 1810, y = 1180, z = 7 }, -- construir_fortaleza.mts puso 1590; rehacer_vigilia.mts las movió 220 al este
 	PASO_Y = 64,
 	ANCHO = 60, ALTO = 30,
 	PORTAL = Position(1178, 1400, 7), -- explanada delante del portón de la fortaleza (Bosque del Tuerto)
@@ -86,7 +86,7 @@ end
 
 local function alTemplo(player)
 	local town = player:getTown()
-	local destino = town and town:getTemplePosition() or Position(1400, 1377, 7)
+	local destino = town and town:getTemplePosition() or Position(1512, 1397, 7)
 	player:teleportTo(destino)
 	destino:sendMagicEffect(CONST_ME_TELEPORT)
 end
@@ -364,27 +364,22 @@ end
 vargDanio:register()
 
 -- Botín personal ---------------------------------------------------------------------------------------------
--- [vocación] = { { objeto, nombre en español } }. Calidad: poco común 70 %, rara 25 %, épica 5 % (bono +1/+2/+3
--- al atributo principal, como en el crafteo). El equipo legendario queda para las raids.
+-- [vocación] = { { objeto, nombre en español } }, respetando el tipo de armadura de cada clase (equipo/equipo.lua).
+-- Calidad: la tira Equipo con las probabilidades de otmmo_calidades (panel); los bonus de cada pieza también son del panel.
+-- El equipo legendario queda para las raids.
 local BOTIN = {
 	[4] = { { 3316, "hacha de bandido" }, { 3409, "escudo de acero" }, { 3359, "armadura de latón" }, { 3351, "yelmo de acero" }, { 3372, "grebas de latón" } },
-	[2] = { { 3070, "vara de luz de luna" }, { 7991, "túnica de mago" }, { 7992, "sombrero de mago" }, { 3362, "pantalones tachonados" } },
-	[1] = { { 3075, "varita de aliento de dragón" }, { 7991, "túnica de mago" }, { 7992, "sombrero de mago" }, { 3362, "pantalones tachonados" } },
-	[3] = { { 7438, "arco élfico" }, { 3378, "armadura tachonada" }, { 3374, "yelmo de legionario" }, { 3362, "pantalones tachonados" } },
+	[2] = { { 3070, "vara de luz de luna" }, { 7991, "túnica de mago" }, { 7992, "sombrero de mago" }, { 3401, "calzas élficas" } },
+	[1] = { { 3075, "varita de aliento de dragón" }, { 7991, "túnica de mago" }, { 7992, "sombrero de mago" }, { 3401, "calzas élficas" } },
+	[3] = { { 7438, "arco élfico" }, { 3571, "capa de explorador" }, { 3575, "capucha de guardabosques" }, { 8095, "pantalones de explorador" } },
 }
-local CALIDADES = { { "poco común", 70, 1 }, { "rara", 25, 2 }, { "épica", 5, 3 } }
-local ORO, CUERO = 3031, 5878
-
-local function tirarCalidad()
-	local r, acum = math.random(100), 0
-	for _, c in ipairs(CALIDADES) do
-		acum = acum + c[2]
-		if r <= acum then
-			return c
-		end
+EquipoFuentes = EquipoFuentes or {}
+for _, lista in pairs(BOTIN) do
+	for _, pieza in ipairs(lista) do
+		table.insert(EquipoFuentes, { "Fortaleza de los Bandidos", { pieza[1] } })
 	end
-	return CALIDADES[1]
 end
+local ORO, CUERO = 3031, 5878
 
 local function entregar(player, id, cantidad, inst)
 	local item = player:addItem(id, cantidad, false)
@@ -409,24 +404,13 @@ function Fortaleza.recompensar(inst)
 		local lista = p and BOTIN[p:getVocation():getBaseId()]
 		if lista then
 			local pieza = lista[math.random(#lista)]
-			local calidad = tirarCalidad()
+			local calidad = Equipo.tirarCalidad()
 			local item = entregar(p, pieza[1], 1, inst)
-			if item and item.setAttribute then
-				local tipo = ItemType(pieza[1])
-				if tipo:getWeaponType() == WEAPON_SHIELD then
-					item:setAttribute(ITEM_ATTRIBUTE_DEFENSE, tipo:getDefense() + calidad[3])
-				elseif tipo:getAttack() > 0 or tipo:getWeaponType() == WEAPON_DISTANCE then -- en el arco, el ataque se suma al de la flecha
-					item:setAttribute(ITEM_ATTRIBUTE_ATTACK, tipo:getAttack() + calidad[3])
-				elseif tipo:getArmor() > 0 then
-					item:setAttribute(ITEM_ATTRIBUTE_ARMOR, tipo:getArmor() + calidad[3])
-				end
-				item:setAttribute(ITEM_ATTRIBUTE_NAME, Cine.limpio(("%s (%s)"):format(pieza[2], calidad[1])))
-				item:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, Cine.limpio(("Calidad %s. Botín de Varg el Tuerto."):format(calidad[1])))
-			end
+			Equipo.marcarCalidad(item, calidad.n, pieza[2], ("Calidad %s. Botín de Varg el Tuerto."):format(calidad.nombre))
 			entregar(p, ORO, math.random(60, 140), inst)
 			entregar(p, CUERO, math.random(1, 3), inst)
 			p:save()
-			aviso(p, ("Tu botín de Varg el Tuerto: %s (%s), monedas de oro y cuero. Está en tu mochila."):format(pieza[2], calidad[1]))
+			aviso(p, ("Tu botín de Varg el Tuerto: %s (%s), monedas de oro y cuero. Está en tu mochila."):format(pieza[2], calidad.nombre))
 		elseif p then
 			entregar(p, ORO, math.random(60, 140), inst)
 			aviso(p, "Tu botín de Varg el Tuerto: monedas de oro.")

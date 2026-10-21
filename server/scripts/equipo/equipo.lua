@@ -1,0 +1,519 @@
+-- Equipo por clase y bonus de los objetos. Los datos viven en la base (otmmo_equipo, otmmo_calidades), se editan en el
+-- panel (/ot-admin/equipo) y el servidor los relee solo cada pocos segundos: un ajuste llega al juego sin reiniciar y
+-- afecta a todas las copias ya repartidas.
+-- Decisiones del 21-oct: reparto por tipo de armadura como en WoW (tela: Hechicero y Druida; cuero: Cazador; placas:
+-- Guardián; cada clase con sus armas; anillos y amuletos para todos) y bonus fijos por objeto + calidad del drop.
+-- Semilla: equipo/semilla.lua, generada por scripts/generar-items.py, que además quita de items.xml la vocación, el
+-- nivel y los bonus de Tibia para que esta tabla sea la única que manda.
+
+Equipo = {}
+EquipoFuentes = EquipoFuentes or {} -- { { "dónde se consigue", { ids } } }: lo llenan el kit, las tiendas, el crafteo y los dungeons
+
+local CLASES = { [1] = "Hechicero", [2] = "Druida", [3] = "Cazador", [4] = "Guardián" }
+local TIPOS = { tela = "Tela", cuero = "Cuero", placas = "Placas", arma = "Arma", escudo = "Escudo", libro = "Libro", accesorio = "Accesorio" }
+-- Bonus que da una condición, una por bonus: cambiar un anillo no toca la vida que da la armadura.
+local STATS = {
+	{ col = "nivel_magico", texto = "nivel mágico", tipo = CONDITION_ATTRIBUTES, param = CONDITION_PARAM_STAT_MAGICPOINTS },
+	{ col = "distancia", texto = "distancia", tipo = CONDITION_ATTRIBUTES, param = CONDITION_PARAM_SKILL_DISTANCE },
+	{ col = "cuerpo", texto = "cuerpo a cuerpo", tipo = CONDITION_ATTRIBUTES, param = CONDITION_PARAM_SKILL_MELEE },
+	{ col = "escudo", texto = "escudo", tipo = CONDITION_ATTRIBUTES, param = CONDITION_PARAM_SKILL_SHIELD },
+	{ col = "vida", texto = "vida", tipo = CONDITION_ATTRIBUTES, param = CONDITION_PARAM_STAT_MAXHITPOINTS },
+	{ col = "mana", texto = "maná", tipo = CONDITION_ATTRIBUTES, param = CONDITION_PARAM_STAT_MAXMANAPOINTS },
+	{ col = "velocidad", texto = "velocidad", tipo = CONDITION_HASTE, param = CONDITION_PARAM_SPEED },
+}
+-- Bonus que suman al valor de la propia pieza (se escriben en el objeto al equiparlo o al mirarlo).
+local PIEZA = {
+	{ col = "armadura", texto = "armadura", attr = ITEM_ATTRIBUTE_ARMOR, base = "getArmor" },
+	{ col = "defensa", texto = "defensa", attr = ITEM_ATTRIBUTE_DEFENSE, base = "getDefense" },
+	{ col = "ataque", texto = "ataque", attr = ITEM_ATTRIBUTE_ATTACK, base = "getAttack" },
+}
+local SUBID = 4900 -- + índice en STATS
+local RANURAS = {
+	cabeza = { [CONST_SLOT_HEAD] = true }, collar = { [CONST_SLOT_NECKLACE] = true }, cuerpo = { [CONST_SLOT_ARMOR] = true },
+	piernas = { [CONST_SLOT_LEGS] = true }, pies = { [CONST_SLOT_FEET] = true }, anillo = { [CONST_SLOT_RING] = true },
+	mano = { [CONST_SLOT_LEFT] = true, [CONST_SLOT_RIGHT] = true }, municion = { [CONST_SLOT_AMMO] = true },
+}
+local SLOTS = { CONST_SLOT_HEAD, CONST_SLOT_NECKLACE, CONST_SLOT_ARMOR, CONST_SLOT_RIGHT, CONST_SLOT_LEFT, CONST_SLOT_LEGS,
+	CONST_SLOT_FEET, CONST_SLOT_RING, CONST_SLOT_AMMO }
+local REVISION = 5000 -- ms entre revisiones (cambios del panel y anillos que caducan)
+
+local datos = {} -- [item_id] = fila
+local calidades = {} -- [n] = { n, nombre, probabilidad, multiplicador (%), extra }
+local version = nil
+local firmas = {} -- [creature id] = firma del equipo ya aplicado
+local aplicado = {} -- [creature id] = { [col] = total }
+local pendiente = {} -- [creature id] = true si hay una revisión programada
+
+local function limpio(s)
+	return Cine and Cine.limpio(s) or s
+end
+
+local function mayuscula(s)
+	return (s:gsub("^é", "É"):gsub("^%l", string.upper))
+end
+
+local function listaClases(f)
+	local t = {}
+	for id = 1, 4 do
+		if f.clases[id] then
+			t[#t + 1] = CLASES[id]
+		end
+	end
+	if #t <= 1 then
+		return t[1] or ""
+	end
+	return table.concat(t, ", ", 1, #t - 1) .. " y " .. t[#t]
+end
+
+-- Datos --------------------------------------------------------------------------------------------------------
+
+local function leerVersion()
+	local q = db.storeQuery([[SELECT
+		(SELECT CONCAT(COUNT(*), '.', IFNULL(UNIX_TIMESTAMP(MAX(`actualizado`)), 0)) FROM `otmmo_equipo`) AS `e`,
+		(SELECT CONCAT(COUNT(*), '.', IFNULL(UNIX_TIMESTAMP(MAX(`actualizado`)), 0)) FROM `otmmo_calidades`) AS `c`]])
+	if not q then
+		return nil
+	end
+	local v = Result.getString(q, "e") .. "|" .. Result.getString(q, "c")
+	Result.free(q)
+	return v
+end
+
+local function cargar()
+	local nuevos = {}
+	local q = db.storeQuery("SELECT * FROM `otmmo_equipo`")
+	if q then
+		repeat
+			local f = { tipo = Result.getString(q, "tipo"), ranura = Result.getString(q, "ranura"), nivel = Result.getNumber(q, "nivel"), clases = {} }
+			for c in Result.getString(q, "clases"):gmatch("%d+") do
+				f.clases[tonumber(c)] = true
+				f.conClases = true
+			end
+			for _, s in ipairs(STATS) do
+				f[s.col] = Result.getNumber(q, s.col)
+			end
+			for _, s in ipairs(PIEZA) do
+				f[s.col] = Result.getNumber(q, s.col)
+			end
+			nuevos[Result.getNumber(q, "item_id")] = f
+		until not Result.next(q)
+		Result.free(q)
+	end
+	local cal = {}
+	q = db.storeQuery("SELECT * FROM `otmmo_calidades` ORDER BY `id`")
+	if q then
+		repeat
+			local n = Result.getNumber(q, "id")
+			cal[n] = { n = n, nombre = Result.getString(q, "nombre"), probabilidad = Result.getNumber(q, "probabilidad"),
+				multiplicador = Result.getNumber(q, "multiplicador"), extra = Result.getNumber(q, "extra") }
+		until not Result.next(q)
+		Result.free(q)
+	end
+	datos, calidades = nuevos, cal
+end
+
+local function crearTablas()
+	db.query([[CREATE TABLE IF NOT EXISTS `otmmo_equipo` (
+		`item_id` INT UNSIGNED NOT NULL PRIMARY KEY,
+		`nombre` VARCHAR(80) NOT NULL,
+		`ranura` VARCHAR(12) NOT NULL,
+		`tipo` VARCHAR(12) NOT NULL DEFAULT '',
+		`clases` VARCHAR(16) NOT NULL DEFAULT '',
+		`nivel` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+		`nivel_magico` SMALLINT NOT NULL DEFAULT 0, `distancia` SMALLINT NOT NULL DEFAULT 0, `cuerpo` SMALLINT NOT NULL DEFAULT 0,
+		`escudo` SMALLINT NOT NULL DEFAULT 0, `vida` SMALLINT NOT NULL DEFAULT 0, `mana` SMALLINT NOT NULL DEFAULT 0,
+		`velocidad` SMALLINT NOT NULL DEFAULT 0, `armadura` SMALLINT NOT NULL DEFAULT 0, `defensa` SMALLINT NOT NULL DEFAULT 0,
+		`ataque` SMALLINT NOT NULL DEFAULT 0,
+		`base_armadura` SMALLINT NOT NULL DEFAULT 0, `base_ataque` SMALLINT NOT NULL DEFAULT 0, `base_defensa` SMALLINT NOT NULL DEFAULT 0,
+		`fuente` VARCHAR(255) NULL,
+		`notas` VARCHAR(255) NOT NULL DEFAULT '',
+		`actualizado` TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+		`actualizado_por` VARCHAR(80) NULL,
+		KEY `tipo` (`tipo`), KEY `ranura` (`ranura`))]])
+	db.query([[CREATE TABLE IF NOT EXISTS `otmmo_calidades` (
+		`id` TINYINT UNSIGNED NOT NULL PRIMARY KEY,
+		`nombre` VARCHAR(20) NOT NULL,
+		`probabilidad` SMALLINT UNSIGNED NOT NULL,
+		`multiplicador` SMALLINT UNSIGNED NOT NULL DEFAULT 100,
+		`extra` SMALLINT NOT NULL DEFAULT 0,
+		`actualizado` TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+		`actualizado_por` VARCHAR(80) NULL)]])
+	-- Probabilidad (%) al caer de un dungeon; multiplicador (%) de los bonus del objeto; extra al valor principal de la
+	-- pieza (armadura, ataque o defensa), como el +1/+2/+3 que ya daban la Fortaleza y el crafteo.
+	db.query([[INSERT IGNORE INTO `otmmo_calidades` (`id`, `nombre`, `probabilidad`, `multiplicador`, `extra`) VALUES
+		(1, 'poco común', 70, 100, 1), (2, 'rara', 25, 125, 2), (3, 'épica', 5, 150, 3)]])
+end
+
+-- La semilla solo crea filas nuevas; en las que ya existen actualiza el nombre, la ranura y los valores base de Tibia
+-- (informativos) sin tocar lo que decidió el panel. «actualizado = actualizado» evita marcarlas como editadas.
+local function sembrar()
+	local orden = { "item_id", "nombre", "ranura", "tipo", "clases", "nivel", "nivel_magico", "distancia", "cuerpo", "escudo",
+		"vida", "mana", "velocidad", "armadura", "defensa", "ataque", "base_armadura", "base_ataque", "base_defensa" }
+	local cols = "`" .. table.concat(orden, "`, `") .. "`"
+	local lote = {}
+	local function enviar()
+		if #lote == 0 then
+			return
+		end
+		db.query(("INSERT INTO `otmmo_equipo` (%s) VALUES %s ON DUPLICATE KEY UPDATE `nombre` = VALUES(`nombre`), `ranura` = VALUES(`ranura`), "
+			.. "`base_armadura` = VALUES(`base_armadura`), `base_ataque` = VALUES(`base_ataque`), `base_defensa` = VALUES(`base_defensa`), "
+			.. "`actualizado` = `actualizado`"):format(cols, table.concat(lote, ", ")))
+		lote = {}
+	end
+	for _, f in ipairs(EquipoSemilla or {}) do
+		local v = {}
+		for i, x in ipairs(f) do
+			v[i] = type(x) == "string" and db.escapeString(x) or tostring(x)
+		end
+		lote[#lote + 1] = "(" .. table.concat(v, ", ") .. ")"
+		if #lote >= 200 then
+			enviar()
+		end
+	end
+	enviar()
+end
+
+local function escribirFuentes()
+	local porId = {}
+	for _, f in ipairs(EquipoFuentes) do
+		for _, id in ipairs(f[2]) do
+			porId[id] = porId[id] or {}
+			if not table.contains(porId[id], f[1]) then
+				table.insert(porId[id], f[1])
+			end
+		end
+	end
+	db.query("UPDATE `otmmo_equipo` SET `fuente` = NULL, `actualizado` = `actualizado` WHERE `fuente` IS NOT NULL")
+	for id, lista in pairs(porId) do
+		db.query(("UPDATE `otmmo_equipo` SET `fuente` = %s, `actualizado` = `actualizado` WHERE `item_id` = %d")
+			:format(db.escapeString(table.concat(lista, " · "):sub(1, 255)), id))
+	end
+end
+
+-- Reglas -------------------------------------------------------------------------------------------------------
+
+-- ¿Puede este jugador usar este objeto? Los objetos que no están en la tabla los puede usar cualquiera.
+function Equipo.permite(player, itemId)
+	local f = datos[itemId]
+	if not f or player:getGroup():getAccess() then
+		return true
+	end
+	if f.conClases and not f.clases[player:getVocation():getBaseId()] then
+		local lista = listaClases(f)
+		return false, ("Solo %s %s usar esto."):format(lista, lista:find(" y ") and "pueden" or "puede")
+	end
+	if player:getLevel() < f.nivel then
+		return false, ("Necesitas nivel %d para usar esto."):format(f.nivel)
+	end
+	return true
+end
+
+local function calidadDe(item)
+	local n = tonumber(item:getCustomAttribute("calidad"))
+	return n and calidades[n] or nil
+end
+
+local function principal(tipo)
+	if tipo:getWeaponType() == WEAPON_SHIELD then
+		return "defensa"
+	elseif tipo:getAttack() > 0 or tipo:getWeaponType() == WEAPON_DISTANCE then -- en el arco, el ataque se suma al de la flecha
+		return "ataque"
+	elseif tipo:getArmor() > 0 then
+		return "armadura"
+	end
+end
+
+local function bonusDe(f, c)
+	local m = c and c.multiplicador / 100 or 1
+	local t = {}
+	for _, s in ipairs(STATS) do
+		local v = f[s.col]
+		t[s.col] = v ~= 0 and (v > 0 and math.floor(v * m + 0.5) or v) or 0 -- la calidad no agranda un castigo
+	end
+	return t
+end
+
+-- Escribe en la pieza su armadura/defensa/ataque con los bonus del panel y el extra de la calidad.
+function Equipo.ajustarPieza(item)
+	local f = item and item:isItem() and datos[item:getId()]
+	if not f then
+		return
+	end
+	local c = calidadDe(item)
+	local marcada = item:getCustomAttribute("eq") ~= nil
+	local tipo = ItemType(item:getId())
+	local p = principal(tipo)
+	local toca = false
+	for _, s in ipairs(PIEZA) do
+		local suma = f[s.col] + ((c and s.col == p) and c.extra or 0)
+		if suma ~= 0 then
+			item:setAttribute(s.attr, math.max(0, tipo[s.base](tipo) + suma))
+			toca = true
+		elseif marcada and item:hasAttribute(s.attr) then
+			item:removeAttribute(s.attr)
+		end
+	end
+	if toca and not marcada then
+		item:setCustomAttribute("eq", 1)
+	end
+end
+
+local function cuenta(player)
+	local t, firma = {}, { version or "" }
+	for _, slot in ipairs(SLOTS) do
+		local item = player:getSlotItem(slot)
+		local f = item and datos[item:getId()]
+		if f and RANURAS[f.ranura] and RANURAS[f.ranura][slot] and Equipo.permite(player, item:getId()) then
+			local c = calidadDe(item)
+			for col, v in pairs(bonusDe(f, c)) do
+				t[col] = (t[col] or 0) + v
+			end
+			firma[#firma + 1] = slot .. ":" .. item:getId() .. ":" .. (c and c.n or 0)
+		end
+	end
+	return t, table.concat(firma, ",")
+end
+
+local function aplicar(player)
+	local t, firma = cuenta(player)
+	local pid = player:getId()
+	if firmas[pid] == firma then
+		return
+	end
+	firmas[pid] = firma
+	local antes = aplicado[pid] or {}
+	for i, s in ipairs(STATS) do
+		local v = t[s.col] or 0
+		if v ~= (antes[s.col] or 0) then
+			player:removeCondition(s.tipo, CONDITIONID_DEFAULT, SUBID + i)
+			if v ~= 0 then
+				local cond = Condition(s.tipo, CONDITIONID_DEFAULT)
+				cond:setParameter(CONDITION_PARAM_SUBID, SUBID + i)
+				cond:setParameter(CONDITION_PARAM_TICKS, -1)
+				cond:setParameter(s.param, v)
+				player:addCondition(cond)
+			end
+		end
+	end
+	aplicado[pid] = t
+end
+
+-- Lo que no puede llevar se le pasa a la mochila (p. ej. tras cambiar la tabla en el panel o si se equipó por un atajo).
+local function quitarNoPermitidos(player)
+	local mochila = player:getSlotItem(CONST_SLOT_BACKPACK)
+	for _, slot in ipairs(SLOTS) do
+		local item = player:getSlotItem(slot)
+		if item and datos[item:getId()] then
+			local ok, motivo = Equipo.permite(player, item:getId())
+			if not ok then
+				if mochila and item:moveTo(mochila) then
+					player:sendTextMessage(MESSAGE_EVENT_ADVANCE, limpio(("Te quitas %s: %s"):format(ItemType(item:getId()):getName(), motivo)))
+				end
+			end
+		end
+	end
+end
+
+local function revisar(pid)
+	pendiente[pid] = nil
+	local player = Player(pid)
+	if not player then
+		return
+	end
+	quitarNoPermitidos(player)
+	for _, slot in ipairs(SLOTS) do
+		Equipo.ajustarPieza(player:getSlotItem(slot))
+	end
+	aplicar(player)
+end
+
+local function programar(player)
+	local pid = player:getId()
+	if not pendiente[pid] then
+		pendiente[pid] = true
+		addEvent(revisar, 50, pid)
+	end
+end
+
+-- Calidad de los drops ---------------------------------------------------------------------------------------
+
+function Equipo.tirarCalidad()
+	local total = 0
+	for _, c in pairs(calidades) do
+		total = total + c.probabilidad
+	end
+	local r, acum = math.random() * math.max(total, 1), 0
+	for n = 1, 3 do
+		local c = calidades[n]
+		if c then
+			acum = acum + c.probabilidad
+			if r < acum then
+				return c
+			end
+		end
+	end
+	return calidades[1] or { n = 1, nombre = "poco común", multiplicador = 100, extra = 1 }
+end
+
+-- Marca un objeto con su calidad (n = 1 poco común, 2 rara, 3 épica), le pone nombre y descripción en español.
+function Equipo.marcarCalidad(item, n, nombre, descripcion)
+	if not item or not item.setCustomAttribute then
+		return
+	end
+	local c = calidades[n]
+	item:setCustomAttribute("calidad", n)
+	if nombre then
+		item:setAttribute(ITEM_ATTRIBUTE_NAME, limpio(("%s (%s)"):format(nombre, c and c.nombre or "calidad " .. n)))
+	end
+	if descripcion then
+		item:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, limpio(descripcion))
+	end
+	Equipo.ajustarPieza(item)
+end
+
+function Equipo.nombreCalidad(n)
+	return calidades[n] and calidades[n].nombre or ""
+end
+
+-- Texto que se añade al mirar el objeto.
+function Equipo.describir(item, player)
+	local f = item and item:isItem() and datos[item:getId()]
+	if not f then
+		return ""
+	end
+	local partes = {}
+	if TIPOS[f.tipo] then
+		partes[#partes + 1] = TIPOS[f.tipo]
+	end
+	partes[#partes + 1] = f.conClases and listaClases(f) or "Todas las clases"
+	if f.nivel > 0 then
+		partes[#partes + 1] = "nivel " .. f.nivel
+	end
+	local lineas = { table.concat(partes, " · ") .. "." }
+	local c = calidadDe(item)
+	local b, lista = bonusDe(f, c), {}
+	for _, s in ipairs(STATS) do
+		local v = b[s.col]
+		if v ~= 0 then
+			lista[#lista + 1] = ("%s%d %s"):format(v > 0 and "+" or "", v, s.texto)
+		end
+	end
+	if #lista > 0 then
+		lineas[#lineas + 1] = (c and (mayuscula(c.nombre) .. ": ") or "Bonus: ") .. table.concat(lista, ", ") .. "."
+	end
+	local ok, motivo = Equipo.permite(player, item:getId())
+	if not ok then
+		lineas[#lineas + 1] = motivo
+	end
+	return limpio("\n" .. table.concat(lineas, "\n"))
+end
+
+-- Eventos ------------------------------------------------------------------------------------------------------
+
+local alMover = EventCallback("EquipoAlMover")
+function alMover.playerOnMoveItem(player, item, count, fromPosition, toPosition, fromCylinder, toCylinder)
+	-- ranuras del personaje: x = 0xFFFF, y = ranura (1-10); la 3 es la mochila (meter cosas dentro no es equipar)
+	if toPosition.x ~= CONTAINER_POSITION or toPosition.y < CONST_SLOT_HEAD or toPosition.y > CONST_SLOT_AMMO or toPosition.y == CONST_SLOT_BACKPACK then
+		return true
+	end
+	local ok, motivo = Equipo.permite(player, item:getId())
+	if not ok then
+		player:sendCancelMessage(limpio(motivo))
+		return false
+	end
+	return true
+end
+alMover:register()
+
+local alCambiar = EventCallback("EquipoInventario")
+function alCambiar.playerOnInventoryUpdate(player, item, slot, equip)
+	programar(player)
+end
+alCambiar:register()
+
+local entrar = CreatureEvent("EquipoLogin")
+function entrar.onLogin(player)
+	firmas[player:getId()], aplicado[player:getId()] = nil, nil
+	programar(player)
+	return true
+end
+entrar:register()
+
+local salir = CreatureEvent("EquipoLogout")
+function salir.onLogout(player)
+	local pid = player:getId()
+	firmas[pid], aplicado[pid], pendiente[pid] = nil, nil, nil
+	return true
+end
+salir:register()
+
+local arranque = GlobalEvent("EquipoArranque")
+function arranque.onStartup()
+	crearTablas()
+	sembrar()
+	escribirFuentes()
+	cargar()
+	version = leerVersion()
+	local n = 0
+	for _ in pairs(datos) do
+		n = n + 1
+	end
+	logger.info("[Equipo] {} piezas en otmmo_equipo", n)
+	return true
+end
+arranque:register()
+
+-- Cambios del panel: se relee la tabla y se reaplica a todos. Sin cambios, solo se comprueba la firma de cada uno
+-- (cubre anillos que caducan y piezas que se transforman sin evento de equipar).
+local revision = GlobalEvent("EquipoRevision")
+function revision.onThink(interval)
+	local v = leerVersion()
+	if v and v ~= version then
+		cargar()
+		version = v
+		firmas = {}
+		logger.info("[Equipo] tabla actualizada desde el panel")
+	end
+	for _, player in ipairs(Game.getPlayers()) do
+		if v ~= nil and firmas[player:getId()] == nil then
+			revisar(player:getId())
+		else
+			aplicar(player)
+		end
+	end
+	return true
+end
+revision:interval(REVISION)
+revision:register()
+
+-- Para probar (quitar antes de abrir): !equipo recargar | !equipo <id> (la fila tal como la ve el servidor)
+-- | !equipo dar <id> [calidad 1-3]. Solo Prueba Uno/Dos y los personajes de las cuentas kit-*.
+local cmd = TalkAction("!equipo")
+function cmd.onSay(player, words, param)
+	local nombre = player:getName()
+	if not player:getGroup():getAccess() and nombre ~= "Prueba Uno" and nombre ~= "Prueba Dos" and not nombre:find("^Kit") then
+		return true
+	end
+	local id, n = param:match("^dar (%d+) ?(%d?)$")
+	if id then
+		local item = player:addItem(tonumber(id), 1)
+		if item and tonumber(n) then
+			Equipo.marcarCalidad(item, tonumber(n), ItemType(tonumber(id)):getName(), "Objeto de prueba.")
+		end
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, item and "Hecho." or "No se pudo.")
+		return false
+	end
+	if param == "recargar" then
+		cargar()
+		version = leerVersion()
+		firmas = {}
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Equipo recargado.")
+		return false
+	end
+	local f = datos[tonumber(param) or 0]
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, f and limpio(("%s · %s · clases %s · nivel %d"):format(param, f.tipo, listaClases(f), f.nivel)) or "Sin fila.")
+	return false
+end
+cmd:separator(" ")
+cmd:groupType("normal")
+cmd:register()

@@ -6,7 +6,7 @@
 -- ponytail: precios provisionales a mano; revisar con el usuario cuando haya datos de juego.
 
 local NOMBRE = "Maren"
-local POS = Position(1414, 1354, 7) -- su tienda en Vigilia
+local POS = Position(1578, 1416, 7) -- su tienda en el puerto de Vigilia
 
 local CP = { ["á"] = "\225", ["é"] = "\233", ["í"] = "\237", ["ó"] = "\243", ["ú"] = "\250", ["ñ"] = "\241",
 	["Á"] = "\193", ["É"] = "\201", ["Í"] = "\205", ["Ó"] = "\211", ["Ú"] = "\218", ["¡"] = "\161", ["¿"] = "\191", ["·"] = "\183" }
@@ -43,6 +43,7 @@ npcConfig.shop = {
 	{ itemName = "hueso", clientId = 3115, sell = 2 },
 	{ itemName = "cuero", clientId = 5878, sell = 3 },
 	{ itemName = "carne", clientId = 3577, sell = 1 },
+	{ itemName = "tela", clientId = 5909, sell = 3 },
 }
 
 local keywordHandler = KeywordHandler:new()
@@ -95,3 +96,6 @@ function arranque.onStartup()
 	return true
 end
 arranque:register()
+
+EquipoFuentes = EquipoFuentes or {} -- columna «fuente» del panel de equipo
+table.insert(EquipoFuentes, { "Tienda de Maren", { 35562 } })

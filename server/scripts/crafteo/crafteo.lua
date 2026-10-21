@@ -25,18 +25,18 @@ local function cp(s)
 end
 
 local PROFESIONES = {
-	herreria = { nombre = "Herrería", storage = 47100, estacion = { item = 3458, pos = Position(1344, 1405, 7), aid = 46101 } },
-	alquimia = { nombre = "Alquimia", storage = 47101, estacion = { item = 8995, pos = Position(1346, 1415, 7), aid = 46102 } },
-	carpinteria = { nombre = "Carpintería", storage = 47102, estacion = { item = 2743, pos = Position(1349, 1405, 7), aid = 46103 } },
-	sastreria = { nombre = "Sastrería", storage = 47103, estacion = { item = 24414, pos = Position(1355, 1405, 7), aid = 46104 } },
-	cocina = { nombre = "Cocina", storage = 47104, estacion = { item = 2535, pos = Position(1354, 1415, 7), aid = 46105 } },
+	herreria = { nombre = "Herrería", storage = 47100, estacion = { item = 3458, pos = Position(1468, 1347, 7), aid = 46101 } },
+	alquimia = { nombre = "Alquimia", storage = 47101, estacion = { item = 8995, pos = Position(1470, 1358, 7), aid = 46102 } },
+	carpinteria = { nombre = "Carpintería", storage = 47102, estacion = { item = 2743, pos = Position(1474, 1347, 7), aid = 46103 } },
+	sastreria = { nombre = "Sastrería", storage = 47103, estacion = { item = 24414, pos = Position(1480, 1347, 7), aid = 46104 } },
+	cocina = { nombre = "Cocina", storage = 47104, estacion = { item = 2535, pos = Position(1480, 1358, 7), aid = 46105 } },
 }
 
 -- Puertas de los talleres (maps/vigilia/construccion.json «puertas_publicas»): se abren al arrancar para que
 -- el clic en una estación camine hasta ella sin abrir la puerta antes. Quien la cierre, la cierra.
-local PUERTAS_TALLERES = { { 1345, 1409 }, { 1349, 1409 }, { 1355, 1409 }, { 1346, 1411 }, { 1354, 1411 }, { 1358, 1410 } }
+local PUERTAS_TALLERES = { { 1469, 1352 }, { 1475, 1352 }, { 1481, 1352 }, { 1470, 1354 }, { 1480, 1354 }, { 1484, 1353 } }
 
-local M = { mineral = 5880, madera = 5901, hierba = 3736, hueso = 3115, lingote = 3110, mango = 5941, cuero = 5878, carne = 3577 }
+local M = { mineral = 5880, madera = 5901, hierba = 3736, hueso = 3115, lingote = 3110, mango = 5941, cuero = 5878, carne = 3577, tela = 5909 }
 
 -- equipo = «arma» | «escudo» | «armadura»: tira calidad y aplica el bono al atributo que toca.
 local RECETAS = {
@@ -45,7 +45,7 @@ local RECETAS = {
 	{ id = 3, prof = "herreria", nombre = "Espada de hierro", nivel = 3, resultado = 3264, cantidad = 1, xp = 25, equipo = "arma", ing = { { M.lingote, 3 }, { M.mango, 1 } } },
 	{ id = 4, prof = "herreria", nombre = "Yelmo de hierro", nivel = 4, resultado = 3353, cantidad = 1, xp = 25, equipo = "armadura", ing = { { M.lingote, 3 } } },
 	{ id = 5, prof = "herreria", nombre = "Escudo de acero", nivel = 6, resultado = 3409, cantidad = 1, xp = 40, equipo = "escudo", ing = { { M.lingote, 5 }, { M.madera, 2 } } },
-	{ id = 6, prof = "herreria", nombre = "Cota de mallas", nivel = 8, resultado = 3358, cantidad = 1, xp = 60, equipo = "armadura", ing = { { M.lingote, 6 } } },
+	{ id = 6, prof = "herreria", nombre = "Armadura de latón", nivel = 8, resultado = 3359, cantidad = 1, xp = 60, equipo = "armadura", ing = { { M.lingote, 6 } } }, -- la cota de mallas ya viene en el kit del Guardián
 	{ id = 11, prof = "carpinteria", nombre = "Mango", nivel = 1, resultado = M.mango, cantidad = 1, xp = 5, ing = { { M.madera, 2 } } },
 	{ id = 12, prof = "carpinteria", nombre = "Lanza", nivel = 2, resultado = 3277, cantidad = 1, xp = 15, equipo = "arma", ing = { { M.madera, 2 }, { M.lingote, 1 } } },
 	{ id = 13, prof = "carpinteria", nombre = "Escudo de madera", nivel = 3, resultado = 3412, cantidad = 1, xp = 20, equipo = "escudo", ing = { { M.madera, 5 } } },
@@ -60,6 +60,10 @@ local RECETAS = {
 	{ id = 33, prof = "sastreria", nombre = "Pantalones de cuero", nivel = 3, resultado = 3559, cantidad = 1, xp = 20, equipo = "armadura", ing = { { M.cuero, 4 } } },
 	{ id = 34, prof = "sastreria", nombre = "Armadura de cuero", nivel = 4, resultado = 3361, cantidad = 1, xp = 25, equipo = "armadura", ing = { { M.cuero, 6 } } },
 	{ id = 35, prof = "sastreria", nombre = "Armadura tachonada", nivel = 8, resultado = 3378, cantidad = 1, xp = 45, equipo = "armadura", ing = { { M.cuero, 6 }, { M.lingote, 2 } } },
+	-- tela para Hechicero y Druida (la sueltan bandidos y contrabandistas)
+	{ id = 36, prof = "sastreria", nombre = "Túnica roja", nivel = 2, resultado = 3564, cantidad = 1, xp = 15, equipo = "armadura", ing = { { M.tela, 3 } } },
+	{ id = 37, prof = "sastreria", nombre = "Sombrero de bruja", nivel = 4, resultado = 9653, cantidad = 1, xp = 25, equipo = "armadura", ing = { { M.tela, 3 }, { M.cuero, 1 } } },
+	{ id = 38, prof = "sastreria", nombre = "Abrigo étnico", nivel = 8, resultado = 8064, cantidad = 1, xp = 45, equipo = "armadura", ing = { { M.tela, 6 }, { M.cuero, 2 } } },
 	-- Cocina: platos que se comen (comida = efecto en server/scripts/crafteo/comida.lua, por actionid).
 	{ id = 41, prof = "cocina", nombre = "Jamón asado", nivel = 1, resultado = 3582, cantidad = 1, xp = 6, comida = 46301, ing = { { M.carne, 2 } } },
 	{ id = 42, prof = "cocina", nombre = "Caldo de huesos", nivel = 3, resultado = 9079, cantidad = 1, xp = 12, comida = 46302, ing = { { M.hueso, 2 }, { M.hierba, 2 } } },
@@ -134,21 +138,16 @@ local function tirarCalidad(n)
 	return CALIDADES[1]
 end
 
+-- La calidad (poco común, rara, épica) la guarda Equipo en el objeto: el extra al atributo y el multiplicador de los
+-- bonus salen de otmmo_calidades y se editan en el panel.
 local function aplicarCalidad(item, receta, calidad, autor)
-	if calidad.bono > 0 then
-		local tipo = ItemType(receta.resultado)
-		if receta.equipo == "arma" then
-			if tipo:getAttack() > 0 then
-				item:setAttribute(ITEM_ATTRIBUTE_ATTACK, tipo:getAttack() + calidad.bono)
-			end
-		elseif receta.equipo == "escudo" then
-			item:setAttribute(ITEM_ATTRIBUTE_DEFENSE, tipo:getDefense() + calidad.bono)
-		elseif receta.equipo == "armadura" then
-			item:setAttribute(ITEM_ATTRIBUTE_ARMOR, tipo:getArmor() + calidad.bono)
-		end
+	local descripcion = ("Calidad %s. Hecho por %s."):format(calidad.nombre, autor)
+	if calidad.bono > 0 and Equipo then
+		Equipo.marcarCalidad(item, calidad.bono, receta.nombre:lower(), descripcion)
+		return
 	end
 	item:setAttribute(ITEM_ATTRIBUTE_NAME, cp(receta.nombre:lower() .. " (" .. calidad.nombre .. ")"))
-	item:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, cp(("Calidad %s. Hecho por %s."):format(calidad.nombre, autor)))
+	item:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, cp(descripcion))
 end
 
 local function puedeFabricar(player, receta)
@@ -327,3 +326,11 @@ function cmdMat.onSay(player)
 end
 cmdMat:groupType("normal")
 cmdMat:register()
+
+-- Dónde se consigue cada pieza (columna «fuente» del panel de equipo)
+EquipoFuentes = EquipoFuentes or {}
+for _, r in ipairs(RECETAS) do
+	if r.equipo then
+		table.insert(EquipoFuentes, { "Crafteo: " .. PROFESIONES[r.prof].nombre, { r.resultado } })
+	end
+end
