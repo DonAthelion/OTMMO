@@ -278,6 +278,12 @@ MainWindow
           text: Hechicero
           margin-bottom: -5
           text-offset: 20 -3
+        CheckBoxCircle
+          id: Cazador
+          text-horizontal-auto-resize: true
+          text: Cazador
+          margin-bottom: -5
+          text-offset: 20 -3
       Panel
         id: panelRecommendedWorld
         visible: false

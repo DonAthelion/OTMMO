@@ -247,7 +247,7 @@ SpellInfo = {
 
 -- OT-MMO: solo las habilidades de nuestras clases (server/scripts/clases/*.lua). Reemplaza la lista de Tibia.
 -- id = id del hechizo en el servidor (cooldowns); clientId = posición en la tira de iconos propios.
--- vocations: ids promovidos que usa translateVocation (Guardian=Knight 4->8, Druida 2->6, Hechicero 1->5).
+-- vocations: ids promovidos que usa translateVocation (Guardian=Knight 4->8, Druida 2->6, Hechicero 1->5, Cazador=Paladin 3->7).
 SpellInfo.Default = {
     ['Golpe Aturdidor'] = { id = 61, name = 'Golpe Aturdidor', words = 'golpe aturdidor', type = 'Instant', level = 1, mana = 15, soul = 0, maglevel = 0, icon = '', clientId = 0, group = { [1] = 1000 }, needTarget = true, parameter = false, range = 1, exhaustion = 8000, premium = false, vocations = {4, 8}, special = false, source = 0 },
     ['Provocación'] = { id = 93, name = 'Provocación', words = 'provocar', type = 'Instant', level = 1, mana = 10, soul = 0, maglevel = 0, icon = '', clientId = 1, group = { [3] = 1000 }, needTarget = false, parameter = false, range = -1, exhaustion = 8000, premium = false, vocations = {4, 8}, special = false, source = 0 },
@@ -258,6 +258,9 @@ SpellInfo.Default = {
     ['Proyectil Arcano'] = { id = 88, name = 'Proyectil Arcano', words = 'proyectil arcano', type = 'Instant', level = 1, mana = 10, soul = 0, maglevel = 0, icon = '', clientId = 6, group = { [1] = 1000 }, needTarget = true, parameter = false, range = 4, exhaustion = 2000, premium = false, vocations = {1, 5}, special = false, source = 0 },
     ['Nova de Hielo'] = { id = 118, name = 'Nova de Hielo', words = 'nova de hielo', type = 'Instant', level = 1, mana = 30, soul = 0, maglevel = 0, icon = '', clientId = 7, group = { [1] = 1000 }, needTarget = false, parameter = false, range = -1, exhaustion = 10000, premium = false, vocations = {1, 5}, special = false, source = 0 },
     ['Escudo Arcano'] = { id = 44, name = 'Escudo Arcano', words = 'escudo arcano', type = 'Instant', level = 1, mana = 25, soul = 0, maglevel = 0, icon = '', clientId = 8, group = { [3] = 1000 }, needTarget = false, parameter = false, range = -1, exhaustion = 30000, premium = false, vocations = {1, 5}, special = false, source = 0 },
+    ['Disparo Certero'] = { id = 111, name = 'Disparo Certero', words = 'disparo certero', type = 'Instant', level = 1, mana = 10, soul = 0, maglevel = 0, icon = '', clientId = 9, group = { [1] = 1000 }, needTarget = true, parameter = false, range = 6, exhaustion = 2000, premium = false, vocations = {3, 7}, special = false, source = 0 },
+    ['Lluvia de Flechas'] = { id = 124, name = 'Lluvia de Flechas', words = 'lluvia de flechas', type = 'Instant', level = 1, mana = 30, soul = 0, maglevel = 0, icon = '', clientId = 10, group = { [1] = 1000 }, needTarget = true, parameter = false, range = 6, exhaustion = 10000, premium = false, vocations = {3, 7}, special = false, source = 0 },
+    ['Llamar al Lobo'] = { id = 194, name = 'Llamar al Lobo', words = 'llamar lobo', type = 'Instant', level = 1, mana = 40, soul = 0, maglevel = 0, icon = '', clientId = 11, group = { [3] = 1000 }, needTarget = false, parameter = false, range = -1, exhaustion = 20000, premium = false, vocations = {3, 7}, special = false, source = 0 },
 }
 
 VocationNames = {

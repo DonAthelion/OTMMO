@@ -552,6 +552,29 @@ function ApiJson.createDefaultSettings()
     end
 end
 
+-- OT-MMO: un perfil de teclas guardado sin nada (p. ej. el del Cazador, que antes venía vacío) toma el de fábrica,
+-- para que la barra 1-0 salga rellena también a quien ya tenía la configuración guardada.
+function ApiJson.completarPerfilesVacios()
+    local defecto = readJsonFile(DEFAULT_OPTIONS_FILE)
+    local sets = state.array and state.array.hotkeyOptions and state.array.hotkeyOptions.hotkeySets
+    local setsDefecto = defecto and defecto.hotkeyOptions and defecto.hotkeyOptions.hotkeySets
+    if not sets or not setsDefecto then
+        return
+    end
+    local cambio = false
+    for nombre, perfil in pairs(setsDefecto) do
+        local guardado = sets[nombre]
+        local vacio = not guardado or not guardado.actionBarOptions or #(guardado.actionBarOptions.mappings or {}) == 0
+        if vacio and perfil.actionBarOptions and #(perfil.actionBarOptions.mappings or {}) > 0 then
+            sets[nombre] = perfil
+            cambio = true
+        end
+    end
+    if cambio then
+        ApiJson.saveData()
+    end
+end
+
 function ApiJson.refreshState()
     state.bootstrapComplete = rebuildStateFromArray()
     return state.bootstrapComplete
@@ -565,6 +588,8 @@ function ApiJson.bootstrap()
     if not state.array then
         if not ApiJson.loadData(DEFAULT_SETTINGS_FILE) then
             ApiJson.createDefaultSettings()
+        else
+            ApiJson.completarPerfilesVacios()
         end
     end
 

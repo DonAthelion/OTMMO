@@ -278,6 +278,8 @@ local TRADUCCIONES = {
     { "^You may not attack this person%.$", "No puedes atacar a esa persona." },
     { "^You cannot use this object%.$", "No puedes usar esto." },
     { "^It is locked%.$", "Está cerrada con llave." },
+    { "^You can only use it on creatures%.$", "Elige un objetivo primero." },
+    { "^You need to equip a weapon to use this spell%.$", "Necesitas un arma equipada." },
     { "^Please choose your outfit%.$", "Elige el aspecto de tu personaje." },
     { "^You cannot use objects that are in a protection zone%.$", "No puedes usar objetos en una zona protegida." },
     { "^Too far away%.$", "Está demasiado lejos." },
