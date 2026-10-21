@@ -1,4 +1,5 @@
 import { Appearances, Appearance } from '../proto/appearances';
+import { B } from './base'
 
 export interface AppearanceData {
   objects: Map<number, Appearance>;
@@ -16,7 +17,7 @@ function buildLookup(list: Appearance[]): Map<number, Appearance> {
 }
 
 export async function loadAppearances(
-  url = '/appearances.dat',
+  url = B + 'appearances.dat',
   onProgress?: (fraction: number) => void,
 ): Promise<AppearanceData> {
   const { fetchWithProgress } = await import('./fetchWithProgress');

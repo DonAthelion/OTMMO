@@ -17,6 +17,7 @@ import type { ResolvedTileset } from './tilesets/TilesetTypes'
 import { loadCreatureDatabase, CreatureDatabase } from './creatures/CreatureDatabase'
 import { SpawnManager } from './creatures/SpawnManager'
 import { applyMonsterSpawns, applyNpcSpawns } from './creatures/applySpawns'
+import { B } from './base'
 
 export interface InitProgress {
   setStatus: (msg: string) => void
@@ -97,8 +98,8 @@ export async function loadAssets(
   // Step 3: Appearances
   progress.setStatus('Loading appearances...')
   const appearancesUrl = catalog.appearancesFile
-    ? `/sprites-png/${catalog.appearancesFile}`
-    : '/appearances.dat'
+    ? `${B}sprites-png/${catalog.appearancesFile}`
+    : B + 'appearances.dat'
   const appearances = await loadAppearances(appearancesUrl, stepProgress)
   if (signal.destroyed) return null
   nextStep()
@@ -119,7 +120,7 @@ export async function loadAssets(
     const brushData = await loadBrushData(stepProgress)
     const nextId = { value: brushData.brushes.length + 1 }
 
-    const wallsXml = await fetch('/data/materials/brushs/walls.xml').then(r => r.text())
+    const wallsXml = await fetch(B + 'data/materials/brushs/walls.xml').then(r => r.text())
     const wallBrushes = parseWallBrushesXml(wallsXml, nextId)
     console.log(`[WallLoader] Loaded ${wallBrushes.length} wall brushes`)
 
@@ -129,7 +130,7 @@ export async function loadAssets(
     const allDoodads: DoodadBrush[] = []
     for (const file of doodadFiles) {
       try {
-        const xml = await fetch(`/data/materials/brushs/${file}`).then(r => r.text())
+        const xml = await fetch(`${B}data/materials/brushs/${file}`).then(r => r.text())
         const { carpets, tables } = parseCarpetBrushesXml(xml, nextId)
         const doodads = parseDoodadBrushesXml(xml, nextId)
         allCarpets.push(...carpets)

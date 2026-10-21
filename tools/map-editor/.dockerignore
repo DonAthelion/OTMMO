@@ -1,0 +1,11 @@
+data/
+yatme/node_modules/
+yatme/dist/
+yatme/coverage/
+yatme/tibia/
+yatme/maps/
+scripts/
+sonda/
+*.otbm
+*.dat
+*.bmp.lzma

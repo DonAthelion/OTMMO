@@ -1,3 +1,4 @@
+import { B } from './base'
 const SHEET_SIZE = 384;
 
 const SPRITE_DIMENSIONS: Record<number, { width: number; height: number }> = {
@@ -31,7 +32,7 @@ export interface SpriteCatalogResult {
 }
 
 export async function loadSpriteCatalog(
-  catalogUrl = '/sprites-png/catalog-content.json',
+  catalogUrl = B + 'sprites-png/catalog-content.json',
   onProgress?: (fraction: number) => void,
 ): Promise<SpriteCatalogResult> {
   const { fetchTextWithProgress } = await import('./fetchWithProgress');
@@ -91,7 +92,7 @@ function loadSheetImage(file: string): Promise<HTMLImageElement> {
       resolve(img);
     };
     img.onerror = () => reject(new Error(`Failed to load sheet: ${file}`));
-    img.src = `/sprites-png/${file}`;
+    img.src = `${B}sprites-png/${file}`;
   });
 }
 

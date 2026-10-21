@@ -151,6 +151,32 @@ services:
       canary:
         aliases: [otmmo-panel]
 
+  # Editor de mapas YATME en https://…/ot-admin/editor/ (tools/map-editor/Dockerfile). Sin puertos publicados: solo lo
+  # alcanza el Caddy compartido por la red canary, y el Caddy lo pone detrás del forward_auth del panel
+  # (/ot-admin/api/verificar: rol mapper o admin). La imagen no lleva assets de Tibia: llegan por volúmenes de solo
+  # lectura; lo único que escribe es maps/vigilia (al guardar). Ver docs/map-editor/MAP_EDITOR_DEPLOYMENT.md.
+  editor:
+    build:
+      context: ../tools/map-editor
+      args:
+        EDITOR_BASE: /ot-admin/editor
+    restart: unless-stopped
+    user: "0:0"                     # maps/vigilia es de root en el host
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      EDITOR_BASE: /ot-admin/editor
+    volumes:
+      - ../tools/map-editor/data/sprites-png:/assets:ro
+      - ../tools/map-editor/data/editor:/editor-data:ro
+      - ../server/xml/items.xml:/items.xml:ro
+      - ../maps/vigilia:/maps
+    networks:
+      canary:
+        aliases: [otmmo-editor]
+
 networks:
   canary:
     external: true

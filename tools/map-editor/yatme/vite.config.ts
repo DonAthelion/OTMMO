@@ -27,6 +27,8 @@ function serveStaticDir(urlPrefix: string, dirPath: string) {
 
 // https://vite.dev/config/
 export default defineConfig({
+  // OT-MMO: EDITOR_BASE=/ot-admin/editor al compilar para servirlo detrás del panel (ver docs/map-editor/MAP_EDITOR_DEPLOYMENT.md)
+  base: process.env.EDITOR_BASE ? process.env.EDITOR_BASE.replace(/\/+$/, '') + '/' : '/',
   plugins: [
     tailwindcss(),
     react(),

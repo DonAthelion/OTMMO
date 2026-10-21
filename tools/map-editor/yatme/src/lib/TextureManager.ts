@@ -1,10 +1,11 @@
 import { Assets, Texture, Rectangle, TextureSource } from 'pixi.js'
 import { findSheet, type SheetInfo } from './sprites'
+import { B } from './base'
 
 // Pixel art: nearest-neighbor sampling, no interpolation bleeding
 TextureSource.defaultOptions.scaleMode = 'nearest'
 
-const SPRITES_BASE = '/sprites-png/'
+const SPRITES_BASE = B + 'sprites-png/'
 
 const sheetTextureCache = new Map<string, Texture>()
 const sheetLoadPromises = new Map<string, Promise<Texture>>()

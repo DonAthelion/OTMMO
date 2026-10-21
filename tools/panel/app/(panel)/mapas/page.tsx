@@ -6,10 +6,11 @@ import { Cabecera, bytes, fechaMs } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
 
-const EDITOR = process.env.PANEL_MAP_EDITOR_URL || "http://127.0.0.1:5180/";
-// El editor YATME escucha solo en 127.0.0.1 del servidor y no tiene login: desde fuera se abre con un túnel SSH
-// (ssh -L 5180:127.0.0.1:5180 servidor). No se publica por el Caddy.
-const NOTA_EDITOR = "Solo desde el servidor: abre antes un túnel SSH (ssh -L 5180:127.0.0.1:5180 …).";
+// El editor YATME se sirve en /ot-admin/editor/ (contenedor «editor»), detrás del forward_auth del Caddy contra
+// /ot-admin/api/verificar: solo entra quien tiene sesión del panel con rol mapper o admin. Es una ruta fuera de Next:
+// enlace <a> normal con el basePath puesto a mano. PANEL_MAP_EDITOR_URL permite apuntar a otro sitio (desarrollo).
+const EDITOR = process.env.PANEL_MAP_EDITOR_URL || `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/editor/`;
+const NOTA_EDITOR = "Abre el editor de mapas (YATME). Guarda en maps/vigilia; luego se publica desde aquí.";
 
 export default async function Mapas() {
   const u = await exigirPagina("viewer");
@@ -21,7 +22,7 @@ export default async function Mapas() {
   return (
     <>
       <Cabecera ceja="Mundo" titulo="Mapas">
-        <a href={EDITOR} target="_blank" rel="noopener" className="boton" title={NOTA_EDITOR}>Editar en YATME ↗</a>
+        {puede(u.rol, "mapper") && <a href={EDITOR} target="_blank" rel="noopener" className="boton" title={NOTA_EDITOR}>Editar en YATME ↗</a>}
         {puede(u.rol, "mapper") && <Link href="/mapas/publicar" className="boton boton-oro">Publicar…</Link>}
       </Cabecera>
       {/* Una fila por carpeta: lo que importa es si el candidato coincide con lo que carga el servidor. */}
@@ -50,7 +51,7 @@ export default async function Mapas() {
                     </td>
                     <td className="whitespace-nowrap text-xs">{otbm ? fechaMs(otbm.modificado) : ""}</td>
                     <td className="text-xs text-fg-muted" title={c.archivos.map((a) => a.nombre).join("\n")}>{c.archivos.length}</td>
-                    <td>{c.id === "vigilia" && <a href={EDITOR} target="_blank" rel="noopener" className="boton py-1.5" title={NOTA_EDITOR}>Editar</a>}</td>
+                    <td>{c.id === "vigilia" && puede(u.rol, "mapper") && <a href={EDITOR} target="_blank" rel="noopener" className="boton py-1.5" title={NOTA_EDITOR}>Editar</a>}</td>
                   </tr>
                 );
               })}
@@ -60,8 +61,8 @@ export default async function Mapas() {
       </section>
       <p className="mt-3 max-w-[75ch] text-xs leading-relaxed text-fg-faint">
         Vigilia es lo que se edita en YATME; staging es el combinado versionado (combinar_mundo.py); servidor es lo que Canary carga al
-        arrancar. El editor YATME corre aparte en 127.0.0.1:5180 del servidor (tools/map-editor/arrancar.sh), sin login y sin publicar:
-        «Editar» solo abre desde el propio servidor o con un túnel SSH (ssh -L 5180:127.0.0.1:5180 …).
+        arrancar. «Editar» abre el editor YATME en /ot-admin/editor/ (rol mapper o admin): al guardar escribe en maps/vigilia, y
+        de ahí se combina y se publica con «Publicar…».
       </p>
 
       <section className="seccion mt-10">

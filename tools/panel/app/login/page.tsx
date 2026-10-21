@@ -18,22 +18,37 @@ const MENSAJES: Record<string, string> = {
   Configuration: "Error de configuración del inicio de sesión (revisa .env.local).",
 };
 
-export default async function Login({ searchParams }: { searchParams: Promise<{ error?: string; code?: string }> }) {
-  if (await usuarioActual()) redirect("/");
+// Vuelta tras el login: SOLO al editor de mapas (/ot-admin/editor/…), que vive fuera de Next (forward_auth de Caddy).
+// Cualquier otro callbackUrl se ignora (nada de redirecciones abiertas).
+const BASE = process.env.PANEL_BASE_PATH || "";
+function vueltaEditor(cb?: string): string | null {
+  if (!cb || !cb.startsWith(`${BASE}/editor/`) || cb.includes("//") || cb.includes("\\")) return null;
+  return cb.slice(BASE.length); // sin basePath: el callback redirect de Auth.js se lo vuelve a poner
+}
+
+export default async function Login({ searchParams }: { searchParams: Promise<{ error?: string; code?: string; callbackUrl?: string }> }) {
   const sp = await searchParams;
   const h = await headers();
+  const vuelta = vueltaEditor(sp.callbackUrl);
+  if (await usuarioActual()) {
+    if (vuelta) {
+      const origen = process.env.AUTH_URL ? new URL(process.env.AUTH_URL).origin : `${h.get("x-forwarded-proto") || "http"}://${h.get("host")}`;
+      redirect(`${origen}${BASE}${vuelta}`); // URL absoluta: Next no le antepone el basePath
+    }
+    redirect("/");
+  }
   const local = loginLocalHabilitado() && esPeticionLocal(h);
   const discord = discordConfigurado();
   const error = sp.code && MENSAJES[sp.code] ? MENSAJES[sp.code] : sp.error ? MENSAJES[sp.error] || "No se pudo iniciar sesión." : "";
 
   async function conDiscord() {
     "use server";
-    await signIn("discord", { redirectTo: "/" });
+    await signIn("discord", { redirectTo: vuelta || "/" });
   }
   async function conContrasena(fd: FormData) {
     "use server";
     try {
-      await signIn("local", { password: String(fd.get("password") || ""), redirectTo: "/" });
+      await signIn("local", { password: String(fd.get("password") || ""), redirectTo: vuelta || "/" });
     } catch (e) {
       if (e instanceof AuthError) {
         const code = (e as { code?: string }).code || "";

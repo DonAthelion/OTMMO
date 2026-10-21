@@ -1,3 +1,4 @@
+import { B } from '../base'
 // Parse RME XML brush/border definitions into our data structures.
 // RME's XML files contain unescaped '&' in attribute values (not valid XML).
 // We sanitize before parsing with DOMParser.
@@ -308,14 +309,14 @@ export async function loadBrushData(
 
   // Load borders (~33% of brush loading)
   const bordersXml = await fetchTextWithProgress(
-    '/data/materials/borders/borders.xml',
+    B + 'data/materials/borders/borders.xml',
     onProgress ? (f) => onProgress(f * 0.33) : undefined,
   )
   const borders = parseBordersXml(bordersXml)
 
   // Load ground brushes (~67% of brush loading)
   const groundsXml = await fetchTextWithProgress(
-    '/data/materials/brushs/grounds.xml',
+    B + 'data/materials/brushs/grounds.xml',
     onProgress ? (f) => onProgress(0.33 + f * 0.67) : undefined,
   )
   const nextId = { value: 1 }

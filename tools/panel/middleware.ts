@@ -7,7 +7,8 @@ import { auth } from "@/lib/auth";
 // en vivo (lib/guard.ts). Runtime Node (estable en Next 15.5) para usar la misma config de Auth.js.
 export default auth((req) => {
   const p = req.nextUrl.pathname;
-  if (!p.startsWith("/api/") || p.startsWith("/api/auth/")) return NextResponse.next();
+  // /api/verificar (puerta del editor para forward_auth) decide ella misma: 302 al login o 401/403.
+  if (!p.startsWith("/api/") || p.startsWith("/api/auth/") || p === "/api/verificar") return NextResponse.next();
   if (req.auth?.user?.rol) return NextResponse.next();
   return NextResponse.json({ error: "No autenticado" }, { status: 401 });
 });

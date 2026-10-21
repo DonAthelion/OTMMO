@@ -1,4 +1,5 @@
 import type { AppearanceData } from './appearances'
+import { B } from './base'
 
 export type ItemType = 'depot' | 'mailbox' | 'trashholder' | 'container' | 'door' | 'magicfield' | 'teleport' | 'bed' | 'key'
 
@@ -21,7 +22,7 @@ export interface ItemInfo {
 export type ItemRegistry = Map<number, ItemInfo>
 
 export async function loadItems(
-  url = '/data/items.xml',
+  url = B + 'data/items.xml',
   onProgress?: (fraction: number) => void,
 ): Promise<ItemRegistry> {
   const { fetchTextWithProgress } = await import('./fetchWithProgress')

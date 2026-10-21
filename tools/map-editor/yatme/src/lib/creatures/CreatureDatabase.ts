@@ -1,4 +1,5 @@
 import type { CreatureType } from './types'
+import { B } from '../base'
 
 function intAttr(el: Element, name: string, fallback = 0): number {
   const v = el.getAttribute(name)
@@ -77,8 +78,8 @@ export class CreatureDatabase {
 }
 
 export async function loadCreatureDatabase(
-  monstersUrl = '/data/creatures/monsters.xml',
-  npcsUrl = '/data/creatures/npcs.xml',
+  monstersUrl = B + 'data/creatures/monsters.xml',
+  npcsUrl = B + 'data/creatures/npcs.xml',
 ): Promise<CreatureDatabase> {
   const db = new CreatureDatabase()
   const results = await Promise.allSettled([

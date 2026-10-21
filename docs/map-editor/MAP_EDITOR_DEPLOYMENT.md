@@ -1,5 +1,86 @@
 # Editor de mapas — puesta en marcha
 
+## En producción: https://cacas.duckhosting.com.mx/ot-admin/editor/ (detrás del login del panel)
+
+El editor se sirve como contenedor `editor` (`tools/map-editor/Dockerfile`, servicio en `deploy/docker-compose.yml`)
+**sin puertos publicados**, solo en la red `canary` con alias `otmmo-editor` (puerto interno 8080). El Caddy compartido
+lo pone detrás de un `forward_auth` contra el panel: cada petición (página, JS, sprites, `/data/*`, `/api/*`) se
+pregunta antes a `/ot-admin/api/verificar`, que responde:
+
+| Situación | Respuesta de `verificar` → lo que ve el navegador |
+|---|---|
+| Sesión con rol **mapper** o **admin** | 200 → el Caddy pasa la petición al editor (con `X-Otmmo-Usuario` y `X-Otmmo-Rol` para el registro de guardados) |
+| Sin sesión, navegación HTML | 302 → `/ot-admin/login?callbackUrl=/ot-admin/editor/` (al entrar vuelve al editor) |
+| Sin sesión, recurso o API | 401 JSON |
+| Sesión con rol viewer | 403 JSON |
+
+Detalles:
+- El basePath de Next quita `/ot-admin`: la ruta es `tools/panel/app/api/verificar/route.ts` (`/api/verificar` para
+  Next) y el middleware la deja pasar para que decida ella. El login solo acepta `callbackUrl` que empiecen por
+  `/ot-admin/editor/` (sin redirecciones abiertas).
+- El frontend se compila con `EDITOR_BASE=/ot-admin/editor` (base de Vite) y el servidor de YATME cuelga todo de ese
+  prefijo (`EDITOR_BASE` en tiempo de ejecución): `src/lib/base.ts` y `server/index.ts`, parches `OT-MMO:`.
+- La imagen no lleva assets de Tibia ni mapas. Volúmenes: `tools/map-editor/data/sprites-png` → `/assets` (ro),
+  `tools/map-editor/data/editor` → `/editor-data` (ro, `monsters.xml`), `server/xml/items.xml` → `/items.xml` (ro),
+  `maps/vigilia` → `/maps` (rw: lo único que escribe, al guardar). Sistema de archivos de solo lectura, sin
+  capacidades; corre como root porque `maps/vigilia` es de root en el host.
+- El editor no tiene autenticación propia: su única puerta es el Caddy. No publicar nunca su puerto.
+
+### Bloque para `/opt/canary/Caddyfile` (sitio `cacas.duckhosting.com.mx`), ANTES del `handle /ot-admin*` del panel
+
+```caddy
+    # /ot-admin/editor/* — editor de mapas YATME (contenedor otmmo-editor), solo con sesión del panel (mapper/admin).
+    # «route» fija el orden: primero se borran las cabeceras X-Otmmo-* que mande el cliente, luego forward_auth
+    # (que pone las verdaderas), luego el proxy.
+    handle /ot-admin/editor* {
+        route {
+            request_header -X-Otmmo-Usuario
+            request_header -X-Otmmo-Rol
+            forward_auth otmmo-panel:3020 {
+                uri /ot-admin/api/verificar
+                copy_headers X-Otmmo-Usuario X-Otmmo-Rol
+            }
+            reverse_proxy otmmo-editor:8080
+        }
+    }
+```
+
+(Sin `route`, Caddy ordena `request_header` DESPUÉS de `forward_auth` y borraría las cabeceras buenas: comprobado.)
+
+### Desplegar (lo hace el responsable del servidor)
+
+```bash
+cd /root/proyectos/ot-mmo
+# 0. Requisitos en el host (una vez): sprites convertidos y XML de criaturas
+tools/map-editor/preparar.sh                                   # crea tools/map-editor/data/sprites-png
+python3 -I tools/map-editor/scripts/generar_criaturas.py      # crea tools/map-editor/data/editor/monsters.xml
+# 1. Editor y panel (el panel cambia: /api/verificar, middleware, login con vuelta y botón «Editar»)
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env build editor panel
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --no-deps editor panel
+# 2. Caddy: añadir el bloque de arriba antes de «handle /ot-admin*» y recargar (el Caddyfile está montado como
+#    archivo: ver docs/DECISIONS.md D-007 sobre editar sin cambiar el inodo)
+docker exec canary-caddy caddy reload --config /etc/caddy/Caddyfile
+```
+
+Comprobar después: `curl -s -o /dev/null -w '%{http_code}' https://cacas.duckhosting.com.mx/ot-admin/editor/` → 401;
+con `Accept: text/html` → 302 al login; desde el navegador con sesión de mapper/admin → carga, y `docker logs
+otmmo-editor-1 | grep guardado` registra quién guardó.
+
+### Prueba local hecha (21-oct-2026), sin tocar canary-caddy ni otmmo
+
+Tres contenedores en la red del host, todo en 127.0.0.1: el editor (imagen del Dockerfile, mapa en una copia), un panel
+de prueba (imagen de `tools/panel` con login de emergencia y secretos aleatorios, sin la `.env.local` real) y un Caddy
+`caddy:2.11.2-alpine` propio con el bloque de arriba. Resultados:
+- Sin sesión: página → 302 al login; JS, sprites, `catalog-content.json`, `/data/items.xml`, `/data/creatures/monsters.xml`,
+  `appearances.dat` y `/api/map` → **401**; POST de guardado → 401; variantes (`/OT-ADMIN/EDITOR/…`, `..`, `%2F`) → 401.
+- Login de emergencia con `callbackUrl=/ot-admin/editor/` → vuelve al editor. Con la cookie: página, JS (1 MB), catálogo,
+  items.xml y mapa → 200.
+- Chrome (contexto aislado): sin cookie termina en el login; con cookie el editor carga (48 363 casillas), se pone un
+  barril y Ctrl+S → `200 {"ok":true}`; el diff del validador da exactamente esa casilla.
+- Cabecera `X-Otmmo-Usuario` falsificada por el cliente → reemplazada por la real («Admin local (admin)») en el registro.
+
+## En local (sin panel)
+
 Herramienta **local**. Los assets de Tibia son propiedad de CipSoft: el editor escucha solo en `127.0.0.1`, no pasa por
 el Caddy compartido y no se publica en ninguna ruta pública. Nada de `tools/map-editor/data/` entra en git.
 

@@ -1,11 +1,12 @@
 import type { MapBundle, MapStorageProvider } from './MapStorageProvider'
 import { toArrayBuffer } from '../triggerDownload'
+import { B } from '../base'
 
 export class ServerStorageProvider implements MapStorageProvider {
   readonly canSave = true
   private baseUrl: string
 
-  constructor(baseUrl = '/api') {
+  constructor(baseUrl = B + 'api') {
     this.baseUrl = baseUrl
   }
 
