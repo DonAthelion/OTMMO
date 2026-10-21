@@ -294,6 +294,19 @@ local TRADUCCIONES = {
 local TROZOS = {
     { "It weighs (.-) oz%.", "Pesa %1 oz." },
     { "They weigh (.-) oz%.", "Pesan %1 oz." },
+    { "\nClassification: %d+ Tier: %d+%.", "" },   -- clases y niveles de la Forja de Tibia: no existen en OT-MMO
+    { "^Today's boosted boss: .-$", "" }, { "^Today's boosted creature: .-$", "" },
+    -- Monedas y materiales (botín, mirar): items.xml conserva los nombres de Tibia porque los monstruos de Canary
+    -- buscan su botín por nombre. Primero el plural con cantidad, luego el singular con artículo.
+    { "(%d+) gold coins", "%1 monedas de oro" }, { "%f[%a]an? gold coin%f[%A]", "una moneda de oro" },
+    { "(%d+) minotaur leathers", "%1 cueros" }, { "%f[%a]an? minotaur leather%f[%A]", "un cuero" },
+    { "(%d+) iron ores", "%1 minerales de hierro" }, { "%f[%a]an? iron ore%f[%A]", "un mineral de hierro" },
+    { "(%d+) pieces of iron", "%1 lingotes de hierro" }, { "%f[%a]an? piece of iron%f[%A]", "un lingote de hierro" },
+    { "(%d+) star herbs", "%1 hierbas estrella" }, { "%f[%a]an? star herb%f[%A]", "una hierba estrella" },
+    { "(%d+) wooden stakes", "%1 mangos" }, { "%f[%a]an? wooden stake%f[%A]", "un mango" },
+    { "(%d+) bones%f[%A]", "%1 huesos" }, { "%f[%a]an? bone%f[%A]", "un hueso" },
+    { "(%d+) meat%f[%A]", "%1 trozos de carne" }, { "%f[%a]meat%f[%A]", "un trozo de carne" },
+    { "(%d+) wood%f[%A]", "%1 trozos de madera" }, { "%f[%a]wood%f[%A]", "un trozo de madera" },
 }
 
 function traducirServidor(text)
@@ -314,6 +327,9 @@ end
 
 function displayMessage(mode, text)
     text = traducirServidor(text)
+    if text == '' then -- OT-MMO: mensaje de un sistema de Tibia que no usamos (TROZOS lo vació)
+        return
+    end
 
     if not g_game.isOnline() then
         return

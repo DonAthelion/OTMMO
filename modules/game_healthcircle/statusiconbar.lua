@@ -460,7 +460,9 @@ end
 
 function StatusIconBar.isConditionActive(player, condition, states)
     if condition.skull then
-        return player:getSkull() == condition.skull
+        -- OT-MMO: sin calaveras. En grupo el servidor manda la calavera verde de Tibia (PvP) y aparecía sola,
+        -- en una cápsula junto al personaje (prueba del 21-oct). Los estados (veneno, fuego...) siguen saliendo.
+        return false
     end
 
     if condition.id == 'emblem' then
