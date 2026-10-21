@@ -1,0 +1,9 @@
+[Unit]
+Description=OT-MMO panel: ejecutor del host (lista blanca: en-seco, publicar, reiniciar)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/root/proyectos/ot-mmo/tools/panel/ejecutor.sh
+TimeoutStartSec=20min

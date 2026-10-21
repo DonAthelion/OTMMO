@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { AccionPeligrosa } from "./AccionPeligrosa";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 type Trabajo = { id: string; estado: "corriendo" | "ok" | "fallo"; inicio: number; fin?: number };
@@ -10,7 +11,6 @@ export function PublicarEnSeco({ inicial, puedeLanzar, habilitado, conectados }:
   const [t, setT] = useState<Trabajo | null>(inicial);
   const [log, setLog] = useState("");
   const [error, setError] = useState("");
-  const [final, setFinal] = useState("");
   const pre = useRef<HTMLPreElement>(null);
 
   useEffect(() => {
@@ -49,7 +49,6 @@ export function PublicarEnSeco({ inicial, puedeLanzar, habilitado, conectados }:
             disabled={!puedeLanzar || corriendo}
             onClick={async () => {
               setError("");
-              setFinal("");
               setLog("");
               const r = await fetch(`${BASE}/api/mapas/en-seco`, { method: "POST" });
               const j = await r.json().catch(() => ({}));
@@ -91,27 +90,20 @@ export function PublicarEnSeco({ inicial, puedeLanzar, habilitado, conectados }:
       <section className="tarjeta border-dashed">
         <div className="ceja">Paso final</div>
         <h2 className="mt-2 font-semibold text-fg-strong">Copiar a server/world y reiniciar el servidor</h2>
-        <p className="mt-2 text-sm text-fg-muted">
-          Reinicia Canary: {conectados === null ? "no se sabe cuántos jugadores hay conectados" : conectados === 1 ? "1 jugador conectado se caería" : `${conectados} jugadores conectados se caerían`}.
+        <p className="mt-2 max-w-[65ch] text-sm text-fg-muted">
+          Copia el candidato de este ensayo a server/world (con respaldo) y reinicia Canary. Lo ejecuta el servicio del host, no el panel.
+          {conectados !== null && ` Ahora hay ${conectados === 1 ? "1 jugador conectado" : `${conectados} jugadores conectados`}.`}
         </p>
-        <div className="mt-4 rounded-2xl border border-warn/40 bg-warn/10 px-4 py-3 text-sm text-[#f2c39a]">
-          <strong>Pendiente de autorización.</strong> Este paso está implementado (tools/panel/publicar.sh) pero deshabilitado hasta que el responsable del
-          servidor lo apruebe.
+        <div className="mt-4">
+          <AccionPeligrosa
+            texto="Publicar y reiniciar"
+            palabra="PUBLICAR"
+            url="/api/mapas/publicar"
+            extra={{ id: t?.id }}
+            deshabilitado={!habilitado || t?.estado !== "ok"}
+            motivo={!habilitado ? "Deshabilitado: falta autorización o rol Administrador." : "Primero, un ensayo en seco terminado en OK."}
+          />
         </div>
-        <button
-          className="boton boton-peligro mt-4"
-          disabled={!habilitado || t?.estado !== "ok"}
-          title={habilitado ? "" : "Pendiente de autorización"}
-          onClick={async () => {
-            if (!t || !window.confirm("Esto copia el mapa a server/world y REINICIA el servidor. ¿Seguir?")) return;
-            const r = await fetch(`${BASE}/api/mapas/publicar`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: t.id }) });
-            const j = await r.json().catch(() => ({}));
-            setFinal(j.mensaje || j.error || `Error ${r.status}`);
-          }}
-        >
-          Copiar a server/world y reiniciar
-        </button>
-        {final && <p className="mt-3 text-sm text-fg">{final}</p>}
       </section>
     </div>
   );

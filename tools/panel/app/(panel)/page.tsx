@@ -3,11 +3,14 @@ import { exigirPagina } from "@/lib/guard";
 import { estadoJuego, contenedores } from "@/lib/estado";
 import { resumenDb } from "@/lib/juego";
 import { Cabecera, Aviso, Vacio, fecha, fechaMs, estadoDocker } from "@/components/ui";
+import { AccionPeligrosa } from "@/components/AccionPeligrosa";
+import { puede } from "@/lib/roles";
+import { publicacionHabilitada } from "@/lib/mapas";
 
 export const dynamic = "force-dynamic";
 
 export default async function Resumen({ searchParams }: { searchParams: Promise<{ sinPermiso?: string }> }) {
-  await exigirPagina("viewer");
+  const u = await exigirPagina("viewer");
   const sp = await searchParams;
   const [estado, db, docker] = await Promise.all([
     estadoJuego(),
@@ -116,6 +119,25 @@ export default async function Resumen({ searchParams }: { searchParams: Promise<
           </ul>
         </section>
       </div>
+
+      {puede(u.rol, "admin") && (
+        <section className="seccion mt-10">
+          <h2 className="seccion-titulo">Reiniciar el servidor del juego</h2>
+          <p className="mt-1 max-w-[65ch] text-sm text-fg-muted">
+            docker compose restart server, ejecutado por el servicio del host. Canary guarda a los jugadores al cerrar y tarda
+            unos minutos en volver; los conectados se caen.
+          </p>
+          <div className="mt-4">
+            <AccionPeligrosa
+              texto="Reiniciar servidor"
+              palabra="REINICIAR"
+              url="/api/servidor/reiniciar"
+              deshabilitado={!publicacionHabilitada()}
+              motivo="Deshabilitado en esta instalación (PANEL_PUBLICAR_HABILITADO o ejecutor del host)."
+            />
+          </div>
+        </section>
+      )}
 
       {d && (
         <section className="seccion mt-10">

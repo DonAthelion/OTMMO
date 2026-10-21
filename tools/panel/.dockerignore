@@ -1,0 +1,9 @@
+node_modules
+.next
+.env
+.env*
+trabajos
+*.tsbuildinfo
+next-env.d.ts
+Dockerfile
+systemd

@@ -7,6 +7,9 @@ import { Cabecera, bytes, fechaMs } from "@/components/ui";
 export const dynamic = "force-dynamic";
 
 const EDITOR = process.env.PANEL_MAP_EDITOR_URL || "http://127.0.0.1:5180/";
+// El editor YATME escucha solo en 127.0.0.1 del servidor y no tiene login: desde fuera se abre con un túnel SSH
+// (ssh -L 5180:127.0.0.1:5180 servidor). No se publica por el Caddy.
+const NOTA_EDITOR = "Solo desde el servidor: abre antes un túnel SSH (ssh -L 5180:127.0.0.1:5180 …).";
 
 export default async function Mapas() {
   const u = await exigirPagina("viewer");
@@ -18,7 +21,7 @@ export default async function Mapas() {
   return (
     <>
       <Cabecera ceja="Mundo" titulo="Mapas">
-        <a href={EDITOR} target="_blank" rel="noopener" className="boton">Editar en YATME ↗</a>
+        <a href={EDITOR} target="_blank" rel="noopener" className="boton" title={NOTA_EDITOR}>Editar en YATME ↗</a>
         {puede(u.rol, "mapper") && <Link href="/mapas/publicar" className="boton boton-oro">Publicar…</Link>}
       </Cabecera>
       {/* Una fila por carpeta: lo que importa es si el candidato coincide con lo que carga el servidor. */}
@@ -47,7 +50,7 @@ export default async function Mapas() {
                     </td>
                     <td className="whitespace-nowrap text-xs">{otbm ? fechaMs(otbm.modificado) : ""}</td>
                     <td className="text-xs text-fg-muted" title={c.archivos.map((a) => a.nombre).join("\n")}>{c.archivos.length}</td>
-                    <td>{c.id === "vigilia" && <a href={EDITOR} target="_blank" rel="noopener" className="boton py-1.5">Editar</a>}</td>
+                    <td>{c.id === "vigilia" && <a href={EDITOR} target="_blank" rel="noopener" className="boton py-1.5" title={NOTA_EDITOR}>Editar</a>}</td>
                   </tr>
                 );
               })}
@@ -57,7 +60,8 @@ export default async function Mapas() {
       </section>
       <p className="mt-3 max-w-[75ch] text-xs leading-relaxed text-fg-faint">
         Vigilia es lo que se edita en YATME; staging es el combinado versionado (combinar_mundo.py); servidor es lo que Canary carga al
-        arrancar. El editor corre aparte en 127.0.0.1:5180 (tools/map-editor/arrancar.sh): si no está arrancado, «Editar» no abre.
+        arrancar. El editor YATME corre aparte en 127.0.0.1:5180 del servidor (tools/map-editor/arrancar.sh), sin login y sin publicar:
+        «Editar» solo abre desde el propio servidor o con un túnel SSH (ssh -L 5180:127.0.0.1:5180 …).
       </p>
 
       <section className="seccion mt-10">

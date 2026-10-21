@@ -1,0 +1,7 @@
+[Unit]
+Description=OT-MMO panel: estado de contenedores (docker ps) para el panel, que no tiene docker
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'mkdir -p /var/lib/otmmo-panel/estado && docker ps -a --filter label=com.docker.compose.project=otmmo --format "{{json .}}" > /var/lib/otmmo-panel/estado/docker.jsonl.tmp && chmod 644 /var/lib/otmmo-panel/estado/docker.jsonl.tmp && mv -f /var/lib/otmmo-panel/estado/docker.jsonl.tmp /var/lib/otmmo-panel/estado/docker.jsonl'

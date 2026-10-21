@@ -115,6 +115,42 @@ services:
       canary:
         aliases: [otmmo-web]
 
+  # Panel de administración (tools/panel), publicado por el Caddy compartido en /ot-admin/. Sin puertos en el host y
+  # sin socket de docker: lo que necesita docker (ensayo en seco, publicar, reiniciar) lo corre el ejecutor del host
+  # (tools/panel/systemd/otmmo-panel-ejecutor.*) a partir de peticiones en tools/panel/trabajos/peticiones/.
+  # Levantar SOLO este servicio: docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --no-deps --build panel
+  panel:
+    build:
+      context: ../tools/panel
+      args:
+        PANEL_BASE_PATH: /ot-admin
+    restart: unless-stopped
+    env_file: ../tools/panel/.env.local        # secretos (Discord, AUTH_SECRET, BD): fuera de git y de la imagen
+    environment:
+      AUTH_URL: https://cacas.duckhosting.com.mx/ot-admin/api/auth
+      DB_HOST: db
+      GAME_STATUS_HOST: server
+      PANEL_LOCAL_LOGIN: "0"
+      OTMMO_RAIZ: /repo
+      PANEL_DOCKER_ESTADO: /estado/docker.jsonl
+      PANEL_EJECUTOR: peticiones
+      # Autorizado por el usuario el 21-oct, pero queda en "0" hasta instalar el ejecutor del host
+      # (tools/panel/systemd/): sin él las peticiones se quedarían en cola y se ejecutarían de golpe al instalarlo.
+      PANEL_PUBLICAR_HABILITADO: "0"
+    volumes:
+      - ../maps:/repo/maps:ro
+      - ../server/world:/repo/server/world:ro
+      - ../.git:/repo/.git:ro
+      - ../tools/panel/trabajos:/repo/tools/panel/trabajos
+      - /var/lib/otmmo-panel/estado:/estado:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      default:
+      canary:
+        aliases: [otmmo-panel]
+
 networks:
   canary:
     external: true

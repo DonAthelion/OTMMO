@@ -108,16 +108,18 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   cookies,
   providers,
   session: { strategy: "jwt", maxAge: 8 * 60 * 60 },
-  pages: { signIn: "/login", error: "/login" },
+  pages: { signIn: `${BASE}/login`, error: `${BASE}/login` },
   callbacks: {
+    // Solo se redirige dentro del propio panel. Las rutas relativas («/», «/login») reciben el basePath (/ot-admin).
     redirect({ url, baseUrl }) {
       const origen = ORIGEN || baseUrl;
-      if (url.startsWith("/")) return origen + url;
+      const conBase = (p: string) => (BASE && !(p === BASE || p.startsWith(BASE + "/")) ? BASE + p : p);
+      if (url.startsWith("/")) return origen + conBase(url);
       try {
         const u = new URL(url);
-        if (u.origin === baseUrl || u.origin === origen) return origen + u.pathname + u.search;
+        if (u.origin === baseUrl || u.origin === origen) return origen + conBase(u.pathname) + u.search;
       } catch {}
-      return origen + (BASE || "/");
+      return origen + (BASE || "") + "/";
     },
     async signIn({ account, user }) {
       if (account?.provider === "discord") {
@@ -130,7 +132,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           ok ? null : "no está en la lista blanca",
           ok ? "ok" : "rechazado",
         );
-        return ok ? true : "/login?error=NoAutorizado";
+        return ok ? true : `${ORIGEN}${BASE}/login?error=NoAutorizado`;
       }
       return account?.provider === "local";
     },

@@ -1,0 +1,9 @@
+[Unit]
+Description=OT-MMO panel: peticiones del panel para el ejecutor del host
+
+[Path]
+PathExistsGlob=/root/proyectos/ot-mmo/tools/panel/trabajos/peticiones/*.json
+Unit=otmmo-panel-ejecutor.service
+
+[Install]
+WantedBy=multi-user.target

@@ -88,13 +88,25 @@ export type Contenedor = { nombre: string; servicio: string; estado: string; ima
 
 // Desarrollo: `docker ps` (solo lectura) desde el host. En producción el panel NO tendrá el socket de docker:
 // ver docs/panel/PUBLICAR.md (se leerá un archivo de estado que escribe un timer del host).
-export async function contenedores(): Promise<{ ok: boolean; error?: string; lista: Contenedor[] }> {
+// Producción: el panel no tiene docker; un timer del host (otmmo-panel-docker.timer) escribe ese mismo `docker ps` en
+// PANEL_DOCKER_ESTADO cada 30 s y aquí solo se lee.
+export async function contenedores(): Promise<{ ok: boolean; error?: string; lista: Contenedor[]; edad?: number }> {
   try {
-    const { stdout } = await ejecutar(
-      "docker",
-      ["ps", "-a", "--filter", "label=com.docker.compose.project=otmmo", "--format", "{{json .}}"],
-      { timeout: 5000 },
-    );
+    let stdout: string;
+    let edad: number | undefined;
+    const archivo = process.env.PANEL_DOCKER_ESTADO;
+    if (archivo) {
+      const { readFile, stat } = await import("node:fs/promises");
+      stdout = await readFile(archivo, "utf8");
+      edad = Date.now() - (await stat(archivo)).mtimeMs;
+      if (edad > 180_000) throw new Error(`el estado de docker tiene ${Math.round(edad / 60000)} min (¿timer parado?)`);
+    } else {
+      ({ stdout } = await ejecutar(
+        "docker",
+        ["ps", "-a", "--filter", "label=com.docker.compose.project=otmmo", "--format", "{{json .}}"],
+        { timeout: 5000 },
+      ));
+    }
     const lista = stdout
       .split("\n")
       .filter(Boolean)
@@ -107,7 +119,7 @@ export async function contenedores(): Promise<{ ok: boolean; error?: string; lis
         puertos: o.Ports || "",
       }))
       .sort((a, b) => a.servicio.localeCompare(b.servicio));
-    return { ok: true, lista };
+    return { ok: true, lista, edad };
   } catch (e) {
     return { ok: false, error: (e as Error).message.split("\n")[0], lista: [] };
   }
