@@ -28,19 +28,24 @@ local function aviso(texto)
     modules.game_textmessage.displayStatusMessage(texto)
 end
 
--- orden = posición en micromenu.png
+-- Íconos = objetos reales de Tibia (pedido del usuario: «que parezcan más Tibia»), enmarcados en oro.
 local BOTONES = {
-    { 'personaje', 'Personaje (I)', function() togglePersonaje() end },
-    { 'bolsas', 'Bolsas (B)', function() toggleBolsas() end },
-    { 'hechizos', 'Hechizos', function() modules.game_spelllist.toggle() end },
-    { 'grupo', 'Grupo', function() toggleGrupo() end },
-    { 'amigos', 'Amigos (Ctrl+P)', function() modules.game_viplist.toggle() end },
-    { 'oficios', 'Oficios', function() g_game.talk('!oficios') end },
-    { 'contratos', 'Contratos', function() aviso('Los contratos se aceptan en el tablón del Campamento; el seguimiento sale arriba al centro.') end },
-    { 'mapa', 'Mapa', function() modules.game_minimap.fullscreen() end },
-    { 'opciones', 'Opciones', function() modules.client_options.toggle() end },
-    { 'salir', 'Salir', function() modules.game_interface.tryLogout(true) end },
+    { 'personaje', 'Personaje (I)', 3357, function() togglePersonaje() end },          -- plate armor
+    { 'bolsas', 'Bolsas (B)', 2854, function() toggleBolsas() end },                  -- backpack
+    { 'hechizos', 'Hechizos', 3059, function() modules.game_spelllist.toggle() end }, -- spellbook
+    { 'enemigos', 'Enemigos (Ctrl+B)', 3114, function() modules.game_battle.toggle() end }, -- skull
+    { 'grupo', 'Grupo', 3011, function() toggleGrupo() end },                         -- crown
+    { 'amigos', 'Amigos (Ctrl+P)', 6538, function() modules.game_viplist.toggle() end }, -- valentine's card
+    { 'oficios', 'Oficios', 3460, function() g_game.talk('!oficios') end },           -- hammer
+    { 'contratos', 'Contratos', 639, function() aviso('Los contratos se aceptan en el tablón del Campamento; el seguimiento sale arriba al centro.') end }, -- scroll
+    { 'mapa', 'Mapa', 5090, function() modules.game_minimap.fullscreen() end },       -- treasure map
+    { 'opciones', 'Opciones', 8775, function() modules.client_options.toggle() end }, -- gear wheel
+    { 'salir', 'Salir', 1949, function() modules.game_interface.tryLogout(true) end }, -- magic forcefield (portal)
 }
+
+local function ventanaEnemigos()
+    return rootWidget:recursiveGetChildById('battleWindow')
+end
 
 local function marcar(id, on)
     if botones[id] then
@@ -66,6 +71,10 @@ end
 function refrescarEstados()
     local vip = modules.game_viplist and modules.game_viplist.vipWindow
     marcar('amigos', vip and vip:isVisible() or false)
+    local bw = ventanaEnemigos()
+    marcar('enemigos', bw and bw:isVisible() or false)
+    -- se recuerda si Enemigos y Amigos quedaron abiertas
+    g_settings.setNode('game_hud', { enemigos = bw and bw:isVisible() or false, amigos = vip and vip:isVisible() or false })
     local sp = modules.game_spelllist and modules.game_spelllist.spelllistWindow
     marcar('hechizos', sp and sp:isVisible() or false)
     marcar('personaje', personaje and personaje:isVisible() or false)
@@ -380,6 +389,29 @@ local function montar()
     montarMinimapa()
     montarEquipo()
     if modules.game_mainpanel then modules.game_mainpanel.reloadMainPanelSizes() end
+    -- La barra superior de Tibia (iconos repetidos con el micromenú) se oculta: el mapa gana esa franja.
+    if modules.client_topmenu then modules.client_topmenu.hide() end
+    -- Barra de acciones: una sola fila de 10; las flechas para pasar de página de Tibia sobran.
+    local raiz = modules.game_interface.getRootPanel()
+    local function ocultarFlechas(w)
+        for _, h in ipairs(w:getChildren()) do
+            local id = h:getId()
+            if id == 'prevPanel' or id == 'nextPanel' then
+                h:setWidth(0)
+                h:hide()
+            else
+                ocultarFlechas(h)
+            end
+        end
+    end
+    ocultarFlechas(raiz)
+    -- Enemigos y Amigos ya no están fijas en el panel derecho: solo se abren desde el micromenú
+    local guardado = g_settings.getNode('game_hud') or {}
+    local bw = ventanaEnemigos()
+    if bw and bw:isVisible() ~= (guardado.enemigos == true) then modules.game_battle.toggle() end
+    local vip = modules.game_viplist and modules.game_viplist.vipWindow
+    if vip and vip:isVisible() ~= (guardado.amigos == true) then modules.game_viplist.toggle() end
+    refrescarEstados()
 end
 
 function hudController:onInit()
@@ -421,10 +453,10 @@ function hudController:onGameStart()
         for i, b in ipairs(BOTONES) do
             local w = g_ui.createWidget('BotonMicro', micromenu)
             w:setId('micro_' .. b[1])
-            w:setImageClip({ x = (i - 1) * 32, y = 0, width = 32, height = 32 })
+            w.icono:setItemId(b[3])
             w:setTooltip(b[2])
             w.onClick = function()
-                b[3]()
+                b[4]()
                 scheduleEvent(refrescarEstados, 100)
             end
             botones[b[1]] = w
@@ -445,6 +477,7 @@ function hudController:onGameStart()
 end
 
 function hudController:onGameEnd()
+    if modules.client_topmenu then modules.client_topmenu.show() end
     nuestros, pendientes, abiertasPorBolsa, todos = {}, {}, {}, {}
     if personaje then personaje:hide() end
     if bolsas then bolsas:hide() end

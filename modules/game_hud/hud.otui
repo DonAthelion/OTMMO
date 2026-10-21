@@ -3,11 +3,11 @@
 // ventana abierta = borde oro fijo (estado, no decoración).
 BotonMicro < UIButton
   size: 32 32
-  image-source: /images/game/hud/micromenu
-  image-clip: 0 0 32 32
-  opacity: 0.82
+  image-source: /images/ui/item
+  image-color: #c8b898
+  opacity: 0.88
   border-width: 1
-  border-color: #2a2620
+  border-color: #3a3326
   $hover:
     opacity: 1
     border-color: #a3824c
@@ -15,7 +15,14 @@ BotonMicro < UIButton
     margin-top: 1
   $on:
     opacity: 1
-    border-color: #c7a86b
+    border-color: #e0c27a
+
+  UIItem
+    id: icono
+    anchors.centerIn: parent
+    size: 30 30
+    virtual: true
+    phantom: true
 
 CasillaBolsa < Item
   size: 34 34
@@ -138,8 +145,8 @@ VentanaBolsas < VentanaHud
 Micromenu < UIWidget
   id: micromenu
   phantom: true
-  height: 34
+  height: 32
   layout:
     type: horizontalBox
-    spacing: 3
+    spacing: 2
     fit-children: true
