@@ -55,6 +55,7 @@
 	<zone name="Bosque Profundo" zoneid="32" />
 	<zone name="Cueva de los Contrabandistas" zoneid="33" />
 	<zone name="Fortaleza de los Bandidos" zoneid="34" />
+	<zone name="Fortaleza de los Bandidos (instancias)" zoneid="35" />
 	<zone name="Portal sala de prueba (reserva)" zoneid="203" />
 	<zone name="Salida de reserva (reserva)" zoneid="204" />
 	<zone name="Portal de vuelta a Vigilia (reserva)" zoneid="205" />

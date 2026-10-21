@@ -55,4 +55,5 @@
 	<zone name="Bosque Profundo" zoneid="32" />
 	<zone name="Cueva de los Contrabandistas" zoneid="33" />
 	<zone name="Fortaleza de los Bandidos" zoneid="34" />
+	<zone name="Fortaleza de los Bandidos (instancias)" zoneid="35" />
 </zones>

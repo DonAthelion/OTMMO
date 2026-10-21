@@ -17,6 +17,8 @@ DESTINO = RAIZ / "server/xml/items.xml"
 
 NOMBRES = {"Sorcerer": "Hechicero", "Druid": "Druida", "Knight": "Guardian"}  # deben coincidir con vocations.xml
 KIT_NIVEL_1 = {"3074", "3066"}  # wand of vortex, snakebite rod
+# Botín de la Fortaleza de los Bandidos (dungeon de nivel 8-12, server/scripts/fortaleza): en Tibia piden nivel 13
+NIVEL_8 = {"3070", "3075"}  # moonlight rod, wand of dragonbreath
 
 
 ESTACIONES = [3458, 27665, 2319, 8995, 2743, 24414, 2535]  # Refugio (yunque, alquimia, carpintero) y talleres de Vigilia
@@ -39,14 +41,14 @@ def main():
     xml = ORIGEN.read_text(encoding="utf-8")
     xml, n_voc = re.subn(r'(<attribute key="vocation" value=")([^"]*)(")', renombrar, xml)
 
-    def nivel_1(m):
-        bloque = m.group(0)
-        return re.sub(r'(<attribute key="level" value=")\d+(")', r"\g<1>1\2", bloque, count=1)
+    def a_nivel(nuevo):
+        return lambda m: re.sub(r'(<attribute key="level" value=")\d+(")', rf"\g<1>{nuevo}\2", m.group(0), count=1)
 
     n_kit = 0
-    for item_id in KIT_NIVEL_1:
-        xml, n = re.subn(rf'<item id="{item_id}".*?</item>', nivel_1, xml, count=1, flags=re.S)
-        n_kit += n
+    for ids, nuevo in ((KIT_NIVEL_1, 1), (NIVEL_8, 8)):
+        for item_id in ids:
+            xml, n = re.subn(rf'<item id="{item_id}".*?</item>', a_nivel(nuevo), xml, count=1, flags=re.S)
+            n_kit += n
     # Estaciones de crafteo (server/scripts/crafteo/crafteo.lua): sin «Rotar» ni «Envolver» de mueble.
     def fija(m):
         return re.sub(r'\s*<attribute key="(wrapableto|rotateto)" value="\d+"/>', "", m.group(0))
@@ -60,7 +62,7 @@ def main():
         xml, n = re.subn(rf'(<item id="{item_id}".*?<attribute key="weight" value=")\d+(")', rf"\g<1>{peso}\2", xml, count=1, flags=re.S)
         n_peso += n
     DESTINO.write_text(xml, encoding="utf-8")
-    print(f"{DESTINO}: {n_voc} restricciones de vocación revisadas, {n_kit} armas del kit a nivel 1, {n_est} estaciones fijas, {n_peso} pesos")
+    print(f"{DESTINO}: {n_voc} restricciones de vocación revisadas, {n_kit} armas con nivel bajado (kit a 1, botín de la fortaleza a 8), {n_est} estaciones fijas, {n_peso} pesos")
 
 
 if __name__ == "__main__":

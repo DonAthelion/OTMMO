@@ -199,6 +199,9 @@ local function tickSala(s)
 			return
 		end
 		local lista = jugadores(s)
+		if #lista ~= #s.guids then -- alguien murió o se desconectó durante la cuenta atrás
+			return cerrar(s, "Falta alguien del grupo: la entrada se cancela.")
+		end
 		for _, p in ipairs(lista) do
 			if not cerca(s.ficha, p) then
 				return cerrar(s, p:getName() .. " se alejó de la entrada: se cancela.")

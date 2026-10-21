@@ -4139,7 +4139,7 @@
     "n": 2
    },
    {
-    "nombre": "Perro de Presa",
+    "nombre": "Perro Rastreador",
     "c": [
      1208,
      1426,
@@ -4149,7 +4149,7 @@
     "n": 2
    },
    {
-    "nombre": "Perro de Presa",
+    "nombre": "Perro Rastreador",
     "c": [
      1236,
      1446,
@@ -4219,7 +4219,7 @@
     "n": 2
    },
    {
-    "nombre": "Rata de Cueva",
+    "nombre": "Rata Cavernaria",
     "c": [
      1244,
      1355,
@@ -4229,7 +4229,7 @@
     "n": 2
    },
    {
-    "nombre": "Rata de Cueva",
+    "nombre": "Rata Cavernaria",
     "c": [
      1220,
      1351,
@@ -4318,6 +4318,178 @@
    "escombros_cueva": 12,
    "spawns": 30,
    "monstruos": 66
+  }
+ },
+ "fortaleza": {
+  "copias": 4,
+  "origen": {
+   "x": 1590,
+   "y": 1180
+  },
+  "paso_y": 64,
+  "z": 7,
+  "ancho": 60,
+  "alto": 30,
+  "pasos": {
+   "patio": 25,
+   "salon": 41,
+   "y0": 14,
+   "y1": 16
+  },
+  "salon": {
+   "x0": 41,
+   "y0": 2,
+   "x1": 58,
+   "y1": 27
+  },
+  "puntos": {
+   "entrada": [
+    3,
+    15
+   ],
+   "salida": [
+    56,
+    10
+   ],
+   "trono": [
+    57,
+    15
+   ],
+   "varg": [
+    54,
+    15
+   ],
+   "patio": {
+    "veteranos": [
+     [
+      10,
+      8
+     ],
+     [
+      10,
+      22
+     ],
+     [
+      16,
+      6
+     ],
+     [
+      16,
+      24
+     ],
+     [
+      19,
+      12
+     ],
+     [
+      19,
+      18
+     ]
+    ],
+    "arqueros": [
+     [
+      22,
+      6
+     ],
+     [
+      22,
+      24
+     ]
+    ],
+    "sargento": [
+     21,
+     15
+    ]
+   },
+   "perrera": {
+    "perros": [
+     [
+      29,
+      6
+     ],
+     [
+      29,
+      24
+     ],
+     [
+      33,
+      8
+     ],
+     [
+      33,
+      22
+     ],
+     [
+      37,
+      6
+     ],
+     [
+      37,
+      24
+     ]
+    ],
+    "domador": [
+     36,
+     15
+    ]
+   },
+   "jauria": [
+    [
+     45,
+     5
+    ],
+    [
+     45,
+     25
+    ],
+    [
+     52,
+     5
+    ],
+    [
+     52,
+     25
+    ]
+   ],
+   "luces": [
+    [
+     12,
+     15
+    ],
+    [
+     30,
+     15
+    ],
+    [
+     44,
+     4
+    ],
+    [
+     44,
+     25
+    ],
+    [
+     56,
+     4
+    ],
+    [
+     56,
+     25
+    ],
+    [
+     56,
+     12
+    ],
+    [
+     56,
+     18
+    ]
+   ]
+  },
+  "cifras": {
+   "arbustos_borde": 2262,
+   "arboles_borde": 5248,
+   "casillas_alcanzables": 5912
   }
  }
 }

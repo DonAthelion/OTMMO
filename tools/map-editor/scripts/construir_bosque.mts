@@ -356,6 +356,9 @@ for (const key of tierraNueva) {
   mut.addTileZone(x, y, 7, z)
 }
 for (const key of cueva) { const [x, y] = key.split(',').map(Number); mut.addTileZone(x, y, 8, 33) }
+// Explanada del portal de la fortaleza: zona protegida (los monstruos no entran), para esperar al grupo y la
+// cuenta atrás sin que un bandido mate a nadie (prueba del 21-oct: dos muertes esperando).
+for (let y = 1396; y <= 1404; y++) for (let x = FORTALEZA.x1 + 1; x <= FORTALEZA.x1 + 8; x++) if (T(x, y, 7)) mut.setTileFlag(x, y, 7, 1)
 mut.commitBatch()
 const zx = parseZonesXml(leer(path.join(DIR, 'vigilia-zones.xml')))
 for (const z of ZONAS) if (!zx.some((e: any) => e.id === z.id)) zx.push(z)
@@ -377,9 +380,9 @@ for (const [x, y] of [[1300, 1388], [1306, 1414], [1292, 1420], [1296, 1380]]) a
 for (const [x, y] of [[1288, 1410], [1302, 1428], [1284, 1386]]) agregar('Serpiente', x, y, 7, 3, 2)
 for (const [x, y] of [[1272, 1384], [1268, 1420], [1276, 1432], [1264, 1396]]) agregar('Lobo', x, y, 7, 4, 2)
 for (const [x, y] of [[1222, 1433], [1218, 1440], [1227, 1441]]) agregar('Cazador Furtivo', x, y, 7, 3, 2)
-for (const [x, y] of [[1208, 1426], [1236, 1446]]) agregar('Perro de Presa', x, y, 7, 3, 2)
+for (const [x, y] of [[1208, 1426], [1236, 1446]]) agregar('Perro Rastreador', x, y, 7, 3, 2)
 for (const [x, y] of [[1240, 1384], [1222, 1390], [1206, 1386], [1212, 1414], [1196, 1418], [1258, 1416]]) agregar('Bandido', x, y, 7, 3, 2)
-agregar('Rata de Cueva', 1244, 1355, 8, 2, 2); agregar('Rata de Cueva', 1220, 1351, 8, 3, 3)
+agregar('Rata Cavernaria', 1244, 1355, 8, 2, 2); agregar('Rata Cavernaria', 1220, 1351, 8, 3, 3)
 agregar('Contrabandista', 1236, 1340, 8, 4, 4); agregar('Contrabandista', 1262, 1346, 8, 4, 3); agregar('Contrabandista', 1250, 1326, 8, 4, 3)
 agregar('Saqueador', 1250, 1324, 8, 4, 3); agregar('Saqueador', 1262, 1349, 8, 3, 2); agregar('Saqueador', 1234, 1343, 8, 3, 2)
 const spawnXml = ['<?xml version="1.0"?>', '<monsters>']

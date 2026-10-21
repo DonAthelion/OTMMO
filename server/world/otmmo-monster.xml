@@ -94,12 +94,12 @@
 		<monster name="Cazador Furtivo" x="-2" y="-2" z="7" spawntime="60" />
 	</monster>
 	<monster centerx="1208" centery="1426" centerz="7" radius="3">
-		<monster name="Perro de Presa" x="-3" y="3" z="7" spawntime="60" />
-		<monster name="Perro de Presa" x="0" y="2" z="7" spawntime="60" />
+		<monster name="Perro Rastreador" x="-3" y="3" z="7" spawntime="60" />
+		<monster name="Perro Rastreador" x="0" y="2" z="7" spawntime="60" />
 	</monster>
 	<monster centerx="1236" centery="1446" centerz="7" radius="3">
-		<monster name="Perro de Presa" x="1" y="3" z="7" spawntime="60" />
-		<monster name="Perro de Presa" x="-2" y="2" z="7" spawntime="60" />
+		<monster name="Perro Rastreador" x="1" y="3" z="7" spawntime="60" />
+		<monster name="Perro Rastreador" x="-2" y="2" z="7" spawntime="60" />
 	</monster>
 	<monster centerx="1240" centery="1384" centerz="7" radius="3">
 		<monster name="Bandido" x="2" y="2" z="7" spawntime="60" />
@@ -126,13 +126,13 @@
 		<monster name="Bandido" x="-2" y="0" z="7" spawntime="60" />
 	</monster>
 	<monster centerx="1244" centery="1355" centerz="8" radius="2">
-		<monster name="Rata de Cueva" x="-2" y="-1" z="8" spawntime="60" />
-		<monster name="Rata de Cueva" x="2" y="1" z="8" spawntime="60" />
+		<monster name="Rata Cavernaria" x="-2" y="-1" z="8" spawntime="60" />
+		<monster name="Rata Cavernaria" x="2" y="1" z="8" spawntime="60" />
 	</monster>
 	<monster centerx="1220" centery="1351" centerz="8" radius="3">
-		<monster name="Rata de Cueva" x="-1" y="-1" z="8" spawntime="60" />
-		<monster name="Rata de Cueva" x="0" y="-1" z="8" spawntime="60" />
-		<monster name="Rata de Cueva" x="2" y="1" z="8" spawntime="60" />
+		<monster name="Rata Cavernaria" x="-1" y="-1" z="8" spawntime="60" />
+		<monster name="Rata Cavernaria" x="0" y="-1" z="8" spawntime="60" />
+		<monster name="Rata Cavernaria" x="2" y="1" z="8" spawntime="60" />
 	</monster>
 	<monster centerx="1236" centery="1340" centerz="8" radius="4">
 		<monster name="Contrabandista" x="-3" y="-3" z="8" spawntime="60" />

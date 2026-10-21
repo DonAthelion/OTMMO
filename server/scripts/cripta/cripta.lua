@@ -1124,8 +1124,8 @@ local salir = TalkAction("!salir")
 function salir.onSay(player)
 	if copiaDe(player:getPosition()) then
 		alTemplo(player)
-	else
-		aviso(player, "No estas en la cripta.")
+	elseif not (Fortaleza and Fortaleza.salir(player)) then
+		aviso(player, "No estas en ningun dungeon.")
 	end
 	return true
 end

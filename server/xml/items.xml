@@ -7109,7 +7109,7 @@
 		<attribute key="range" value="3"/>
 		<attribute key="weight" value="2100"/>
 		<attribute key="script" value="moveevent;weapon">
-			<attribute key="level" value="13"/>
+			<attribute key="level" value="8"/>
 			<attribute key="mana" value="3"/>
 			<attribute key="fromDamage" value="13"/>
 			<attribute key="toDamage" value="25"/>
@@ -7199,7 +7199,7 @@
 			<attribute key="skillboost magic level" value="3"/>
 		</attribute>
 		<attribute key="script" value="moveevent;weapon">
-			<attribute key="level" value="13"/>
+			<attribute key="level" value="8"/>
 			<attribute key="mana" value="3"/>
 			<attribute key="fromDamage" value="13"/>
 			<attribute key="toDamage" value="25"/>

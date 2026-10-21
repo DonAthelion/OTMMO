@@ -82,7 +82,7 @@ base({
 	nombre = "Cazador Furtivo", descripcion = "un cazador furtivo", experiencia = 70, vida = 90, velocidad = 99,
 	outfit = { lookType = 129, lookHead = 60, lookBody = 118, lookLegs = 118, lookFeet = 116, lookAddons = 1 }, cadaver = 18206,
 	distancia = 4,
-	voces = { interval = 6000, chance = 10, { text = "Esta presa es mia.", yell = false } },
+	voces = { interval = 6000, chance = 10, { text = "Esta presa es m\237a.", yell = false } },
 	ataques = {
 		melee(20),
 		{ name = "combat", interval = 2000, chance = 40, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -35, range = 7, shootEffect = CONST_ANI_ARROW, target = true },
@@ -91,7 +91,7 @@ base({
 })
 
 base({
-	nombre = "Perro de Presa", descripcion = "un perro de presa", experiencia = 55, vida = 140, velocidad = 132,
+	nombre = "Perro Rastreador", descripcion = "un perro rastreador", experiencia = 55, vida = 140, velocidad = 132,
 	outfit = { lookType = 3 }, cadaver = 6009,
 	ataques = { melee(50) },
 	botin = { { id = CARNE, chance = 70000, maxCount = 2 }, { id = CUERO, chance = 30000 } },
@@ -109,7 +109,7 @@ base({
 
 -- Cueva de los Contrabandistas (piso 8, niveles 7-10) --------------------------------------------------------
 base({
-	nombre = "Rata de Cueva", descripcion = "una rata de cueva", experiencia = 10, vida = 30, velocidad = 75,
+	nombre = "Rata Cavernaria", descripcion = "una rata cavernaria", experiencia = 10, vida = 30, velocidad = 75,
 	outfit = { lookType = 56 }, cadaver = 5964,
 	ataques = { melee(10) },
 	botin = { { id = ORO, chance = 50000, maxCount = 4 }, { id = HUESO, chance = 15000 } },
@@ -119,7 +119,7 @@ base({
 	nombre = "Contrabandista", descripcion = "un contrabandista", experiencia = 48, vida = 130, velocidad = 88,
 	outfit = { lookType = 134, lookHead = 95, lookBody = 0, lookLegs = 113, lookFeet = 115 }, cadaver = 18226,
 	armadura = 3,
-	voces = { interval = 6000, chance = 10, { text = "Nadie sale de aqui con la mercancia.", yell = false } },
+	voces = { interval = 6000, chance = 10, { text = "Nadie sale de aqu\237 con la mercanc\237a.", yell = false } },
 	ataques = { melee(60) },
 	botin = { { id = ORO, chance = 95000, maxCount = 30 }, { id = MINERAL, chance = 30000, maxCount = 3 }, { id = MADERA, chance = 20000 } },
 })
@@ -128,7 +128,7 @@ base({
 	nombre = "Saqueador", descripcion = "un saqueador", experiencia = 60, vida = 135, velocidad = 95,
 	outfit = { lookType = 131, lookHead = 38, lookBody = 38, lookLegs = 38, lookFeet = 38 }, cadaver = 18250,
 	armadura = 3,
-	voces = { interval = 6000, chance = 10, { text = "Todo lo que llevas ya es mio.", yell = false } },
+	voces = { interval = 6000, chance = 10, { text = "Todo lo que llevas ya es m\237o.", yell = false } },
 	ataques = { melee(70) },
 	botin = { { id = ORO, chance = 95000, maxCount = 35 }, { id = HUESO, chance = 25000 }, { id = MINERAL, chance = 15000, maxCount = 2 } },
 })
