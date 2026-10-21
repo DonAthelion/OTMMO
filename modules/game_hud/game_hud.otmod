@@ -1,0 +1,9 @@
+Module
+  name: game_hud
+  description: OT-MMO - minimapa redondo, ventana de personaje, bolsa unificada y micromenu
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_hud ]
+  @onLoad: hudController:init()
+  @onUnload: hudController:terminate()

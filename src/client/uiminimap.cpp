@@ -42,7 +42,22 @@ void UIMinimap::drawSelf(const DrawPoolType drawPane)
         g_satelliteMap.draw(getPaddingRect(), m_cameraPosition, m_scale, m_color, m_floorSeparatorOpacity);
     else if (m_useStaticMinimap && g_satelliteMap.hasMinimapChunksForFloor(m_cameraPosition.z))
         g_satelliteMap.drawStaticMinimap(getPaddingRect(), m_cameraPosition, m_scale, m_color);
-    else
+    else if (m_circular) {
+        // OT-MMO: franjas de 2 px, cada una recortada a la cuerda del círculo inscrito.
+        const auto& r = getPaddingRect();
+        const float radio = std::min(r.width(), r.height()) / 2.f;
+        const float cx = r.x() + r.width() / 2.f;
+        const float cy = r.y() + r.height() / 2.f;
+        constexpr int PASO = 2;
+        for (int y = r.top(); y <= r.bottom(); y += PASO) {
+            const float dy = (y + PASO / 2.f) - cy;
+            if (std::abs(dy) >= radio)
+                continue;
+            const int media = static_cast<int>(std::sqrt(radio * radio - dy * dy));
+            g_minimap.draw(r, m_cameraPosition, m_scale, m_color,
+                           Rect(static_cast<int>(cx) - media, y, media * 2, PASO));
+        }
+    } else
         g_minimap.draw(getPaddingRect(), m_cameraPosition, m_scale, m_color);
 }
 

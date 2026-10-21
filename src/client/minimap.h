@@ -88,7 +88,8 @@ public:
 
     void clean();
 
-    void draw(const Rect& screenRect, const Position& mapCenter, float scale, const Color& color);
+    // OT-MMO: clip opcional (dentro de screenRect) para dibujar el minimapa redondo por franjas.
+    void draw(const Rect& screenRect, const Position& mapCenter, float scale, const Color& color, const Rect& clip = Rect());
     Point getTilePoint(const Position& pos, const Rect& screenRect, const Position& mapCenter, float scale);
     Position getTilePosition(const Point& point, const Rect& screenRect, const Position& mapCenter, float scale);
     Rect getTileRect(const Position& pos, const Rect& screenRect, const Position& mapCenter, float scale);

@@ -47,6 +47,7 @@ Module
     - game_notifications
     - game_creatureinformation
     - game_inspect
+    - game_hud
 
   @onLoad: init()
   @onUnload: terminate()

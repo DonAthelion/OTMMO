@@ -89,6 +89,9 @@ public:
         repaint();
     }
     bool isUseStaticMinimap() const { return m_useStaticMinimap; }
+    // OT-MMO: minimapa redondo (se dibuja por franjas horizontales recortadas al círculo).
+    void setCircular(bool enabled) { m_circular = enabled; }
+    bool isCircular() const { return m_circular; }
 
 protected:
     virtual void onZoomChange(int zoom, int oldZoom);
@@ -104,5 +107,6 @@ private:
     int8_t m_maxZoom{ 5 };
     bool m_satelliteMode{ false };
     bool m_useStaticMinimap{ false };
+    bool m_circular{ false };
     float m_floorSeparatorOpacity{ 1.0f };
 };

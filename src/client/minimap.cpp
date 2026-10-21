@@ -91,13 +91,13 @@ void Minimap::clean()
         m_tileBlocks[i].clear();
 }
 
-void Minimap::draw(const Rect& screenRect, const Position& mapCenter, const float scale, const Color& color)
+void Minimap::draw(const Rect& screenRect, const Position& mapCenter, const float scale, const Color& color, const Rect& clip)
 {
     if (screenRect.isEmpty())
         return;
 
     const auto& oldClipRect = g_drawPool.getClipRect();
-    g_drawPool.setClipRect(screenRect);
+    g_drawPool.setClipRect(clip.isValid() ? screenRect.intersection(clip) : screenRect);
 
     const auto& mapRect = calcMapRect(screenRect, mapCenter, scale);
     g_drawPool.addFilledRect(screenRect, color);
