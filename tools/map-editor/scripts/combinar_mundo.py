@@ -42,8 +42,8 @@ MARGEN_MAR = 14
 
 # Reservas nuevas (zonas) para los portales que creará el servidor
 RESERVAS = [
-    (203, "Portal sala de prueba (reserva)", (1411, 1470, 7)),
-    (204, "Salida de reserva (reserva)", (1420, 1470, 7)),
+    (203, "Portal sala de prueba (reserva)", (1560, 1432, 7)),
+    (204, "Salida de reserva (reserva)", (1564, 1432, 7)),
     (205, "Portal de vuelta a Vigilia (reserva)", (1041, 1000, 7)),
 ]
 

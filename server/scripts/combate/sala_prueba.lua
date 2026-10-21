@@ -14,7 +14,7 @@ local CFG = {
 	JEFE = Position(1203, 1005, 7),
 	ENTRADA = Position(1212, 1005, 7),
 	-- Portales para cualquier jugador (servidor de desarrollo): malecón de Vigilia → sala, y salida en la sala.
-	PORTAL_IDA = Position(1411, 1470, 7), PORTAL_VUELTA = Position(1214, 1005, 7),
+	PORTAL_IDA = Position(1560, 1432, 7), PORTAL_VUELTA = Position(1214, 1005, 7),
 	ITEM_PORTAL = 1949, AID_IDA = 45010, AID_VUELTA = 45011,
 	COLUMNAS = { Position(1207, 1003, 7), Position(1207, 1007, 7) },
 	ITEM_COLUMNA = 2152, -- «stone pillar»: sólida pero no bloquea proyectiles; la cobertura la da el actionid

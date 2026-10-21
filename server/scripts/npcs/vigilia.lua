@@ -1,4 +1,5 @@
--- NPC de Vigilia: la sacerdotisa del templo, el banquero y el tabernero. Posiciones en
+-- NPC de Vigilia: la sacerdotisa del templo, el banquero, el tabernero y, en la Aldea del Molino, el posadero y la
+-- buhonera. Posiciones en
 -- maps/vigilia/construccion.json («npc»). Se habla con «hola» (o «hi») como con Maren.
 -- ponytail: textos y precios provisionales; revisar con el usuario.
 
@@ -81,7 +82,7 @@ end
 
 local NPCS = {
 	crear({
-		nombre = "Hermana Lys", descripcion = "la Hermana Lys, guardiana del Último Faro", pos = Position(1400, 1371, 7),
+		nombre = "Hermana Lys", descripcion = "la Hermana Lys, guardiana del Último Faro", pos = Position(1512, 1389, 7),
 		outfit = { lookType = 138, lookHead = 0, lookBody = 0, lookLegs = 0, lookFeet = 0 },
 		voz = "La llama del Faro guía a los que vuelven.",
 		saludo = "La luz te reciba, |PLAYERNAME|. Puedo {sanarte} o contarte del {faro}.",
@@ -102,7 +103,7 @@ local NPCS = {
 		end,
 	}),
 	crear({
-		nombre = "Oren", descripcion = "Oren, el banquero de Vigilia", pos = Position(1422, 1380, 7),
+		nombre = "Oren", descripcion = "Oren, el banquero de Vigilia", pos = Position(1534, 1406, 7),
 		outfit = { lookType = 128, lookHead = 115, lookBody = 76, lookLegs = 95, lookFeet = 114, lookAddons = 1 },
 		saludo = "Bienvenido al banco, |PLAYERNAME|. Puedes {depositar}, {retirar} o ver tu {saldo}.",
 		adios = "Tu oro está a salvo.",
@@ -139,7 +140,7 @@ local NPCS = {
 		end,
 	}),
 	crear({
-		nombre = "Brann", descripcion = "Brann, el tabernero del Faro", pos = Position(1422, 1414, 7),
+		nombre = "Brann", descripcion = "Brann, el tabernero del Faro", pos = Position(1570, 1416, 7),
 		outfit = { lookType = 128, lookHead = 78, lookBody = 58, lookLegs = 58, lookFeet = 76 },
 		voz = "¡Pan caliente y jamón para el camino!",
 		saludo = "¡Pasa, |PLAYERNAME|! ¿Quieres {comerciar} o te cuento un {rumor}?",
@@ -155,6 +156,40 @@ local NPCS = {
 			end
 			return false
 		end,
+	}),
+	-- Aldea del Molino, a medio camino del Bosque del Tuerto (rehacer_vigilia.mts)
+	crear({
+		nombre = "Aldo", descripcion = "Aldo, el posadero del Molino", pos = Position(1386, 1379, 7),
+		outfit = { lookType = 128, lookHead = 58, lookBody = 77, lookLegs = 76, lookFeet = 115 },
+		voz = "Sopa caliente para quien vuelve del bosque.",
+		saludo = "Bienvenido a la posada, |PLAYERNAME|. ¿Quieres {comerciar} algo de comer o saber del {bosque}?",
+		adios = "Cuídate de los lobos.",
+		tienda = {
+			{ itemName = "pan", clientId = 3600, buy = 4 },
+			{ itemName = cp("jamón"), clientId = 3582, buy = 8 },
+			{ itemName = cp("poción de vida pequeña"), clientId = 7876, buy = 30 },
+		},
+		responder = function(npc, player, msg, h)
+			if msg:find("bosque") then
+				return decir(npc, player, h, "Al oeste, pasando la Torre del Linde. Lobos en la entrada, bandidos más adentro y, al fondo, la Fortaleza del Tuerto. No vayas solo a la fortaleza.")
+			end
+			return false
+		end,
+	}),
+	crear({
+		nombre = "Mirta", descripcion = "Mirta, la buhonera", pos = Position(1403, 1387, 7),
+		outfit = { lookType = 136, lookHead = 95, lookBody = 113, lookLegs = 96, lookFeet = 115 },
+		voz = "¡Flechas, cuerda y pociones antes del bosque!",
+		saludo = "¡Hola, |PLAYERNAME|! Lo justo para el camino. ¿Quieres {comerciar}?",
+		adios = "¡Buena caza!",
+		tienda = {
+			{ itemName = cp("poción de vida pequeña"), clientId = 7876, buy = 28 },
+			{ itemName = cp("poción de maná"), clientId = 268, buy = 65 },
+			{ itemName = "flecha", clientId = 3447, buy = 4 },
+			{ itemName = "cuerda", clientId = 3003, buy = 45 },
+			{ itemName = "cuero", clientId = 5878, sell = 2 },
+			{ itemName = "carne", clientId = 3577, sell = 1 },
+		},
 	}),
 }
 

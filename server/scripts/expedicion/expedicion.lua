@@ -16,7 +16,7 @@ local CFG = {
 	REGION = { 1049, 960, 1130, 1040, 7 }, -- igual que REGION en generar-mapa-vacio.py
 	CAMPAMENTO = Position(1044, 1000, 7),
 	-- Viaje Vigilia <-> Campamento (Refugio y su puente ya no existen): portales en el malecón y en el Campamento.
-	PORTAL_IDA = Position(1413, 1470, 7), PORTAL_VUELTA = Position(1041, 1000, 7),
+	PORTAL_IDA = Position(1552, 1432, 7), PORTAL_VUELTA = Position(1041, 1000, 7),
 	ITEM_PORTAL = 1949, AID_IDA = 46030, AID_VUELTA = 46031,
 	LIMITE_BOLSA = 100,
 	CARGA_RECOLECTAR = 3000,

@@ -1,3816 +1,908 @@
 {
- "estaciones": [
-  {
-   "prof": "herreria",
-   "nombre": "Herrería",
-   "item": 3458,
-   "aid": 46101,
-   "pos": [
-    1344,
-    1405,
-    7
-   ]
-  },
-  {
-   "prof": "carpinteria",
-   "nombre": "Carpintería",
-   "item": 2743,
-   "aid": 46103,
-   "pos": [
-    1349,
-    1405,
-    7
-   ],
-   "antes": 2319,
-   "item_nombre": "block of wood (bloque de carpintero)"
-  },
-  {
-   "prof": "sastreria",
-   "nombre": "Sastrería",
-   "item": 24414,
-   "aid": 46104,
-   "pos": [
-    1355,
-    1405,
-    7
-   ]
-  },
-  {
-   "prof": "alquimia",
-   "nombre": "Alquimia",
-   "item": 8995,
-   "aid": 46102,
-   "pos": [
-    1346,
-    1415,
-    7
-   ],
-   "antes": 27665,
-   "item_nombre": "alchemical apparatus"
-  },
-  {
-   "prof": "cocina",
-   "nombre": "Cocina",
-   "item": 2535,
-   "aid": 46105,
-   "pos": [
-    1354,
-    1415,
-    7
-   ]
-  }
- ],
- "lockers": [
-  [
-   1414,
-   1379,
-   7
-  ],
-  [
-   1415,
-   1379,
-   7
-  ],
-  [
-   1416,
-   1379,
-   7
-  ],
-  [
-   1417,
-   1379,
-   7
-  ],
-  [
-   1418,
-   1379,
-   7
-  ]
- ],
  "escaleras": [
   {
    "sube": [
-    1414,
-    1417,
-    7
-   ],
-   "llega": [
-    1414,
-    1416,
-    6
-   ],
-   "baja": [
-    1414,
-    1417,
-    6
-   ],
-   "vuelve": [
-    1414,
-    1418,
-    7
-   ]
-  },
-  {
-   "sube": [
-    1377,
-    1487,
-    7
-   ],
-   "llega": [
-    1377,
-    1486,
-    6
-   ],
-   "baja": [
-    1377,
-    1487,
-    6
-   ],
-   "vuelve": [
-    1377,
-    1488,
-    7
-   ]
-  },
-  {
-   "sube": [
-    1375,
-    1487,
-    6
-   ],
-   "llega": [
-    1375,
-    1486,
-    5
-   ],
-   "baja": [
-    1375,
-    1487,
-    5
-   ],
-   "vuelve": [
-    1375,
-    1488,
-    6
-   ]
-  },
-  {
-   "sube": [
-    1374,
-    1486,
-    5
-   ],
-   "llega": [
-    1374,
-    1485,
-    4
-   ],
-   "baja": [
-    1374,
-    1486,
-    4
-   ],
-   "vuelve": [
-    1374,
-    1487,
-    5
-   ]
-  }
- ],
- "puertas_publicas": [
-  [
-   1416,
-   1388,
-   7
-  ],
-  [
-   1422,
-   1388,
-   7
-  ],
-  [
-   1417,
-   1410,
-   7
-  ],
-  [
-   1345,
-   1409,
-   7
-  ],
-  [
-   1349,
-   1409,
-   7
-  ],
-  [
-   1355,
-   1409,
-   7
-  ],
-  [
-   1346,
-   1411,
-   7
-  ],
-  [
-   1354,
-   1411,
-   7
-  ],
-  [
-   1358,
-   1410,
-   7
-  ],
-  [
-   1383,
-   1470,
-   7
-  ]
- ],
- "casas": [
-  {
-   "id": 101,
-   "nombre": "Sede de gremio 01 (reserva)",
-   "gremio": true,
-   "rect": {
-    "x0": 1445,
-    "y0": 1404,
-    "x1": 1454,
-    "y1": 1412
-   },
-   "interior": {
-    "x0": 1446,
-    "y0": 1405,
-    "x1": 1453,
-    "y1": 1411
-   },
-   "puerta": [
-    1446,
-    1404,
-    7
-   ],
-   "entrada": [
-    1446,
-    1403,
-    7
-   ],
-   "muro": "stone wall",
-   "camas": [],
-   "techo": "plano",
-   "objeto_puerta": [
-    1445,
-    1403,
-    8550
-   ]
-  },
-  {
-   "id": 102,
-   "nombre": "Sede de gremio 02 (reserva)",
-   "gremio": true,
-   "rect": {
-    "x0": 1373,
-    "y0": 1378,
-    "x1": 1382,
-    "y1": 1386
-   },
-   "interior": {
-    "x0": 1374,
-    "y0": 1379,
-    "x1": 1381,
-    "y1": 1385
-   },
-   "puerta": [
-    1374,
-    1386,
-    7
-   ],
-   "entrada": [
-    1374,
-    1387,
-    7
-   ],
-   "muro": "stone wall",
-   "camas": [],
-   "techo": "plano",
-   "objeto_puerta": [
-    1373,
-    1387,
-    8771
-   ]
-  },
-  {
-   "id": 103,
-   "nombre": "Sede de gremio 03 (reserva)",
-   "gremio": true,
-   "rect": {
-    "x0": 1356,
-    "y0": 1422,
-    "x1": 1365,
-    "y1": 1430
-   },
-   "interior": {
-    "x0": 1357,
-    "y0": 1423,
-    "x1": 1364,
-    "y1": 1429
-   },
-   "puerta": [
-    1365,
-    1429,
-    7
-   ],
-   "entrada": [
-    1366,
-    1429,
-    7
-   ],
-   "muro": "stone wall",
-   "camas": [],
-   "techo": "plano",
-   "objeto_puerta": [
-    1366,
-    1428,
-    8550
-   ]
-  },
-  {
-   "id": 104,
-   "nombre": "Sede de gremio 04 (reserva)",
-   "gremio": true,
-   "rect": {
-    "x0": 1439,
-    "y0": 1371,
-    "x1": 1448,
-    "y1": 1379
-   },
-   "interior": {
-    "x0": 1440,
-    "y0": 1372,
-    "x1": 1447,
-    "y1": 1378
-   },
-   "puerta": [
-    1439,
-    1378,
-    7
-   ],
-   "entrada": [
-    1438,
-    1378,
-    7
-   ],
-   "muro": "stone wall",
-   "camas": [],
-   "techo": "plano",
-   "objeto_puerta": [
-    1438,
-    1377,
-    8550
-   ]
-  },
-  {
-   "id": 105,
-   "nombre": "Sede de gremio 05 (reserva)",
-   "gremio": true,
-   "rect": {
-    "x0": 1407,
-    "y0": 1436,
-    "x1": 1416,
-    "y1": 1444
-   },
-   "interior": {
-    "x0": 1408,
-    "y0": 1437,
-    "x1": 1415,
-    "y1": 1443
-   },
-   "puerta": [
-    1408,
-    1436,
-    7
-   ],
-   "entrada": [
-    1408,
-    1435,
-    7
-   ],
-   "muro": "stone wall",
-   "camas": [],
-   "techo": "plano",
-   "objeto_puerta": [
-    1407,
-    1435,
-    8771
-   ]
-  },
-  {
-   "id": 106,
-   "nombre": "Sede de gremio 06 (reserva)",
-   "gremio": true,
-   "rect": {
-    "x0": 1439,
-    "y0": 1414,
-    "x1": 1448,
-    "y1": 1422
-   },
-   "interior": {
-    "x0": 1440,
-    "y0": 1415,
-    "x1": 1447,
-    "y1": 1421
-   },
-   "puerta": [
-    1439,
-    1415,
-    7
-   ],
-   "entrada": [
-    1438,
-    1415,
-    7
-   ],
-   "muro": "stone wall",
-   "camas": [],
-   "techo": "plano",
-   "objeto_puerta": [
-    1438,
-    1416,
-    8550
-   ]
-  },
-  {
-   "id": 107,
-   "nombre": "Sede de gremio 07 (reserva)",
-   "gremio": true,
-   "rect": {
-    "x0": 1351,
-    "y0": 1376,
-    "x1": 1360,
-    "y1": 1384
-   },
-   "interior": {
-    "x0": 1352,
-    "y0": 1377,
-    "x1": 1359,
-    "y1": 1383
-   },
-   "puerta": [
-    1360,
-    1382,
-    7
-   ],
-   "entrada": [
-    1361,
-    1382,
-    7
-   ],
-   "muro": "stone wall",
-   "camas": [],
-   "techo": "plano",
-   "objeto_puerta": [
-    1361,
-    1381,
-    8550
-   ]
-  },
-  {
-   "id": 108,
-   "nombre": "Sede de gremio 08 (reserva)",
-   "gremio": true,
-   "rect": {
-    "x0": 1420,
-    "y0": 1358,
-    "x1": 1429,
-    "y1": 1366
-   },
-   "interior": {
-    "x0": 1421,
-    "y0": 1359,
-    "x1": 1428,
-    "y1": 1365
-   },
-   "puerta": [
+    1562,
     1421,
-    1366,
     7
    ],
-   "entrada": [
-    1421,
-    1367,
-    7
-   ],
-   "muro": "stone wall",
-   "camas": [],
-   "techo": "plano",
-   "objeto_puerta": [
-    1422,
-    1367,
-    8550
-   ]
-  },
-  {
-   "id": 1,
-   "nombre": "Casa 01 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1445,
-    "y0": 1389,
-    "x1": 1449,
-    "y1": 1394
-   },
-   "interior": {
-    "x0": 1446,
-    "y0": 1390,
-    "x1": 1448,
-    "y1": 1393
-   },
-   "puerta": [
-    1445,
-    1391,
-    7
-   ],
-   "entrada": [
-    1444,
-    1391,
-    7
-   ],
-   "muro": "framework wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera N-S)",
-   "objeto_puerta": [
-    1444,
-    1390,
-    2742
-   ]
-  },
-  {
-   "id": 2,
-   "nombre": "Casa 02 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1452,
-    "y0": 1390,
-    "x1": 1458,
-    "y1": 1394
-   },
-   "interior": {
-    "x0": 1453,
-    "y0": 1391,
-    "x1": 1457,
-    "y1": 1393
-   },
-   "puerta": [
-    1455,
-    1394,
-    7
-   ],
-   "entrada": [
-    1455,
-    1395,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera E-O)",
-   "objeto_puerta": [
-    1454,
-    1395,
-    8550
-   ]
-  },
-  {
-   "id": 3,
-   "nombre": "Casa 03 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1405,
-    "y0": 1357,
-    "x1": 1409,
-    "y1": 1362
-   },
-   "interior": {
-    "x0": 1406,
-    "y0": 1358,
-    "x1": 1408,
-    "y1": 1361
-   },
-   "puerta": [
-    1407,
-    1362,
-    7
-   ],
-   "entrada": [
-    1407,
-    1363,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "plano",
-   "objeto_puerta": [
-    1406,
-    1363,
-    8771
-   ]
-  },
-  {
-   "id": 4,
-   "nombre": "Casa 04 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1426,
-    "y0": 1410,
-    "x1": 1432,
-    "y1": 1414
-   },
-   "interior": {
-    "x0": 1427,
-    "y0": 1411,
-    "x1": 1431,
-    "y1": 1413
-   },
-   "puerta": [
-    1432,
-    1413,
-    7
-   ],
-   "entrada": [
-    1433,
-    1413,
-    7
-   ],
-   "muro": "framework wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera E-O)",
-   "objeto_puerta": [
-    1433,
-    1412,
-    8550
-   ]
-  },
-  {
-   "id": 5,
-   "nombre": "Casa 05 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1425,
-    "y0": 1427,
-    "x1": 1429,
-    "y1": 1432
-   },
-   "interior": {
-    "x0": 1426,
-    "y0": 1428,
-    "x1": 1428,
-    "y1": 1431
-   },
-   "puerta": [
-    1429,
-    1428,
-    7
-   ],
-   "entrada": [
-    1430,
-    1428,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera N-S)",
-   "objeto_puerta": [
-    1430,
-    1429,
-    8550
-   ]
-  },
-  {
-   "id": 6,
-   "nombre": "Casa 06 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1397,
-    "y0": 1356,
-    "x1": 1403,
-    "y1": 1361
-   },
-   "interior": {
-    "x0": 1398,
-    "y0": 1357,
-    "x1": 1402,
-    "y1": 1360
-   },
-   "puerta": [
-    1400,
-    1361,
-    7
-   ],
-   "entrada": [
-    1400,
-    1362,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "plano",
-   "objeto_puerta": [
-    1399,
-    1362,
-    2742
-   ]
-  },
-  {
-   "id": 7,
-   "nombre": "Casa 07 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1433,
-    "y0": 1389,
-    "x1": 1437,
-    "y1": 1394
-   },
-   "interior": {
-    "x0": 1434,
-    "y0": 1390,
-    "x1": 1436,
-    "y1": 1393
-   },
-   "puerta": [
-    1437,
-    1391,
-    7
-   ],
-   "entrada": [
-    1438,
-    1391,
-    7
-   ],
-   "muro": "framework wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera N-S)",
-   "objeto_puerta": [
-    1438,
-    1390,
-    8550
-   ]
-  },
-  {
-   "id": 8,
-   "nombre": "Casa 08 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1366,
-    "y0": 1400,
-    "x1": 1370,
-    "y1": 1404
-   },
-   "interior": {
-    "x0": 1367,
-    "y0": 1401,
-    "x1": 1369,
-    "y1": 1403
-   },
-   "puerta": [
-    1366,
-    1403,
-    7
-   ],
-   "entrada": [
-    1365,
-    1403,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera E-O)",
-   "objeto_puerta": [
-    1365,
-    1402,
-    8550
-   ]
-  },
-  {
-   "id": 9,
-   "nombre": "Casa 09 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1387,
-    "y0": 1436,
-    "x1": 1392,
-    "y1": 1441
-   },
-   "interior": {
-    "x0": 1388,
-    "y0": 1437,
-    "x1": 1391,
-    "y1": 1440
-   },
-   "puerta": [
-    1389,
-    1436,
-    7
-   ],
-   "entrada": [
-    1389,
-    1435,
-    7
-   ],
-   "muro": "wooden wall",
-   "camas": [],
-   "techo": "plano",
-   "objeto_puerta": [
-    1388,
-    1435,
-    8550
-   ]
-  },
-  {
-   "id": 10,
-   "nombre": "Casa 10 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1395,
-    "y0": 1422,
-    "x1": 1400,
-    "y1": 1427
-   },
-   "interior": {
-    "x0": 1396,
-    "y0": 1423,
-    "x1": 1399,
-    "y1": 1426
-   },
-   "puerta": [
-    1400,
-    1424,
-    7
-   ],
-   "entrada": [
-    1401,
-    1424,
-    7
-   ],
-   "muro": "framework wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera E-O)",
-   "objeto_puerta": [
-    1401,
-    1423,
-    8771
-   ]
-  },
-  {
-   "id": 11,
-   "nombre": "Casa 11 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1421,
-    "y0": 1402,
-    "x1": 1426,
-    "y1": 1407
-   },
-   "interior": {
-    "x0": 1422,
-    "y0": 1403,
-    "x1": 1425,
-    "y1": 1406
-   },
-   "puerta": [
-    1422,
-    1402,
-    7
-   ],
-   "entrada": [
-    1422,
-    1401,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera E-O)",
-   "objeto_puerta": [
-    1421,
-    1401,
-    8771
-   ]
-  },
-  {
-   "id": 12,
-   "nombre": "Casa 12 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1407,
-    "y0": 1422,
-    "x1": 1412,
-    "y1": 1427
-   },
-   "interior": {
-    "x0": 1408,
-    "y0": 1423,
-    "x1": 1411,
-    "y1": 1426
-   },
-   "puerta": [
-    1407,
-    1424,
-    7
-   ],
-   "entrada": [
-    1406,
-    1424,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "plano",
-   "objeto_puerta": [
-    1406,
-    1423,
-    8550
-   ]
-  },
-  {
-   "id": 13,
-   "nombre": "Casa 13 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1367,
-    "y0": 1358,
-    "x1": 1372,
-    "y1": 1362
-   },
-   "interior": {
-    "x0": 1368,
-    "y0": 1359,
-    "x1": 1371,
-    "y1": 1361
-   },
-   "puerta": [
-    1368,
-    1362,
-    7
-   ],
-   "entrada": [
-    1368,
-    1363,
-    7
-   ],
-   "muro": "framework wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera E-O)",
-   "objeto_puerta": [
-    1369,
-    1363,
-    8771
-   ]
-  },
-  {
-   "id": 14,
-   "nombre": "Casa 14 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1347,
-    "y0": 1396,
-    "x1": 1352,
-    "y1": 1400
-   },
-   "interior": {
-    "x0": 1348,
-    "y0": 1397,
-    "x1": 1351,
-    "y1": 1399
-   },
-   "puerta": [
-    1348,
-    1396,
-    7
-   ],
-   "entrada": [
-    1348,
-    1395,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera E-O)",
-   "objeto_puerta": [
-    1347,
-    1395,
-    8550
-   ]
-  },
-  {
-   "id": 15,
-   "nombre": "Casa 15 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1374,
-    "y0": 1359,
-    "x1": 1379,
-    "y1": 1364
-   },
-   "interior": {
-    "x0": 1375,
-    "y0": 1360,
-    "x1": 1378,
-    "y1": 1363
-   },
-   "puerta": [
-    1378,
-    1364,
-    7
-   ],
-   "entrada": [
-    1378,
-    1365,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "plano",
-   "objeto_puerta": [
-    1377,
-    1365,
-    8550
-   ]
-  },
-  {
-   "id": 16,
-   "nombre": "Casa 16 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1374,
-    "y0": 1433,
-    "x1": 1380,
-    "y1": 1438
-   },
-   "interior": {
-    "x0": 1375,
-    "y0": 1434,
-    "x1": 1379,
-    "y1": 1437
-   },
-   "puerta": [
-    1379,
-    1433,
-    7
-   ],
-   "entrada": [
-    1379,
-    1432,
-    7
-   ],
-   "muro": "wooden wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera E-O)",
-   "objeto_puerta": [
-    1378,
-    1432,
-    8550
-   ]
-  },
-  {
-   "id": 17,
-   "nombre": "Casa 17 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1377,
-    "y0": 1371,
-    "x1": 1381,
-    "y1": 1375
-   },
-   "interior": {
-    "x0": 1378,
-    "y0": 1372,
-    "x1": 1380,
-    "y1": 1374
-   },
-   "puerta": [
-    1381,
-    1373,
-    7
-   ],
-   "entrada": [
-    1382,
-    1373,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera E-O)",
-   "objeto_puerta": [
-    1382,
-    1372,
-    2742
-   ]
-  },
-  {
-   "id": 18,
-   "nombre": "Casa 18 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1385,
-    "y0": 1351,
-    "x1": 1389,
-    "y1": 1355
-   },
-   "interior": {
-    "x0": 1386,
-    "y0": 1352,
-    "x1": 1388,
-    "y1": 1354
-   },
-   "puerta": [
-    1389,
-    1354,
-    7
-   ],
-   "entrada": [
-    1390,
-    1354,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "plano",
-   "objeto_puerta": [
-    1390,
-    1353,
-    8550
-   ]
-  },
-  {
-   "id": 19,
-   "nombre": "Casa 19 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1413,
-    "y0": 1402,
-    "x1": 1418,
-    "y1": 1406
-   },
-   "interior": {
-    "x0": 1414,
-    "y0": 1403,
-    "x1": 1417,
-    "y1": 1405
-   },
-   "puerta": [
-    1415,
-    1402,
-    7
-   ],
-   "entrada": [
-    1415,
-    1401,
-    7
-   ],
-   "muro": "framework wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera E-O)",
-   "objeto_puerta": [
-    1414,
-    1401,
-    8550
-   ]
-  },
-  {
-   "id": 20,
-   "nombre": "Casa 20 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1373,
-    "y0": 1396,
-    "x1": 1378,
-    "y1": 1401
-   },
-   "interior": {
-    "x0": 1374,
-    "y0": 1397,
-    "x1": 1377,
-    "y1": 1400
-   },
-   "puerta": [
-    1377,
-    1396,
-    7
-   ],
-   "entrada": [
-    1377,
-    1395,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera E-O)",
-   "objeto_puerta": [
-    1376,
-    1395,
-    8550
-   ]
-  },
-  {
-   "id": 21,
-   "nombre": "Casa 21 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1413,
-    "y0": 1360,
-    "x1": 1418,
-    "y1": 1364
-   },
-   "interior": {
-    "x0": 1414,
-    "y0": 1361,
-    "x1": 1417,
-    "y1": 1363
-   },
-   "puerta": [
-    1415,
-    1364,
-    7
-   ],
-   "entrada": [
-    1415,
-    1365,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "plano",
-   "objeto_puerta": [
-    1414,
-    1365,
-    8550
-   ]
-  },
-  {
-   "id": 22,
-   "nombre": "Casa 22 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1390,
-    "y0": 1444,
-    "x1": 1394,
-    "y1": 1449
-   },
-   "interior": {
-    "x0": 1391,
-    "y0": 1445,
-    "x1": 1393,
-    "y1": 1448
-   },
-   "puerta": [
-    1394,
-    1445,
-    7
-   ],
-   "entrada": [
-    1395,
-    1445,
-    7
-   ],
-   "muro": "wooden wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera N-S)",
-   "objeto_puerta": [
-    1395,
-    1444,
-    8550
-   ]
-  },
-  {
-   "id": 23,
-   "nombre": "Casa 23 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1438,
-    "y0": 1428,
-    "x1": 1444,
-    "y1": 1432
-   },
-   "interior": {
-    "x0": 1439,
-    "y0": 1429,
-    "x1": 1443,
-    "y1": 1431
-   },
-   "puerta": [
-    1438,
-    1431,
-    7
-   ],
-   "entrada": [
-    1437,
-    1431,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera E-O)",
-   "objeto_puerta": [
-    1437,
-    1430,
-    8550
-   ]
-  },
-  {
-   "id": 24,
-   "nombre": "Casa 24 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1359,
-    "y0": 1365,
-    "x1": 1363,
-    "y1": 1369
-   },
-   "interior": {
-    "x0": 1360,
-    "y0": 1366,
-    "x1": 1362,
-    "y1": 1368
-   },
-   "puerta": [
-    1363,
-    1366,
-    7
-   ],
-   "entrada": [
-    1364,
-    1366,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "plano",
-   "objeto_puerta": [
-    1364,
-    1367,
-    8771
-   ]
-  },
-  {
-   "id": 25,
-   "nombre": "Casa 25 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1382,
-    "y0": 1398,
-    "x1": 1386,
-    "y1": 1403
-   },
-   "interior": {
-    "x0": 1383,
-    "y0": 1399,
-    "x1": 1385,
-    "y1": 1402
-   },
-   "puerta": [
-    1385,
-    1398,
-    7
-   ],
-   "entrada": [
-    1385,
-    1397,
-    7
-   ],
-   "muro": "framework wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera N-S)",
-   "objeto_puerta": [
-    1384,
-    1397,
-    2742
-   ]
-  },
-  {
-   "id": 26,
-   "nombre": "Casa 26 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1401,
-    "y0": 1443,
-    "x1": 1405,
-    "y1": 1447
-   },
-   "interior": {
-    "x0": 1402,
-    "y0": 1444,
-    "x1": 1404,
-    "y1": 1446
-   },
-   "puerta": [
-    1401,
-    1445,
-    7
-   ],
-   "entrada": [
-    1400,
-    1445,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera E-O)",
-   "objeto_puerta": [
-    1400,
-    1444,
-    2742
-   ]
-  },
-  {
-   "id": 27,
-   "nombre": "Casa 27 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1393,
-    "y0": 1412,
-    "x1": 1398,
-    "y1": 1417
-   },
-   "interior": {
-    "x0": 1394,
-    "y0": 1413,
-    "x1": 1397,
-    "y1": 1416
-   },
-   "puerta": [
-    1398,
-    1413,
-    7
-   ],
-   "entrada": [
-    1399,
-    1413,
-    7
-   ],
-   "muro": "wooden wall",
-   "camas": [],
-   "techo": "plano",
-   "objeto_puerta": [
-    1399,
-    1412,
-    2742
-   ]
-  },
-  {
-   "id": 28,
-   "nombre": "Casa 28 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1365,
-    "y0": 1391,
-    "x1": 1369,
-    "y1": 1396
-   },
-   "interior": {
-    "x0": 1366,
-    "y0": 1392,
-    "x1": 1368,
-    "y1": 1395
-   },
-   "puerta": [
-    1367,
-    1391,
-    7
-   ],
-   "entrada": [
-    1367,
-    1390,
-    7
-   ],
-   "muro": "framework wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera N-S)",
-   "objeto_puerta": [
-    1366,
-    1390,
-    2742
-   ]
-  },
-  {
-   "id": 29,
-   "nombre": "Casa 29 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1411,
-    "y0": 1392,
-    "x1": 1416,
-    "y1": 1396
-   },
-   "interior": {
-    "x0": 1412,
-    "y0": 1393,
-    "x1": 1415,
-    "y1": 1395
-   },
-   "puerta": [
-    1413,
-    1396,
-    7
-   ],
-   "entrada": [
-    1413,
-    1397,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera E-O)",
-   "objeto_puerta": [
-    1412,
-    1397,
-    8771
-   ]
-  },
-  {
-   "id": 30,
-   "nombre": "Casa 30 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1428,
-    "y0": 1380,
-    "x1": 1432,
-    "y1": 1384
-   },
-   "interior": {
-    "x0": 1429,
-    "y0": 1381,
-    "x1": 1431,
-    "y1": 1383
-   },
-   "puerta": [
-    1432,
-    1381,
-    7
-   ],
-   "entrada": [
-    1433,
-    1381,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "plano",
-   "objeto_puerta": [
-    1433,
-    1380,
-    8550
-   ]
-  },
-  {
-   "id": 31,
-   "nombre": "Casa 31 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1368,
-    "y0": 1434,
-    "x1": 1372,
-    "y1": 1438
-   },
-   "interior": {
-    "x0": 1369,
-    "y0": 1435,
-    "x1": 1371,
-    "y1": 1437
-   },
-   "puerta": [
-    1368,
-    1435,
-    7
-   ],
-   "entrada": [
-    1367,
-    1435,
-    7
-   ],
-   "muro": "wooden wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera E-O)",
-   "objeto_puerta": [
-    1367,
-    1434,
-    2742
-   ]
-  },
-  {
-   "id": 32,
-   "nombre": "Casa 32 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1407,
-    "y0": 1415,
-    "x1": 1411,
-    "y1": 1420
-   },
-   "interior": {
-    "x0": 1408,
-    "y0": 1416,
-    "x1": 1410,
-    "y1": 1419
-   },
-   "puerta": [
-    1407,
-    1417,
-    7
-   ],
-   "entrada": [
-    1406,
-    1417,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera N-S)",
-   "objeto_puerta": [
-    1406,
-    1416,
-    8550
-   ]
-  },
-  {
-   "id": 33,
-   "nombre": "Casa 33 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1413,
-    "y0": 1371,
-    "x1": 1417,
-    "y1": 1375
-   },
-   "interior": {
-    "x0": 1414,
-    "y0": 1372,
-    "x1": 1416,
-    "y1": 1374
-   },
-   "puerta": [
-    1415,
-    1371,
-    7
-   ],
-   "entrada": [
-    1415,
-    1370,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "plano",
-   "objeto_puerta": [
-    1414,
-    1370,
-    2742
-   ]
-  },
-  {
-   "id": 34,
-   "nombre": "Casa 34 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1401,
-    "y0": 1347,
-    "x1": 1405,
-    "y1": 1351
-   },
-   "interior": {
-    "x0": 1402,
-    "y0": 1348,
-    "x1": 1404,
-    "y1": 1350
-   },
-   "puerta": [
-    1401,
-    1348,
-    7
-   ],
-   "entrada": [
-    1400,
-    1348,
-    7
-   ],
-   "muro": "framework wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera E-O)",
-   "objeto_puerta": [
-    1400,
-    1349,
-    8550
-   ]
-  },
-  {
-   "id": 35,
-   "nombre": "Casa 35 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1343,
-    "y0": 1383,
-    "x1": 1347,
-    "y1": 1388
-   },
-   "interior": {
-    "x0": 1344,
-    "y0": 1384,
-    "x1": 1346,
-    "y1": 1387
-   },
-   "puerta": [
-    1346,
-    1388,
-    7
-   ],
-   "entrada": [
-    1346,
-    1389,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera N-S)",
-   "objeto_puerta": [
-    1345,
-    1389,
-    2742
-   ]
-  },
-  {
-   "id": 36,
-   "nombre": "Casa 36 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1354,
-    "y0": 1395,
-    "x1": 1359,
-    "y1": 1399
-   },
-   "interior": {
-    "x0": 1355,
-    "y0": 1396,
-    "x1": 1358,
-    "y1": 1398
-   },
-   "puerta": [
-    1359,
-    1397,
-    7
-   ],
-   "entrada": [
-    1360,
-    1397,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "plano",
-   "objeto_puerta": [
-    1360,
-    1396,
-    2742
-   ]
-  },
-  {
-   "id": 37,
-   "nombre": "Casa 37 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1438,
-    "y0": 1365,
-    "x1": 1443,
-    "y1": 1369
-   },
-   "interior": {
-    "x0": 1439,
-    "y0": 1366,
-    "x1": 1442,
-    "y1": 1368
-   },
-   "puerta": [
-    1438,
-    1366,
-    7
-   ],
-   "entrada": [
-    1437,
-    1366,
-    7
-   ],
-   "muro": "framework wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera E-O)",
-   "objeto_puerta": [
-    1437,
-    1367,
-    2742
-   ]
-  },
-  {
-   "id": 38,
-   "nombre": "Casa 38 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1432,
-    "y0": 1358,
-    "x1": 1436,
-    "y1": 1362
-   },
-   "interior": {
-    "x0": 1433,
-    "y0": 1359,
-    "x1": 1435,
-    "y1": 1361
-   },
-   "puerta": [
-    1435,
-    1362,
-    7
-   ],
-   "entrada": [
-    1435,
-    1363,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera E-O)",
-   "objeto_puerta": [
-    1434,
-    1363,
-    8771
-   ]
-  },
-  {
-   "id": 39,
-   "nombre": "Casa 39 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1386,
-    "y0": 1424,
-    "x1": 1390,
-    "y1": 1429
-   },
-   "interior": {
-    "x0": 1387,
-    "y0": 1425,
-    "x1": 1389,
-    "y1": 1428
-   },
-   "puerta": [
-    1388,
-    1429,
-    7
-   ],
-   "entrada": [
-    1388,
-    1430,
-    7
-   ],
-   "muro": "wooden wall",
-   "camas": [],
-   "techo": "plano",
-   "objeto_puerta": [
-    1387,
-    1430,
-    2742
-   ]
-  },
-  {
-   "id": 40,
-   "nombre": "Casa 40 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1425,
-    "y0": 1390,
-    "x1": 1430,
-    "y1": 1394
-   },
-   "interior": {
-    "x0": 1426,
-    "y0": 1391,
-    "x1": 1429,
-    "y1": 1393
-   },
-   "puerta": [
-    1427,
-    1394,
-    7
-   ],
-   "entrada": [
-    1427,
-    1395,
-    7
-   ],
-   "muro": "framework wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera E-O)",
-   "objeto_puerta": [
-    1426,
-    1395,
-    2742
-   ]
-  },
-  {
-   "id": 41,
-   "nombre": "Casa 41 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1456,
-    "y0": 1402,
-    "x1": 1460,
-    "y1": 1407
-   },
-   "interior": {
-    "x0": 1457,
-    "y0": 1403,
-    "x1": 1459,
-    "y1": 1406
-   },
-   "puerta": [
-    1458,
-    1402,
-    7
-   ],
-   "entrada": [
-    1458,
-    1401,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera N-S)",
-   "objeto_puerta": [
-    1457,
-    1401,
-    2742
-   ]
-  },
-  {
-   "id": 42,
-   "nombre": "Casa 42 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1442,
-    "y0": 1381,
-    "x1": 1447,
-    "y1": 1386
-   },
-   "interior": {
-    "x0": 1443,
-    "y0": 1382,
-    "x1": 1446,
-    "y1": 1385
-   },
-   "puerta": [
-    1442,
-    1385,
-    7
-   ],
-   "entrada": [
-    1441,
-    1385,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "plano",
-   "objeto_puerta": [
-    1441,
-    1384,
-    8550
-   ]
-  },
-  {
-   "id": 43,
-   "nombre": "Casa 43 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1431,
-    "y0": 1403,
-    "x1": 1435,
-    "y1": 1408
-   },
-   "interior": {
-    "x0": 1432,
-    "y0": 1404,
-    "x1": 1434,
-    "y1": 1407
-   },
-   "puerta": [
-    1434,
-    1403,
-    7
-   ],
-   "entrada": [
-    1434,
-    1402,
-    7
-   ],
-   "muro": "framework wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera N-S)",
-   "objeto_puerta": [
-    1433,
-    1402,
-    8550
-   ]
-  },
-  {
-   "id": 44,
-   "nombre": "Casa 44 (reserva)",
-   "gremio": false,
-   "rect": {
-    "x0": 1427,
-    "y0": 1434,
-    "x1": 1433,
-    "y1": 1439
-   },
-   "interior": {
-    "x0": 1428,
-    "y0": 1435,
-    "x1": 1432,
-    "y1": 1438
-   },
-   "puerta": [
-    1433,
-    1435,
-    7
-   ],
-   "entrada": [
-    1434,
-    1435,
-    7
-   ],
-   "muro": "brick wall",
-   "camas": [],
-   "techo": "dos aguas (cumbrera E-O)",
-   "objeto_puerta": [
-    1434,
-    1436,
-    8771
-   ]
-  }
- ],
- "bahia_arena": 36,
- "templo": {
-  "rect": {
-   "x0": 1393,
-   "y0": 1370,
-   "x1": 1407,
-   "y1": 1384
-  },
-  "templo_pueblo": [
-   1400,
-   1377,
-   7
-  ]
- },
- "depot": {
-  "rect": {
-   "x0": 1413,
-   "y0": 1378,
-   "x1": 1425,
-   "y1": 1388
-  },
-  "depotId": 1,
-  "banco_mostrador": [
-   [
+   "llega": [
+    1562,
     1420,
-    1382
-   ],
-   [
-    1424,
-    1382
-   ]
-  ],
-  "cajero": [
-   1422,
-   1380,
-   7
-  ]
- },
- "puestos": [
-  {
-   "n": 1,
-   "zona": 101,
-   "mostrador": [
-    [
-     1373,
-     1406
-    ],
-    [
-     1374,
-     1406
-    ]
-   ],
-   "vendedor": [
-    [
-     1373,
-     1407
-    ],
-    [
-     1374,
-     1407
-    ]
-   ],
-   "cliente": [
-    [
-     1373,
-     1405
-    ],
-    [
-     1374,
-     1405
-    ]
-   ],
-   "toldo": "striped marquee red white (horizontal)"
-  },
-  {
-   "n": 2,
-   "zona": 102,
-   "mostrador": [
-    [
-     1376,
-     1406
-    ],
-    [
-     1377,
-     1406
-    ]
-   ],
-   "vendedor": [
-    [
-     1376,
-     1407
-    ],
-    [
-     1377,
-     1407
-    ]
-   ],
-   "cliente": [
-    [
-     1376,
-     1405
-    ],
-    [
-     1377,
-     1405
-    ]
-   ],
-   "toldo": "striped marquee blue yellow (horizontal)"
-  },
-  {
-   "n": 3,
-   "zona": 103,
-   "mostrador": [
-    [
-     1379,
-     1406
-    ],
-    [
-     1380,
-     1406
-    ]
-   ],
-   "vendedor": [
-    [
-     1379,
-     1407
-    ],
-    [
-     1380,
-     1407
-    ]
-   ],
-   "cliente": [
-    [
-     1379,
-     1405
-    ],
-    [
-     1380,
-     1405
-    ]
-   ],
-   "toldo": "marquee green (horizontal)"
-  },
-  {
-   "n": 4,
-   "zona": 104,
-   "mostrador": [
-    [
-     1382,
-     1406
-    ],
-    [
-     1383,
-     1406
-    ]
-   ],
-   "vendedor": [
-    [
-     1382,
-     1407
-    ],
-    [
-     1383,
-     1407
-    ]
-   ],
-   "cliente": [
-    [
-     1382,
-     1405
-    ],
-    [
-     1383,
-     1405
-    ]
-   ],
-   "toldo": "marquee blue (horizontal)"
-  },
-  {
-   "n": 5,
-   "zona": 105,
-   "mostrador": [
-    [
-     1385,
-     1406
-    ],
-    [
-     1386,
-     1406
-    ]
-   ],
-   "vendedor": [
-    [
-     1385,
-     1407
-    ],
-    [
-     1386,
-     1407
-    ]
-   ],
-   "cliente": [
-    [
-     1385,
-     1405
-    ],
-    [
-     1386,
-     1405
-    ]
-   ],
-   "toldo": "striped marquee red white (horizontal)"
-  },
-  {
-   "n": 6,
-   "zona": 106,
-   "mostrador": [
-    [
-     1388,
-     1406
-    ],
-    [
-     1389,
-     1406
-    ]
-   ],
-   "vendedor": [
-    [
-     1388,
-     1407
-    ],
-    [
-     1389,
-     1407
-    ]
-   ],
-   "cliente": [
-    [
-     1388,
-     1405
-    ],
-    [
-     1389,
-     1405
-    ]
-   ],
-   "toldo": "striped marquee blue yellow (horizontal)"
-  },
-  {
-   "n": 7,
-   "zona": 107,
-   "mostrador": [
-    [
-     1373,
-     1409
-    ],
-    [
-     1374,
-     1409
-    ]
-   ],
-   "vendedor": [
-    [
-     1373,
-     1410
-    ],
-    [
-     1374,
-     1410
-    ]
-   ],
-   "cliente": [
-    [
-     1373,
-     1408
-    ],
-    [
-     1374,
-     1408
-    ]
-   ],
-   "toldo": "striped marquee blue yellow (horizontal)"
-  },
-  {
-   "n": 8,
-   "zona": 108,
-   "mostrador": [
-    [
-     1376,
-     1409
-    ],
-    [
-     1377,
-     1409
-    ]
-   ],
-   "vendedor": [
-    [
-     1376,
-     1410
-    ],
-    [
-     1377,
-     1410
-    ]
-   ],
-   "cliente": [
-    [
-     1376,
-     1408
-    ],
-    [
-     1377,
-     1408
-    ]
-   ],
-   "toldo": "marquee green (horizontal)"
-  },
-  {
-   "n": 9,
-   "zona": 109,
-   "mostrador": [
-    [
-     1379,
-     1409
-    ],
-    [
-     1380,
-     1409
-    ]
-   ],
-   "vendedor": [
-    [
-     1379,
-     1410
-    ],
-    [
-     1380,
-     1410
-    ]
-   ],
-   "cliente": [
-    [
-     1379,
-     1408
-    ],
-    [
-     1380,
-     1408
-    ]
-   ],
-   "toldo": "marquee blue (horizontal)"
-  },
-  {
-   "n": 10,
-   "zona": 110,
-   "mostrador": [
-    [
-     1382,
-     1409
-    ],
-    [
-     1383,
-     1409
-    ]
-   ],
-   "vendedor": [
-    [
-     1382,
-     1410
-    ],
-    [
-     1383,
-     1410
-    ]
-   ],
-   "cliente": [
-    [
-     1382,
-     1408
-    ],
-    [
-     1383,
-     1408
-    ]
-   ],
-   "toldo": "striped marquee red white (horizontal)"
-  },
-  {
-   "n": 11,
-   "zona": 111,
-   "mostrador": [
-    [
-     1385,
-     1409
-    ],
-    [
-     1386,
-     1409
-    ]
-   ],
-   "vendedor": [
-    [
-     1385,
-     1410
-    ],
-    [
-     1386,
-     1410
-    ]
-   ],
-   "cliente": [
-    [
-     1385,
-     1408
-    ],
-    [
-     1386,
-     1408
-    ]
-   ],
-   "toldo": "striped marquee blue yellow (horizontal)"
-  },
-  {
-   "n": 12,
-   "zona": 112,
-   "mostrador": [
-    [
-     1388,
-     1409
-    ],
-    [
-     1389,
-     1409
-    ]
-   ],
-   "vendedor": [
-    [
-     1388,
-     1410
-    ],
-    [
-     1389,
-     1410
-    ]
-   ],
-   "cliente": [
-    [
-     1388,
-     1408
-    ],
-    [
-     1389,
-     1408
-    ]
-   ],
-   "toldo": "marquee green (horizontal)"
-  },
-  {
-   "n": 13,
-   "zona": 113,
-   "mostrador": [
-    [
-     1373,
-     1412
-    ],
-    [
-     1374,
-     1412
-    ]
-   ],
-   "vendedor": [
-    [
-     1373,
-     1413
-    ],
-    [
-     1374,
-     1413
-    ]
-   ],
-   "cliente": [
-    [
-     1373,
-     1411
-    ],
-    [
-     1374,
-     1411
-    ]
-   ],
-   "toldo": "marquee green (horizontal)"
-  },
-  {
-   "n": 14,
-   "zona": 114,
-   "mostrador": [
-    [
-     1376,
-     1412
-    ],
-    [
-     1377,
-     1412
-    ]
-   ],
-   "vendedor": [
-    [
-     1376,
-     1413
-    ],
-    [
-     1377,
-     1413
-    ]
-   ],
-   "cliente": [
-    [
-     1376,
-     1411
-    ],
-    [
-     1377,
-     1411
-    ]
-   ],
-   "toldo": "marquee blue (horizontal)"
-  },
-  {
-   "n": 15,
-   "zona": 115,
-   "mostrador": [
-    [
-     1379,
-     1412
-    ],
-    [
-     1380,
-     1412
-    ]
-   ],
-   "vendedor": [
-    [
-     1379,
-     1413
-    ],
-    [
-     1380,
-     1413
-    ]
-   ],
-   "cliente": [
-    [
-     1379,
-     1411
-    ],
-    [
-     1380,
-     1411
-    ]
-   ],
-   "toldo": "striped marquee red white (horizontal)"
-  },
-  {
-   "n": 16,
-   "zona": 116,
-   "mostrador": [
-    [
-     1382,
-     1412
-    ],
-    [
-     1383,
-     1412
-    ]
-   ],
-   "vendedor": [
-    [
-     1382,
-     1413
-    ],
-    [
-     1383,
-     1413
-    ]
-   ],
-   "cliente": [
-    [
-     1382,
-     1411
-    ],
-    [
-     1383,
-     1411
-    ]
-   ],
-   "toldo": "striped marquee blue yellow (horizontal)"
-  },
-  {
-   "n": 17,
-   "zona": 117,
-   "mostrador": [
-    [
-     1385,
-     1412
-    ],
-    [
-     1386,
-     1412
-    ]
-   ],
-   "vendedor": [
-    [
-     1385,
-     1413
-    ],
-    [
-     1386,
-     1413
-    ]
-   ],
-   "cliente": [
-    [
-     1385,
-     1411
-    ],
-    [
-     1386,
-     1411
-    ]
-   ],
-   "toldo": "marquee green (horizontal)"
-  },
-  {
-   "n": 18,
-   "zona": 118,
-   "mostrador": [
-    [
-     1388,
-     1412
-    ],
-    [
-     1389,
-     1412
-    ]
-   ],
-   "vendedor": [
-    [
-     1388,
-     1413
-    ],
-    [
-     1389,
-     1413
-    ]
-   ],
-   "cliente": [
-    [
-     1388,
-     1411
-    ],
-    [
-     1389,
-     1411
-    ]
-   ],
-   "toldo": "marquee blue (horizontal)"
-  },
-  {
-   "n": 19,
-   "zona": 119,
-   "mostrador": [
-    [
-     1373,
-     1415
-    ],
-    [
-     1374,
-     1415
-    ]
-   ],
-   "vendedor": [
-    [
-     1373,
-     1416
-    ],
-    [
-     1374,
-     1416
-    ]
-   ],
-   "cliente": [
-    [
-     1373,
-     1414
-    ],
-    [
-     1374,
-     1414
-    ]
-   ],
-   "toldo": "marquee blue (horizontal)"
-  },
-  {
-   "n": 20,
-   "zona": 120,
-   "mostrador": [
-    [
-     1376,
-     1415
-    ],
-    [
-     1377,
-     1415
-    ]
-   ],
-   "vendedor": [
-    [
-     1376,
-     1416
-    ],
-    [
-     1377,
-     1416
-    ]
-   ],
-   "cliente": [
-    [
-     1376,
-     1414
-    ],
-    [
-     1377,
-     1414
-    ]
-   ],
-   "toldo": "striped marquee red white (horizontal)"
-  },
-  {
-   "n": 21,
-   "zona": 121,
-   "mostrador": [
-    [
-     1379,
-     1415
-    ],
-    [
-     1380,
-     1415
-    ]
-   ],
-   "vendedor": [
-    [
-     1379,
-     1416
-    ],
-    [
-     1380,
-     1416
-    ]
-   ],
-   "cliente": [
-    [
-     1379,
-     1414
-    ],
-    [
-     1380,
-     1414
-    ]
-   ],
-   "toldo": "striped marquee blue yellow (horizontal)"
-  },
-  {
-   "n": 22,
-   "zona": 122,
-   "mostrador": [
-    [
-     1382,
-     1415
-    ],
-    [
-     1383,
-     1415
-    ]
-   ],
-   "vendedor": [
-    [
-     1382,
-     1416
-    ],
-    [
-     1383,
-     1416
-    ]
-   ],
-   "cliente": [
-    [
-     1382,
-     1414
-    ],
-    [
-     1383,
-     1414
-    ]
-   ],
-   "toldo": "marquee green (horizontal)"
-  },
-  {
-   "n": 23,
-   "zona": 123,
-   "mostrador": [
-    [
-     1385,
-     1415
-    ],
-    [
-     1386,
-     1415
-    ]
-   ],
-   "vendedor": [
-    [
-     1385,
-     1416
-    ],
-    [
-     1386,
-     1416
-    ]
-   ],
-   "cliente": [
-    [
-     1385,
-     1414
-    ],
-    [
-     1386,
-     1414
-    ]
-   ],
-   "toldo": "marquee blue (horizontal)"
-  },
-  {
-   "n": 24,
-   "zona": 124,
-   "mostrador": [
-    [
-     1388,
-     1415
-    ],
-    [
-     1389,
-     1415
-    ]
-   ],
-   "vendedor": [
-    [
-     1388,
-     1416
-    ],
-    [
-     1389,
-     1416
-    ]
-   ],
-   "cliente": [
-    [
-     1388,
-     1414
-    ],
-    [
-     1389,
-     1414
-    ]
-   ],
-   "toldo": "striped marquee red white (horizontal)"
-  },
-  {
-   "n": 25,
-   "zona": 125,
-   "mostrador": [
-    [
-     1373,
-     1418
-    ],
-    [
-     1374,
-     1418
-    ]
-   ],
-   "vendedor": [
-    [
-     1373,
-     1419
-    ],
-    [
-     1374,
-     1419
-    ]
-   ],
-   "cliente": [
-    [
-     1373,
-     1417
-    ],
-    [
-     1374,
-     1417
-    ]
-   ],
-   "toldo": "striped marquee red white (horizontal)"
-  },
-  {
-   "n": 26,
-   "zona": 126,
-   "mostrador": [
-    [
-     1376,
-     1418
-    ],
-    [
-     1377,
-     1418
-    ]
-   ],
-   "vendedor": [
-    [
-     1376,
-     1419
-    ],
-    [
-     1377,
-     1419
-    ]
-   ],
-   "cliente": [
-    [
-     1376,
-     1417
-    ],
-    [
-     1377,
-     1417
-    ]
-   ],
-   "toldo": "striped marquee blue yellow (horizontal)"
-  },
-  {
-   "n": 27,
-   "zona": 127,
-   "mostrador": [
-    [
-     1379,
-     1418
-    ],
-    [
-     1380,
-     1418
-    ]
-   ],
-   "vendedor": [
-    [
-     1379,
-     1419
-    ],
-    [
-     1380,
-     1419
-    ]
-   ],
-   "cliente": [
-    [
-     1379,
-     1417
-    ],
-    [
-     1380,
-     1417
-    ]
-   ],
-   "toldo": "marquee green (horizontal)"
-  },
-  {
-   "n": 28,
-   "zona": 128,
-   "mostrador": [
-    [
-     1382,
-     1418
-    ],
-    [
-     1383,
-     1418
-    ]
-   ],
-   "vendedor": [
-    [
-     1382,
-     1419
-    ],
-    [
-     1383,
-     1419
-    ]
-   ],
-   "cliente": [
-    [
-     1382,
-     1417
-    ],
-    [
-     1383,
-     1417
-    ]
-   ],
-   "toldo": "marquee blue (horizontal)"
-  },
-  {
-   "n": 29,
-   "zona": 129,
-   "mostrador": [
-    [
-     1385,
-     1418
-    ],
-    [
-     1386,
-     1418
-    ]
-   ],
-   "vendedor": [
-    [
-     1385,
-     1419
-    ],
-    [
-     1386,
-     1419
-    ]
-   ],
-   "cliente": [
-    [
-     1385,
-     1417
-    ],
-    [
-     1386,
-     1417
-    ]
-   ],
-   "toldo": "striped marquee red white (horizontal)"
-  },
-  {
-   "n": 30,
-   "zona": 130,
-   "mostrador": [
-    [
-     1388,
-     1418
-    ],
-    [
-     1389,
-     1418
-    ]
-   ],
-   "vendedor": [
-    [
-     1388,
-     1419
-    ],
-    [
-     1389,
-     1419
-    ]
-   ],
-   "cliente": [
-    [
-     1388,
-     1417
-    ],
-    [
-     1389,
-     1417
-    ]
-   ],
-   "toldo": "striped marquee blue yellow (horizontal)"
-  }
- ],
- "taberna": {
-  "rect": {
-   "x0": 1413,
-   "y0": 1410,
-   "x1": 1424,
-   "y1": 1419
-  },
-  "plantas": [
-   7,
-   6
-  ],
-  "techo": 5
- },
- "talleres": {
-  "rect": {
-   "x0": 1342,
-   "y0": 1402,
-   "x1": 1358,
-   "y1": 1418
-  },
-  "pasillo_y": 1410,
-  "puerta_exterior": [
-   1358,
-   1410,
-   7
-  ]
- },
- "puerto": {
-  "almacen": {
-   "x0": 1379,
-   "y0": 1464,
-   "x1": 1386,
-   "y1": 1470
-  },
-  "grua": [
-   1395,
-   1473,
-   7
-  ]
- },
- "e5": {
-  "escaleras": [
-   {
-    "sube": [
-     1414,
-     1417,
-     7
-    ],
-    "llega": [
-     1414,
-     1416,
-     6
-    ],
-    "baja": [
-     1414,
-     1417,
-     6
-    ],
-    "vuelve": [
-     1414,
-     1418,
-     7
-    ]
-   }
-  ],
-  "coliseo": {
-   "centro": [
-    1481,
-    1398,
+    6
+   ],
+   "baja": [
+    1562,
+    1421,
+    6
+   ],
+   "vuelve": [
+    1562,
+    1422,
     7
-   ],
-   "arena_pvp": 105,
-   "sala_norte": 38,
-   "sala_sur": 38,
-   "entrada_espectadores": [
-    "1469,1397",
-    "1469,1398",
-    "1469,1399",
-    "1470,1397",
-    "1470,1398",
-    "1470,1399"
-   ],
-   "bancos": 32,
-   "puertas_arena": [
-    [
-     1481,
-     1394,
-     7
-    ],
-    [
-     1481,
-     1402,
-     7
-    ]
-   ],
-   "pasos_a_salas": [
-    "1481,1389",
-    "1481,1407"
-   ],
-   "flags": "arena = PVPZONE (16); salas = PROTECTIONZONE (1); gradas sin flag"
-  },
-  "parque": {
-   "rect": {
-    "zona": 8,
-    "nombre": "Parque del Faro",
-    "x0": 1382,
-    "y0": 1318,
-    "x1": 1418,
-    "y1": 1336,
-    "pz": false
-   },
-   "fuente": [
-    1400,
-    1327,
-    7
-   ],
-   "paseos": {
-    "este_oeste": 1327,
-    "norte_sur": 1400
-   }
-  },
-  "plazas": [
-   {
-    "centro": [
-     1363,
-     1373,
-     7
-    ],
-    "radio": 3,
-    "decoracion": "estatua 2026",
-    "zona": 20
-   },
-   {
-    "centro": [
-     1435,
-     1372,
-     7
-    ],
-    "radio": 3,
-    "decoracion": "fuente 2x2",
-    "zona": 21
-   },
-   {
-    "centro": [
-     1435,
-     1424,
-     7
-    ],
-    "radio": 3,
-    "decoracion": "estatua 2026",
-    "zona": 22
-   }
-  ],
-  "paseo_maritimo": {
-   "casillas": 415,
-   "extremo_oeste": [
-    1330,
-    1458
-   ],
-   "extremo_este": [
-    1470,
-    1448
    ]
   },
-  "tienda_maren": {
-   "rect": {
-    "x0": 1411,
-    "y0": 1353,
-    "x1": 1418,
-    "y1": 1358
-   },
-   "puerta": [
-    1412,
-    1358,
-    7
-   ],
-   "entrada": [
-    1412,
-    1359,
-    7
-   ],
-   "camino": [
-    [
-     1412,
-     1359
-    ],
-    [
-     1412,
-     1360
-    ],
-    [
-     1412,
-     1361
-    ],
-    [
-     1412,
-     1362
-    ],
-    [
-     1412,
-     1363
-    ],
-    [
-     1412,
-     1364
-    ],
-    [
-     1412,
-     1365
-    ]
-   ]
-  },
-  "estaciones": [
-   {
-    "prof": "herreria",
-    "nombre": "Herrería",
-    "item": 3458,
-    "aid": 46101,
-    "pos": [
-     1344,
-     1405,
-     7
-    ]
-   },
-   {
-    "prof": "carpinteria",
-    "nombre": "Carpintería",
-    "item": 2743,
-    "aid": 46103,
-    "pos": [
-     1349,
-     1405,
-     7
-    ],
-    "antes": 2319,
-    "item_nombre": "block of wood (bloque de carpintero)"
-   },
-   {
-    "prof": "sastreria",
-    "nombre": "Sastrería",
-    "item": 24414,
-    "aid": 46104,
-    "pos": [
-     1355,
-     1405,
-     7
-    ]
-   },
-   {
-    "prof": "alquimia",
-    "nombre": "Alquimia",
-    "item": 8995,
-    "aid": 46102,
-    "pos": [
-     1346,
-     1415,
-     7
-    ],
-    "antes": 27665,
-    "item_nombre": "alchemical apparatus"
-   },
-   {
-    "prof": "cocina",
-    "nombre": "Cocina",
-    "item": 2535,
-    "aid": 46105,
-    "pos": [
-     1354,
-     1415,
-     7
-    ]
-   }
-  ],
-  "npc": {
-   "tendera_maren": {
-    "pos": [
-     1414,
-     1354,
-     7
-    ],
-    "edificio": {
-     "x0": 1411,
-     "y0": 1353,
-     "x1": 1418,
-     "y1": 1358
-    },
-    "puerta": [
-     1412,
-     1358,
-     7
-    ],
-    "nota": "detrás del mostrador; se llega por el extremo libre del mostrador"
-   },
-   "tablon_mercado": {
-    "pos": [
-     1381,
-     1404,
-     7
-    ],
-    "item": 2012
-   },
-   "tablon_contratos": {
-    "pos": [
-     1406,
-     1468,
-     7
-    ],
-    "item": 2012
-   },
-   "portal_cripta": {
-    "pos": [
-     1418,
-     1470,
-     7
-    ],
-    "nota": "casilla libre del malecón reservada; el script crea el teletransporte"
-   },
-   "portal_expediciones": {
-    "pos": [
-     1413,
-     1470,
-     7
-    ],
-    "nota": "casilla libre del malecón reservada; el script crea el teletransporte"
-   },
-   "sacerdote": {
-    "pos": [
-     1400,
-     1371,
-     7
-    ],
-    "nota": "detrás del altar del templo"
-   },
-   "banquero": {
-    "pos": [
-     1422,
-     1380,
-     7
-    ],
-    "nota": "detrás del mostrador del banco"
-   },
-   "tabernero": {
-    "pos": [
-     1422,
-     1414,
-     7
-    ],
-    "nota": "detrás de la barra"
-   }
-  }
- },
- "npc": {
-  "tendera_maren": {
-   "pos": [
-    1414,
-    1354,
-    7
-   ],
-   "edificio": {
-    "x0": 1411,
-    "y0": 1353,
-    "x1": 1418,
-    "y1": 1358
-   },
-   "puerta": [
-    1412,
-    1358,
-    7
-   ],
-   "nota": "detrás del mostrador; se llega por el extremo libre del mostrador"
-  },
-  "tablon_mercado": {
-   "pos": [
-    1381,
-    1404,
-    7
-   ],
-   "item": 2012
-  },
-  "tablon_contratos": {
-   "pos": [
-    1406,
+  {
+   "sube": [
+    1607,
     1468,
     7
    ],
-   "item": 2012
+   "llega": [
+    1607,
+    1467,
+    6
+   ],
+   "baja": [
+    1607,
+    1468,
+    6
+   ],
+   "vuelve": [
+    1607,
+    1469,
+    7
+   ]
   },
-  "portal_cripta": {
-   "pos": [
-    1418,
-    1470,
+  {
+   "sube": [
+    1605,
+    1468,
+    6
+   ],
+   "llega": [
+    1605,
+    1467,
+    5
+   ],
+   "baja": [
+    1605,
+    1468,
+    5
+   ],
+   "vuelve": [
+    1605,
+    1469,
+    6
+   ]
+  },
+  {
+   "sube": [
+    1604,
+    1467,
+    5
+   ],
+   "llega": [
+    1604,
+    1466,
+    4
+   ],
+   "baja": [
+    1604,
+    1467,
+    4
+   ],
+   "vuelve": [
+    1604,
+    1468,
+    5
+   ]
+  },
+  {
+   "sube": [
+    1593,
+    1350,
+    6
+   ],
+   "llega": [
+    1593,
+    1349,
+    5
+   ],
+   "baja": [
+    1593,
+    1350,
+    5
+   ],
+   "vuelve": [
+    1593,
+    1351,
+    6
+   ]
+  },
+  {
+   "sube": [
+    1596,
+    1350,
+    5
+   ],
+   "llega": [
+    1596,
+    1349,
+    4
+   ],
+   "baja": [
+    1596,
+    1350,
+    4
+   ],
+   "vuelve": [
+    1596,
+    1351,
+    5
+   ]
+  },
+  {
+   "sube": [
+    1385,
+    1384,
     7
    ],
-   "nota": "casilla libre del malecón reservada; el script crea el teletransporte"
+   "llega": [
+    1385,
+    1383,
+    6
+   ],
+   "baja": [
+    1385,
+    1384,
+    6
+   ],
+   "vuelve": [
+    1385,
+    1385,
+    7
+   ]
   },
-  "portal_expediciones": {
-   "pos": [
-    1413,
-    1470,
+  {
+   "sube": [
+    1314,
+    1388,
     7
    ],
-   "nota": "casilla libre del malecón reservada; el script crea el teletransporte"
-  },
-  "sacerdote": {
-   "pos": [
-    1400,
-    1371,
-    7
+   "llega": [
+    1314,
+    1387,
+    6
    ],
-   "nota": "detrás del altar del templo"
+   "baja": [
+    1314,
+    1388,
+    6
+   ],
+   "vuelve": [
+    1314,
+    1389,
+    7
+   ]
   },
-  "banquero": {
-   "pos": [
-    1422,
+  {
+   "sube": [
+    1581,
     1380,
-    7
+    6
    ],
-   "nota": "detrás del mostrador del banco"
+   "llega": [
+    1581,
+    1379,
+    5
+   ],
+   "baja": [
+    1581,
+    1380,
+    5
+   ],
+   "vuelve": [
+    1581,
+    1381,
+    6
+   ]
   },
-  "tabernero": {
-   "pos": [
-    1422,
-    1414,
+  {
+   "sube": [
+    1556,
+    1358,
+    6
+   ],
+   "llega": [
+    1556,
+    1357,
+    5
+   ],
+   "baja": [
+    1556,
+    1358,
+    5
+   ],
+   "vuelve": [
+    1556,
+    1359,
+    6
+   ]
+  },
+  {
+   "sube": [
+    1601,
+    1360,
+    6
+   ],
+   "llega": [
+    1601,
+    1359,
+    5
+   ],
+   "baja": [
+    1601,
+    1360,
+    5
+   ],
+   "vuelve": [
+    1601,
+    1361,
+    6
+   ]
+  },
+  {
+   "sube": [
+    1488,
+    1412,
     7
    ],
-   "nota": "detrás de la barra"
-  }
- },
- "deco": {
-  "escaleras": [
-   {
-    "sube": [
-     1414,
-     1417,
-     7
-    ],
-    "llega": [
-     1414,
-     1416,
-     6
-    ],
-    "baja": [
-     1414,
-     1417,
-     6
-    ],
-    "vuelve": [
-     1414,
-     1418,
-     7
-    ]
-   }
-  ],
-  "bancos": 20,
-  "plaza": {
-   "estatua": [
-    1402,
+   "llega": [
+    1488,
+    1411,
+    6
+   ],
+   "baja": [
+    1488,
+    1412,
+    6
+   ],
+   "vuelve": [
+    1488,
+    1413,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1496,
+    1416,
+    7
+   ],
+   "llega": [
+    1496,
+    1415,
+    6
+   ],
+   "baja": [
+    1496,
+    1416,
+    6
+   ],
+   "vuelve": [
+    1496,
+    1417,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1499,
     1397,
     7
    ],
-   "parches": [
-    [
-     1394,
-     1401
-    ],
-    [
-     1404,
-     1401
-    ]
-   ]
-  },
-  "farolas": 60,
-  "cifras": {
-   "bancos_quitados": 71,
-   "bancos_pares": 22,
-   "objetos_puerta": 52,
-   "lamparas_casa": 49,
-   "techos_dos_aguas": 30,
-   "casas_muro_madera": 6,
-   "bolardos": 7,
-   "amarras": 6,
-   "barcas": 2,
-   "matas_arena": 63,
-   "piedras_arena": 125,
-   "parches_tierra": 42,
-   "hiedras": 40,
-   "piedras_muralla": 25,
-   "arbustos": 817,
-   "abedules_cambiados": 82,
-   "arboles_grupo": 298,
-   "abetos_pequenos": 481,
-   "arboles_racimo": 132,
-   "farolas_nuevas": 38,
-   "piedras": 262,
-   "matas": 3208,
-   "flores": 124,
-   "piedrecitas_calle": 39,
-   "sauces": 1,
-   "bordes_hierba_quitados": 1865,
-   "quitados_por_encerrar": 14
-  }
- },
- "faro": {
-  "centro": [
-   1376,
-   1486
-  ],
-  "puerta": [
-   1376,
-   1483,
-   7
-  ],
-  "escaleras": [
-   {
-    "sube": [
-     1377,
-     1487,
-     7
-    ],
-    "llega": [
-     1377,
-     1486,
-     6
-    ],
-    "baja": [
-     1377,
-     1487,
-     6
-    ],
-    "vuelve": [
-     1377,
-     1488,
-     7
-    ]
-   },
-   {
-    "sube": [
-     1375,
-     1487,
-     6
-    ],
-    "llega": [
-     1375,
-     1486,
-     5
-    ],
-    "baja": [
-     1375,
-     1487,
-     5
-    ],
-    "vuelve": [
-     1375,
-     1488,
-     6
-    ]
-   },
-   {
-    "sube": [
-     1374,
-     1486,
-     5
-    ],
-    "llega": [
-     1374,
-     1485,
-     4
-    ],
-    "baja": [
-     1374,
-     1486,
-     4
-    ],
-    "vuelve": [
-     1374,
-     1487,
-     5
-    ]
-   }
-  ],
-  "luz": {
-   "hoguera": {
-    "id": 31150,
-    "nombre": "blazing bonfire",
-    "luz": 9,
-    "color": 206,
-    "pos": [
-     1376,
-     1486,
-     4
-    ]
-   },
-   "braseros": {
-    "id": 2110,
-    "nombre": "coal basin",
-    "luz": 8,
-    "color": 207,
-    "pos": [
-     [
-      1377,
-      1486,
-      4
-     ],
-     [
-      1375,
-      1486,
-      4
-     ],
-     [
-      1376,
-      1487,
-      4
-     ],
-     [
-      1376,
-      1485,
-      4
-     ]
-    ]
-   },
-   "cuencos": {
-    "id": 31283,
-    "nombre": "fire bowl",
-    "luz": 12,
-    "color": 199,
-    "pos": [
-     [
-      1377,
-      1487,
-      4
-     ],
-     [
-      1377,
-      1485,
-      4
-     ],
-     [
-      1375,
-      1487,
-      4
-     ],
-     [
-      1375,
-      1485,
-      4
-     ]
-    ],
-    "nota": "se puede pisar; no es campo de fuego (sin type ni daño en items.xml)"
-   }
-  },
-  "base": 55,
-  "espigon": [
-   [
-    1375,
-    1477
+   "llega": [
+    1499,
+    1396,
+    6
    ],
-   [
-    1376,
-    1480
+   "baja": [
+    1499,
+    1397,
+    6
+   ],
+   "vuelve": [
+    1499,
+    1398,
+    7
    ]
-  ],
-  "pisos": [
-   7,
-   6,
-   5,
-   4
-  ],
-  "zona": 15,
-  "pz": true
- },
+  },
+  {
+   "sube": [
+    1500,
+    1388,
+    7
+   ],
+   "llega": [
+    1500,
+    1387,
+    6
+   ],
+   "baja": [
+    1500,
+    1388,
+    6
+   ],
+   "vuelve": [
+    1500,
+    1389,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1480,
+    1385,
+    7
+   ],
+   "llega": [
+    1480,
+    1384,
+    6
+   ],
+   "baja": [
+    1480,
+    1385,
+    6
+   ],
+   "vuelve": [
+    1480,
+    1386,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1498,
+    1373,
+    7
+   ],
+   "llega": [
+    1498,
+    1372,
+    6
+   ],
+   "baja": [
+    1498,
+    1373,
+    6
+   ],
+   "vuelve": [
+    1498,
+    1374,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1480,
+    1367,
+    7
+   ],
+   "llega": [
+    1480,
+    1366,
+    6
+   ],
+   "baja": [
+    1480,
+    1367,
+    6
+   ],
+   "vuelve": [
+    1480,
+    1368,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1500,
+    1355,
+    7
+   ],
+   "llega": [
+    1500,
+    1354,
+    6
+   ],
+   "baja": [
+    1500,
+    1355,
+    6
+   ],
+   "vuelve": [
+    1500,
+    1356,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1487,
+    1418,
+    7
+   ],
+   "llega": [
+    1487,
+    1417,
+    6
+   ],
+   "baja": [
+    1487,
+    1418,
+    6
+   ],
+   "vuelve": [
+    1487,
+    1419,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1490,
+    1431,
+    7
+   ],
+   "llega": [
+    1490,
+    1430,
+    6
+   ],
+   "baja": [
+    1490,
+    1431,
+    6
+   ],
+   "vuelve": [
+    1490,
+    1432,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1523,
+    1422,
+    7
+   ],
+   "llega": [
+    1523,
+    1421,
+    6
+   ],
+   "baja": [
+    1523,
+    1422,
+    6
+   ],
+   "vuelve": [
+    1523,
+    1423,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1521,
+    1432,
+    7
+   ],
+   "llega": [
+    1521,
+    1431,
+    6
+   ],
+   "baja": [
+    1521,
+    1432,
+    6
+   ],
+   "vuelve": [
+    1521,
+    1433,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1508,
+    1444,
+    7
+   ],
+   "llega": [
+    1508,
+    1443,
+    6
+   ],
+   "baja": [
+    1508,
+    1444,
+    6
+   ],
+   "vuelve": [
+    1508,
+    1445,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1533,
+    1454,
+    7
+   ],
+   "llega": [
+    1533,
+    1453,
+    6
+   ],
+   "baja": [
+    1533,
+    1454,
+    6
+   ],
+   "vuelve": [
+    1533,
+    1455,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1555,
+    1415,
+    7
+   ],
+   "llega": [
+    1555,
+    1414,
+    6
+   ],
+   "baja": [
+    1555,
+    1415,
+    6
+   ],
+   "vuelve": [
+    1555,
+    1416,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1557,
+    1399,
+    7
+   ],
+   "llega": [
+    1557,
+    1398,
+    6
+   ],
+   "baja": [
+    1557,
+    1399,
+    6
+   ],
+   "vuelve": [
+    1557,
+    1400,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1539,
+    1388,
+    7
+   ],
+   "llega": [
+    1539,
+    1387,
+    6
+   ],
+   "baja": [
+    1539,
+    1388,
+    6
+   ],
+   "vuelve": [
+    1539,
+    1389,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1538,
+    1379,
+    7
+   ],
+   "llega": [
+    1538,
+    1378,
+    6
+   ],
+   "baja": [
+    1538,
+    1379,
+    6
+   ],
+   "vuelve": [
+    1538,
+    1380,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1535,
+    1371,
+    7
+   ],
+   "llega": [
+    1535,
+    1370,
+    6
+   ],
+   "baja": [
+    1535,
+    1371,
+    6
+   ],
+   "vuelve": [
+    1535,
+    1372,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1550,
+    1366,
+    7
+   ],
+   "llega": [
+    1550,
+    1365,
+    6
+   ],
+   "baja": [
+    1550,
+    1366,
+    6
+   ],
+   "vuelve": [
+    1550,
+    1367,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1530,
+    1358,
+    7
+   ],
+   "llega": [
+    1530,
+    1357,
+    6
+   ],
+   "baja": [
+    1530,
+    1358,
+    6
+   ],
+   "vuelve": [
+    1530,
+    1359,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1548,
+    1357,
+    7
+   ],
+   "llega": [
+    1548,
+    1356,
+    6
+   ],
+   "baja": [
+    1548,
+    1357,
+    6
+   ],
+   "vuelve": [
+    1548,
+    1358,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1505,
+    1370,
+    7
+   ],
+   "llega": [
+    1505,
+    1369,
+    6
+   ],
+   "baja": [
+    1505,
+    1370,
+    6
+   ],
+   "vuelve": [
+    1505,
+    1371,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1471,
+    1370,
+    7
+   ],
+   "llega": [
+    1471,
+    1369,
+    6
+   ],
+   "baja": [
+    1471,
+    1370,
+    6
+   ],
+   "vuelve": [
+    1471,
+    1371,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1469,
+    1384,
+    7
+   ],
+   "llega": [
+    1469,
+    1383,
+    6
+   ],
+   "baja": [
+    1469,
+    1384,
+    6
+   ],
+   "vuelve": [
+    1469,
+    1385,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1471,
+    1419,
+    7
+   ],
+   "llega": [
+    1471,
+    1418,
+    6
+   ],
+   "baja": [
+    1471,
+    1419,
+    6
+   ],
+   "vuelve": [
+    1471,
+    1420,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1494,
+    1434,
+    7
+   ],
+   "llega": [
+    1494,
+    1433,
+    6
+   ],
+   "baja": [
+    1494,
+    1434,
+    6
+   ],
+   "vuelve": [
+    1494,
+    1435,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1583,
+    1395,
+    6
+   ],
+   "llega": [
+    1583,
+    1394,
+    5
+   ],
+   "baja": [
+    1583,
+    1395,
+    5
+   ],
+   "vuelve": [
+    1583,
+    1396,
+    6
+   ]
+  },
+  {
+   "sube": [
+    1559,
+    1383,
+    6
+   ],
+   "llega": [
+    1559,
+    1382,
+    5
+   ],
+   "baja": [
+    1559,
+    1383,
+    5
+   ],
+   "vuelve": [
+    1559,
+    1384,
+    6
+   ]
+  },
+  {
+   "sube": [
+    1567,
+    1341,
+    6
+   ],
+   "llega": [
+    1567,
+    1340,
+    5
+   ],
+   "baja": [
+    1567,
+    1341,
+    5
+   ],
+   "vuelve": [
+    1567,
+    1342,
+    6
+   ]
+  }
+ ],
  "bosque": {
   "caminos": [
    {
@@ -4323,7 +1415,7 @@
  "fortaleza": {
   "copias": 4,
   "origen": {
-   "x": 1590,
+   "x": 1810,
    "y": 1180
   },
   "paso_y": 64,
@@ -4491,5 +1583,2043 @@
    "arboles_borde": 5248,
    "casillas_alcanzables": 5912
   }
+ },
+ "estaciones": [
+  {
+   "prof": "herreria",
+   "nombre": "Herrería",
+   "item": 3458,
+   "aid": 46101,
+   "pos": [
+    1468,
+    1347,
+    7
+   ]
+  },
+  {
+   "prof": "carpinteria",
+   "nombre": "Carpintería",
+   "item": 2743,
+   "aid": 46103,
+   "pos": [
+    1474,
+    1347,
+    7
+   ]
+  },
+  {
+   "prof": "sastreria",
+   "nombre": "Sastrería",
+   "item": 24414,
+   "aid": 46104,
+   "pos": [
+    1480,
+    1347,
+    7
+   ]
+  },
+  {
+   "prof": "alquimia",
+   "nombre": "Alquimia",
+   "item": 8995,
+   "aid": 46102,
+   "pos": [
+    1470,
+    1358,
+    7
+   ]
+  },
+  {
+   "prof": "cocina",
+   "nombre": "Cocina",
+   "item": 2535,
+   "aid": 46105,
+   "pos": [
+    1480,
+    1358,
+    7
+   ]
+  }
+ ],
+ "lockers": [
+  [
+   1534,
+   1410,
+   7
+  ],
+  [
+   1534,
+   1411,
+   7
+  ],
+  [
+   1534,
+   1412,
+   7
+  ],
+  [
+   1534,
+   1413,
+   7
+  ],
+  [
+   1534,
+   1414,
+   7
+  ],
+  [
+   1534,
+   1415,
+   7
+  ],
+  [
+   1534,
+   1416,
+   7
+  ],
+  [
+   1529,
+   1416,
+   7
+  ],
+  [
+   1530,
+   1416,
+   7
+  ],
+  [
+   1531,
+   1416,
+   7
+  ],
+  [
+   1532,
+   1416,
+   7
+  ],
+  [
+   1533,
+   1416,
+   7
+  ]
+ ],
+ "puertas_publicas": [
+  [
+   1527,
+   1406,
+   7
+  ],
+  [
+   1527,
+   1413,
+   7
+  ],
+  [
+   1469,
+   1352,
+   7
+  ],
+  [
+   1475,
+   1352,
+   7
+  ],
+  [
+   1481,
+   1352,
+   7
+  ],
+  [
+   1470,
+   1354,
+   7
+  ],
+  [
+   1480,
+   1354,
+   7
+  ],
+  [
+   1484,
+   1353,
+   7
+  ],
+  [
+   1566,
+   1423,
+   7
+  ],
+  [
+   1576,
+   1423,
+   7
+  ],
+  [
+   1589,
+   1424,
+   7
+  ],
+  [
+   1389,
+   1386,
+   7
+  ],
+  [
+   1422,
+   1386,
+   7
+  ],
+  [
+   1374,
+   1385,
+   7
+  ],
+  [
+   1378,
+   1398,
+   7
+  ],
+  [
+   1408,
+   1398,
+   7
+  ],
+  [
+   1364,
+   1391,
+   7
+  ],
+  [
+   1470,
+   1379,
+   7
+  ]
+ ],
+ "npc": {
+  "sacerdote": {
+   "pos": [
+    1512,
+    1389,
+    7
+   ],
+   "nota": "detrás del altar"
+  },
+  "banquero": {
+   "pos": [
+    1534,
+    1406,
+    7
+   ],
+   "nota": "detrás del mostrador"
+  },
+  "tablon_mercado": {
+   "pos": [
+    1504,
+    1417,
+    7
+   ],
+   "item": 2012,
+   "nota": "lo crea mercado.lua"
+  },
+  "tabernero": {
+   "pos": [
+    1570,
+    1416,
+    7
+   ],
+   "nota": "detrás de la barra"
+  },
+  "tendera_maren": {
+   "pos": [
+    1578,
+    1416,
+    7
+   ],
+   "edificio": {
+    "x0": 1574,
+    "y0": 1414,
+    "x1": 1581,
+    "y1": 1423
+   },
+   "puerta": [
+    1576,
+    1423,
+    7
+   ],
+   "nota": "detrás del mostrador"
+  },
+  "posadero": {
+   "pos": [
+    1386,
+    1379,
+    7
+   ],
+   "nota": "detrás de la barra de la posada"
+  },
+  "buhonero": {
+   "pos": [
+    1403,
+    1387,
+    7
+   ],
+   "nota": "detrás del mostrador del puesto"
+  }
+ },
+ "templo": {
+  "rect": {
+   "x0": 1503,
+   "y0": 1388,
+   "x1": 1521,
+   "y1": 1404
+  },
+  "templo_pueblo": [
+   1512,
+   1397,
+   7
+  ]
+ },
+ "depot": {
+  "rect": {
+   "x0": 1527,
+   "y0": 1403,
+   "x1": 1535,
+   "y1": 1417
+  },
+  "depotId": 1
+ },
+ "taberna": {
+  "rect": {
+   "x0": 1561,
+   "y0": 1412,
+   "x1": 1571,
+   "y1": 1423
+  },
+  "plantas": [
+   7,
+   6
+  ],
+  "techo": 5
+ },
+ "talleres": {
+  "rect": {
+   "x0": 1466,
+   "y0": 1344,
+   "x1": 1484,
+   "y1": 1362
+  },
+  "pasillo_y": 1353,
+  "puerta_exterior": [
+   1484,
+   1353,
+   7
+  ]
+ },
+ "faro": {
+  "centro": [
+   1606,
+   1467
+  ],
+  "puerta": [
+   1606,
+   1464,
+   7
+  ]
+ },
+ "casas": [
+  {
+   "id": 1,
+   "calle": "Ciudad Alta",
+   "tipo": "sede",
+   "rect": {
+    "x0": 1580,
+    "y0": 1378,
+    "x1": 1594,
+    "y1": 1390
+   },
+   "z": 6,
+   "pisos": [
+    6,
+    5
+   ],
+   "puerta": [
+    1587,
+    1378,
+    6
+   ],
+   "entrada": [
+    1587,
+    1377,
+    6
+   ]
+  },
+  {
+   "id": 2,
+   "calle": "Ciudad Alta",
+   "tipo": "sede",
+   "rect": {
+    "x0": 1555,
+    "y0": 1356,
+    "x1": 1567,
+    "y1": 1367
+   },
+   "z": 6,
+   "pisos": [
+    6,
+    5
+   ],
+   "puerta": [
+    1561,
+    1367,
+    6
+   ],
+   "entrada": [
+    1561,
+    1368,
+    6
+   ]
+  },
+  {
+   "id": 3,
+   "calle": "Ciudad Alta",
+   "tipo": "sede",
+   "rect": {
+    "x0": 1593,
+    "y0": 1358,
+    "x1": 1602,
+    "y1": 1369
+   },
+   "z": 6,
+   "pisos": [
+    6,
+    5
+   ],
+   "puerta": [
+    1593,
+    1363,
+    6
+   ],
+   "entrada": [
+    1592,
+    1363,
+    6
+   ]
+  },
+  {
+   "id": 4,
+   "calle": "Calle de Poniente",
+   "tipo": "casa",
+   "rect": {
+    "x0": 1464,
+    "y0": 1389,
+    "x1": 1470,
+    "y1": 1397
+   },
+   "z": 7,
+   "pisos": [
+    7
+   ],
+   "puerta": [
+    1468,
+    1397,
+    7
+   ],
+   "entrada": [
+    1468,
+    1398,
+    7
+   ]
+  },
+  {
+   "id": 5,
+   "calle": "Calle de Poniente",
+   "tipo": "casa",
+   "rect": {
+    "x0": 1463,
+    "y0": 1405,
+    "x1": 1471,
+    "y1": 1412
+   },
+   "z": 7,
+   "pisos": [
+    7
+   ],
+   "puerta": [
+    1468,
+    1405,
+    7
+   ],
+   "entrada": [
+    1468,
+    1404,
+    7
+   ]
+  },
+  {
+   "id": 6,
+   "calle": "Calle de Poniente",
+   "tipo": "casa",
+   "rect": {
+    "x0": 1472,
+    "y0": 1391,
+    "x1": 1478,
+    "y1": 1397
+   },
+   "z": 7,
+   "pisos": [
+    7
+   ],
+   "puerta": [
+    1475,
+    1397,
+    7
+   ],
+   "entrada": [
+    1475,
+    1398,
+    7
+   ]
+  },
+  {
+   "id": 7,
+   "calle": "Calle de Poniente",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1487,
+    "y0": 1408,
+    "x1": 1492,
+    "y1": 1414
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1489,
+    1408,
+    7
+   ],
+   "entrada": [
+    1489,
+    1407,
+    7
+   ]
+  },
+  {
+   "id": 8,
+   "calle": "Calle de Poniente",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1495,
+    "y0": 1412,
+    "x1": 1500,
+    "y1": 1418
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1497,
+    1412,
+    7
+   ],
+   "entrada": [
+    1497,
+    1411,
+    7
+   ]
+  },
+  {
+   "id": 9,
+   "calle": "Calle de los Talleres",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1492,
+    "y0": 1395,
+    "x1": 1500,
+    "y1": 1400
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1492,
+    1397,
+    7
+   ],
+   "entrada": [
+    1491,
+    1397,
+    7
+   ]
+  },
+  {
+   "id": 10,
+   "calle": "Calle de los Talleres",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1493,
+    "y0": 1386,
+    "x1": 1501,
+    "y1": 1391
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1493,
+    1388,
+    7
+   ],
+   "entrada": [
+    1492,
+    1388,
+    7
+   ]
+  },
+  {
+   "id": 11,
+   "calle": "Calle de los Talleres",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1479,
+    "y0": 1383,
+    "x1": 1485,
+    "y1": 1389
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1485,
+    1386,
+    7
+   ],
+   "entrada": [
+    1486,
+    1386,
+    7
+   ]
+  },
+  {
+   "id": 12,
+   "calle": "Calle de los Talleres",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1494,
+    "y0": 1371,
+    "x1": 1499,
+    "y1": 1376
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1494,
+    1373,
+    7
+   ],
+   "entrada": [
+    1493,
+    1373,
+    7
+   ]
+  },
+  {
+   "id": 13,
+   "calle": "Calle de los Talleres",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1479,
+    "y0": 1365,
+    "x1": 1486,
+    "y1": 1370
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1486,
+    1367,
+    7
+   ],
+   "entrada": [
+    1487,
+    1367,
+    7
+   ]
+  },
+  {
+   "id": 14,
+   "calle": "Calle de los Talleres",
+   "tipo": "casa",
+   "rect": {
+    "x0": 1494,
+    "y0": 1362,
+    "x1": 1502,
+    "y1": 1367
+   },
+   "z": 7,
+   "pisos": [
+    7
+   ],
+   "puerta": [
+    1494,
+    1364,
+    7
+   ],
+   "entrada": [
+    1493,
+    1364,
+    7
+   ]
+  },
+  {
+   "id": 15,
+   "calle": "Calle de los Talleres",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1495,
+    "y0": 1353,
+    "x1": 1501,
+    "y1": 1360
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1495,
+    1356,
+    7
+   ],
+   "entrada": [
+    1494,
+    1356,
+    7
+   ]
+  },
+  {
+   "id": 16,
+   "calle": "Calle de los Talleres",
+   "tipo": "casa",
+   "rect": {
+    "x0": 1496,
+    "y0": 1343,
+    "x1": 1502,
+    "y1": 1348
+   },
+   "z": 7,
+   "pisos": [
+    7
+   ],
+   "puerta": [
+    1496,
+    1345,
+    7
+   ],
+   "entrada": [
+    1495,
+    1345,
+    7
+   ]
+  },
+  {
+   "id": 17,
+   "calle": "Calle de los Talleres",
+   "tipo": "casa",
+   "rect": {
+    "x0": 1481,
+    "y0": 1336,
+    "x1": 1489,
+    "y1": 1342
+   },
+   "z": 7,
+   "pisos": [
+    7
+   ],
+   "puerta": [
+    1489,
+    1339,
+    7
+   ],
+   "entrada": [
+    1490,
+    1339,
+    7
+   ]
+  },
+  {
+   "id": 18,
+   "calle": "Calle del Arrabal",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1483,
+    "y0": 1416,
+    "x1": 1488,
+    "y1": 1423
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1483,
+    1419,
+    7
+   ],
+   "entrada": [
+    1482,
+    1419,
+    7
+   ]
+  },
+  {
+   "id": 19,
+   "calle": "Calle del Arrabal",
+   "tipo": "casa",
+   "rect": {
+    "x0": 1471,
+    "y0": 1429,
+    "x1": 1476,
+    "y1": 1437
+   },
+   "z": 7,
+   "pisos": [
+    7
+   ],
+   "puerta": [
+    1476,
+    1433,
+    7
+   ],
+   "entrada": [
+    1477,
+    1433,
+    7
+   ]
+  },
+  {
+   "id": 20,
+   "calle": "Calle del Arrabal",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1484,
+    "y0": 1429,
+    "x1": 1491,
+    "y1": 1436
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1484,
+    1432,
+    7
+   ],
+   "entrada": [
+    1483,
+    1432,
+    7
+   ]
+  },
+  {
+   "id": 21,
+   "calle": "Calle del Arrabal",
+   "tipo": "casa",
+   "rect": {
+    "x0": 1471,
+    "y0": 1439,
+    "x1": 1479,
+    "y1": 1445
+   },
+   "z": 7,
+   "pisos": [
+    7
+   ],
+   "puerta": [
+    1479,
+    1442,
+    7
+   ],
+   "entrada": [
+    1480,
+    1442,
+    7
+   ]
+  },
+  {
+   "id": 22,
+   "calle": "Calle del Arrabal",
+   "tipo": "casa",
+   "rect": {
+    "x0": 1487,
+    "y0": 1439,
+    "x1": 1495,
+    "y1": 1444
+   },
+   "z": 7,
+   "pisos": [
+    7
+   ],
+   "puerta": [
+    1487,
+    1441,
+    7
+   ],
+   "entrada": [
+    1486,
+    1441,
+    7
+   ]
+  },
+  {
+   "id": 23,
+   "calle": "Calle del Arrabal",
+   "tipo": "casa",
+   "rect": {
+    "x0": 1476,
+    "y0": 1447,
+    "x1": 1482,
+    "y1": 1452
+   },
+   "z": 7,
+   "pisos": [
+    7
+   ],
+   "puerta": [
+    1482,
+    1449,
+    7
+   ],
+   "entrada": [
+    1483,
+    1449,
+    7
+   ]
+  },
+  {
+   "id": 24,
+   "calle": "Calle de la Ribera",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1516,
+    "y0": 1420,
+    "x1": 1524,
+    "y1": 1428
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1516,
+    1424,
+    7
+   ],
+   "entrada": [
+    1515,
+    1424,
+    7
+   ]
+  },
+  {
+   "id": 25,
+   "calle": "Calle de la Ribera",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1517,
+    "y0": 1430,
+    "x1": 1522,
+    "y1": 1438
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1517,
+    1434,
+    7
+   ],
+   "entrada": [
+    1516,
+    1434,
+    7
+   ]
+  },
+  {
+   "id": 26,
+   "calle": "Calle de la Ribera",
+   "tipo": "casa",
+   "rect": {
+    "x0": 1502,
+    "y0": 1432,
+    "x1": 1509,
+    "y1": 1439
+   },
+   "z": 7,
+   "pisos": [
+    7
+   ],
+   "puerta": [
+    1509,
+    1435,
+    7
+   ],
+   "entrada": [
+    1510,
+    1435,
+    7
+   ]
+  },
+  {
+   "id": 27,
+   "calle": "Calle de la Ribera",
+   "tipo": "casa",
+   "rect": {
+    "x0": 1519,
+    "y0": 1441,
+    "x1": 1525,
+    "y1": 1447
+   },
+   "z": 7,
+   "pisos": [
+    7
+   ],
+   "puerta": [
+    1519,
+    1444,
+    7
+   ],
+   "entrada": [
+    1518,
+    1444,
+    7
+   ]
+  },
+  {
+   "id": 28,
+   "calle": "Calle de la Ribera",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1507,
+    "y0": 1442,
+    "x1": 1512,
+    "y1": 1449
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1512,
+    1445,
+    7
+   ],
+   "entrada": [
+    1513,
+    1445,
+    7
+   ]
+  },
+  {
+   "id": 29,
+   "calle": "Calle de la Ribera",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1527,
+    "y0": 1452,
+    "x1": 1534,
+    "y1": 1459
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1527,
+    1455,
+    7
+   ],
+   "entrada": [
+    1526,
+    1455,
+    7
+   ]
+  },
+  {
+   "id": 30,
+   "calle": "Calle de la Orilla",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1549,
+    "y0": 1413,
+    "x1": 1556,
+    "y1": 1419
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1549,
+    1416,
+    7
+   ],
+   "entrada": [
+    1548,
+    1416,
+    7
+   ]
+  },
+  {
+   "id": 31,
+   "calle": "Calle de la Orilla",
+   "tipo": "casa",
+   "rect": {
+    "x0": 1549,
+    "y0": 1406,
+    "x1": 1556,
+    "y1": 1411
+   },
+   "z": 7,
+   "pisos": [
+    7
+   ],
+   "puerta": [
+    1549,
+    1408,
+    7
+   ],
+   "entrada": [
+    1548,
+    1408,
+    7
+   ]
+  },
+  {
+   "id": 32,
+   "calle": "Calle de la Orilla",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1550,
+    "y0": 1397,
+    "x1": 1558,
+    "y1": 1403
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1550,
+    1400,
+    7
+   ],
+   "entrada": [
+    1549,
+    1400,
+    7
+   ]
+  },
+  {
+   "id": 33,
+   "calle": "Calle de la Orilla",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1538,
+    "y0": 1386,
+    "x1": 1545,
+    "y1": 1391
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1545,
+    1388,
+    7
+   ],
+   "entrada": [
+    1546,
+    1388,
+    7
+   ]
+  },
+  {
+   "id": 34,
+   "calle": "Calle de la Orilla",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1537,
+    "y0": 1377,
+    "x1": 1544,
+    "y1": 1384
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1544,
+    1380,
+    7
+   ],
+   "entrada": [
+    1545,
+    1380,
+    7
+   ]
+  },
+  {
+   "id": 35,
+   "calle": "Calle de la Orilla",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1534,
+    "y0": 1369,
+    "x1": 1541,
+    "y1": 1374
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1541,
+    1371,
+    7
+   ],
+   "entrada": [
+    1542,
+    1371,
+    7
+   ]
+  },
+  {
+   "id": 36,
+   "calle": "Calle de la Orilla",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1546,
+    "y0": 1364,
+    "x1": 1551,
+    "y1": 1372
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1546,
+    1368,
+    7
+   ],
+   "entrada": [
+    1545,
+    1368,
+    7
+   ]
+  },
+  {
+   "id": 37,
+   "calle": "Calle de la Orilla",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1529,
+    "y0": 1356,
+    "x1": 1537,
+    "y1": 1366
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1537,
+    1361,
+    7
+   ],
+   "entrada": [
+    1538,
+    1361,
+    7
+   ]
+  },
+  {
+   "id": 38,
+   "calle": "Calle de la Orilla",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1543,
+    "y0": 1355,
+    "x1": 1549,
+    "y1": 1362
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1543,
+    1358,
+    7
+   ],
+   "entrada": [
+    1542,
+    1358,
+    7
+   ]
+  },
+  {
+   "id": 39,
+   "calle": "Calle de la Orilla",
+   "tipo": "casa",
+   "rect": {
+    "x0": 1526,
+    "y0": 1347,
+    "x1": 1533,
+    "y1": 1352
+   },
+   "z": 7,
+   "pisos": [
+    7
+   ],
+   "puerta": [
+    1533,
+    1349,
+    7
+   ],
+   "entrada": [
+    1534,
+    1349,
+    7
+   ]
+  },
+  {
+   "id": 40,
+   "calle": "Calle de la Orilla",
+   "tipo": "casa",
+   "rect": {
+    "x0": 1539,
+    "y0": 1345,
+    "x1": 1546,
+    "y1": 1351
+   },
+   "z": 7,
+   "pisos": [
+    7
+   ],
+   "puerta": [
+    1539,
+    1348,
+    7
+   ],
+   "entrada": [
+    1538,
+    1348,
+    7
+   ]
+  },
+  {
+   "id": 41,
+   "calle": "Callejón del Templo",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1504,
+    "y0": 1368,
+    "x1": 1512,
+    "y1": 1373
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1508,
+    1373,
+    7
+   ],
+   "entrada": [
+    1508,
+    1374,
+    7
+   ]
+  },
+  {
+   "id": 42,
+   "calle": "Callejón del Templo",
+   "tipo": "casa",
+   "rect": {
+    "x0": 1507,
+    "y0": 1378,
+    "x1": 1513,
+    "y1": 1383
+   },
+   "z": 7,
+   "pisos": [
+    7
+   ],
+   "puerta": [
+    1510,
+    1378,
+    7
+   ],
+   "entrada": [
+    1510,
+    1377,
+    7
+   ]
+  },
+  {
+   "id": 43,
+   "calle": "Callejón de la Fragua",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1470,
+    "y0": 1368,
+    "x1": 1475,
+    "y1": 1373
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1472,
+    1373,
+    7
+   ],
+   "entrada": [
+    1472,
+    1374,
+    7
+   ]
+  },
+  {
+   "id": 45,
+   "calle": "Callejón de la Fragua",
+   "tipo": "piso",
+   "rect": {
+    "x0": 1471,
+    "y0": 1379,
+    "x1": 1477,
+    "y1": 1382
+   },
+   "z": 6,
+   "puerta": [
+    1471,
+    1380,
+    6
+   ],
+   "entrada": [
+    1470,
+    1380,
+    6
+   ]
+  },
+  {
+   "id": 46,
+   "calle": "Callejón de la Fragua",
+   "tipo": "piso",
+   "rect": {
+    "x0": 1471,
+    "y0": 1382,
+    "x1": 1477,
+    "y1": 1386
+   },
+   "z": 6,
+   "puerta": [
+    1471,
+    1384,
+    6
+   ],
+   "entrada": [
+    1470,
+    1384,
+    6
+   ]
+  },
+  {
+   "id": 44,
+   "calle": "Callejón de la Fragua",
+   "tipo": "bajo",
+   "rect": {
+    "x0": 1471,
+    "y0": 1379,
+    "x1": 1477,
+    "y1": 1386
+   },
+   "z": 7,
+   "puerta": [
+    1474,
+    1379,
+    7
+   ],
+   "entrada": [
+    1474,
+    1378,
+    7
+   ]
+  },
+  {
+   "id": 47,
+   "calle": "Calle Ancha del Arrabal",
+   "tipo": "casa",
+   "rect": {
+    "x0": 1462,
+    "y0": 1414,
+    "x1": 1468,
+    "y1": 1421
+   },
+   "z": 7,
+   "pisos": [
+    7
+   ],
+   "puerta": [
+    1464,
+    1421,
+    7
+   ],
+   "entrada": [
+    1464,
+    1422,
+    7
+   ]
+  },
+  {
+   "id": 48,
+   "calle": "Calle Ancha del Arrabal",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1470,
+    "y0": 1417,
+    "x1": 1476,
+    "y1": 1422
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1473,
+    1422,
+    7
+   ],
+   "entrada": [
+    1473,
+    1423,
+    7
+   ]
+  },
+  {
+   "id": 49,
+   "calle": "Calle Ancha del Arrabal",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1493,
+    "y0": 1430,
+    "x1": 1499,
+    "y1": 1436
+   },
+   "z": 7,
+   "pisos": [
+    7,
+    6
+   ],
+   "puerta": [
+    1497,
+    1430,
+    7
+   ],
+   "entrada": [
+    1497,
+    1429,
+    7
+   ]
+  },
+  {
+   "id": 50,
+   "calle": "Calle Mayor de la Ciudad Alta",
+   "tipo": "casa",
+   "rect": {
+    "x0": 1564,
+    "y0": 1394,
+    "x1": 1570,
+    "y1": 1400
+   },
+   "z": 6,
+   "pisos": [
+    6
+   ],
+   "puerta": [
+    1570,
+    1397,
+    6
+   ],
+   "entrada": [
+    1571,
+    1397,
+    6
+   ]
+  },
+  {
+   "id": 51,
+   "calle": "Calle Mayor de la Ciudad Alta",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1576,
+    "y0": 1393,
+    "x1": 1584,
+    "y1": 1400
+   },
+   "z": 6,
+   "pisos": [
+    6,
+    5
+   ],
+   "puerta": [
+    1576,
+    1396,
+    6
+   ],
+   "entrada": [
+    1575,
+    1396,
+    6
+   ]
+  },
+  {
+   "id": 52,
+   "calle": "Calle Mayor de la Ciudad Alta",
+   "tipo": "casa",
+   "rect": {
+    "x0": 1566,
+    "y0": 1382,
+    "x1": 1572,
+    "y1": 1388
+   },
+   "z": 6,
+   "pisos": [
+    6
+   ],
+   "puerta": [
+    1572,
+    1385,
+    6
+   ],
+   "entrada": [
+    1573,
+    1385,
+    6
+   ]
+  },
+  {
+   "id": 53,
+   "calle": "Calle de los Gremios",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1558,
+    "y0": 1379,
+    "x1": 1563,
+    "y1": 1385
+   },
+   "z": 6,
+   "pisos": [
+    6,
+    5
+   ],
+   "puerta": [
+    1560,
+    1379,
+    6
+   ],
+   "entrada": [
+    1560,
+    1378,
+    6
+   ]
+  },
+  {
+   "id": 54,
+   "calle": "Calle del Mirador",
+   "tipo": "casa",
+   "rect": {
+    "x0": 1575,
+    "y0": 1345,
+    "x1": 1581,
+    "y1": 1352
+   },
+   "z": 6,
+   "pisos": [
+    6
+   ],
+   "puerta": [
+    1578,
+    1352,
+    6
+   ],
+   "entrada": [
+    1578,
+    1353,
+    6
+   ]
+  },
+  {
+   "id": 55,
+   "calle": "Calle del Mirador",
+   "tipo": "alta",
+   "rect": {
+    "x0": 1566,
+    "y0": 1339,
+    "x1": 1571,
+    "y1": 1347
+   },
+   "z": 6,
+   "pisos": [
+    6,
+    5
+   ],
+   "puerta": [
+    1568,
+    1347,
+    6
+   ],
+   "entrada": [
+    1568,
+    1348,
+    6
+   ]
+  }
+ ],
+ "vigilia2": {
+  "portales": {
+   "expedicion": [
+    1552,
+    1432,
+    7
+   ],
+   "cripta": [
+    1556,
+    1432,
+    7
+   ],
+   "sala": [
+    1560,
+    1432,
+    7
+   ]
+  },
+  "rejillas": [
+   [
+    1490,
+    1386,
+    7
+   ],
+   [
+    1479,
+    1432,
+    7
+   ],
+   [
+    1513,
+    1430,
+    7
+   ]
+  ],
+  "saltos": [
+   [
+    [
+     1572,
+     1404,
+     7
+    ],
+    [
+     1572,
+     1403,
+     6
+    ]
+   ],
+   [
+    [
+     1572,
+     1404,
+     6
+    ],
+    [
+     1572,
+     1405,
+     7
+    ]
+   ],
+   [
+    [
+     1573,
+     1404,
+     7
+    ],
+    [
+     1573,
+     1403,
+     6
+    ]
+   ],
+   [
+    [
+     1573,
+     1404,
+     6
+    ],
+    [
+     1573,
+     1405,
+     7
+    ]
+   ],
+   [
+    [
+     1574,
+     1404,
+     7
+    ],
+    [
+     1574,
+     1403,
+     6
+    ]
+   ],
+   [
+    [
+     1574,
+     1404,
+     6
+    ],
+    [
+     1574,
+     1405,
+     7
+    ]
+   ],
+   [
+    [
+     1550,
+     1376,
+     7
+    ],
+    [
+     1551,
+     1376,
+     6
+    ]
+   ],
+   [
+    [
+     1550,
+     1376,
+     6
+    ],
+    [
+     1549,
+     1376,
+     7
+    ]
+   ],
+   [
+    [
+     1550,
+     1377,
+     7
+    ],
+    [
+     1551,
+     1377,
+     6
+    ]
+   ],
+   [
+    [
+     1550,
+     1377,
+     6
+    ],
+    [
+     1549,
+     1377,
+     7
+    ]
+   ],
+   [
+    [
+     1550,
+     1378,
+     7
+    ],
+    [
+     1551,
+     1378,
+     6
+    ]
+   ],
+   [
+    [
+     1550,
+     1378,
+     6
+    ],
+    [
+     1549,
+     1378,
+     7
+    ]
+   ],
+   [
+    [
+     1490,
+     1386,
+     7
+    ],
+    [
+     1490,
+     1386,
+     8
+    ]
+   ],
+   [
+    [
+     1490,
+     1386,
+     8
+    ],
+    [
+     1490,
+     1387,
+     7
+    ]
+   ],
+   [
+    [
+     1479,
+     1432,
+     7
+    ],
+    [
+     1479,
+     1432,
+     8
+    ]
+   ],
+   [
+    [
+     1479,
+     1432,
+     8
+    ],
+    [
+     1479,
+     1433,
+     7
+    ]
+   ],
+   [
+    [
+     1513,
+     1430,
+     7
+    ],
+    [
+     1513,
+     1430,
+     8
+    ]
+   ],
+   [
+    [
+     1513,
+     1430,
+     8
+    ],
+    [
+     1513,
+     1431,
+     7
+    ]
+   ]
+  ],
+  "calles": [
+   "Calle de Poniente",
+   "Calle de los Talleres",
+   "Calle del Arrabal",
+   "Calle de la Ribera",
+   "Paseo del Puerto",
+   "Calle de la Orilla",
+   "Subida a la Ciudad Alta",
+   "Callejón del Templo",
+   "Callejón del Arrabal",
+   "Callejón de la Fragua",
+   "Calle Ancha del Arrabal"
+  ],
+  "medidas": {
+   "templo_a_puerta_oeste": 68,
+   "templo_a_aldea": 137,
+   "templo_a_linde": 231,
+   "templo_a_depot": 39,
+   "templo_a_banco": 28,
+   "templo_a_malecon": 79,
+   "templo_a_maren": 97,
+   "templo_a_cloaca": 51,
+   "templo_a_talleres": 90,
+   "templo_a_faro": 161
+  },
+  "cifras": {
+   "casillas_fortaleza_movidas": 20416,
+   "casillas_borradas": 43491,
+   "casillas_tierra_z7": 46288,
+   "casillas_ciudad_alta_z6": 3066,
+   "casillas_cloaca": 598,
+   "farolas": 74,
+   "lamparas_cloaca": 18,
+   "casas": 55,
+   "sedes": 3,
+   "matas": 4937,
+   "arbustos": 892,
+   "arboles": 4100,
+   "flores": 601,
+   "piedras": 106,
+   "ratas_cloaca": 20
+  },
+  "fortaleza_dx": 220
  }
 }

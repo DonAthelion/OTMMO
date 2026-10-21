@@ -1,3 +1,25 @@
+# Vigilia 2 (21-oct-2026) — la ciudad actual
+
+> La ciudad de abajo (base E2, óvalo amurallado en 1400,1398) **ya no existe**: la sustituyó Vigilia 2, construida por
+> `tools/map-editor/scripts/rehacer_vigilia.mts` con las reglas medidas en el mapa real de Tibia (vault
+> `OT-MMO/mapas/reglas-ciudades-cuevas.md`). Lo de abajo queda como historia.
+
+- **Ciudad de puerto** al este de la isla (caja x 1450-1612, y 1316-1478), alrededor de una bahía con el **Último Faro** en
+  el cabo (1606,1467; 4 alturas, PZ). Un río baja de los montes del norte y desemboca en la bahía.
+- **Templo del Último Faro** (1503-1521 × 1388-1404, pueblo 1 en **1512,1397,7**) al norte de la **Plaza del Faro**
+  (fuente, bancos, puestos y el tablón del mercado en 1504,1417). Depot y banco junto a la plaza (12 lockers).
+- **Puerto**: malecón 1548-1596 × 1430-1436, dos muelles, taberna de Brann (2 plantas), tienda de Maren, almacén y los
+  portales (expediciones 1552,1432 · Cripta 1556,1432 · sala de prueba 1560,1432).
+- **Talleres** (1466-1484 × 1344-1362): las 5 estaciones de crafteo. **Ciudad Alta**: meseta un piso arriba (z6) con 3 sedes
+  de gremio, la plazuela del centinela y La Atalaya; se sube por rampas (sur 1572-1574,1404 y oeste 1550,1376-1378).
+- **Cloaca** (z8) bajo el centro: 3 rejillas (usar para bajar, escalera de mano para subir) y ratas para los niveles 1-3.
+- 55 casas (casas de 1 y 2 plantas, bloques de pisos y 3 sedes) a lo largo de las calles; pavimento oscuro único.
+- **Campo** donde estaba la ciudad vieja: Camino del Molino por la **Aldea del Molino** (posada de Aldo, puesto de Mirta,
+  molino de agua, trigales) hasta la **Torre del Linde** y el Bosque del Tuerto. Templo → linde: 231 pasos (~2 min).
+- Las 4 copias de la Fortaleza de los Bandidos se movieron 220 casillas al este (ORIGEN 1810,1180).
+
+---
+
 # Vigilia — diseño de la ciudad (base E2)
 
 Mapa **nuevo y separado** en `maps/vigilia/`. No reemplaza a Refugio: el servidor sigue usando

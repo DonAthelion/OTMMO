@@ -14,7 +14,7 @@ local CFG = {
 	COPIAS = 4,
 	ORIGEN = { x = 1100, y = 900, z = 8 }, -- igual que CRIPTA_ORIGEN en generar-mapa-vacio.py
 	PASO_Y = 40,
-	PORTAL = Position(1418, 1470, 7), -- en el malecón del puerto de Vigilia
+	PORTAL = Position(1556, 1432, 7), -- en el malecón del puerto de Vigilia
 	AID_PORTAL = 45001,
 	AID_SALIDA = 45002,
 	ITEM_PORTAL = 1949, -- «magic forcefield»
@@ -89,7 +89,7 @@ end
 
 local function alTemplo(player)
 	local town = player:getTown()
-	local destino = town and town:getTemplePosition() or Position(1400, 1377, 7)
+	local destino = town and town:getTemplePosition() or Position(1512, 1397, 7)
 	player:teleportTo(destino)
 	destino:sendMagicEffect(CONST_ME_TELEPORT)
 end
