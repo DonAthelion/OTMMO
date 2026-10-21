@@ -9,7 +9,9 @@ mapName = "otmmo/otmmo" en deploy/server/config.lua; el .otbm referencia sus XML
 Entradas (SOLO LECTURA):
   maps/vigilia/vigilia.otbm + vigilia-*.xml   → todo tal cual (casas, zonas, pueblo 1 «Vigilia»)
   server/world/otmmo.otbm + otmmo-monster.xml → Tierras Grises, Campamento, las 4 Criptas (z8) y la sala de prueba
-Se descarta: la isla de Refugio, el puente al Campamento y el mar viejo (se regenera).
+Se descarta: la isla de Refugio, el puente al Campamento, el mar viejo (se regenera) y todo lo de Vigilia que ya
+estaba publicado (sale de maps/vigilia). Spawns: los de las Tierras Grises del mundo + vigilia-monster.xml.
+Se puede correr las veces que haga falta sobre un mundo que ya es un combinado.
 Mar: agua 622 en todo el piso 7 a menos de MARGEN_MAR casillas de cualquier casilla pisable (como
 scripts/generar-mapa-vacio.py), también entre las zonas.
 """
@@ -33,7 +35,8 @@ NOMBRE = "otmmo"
 REGION = (1049, 960, 1130, 1040)        # Tierras Grises (z7)
 CAMPAMENTO = (1040, 995, 1048, 1005)    # Campamento (z7, PZ)
 SALA_PRUEBA = (1200, 1000, 1214, 1010)  # sala del Boss Warning System (z7)
-CRIPTA_Z = 8                            # las 4 copias de la Cripta: todo el piso 8 del mundo actual
+CRIPTA_Z = 8                            # las 4 copias de la Cripta (piso 8): ORIGEN 1100,900 y PASO_Y 40 en cripta.lua
+CRIPTA = (1095, 895, 1180, 1065)        # recuadro de las copias; el resto del piso 8 es de Vigilia (Cueva de los Contrabandistas)
 AGUA = 622
 MARGEN_MAR = 14
 
@@ -143,7 +146,7 @@ def main():
     copiadas = {"tierras_grises": 0, "campamento": 0, "cripta": 0, "sala": 0}
     for pos, val in mundo["casillas"].items():
         x, y, z = pos
-        clave = ("cripta" if z == CRIPTA_Z else "tierras_grises" if z == 7 and dentro(REGION, x, y)
+        clave = ("cripta" if z == CRIPTA_Z and dentro(CRIPTA, x, y) else "tierras_grises" if z == 7 and dentro(REGION, x, y)
                  else "campamento" if z == 7 and dentro(CAMPAMENTO, x, y) else "sala" if z == 7 and dentro(SALA_PRUEBA, x, y) else None)
         if clave is None:
             continue   # Refugio, puente y mar viejo
@@ -197,17 +200,20 @@ def main():
     mx = ET.parse(MUNDO / f"{NOMBRE}-monster.xml")
     raiz = mx.getroot()
     quitados = 0
-    for sp in list(raiz):   # fuera los spawns del entorno de Refugio (isla centrada en 1000,1000, radio 32)
+    for sp in list(raiz):   # del mundo solo siguen los de las Tierras Grises (fuera Refugio y lo ya publicado de Vigilia)
         cx, cy = int(sp.get("centerx")), int(sp.get("centery"))
-        if (cx - 1000) ** 2 + (cy - 1000) ** 2 <= 40 ** 2:
+        if not (dentro(REGION, cx, cy) or dentro(CAMPAMENTO, cx, cy)):
             raiz.remove(sp)
             quitados += 1
+    propios = ET.parse(VIGILIA / "vigilia-monster.xml").getroot()
+    for sp in propios:
+        raiz.append(sp)
     ET.indent(mx, "\t")
     mx.write(SALIDA / f"{NOMBRE}-monster.xml", encoding="UTF-8", xml_declaration=True)
 
     print(f"{SALIDA / (NOMBRE + '.otbm')}: {len(casillas)} casillas "
           f"(Vigilia {len(vig['casillas'])}, {copiadas}, mar nuevo {mar}); "
-          f"spawns: {len(raiz)} conservados, {quitados} de Refugio quitados; reservas {[(z, p) for z, _, p in RESERVAS]}")
+          f"spawns: {len(raiz)} ({len(propios)} de Vigilia), {quitados} del mundo quitados; reservas {[(z, p) for z, _, p in RESERVAS]}")
 
 
 if __name__ == "__main__":

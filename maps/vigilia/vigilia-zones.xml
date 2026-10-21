@@ -50,4 +50,9 @@
 	<zone name="Mercado puesto 30" zoneid="130" />
 	<zone name="Portal Cripta (reserva)" zoneid="201" />
 	<zone name="Portal expediciones (reserva)" zoneid="202" />
+	<zone name="Linde del Bosque" zoneid="30" />
+	<zone name="Campamento Furtivo" zoneid="31" />
+	<zone name="Bosque Profundo" zoneid="32" />
+	<zone name="Cueva de los Contrabandistas" zoneid="33" />
+	<zone name="Fortaleza de los Bandidos" zoneid="34" />
 </zones>
