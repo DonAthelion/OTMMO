@@ -9,8 +9,8 @@
 
 #pragma once
 
-static constexpr int32_t MAP_MAX_CLIENT_VIEW_PORT_X = 11; // OT-MMO: vista más amplia (era 8; el cliente usa viewport 11 8 en data/setup.otml)
-static constexpr int32_t MAP_MAX_CLIENT_VIEW_PORT_Y = 8; // OT-MMO: era 6
+static constexpr int32_t MAP_MAX_CLIENT_VIEW_PORT_X = 15; // OT-MMO: vista más amplia (era 8; el cliente usa viewport 15 9 en data/setup.otml)
+static constexpr int32_t MAP_MAX_CLIENT_VIEW_PORT_Y = 9; // OT-MMO: era 6
 static constexpr int32_t MAP_MAX_VIEW_PORT_X = MAP_MAX_CLIENT_VIEW_PORT_X + 3; // min value: maxClientViewportX + 1
 static constexpr int32_t MAP_MAX_VIEW_PORT_Y = MAP_MAX_CLIENT_VIEW_PORT_Y + 5; // min value: maxClientViewportY + 1
 
