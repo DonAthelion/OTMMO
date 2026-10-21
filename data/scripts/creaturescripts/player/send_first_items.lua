@@ -1,104 +1,36 @@
+-- OT-MMO: kit inicial propio por clase (Guardián = knight, Druida = druid, Hechicero = sorcerer).
+-- Armadura de cuero = primer escalón de Sastrería, para que el equipo siguiente salga del crafteo.
+-- Las armas deben coincidir con CLASES en server/scripts/talkactions/clase.lua.
+local CUERO = { { 3361, 1 }, { 3355, 1 }, { 3559, 1 }, { 3552, 1 } } -- armadura, gorro, pantalones, botas de cuero
+local MOCHILA = {
+	{ 3003, 1 }, -- cuerda
+	{ 7876, 5 }, -- poción de vida pequeña
+	{ 3600, 5 }, -- pan
+}
+
+local function kit(armas, extra)
+	local items = {}
+	for _, i in ipairs(armas) do
+		items[#items + 1] = i
+	end
+	for _, i in ipairs(CUERO) do
+		items[#items + 1] = i
+	end
+	local container = {}
+	for _, i in ipairs(MOCHILA) do
+		container[#container + 1] = i
+	end
+	for _, i in ipairs(extra or {}) do
+		container[#container + 1] = i
+	end
+	return { items = items, container = container }
+end
+
 local config = {
-	[VOCATION.ID.NONE] = {
-		container = {
-			{ 3003, 1 }, -- rope
-			{ 3457, 1 }, -- shovel
-		},
-	},
-
-	[VOCATION.ID.SORCERER] = {
-		items = {
-			{ 3059, 1 }, -- spellbook
-			{ 3074, 1 }, -- wand of vortex
-			{ 7991, 1 }, -- magician's robe
-			{ 7992, 1 }, -- mage hat
-			{ 3362, 1 }, -- studded legs
-			{ 3552, 1 }, -- leather boots
-			{ 3572, 1 }, -- scarf
-		},
-
-		container = {
-			{ 3003, 1 }, -- rope
-			{ 5710, 1 }, -- light shovel
-			{ 268, 10 }, -- mana potion
-		},
-	},
-
-	[VOCATION.ID.DRUID] = {
-		items = {
-			{ 3059, 1 }, -- spellbook
-			{ 3066, 1 }, -- snakebite rod
-			{ 7991, 1 }, -- magician's robe
-			{ 7992, 1 }, -- mage hat
-			{ 3362, 1 }, -- studded legs
-			{ 3552, 1 }, -- leather boots
-			{ 3572, 1 }, -- scarf
-		},
-
-		container = {
-			{ 3003, 1 }, -- rope
-			{ 5710, 1 }, -- light shovel
-			{ 268, 10 }, -- mana potion
-		},
-	},
-
-	[VOCATION.ID.PALADIN] = {
-		items = {
-			{ 3425, 1 }, -- dwarven shield
-			{ 3277, 1 }, -- spear
-			{ 3571, 1 }, -- ranger's cloak
-			{ 8095, 1 }, -- ranger legs
-			{ 3552, 1 }, -- leather boots
-			{ 3572, 1 }, -- scarf
-			{ 3374, 1 }, -- legion helmet
-		},
-
-		container = {
-			{ 3003, 1 }, -- rope
-			{ 5710, 1 }, -- light shovel
-			{ 266, 10 }, -- health potion
-			{ 3350, 1 }, -- bow
-			{ 3447, 50 }, -- 50 arrows
-		},
-	},
-
-	[VOCATION.ID.KNIGHT] = {
-		items = {
-			{ 3425, 1 }, -- dwarven shield
-			{ 7773, 1 }, -- steel axe
-			{ 3359, 1 }, -- brass armor
-			{ 3354, 1 }, -- brass helmet
-			{ 3372, 1 }, -- brass legs
-			{ 3552, 1 }, -- leather boots
-			{ 3572, 1 }, -- scarf
-		},
-
-		container = {
-			{ 7774, 1 }, -- jagged sword
-			{ 3327, 1 }, -- daramanian mace
-			{ 3003, 1 }, -- rope
-			{ 5710, 1 }, -- light shovel
-			{ 266, 10 }, -- health potion
-		},
-	},
-
-	[VOCATION.ID.MONK] = {
-		items = {
-			{ 50171, 1 }, -- jo staff
-			{ 3359, 1 }, -- brass armor
-			{ 3354, 1 }, -- brass helmet
-			{ 3372, 1 }, -- brass legs
-			{ 3552, 1 }, -- leather boots
-			{ 3572, 1 }, -- scarf
-		},
-
-		container = {
-			{ 3425, 1 }, -- dwarven shield
-			{ 3003, 1 }, -- rope
-			{ 5710, 1 }, -- light shovel
-			{ 266, 10 }, -- health potion
-		},
-	},
+	[VOCATION.ID.NONE] = { container = MOCHILA }, -- sin clase: elige con !clase y recibe el arma ahí
+	[VOCATION.ID.KNIGHT] = kit({ { 7773, 1 }, { 3425, 1 } }), -- Guardián: hacha y escudo
+	[VOCATION.ID.DRUID] = kit({ { 3066, 1 } }, { { 268, 5 } }), -- Druida: vara y 5 pociones de maná
+	[VOCATION.ID.SORCERER] = kit({ { 3074, 1 } }, { { 268, 5 } }), -- Hechicero: varita y 5 pociones de maná
 }
 
 local sendFirstItems = CreatureEvent("SendFirstItems")
