@@ -1,19 +1,22 @@
 -- OT-MMO: kit inicial propio por clase (Guardián = knight, Druida = druid, Hechicero = sorcerer, Cazador = paladin).
--- Armadura de cuero = primer escalón de Sastrería, para que el equipo siguiente salga del crafteo.
+-- Cada clase viste su tipo de armadura (server/scripts/equipo/equipo.lua): tela los magos, cuero el Cazador y placas el
+-- Guardián. Es el escalón más bajo: lo siguiente sale del crafteo y de los dungeons.
 -- Las armas deben coincidir con CLASES en server/scripts/talkactions/clase.lua.
+local TELA = { { 3566, 1 }, { 3573, 1 }, { 3560, 1 }, { 3551, 1 } } -- túnica roja, sombrero de mago, faldón, sandalias
 local CUERO = { { 3361, 1 }, { 3355, 1 }, { 3559, 1 }, { 3552, 1 } } -- armadura, gorro, pantalones, botas de cuero
+local PLACAS = { { 3358, 1 }, { 3352, 1 }, { 3558, 1 } } -- cota, yelmo y calzas de malla
 local MOCHILA = {
 	{ 3003, 1 }, -- cuerda
 	{ 7876, 5 }, -- poción de vida pequeña
 	{ 3600, 5 }, -- pan
 }
 
-local function kit(armas, extra)
+local function kit(armas, ropa, extra)
 	local items = {}
 	for _, i in ipairs(armas) do
 		items[#items + 1] = i
 	end
-	for _, i in ipairs(CUERO) do
+	for _, i in ipairs(ropa) do
 		items[#items + 1] = i
 	end
 	local container = {}
@@ -28,12 +31,19 @@ end
 
 local config = {
 	[VOCATION.ID.NONE] = { container = MOCHILA }, -- sin clase: elige con !clase y recibe el arma ahí
-	[VOCATION.ID.KNIGHT] = kit({ { 7773, 1 }, { 3425, 1 } }), -- Guardián: hacha y escudo
-	[VOCATION.ID.DRUID] = kit({ { 3066, 1 } }, { { 268, 5 } }), -- Druida: vara y 5 pociones de maná
-	[VOCATION.ID.SORCERER] = kit({ { 3074, 1 } }, { { 268, 5 } }), -- Hechicero: varita y 5 pociones de maná
+	[VOCATION.ID.KNIGHT] = kit({ { 7773, 1 }, { 3425, 1 } }, PLACAS), -- Guardián: hacha y escudo
+	[VOCATION.ID.DRUID] = kit({ { 3066, 1 } }, TELA, { { 268, 5 } }), -- Druida: vara y 5 pociones de maná
+	[VOCATION.ID.SORCERER] = kit({ { 3074, 1 } }, TELA, { { 268, 5 } }), -- Hechicero: varita y 5 pociones de maná
 	-- Cazador: arco, carcaj en la mano derecha con 100 flechas (en 15.x la munición va en el carcaj) y 3 de maná
-	[VOCATION.ID.PALADIN] = kit({ { 3350, 1 }, { 35562, 1, CONST_SLOT_RIGHT, { 3447, 100 } } }, { { 268, 3 } }),
+	[VOCATION.ID.PALADIN] = kit({ { 3350, 1 }, { 35562, 1, CONST_SLOT_RIGHT, { 3447, 100 } } }, CUERO, { { 268, 3 } }),
 }
+
+EquipoFuentes = EquipoFuentes or {} -- columna «fuente» del panel de equipo
+for _, c in pairs(config) do
+	for _, i in ipairs(c.items or {}) do
+		table.insert(EquipoFuentes, { "Kit inicial", { i[1] } })
+	end
+end
 
 local sendFirstItems = CreatureEvent("SendFirstItems")
 

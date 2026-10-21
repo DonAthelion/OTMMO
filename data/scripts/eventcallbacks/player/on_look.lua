@@ -126,7 +126,14 @@ function callback.playerOnLook(player, inspectedThing, inspectedPosition, lookDi
 	local descriptionText
 
 	if inspectedThing:isItem() then
+		-- OT-MMO: clase, nivel y bonus del equipo (server/scripts/equipo/equipo.lua)
+		if Equipo then
+			Equipo.ajustarPieza(inspectedThing)
+		end
 		descriptionText = handleItemDescription(inspectedThing, lookDistance, player)
+		if Equipo then
+			descriptionText = descriptionText .. Equipo.describir(inspectedThing, player)
+		end
 	elseif inspectedThing:isCreature() then
 		descriptionText = handleCreatureDescription(inspectedThing, lookDistance)
 	end
