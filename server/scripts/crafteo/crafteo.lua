@@ -32,6 +32,10 @@ local PROFESIONES = {
 	cocina = { nombre = "Cocina", storage = 47104, estacion = { item = 2535, pos = Position(1354, 1415, 7), aid = 46105 } },
 }
 
+-- Puertas de los talleres (maps/vigilia/construccion.json «puertas_publicas»): se abren al arrancar para que
+-- el clic en una estación camine hasta ella sin abrir la puerta antes. Quien la cierre, la cierra.
+local PUERTAS_TALLERES = { { 1345, 1409 }, { 1349, 1409 }, { 1355, 1409 }, { 1346, 1411 }, { 1354, 1411 }, { 1358, 1410 } }
+
 local M = { mineral = 5880, madera = 5901, hierba = 3736, hueso = 3115, lingote = 3110, mango = 5941, cuero = 5878, carne = 3577 }
 
 -- equipo = «arma» | «escudo» | «armadura»: tira calidad y aplica el bono al atributo que toca.
@@ -275,6 +279,16 @@ function arranque.onStartup()
 			local it = Game.createItem(e.item, 1, e.pos)
 			if it then
 				it:setActionId(e.aid)
+			end
+		end
+	end
+	for _, xy in ipairs(PUERTAS_TALLERES) do
+		local tile = Tile(Position(xy[1], xy[2], 7))
+		for _, d in ipairs(KeyDoorTable) do
+			local puerta = tile and tile:getItemById(d.closedDoor)
+			if puerta then
+				puerta:transform(d.openDoor)
+				break
 			end
 		end
 	end

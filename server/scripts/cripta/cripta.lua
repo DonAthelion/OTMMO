@@ -1160,3 +1160,26 @@ end
 trono:separator(" ")
 trono:groupType("normal")
 trono:register()
+
+-- !vidarey N: SOLO PRUEBAS, deja al Rey Hueco de la instancia propia en N% de vida para probar fase 3 y la victoria
+-- sin un grupo real. Quitar antes de abrir junto con !trono.
+local vidarey = TalkAction("!vidarey")
+function vidarey.onSay(player, words, param)
+	if not PROBADORES[player:getName()] then
+		return false
+	end
+	local inst = instanciaDe(player)
+	local rey = inst and Creature(inst.reyId or 0)
+	local n = tonumber(param)
+	if not rey or not n then
+		aviso(player, "Uso: !vidarey 30 (dentro de tu cripta, con el rey vivo).")
+		return false
+	end
+	local objetivo = math.max(1, math.floor(rey:getMaxHealth() * math.min(100, n) / 100))
+	rey:addHealth(objetivo - rey:getHealth())
+	aviso(player, ("Rey Hueco: %d / %d."):format(rey:getHealth(), rey:getMaxHealth()))
+	return false
+end
+vidarey:separator(" ")
+vidarey:groupType("normal")
+vidarey:register()
