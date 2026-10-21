@@ -1,4 +1,4 @@
--- OT-MMO: kit inicial propio por clase (Guardián = knight, Druida = druid, Hechicero = sorcerer).
+-- OT-MMO: kit inicial propio por clase (Guardián = knight, Druida = druid, Hechicero = sorcerer, Cazador = paladin).
 -- Armadura de cuero = primer escalón de Sastrería, para que el equipo siguiente salga del crafteo.
 -- Las armas deben coincidir con CLASES en server/scripts/talkactions/clase.lua.
 local CUERO = { { 3361, 1 }, { 3355, 1 }, { 3559, 1 }, { 3552, 1 } } -- armadura, gorro, pantalones, botas de cuero
@@ -31,6 +31,8 @@ local config = {
 	[VOCATION.ID.KNIGHT] = kit({ { 7773, 1 }, { 3425, 1 } }), -- Guardián: hacha y escudo
 	[VOCATION.ID.DRUID] = kit({ { 3066, 1 } }, { { 268, 5 } }), -- Druida: vara y 5 pociones de maná
 	[VOCATION.ID.SORCERER] = kit({ { 3074, 1 } }, { { 268, 5 } }), -- Hechicero: varita y 5 pociones de maná
+	-- Cazador: arco, carcaj en la mano derecha con 100 flechas (en 15.x la munición va en el carcaj) y 3 de maná
+	[VOCATION.ID.PALADIN] = kit({ { 3350, 1 }, { 35562, 1, CONST_SLOT_RIGHT, { 3447, 100 } } }, { { 268, 3 } }),
 }
 
 local sendFirstItems = CreatureEvent("SendFirstItems")
@@ -43,7 +45,15 @@ function sendFirstItems.onLogin(player)
 
 	if targetVocation.items then
 		for i = 1, #targetVocation.items do
-			player:addItem(targetVocation.items[i][1], targetVocation.items[i][2])
+			local it = targetVocation.items[i]
+			if it[3] then -- OT-MMO: ranura fija (el carcaj); it[4] = lo que va dentro (las flechas)
+				local puesto = player:addItem(it[1], it[2], true, 1, it[3])
+				if puesto and it[4] then
+					puesto:addItem(it[4][1], it[4][2])
+				end
+			else
+				player:addItem(it[1], it[2])
+			end
 		end
 	end
 
