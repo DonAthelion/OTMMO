@@ -419,9 +419,15 @@ function hudController:onInit()
     connect(Container, { onOpen = onOpen, onClose = onClose, onSizeChange = onCambio, onUpdateItem = onCambio,
                          onAddItem = onCambio, onRemoveItem = onCambio })
     Keybind.new('Ventanas', 'Personaje', { [CHAT_MODE.ON] = '', [CHAT_MODE.OFF] = 'I' }, '')
-    Keybind.bind('Ventanas', 'Personaje', { { type = KEY_DOWN, callback = togglePersonaje } })
+    -- I/B no deben abrir ventanas mientras se escribe en otra caja (p. ej. la ventana de NPC, que no activa el chat)
+    local function escribiendo()
+        local w = rootWidget
+        while w:getFocusedChild() do w = w:getFocusedChild() end
+        return w:getClassName() == 'UITextEdit' and w:isVisible()
+    end
+    Keybind.bind('Ventanas', 'Personaje', { { type = KEY_DOWN, callback = function() if not escribiendo() then togglePersonaje() end end } })
     Keybind.new('Ventanas', 'Bolsas', { [CHAT_MODE.ON] = '', [CHAT_MODE.OFF] = 'B' }, '')
-    Keybind.bind('Ventanas', 'Bolsas', { { type = KEY_DOWN, callback = toggleBolsas } })
+    Keybind.bind('Ventanas', 'Bolsas', { { type = KEY_DOWN, callback = function() if not escribiendo() then toggleBolsas() end end } })
 end
 
 function hudController:onTerminate()

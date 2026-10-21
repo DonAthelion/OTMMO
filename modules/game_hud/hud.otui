@@ -30,6 +30,7 @@ CasillaBolsa < Item
 
 VentanaHud < Window
   size: 220 200
+  focusable: false
   ttf-font: cinzel
   ttf-font-size: 13
   padding-top: 32
@@ -144,6 +145,7 @@ VentanaBolsas < VentanaHud
 
 Micromenu < UIWidget
   id: micromenu
+  focusable: false
   phantom: true
   height: 32
   layout:

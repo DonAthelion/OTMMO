@@ -113,7 +113,8 @@ function mapController:onGameStart()
     }):execute()
 
     -- Load Map
-    g_minimap.clean()
+    -- OT-MMO: sin g_minimap.clean(): aqui ya llego el primer mapa del servidor y limpiar lo borraba
+    -- (minimapa negro hasta caminar). El .otmm guardado se carga encima igual.
 
     local minimapFile = '/minimap'
     local loadFnc = nil
