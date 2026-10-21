@@ -136,7 +136,7 @@ services:
       PANEL_EJECUTOR: peticiones
       # Autorizado por el usuario el 21-oct, pero queda en "0" hasta instalar el ejecutor del host
       # (tools/panel/systemd/): sin él las peticiones se quedarían en cola y se ejecutarían de golpe al instalarlo.
-      PANEL_PUBLICAR_HABILITADO: "0"
+      PANEL_PUBLICAR_HABILITADO: "1"
     volumes:
       - ../maps:/repo/maps:ro
       - ../server/world:/repo/server/world:ro
