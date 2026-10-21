@@ -384,7 +384,7 @@ local ORO, CUERO = 3031, 5878
 local function entregar(player, id, cantidad, inst)
 	local item = player:addItem(id, cantidad, false)
 	if not item then
-		item = player:getInbox():addItem(id, cantidad)
+		item = player:getInbox():addItem(id, cantidad, INDEX_WHEREEVER, FLAG_NOLIMIT)
 	end
 	db.query(("INSERT INTO `otmmo_recompensas` (`player_id`, `instancia`, `jefe`, `item`, `cantidad`, `fecha`) VALUES (%d, %d, 'Varg el Tuerto', %d, %d, %d)")
 		:format(player:getGuid(), inst.id, id, cantidad, os.time()))
@@ -405,12 +405,14 @@ function Fortaleza.recompensar(inst)
 		if lista then
 			local pieza = lista[math.random(#lista)]
 			local calidad = Equipo.tirarCalidad()
-			local item = entregar(p, pieza[1], 1, inst)
-			Equipo.marcarCalidad(item, calidad.n, pieza[2], ("Calidad %s. Botín de Varg el Tuerto."):format(calidad.nombre))
+			Equipo.dar(p, pieza[1], calidad.n, pieza[2], ("Calidad %s. Botín de Varg el Tuerto."):format(calidad.nombre))
+			db.query(("INSERT INTO `otmmo_recompensas` (`player_id`, `instancia`, `jefe`, `item`, `cantidad`, `fecha`) VALUES (%d, %d, 'Varg el Tuerto', %d, 1, %d)")
+				:format(p:getGuid(), inst.id, pieza[1], os.time()))
 			entregar(p, ORO, math.random(60, 140), inst)
 			entregar(p, CUERO, math.random(1, 3), inst)
 			p:save()
-			aviso(p, ("Tu botín de Varg el Tuerto: %s (%s), monedas de oro y cuero. Está en tu mochila."):format(pieza[2], calidad.nombre))
+			p:sendTextMessage(MESSAGE_EVENT_ADVANCE, Cine.limpio("Tu botín de Varg el Tuerto: ") .. Equipo.nombreColor(("%s (%s)"):format(pieza[2], calidad.nombre), calidad.n)
+				.. Cine.limpio(", monedas de oro y cuero. Está en tu mochila."))
 		elseif p then
 			entregar(p, ORO, math.random(60, 140), inst)
 			aviso(p, "Tu botín de Varg el Tuerto: monedas de oro.")

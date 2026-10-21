@@ -241,6 +241,10 @@ function Equipo.ajustarPieza(item)
 		return
 	end
 	local c = calidadDe(item)
+	-- el tier viaja al cliente y dibuja el marco de color de la calidad (config.lua: sin efectos de la Forja)
+	if c and item:getTier() ~= c.n then
+		item:setTier(c.n)
+	end
 	local marcada = item:getCustomAttribute("eq") ~= nil
 	local tipo = ItemType(item:getId())
 	local p = principal(tipo)
@@ -372,8 +376,36 @@ function Equipo.marcarCalidad(item, n, nombre, descripcion)
 	Equipo.ajustarPieza(item)
 end
 
+-- Da una pieza con su calidad. La pieza se crea y se marca ANTES de entrar en la mochila: el tier viaja al cliente
+-- cuando el objeto aparece y cambiarlo después no le llega (el marco saldría sin color). Sin sitio, al buzón.
+-- Devuelve el objeto y si fue al buzón.
+function Equipo.dar(player, id, n, nombre, descripcion)
+	local item = Game.createItem(id, 1)
+	if not item then
+		return nil
+	end
+	if (n or 0) > 0 then
+		Equipo.marcarCalidad(item, n, nombre, descripcion)
+	end
+	if player:addItemEx(item, false) == RETURNVALUE_NOERROR then
+		return item, false
+	end
+	local buzon = player:getInbox()   -- el buzón solo acepta con FLAG_NOLIMIT (inbox.cpp)
+	if buzon and buzon:addItemEx(item, INDEX_WHEREEVER, FLAG_NOLIMIT) == RETURNVALUE_NOERROR then
+		return item, true
+	end
+	return nil
+end
+
 function Equipo.nombreCalidad(n)
 	return calidades[n] and calidades[n].nombre or ""
+end
+
+-- Texto con el nombre en el color de su calidad: «{q3|arco élfico (épica)}» (el cliente lo pinta; ver
+-- client/otclient/modules/gamelib/items.lua). Ya pasado a cp1252: no volver a pasarlo por limpio (quita el «|»).
+function Equipo.nombreColor(nombre, n)
+	local t = limpio(nombre)
+	return (n or 0) > 0 and ("{q%d|%s}"):format(n, t) or t
 end
 
 -- Texto que se añade al mirar el objeto.
@@ -390,7 +422,7 @@ function Equipo.describir(item, player)
 	if f.nivel > 0 then
 		partes[#partes + 1] = "nivel " .. f.nivel
 	end
-	local lineas = { table.concat(partes, " · ") .. "." }
+	local lineas = { limpio(table.concat(partes, " · ") .. ".") }   -- cada línea ya en cp1252
 	local c = calidadDe(item)
 	local b, lista = bonusDe(f, c), {}
 	for _, s in ipairs(STATS) do
@@ -399,14 +431,17 @@ function Equipo.describir(item, player)
 			lista[#lista + 1] = ("%s%d %s"):format(v > 0 and "+" or "", v, s.texto)
 		end
 	end
-	if #lista > 0 then
-		lineas[#lineas + 1] = (c and (mayuscula(c.nombre) .. ": ") or "Bonus: ") .. table.concat(lista, ", ") .. "."
+	local bonus = limpio(table.concat(lista, ", "))
+	if c then
+		lineas[#lineas + 1] = Equipo.nombreColor(mayuscula(c.nombre), c.n) .. (#lista > 0 and (": " .. bonus .. ".") or ".")
+	elseif #lista > 0 then
+		lineas[#lineas + 1] = "Bonus: " .. bonus .. "."
 	end
 	local ok, motivo = Equipo.permite(player, item:getId())
 	if not ok then
-		lineas[#lineas + 1] = motivo
+		lineas[#lineas + 1] = limpio(motivo)
 	end
-	return limpio("\n" .. table.concat(lineas, "\n"))
+	return "\n" .. table.concat(lineas, "\n")
 end
 
 -- Eventos ------------------------------------------------------------------------------------------------------
@@ -497,11 +532,8 @@ function cmd.onSay(player, words, param)
 	end
 	local id, n = param:match("^dar (%d+) ?(%d?)$")
 	if id then
-		local item = player:addItem(tonumber(id), 1)
-		if item and tonumber(n) then
-			Equipo.marcarCalidad(item, tonumber(n), ItemType(tonumber(id)):getName(), "Objeto de prueba.")
-		end
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, item and "Hecho." or "No se pudo.")
+		local item, buzon = Equipo.dar(player, tonumber(id), tonumber(n) or 0, ItemType(tonumber(id)):getName(), "Objeto de prueba.")
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, item and (buzon and "Hecho (en el buzón)." or "Hecho.") or "No se pudo.")
 		return false
 	end
 	if param == "recargar" then

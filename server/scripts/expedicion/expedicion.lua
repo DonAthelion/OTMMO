@@ -144,7 +144,7 @@ local function darObjetos(player, material, cantidad)
 	while cantidad > 0 do
 		local n = math.min(cantidad, 100)
 		if not player:addItem(material, n, false) then
-			player:getInbox():addItem(material, n)
+			player:getInbox():addItem(material, n, INDEX_WHEREEVER, FLAG_NOLIMIT)
 		end
 		cantidad = cantidad - n
 	end

@@ -143,7 +143,7 @@ local function entregar(player)
 	player:addItem(ORO, c.oro)
 	for _, it in ipairs(c.items) do
 		if not player:addItem(it[1], it[2], false) then
-			player:getInbox():addItem(it[1], it[2])
+			player:getInbox():addItem(it[1], it[2], INDEX_WHEREEVER, FLAG_NOLIMIT)
 		end
 	end
 	player:save()

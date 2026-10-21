@@ -190,25 +190,27 @@ forgeFiendishLimit = 4
 forgeFiendishIntervalType = "hour"
 forgeFiendishIntervalTime = "1"
 
-ruseChanceFormulaA = 0.0307576
-ruseChanceFormulaB = 0.440697
-ruseChanceFormulaC = 0.026
+-- OT-MMO: el «tier» de los objetos es la CALIDAD (1 poco común, 2 rara, 3 épica, 4 legendaria) y solo sirve para el
+-- marco de color del cliente (server/scripts/equipo/equipo.lua). Los efectos de la Forja de Tibia van a 0.
+ruseChanceFormulaA = 0
+ruseChanceFormulaB = 0
+ruseChanceFormulaC = 0
 
-onslaughtChanceFormulaA = 0.05
-onslaughtChanceFormulaB = 0.4
-onslaughtChanceFormulaC = 0.05
+onslaughtChanceFormulaA = 0
+onslaughtChanceFormulaB = 0
+onslaughtChanceFormulaC = 0
 
-momentumChanceFormulaA = 0.05
-momentumChanceFormulaB = 1.9
-momentumChanceFormulaC = 0.05
+momentumChanceFormulaA = 0
+momentumChanceFormulaB = 0
+momentumChanceFormulaC = 0
 
-transcendenceChanceFormulaA = 0.0127
-transcendenceChanceFormulaB = 0.1070
-transcendenceChanceFormulaC = 0.0073
+transcendenceChanceFormulaA = 0
+transcendenceChanceFormulaB = 0
+transcendenceChanceFormulaC = 0
 
-amplificationChanceFormulaA = 0.4
-amplificationChanceFormulaB = 1.7
-amplificationChanceFormulaC = 0.4
+amplificationChanceFormulaA = 0
+amplificationChanceFormulaB = 0
+amplificationChanceFormulaC = 0
 
 transcendenceAvatarDuration = 7000
 

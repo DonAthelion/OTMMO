@@ -183,13 +183,23 @@ local function fabricarUna(player, receta)
 	-- 2) crear el resultado
 	local antes = nivel(xpDe(player, receta.prof))
 	local calidad = receta.equipo and tirarCalidad(antes) or nil
-	local item = player:addItem(receta.resultado, receta.cantidad, false)
-	if not item then
-		item = player:getInbox():addItem(receta.resultado, receta.cantidad)
-		aviso(player, "No cabía en tu mochila: está en tu buzón.")
-	end
-	if item and calidad then
-		aplicarCalidad(item, receta, calidad, player:getName())
+	local item
+	if calidad then
+		-- equipo: se crea con su calidad antes de dárselo (el tier del marco de color tiene que ir ya en el objeto)
+		item = Game.createItem(receta.resultado, 1)
+		if item then
+			aplicarCalidad(item, receta, calidad, player:getName())
+			if player:addItemEx(item, false) ~= RETURNVALUE_NOERROR then
+				player:getInbox():addItemEx(item, INDEX_WHEREEVER, FLAG_NOLIMIT)
+				aviso(player, "No cabía en tu mochila: está en tu buzón.")
+			end
+		end
+	else
+		item = player:addItem(receta.resultado, receta.cantidad, false)
+		if not item then
+			item = player:getInbox():addItem(receta.resultado, receta.cantidad, INDEX_WHEREEVER, FLAG_NOLIMIT)
+			aviso(player, "No cabía en tu mochila: está en tu buzón.")
+		end
 	end
 	if item and receta.comida then
 		item:setActionId(receta.comida)
@@ -203,8 +213,11 @@ local function fabricarUna(player, receta)
 	db.query(("INSERT INTO `otmmo_crafteo` (`player_id`, `receta`, `calidad`, `fecha`) VALUES (%d, %d, %s, %d)")
 		:format(player:getGuid(), receta.id, db.escapeString(calidad and calidad.nombre or ""), os.time()))
 	player:getPosition():sendMagicEffect(CONST_ME_BLOCKHIT)
-	aviso(player, ("Fabricas %s%s. +%d de %s."):format(receta.nombre, calidad and (" (" .. calidad.nombre .. ")") or "",
-		receta.xp, PROFESIONES[receta.prof].nombre))
+	local fabricado = receta.nombre .. (calidad and (" (" .. calidad.nombre .. ")") or "")
+	if calidad and calidad.bono > 0 and Equipo then
+		fabricado = Equipo.nombreColor(fabricado, calidad.bono) -- nombre en el color de su calidad (cp ya aplicado)
+	end
+	aviso(player, ("Fabricas %s. +%d de %s."):format(fabricado, receta.xp, PROFESIONES[receta.prof].nombre))
 	if despues > antes then
 		aviso(player, ("¡%s sube a nivel %d!"):format(PROFESIONES[receta.prof].nombre, despues))
 		player:getPosition():sendMagicEffect(CONST_ME_FIREWORK_YELLOW)

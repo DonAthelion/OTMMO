@@ -77,25 +77,42 @@ local function vendibles(player)
 	return lista
 end
 
--- Entrega un objeto (con sus atributos guardados) en la mochila o, si no cabe, en el buzón.
+local function ponerAtributos(item, attrs)
+	for _, a in ipairs(ATRIBUTOS) do
+		local v = attrs[a[1]]
+		if v ~= nil and v ~= "" then
+			item:setAttribute(a[2], a[3] and v or tonumber(v))
+		end
+	end
+	if (tonumber(attrs.calidad) or 0) > 0 then
+		item:setCustomAttribute("calidad", tonumber(attrs.calidad))
+		item:setCustomAttribute("eq", 1)
+		item:setTier(tonumber(attrs.calidad)) -- marco de color en el cliente (equipo/equipo.lua)
+	end
+end
+
+-- Entrega un objeto (con sus atributos guardados) en la mochila o, si no cabe, en el buzón. Con calidad se crea y se
+-- marca ANTES de entregarlo: el tier del marco de color tiene que ir ya en el objeto cuando lo recibe el cliente.
 local function dar(player, id, cantidad, attrs)
+	if attrs and (tonumber(attrs.calidad) or 0) > 0 then
+		local item = Game.createItem(id, cantidad)
+		if not item then
+			return false, false
+		end
+		ponerAtributos(item, attrs)
+		if player:addItemEx(item, false) == RETURNVALUE_NOERROR then
+			return true, false
+		end
+		return player:getInbox():addItemEx(item, INDEX_WHEREEVER, FLAG_NOLIMIT) == RETURNVALUE_NOERROR, true
+	end
 	local item = player:addItem(id, cantidad, false)
 	local alBuzon = false
 	if not item then
-		item = player:getInbox():addItem(id, cantidad)
+		item = player:getInbox():addItem(id, cantidad, INDEX_WHEREEVER, FLAG_NOLIMIT)
 		alBuzon = true
 	end
 	if item and attrs then
-		for _, a in ipairs(ATRIBUTOS) do
-			local v = attrs[a[1]]
-			if v ~= nil and v ~= "" then
-				item:setAttribute(a[2], a[3] and v or tonumber(v))
-			end
-		end
-		if (tonumber(attrs.calidad) or 0) > 0 then
-			item:setCustomAttribute("calidad", tonumber(attrs.calidad))
-			item:setCustomAttribute("eq", 1)
-		end
+		ponerAtributos(item, attrs)
 	end
 	return item ~= nil, alBuzon
 end

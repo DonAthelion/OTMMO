@@ -797,7 +797,7 @@ end
 local function entregar(player, id, cantidad, inst)
 	local item = player:addItem(id, cantidad, false)
 	if not item then
-		item = player:getInbox():addItem(id, cantidad)
+		item = player:getInbox():addItem(id, cantidad, INDEX_WHEREEVER, FLAG_NOLIMIT)
 	end
 	db.query(("INSERT INTO `otmmo_recompensas` (`player_id`, `instancia`, `jefe`, `item`, `cantidad`, `fecha`) VALUES (%d, %d, 'Rey Hueco', %d, %d, %d)")
 		:format(player:getGuid(), inst.id, id, cantidad, os.time()))
