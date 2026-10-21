@@ -297,6 +297,7 @@ local TROZOS = {
     { "It weighs (.-) oz%.", "Pesa %1 oz." },
     { "They weigh (.-) oz%.", "Pesan %1 oz." },
     { "\nClassification: %d+ Tier: %d+%.", "" },   -- clases y niveles de la Forja de Tibia: no existen en OT-MMO
+    { "\nImbuements: %b()%.", "" },   -- tampoco los imbuements
     { "^Today's boosted boss: .-$", "" }, { "^Today's boosted creature: .-$", "" },
     -- Monedas y materiales (botín, mirar): items.xml conserva los nombres de Tibia porque los monstruos de Canary
     -- buscan su botín por nombre. Primero el plural con cantidad, luego el singular con artículo.
@@ -309,6 +310,7 @@ local TROZOS = {
     { "(%d+) bones%f[%A]", "%1 huesos" }, { "%f[%a]an? bone%f[%A]", "un hueso" },
     { "(%d+) meat%f[%A]", "%1 trozos de carne" }, { "%f[%a]meat%f[%A]", "un trozo de carne" },
     { "(%d+) wood%f[%A]", "%1 trozos de madera" }, { "%f[%a]wood%f[%A]", "un trozo de madera" },
+    { "(%d+) white pieces of cloth", "%1 telas" }, { "%f[%a]an? white piece of cloth%f[%A]", "una tela" },
 }
 
 function traducirServidor(text)
