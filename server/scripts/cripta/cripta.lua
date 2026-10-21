@@ -974,32 +974,13 @@ local function meter(inst, player)
 	end
 end
 
-function Cripta.entrar(player)
-	local propia = instanciaDe(player)
-	if propia then -- vuelve a su instancia (por ejemplo, tras morir)
-		meter(propia, player)
-		return
-	end
-	local party = player:getParty()
-	local lider = party and party:getLeader() or player
-	if lider:getId() ~= player:getId() then
-		aviso(player, "Solo el lider del grupo puede abrir la cripta.")
-		return
-	end
-	local grupo = { player }
-	for _, m in ipairs(party and party:getMembers() or {}) do
-		if m:getPosition():getDistance(CFG.PORTAL) <= CFG.RADIO_GRUPO and m:getPosition().z == CFG.PORTAL.z then
-			grupo[#grupo + 1] = m
-		end
-	end
-	if #grupo > CFG.MAX_GRUPO then
-		aviso(player, ("La cripta admite %d jugadores como maximo."):format(CFG.MAX_GRUPO))
-		return
-	end
+-- Mete al grupo en una copia libre. Lo llama la sala de entrada (sala_dungeon.lua) cuando todos están listos;
+-- el primero de la lista es el líder.
+function Cripta.entrar(grupo)
 	for copia = 1, CFG.COPIAS do
 		if not instancias[copia] then
-			local inst = abrir(copia, player)
-			logger.info("[Cripta] copia {} abierta por {} ({} jugadores)", copia, player:getName(), #grupo)
+			local inst = abrir(copia, grupo[1])
+			logger.info("[Cripta] copia {} abierta por {} ({} jugadores)", copia, grupo[1]:getName(), #grupo)
 			for _, m in ipairs(grupo) do
 				meter(inst, m)
 				aviso(m, "Entras en la Cripta del Rey Hueco. Escribe !salir para volver a Vigilia.")
@@ -1007,8 +988,28 @@ function Cripta.entrar(player)
 			return
 		end
 	end
-	aviso(player, "La cripta esta llena. Prueba en unos minutos.")
+	for _, m in ipairs(grupo) do
+		aviso(m, "La cripta esta llena. Prueba en unos minutos.")
+	end
 end
+
+-- Ficha para la ventana de entrada. El nivel es provisional: la cripta pasará a un área posterior.
+local FICHA = {
+	nombre = "La Cripta del Rey Hueco", dificultad = "Normal", nivel = { 1, 99 }, jugadores = { 2, CFG.MAX_GRUPO },
+	lema = "Bajo el puerto duerme un rey que no acepta su muerte.",
+	portal = CFG.PORTAL, radio = CFG.RADIO_GRUPO,
+	enemigos = { { "Esqueleto Errante", { lookType = 33 } }, { "Capitán Osario", { lookType = 298 } }, { "Campeón Caído", { lookType = 306 } } },
+	jefe = { "Rey Hueco", { lookType = REY_LOOK }, "Tajo · siervos · Marca de la Muerte" },
+	encuentros = { "La Guardia de Huesos", "El Osario", "El trono del Rey Hueco" },
+	botin = { -- [vocación] = { { objeto, rareza 0 común … 3 épica } }
+		[4] = { { 3441, 1 }, { 3337, 1 }, { BOTIN.material.id, 0 } },
+		[2] = { { 3324, 1 }, { BOTIN.material.id, 0 } },
+		[1] = { { 3324, 1 }, { BOTIN.material.id, 0 } },
+	},
+	entrar = function(grupo)
+		Cripta.entrar(grupo)
+	end,
+}
 
 local function tickInstancia(copia, inst)
 	if ahora() - inst.inicio > CFG.DURACION then
@@ -1094,7 +1095,12 @@ local portal = MoveEvent()
 function portal.onStepIn(creature, item, position, fromPosition)
 	local player = creature:getPlayer()
 	if player then
-		Cripta.entrar(player)
+		local propia = instanciaDe(player)
+		if propia then -- vuelve a su instancia (por ejemplo, tras morir)
+			meter(propia, player)
+		else
+			Sala.pedir(player, FICHA)
+		end
 	end
 	return true
 end

@@ -15,7 +15,7 @@ local OPCODE = 107
 
 local CP = { ["á"] = "\225", ["é"] = "\233", ["í"] = "\237", ["ó"] = "\243", ["ú"] = "\250", ["ñ"] = "\241",
 	["Á"] = "\193", ["É"] = "\201", ["Í"] = "\205", ["Ó"] = "\211", ["Ú"] = "\218", ["¡"] = "\161", ["¿"] = "\191",
-	["Ñ"] = "\209", ["—"] = "-", ["…"] = "..." }
+	["Ñ"] = "\209", ["·"] = "\183", ["—"] = "-", ["…"] = "..." }
 local function cp(s)
 	return (tostring(s):gsub("[\194-\226][\128-\191]+", function(c)
 		return CP[c] or c
@@ -25,6 +25,7 @@ end
 local function limpio(s)
 	return (cp(s):gsub("[|^~]", ""))
 end
+Cine.limpio = limpio -- también lo usa la sala de entrada a dungeons (sala_dungeon.lua)
 
 local function enviar(jugadores, texto)
 	for _, p in ipairs(jugadores) do
