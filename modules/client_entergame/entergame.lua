@@ -50,7 +50,7 @@ local function onError(protocol, message, errorCode)
         EnterGame.clearAccountFields()
     end
 
-    local errorBox = displayErrorBox(tr('Login Error'), message)
+    local errorBox = displayErrorBox(tr('Login Error'), tr(message)) -- OT-MMO: el login-server responde en inglés
     connect(errorBox, {
         onOk = EnterGame.show
     })

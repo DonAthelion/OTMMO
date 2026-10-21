@@ -386,6 +386,7 @@ locale = {
     ["Logging out..."] = "Cerrando sesión...",
     ["Login"] = "Ingresar",
     ["Login Error"] = "Error de ingreso",
+    ["Account email or password is not correct."] = "El correo o la contraseña no son correctos.",
     ["Logout"] = "Desconectar",
     ["Look"] = "Mirar",
     ["Magic Level"] = "Nivel mágico",

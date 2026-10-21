@@ -1,0 +1,337 @@
+// OT-MMO: ventana de entrada a un dungeon (la abre el servidor cuando el líder usa el portal).
+DgSeccion < Label
+  ttf-font: cinzel
+  ttf-font-size: 11
+  color: #a3824c
+  text-auto-resize: true
+
+DgTexto < Label
+  ttf-font: geistmono
+  ttf-font-size: 10
+  color: #8a8170
+  text-auto-resize: true
+
+// Los sprites se dibujan en un búfer de 64 y se escalan al recuadro: 128 = el doble, nítido.
+DgEnemigo < Panel
+  size: 100 100
+
+  UICreature
+    id: cara
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: -34
+    size: 128 128
+    creature-size: 128
+    creature-center: true
+    phantom: true
+
+  Label
+    id: nombre
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 26
+    text-wrap: true
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #b9b1a1
+    text-align: center
+
+DgBotin < Panel
+  size: 40 40
+  background-color: #13110e
+  border-width: 1
+  border-color: #4b4539
+
+  UIItem
+    id: item
+    anchors.centerIn: parent
+    size: 32 32
+    virtual: true
+    phantom: true
+
+DgPestana < Label
+  height: 20
+  padding: 0 8
+  ttf-font: geistmono
+  ttf-font-size: 10
+  color: #8a8170
+  text-auto-resize: true
+  text-align: center
+  $hover:
+    color: #ebe5d8
+
+DgMiembro < Panel
+  size: 146 150
+  background-color: #100f0c
+  border-width: 1
+  border-color: #2a2620
+
+  UICreature
+    id: cara
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: -28
+    size: 128 128
+    creature-size: 128
+    creature-center: true
+    phantom: true
+
+  Label
+    id: nombre
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 84
+    ttf-font: cinzel
+    ttf-font-size: 12
+    color: #ebe5d8
+    text-align: center
+
+  Label
+    id: clase
+    anchors.top: nombre.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 1
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #8a8170
+    text-align: center
+
+  Label
+    id: estado
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 20
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #8a8170
+    text-align: center
+    background-color: #0b0a08
+
+MainWindow
+  id: ventanaDungeon
+  size: 668 592
+  @onEscape: modules.game_dungeon.salir()
+
+  DgTexto
+    id: meta
+    anchors.top: parent.top
+    anchors.left: parent.left
+    color: #c7a86b
+
+  Label
+    id: lema
+    anchors.top: meta.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    height: 16
+    ttf-font: geistmono
+    ttf-font-size: 11
+    color: #b9b1a1
+
+  DgSeccion
+    id: tEnemigos
+    anchors.top: lema.bottom
+    anchors.left: parent.left
+    margin-top: 12
+    text: Enemigos
+
+  Panel
+    id: enemigos
+    anchors.top: tEnemigos.bottom
+    anchors.left: parent.left
+    margin-top: 20
+    size: 310 100
+    layout:
+      type: horizontalBox
+
+  Panel
+    id: jefe
+    anchors.top: enemigos.bottom
+    anchors.left: parent.left
+    margin-top: 8
+    size: 300 92
+    background-color: #13110e
+    border-width: 1
+    border-color: #3a3328
+
+    UICreature
+      id: cara
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: -26
+      margin-top: 2
+      size: 128 128
+      creature-size: 128
+      creature-center: true
+      phantom: true
+
+    DgTexto
+      id: etiqueta
+      anchors.top: parent.top
+      anchors.left: cara.right
+      margin-top: 12
+      margin-left: -22
+      text: JEFE
+      color: #e8823a
+
+    Label
+      id: nombre
+      anchors.top: etiqueta.bottom
+      anchors.left: etiqueta.left
+      margin-top: 1
+      ttf-font: cinzel
+      ttf-font-size: 14
+      color: #c7a86b
+      text-auto-resize: true
+
+    DgTexto
+      id: mecanicas
+      anchors.top: nombre.bottom
+      anchors.left: etiqueta.left
+      margin-top: 3
+
+  DgSeccion
+    id: tBotin
+    anchors.top: tEnemigos.top
+    anchors.left: parent.left
+    margin-left: 336
+    text: Botín posible
+
+  Panel
+    id: pestanas
+    anchors.top: tBotin.bottom
+    anchors.left: tBotin.left
+    anchors.right: parent.right
+    margin-top: 6
+    height: 21
+    layout:
+      type: horizontalBox
+      spacing: 2
+
+  Panel
+    id: lineaPestanas
+    anchors.top: pestanas.bottom
+    anchors.left: pestanas.left
+    anchors.right: parent.right
+    height: 1
+    background-color: #2a2620
+
+  Panel
+    id: rejilla
+    anchors.top: lineaPestanas.bottom
+    anchors.left: pestanas.left
+    anchors.right: parent.right
+    margin-top: 10
+    height: 40
+    layout:
+      type: grid
+      cell-size: 40 40
+      cell-spacing: 6
+      num-columns: 6
+
+  DgTexto
+    id: notaBotin
+    anchors.top: rejilla.bottom
+    anchors.left: rejilla.left
+    anchors.right: parent.right
+    margin-top: 2
+    height: 28
+    text-auto-resize: false
+    text-wrap: true
+    text: Botín personal: al vencer al jefe, cada uno recibe una pieza de su clase.
+
+  DgSeccion
+    id: tEncuentros
+    anchors.top: notaBotin.bottom
+    anchors.left: tBotin.left
+    margin-top: 12
+    text: Encuentros
+
+  Label
+    id: encuentros
+    anchors.top: tEncuentros.bottom
+    anchors.left: tBotin.left
+    anchors.right: parent.right
+    margin-top: 6
+    height: 54
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #b9b1a1
+
+  Panel
+    id: separador
+    anchors.top: jefe.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 16
+    height: 1
+    background-color: #2a2620
+
+  DgSeccion
+    id: tGrupo
+    anchors.top: separador.bottom
+    anchors.left: parent.left
+    margin-top: 10
+
+  DgTexto
+    id: listos
+    anchors.verticalCenter: tGrupo.verticalCenter
+    anchors.right: parent.right
+
+  Panel
+    id: miembros
+    anchors.top: tGrupo.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+    height: 150
+    layout:
+      type: horizontalBox
+      spacing: 8
+
+  Panel
+    id: plazo
+    anchors.top: miembros.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+    height: 3
+    background-color: #1a1813
+
+    Panel
+      id: fill
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      width: 1
+      background-color: #e8823a
+
+  DgTexto
+    id: aviso
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    margin-bottom: 6
+    text: Todos deben estar junto al portal.
+
+  Button
+    id: listo
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    size: 110 26
+    text: Listo
+    color: #e8823a
+    @onClick: modules.game_dungeon.listo()
+
+  Button
+    id: salir
+    anchors.bottom: parent.bottom
+    anchors.right: listo.left
+    margin-right: 8
+    size: 80 26
+    text: Salir
+    @onClick: modules.game_dungeon.salir()

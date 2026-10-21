@@ -1,0 +1,9 @@
+Module
+  name: game_dungeon
+  description: OT-MMO - ventana de entrada a dungeons (grupo, Listo y cuenta atras)
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_dungeon ]
+  @onLoad: dungeonController:init()
+  @onUnload: dungeonController:terminate()

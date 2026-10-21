@@ -1,0 +1,61 @@
+// OT-MMO: cuenta atrás de entrada al dungeon, en una franja oscura como los avisos de jefe.
+UIWidget
+  id: conteoDungeon
+  height: 250
+  anchors.left: parent.left
+  anchors.right: parent.right
+  anchors.top: parent.top
+  margin-top: 130
+  padding-top: 18
+  phantom: true
+  focusable: false
+  background-color: #0b0a08b0
+  border-width-top: 1
+  border-width-bottom: 1
+  border-color: #2a2620
+
+  Label
+    id: arriba
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 18
+    text: ENTRANDO EN
+    text-align: center
+    ttf-font: geistmono
+    ttf-font-size: 12
+    color: #8a8170
+
+  Label
+    id: nombre
+    anchors.top: arriba.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 32
+    text-align: center
+    ttf-font: cinzel
+    ttf-font-size: 22
+    color: #c7a86b
+
+  Label
+    id: numero
+    anchors.top: nombre.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 140
+    text-align: center
+    ttf-font: cinzel
+    ttf-font-size: 110
+    color: #ebe5d8
+
+  Label
+    id: abajo
+    anchors.top: numero.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 16
+    text: Todo el grupo está listo
+    text-align: center
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #8a8170
