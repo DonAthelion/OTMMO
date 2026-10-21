@@ -3,7 +3,7 @@ import { estadoJuego } from "./estado";
 
 export const VOCACIONES = ["Sin clase", "Hechicero", "Druida", "Cazador", "Guardián"]; // server/xml/vocations.xml
 export const GRUPOS: Record<number, string> = { 1: "Jugador", 2: "Tutor", 3: "Tutor sénior", 4: "Gamemaster", 5: "Community manager", 6: "Dios" };
-export const TEMPLO_VIGILIA = { x: 1400, y: 1377, z: 7 }; // towns.id = 1 (Vigilia)
+export const TEMPLO_VIGILIA = { x: 1512, y: 1397, z: 7 }; // towns.id = 1 (Vigilia; templo nuevo de rehacer_vigilia.mts)
 
 export type Personaje = {
   id: number;

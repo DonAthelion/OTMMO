@@ -224,11 +224,12 @@ local function principal(tipo)
 end
 
 local function bonusDe(f, c)
-	local m = c and c.multiplicador / 100 or 1
+	local m = c and c.multiplicador or 100
 	local t = {}
 	for _, s in ipairs(STATS) do
 		local v = f[s.col]
-		t[s.col] = v ~= 0 and (v > 0 and math.floor(v * m + 0.5) or v) or 0 -- la calidad no agranda un castigo
+		-- en enteros (multiplicador en %, redondeo al más cercano): 10 × 115 % = 11,5 → 12. La calidad no agranda un castigo.
+		t[s.col] = v > 0 and math.floor((v * m + 50) / 100) or v
 	end
 	return t
 end
