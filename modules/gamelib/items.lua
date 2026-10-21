@@ -87,7 +87,42 @@ function ItemsDatabase.getClipAndImagePath(item)
     return clip, imagePath, clipObject
 end
 
+-- OT-MMO: la calidad del objeto llega como 'tier' (server/scripts/equipo/equipo.lua; los efectos de la Forja estan
+-- apagados en config.lua): 1 poco comun, 2 rara, 3 epica, 4 legendaria. Marco de color en la casilla; sin calidad, nada.
+ItemsDatabase.calidadClip = { [1] = 32, [2] = 64, [3] = 96, [4] = 128 }                       -- rarity_frames.png
+ItemsDatabase.calidadColor = { ['1'] = '#4cc94c', ['2'] = '#3d8fe0', ['3'] = '#b05ce6', ['4'] = '#e6b23a' }
+
+function ItemsDatabase.setCalidad(widget, item)
+    if not widget then
+        return
+    end
+    local tier = (type(item) == "userdata" or type(item) == "table") and item.getTier and item:getTier() or 0
+    local x = ItemsDatabase.calidadClip[tier]
+    local opcion = modules.client_options.getOption('framesRarity')
+    if x and opcion ~= 'none' then
+        if not widget.fondoOriginal then
+            widget.fondoOriginal = { widget:getImageSource() or '', widget:getImageClip() }
+        end
+        widget:setImageSource(opcion == 'corners' and '/images/ui/containerslot-coloredges' or '/images/ui/rarity_frames')
+        widget:setImageClip({ x = x, y = 0, width = 32, height = 32 })
+    elseif widget.fondoOriginal then
+        widget:setImageSource(widget.fondoOriginal[1])
+        widget:setImageClip(widget.fondoOriginal[2])
+        widget.fondoOriginal = nil
+    end
+end
+
+-- '{q3|arco elfico (epica)}' (lo manda el servidor) -> '{arco elfico (epica), #b05ce6}' para setColoredText
+function ItemsDatabase.colorCalidad(text)
+    return (text:gsub("{q(%d)|(.-)}", function(n, nombre)
+        return "{" .. nombre .. ", " .. (ItemsDatabase.calidadColor[n] or '#ffffff') .. "}"
+    end))
+end
+
 function ItemsDatabase.setRarityItem(widget, item, style)
+    if type(item) ~= "number" and item and item.getTier then -- objetos del juego: marco por calidad
+        return ItemsDatabase.setCalidad(widget, item)
+    end
     if not g_game.getFeature(GameColorizedLootValue) or not widget then
         return
     end
@@ -117,6 +152,7 @@ function ItemsDatabase.getColorForRarity(rarity)
 end
 
 function ItemsDatabase.setColorLootMessage(text)
+    text = ItemsDatabase.colorCalidad(text)
     local function coloringLootName(match)
         local id, itemName = match:match("(%d+)|(.+)")
         if not id or not itemName then
@@ -155,50 +191,11 @@ function ItemsDatabase.getTierClip(tier)
     }
 end
 
-function ItemsDatabase.setTier(widget, item, isSmall)
-    if not g_game.getFeature(GameThingUpgradeClassification) or not widget or not widget.tier then
-        return
-    end
-    if isSmall == nil then
-        isSmall = true
-    end
-    local tier = type(item) == "number" and item or (item and item:getTier()) or 0
-    if tier <= 0 then
+-- OT-MMO: el tier es la calidad y se ve como marco (setCalidad): el rombo de la Forja no se muestra
+function ItemsDatabase.setTier(widget)
+    if widget and widget.tier then
         widget.tier:setVisible(false)
-        return
     end
-    local config
-    if isSmall then
-        local normalizedTier = math.min(math.max(tier, 1), 10)
-        config = {
-            xOffset = (normalizedTier - 1) * 9,
-            width = 10,
-            height = 9,
-            size = "10 9",
-            source = '/images/inventory/tiers-strip'
-        }
-    else
-        local normalizedTier = math.min(math.max(tier, 1), 18)
-        local xOffset = (normalizedTier - 1) * 18 + 1
-        config = {
-            xOffset = xOffset,
-            width = 18,
-            height = 16,
-            size = "18 16",
-            source = '/images/inventory/tiers-strip-big'
-        }
-    end
-
-    widget.tier:setImageClip({
-        x = config.xOffset,
-        y = 0,
-        width = config.width,
-        height = config.height
-    })
-    widget.tier:setSize(config.size)
-    widget.tier:setImageSource(config.source)
-    widget.tier:setImageSize(config.size)
-    widget.tier:setVisible(true)
 end
 
 

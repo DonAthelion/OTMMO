@@ -296,7 +296,7 @@ local TRADUCCIONES = {
 local TROZOS = {
     { "It weighs (.-) oz%.", "Pesa %1 oz." },
     { "They weigh (.-) oz%.", "Pesan %1 oz." },
-    { "\nClassification: %d+ Tier: %d+%.", "" },   -- clases y niveles de la Forja de Tibia: no existen en OT-MMO
+    { "\nClassification: %d+ Tier: %d+[^\n]*", "" },   -- clases y niveles de la Forja de Tibia: no existen en OT-MMO
     { "\nImbuements: %b()%.", "" },   -- tampoco los imbuements
     { "^Today's boosted boss: .-$", "" }, { "^Today's boosted creature: .-$", "" },
     -- Monedas y materiales (botín, mirar): items.xml conserva los nombres de Tibia porque los monstruos de Canary
@@ -358,6 +358,27 @@ function displayMessage(mode, text)
     end
 
     if msgtype == MessageSettings.none then
+        return
+    end
+
+    -- OT-MMO: nombres con calidad («{q3|...}», server/scripts/equipo/equipo.lua) en su color, en cualquier mensaje
+    local conCalidad = text:find("{q%d|") ~= nil
+    if conCalidad and msgtype ~= MessageSettings.loot and msgtype ~= MessageSettings.valuableLoot then
+        local coloreado = ItemsDatabase.colorCalidad(text)
+        if msgtype.consoleTab ~= nil and (msgtype.consoleOption == nil or modules.client_options.getOption(msgtype.consoleOption)) then
+            local tipo = {}
+            for k, v in pairs(msgtype) do tipo[k] = v end
+            tipo.colored = true
+            modules.game_console.addText(coloreado, tipo, tr(msgtype.consoleTab))
+        end
+        if msgtype.screenTarget then
+            local label = messagesPanel:recursiveGetChildById(msgtype.screenTarget)
+            label:setColor(msgtype.color)
+            label:setColoredText(coloreado)
+            label:setVisible(true)
+            removeEvent(label.hideEvent)
+            label.hideEvent = scheduleEvent(function() label:setVisible(false) end, calculateVisibleTime(text))
+        end
         return
     end
 

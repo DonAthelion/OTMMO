@@ -173,6 +173,7 @@ local function pintarBolsas()
             local it = c:getItem(slot)
             local w = g_ui.createWidget('CasillaBolsa', panel)
             w:setItem(it)
+            ItemsDatabase.setCalidad(w, it) -- marco de color de la calidad (gamelib/items.lua)
             w.position = c:getSlotPosition(slot)
             total = total + 1
             if it then
