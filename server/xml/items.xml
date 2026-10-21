@@ -6920,7 +6920,7 @@
 		<attribute key="weight" value="80"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="ring"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="3052" article="a" name="life ring">
@@ -7338,7 +7338,7 @@
 		<attribute key="weight" value="80"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="ring"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="3089" article="a" name="life ring">
@@ -9657,7 +9657,7 @@
 		</attribute>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="3361" article="a" name="leather armor">
@@ -9690,7 +9690,7 @@
 		<attribute key="weight" value="5600"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="legs"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="3365" article="a" name="golden helmet">
@@ -9725,7 +9725,7 @@
 		</attribute>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="3367" article="a" name="viking helmet">
@@ -9776,7 +9776,7 @@
 		</attribute>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="3371" name="knight legs">
@@ -9785,7 +9785,7 @@
 		<attribute key="weight" value="7000"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="legs"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="3372" name="brass legs">
@@ -9884,7 +9884,7 @@
 		</attribute>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="3382" name="crown legs">
@@ -9893,7 +9893,7 @@
 		<attribute key="weight" value="6500"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="legs"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="3383" article="a" name="dark armor">
@@ -9943,7 +9943,7 @@
 		</attribute>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="3387" article="a" name="demon helmet">
@@ -10062,7 +10062,7 @@
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="60"/>
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="3395" article="a" name="ceremonial mask">
@@ -11280,7 +11280,7 @@
 		<attribute key="weight" value="4800"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="3572" article="a" name="scarf">
@@ -11324,7 +11324,7 @@
 		<attribute key="weight" value="1100"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="head"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="3576" article="a" name="post officer's hat">
@@ -12137,7 +12137,7 @@
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="80"/>
 			<attribute key="slot" value="feet"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="4034" article="a" name="slain ghoul">
@@ -15632,7 +15632,7 @@
 			<attribute key="level" value="75"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="5804" article="a" name="nose ring">
@@ -21417,7 +21417,7 @@
 			<attribute key="level" value="45"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="8022" article="a" name="chain bolter">
@@ -21439,7 +21439,7 @@
 			<attribute key="level" value="60"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="8023" article="a" name="royal crossbow">
@@ -21462,7 +21462,7 @@
 			<attribute key="level" value="130"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="8024" article="the" name="devileye">
@@ -21484,7 +21484,7 @@
 			<attribute key="level" value="100"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="8025" article="the" name="ironworker">
@@ -21505,7 +21505,7 @@
 			<attribute key="level" value="80"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="8026" article="a" name="warsinger bow">
@@ -21528,7 +21528,7 @@
 			<attribute key="level" value="80"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="8027" article="a" name="composite hornbow">
@@ -21551,7 +21551,7 @@
 			<attribute key="level" value="50"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="8028" name="Yol's bow">
@@ -21565,7 +21565,7 @@
 			<attribute key="level" value="60"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="8029" article="a" name="silkweaver bow">
@@ -21587,7 +21587,7 @@
 			<attribute key="level" value="40"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="8030" name="Elethriel's elemental bow">
@@ -21601,7 +21601,7 @@
 			<attribute key="level" value="70"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="8031" name="spider fangs">
@@ -21711,7 +21711,7 @@
 		<attribute key="weight" value="3500"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="8045" article="a" name="hibiscus dress">
@@ -21751,7 +21751,7 @@
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="60"/>
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="8050" article="a" name="crystalline armor">
@@ -21763,7 +21763,7 @@
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="60"/>
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="8051" article="a" name="voltage armor">
@@ -21775,7 +21775,7 @@
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="60"/>
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="8052" article="a" name="swamplair armor">
@@ -21787,7 +21787,7 @@
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="60"/>
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="8053" article="a" name="fireborn giant armor">
@@ -21851,7 +21851,7 @@
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="75"/>
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="8058" article="a" name="molten plate">
@@ -21863,7 +21863,7 @@
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="75"/>
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="8059" article="a" name="frozen plate">
@@ -21875,7 +21875,7 @@
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="75"/>
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="8060" article="a" name="master archer's armor">
@@ -21894,7 +21894,7 @@
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="100"/>
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="8061" article="a" name="skullcracker armor">
@@ -21936,7 +21936,7 @@
 		</attribute>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="8064" article="an" name="ethno coat">
@@ -22260,7 +22260,7 @@
 		<attribute key="weight" value="3500"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="legs"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="8096" article="a" name="hellforged axe">
@@ -23499,7 +23499,7 @@
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="80"/>
 			<attribute key="slot" value="legs"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="8864" article="a" name="yalahari mask">
@@ -26507,7 +26507,7 @@
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="70"/>
 			<attribute key="slot" value="feet"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="10201" name="dragon scale boots">
@@ -26523,7 +26523,7 @@
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="70"/>
 			<attribute key="slot" value="feet"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="10202" article="a" name="heart backpack">
@@ -26862,7 +26862,7 @@
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="70"/>
 			<attribute key="slot" value="feet"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="10324" article="an" name="expedition backpack">
@@ -27125,7 +27125,7 @@
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="50"/>
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="10385" article="a" name="Zaoan helmet">
@@ -27143,7 +27143,7 @@
 		</attribute>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="head"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="10386" article="a" name="Zaoan shoes">
@@ -28801,7 +28801,7 @@
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="100"/>
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="11652" article="a" name="broken key ring">
@@ -29042,7 +29042,7 @@
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="100"/>
 			<attribute key="slot" value="head"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="11690" name="trashed draken boots">
@@ -30847,7 +30847,7 @@
 			<attribute key="level" value="40"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="12734" article="a" name="shimmer ball">
@@ -31946,7 +31946,7 @@
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="150"/>
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="13995" article="a" name="depth galea">
@@ -32619,7 +32619,7 @@
 			<attribute key="level" value="85"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="14247" article="an" name="ornate crossbow">
@@ -32635,7 +32635,7 @@
 			<attribute key="level" value="50"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="14248" article="a" name="deepling backpack">
@@ -32896,7 +32896,7 @@
 			<attribute key="level" value="150"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="14769" article="a" name="spellbook of ancient arcana">
@@ -34178,7 +34178,7 @@
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="120"/>
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="16111" name="prismatic legs">
@@ -34190,7 +34190,7 @@
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="150"/>
 			<attribute key="slot" value="legs"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="16112" name="prismatic boots">
@@ -34207,7 +34207,7 @@
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="150"/>
 			<attribute key="slot" value="feet"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="16113" article="a" name="prismatic necklace">
@@ -34568,7 +34568,7 @@
 			<attribute key="level" value="90"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="16164" article="a" name="mycological bow">
@@ -34591,7 +34591,7 @@
 			<attribute key="level" value="105"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="16165" article="a" name="pet pig">
@@ -39387,7 +39387,7 @@
 			<attribute key="level" value="70"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="19357" article="a" name="shrunken head necklace">
@@ -40215,7 +40215,7 @@
 			<attribute key="level" value="75"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="20083" article="an" name="umbral bow">
@@ -40238,7 +40238,7 @@
 			<attribute key="level" value="120"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="20084" article="an" name="umbral master bow">
@@ -40262,7 +40262,7 @@
 			<attribute key="level" value="250"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="20085" article="a" name="crude umbral crossbow">
@@ -40278,7 +40278,7 @@
 			<attribute key="level" value="75"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="20086" article="an" name="umbral crossbow">
@@ -40301,7 +40301,7 @@
 			<attribute key="level" value="120"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="20087" article="an" name="umbral master crossbow">
@@ -40325,7 +40325,7 @@
 			<attribute key="level" value="250"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="20088" article="a" name="crude umbral spellbook">
@@ -41811,7 +41811,7 @@
 		</attribute>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="21167" article="a" name="heat core">
@@ -41853,7 +41853,7 @@
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="50"/>
 			<attribute key="slot" value="feet"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="21170" article="a" name="gearwheel chain">
@@ -44113,7 +44113,7 @@ Awarded by TibiaMagazine.com.ve"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="100"/>
 			<attribute key="slot" value="head"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="22130" article="an" name="enchanted werewolf helmet">
@@ -44732,7 +44732,7 @@ Awarded by TibiaMisterios.com.br"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="200"/>
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="22531" article="an" name="earthsoul tabard">
@@ -44745,7 +44745,7 @@ Awarded by TibiaMisterios.com.br"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="200"/>
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="22532" article="a" name="thundersoul tabard">
@@ -44758,7 +44758,7 @@ Awarded by TibiaMisterios.com.br"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="200"/>
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="22533" article="a" name="frostsoul tabard">
@@ -44771,7 +44771,7 @@ Awarded by TibiaMisterios.com.br"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="200"/>
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="22534" article="a" name="firemind raiment">
@@ -45649,7 +45649,7 @@ Awarded by TibiaMisterios.com.br"/>
 			<attribute key="level" value="120"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="22867" article="a" name="rift crossbow">
@@ -45672,7 +45672,7 @@ Awarded by TibiaMisterios.com.br"/>
 			<attribute key="level" value="120"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="22868" article="a" name="golden goblet">
@@ -46549,7 +46549,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="150"/>
 			<attribute key="slot" value="necklace"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="23527" article="a" name="collar of green plasma">
@@ -46595,7 +46595,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="100"/>
 			<attribute key="slot" value="ring"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="23530" article="a" name="ring of blue plasma">
@@ -46610,7 +46610,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="100"/>
 			<attribute key="slot" value="ring"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="23531" name="ring of green plasma">
@@ -46704,7 +46704,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="150"/>
 			<attribute key="slot" value="necklace"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="23543" name="collar of green plasma">
@@ -51817,7 +51817,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 			<attribute key="level" value="200"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="27456" article="a" name="crossbow of destruction">
@@ -51839,7 +51839,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 			<attribute key="level" value="200"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="27457" article="a" name="wand of destruction">
@@ -52512,7 +52512,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="200"/>
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="27649" article="a" name="gnome legs">
@@ -52549,7 +52549,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="200"/>
 			<attribute key="slot" value="shield"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Royal Paladin, Elite Knight"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Royal Paladin, Elite Knight"/>
 		</attribute>
 	</item>
 	<item id="27651" article="a" name="gnome sword">
@@ -54101,7 +54101,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="300"/>
 			<attribute key="slot" value="head"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="28716" article="a" name="falcon rod">
@@ -54176,7 +54176,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 			<attribute key="level" value="300"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="28719" article="a" name="falcon plate">
@@ -54213,7 +54213,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="300"/>
 			<attribute key="slot" value="legs"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="28721" article="a" name="falcon shield">
@@ -54235,7 +54235,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="300"/>
 			<attribute key="slot" value="shield"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="28722" article="a" name="falcon escutcheon">
@@ -54257,7 +54257,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="300"/>
 			<attribute key="slot" value="shield"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="28723" article="a" name="falcon longsword">
@@ -55439,7 +55439,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 			<attribute key="level" value="220"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="29418" article="a" name="living armor">
@@ -55650,7 +55650,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="180"/>
 			<attribute key="slot" value="head"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="29428" article="a" name="sleep shawl">
@@ -55659,7 +55659,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="180"/>
 			<attribute key="slot" value="necklace"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="29429" article="a" name="pendulet">
@@ -55668,7 +55668,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="180"/>
 			<attribute key="slot" value="necklace"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="29430" article="an" name="ectoplasmic shield">
@@ -57133,7 +57133,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="180"/>
 			<attribute key="slot" value="necklace"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="30343" article="an" name="enchanted sleep shawl">
@@ -57151,7 +57151,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="180"/>
 			<attribute key="slot" value="necklace"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="30344" article="an" name="enchanted pendulet">
@@ -57163,7 +57163,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="180"/>
 			<attribute key="slot" value="necklace"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="30345" article="an" name="enchanted pendulet">
@@ -57181,7 +57181,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="180"/>
 			<attribute key="slot" value="necklace"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item fromid="30346" toid="30351" name="RESERVED SPRITE"/>
@@ -57286,7 +57286,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 			<attribute key="level" value="220"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="30394" name="cobra boots">
@@ -59093,7 +59093,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="220"/>
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="31580" article="a" name="mortal mace">
@@ -59140,7 +59140,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 			<attribute key="level" value="250"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="31582" article="a" name="galea mortis">
@@ -59316,7 +59316,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="220"/>
 			<attribute key="slot" value="feet"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="31618" name="frayed veldt flowers">
@@ -61742,7 +61742,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="225"/>
 			<attribute key="slot" value="legs"/>
-			<attribute key="vocation" value="Guardian;true, Paladin;true, Elite Knight, Royal Paladin"/>
+			<attribute key="vocation" value="Guardian;true, Cazador;true, Elite Knight, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="32618" article="a" name="soulful legs">
@@ -61831,7 +61831,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="230"/>
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="32629" name="spectral scrap of cloth">
@@ -64144,7 +64144,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 			<attribute key="level" value="400"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="34089" article="a" name="soulpiercer">
@@ -64171,7 +64171,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 			<attribute key="level" value="400"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="34090" article="a" name="soultainter">
@@ -64270,7 +64270,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="400"/>
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="34095" article="a" name="soulmantle">
@@ -64346,7 +64346,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="feet"/>
 			<attribute key="level" value="400"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="34099" article="a" name="soulbastion">
@@ -64589,7 +64589,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 			<attribute key="level" value="270"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="34151" article="a" name="lion rod">
@@ -64730,7 +64730,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="head"/>
 			<attribute key="level" value="230"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="34157" article="a" name="lion plate">
@@ -65959,7 +65959,7 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="150"/>
 			<attribute key="slot" value="legs"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="35518" article="a" name="jungle bow">
@@ -65984,7 +65984,7 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 			<attribute key="level" value="150"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="35519" name="makeshift boots">
@@ -66086,7 +66086,7 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="150"/>
 			<attribute key="slot" value="right-hand"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="35562" article="a" name="quiver">
@@ -66096,7 +66096,7 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 		<attribute key="weight" value="1700"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="right-hand"/>
-			<attribute key="vocation" value="None;true, Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="None;true, Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="35563" article="a" name="magic shield potion">
@@ -66273,7 +66273,7 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 		<attribute key="weight" value="1700"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="right-hand"/>
-			<attribute key="vocation" value="None;true, Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="None;true, Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="35849" article="a" name="red quiver">
@@ -66283,7 +66283,7 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 		<attribute key="weight" value="1700"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="right-hand"/>
-			<attribute key="vocation" value="None;true, Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="None;true, Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="35851" name="magnificent bed">
@@ -67548,7 +67548,7 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 			<attribute key="level" value="250"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="36665" article="a" name="gilded eldritch bow">
@@ -67574,7 +67574,7 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 			<attribute key="level" value="250"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="36666" article="a" name="eldritch quiver">
@@ -67588,7 +67588,7 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="250"/>
 			<attribute key="slot" value="right-hand"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="36667" article="a" name="eldritch breeches">
@@ -67601,7 +67601,7 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="250"/>
 			<attribute key="slot" value="legs"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="36668" article="a" name="eldritch wand">
@@ -71415,7 +71415,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="400"/>
 			<attribute key="slot" value="head"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="39150" article="an" name="alicorn quiver">
@@ -71430,7 +71430,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="400"/>
 			<attribute key="slot" value="right-hand"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="39151" article="an" name="arcanomancer regalia">
@@ -71626,7 +71626,7 @@ Granted by TibiaGoals.com"/>
 			<attribute key="level" value="300"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="39160" article="a" name="naga quiver">
@@ -71639,7 +71639,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="250"/>
 			<attribute key="slot" value="right-hand"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="39161" article="a" name="feverbloom boots">
@@ -71656,7 +71656,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="270"/>
 			<attribute key="slot" value="feet"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="39162" article="a" name="naga wand">
@@ -71842,7 +71842,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="400"/>
 			<attribute key="slot" value="ring"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="39181" article="a" name="charged alicorn ring">
@@ -71865,7 +71865,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="400"/>
 			<attribute key="slot" value="ring"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="39182" article="an" name="alicorn ring">
@@ -71880,7 +71880,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="400"/>
 			<attribute key="slot" value="ring"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="39183" article="a" name="charged arcanomancer sigil">
@@ -74002,7 +74002,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="270"/>
 			<attribute key="slot" value="legs"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="40591" article="a" name="mutated skin armor">
@@ -74023,7 +74023,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="270"/>
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="40592" article="a" name="alchemist's boots">
@@ -76025,7 +76025,7 @@ Granted by TibiaGoals.com"/>
 			<attribute key="level" value="600"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="43878" article="a" name="grand sanguine bow">
@@ -76057,7 +76057,7 @@ Granted by TibiaGoals.com"/>
 			<attribute key="level" value="600"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="43879" article="a" name="sanguine crossbow">
@@ -76089,7 +76089,7 @@ Granted by TibiaGoals.com"/>
 			<attribute key="level" value="600"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="43880" article="a" name="grand sanguine crossbow">
@@ -76121,7 +76121,7 @@ Granted by TibiaGoals.com"/>
 			<attribute key="level" value="600"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="43881" article="a" name="sanguine greaves">
@@ -76143,7 +76143,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="500"/>
 			<attribute key="slot" value="legs"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="43882" article="a" name="sanguine coil">
@@ -76728,7 +76728,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="300"/>
 			<attribute key="slot" value="armor"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="44623" article="an" name="arcane dragon robe">
@@ -76811,7 +76811,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="250"/>
 			<attribute key="slot" value="feet"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="44637" name="stoic iks headpiece">
@@ -76910,7 +76910,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="250"/>
 			<attribute key="slot" value="feet"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="44649" name="stoic iks sandals">
@@ -77427,7 +77427,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="200"/>
 			<attribute key="slot" value="right-hand"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="45652" article="a" name="preserved pink seed">
@@ -77587,7 +77587,7 @@ Granted by TibiaGoals.com"/>
 			<attribute key="level" value="330"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="47372" article="an" name="amber wand">
@@ -77769,7 +77769,7 @@ Granted by TibiaGoals.com"/>
 			<attribute key="level" value="330"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="47379" article="a" name="large obelisk">
@@ -81615,7 +81615,7 @@ Granted by TibiaGoals.com"/>
 			<attribute key="level" value="300"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="49522" article="an" name="inferniarch arbalest">
@@ -81638,7 +81638,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="300"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="49523" article="an" name="inferniarch battleaxe">
@@ -81875,7 +81875,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="300"/>
 			<attribute key="slot" value="head"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="49533" article="a" name="dreadfire headpiece">
@@ -82015,7 +82015,7 @@ Granted by TibiaGoals.com"/>
 			<attribute key="level" value="300"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="49859" article="a" name="draining inferniarch bow">
@@ -82038,7 +82038,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="300"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="49860" article="a" name="siphoning inferniarch bow">
@@ -82062,7 +82062,7 @@ Granted by TibiaGoals.com"/>
 			<attribute key="level" value="300"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="49861" article="a" name="rending inferniarch arbalest">
@@ -82086,7 +82086,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="300"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="49862" article="a" name="draining inferniarch arbalest">
@@ -82109,7 +82109,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="300"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="49863" article="a" name="siphoning inferniarch arbalest">
@@ -82132,7 +82132,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="300"/>
 			<attribute key="weaponType" value="distance"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="49864" article="a" name="rending inferniarch battleaxe">
@@ -84633,7 +84633,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="270"/>
 			<attribute key="slot" value="head"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="51261" article="an" name="norcferatu bonehood">
@@ -84764,7 +84764,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="level" value="270"/>
 			<attribute key="slot" value="legs"/>
-			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="vocation" value="Cazador;true, Royal Paladin"/>
 		</attribute>
 	</item>
 	<item id="51266" article="a" name="norcferatu bloodstrider">

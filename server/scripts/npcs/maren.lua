@@ -33,6 +33,8 @@ npcConfig.shop = {
 	{ itemName = cp("poción de vida"), clientId = 266, buy = 50 },
 	{ itemName = cp("poción de maná"), clientId = 268, buy = 60 },
 	{ itemName = "mochila", clientId = 2854, buy = 20 },
+	{ itemName = "flecha", clientId = 3447, buy = 3 }, -- munición del Cazador (también sale de Carpintería)
+	{ itemName = "carcaj", clientId = 35562, buy = 60 }, -- las flechas van dentro, en la mano derecha
 	{ itemName = "pala", clientId = 3457, buy = 40, sell = 5 },
 	{ itemName = "cuerda", clientId = 3003, buy = 40, sell = 5 },
 	{ itemName = "mineral de hierro", clientId = 5880, sell = 3 },

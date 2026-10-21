@@ -17,6 +17,9 @@ ELEGIDOS = [  # (nuestra habilidad, hechizo de Tibia, clientId de Tibia)
     ("Proyectil Arcano", "Energy Strike", 28),
     ("Nova de Hielo", "Eternal Winter", 49),
     ("Escudo Arcano", "Magic Shield", 123),
+    ("Disparo Certero", "Conjure Arrow", 105),
+    ("Lluvia de Flechas", "Conjure Explosive Arrow", 108),
+    ("Llamar al Lobo", "Summon Creature", 117),
 ]
 
 if __name__ == "__main__":

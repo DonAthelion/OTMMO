@@ -1,0 +1,192 @@
+-- Cazador (vocación 3): daño a distancia con arco y un lobo que lo acompaña. Las flechas se gastan (van en la
+-- ranura de munición; Maren las vende y Carpintería las fabrica).
+-- Los id de hechizo reutilizan los de Tibia solo para que el cliente muestre icono y tiempo de espera.
+-- Diseño: vault OT-MMO/area-1-10 (decisiones del 21-oct: cazador con mascota, lobo, flechas que se gastan).
+
+local LOBO = "Lobo Companero"
+
+local function loboDe(player)
+	for _, s in ipairs(player:getSummons()) do
+		if s:getName() == LOBO then
+			return s
+		end
+	end
+	return nil
+end
+
+-- Disparo Certero: flecha potente a un objetivo a distancia. No gasta flecha (es una habilidad, no el arco).
+do
+	local combat = Combat()
+	combat:setParameter(COMBAT_PARAM_TYPE, COMBAT_PHYSICALDAMAGE)
+	combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_HITAREA)
+	combat:setParameter(COMBAT_PARAM_DISTANCEEFFECT, CONST_ANI_SIMPLEARROW)
+
+	function onGetFormulaValuesDisparo(player, level, maglevel)
+		return -(14 + level * 2), -(24 + level * 3)
+	end
+
+	combat:setCallback(CALLBACK_PARAM_LEVELMAGICVALUE, "onGetFormulaValuesDisparo")
+
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		return combat:execute(creature, variant)
+	end
+	spell:name("Disparo Certero")
+	spell:words("disparo certero")
+	spell:group("attack")
+	spell:vocation("cazador;true")
+	spell:id(111)
+	spell:cooldown(2 * 1000)
+	spell:groupCooldown(1000)
+	spell:level(1)
+	spell:mana(10)
+	spell:range(6)
+	spell:needTarget(true)
+	spell:blockWalls(true)
+	spell:needWeapon(false)
+	spell:register()
+end
+
+-- Lluvia de Flechas: área 3×3 sobre el objetivo y lo ralentiza 3 s. Tiene carga de 1,5 s.
+do
+	local combat = Combat()
+	combat:setParameter(COMBAT_PARAM_TYPE, COMBAT_PHYSICALDAMAGE)
+	combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_GROUNDSHAKER)
+	combat:setParameter(COMBAT_PARAM_DISTANCEEFFECT, CONST_ANI_ARROW)
+	combat:setArea(createCombatArea(AREA_SQUARE1X1))
+
+	local lento = Condition(CONDITION_PARALYZE)
+	lento:setParameter(CONDITION_PARAM_TICKS, 3000)
+	lento:setFormula(-0.4, 0, -0.4, 0)
+	combat:addCondition(lento)
+
+	function onGetFormulaValuesLluvia(player, level, maglevel)
+		return -(8 + level * 2), -(15 + level * 3)
+	end
+
+	combat:setCallback(CALLBACK_PARAM_LEVELMAGICVALUE, "onGetFormulaValuesLluvia")
+
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		local player = creature:getPlayer()
+		local target = creature:getTarget()
+		if not player or not target then
+			return combat:execute(creature, variant)
+		end
+		local targetId = target:getId()
+		return Lanzamiento.iniciar(player, 124, 30, "Lluvia de Flechas", 1500, function(p)
+			local t = Creature(targetId)
+			if t then
+				combat:execute(p, Variant(t:getPosition()))
+			end
+		end)
+	end
+	spell:name("Lluvia de Flechas")
+	spell:words("lluvia de flechas")
+	spell:group("attack")
+	spell:vocation("cazador;true")
+	spell:id(124)
+	spell:cooldown(10 * 1000)
+	spell:groupCooldown(1000)
+	spell:level(1)
+	spell:mana(30)
+	spell:range(6)
+	spell:needTarget(true)
+	spell:blockWalls(true)
+	spell:register()
+end
+
+-- Llamar al Lobo: aparece el lobo compañero (uno solo). Si ya está contigo, lo cura un 40 % y lo trae a tu lado.
+-- Vida y daño crecen con el nivel del Cazador (ver Cazador.ajustarLobo).
+Cazador = {}
+
+-- El melee del lobo es fijo en su tipo: amenaza.lua lo escala con esto al golpear (nivel 10 ≈ ×2,1) y suma la
+-- amenaza al Cazador.
+function Cazador.factorLobo(amo)
+	return 1 + amo:getLevel() / 9
+end
+
+function Cazador.ajustarLobo(lobo, player)
+	local vida = 60 + player:getLevel() * 12
+	lobo:setMaxHealth(vida)
+	lobo:addHealth(vida)
+end
+
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		local player = creature:getPlayer()
+		if not player then
+			return false
+		end
+		local lobo = loboDe(player)
+		if lobo then
+			lobo:addHealth(math.floor(lobo:getMaxHealth() * 0.4))
+			if lobo:getPosition():getDistance(player:getPosition()) > 2 then
+				lobo:teleportTo(player:getPosition(), true)
+			end
+			lobo:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+			return true
+		end
+		local tile = Tile(player:getPosition())
+		if tile and tile:hasFlag(TILESTATE_PROTECTIONZONE) then
+			player:sendCancelMessage(Cine.limpio("El lobo no entra en una zona protegida: llámalo fuera."))
+			return false
+		end
+		lobo = Game.createMonster(LOBO, player:getPosition(), true, false, player)
+		if not lobo then
+			player:sendCancelMessage(RETURNVALUE_NOTENOUGHROOM)
+			player:getPosition():sendMagicEffect(CONST_ME_POFF)
+			return false
+		end
+		Cazador.ajustarLobo(lobo, player)
+		lobo:changeSpeed(math.max(player:getSpeed() - lobo:getBaseSpeed(), 0))
+		lobo:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+		return true
+	end
+	spell:name("Llamar al Lobo")
+	spell:words("llamar lobo")
+	spell:group("support")
+	spell:vocation("cazador;true")
+	spell:id(194)
+	spell:cooldown(20 * 1000)
+	spell:groupCooldown(1000)
+	spell:level(1)
+	spell:mana(40)
+	spell:isSelfTarget(true)
+	spell:isAggressive(false)
+	spell:register()
+end
+
+-- El lobo compañero: un monstruo invocado (sigue al Cazador y ataca a su objetivo). Daño según el nivel del amo.
+do
+	local mType = Game.createMonsterType(LOBO)
+	mType:register({
+		description = "un lobo companero",
+		experience = 0,
+		outfit = { lookType = 27 },
+		health = 100,
+		maxHealth = 100,
+		race = "blood",
+		corpse = 5968,
+		speed = 110,
+		manaCost = 0,
+		changeTarget = { interval = 4000, chance = 0 },
+		strategiesTarget = { nearest = 100 },
+		flags = {
+			summonable = true, attackable = true, hostile = true, convinceable = false, pushable = false,
+			rewardBoss = false, illusionable = false, canPushItems = false, canPushCreatures = false,
+			staticAttackChance = 90, targetDistance = 1, runHealth = 0, healthHidden = false, isBlockable = false,
+			canWalkOnEnergy = true, canWalkOnFire = true, canWalkOnPoison = true,
+		},
+		light = { level = 0, color = 0 },
+		voices = { interval = 8000, chance = 8, { text = "Grrr...", yell = false } },
+		loot = {},
+		attacks = { { name = "melee", interval = 2000, chance = 100, minDamage = -6, maxDamage = -16 } },
+		defenses = { defense = 8, armor = 6 },
+		elements = {},
+		immunities = {},
+		events = {},
+	})
+end
+

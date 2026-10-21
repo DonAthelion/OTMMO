@@ -68,7 +68,7 @@ services:
       SERVER_PORT: ${PUBLIC_GAME_PORT}
       SERVER_LOCATION: MEX
       # Nombres por id de vocación para la lista de personajes (deben coincidir con server/xml/vocations.xml).
-      VOCATIONS: "Sin clase,Hechicero,Druida,Paladin,Guardian"
+      VOCATIONS: "Sin clase,Hechicero,Druida,Cazador,Guardian"
       RATE_LIMITER_RATE: 2
       RATE_LIMITER_BURST: 5
     depends_on:

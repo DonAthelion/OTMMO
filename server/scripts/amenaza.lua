@@ -136,6 +136,13 @@ end
 
 local alRecibirDanio = CreatureEvent("Amenaza")
 function alRecibirDanio.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	-- Invocación de un jugador (el lobo del Cazador): su daño crece con el nivel del amo y la amenaza es del amo.
+	local amo = attacker and attacker:isMonster() and attacker:getMaster()
+	if amo and amo:isPlayer() and primaryType ~= COMBAT_HEALING then
+		local f = Cazador and Cazador.factorLobo(amo) or 1
+		primaryDamage, secondaryDamage = math.floor(primaryDamage * f), math.floor(secondaryDamage * f)
+		attacker = amo
+	end
 	if creature:isMonster() and attacker and attacker:isPlayer() and primaryType ~= COMBAT_HEALING then
 		local danio = math.abs(primaryDamage) + math.abs(secondaryDamage)
 		Amenaza.sumar(creature, attacker, danio * (MULT_CLASE[attacker:getVocation():getId()] or 1))

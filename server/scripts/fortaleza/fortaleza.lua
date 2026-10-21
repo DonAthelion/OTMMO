@@ -370,6 +370,7 @@ local BOTIN = {
 	[4] = { { 3316, "hacha de bandido" }, { 3409, "escudo de acero" }, { 3359, "armadura de latón" }, { 3351, "yelmo de acero" }, { 3372, "grebas de latón" } },
 	[2] = { { 3070, "vara de luz de luna" }, { 7991, "túnica de mago" }, { 7992, "sombrero de mago" }, { 3362, "pantalones tachonados" } },
 	[1] = { { 3075, "varita de aliento de dragón" }, { 7991, "túnica de mago" }, { 7992, "sombrero de mago" }, { 3362, "pantalones tachonados" } },
+	[3] = { { 7438, "arco élfico" }, { 3378, "armadura tachonada" }, { 3374, "yelmo de legionario" }, { 3362, "pantalones tachonados" } },
 }
 local CALIDADES = { { "poco común", 70, 1 }, { "rara", 25, 2 }, { "épica", 5, 3 } }
 local ORO, CUERO = 3031, 5878
@@ -414,7 +415,7 @@ function Fortaleza.recompensar(inst)
 				local tipo = ItemType(pieza[1])
 				if tipo:getWeaponType() == WEAPON_SHIELD then
 					item:setAttribute(ITEM_ATTRIBUTE_DEFENSE, tipo:getDefense() + calidad[3])
-				elseif tipo:getAttack() > 0 then
+				elseif tipo:getAttack() > 0 or tipo:getWeaponType() == WEAPON_DISTANCE then -- en el arco, el ataque se suma al de la flecha
 					item:setAttribute(ITEM_ATTRIBUTE_ATTACK, tipo:getAttack() + calidad[3])
 				elseif tipo:getArmor() > 0 then
 					item:setAttribute(ITEM_ATTRIBUTE_ARMOR, tipo:getArmor() + calidad[3])

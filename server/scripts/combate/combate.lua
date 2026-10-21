@@ -4,8 +4,8 @@
 
 Combate = {}
 
--- Rol por vocación BASE (server/xml/vocations.xml): 4 Guardián, 2 Druida, 1 Hechicero.
-Combate.ROL = { [4] = "tanque", [2] = "sanador", [1] = "danio" }
+-- Rol por vocación BASE (server/xml/vocations.xml): 4 Guardián, 2 Druida, 1 Hechicero, 3 Cazador.
+Combate.ROL = { [4] = "tanque", [2] = "sanador", [1] = "danio", [3] = "danio" }
 
 function Combate.rol(player)
 	local v = player:getVocation()

@@ -49,6 +49,7 @@ local RECETAS = {
 	{ id = 11, prof = "carpinteria", nombre = "Mango", nivel = 1, resultado = M.mango, cantidad = 1, xp = 5, ing = { { M.madera, 2 } } },
 	{ id = 12, prof = "carpinteria", nombre = "Lanza", nivel = 2, resultado = 3277, cantidad = 1, xp = 15, equipo = "arma", ing = { { M.madera, 2 }, { M.lingote, 1 } } },
 	{ id = 13, prof = "carpinteria", nombre = "Escudo de madera", nivel = 3, resultado = 3412, cantidad = 1, xp = 20, equipo = "escudo", ing = { { M.madera, 5 } } },
+	{ id = 15, prof = "carpinteria", nombre = "Flechas", nivel = 1, resultado = 3447, cantidad = 20, xp = 4, ing = { { M.madera, 1 }, { M.hueso, 1 } } }, -- munición del Cazador
 	{ id = 14, prof = "carpinteria", nombre = "Arco", nivel = 5, resultado = 3350, cantidad = 1, xp = 35, equipo = "arma", ing = { { M.madera, 6 }, { M.hierba, 1 } } },
 	{ id = 21, prof = "alquimia", nombre = "Poción de vida pequeña", nivel = 1, resultado = 7876, cantidad = 1, xp = 6, ing = { { M.hierba, 2 } } },
 	{ id = 22, prof = "alquimia", nombre = "Poción de vida", nivel = 4, resultado = 266, cantidad = 1, xp = 15, ing = { { M.hierba, 3 }, { M.hueso, 1 } } },

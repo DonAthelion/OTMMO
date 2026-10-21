@@ -1005,6 +1005,7 @@ local FICHA = {
 		[4] = { { 3441, 1 }, { 3337, 1 }, { BOTIN.material.id, 0 } },
 		[2] = { { 3324, 1 }, { BOTIN.material.id, 0 } },
 		[1] = { { 3324, 1 }, { BOTIN.material.id, 0 } },
+		[3] = { { 3337, 1 }, { BOTIN.material.id, 0 } },
 	},
 	entrar = function(grupo)
 		Cripta.entrar(grupo)

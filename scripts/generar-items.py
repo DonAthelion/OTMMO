@@ -15,7 +15,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 ORIGEN = RAIZ / "server/canary/data/items/items.xml"
 DESTINO = RAIZ / "server/xml/items.xml"
 
-NOMBRES = {"Sorcerer": "Hechicero", "Druid": "Druida", "Knight": "Guardian"}  # deben coincidir con vocations.xml
+NOMBRES = {"Sorcerer": "Hechicero", "Druid": "Druida", "Knight": "Guardian", "Paladin": "Cazador"}  # deben coincidir con vocations.xml
 KIT_NIVEL_1 = {"3074", "3066"}  # wand of vortex, snakebite rod
 # Botín de la Fortaleza de los Bandidos (dungeon de nivel 8-12, server/scripts/fortaleza): en Tibia piden nivel 13
 NIVEL_8 = {"3070", "3075"}  # moonlight rod, wand of dragonbreath
@@ -32,8 +32,8 @@ PESOS = {"5880": 50, "5901": 100, "3115": 100, "3577": 100}  # mineral de hierro
 def renombrar(m):
     valor = m.group(2)
     for viejo, nuevo in NOMBRES.items():
-        # Solo la clase base: «Master Sorcerer», «Elder Druid», «Elite Knight» quedan como están.
-        valor = re.sub(rf"(?<!Master )(?<!Elder )(?<!Elite )\b{viejo}\b", nuevo, valor)
+        # Solo la clase base: «Master Sorcerer», «Elder Druid», «Elite Knight», «Royal Paladin» quedan como están.
+        valor = re.sub(rf"(?<!Master )(?<!Elder )(?<!Elite )(?<!Royal )\b{viejo}\b", nuevo, valor)
     return m.group(1) + valor + m.group(3)
 
 
