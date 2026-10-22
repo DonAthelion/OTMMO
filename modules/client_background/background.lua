@@ -55,12 +55,13 @@ end
 local function fotograma()
     local t = g_clock.millis()
     local dos = 2 * math.pi
-    local barrido = math.sin(dos * t / 20000)                      -- giro ±6° en 20 s
-    capa('haz'):setRotation(6 * barrido)
-    capa('haz'):setOpacity(0.78 + 0.22 * math.sin(dos * t / 20000 + 1.2))
-    capa('aura'):setOpacity(0.6 + 0.4 * (0.5 + 0.5 * math.sin(dos * t / 3400)))   -- pulso 3,4 s
-    local ola = math.sin(dos * t / 4600)                            -- reflejo 4,6 s
-    capa('reflejo'):setOpacity(0.07 + 0.15 * (0.5 + 0.5 * ola))
+    -- 23-oct: más visible («nada cambia ni se mueve»): ±10° en 9 s, pulso 2,6 s, reflejo más marcado
+    local barrido = math.sin(dos * t / 9000)
+    capa('haz'):setRotation(10 * barrido)
+    capa('haz'):setOpacity(0.6 + 0.4 * (0.5 + 0.5 * math.sin(dos * t / 9000 + 1.2)))
+    capa('aura'):setOpacity(0.3 + 0.7 * (0.5 + 0.5 * math.sin(dos * t / 2600)))
+    local ola = math.sin(dos * t / 4000)
+    capa('reflejo'):setOpacity(0.05 + 0.3 * (0.5 + 0.5 * ola))
     capa('reflejo'):setMarginLeft(math.floor(origenX + (REFLEJO_X - REFLEJO_W / 2 + 18 * ola) * escala + 0.5))
     if t - ultimoAviso > 2000 then                                  -- ¿cambió «reducir movimiento»?
         ultimoAviso = t
