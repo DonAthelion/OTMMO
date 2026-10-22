@@ -14,6 +14,29 @@ local function loboDe(player)
 	return nil
 end
 
+-- Modos de la mascota, como en WoW (pedido del 22-oct): 0 defensivo (por defecto: ataca lo que atacas y a quien te ataque
+-- a ti o al lobo), 1 pasivo (no ataca y te sigue; lo hace el motor con monster:setSummonPassive), 2 agresivo (ataca a
+-- cualquier enemigo cercano). El cliente (modules/game_mascota) lo cambia por el opcode 114 «M|n» y recibe «E|modo|lobo».
+Mascota = { OPCODE = 114, ST = 47220 }
+local MODOS = { [0] = "Defensivo", [1] = "Pasivo", [2] = "Agresivo" }
+
+local function modoDe(player)
+	local m = player:getStorageValue(Mascota.ST)
+	return MODOS[m] and m or 0
+end
+
+local function avisarMascota(player)
+	player:sendExtendedOpcode(Mascota.OPCODE, ("E|%d|%d"):format(modoDe(player), loboDe(player) and 1 or 0))
+end
+
+function Mascota.aplicar(player, lobo)
+	lobo = lobo or loboDe(player)
+	if lobo and lobo.setSummonPassive then -- el binario viejo no lo tiene: entonces el pasivo no hace nada
+		lobo:setSummonPassive(modoDe(player) == 1)
+	end
+	avisarMascota(player)
+end
+
 -- Disparo Certero: flecha potente a un objetivo a distancia. No gasta flecha (es una habilidad, no el arco).
 do
 	local combat = Combat()
@@ -147,6 +170,7 @@ do
 			return false
 		end
 		Cazador.ajustarLobo(lobo, player)
+		Mascota.aplicar(player, lobo)
 		Talentos.acortarEspera(player, 194, 20000 - 2000 * Talentos.rango(player, "lazos_de_sangre"))
 		lobo:changeSpeed(math.max(player:getSpeed() - lobo:getBaseSpeed(), 0))
 		lobo:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
@@ -233,3 +257,62 @@ do
 	})
 end
 
+-- Modos de la mascota: el cliente los cambia y cada medio segundo el lobo defensivo o agresivo busca a quién morder si
+-- no tiene objetivo y el amo tampoco (si el amo ataca, el motor ya hace que el lobo lo siga).
+do
+	local op = CreatureEvent("MascotaOpcode")
+	function op.onExtendedOpcode(player, opcode, buffer)
+		if opcode ~= Mascota.OPCODE then
+			return
+		end
+		local n = tonumber(buffer:match("^M|(%d)$") or "")
+		if n and MODOS[n] then
+			player:setStorageValue(Mascota.ST, n)
+			Mascota.aplicar(player)
+			player:sendTextMessage(MESSAGE_STATUS, "Lobo: " .. MODOS[n] .. ".")
+		elseif buffer == "P" then
+			avisarMascota(player)
+		end
+	end
+	op:register()
+
+	local entrar = CreatureEvent("MascotaLogin")
+	function entrar.onLogin(player)
+		player:registerEvent("MascotaOpcode")
+		return true
+	end
+	entrar:register()
+
+	local conLobo = {} -- [playerId] = true si el cliente ya sabe que hay lobo
+	local repaso = GlobalEvent("MascotaRepaso")
+	function repaso.onThink(interval)
+		for _, p in ipairs(Game.getPlayers()) do
+			local lobo = loboDe(p)
+			if (conLobo[p:getId()] or false) ~= (lobo ~= nil) then
+				conLobo[p:getId()] = lobo ~= nil or nil
+				avisarMascota(p)
+			end
+			local modo = lobo and modoDe(p)
+			if lobo and modo ~= 1 and not lobo:getTarget() and not p:getTarget() then
+				local pos, mejor, dist = lobo:getPosition(), nil, 99
+				for _, c in ipairs(Game.getSpectators(pos, false, false, 7, 7, 5, 5)) do
+					if c:isMonster() and not c:getMaster() then
+						local t = c:getTarget()
+						if modo == 2 or (t and (t:getId() == p:getId() or t:getId() == lobo:getId())) then
+							local d = pos:getDistance(c:getPosition())
+							if d < dist then
+								mejor, dist = c, d
+							end
+						end
+					end
+				end
+				if mejor then
+					lobo:selectTarget(mejor)
+				end
+			end
+		end
+		return true
+	end
+	repaso:interval(500)
+	repaso:register()
+end

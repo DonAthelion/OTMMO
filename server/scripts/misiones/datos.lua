@@ -133,7 +133,7 @@ for _, m in ipairs({
 		id = "bosque5", nombre = "El Tuerto", zona = "Bosque del Tuerto", cadena = "La sombra del Tuerto",
 		da = "Edda", recibe = "Edda", nivel = 8, previa = "bosque4",
 		objetivos = {
-			{ tipo = "matar", monstruo = "Varg el Tuerto", n = 1, texto = "Varg el Tuerto, en su fortaleza" },
+			{ tipo = "matar", monstruo = "Varg el Tuerto", n = 1, texto = "Varg el Tuerto, en su fortaleza", donde = { 1178, 1400, 7, 4 } }, -- portal de la Fortaleza
 		},
 		recompensa = {
 			exp = 800, oro = 150, calidad = 1, objetos = { { 7876, 5, "poción de vida pequeña" } },

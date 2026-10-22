@@ -233,6 +233,122 @@ local function recompensaDe(player, m)
 	return { exp = expDe(player, m), oro = r.oro or 0, objetos = objetos, elegir = elegir }
 end
 
+-- Dónde está cada objetivo, para las marcas del minimapa y del mapa (como WoW): zonas de los spawns del monstruo (del
+-- XML de spawns del mundo, agrupando los que están a menos de 25 casillas), objetos de «recoger», área de «llegar» y
+-- posición del NPC o tablón de «hablar» y de la entrega. tipo: caza, recoger, llegar, hablar, entregar.
+local SPAWNS -- [nombre] = { {x, y, z, r}, ... }, se lee la primera vez que hace falta
+local function agrupar(puntos)
+	local grupos = {}
+	for _, p in ipairs(puntos) do
+		local g
+		for _, q in ipairs(grupos) do
+			if q.z == p[3] and math.abs(q.x - p[1]) <= 25 and math.abs(q.y - p[2]) <= 25 then
+				g = q
+				break
+			end
+		end
+		if not g then
+			g = { x = p[1], y = p[2], z = p[3], n = 0, sx = 0, sy = 0, pts = {} }
+			grupos[#grupos + 1] = g
+		end
+		g.n, g.sx, g.sy = g.n + 1, g.sx + p[1], g.sy + p[2]
+		g.x, g.y = math.floor(g.sx / g.n + 0.5), math.floor(g.sy / g.n + 0.5)
+		g.pts[#g.pts + 1] = p
+	end
+	local out = {}
+	for _, g in ipairs(grupos) do
+		local r = 3
+		for _, p in ipairs(g.pts) do
+			r = math.max(r, math.max(math.abs(p[1] - g.x), math.abs(p[2] - g.y)) + (p[4] or 0))
+		end
+		out[#out + 1] = { x = g.x, y = g.y, z = g.z, r = r }
+	end
+	return out
+end
+
+local function zonasDe(nombre)
+	if not SPAWNS then
+		SPAWNS = {}
+		local f = io.open("data-canary/world/otmmo/otmmo-monster.xml", "r")
+		local xml = f and f:read("*a") or ""
+		if f then
+			f:close()
+		end
+		local puntos = {}
+		for cx, cy, cz, r, cuerpo in xml:gmatch('<monster centerx="(%d+)" centery="(%d+)" centerz="(%d+)" radius="(%d+)">(.-)</monster>') do
+			local vistos = {}
+			for n in cuerpo:gmatch('name="([^"]+)"') do
+				if not vistos[n] then
+					vistos[n] = true
+					puntos[n] = puntos[n] or {}
+					table.insert(puntos[n], { tonumber(cx), tonumber(cy), tonumber(cz), tonumber(r) })
+				end
+			end
+		end
+		for n, l in pairs(puntos) do
+			SPAWNS[n] = agrupar(l)
+		end
+	end
+	return SPAWNS[nombre] or {}
+end
+
+local function posNpc(clave)
+	local t = clave:match("^tablon:(.+)$")
+	if t then
+		return Misiones.TABLONES[t] and Misiones.TABLONES[t].pos
+	end
+	local npc = Npc(clave)
+	return npc and npc:getPosition()
+end
+
+local function dondeDe(player, m, completaYa)
+	local l = lista()
+	local function poner(tipo, x, y, z, r)
+		l[#l + 1] = { tipo = tipo, x = x, y = y, z = z, r = r or 0 }
+	end
+	if completaYa then
+		local p = posNpc(m.recibe)
+		if p then
+			poner("entregar", p.x, p.y, p.z)
+		end
+		return l
+	end
+	for i, o in ipairs(m.objetivos) do
+		if actual(player, m, i) < (o.n or 1) then
+			if o.donde then -- puesto a mano en los datos (jefes de instancia, lugares sin spawn)
+				poner(o.tipo == "hablar" and "hablar" or "caza", o.donde[1], o.donde[2], o.donde[3], o.donde[4] or 0)
+			elseif o.tipo == "matar" or o.tipo == "botin" then
+				for k, z in ipairs(zonasDe(o.monstruo)) do
+					if k <= 3 then
+						poner("caza", z.x, z.y, z.z, z.r)
+					end
+				end
+			elseif o.tipo == "recoger" then
+				local pts = {}
+				for _, n in ipairs(Misiones.NODOS or {}) do
+					if n.clave == o.objeto then
+						pts[#pts + 1] = { n.pos.x, n.pos.y, n.pos.z, 1 }
+					end
+				end
+				for k, z in ipairs(agrupar(pts)) do
+					if k <= 3 then
+						poner("recoger", z.x, z.y, z.z, z.r)
+					end
+				end
+			elseif o.tipo == "llegar" then
+				local a = o.area
+				poner("llegar", math.floor((a[1] + a[3]) / 2), math.floor((a[2] + a[4]) / 2), a[5], math.floor(math.max(a[3] - a[1], a[4] - a[2]) / 2))
+			elseif o.tipo == "hablar" then
+				local p = posNpc(o.npc)
+				if p then
+					poner("hablar", p.x, p.y, p.z)
+				end
+			end
+		end
+	end
+	return l
+end
+
 function Misiones.enviarEstado(player)
 	local activas, marcas = lista(), {}
 	for _, m in ipairs(Misiones.LISTA) do
@@ -240,7 +356,8 @@ function Misiones.enviarEstado(player)
 			local lista_ = completa(player, m)
 			activas[#activas + 1] = { id = m.id, nombre = m.nombre, zona = m.zona, cadena = m.cadena or "", color = colorDe(player, m), nivel = nivelDe(m),
 				objetivos = objetivosDe(player, m), completa = lista_, recibe = aQuien(m.recibe),
-				texto = lista_ and ("Entrega la misi\195\179n " .. aQuien(m.recibe) .. ".") or m.progreso }
+				texto = lista_ and ("Entrega la misi\195\179n " .. aQuien(m.recibe) .. ".") or m.progreso,
+				donde = dondeDe(player, m, lista_) }
 			if lista_ then
 				marcas[m.recibe] = "?"
 			end

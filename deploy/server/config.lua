@@ -334,7 +334,7 @@ stashManageAmount = 100000
 
 -- Teleport summon
 -- Set to true will never remove the summon
-teleportSummons = false
+teleportSummons = true -- OT-MMO: el lobo del Cazador te sigue al cambiar de piso (22-oct)
 
 -- NOTE: true will allow the /reload command to be used
 -- NOTE: Using this script might cause unwanted changes
