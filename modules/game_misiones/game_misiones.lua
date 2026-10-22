@@ -97,7 +97,7 @@ local function colocarMarcas()
         local c = g_map.getCreatureById(id)
         local r = c and mapa:getTileRect(c:getPosition())
         if r and r.width > 0 then
-            local ancho = math.floor(r.width * 0.6)
+            local ancho = math.floor(r.width * 0.3) -- era 0.6: el usuario la vio muy grande (22-oct)
             local alto = math.floor(ancho * 1.6)
             w:resize(ancho, alto)
             w:setPosition({ x = r.x + math.floor((r.width - ancho) / 2) - math.floor(r.width / 4),
