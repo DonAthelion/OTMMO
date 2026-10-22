@@ -32,6 +32,6 @@ for n, (nombre, filas) in enumerate(GLIFOS.items()):
 hoja.preview(str(Path(__file__).parent / "preview.png"), scale=8)
 # zona: relleno muy suave y aro de 2 px, en alta resolución para que se vea limpio al estirarlo
 z = Image.new("RGBA", (128, 128), (0, 0, 0, 0)); d = ImageDraw.Draw(z)
-d.ellipse([2, 2, 125, 125], fill=(199, 168, 107, 46), outline=(214, 186, 120, 190), width=4)
+d.ellipse([3, 3, 124, 124], fill=(199, 168, 107, 72), outline=(226, 196, 128, 225), width=9)  # más visible sobre la hierba (22-oct)
 z.save(SALIDA / "zona.png")
 print("ok")
