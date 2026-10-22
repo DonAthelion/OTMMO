@@ -257,7 +257,7 @@ MainWindow
           margin-left:16
         layout:
           type: horizontalBox
-          spacing:16
+          spacing:8
         Label
           text: Clase:
         CheckBoxCircle
@@ -282,6 +282,12 @@ MainWindow
           id: Cazador
           text-horizontal-auto-resize: true
           text: Cazador
+          margin-bottom: -5
+          text-offset: 20 -3
+        CheckBoxCircle
+          id: Brujo
+          text-horizontal-auto-resize: true
+          text: Brujo
           margin-bottom: -5
           text-offset: 20 -3
       Panel

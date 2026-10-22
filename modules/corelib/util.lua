@@ -478,6 +478,8 @@ function translateVocation(id)
 		return 6 -- ed
   elseif id == 5 or id == 15 then
     return 9 -- em
+  elseif id == 6 then
+    return 11 -- OT-MMO: Brujo
 	end
   return 0
 end

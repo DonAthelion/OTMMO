@@ -2,7 +2,7 @@
 -- barra de habilidades. Se actualiza por eventos del jugador, no por ciclo (en WebAssembly no hay LuaJIT).
 -- El servidor envía el «clientid» de server/xml/vocations.xml, no el id interno:
 -- Guardian (id 4) -> 1, Cazador (id 3) -> 2, Hechicero (id 1) -> 3, Druida (id 2) -> 4.
-local CLASES = { [0] = 'Sin clase', [1] = 'Guardián', [2] = 'Cazador', [3] = 'Hechicero', [4] = 'Druida' }
+local CLASES = { [0] = 'Sin clase', [1] = 'Guardián', [2] = 'Cazador', [3] = 'Hechicero', [4] = 'Druida', [6] = 'Brujo' }
 
 vitalsController = Controller:new()
 vitalsController:setUI('vitals', modules.game_interface.getRootPanel())
@@ -231,12 +231,27 @@ function probarCarga(nombre, ms, cortar)
     scheduleEvent(function() onLanzamiento(nil, OPCODE_LANZAMIENTO, ('X|%d|%s'):format(id, cortar and 'x' or 'ok')) end, cortar and ms / 2 or ms)
 end
 
+-- Reserva de Ceniza del Brujo: «R|actual|máximo» (opcode 120). Solo la recibe el Brujo; el resto no ve el hilo.
+local function onCeniza(protocol, opcode, buffer)
+    local cur, max = buffer:match('^R|(%d+)|(%d+)$')
+    local ui = vitalsController.ui
+    if not cur or not ui or not ui.ceniza then
+        return
+    end
+    cur, max = tonumber(cur), math.max(1, tonumber(max))
+    ui.ceniza:show()
+    ui.ceniza.fill:setWidth(math.floor((ui.ceniza:getWidth() - 2) * math.min(1, cur / max)))
+    ui.ceniza:setTooltip(('Reserva de Ceniza: %d / %d'):format(cur, max))
+end
+
 function vitalsController:onInit()
     ProtocolGame.registerExtendedOpcode(OPCODE_LANZAMIENTO, onLanzamiento)
+    ProtocolGame.registerExtendedOpcode(120, onCeniza)
 end
 
 function vitalsController:onTerminate()
     ProtocolGame.unregisterExtendedOpcode(OPCODE_LANZAMIENTO)
+    ProtocolGame.unregisterExtendedOpcode(120)
     for id in pairs(cargas) do
         cerrarCarga(id, true)
     end

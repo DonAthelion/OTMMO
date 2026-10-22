@@ -180,3 +180,25 @@ UIWidget
       text-auto-resize: true
       phantom: true
 
+  // Reserva de Ceniza del Brujo (opcode 120, server/scripts/clases/brujo.lua): hilo gris bajo el maná
+  Panel
+    id: ceniza
+    anchors.left: mana.left
+    anchors.right: mana.right
+    anchors.top: mana.bottom
+    margin-top: 2
+    height: 5
+    background-color: #13110e
+    border-width: 1
+    border-color: #3a3428
+    visible: false
+
+    Panel
+      id: fill
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      margin: 1
+      width: 0
+      background-color: #a8a29a
+      phantom: true

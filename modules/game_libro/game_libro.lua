@@ -3,7 +3,7 @@
 -- van al primer hueco libre (mismo camino que ponerEnBarra de game_talentos: ApiJson.createOrUpdateText + updateButton).
 -- La barra de OTClient solo acepta soltar objetos, así que el arrastre es propio: al soltar se busca la casilla bajo
 -- el ratón (id «barra.botón») y se le asignan las palabras del hechizo.
-local CLASES = { [8] = 'Guardián', [7] = 'Cazador', [5] = 'Hechicero', [6] = 'Druida' } -- translateVocation()
+local CLASES = { [8] = 'Guardián', [7] = 'Cazador', [5] = 'Hechicero', [6] = 'Druida', [11] = 'Brujo' } -- translateVocation()
 local ORO, CENIZA, APAGADO = '#c7a86b', '#4b4539', '#8a8170'
 
 libroController = Controller:new()
@@ -31,8 +31,8 @@ local function nivel()
     return yo and yo:getLevel() or 1
 end
 
-local function esFirma(s)
-    return s.id >= 201 and s.id <= 210
+local function esFirma(s) -- habilidades propias de las ramas: 201-210 y las del Brujo, 213-215
+    return (s.id >= 201 and s.id <= 210) or (s.id >= 213 and s.id <= 215)
 end
 
 -- Ramas de talentos: { [nombre de la firma] = nombre de la rama } y la firma de la rama elegida.

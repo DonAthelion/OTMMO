@@ -11,7 +11,7 @@ local ROLES = {
     { id = 'D', nombre = 'Daño', item = 3264 },
 }
 local NOMBRE_ROL = { P = 'Protector', S = 'Sanador', D = 'Daño' }
-local CLASE = { [1] = 'Hechicero', [2] = 'Druida', [3] = 'Cazador', [4] = 'Guardián' } -- getId: 5-8 = promoción
+local CLASE = { [1] = 'Hechicero', [2] = 'Druida', [3] = 'Cazador', [4] = 'Guardián', [11] = 'Brujo' } -- getId: 5-8 = promoción
 local ORO, APAGADO, BLANCO, VERDE, OXIDO = '#c7a86b', '#8a8170', '#ebe5d8', '#7fbf6a', '#b0643c'
 
 buscadorController = Controller:new()
@@ -193,7 +193,7 @@ local function pintarListo(nombre, segundos, aceptado, miembros)
         local w = g_ui.createWidget('BuMiembro', listo.miembros)
         w.rol:setText(NOMBRE_ROL[m.rol] or '')
         w.nombre:setText(m.nombre)
-        w.meta:setText((CLASE[(m.voc - 1) % 4 + 1] or '') .. '  ·  nivel ' .. m.nivel)
+        w.meta:setText((CLASE[m.voc] or CLASE[(m.voc - 1) % 4 + 1] or '') .. '  ·  nivel ' .. m.nivel)
         w.estado:setText(m.acepta and 'Aceptó' or 'Esperando')
         w.estado:setColor(m.acepta and VERDE or APAGADO)
         if m.acepta then nAcepta = nAcepta + 1 end

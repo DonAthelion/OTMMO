@@ -12,6 +12,7 @@ local CLASES = {
     [2] = { nombre = 'Druida', rol = 'Sanador', color = '#5f8f4f', fondo = '#1c2a18dd', simbolo = '+' },
     [1] = { nombre = 'Hechicero', rol = 'Daño', color = '#5571a8', fondo = '#18202edd', simbolo = 'D' },
     [3] = { nombre = 'Cazador', rol = 'Daño', color = '#8a8a4a', fondo = '#22221add', simbolo = 'D' },
+    [11] = { nombre = 'Brujo', rol = 'Daño', color = '#7a4a6a', fondo = '#241820dd', simbolo = 'D' },
 }
 local FORMAS = { 'columna', 'fila', 'cuadricula' }
 local ETIQUETA = { columna = 'Columna', fila = 'Fila', cuadricula = 'Rejilla' }

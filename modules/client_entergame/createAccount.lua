@@ -61,7 +61,7 @@ local auxWidgets = {
 local Worlds = {}
 
 local sexModeGroup = nil
-local classModeGroup = nil -- OT-MMO: Guardian / Druida / Hechicero / Cazador
+local classModeGroup = nil -- OT-MMO: Guardian / Druida / Hechicero / Cazador / Brujo
 
 -- /*=============================================
 -- =            http post // receive             =
@@ -692,7 +692,7 @@ function createWidgetAccount()
             sexModeGroup:selectWidget(MainWindowsCreateAccount.createAccount.createYourCharacter.panelSex.Male)
 
             classModeGroup = UIRadioGroup.create()
-            for _, id in ipairs({'Guardian', 'Druida', 'Hechicero', 'Cazador'}) do
+            for _, id in ipairs({'Guardian', 'Druida', 'Hechicero', 'Cazador', 'Brujo'}) do
                 classModeGroup:addWidget(MainWindowsCreateAccount.createAccount.createYourCharacter.panelClass[id])
             end
             classModeGroup:selectWidget(MainWindowsCreateAccount.createAccount.createYourCharacter.panelClass.Guardian)

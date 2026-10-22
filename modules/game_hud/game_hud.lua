@@ -9,7 +9,7 @@
 -- · Micromenú abajo a la derecha con una fila de botones-icono.
 hudController = Controller:new()
 
-local CLASES = { [1] = 'Guardián', [2] = 'Cazador', [3] = 'Hechicero', [4] = 'Druida' } -- vocación del cliente
+local CLASES = { [1] = 'Guardián', [2] = 'Cazador', [3] = 'Hechicero', [4] = 'Druida', [6] = 'Brujo' } -- vocación del cliente
 local ORO = { [3031] = 1, [3035] = 100, [3043] = 10000 }
 local MAX_BOLSAS = 6
 

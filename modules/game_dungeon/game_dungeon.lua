@@ -3,7 +3,7 @@
 --   «A|ficha|miembros|plazo»  abre o actualiza · «C|segundos|nombre» cuenta atrás · «X» cierra todo
 --   El cliente envía «L» (listo) o «N» (no / salir).
 local OPCODE = 108
-local CLASES = { [4] = 'Guardián', [2] = 'Druida', [1] = 'Hechicero', [3] = 'Cazador' }
+local CLASES = { [4] = 'Guardián', [2] = 'Druida', [1] = 'Hechicero', [3] = 'Cazador', [11] = 'Brujo' }
 local ORDEN = { 4, 2, 1, 3 }
 local RAREZA = { [0] = '#8a8170', '#93ae97', '#7f9fd0', '#b56ae0' } -- común, poco común, rara, épica
 local ESTADOS = { -- texto, color del texto, fondo de la franja, borde de la tarjeta
