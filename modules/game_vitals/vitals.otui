@@ -1,204 +1,84 @@
-// OT-MMO: vida (izquierda), clase y nivel (centro) y mana (derecha), encima de la barra de habilidades;
-// arriba, el objetivo que se ataca (nombre y % de vida: Tibia solo envia el porcentaje).
-// Colores de la maqueta: hierro #13110e/#4b4539, vida #a5463b, mana #5878a6, oro #c7a86b.
+// OT-MMO: estado del personaje encima de la barra de acción (fase 3, concepto A.6b de la guía de diseño).
+// Fila 1: insignia «Nv N» + experiencia fina a lo ancho con «x / y (z %)». Fila 2: vida (corazón, barra hp) y maná
+// (gota, barra mana), dos bloques del mismo ancho con el número centrado. Debajo del maná, la Reserva de Ceniza del
+// Brujo (opcode 120). El ancho lo fija game_vitals.lua: el de la barra de acción. El objetivo vive en game_objetivo.
 UIWidget
   id: vitals
-  size: 504 100
+  size: 470 54
   phantom: true
   focusable: false
 
-  Panel
-    id: crest
-    anchors.horizontalCenter: parent.horizontalCenter
-    anchors.bottom: parent.bottom
-    size: 110 38
-    background-color: #0e0d0bcc
-    border-width: 1
-    border-color: #302c24
-    phantom: true
-
-    Label
-      id: className
-      anchors.top: parent.top
-      anchors.horizontalCenter: parent.horizontalCenter
-      margin-top: 4
-      ttf-font: cinzel
-      ttf-font-size: 13
-      color: #c7a86b
-      text-auto-resize: true
-      phantom: true
-
-    Label
-      id: level
-      anchors.top: className.bottom
-      anchors.horizontalCenter: parent.horizontalCenter
-      ttf-font: geistmono
-      ttf-font-size: 10
-      color: #b9b1a1
-      text-auto-resize: true
-      phantom: true
-
-  // experiencia: lo que falta para el siguiente nivel, encima de vida, clase y maná
-  Panel
-    id: exp
-    anchors.left: parent.left
-    anchors.right: parent.right
-    anchors.bottom: crest.top
-    margin-bottom: 6
-    height: 13
-    background-color: #0e0d0bcc
-    border-width: 1
-    border-color: #3a3428
-
-    Panel
-      id: fill
-      anchors.top: parent.top
-      anchors.bottom: parent.bottom
-      anchors.left: parent.left
-      margin: 1
-      width: 1
-      background-color: #9c7f45
-      phantom: true
-
-    Label
-      id: text
-      anchors.fill: parent
-      ttf-font: geistmono
-      ttf-font-size: 9
-      ttf-stroke: 1 #000000
-      color: #f1e6c8
-      text-align: center
-      phantom: true
-
-  Panel
-    id: health
-    anchors.left: parent.left
-    anchors.right: crest.left
-    anchors.verticalCenter: crest.verticalCenter
-    margin-right: 10
-    height: 16
-    background-color: #13110e
-    border-width: 1
-    border-color: #4b4539
-
-    Panel
-      id: fill
-      anchors.top: parent.top
-      anchors.bottom: parent.bottom
-      anchors.right: parent.right
-      margin: 1
-      width: 1
-      background-color: #a5463b
-      phantom: true
-
-    Label
-      id: text
-      anchors.fill: parent
-      ttf-font: geistmono
-      ttf-font-size: 11
-      ttf-stroke: 1 #000000
-      color: #ebe5d8
-      text-align: right
-      text-offset: -6 0
-      phantom: true
-
-  Panel
-    id: mana
-    anchors.left: crest.right
-    anchors.right: parent.right
-    anchors.verticalCenter: crest.verticalCenter
-    margin-left: 10
-    height: 16
-    background-color: #13110e
-    border-width: 1
-    border-color: #4b4539
-
-    Panel
-      id: fill
-      anchors.top: parent.top
-      anchors.bottom: parent.bottom
-      anchors.left: parent.left
-      margin: 1
-      width: 1
-      background-color: #5878a6
-      phantom: true
-
-    Label
-      id: text
-      anchors.fill: parent
-      ttf-font: geistmono
-      ttf-font-size: 11
-      ttf-stroke: 1 #000000
-      color: #ebe5d8
-      text-align: left
-      text-offset: 6 0
-      phantom: true
-
-  Panel
-    id: target
+  GameBadge
+    id: nivel
     anchors.top: parent.top
-    anchors.horizontalCenter: parent.horizontalCenter
-    margin-top: 18
-    size: 260 22
-    background-color: #0e0d0bcc
-    border-width: 1
-    border-color: #4b4539
-    visible: false
+    anchors.left: parent.left
+    height: 18
+    text: Nv 1
+
+  GameProgressBar
+    id: exp
+    anchors.left: nivel.right
+    anchors.right: parent.right
+    anchors.verticalCenter: nivel.verticalCenter
+    margin-left: 8
+    height: 12
+
+  UIWidget
+    id: iconoVida
+    size: 12 12
+    anchors.left: parent.left
+    anchors.top: nivel.bottom
+    margin-top: 12
+    image-source: /images/game/hud/iconos/corazon
     phantom: true
 
-    Panel
-      id: fill
-      anchors.top: parent.top
-      anchors.bottom: parent.bottom
-      anchors.left: parent.left
-      margin: 1
-      width: 1
-      background-color: #7a2f27
-      phantom: true
+  GameProgressBar
+    id: health
+    anchors.top: nivel.bottom
+    anchors.left: iconoVida.right
+    anchors.right: parent.horizontalCenter
+    margin-top: 8
+    margin-left: 6
+    margin-right: 8
+    height: 20
 
-    Label
-      id: name
-      anchors.left: parent.left
-      anchors.verticalCenter: parent.verticalCenter
-      margin-left: 8
-      ttf-font: cinzel
-      ttf-font-size: 12
-      ttf-stroke: 1 #000000
-      color: #ebe5d8
-      text-auto-resize: true
-      phantom: true
+  UIWidget
+    id: iconoMana
+    size: 12 12
+    anchors.left: parent.horizontalCenter
+    anchors.top: nivel.bottom
+    margin-top: 12
+    margin-left: 8
+    image-source: /images/game/hud/iconos/gota
+    phantom: true
 
-    Label
-      id: percent
-      anchors.right: parent.right
-      anchors.verticalCenter: parent.verticalCenter
-      margin-right: 8
-      ttf-font: geistmono
-      ttf-font-size: 11
-      ttf-stroke: 1 #000000
-      color: #ebe5d8
-      text-auto-resize: true
-      phantom: true
+  GameProgressBar
+    id: mana
+    anchors.top: health.top
+    anchors.left: iconoMana.right
+    anchors.right: parent.right
+    margin-left: 6
+    height: 20
 
   // Reserva de Ceniza del Brujo (opcode 120, server/scripts/clases/brujo.lua): hilo gris bajo el maná
-  Panel
+  UIWidget
     id: ceniza
     anchors.left: mana.left
     anchors.right: mana.right
     anchors.top: mana.bottom
     margin-top: 2
-    height: 5
-    background-color: #13110e
+    height: 4
+    background-color: $otmmo-bg
     border-width: 1
-    border-color: #3a3428
+    border-color: $otmmo-border
     visible: false
 
-    Panel
+    UIWidget
       id: fill
       anchors.top: parent.top
       anchors.bottom: parent.bottom
       anchors.left: parent.left
       margin: 1
       width: 0
-      background-color: #a8a29a
+      background-color: $otmmo-text-2
       phantom: true

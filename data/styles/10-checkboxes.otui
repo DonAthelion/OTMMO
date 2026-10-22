@@ -1,67 +1,46 @@
+// GameCheckbox y radio (guía A.5, paso 2.4). casilla.png / radio.png (generar-piel.py), 12x12, 6 estados:
+// 0 sin marcar · 12 sin marcar + hover · 24 marcada (acento) · 36 marcada + hover · 48 desactivada · 60 marcada desactivada.
+// Texto a 8 px de la casilla (escala de 4). El orden importa: gana el último estado que aplica.
 CheckBox < UICheckBox
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text
   size: 12 12
   text-align: left
-  text-offset: 18 -1
+  text-offset: 20 -1
   image-rect: 0 0 12 12
-  image-source: /images/ui/checkbox
+  image-source: /images/ui/casilla
+  image-clip: 0 0 12 12
   change-cursor-image: true
   cursor: pointer
 
   $hover !disabled:
-
-  $!checked:
-    image-clip: 0 0 12 12
-
-  $checked:
     image-clip: 0 12 12 12
 
-  $disabled:
-    change-cursor-image: false
-
-CheckBoxCircle < UICheckBox
-  size: 12 12
-  text-align: left
-  text-offset: 18 -1
-  image-rect: 0 0 12 12
-  image-source: /images/ui/checkboxcircle
-  change-cursor-image: true
-  cursor: pointer
-
-  $hover !disabled:
-    color: #ffffff
-
-  $!checked:
-    image-clip: 0 0 12 12
-
   $checked:
-    image-clip: 0 12 12 12
+    image-clip: 0 24 12 12
+
+  $hover checked !disabled:
+    image-clip: 0 36 12 12
 
   $disabled:
+    image-clip: 0 48 12 12
+    color: $otmmo-text-disabled
     change-cursor-image: false
-    
-ThickCheckBox < UICheckBox
+
+  $disabled checked:
+    image-clip: 0 60 12 12
+
+CheckBoxCircle < CheckBox
+  image-source: /images/ui/radio
+
+RadioButton < CheckBoxCircle
+
+ThickCheckBox < CheckBox
   size: 18 18
-  text-align: left
-  text-offset: 18 0
-  color: #dfdfdf
-  image-color: #dfdfdfff
   image-rect: 0 0 12 12
   image-offset: 3 3
-  image-source: /images/ui/checkbox-unchecked
-
-  $hover !disabled:
-    color: #ffffff
-
-  $checked:
-    image-source: /images/ui/checkbox-checked
-
-  $hover checked:
-    image-source: /images/ui/checkbox-checked
-
-  $disabled:
-    image-color: #dfdfdf88
-    color: #dfdfdf88
-    opacity: 0.8
+  text-offset: 22 0
 
 ColorBox < UICheckBox
   size: 13 13
@@ -104,23 +83,10 @@ ButtonBox < UICheckBox
 ButtonBoxRounded < ButtonBox
   image-source: /images/ui/button_rounded
 
-QtCheckBox < UICheckBox
+QtCheckBox < CheckBox
   size: 14 14
-  text-align: left
-  text-offset: 18 1
-  color: #dfdfdfff
-  image-color: #dfdfdfff
-  image-rect: 0 0 14 14
-  image-source: /images/ui/newcheckbox
-
-  $!checked:
-    image-clip: 0 0 14 14
-
-  $checked !disabled:
-    image-clip: 0 13 14 14
-
-  $checked disabled:
-    image-clip: 0 26 14 14
+  image-rect: 1 1 12 12
+  text-offset: 20 0
 
 fakeCheckBox < UICheckBox
   font: cipsoftFont

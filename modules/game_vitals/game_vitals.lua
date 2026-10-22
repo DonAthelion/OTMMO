@@ -21,8 +21,8 @@ local function refresh()
     end
     setBar(ui.health, player:getHealth(), player:getMaxHealth())
     setBar(ui.mana, player:getMana(), player:getMaxMana())
-    ui.crest.className:setText(CLASES[player:getVocation()] or 'Aventurero')
-    ui.crest.level:setText('Nv ' .. player:getLevel())
+    ui.nivel:setText('Nv ' .. player:getLevel())
+    ui.nivel:setTooltip(CLASES[player:getVocation()] or 'Aventurero')
 end
 
 -- Experiencia (curva de Tibia; tope de nivel 100: server/canary/data/events/scripts/player.lua).
@@ -51,38 +51,23 @@ local function refreshExp()
     if nivel >= NIVEL_MAX then
         bar.fill:setWidth(bar:getWidth() - 2)
         bar.text:setText('Nivel máximo')
+        bar:setTooltip(string.format('Experiencia total: %s', miles(exp)))
         return
     end
     local desde, hasta = expNivel(nivel), expNivel(nivel + 1)
     local frac = math.max(0, math.min(1, (exp - desde) / math.max(1, hasta - desde)))
-    bar.fill:setWidth(math.max(1, math.floor((bar:getWidth() - 2) * frac)))
-    bar.text:setText(string.format('Nivel %d  \183  %s / %s  (%d %%)  \183  faltan %s', nivel, miles(exp - desde),
-        miles(hasta - desde), math.floor(frac * 100), miles(hasta - exp)))
-    bar:setTooltip(string.format('Experiencia total: %s\nNivel %d en %s', miles(exp), nivel + 1, miles(hasta)))
+    bar.fill:setWidth(math.max(0, math.floor((bar:getWidth() - 2) * frac)))
+    bar.text:setText(string.format('%s / %s (%d %%)', miles(exp - desde), miles(hasta - desde), math.floor(frac * 100)))
+    bar:setTooltip(string.format('Faltan %s para el nivel %d\nExperiencia total: %s', miles(hasta - exp), nivel + 1, miles(exp)))
 end
 
--- Objetivo: se muestra mientras se ataca a algo.
-local function refreshTarget()
-    local ui = vitalsController.ui and vitalsController.ui.target
-    if not ui then
-        return
-    end
-    local creature = g_game.getAttackingCreature()
-    if not creature then
-        ui:hide()
-        return
-    end
-    local pct = math.max(0, math.min(100, creature:getHealthPercent()))
-    ui.name:setText(creature:getName())
-    ui.percent:setText(pct .. '%')
-    ui.fill:setWidth(math.floor((ui:getWidth() - 2) * pct / 100))
-    ui:show()
-end
-
-local function onTargetHealth(creature)
-    if creature == g_game.getAttackingCreature() then
-        refreshTarget()
-    end
+-- Colores y cifra de las tres barras (GameProgressBar, data/styles/50-otmmo.otui): tokens de OtmmoTheme.
+local function pintarBarras(ui)
+    ui.health.fill:setBackgroundColor(OtmmoTheme.color.hp)
+    ui.mana.fill:setBackgroundColor(OtmmoTheme.color.mana)
+    ui.exp.fill:setBackgroundColor(OtmmoTheme.color.xp)
+    -- la de experiencia es fina: cifra de 11 (el mínimo de la guía) con el mismo contorno bg
+    pcall(function() ui.exp.text:setTTFFont(OtmmoTheme.font.num, OtmmoTheme.size.xs, 1, OtmmoTheme.color.bg) end)
 end
 
 -- Barra de lanzamiento sobre la cabeza: el servidor (server/scripts/lanzamiento.lua) avisa por el opcode 101
@@ -94,7 +79,7 @@ local NOMBRES = { Regeneracion = 'Regeneración' } -- el servidor envía los nombr
 -- Estilo WoW con la paleta del juego: nombre a la izquierda y tiempo a la derecha DENTRO de la barra, que crece con
 -- el nombre (con 100 px fijos «Piedra de Hogar» salía cortado). Dorado al cargar, destello al terminar, rojo si se corta.
 local ANCHO_MIN, ALTO = 112, 16
-local ORO, ORO_CLARO, ROJO = '#b8924f', '#e6c98a', '#a5463b'
+local ORO, ORO_CLARO, ROJO = OtmmoTheme.color.accent, OtmmoTheme.color.text, OtmmoTheme.color.hp -- tokens
 local cargas = {} -- [idCriatura] = { barra, inicio, ms, ancho, evento }
 
 local function texto(padre, id, alinear)
@@ -104,7 +89,7 @@ local function texto(padre, id, alinear)
     l:addAnchor(AnchorBottom, 'parent', AnchorBottom)
     l:setTextAlign(alinear)
     l:setFont('verdana-11px-rounded')
-    l:setColor('#f4eee0')
+    l:setColor(OtmmoTheme.color.text)
     l:setPhantom(true)
     return l
 end
@@ -112,9 +97,9 @@ end
 local function crearBarra(nombreTexto)
     local barra = g_ui.createWidget('UIWidget', modules.game_interface.getMapPanel())
     barra:setPhantom(true)
-    barra:setBackgroundColor('#0e0d0bd9')
+    barra:setBackgroundColor(OtmmoTheme.color.bg .. 'D9')
     barra:setBorderWidth(1)
-    barra:setBorderColor('#5a5040')
+    barra:setBorderColor(OtmmoTheme.color.border)
     local fill = g_ui.createWidget('UIWidget', barra)
     fill:addAnchor(AnchorTop, 'parent', AnchorTop)
     fill:addAnchor(AnchorBottom, 'parent', AnchorBottom)
@@ -260,10 +245,13 @@ end
 function vitalsController:onGameStart()
     local ui = self.ui
     ui:breakAnchors()
+    -- mismo ancho que la barra de acción, pegado encima (A.6b)
     ui:addAnchor(AnchorBottom, 'gameBottomActionPanel', AnchorTop)
-    ui:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
-    ui:setMarginBottom(4)
+    ui:addAnchor(AnchorLeft, 'gameBottomActionPanel', AnchorLeft)
+    ui:addAnchor(AnchorRight, 'gameBottomActionPanel', AnchorRight)
+    ui:setMarginBottom(8)
     ui:raise()
+    pintarBarras(ui)
 
     self:registerEvents(LocalPlayer, {
         onHealthChange = refresh,
@@ -272,10 +260,8 @@ function vitalsController:onGameStart()
         onVocationChange = refresh,
         onExperienceChange = refreshExp
     }):execute()
-    self:registerEvents(g_game, { onAttackingCreatureChange = refreshTarget }):execute()
-    self:registerEvents(Creature, { onHealthPercentChange = onTargetHealth }):execute()
-    refreshTarget()
     -- El ancho de las barras se conoce tras el primer acomodo de la interfaz.
+    ui.onGeometryChange = function() refresh() refreshExp() end
     scheduleEvent(function() refresh() refreshExp() end, 100)
 
     -- La vida y el maná ya están aquí: se oculta la copia del panel derecho.

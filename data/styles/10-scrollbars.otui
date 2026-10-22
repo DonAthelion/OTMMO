@@ -1,189 +1,117 @@
+// GameScrollbar (paso 2.4): fino, sin flechas (A.6b). scroll.png / scroll_h.png (generar-piel.py): deslizador de
+// 4 px (normal border-hover · hover text-2 · arrastrando text) sobre un carril de 4 px bg. El widget conserva su ancho
+// (12, 10 u 8 px: las ventanas heredadas cuentan con él) pero solo se ve la línea central. Los botones de flecha siguen
+// existiendo (uiscrollbar.lua los usa) con alto/ancho 0: la rueda y el arrastre hacen el trabajo.
 ScrollBarSlider < UIButton
   id: sliderButton
   anchors.centerIn: parent
-  image-source: /images/ui/scrollbar
-  image-border: 6
+  image-source: /images/ui/scroll
+  image-clip: 0 0 12 16
+  image-border-top: 4
+  image-border-bottom: 4
   opacity: 1
-  
+
+  $hover:
+    image-clip: 0 16 12 16
+
+  $pressed:
+    image-clip: 0 32 12 16
+
   $disabled:
     opacity: 0
 
 ScrollBarValueLabel < Label
   id: valueLabel
   anchors.fill: parent
-  color: white
+  color: $otmmo-text
   text-align: center
 
 VerticalScrollBarSlider < ScrollBarSlider
-  size: 12 12
-  minimum: 12
-  image-clip: 0 24 12 14
+  size: 12 24
+
+ScrollBarArrowV < UIButton
+  size: 12 0
+  visible: false
+
+ScrollBarArrowH < UIButton
+  size: 0 12
+  visible: false
 
 VerticalScrollBar < UIScrollBar
   orientation: vertical
   width: 12
   height: 39
-  image-source: /images/ui/scrollbar
-  image-clip: 24 0 12 74
-  image-border: 1
+  image-source: /images/ui/scroll
+  image-clip: 12 0 12 16
+  image-border-top: 4
+  image-border-bottom: 4
   pixels-scroll: true
 
-  UIButton
+  ScrollBarArrowV
     id: decrementButton
     anchors.top: parent.top
     anchors.left: parent.left
-    image-source: /images/ui/scrollbar
-    size: 12 12
-    image-clip: 0 0 12 12
-    $pressed:
-      image-clip: 12 0 12 12
 
-  UIButton
+  ScrollBarArrowV
     id: incrementButton
     anchors.bottom: parent.bottom
     anchors.right: parent.right
-    size: 12 12
-    image-source: /images/ui/scrollbar
-    image-clip: 0 12 12 12
-    $pressed:
-      image-clip: 12 12 12 12
 
   VerticalScrollBarSlider
 
   ScrollBarValueLabel
 
 HorizontalScrollBarSlider < ScrollBarSlider
-  size: 12 12
-  minimum: 12
-  image-clip: 12 26 12 12
-  image-border-top: 3
-  image-border-bottom: 3
-  image-border-left: 5
-  image-border-right: 6
+  size: 24 12
+  image-source: /images/ui/scroll_h
+  image-clip: 0 0 16 12
+  image-border-top: 0
+  image-border-bottom: 0
+  image-border-left: 4
+  image-border-right: 4
 
-HorizontalScrollBarSlider < ScrollBarSlider
-  size: 12 12
-  minimum: 12
-  image-clip: 12 26 12 12
-  image-border-top: 3
-  image-border-bottom: 3
-  image-border-left: 5
-  image-border-right: 6
+  $hover:
+    image-clip: 16 0 16 12
+
+  $pressed:
+    image-clip: 32 0 16 12
 
 HorizontalScrollBar < UIScrollBar
   orientation: horizontal
   height: 12
   width: 39
-  image-source: /images/ui/scrollbar
-  image-clip: 0 38 24 12
-  image-border: 1
+  image-source: /images/ui/scroll_h
+  image-clip: 0 12 16 12
+  image-border-left: 4
+  image-border-right: 4
 
-  $disabled:
-    color: #bbbbbb88
-
-  UIButton
+  ScrollBarArrowH
     id: decrementButton
     anchors.top: parent.top
     anchors.left: parent.left
-    size: 12 12
-    image-source: /images/ui/scrollbar
-    image-clip: 0 50 12 12
-    $pressed:
-      image-clip: 0 62 12 12
 
-  UIButton
+  ScrollBarArrowH
     id: incrementButton
     anchors.bottom: parent.bottom
     anchors.right: parent.right
-    size: 12 12
-    image-source: /images/ui/scrollbar
-    image-clip: 12 50 12 12
-    $pressed:
-      image-clip: 12 62 12 12
 
   HorizontalScrollBarSlider
 
   ScrollBarValueLabel
 
-VerticalScrollBarQtSlider < UIButton
-  id: sliderButton
-  anchors.centerIn: parent
-  size: 12 44
-  image-source: /images/ui/scrollbar_new_vertical
-  image-clip: 22 0 12 44
-  image-border-top: 7
-  image-border-bottom: 7
+VerticalScrollBarQtSlider < VerticalScrollBarSlider
+  size: 10 24
 
-VerticalQtScrollBar < UIScrollBar
-  orientation: vertical
+VerticalQtScrollBar < VerticalScrollBar
   size: 10 78
-  image-source: /images/ui/scrollbar_new_vertical
-  image-clip: 0 0 10 78
-  image-border: 2
-  pixels-scroll: true
   parent-scroll: true
 
-  UIButton
-    id: decrementButton
-    anchors.horizontalCenter: parent.horizontalCenter
-    anchors.top: parent.top
-    image-source: /images/ui/scrollbar_new_vertical
-    image-clip: 10 0 12 12
-    size: 12 12
-    $pressed:
-      image-clip: 10 12 12 12
+HorizontalScrollBarQtSlider < HorizontalScrollBarSlider
+  size: 24 10
 
-  UIButton
-    id: incrementButton
-    anchors.horizontalCenter: parent.horizontalCenter
-    anchors.bottom: parent.bottom
-    size: 12 12
-    image-source: /images/ui/scrollbar_new_vertical
-    image-clip: 10 24 12 12
-    $pressed:
-      image-clip: 10 36 12 12
-
-  VerticalScrollBarQtSlider
-
-HorizontalScrollBarQtSlider < UIButton
-  id: sliderButton
-  anchors.centerIn: parent
-  size: 44 12
-  image-source: /images/ui/scrollbar_new_horizontal
-  image-clip: 34 22 44 12
-  image-border-left: 7
-  image-border-right: 7
-
-HorizontalQtScrollBar < UIScrollBar
-  orientation: horizontal
+HorizontalQtScrollBar < HorizontalScrollBar
   size: 78 10
-  image-source: /images/ui/scrollbar_new_horizontal
-  image-clip: 0 0 78 10
-  image-border: 2
-  pixels-scroll: true
   parent-scroll: true
-
-  UIButton
-    id: decrementButton
-    anchors.verticalCenter: parent.verticalCenter
-    anchors.left: parent.left
-    image-source: /images/ui/scrollbar_new_horizontal
-    image-clip: 42 10 12 12
-    size: 12 12
-    $pressed:
-      image-clip: 30 10 12 12
-
-  UIButton
-    id: incrementButton
-    anchors.verticalCenter: parent.verticalCenter
-    anchors.right: parent.right
-    size: 12 12
-    image-source: /images/ui/scrollbar_new_horizontal
-    image-clip: 66 10 12 12
-    $pressed:
-      image-clip: 54 10 12 12
-
-  HorizontalScrollBarQtSlider
 
 SmallButton < UIButton
   size: 106 20

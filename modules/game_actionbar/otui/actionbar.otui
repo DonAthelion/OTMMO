@@ -1,4 +1,5 @@
-// OT-MMO: boton de 44 px con el estilo de la maqueta (hierro, borde fino, tecla arriba a la izquierda).
+// OT-MMO: casilla de 44 px (fase 3, concepto A.6b): pizarra con borde fino, tecla arriba a la izquierda en Geist Mono,
+// recarga que barre con la cifra encima. Imágenes de scripts/generar-hud.py. Los íconos son los originales del juego.
 ActionButton < UIButton
   font: cipsoftFont
   size: 44 44
@@ -40,7 +41,9 @@ ActionButton < UIButton
       text-wrap: true
       text-align: center
       margin: 1
-      font: small-9px
+      ttf-font: $otmmo-font
+      ttf-font-size: $otmmo-size-xs
+      color: $otmmo-text
       phantom: true
       Panel
         id: gray
@@ -52,14 +55,16 @@ ActionButton < UIButton
     id: hotkeyLabel
     anchors.top: parent.top
     anchors.left: parent.left
-    margin-left: 3
-    text-offset: 0 1
-    color: #b7b2a9
-    text-allign: left
+    margin-left: 4
+    margin-top: 2
+    color: $otmmo-text-2
+    text-align: left
     text-auto-resize: true
     text-wrap: false
     phantom: true
-    font: verdana-8px-rounded
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-xs
+    ttf-stroke: 1 #10161C
 
   Label
     id: parameterText
@@ -67,23 +72,29 @@ ActionButton < UIButton
     anchors.right: parent.right
     anchors.bottom: parent.bottom
     margin-bottom: 1
-    margin-left: 2
+    margin-left: 4
     margin-right: 2
-    font: small-9px
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-xs
+    ttf-stroke: 1 #10161C
+    color: $otmmo-text
     phantom: true
     text-align: left
 
   UIProgressRect
     id: cooldown
-    background: #09090bc2
+    background: #10161CC4
     percent: 100
     focusable: false
     phantom: true
     anchors.fill: parent
     margin: 1
     font: verdana-11px-rounded
-    color: #f4efe6
-    border-color: #c7a86b
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-md
+    ttf-stroke: 1 #10161C
+    color: $otmmo-text
+    border-color: $otmmo-accent
   
   Panel
     id: activeSpell
@@ -194,9 +205,8 @@ Panel
   id: actionBar
   focusable: false
   image-source: /images/game/actionbar/otmmo-bar
-  image-border: 16
-  //margin-top: 2
-  padding-top: 3
+  image-border: 5
+  padding-top: 1
   padding-bottom: 1
 
   $on:

@@ -1,19 +1,23 @@
 -- OT-MMO: HUD de la esquina derecha.
--- · Minimapa redondo (UIMinimap:setCircular, cambio en C++) con un aro dorado fino; solo eso queda fijo arriba.
+-- · Minimapa redondo (UIMinimap:setCircular, cambio en C++) en un contenedor pizarra con N/S/E/O y dos columnas de
+--   botones (fase 3, concepto A.6b): zoom, centrar y mapa a la izquierda; buscar grupo, logros, misiones y opciones a
+--   la derecha.
 -- · Ventana de Personaje (I): reutiliza el panel de equipo de game_inventory (se reubica dentro), con nivel,
 --   clase, vida, maná y capacidad. La C ya es la diagonal sureste al caminar con WASD, por eso es la I.
 -- · Bolsa unificada (B): una cuadrícula con todas las casillas de la mochila de la espalda y de las bolsas
 --   que lleva dentro. Es solo presentación sobre los contenedores abiertos del protocolo de Tibia (cada
 --   casilla tiene su posición real, así arrastrar, usar y equipar van al servidor como siempre); las
 --   ventanas normales de esas mochilas se ocultan.
--- · Micromenú abajo a la derecha con una fila de botones-icono.
+-- · Micromenú: grupo aparte a la derecha de la barra de acción, 6 botones con íconos de línea propios y contadores;
+--   lo que no cabe va en el menú «Más» o en la columna derecha del minimapa (y todo sigue con su tecla).
 hudController = Controller:new()
 
 local CLASES = { [1] = 'Guardián', [2] = 'Cazador', [3] = 'Hechicero', [4] = 'Druida', [6] = 'Brujo' } -- vocación del cliente
 local ORO = { [3031] = 1, [3035] = 100, [3043] = 10000 }
 local MAX_BOLSAS = 6
 
-local personaje, bolsas, micromenu, aro = nil, nil, nil, nil
+local personaje, bolsas, micromenu, marcoMapa = nil, nil, nil, nil
+local contadoresEvento = nil
 local nuestros = {} -- [containerId] = Container: contenedores que muestra la bolsa unificada
 local pendientes = {} -- ids de objeto (bolsas) que pedimos abrir y aún no llegan
 local abiertasPorBolsa = {} -- [x:y:z de la casilla] = true: sub-bolsas ya pedidas
@@ -28,24 +32,84 @@ local function aviso(texto)
     modules.game_textmessage.displayStatusMessage(texto)
 end
 
--- Íconos = objetos reales de Tibia (pedido del usuario: «que parezcan más Tibia»), enmarcados en oro.
+local ICONOS = '/images/game/hud/iconos/'
+
+local function contrato()
+    aviso('Los contratos se aceptan en el tablón del Campamento; el seguimiento sale arriba al centro.')
+end
+
+-- Fila del micromenú (A.6b: unos 6). id, texto del tooltip (con su tecla), ícono, acción.
 local BOTONES = {
-    { 'personaje', 'Personaje (I)', 3357, function() togglePersonaje() end },          -- plate armor
-    { 'bolsas', 'Bolsas (B)', 2854, function() toggleBolsas() end },                  -- backpack
-    { 'hechizos', 'Hechizos (P)', 3059, function() modules.game_libro.toggle() end }, -- spellbook
-    { 'talentos', 'Talentos (N)', 12549, function() modules.game_talentos.toggle() end }, -- rama con hojas
-    { 'logros', 'Logros (Y)', 9206, function() modules.game_logros.toggle() end },     -- champion's cup
-    { 'misiones', 'Misiones (L)', 2837, function() modules.game_misiones.toggleDiario() end }, -- libro pardo con marcador
-    { 'enemigos', 'Enemigos (Ctrl+B)', 3114, function() modules.game_battle.toggle() end }, -- skull
-    { 'grupo', 'Grupo', 3011, function() toggleGrupo() end },                         -- crown
-    { 'buscador', 'Buscar grupo (O)', 3076, function() modules.game_buscador.toggle() end }, -- crystal ball
-    { 'amigos', 'Amigos (Ctrl+P)', 6538, function() modules.game_viplist.toggle() end }, -- valentine's card
-    { 'oficios', 'Oficios', 3460, function() g_game.talk('!oficios') end },           -- hammer
-    { 'contratos', 'Contratos', 639, function() aviso('Los contratos se aceptan en el tablón del Campamento; el seguimiento sale arriba al centro.') end }, -- scroll
-    { 'mapa', 'Mapa (M)', 5090, function() modules.game_mapa.toggle() end },            -- treasure map
-    { 'opciones', 'Opciones', 8775, function() modules.client_options.toggle() end }, -- gear wheel
-    { 'salir', 'Salir', 1949, function() modules.game_interface.tryLogout(true) end }, -- magic forcefield (portal)
+    { 'personaje', 'Personaje (I)', 'personaje', function() togglePersonaje() end },
+    { 'bolsas', 'Bolsas (B)', 'bolsas', function() toggleBolsas() end },
+    { 'hechizos', 'Hechizos (P)', 'hechizos', function() modules.game_libro.toggle() end },
+    { 'talentos', 'Talentos (N)', 'talentos', function() modules.game_talentos.toggle() end },
+    { 'enemigos', 'Enemigos (Ctrl+B)', 'enemigos', function() modules.game_battle.toggle() end },
+    { 'mas', 'Más', 'mas', function(boton) abrirMas(boton) end },
 }
+
+-- Columnas del minimapa: izquierda = el mapa; derecha = accesos.
+local BOTONES_MAPA_IZQ = {
+    { 'zoomMas', 'Acercar', 'zoom-mas', function() modules.game_minimap.zoomIn() end },
+    { 'zoomMenos', 'Alejar', 'zoom-menos', function() modules.game_minimap.zoomOut() end },
+    { 'centrar', 'Centrar en mí', 'centrar', function() modules.game_minimap.resetMap() end },
+    { 'mapa', 'Mapa (M)', 'mapa', function() modules.game_mapa.toggle() end },
+}
+local BOTONES_MAPA_DER = {
+    { 'buscador', 'Buscar grupo (O)', 'grupo', function() modules.game_buscador.toggle() end },
+    { 'logros', 'Logros (Y)', 'logros', function() modules.game_logros.toggle() end },
+    { 'misiones', 'Misiones (L)', 'misiones', function() modules.game_misiones.toggleDiario() end },
+    { 'opciones', 'Opciones', 'ajustes', function() modules.client_options.toggle() end },
+}
+
+-- Bloquear la barra de acción (antes, un candado de Tibia pegado a la barra; ahora en «Más»).
+local function barraBloqueada()
+    return modules.client_options and modules.client_options.getOption('actionBarBottomLocked')
+end
+
+local function alternarBloqueo()
+    local candado = modules.game_interface.getBottomLockPanel and modules.game_interface.getBottomLockPanel()
+    if candado and modules.game_actionbar then
+        modules.game_actionbar.changeLockStatus(candado, 'Bottom')
+    end
+end
+
+-- Menú «Más»: lo que salió de la fila. Se abre encima del botón.
+function abrirMas(boton)
+    local menu = g_ui.createWidget('PopupMenu')
+    menu:setGameMenu(true)
+    menu:addOption('Amigos', function() modules.game_viplist.toggle() scheduleEvent(refrescarEstados, 100) end, 'Ctrl+P')
+    menu:addOption('Grupo', function() toggleGrupo() end)
+    menu:addOption('Oficios', function() g_game.talk('!oficios') end)
+    menu:addOption('Contratos', contrato)
+    menu:addSeparator()
+    menu:addOption(barraBloqueada() and 'Desbloquear la barra' or 'Bloquear la barra', alternarBloqueo)
+    menu:addOption('Opciones', function() modules.client_options.toggle() end)
+    menu:addSeparator()
+    menu:addOption('Salir', function() modules.game_interface.tryLogout(true) end)
+    local x = boton and boton:getX() or 0
+    menu:display({ x = x, y = boton and boton:getY() or 0 })
+    addEvent(function() -- el alto se conoce tras el primer acomodo
+        if not menu:isDestroyed() and boton then
+            menu:setPosition({ x = math.min(x, rootWidget:getWidth() - menu:getWidth() - 8),
+                               y = boton:getY() - menu:getHeight() - 6 })
+        end
+    end)
+end
+
+-- Contadores pequeños: misiones listas para entregar y puntos de talento sin gastar.
+local function contador(boton, n)
+    if not boton or not boton.contador then return end
+    boton.contador:setVisible(n ~= nil and n > 0)
+    boton.contador:setText(n and n > 9 and '9+' or tostring(n or ''))
+end
+
+local function refrescarContadores()
+    local m = modules.game_misiones
+    contador(botones.misiones, m and m.getListas and m.getListas() or nil)
+    local t = modules.game_talentos
+    contador(botones.talentos, t and t.getLibres and t.getLibres() or nil)
+end
 
 local function ventanaEnemigos()
     return rootWidget:recursiveGetChildById('battleWindow')
@@ -309,46 +373,49 @@ end
 
 -- Minimapa redondo ------------------------------------------------------------------------------
 
+local function crearBoton(estilo, padre, b)
+    local w = g_ui.createWidget(estilo, padre)
+    w:setId('hud_' .. b[1])
+    w:setIcon(ICONOS .. b[3])
+    w:setTooltip(b[2])
+    w.onClick = function(self)
+        b[4](self)
+        scheduleEvent(refrescarEstados, 100)
+    end
+    botones[b[1]] = w
+    return w
+end
+
+-- El minimapa (game_minimap) sale de su panel de Tibia y entra en el marco pizarra. game_minimap sigue usando
+-- mapController.ui.minimapBorder: se deja como campo Lua para que lo encuentre aunque ya no sea hijo de ese panel
+-- (DESPUÉS de setParent: al sacar un hijo, OTClient borra el campo con su id en el padre viejo).
 local function montarMinimapa()
     local mc = modules.game_minimap and modules.game_minimap.mapController
     local ui = mc and mc.ui
-    if not ui then return end
-    ui.panelHeight = 176
-    ui:setHeight(176)
-    local borde = ui.minimapBorder
-    borde:setImageSource('')
-    borde:breakAnchors()
-    borde:addAnchor(AnchorTop, 'parent', AnchorTop)
-    borde:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
-    borde:setMarginTop(6)
-    borde:setSize({ width = 164, height = 164 })
-    borde.minimap:setMargin(5)
-    borde.minimap:setCircular(true)
-    if not aro then
-        aro = g_ui.createWidget('UIWidget', borde)
-        aro:fill('parent')
-        aro:setImageSource('/images/game/hud/aro-minimapa')
-        aro:setPhantom(true)
+    if not ui or not marcoMapa then return end
+    local borde = ui.minimapBorder or (marcoMapa and marcoMapa.minimapBorder)
+    if not borde then return end
+    if borde:getParent() ~= marcoMapa then
+        borde:setParent(marcoMapa)
+        ui.minimapBorder = borde
+        borde:breakAnchors()
+        borde:addAnchor(AnchorHorizontalCenter, 'hueco', AnchorHorizontalCenter)
+        borde:addAnchor(AnchorVerticalCenter, 'hueco', AnchorVerticalCenter)
+        borde:setImageSource('')
+        borde:setMargin(0)
+        borde:setSize({ width = 176, height = 176 })
+        borde.minimap:setMargin(12)
+        borde.minimap:setCircular(true)
+        marcoMapa.rosa:raise()
     end
-    -- lo de Tibia alrededor (capas, rosa de los vientos) se queda oculto; zoom y pisos con la rueda/botones
-    for _, id in ipairs({ 'layersPanel', 'rosePanel', 'fullMap' }) do
-        if ui[id] then ui[id]:hide() end
-    end
-    for _, id in ipairs({ 'zoomIn', 'zoomOut' }) do
-        local b = ui[id]
-        if b then
-            b:breakAnchors()
-            b:addAnchor(AnchorBottom, 'minimapBorder', AnchorBottom)
-            if id == 'zoomIn' then
-                b:addAnchor(AnchorRight, 'minimapBorder', AnchorRight)
-                b:setMarginRight(6)
-            else
-                b:addAnchor(AnchorLeft, 'minimapBorder', AnchorLeft)
-                b:setMarginLeft(6)
-            end
-            b:setMarginBottom(2)
-            b:setOpacity(0.6)
-        end
+    -- el panel de Tibia queda vacío: sin alto, para que no robe clics en la esquina
+    ui:setHeight(0)
+    ui.panelHeight = 0
+    ui:hide()
+    -- las mini ventanas de Tibia (Enemigos, Amigos...) empiezan debajo del marco, no detrás
+    local panel = modules.game_interface.getMainRightPanel()
+    if panel then
+        panel:setMarginTop(marcoMapa:getMarginTop() + marcoMapa:getHeight() + 8)
     end
 end
 
@@ -410,6 +477,22 @@ local function montar()
         end
     end
     ocultarFlechas(raiz)
+    -- el candado de Tibia pegado a la barra sobra: «Bloquear la barra» está en el menú «Más»
+    local candado = raiz:recursiveGetChildById('lockPanel')
+    if candado then
+        candado:setWidth(0)
+        candado:hide()
+    end
+    -- Seguimiento de misiones: arriba a la derecha, a la izquierda del marco del minimapa (antes iba pegado al panel
+    -- derecho de Tibia, que ahora queda debajo del marco)
+    local seg = raiz:recursiveGetChildById('seguimientoMisiones')
+    if seg and marcoMapa then
+        seg:breakAnchors()
+        seg:addAnchor(AnchorTop, 'marcoMinimapa', AnchorTop)
+        seg:addAnchor(AnchorRight, 'marcoMinimapa', AnchorLeft)
+        seg:setMarginTop(0)
+        seg:setMarginRight(12)
+    end
     -- Enemigos y Amigos ya no están fijas en el panel derecho: solo se abren desde el micromenú
     local guardado = g_settings.getNode('game_hud') or {}
     local bw = ventanaEnemigos()
@@ -440,7 +523,8 @@ function hudController:onTerminate()
                             onAddItem = onCambio, onRemoveItem = onCambio })
     Keybind.delete('Ventanas', 'Personaje')
     Keybind.delete('Ventanas', 'Bolsas')
-    for _, w in ipairs({ personaje, bolsas, micromenu }) do
+    removeEvent(contadoresEvento)
+    for _, w in ipairs({ personaje, bolsas, micromenu, marcoMapa }) do
         if w then w:destroy() end
     end
 end
@@ -457,28 +541,33 @@ function hudController:onGameStart()
         soloTitulo(personaje)
         soloTitulo(bolsas)
         micromenu = g_ui.createWidget('Micromenu', raiz)
-        micromenu:addAnchor(AnchorBottom, 'parent', AnchorBottom)
-        micromenu:addAnchor(AnchorRight, 'parent', AnchorRight)
-        micromenu:setMarginBottom(8)
-        micromenu:setMarginRight(10)
-        for i, b in ipairs(BOTONES) do
-            local w = g_ui.createWidget('BotonMicro', micromenu)
-            w:setId('micro_' .. b[1])
-            w.icono:setItemId(b[3])
-            w:setTooltip(b[2])
-            w.onClick = function()
-                b[4]()
-                scheduleEvent(refrescarEstados, 100)
-            end
-            botones[b[1]] = w
+        -- grupo aparte a la derecha de la barra de acción, centrado con ella (A.6b)
+        micromenu:addAnchor(AnchorLeft, 'gameBottomActionPanel', AnchorRight)
+        micromenu:addAnchor(AnchorVerticalCenter, 'gameBottomActionPanel', AnchorVerticalCenter)
+        micromenu:setMarginLeft(12)
+        for _, b in ipairs(BOTONES) do
+            crearBoton('BotonMicro', micromenu, b)
+        end
+        marcoMapa = g_ui.createWidget('MarcoMinimapa', raiz)
+        marcoMapa:addAnchor(AnchorTop, 'parent', AnchorTop)
+        marcoMapa:addAnchor(AnchorRight, 'parent', AnchorRight)
+        marcoMapa:setMarginTop(12)
+        marcoMapa:setMarginRight(12)
+        for _, b in ipairs(BOTONES_MAPA_IZQ) do
+            crearBoton('BotonMapa', marcoMapa.columnaIzq, b)
+        end
+        for _, b in ipairs(BOTONES_MAPA_DER) do
+            crearBoton('BotonMapa', marcoMapa.columnaDer, b)
         end
     end
+    removeEvent(contadoresEvento)
+    contadoresEvento = cycleEvent(refrescarContadores, 1000)
     -- colocar las ventanas: personaje a la derecha bajo el minimapa, bolsas sobre el micromenú
     personaje:breakAnchors()
     personaje:addAnchor(AnchorTop, 'parent', AnchorTop)
     personaje:addAnchor(AnchorRight, 'parent', AnchorRight)
-    personaje:setMarginTop(214)
-    personaje:setMarginRight(184)
+    personaje:setMarginTop(216)
+    personaje:setMarginRight(184) -- a la izquierda del panel derecho (Enemigos, Amigos), bajo el marco del minimapa
     -- (no se vacía «todos»: la mochila puede abrirse antes de onGameStart)
     scheduleEvent(montar, 300)
     scheduleEvent(montar, 1500) -- algunos módulos rehacen su panel al arrancar
@@ -488,6 +577,7 @@ function hudController:onGameStart()
 end
 
 function hudController:onGameEnd()
+    removeEvent(contadoresEvento)
     if modules.client_topmenu then modules.client_topmenu.show() end
     nuestros, pendientes, abiertasPorBolsa, todos = {}, {}, {}, {}
     if personaje then personaje:hide() end

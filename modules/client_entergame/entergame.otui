@@ -1,7 +1,12 @@
+// OT-MMO (22-oct): ventana de entrada con los componentes base (guía A.5). Columna única con layout vertical:
+// los campos de servidor/versión/puerto siguen existiendo (entergame.lua los usa por id) pero ocultos, y el
+// layout salta los ocultos. Todos los hijos deben ser hijos directos (entergame.lua usa getChildById).
 EnterGameWindow < MainWindow
-  !text: tr('Enter Game')
-  size: 236 316
-
+  !text: tr('Iniciar sesión')
+  width: 352
+  layout:
+    type: verticalBox
+    fit-children: true
 
 EnterGameButton < Button
   width: 64
@@ -26,224 +31,154 @@ EnterGameWindow
   &authenticatorHeight: 44
   &stayLoggedBoxEnabled: false
   &stayLoggedBoxHeight: 24
-  size: 280 237
   @onEnter: EnterGame.doLogin()
 
-  Label
+  FieldLabel
     id: emailLabel
-    !text: tr('Acc Name:') 
-    anchors.left: parent.left
-    anchors.top: parent.top
+    !text: tr('Email')
 
-    opacity: 0.8
-
-      
-  Label
-    id: passwordLabel
-    !text: tr('Password:')
-    anchors.left: emailLabel.left
-    anchors.top: emailLabel.bottom
-    margin-top: 10
-    opacity: 0.8
-
-  HiddenTextQtToggleEdit
+  GameInput
     id: accountNameTextEdit
-    anchors.right: accountPasswordTextEdit.right
-    anchors.verticalCenter: emailLabel.verticalCenter
-    anchors.left: accountPasswordTextEdit.left
-    
-  HiddenTextQtEdit
-    id: accountPasswordTextEdit
-    anchors.right: parent.right
-    anchors.left: passwordLabel.right
-    anchors.verticalCenter: passwordLabel.verticalCenter
-    margin-left: 5
+    margin-top: 4
 
-  QtCheckBox
+  FieldLabel
+    id: passwordLabel
+    !text: tr('Contraseña')
+    margin-top: 12
+
+  GamePasswordInput
+    id: accountPasswordTextEdit
+    margin-top: 4
+
+  CheckBox
     id: rememberEmailBox
-    !text: tr('Remember password')
-    !tooltip: tr('Remember account and password when starts client')
-    anchors.left: passwordLabel.left
-    anchors.right: parent.right
-    anchors.top: accountPasswordTextEdit.bottom
-    margin-top: 10
-    opacity: 0.8
+    !text: tr('Recordar email')
+    !tooltip: tr('Guarda el email y la contraseña en este navegador.')
+    height: 16
+    margin-top: 12
     @onCheckChange: |
       self:getParent():getChildById('autoLoginBox'):setEnabled(self:isChecked())
-      self:getParent():getChildById('rememberEmailTip'):setOn(self:isChecked())
 
   UIWidget
     id: rememberEmailTip
-    image-source: /images/icons/show_gui_help_grey
-    !specialtooltip: 'Be aware that your email address will be stored on your configuration file "config.otml" if you activate this option.'
-    anchors.right: accountNameTextEdit.right
-    anchors.verticalCenter: rememberEmailBox.verticalCenter
     visible: false
-
-    $on:
-      visible: true
-
-    $!on:
-      visible: false
 
   UIButton
-    !text: tr('Forgot password and/or email')
     id: Forgot_password_email
-    font: verdana-11px-monochrome-underline
+    !text: tr('Olvidé mi contraseña')
+    visible: false
+    height: 16
+    margin-top: 8
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text-2
     text-align: left
-    anchors.left: rememberEmailBox.left
-    anchors.right: parent.right
-    anchors.top: rememberEmailBox.bottom
-    opacity: 0.8
-    margin-top: 5
     @onClick: g_platform.openUrl(Services.websites)
-    @onSetup: | 
-        if Services and Services.websites then
-            self:setVisible(true)
-        else
-            self:setVisible(false)
-            self:hide()
-        end
+    @onSetup: |
+      self:setVisible(Services and Services.websites and true or false)
 
-  QtCheckBox
+  CheckBox
     id: stayLoggedBox
-    !text: tr('Stay logged during session')
-    anchors.left: parent.left
-    anchors.right: parent.right
-    anchors.top: prev.bottom
-    margin-top: 6
-    margin-top: -16
+    !text: tr('Mantener la sesión')
+    height: 16
+    margin-top: 8
     visible: false
 
     $on:
       visible: true
-      margin-top: 8
-
-  HorizontalSeparator
-    id: sepCuenta
-    anchors.left: parent.left
-    anchors.right: parent.right
-    anchors.top: prev.bottom
-    margin-top: 8
 
   MenuLabel
     id: serverLabel
-    !text: tr('Server')
-    anchors.left: prev.left
-    anchors.top: prev.bottom
-    margin-top: 8
-    text-auto-resize: true
-
-  ServerListButton
-    id: serverListButton
-    !tooltip: tr('Server list')
-    anchors.right: parent.right
-    anchors.top: serverLabel.bottom
-    margin-top: 3
-    @onClick: EnterGame.showServerList()
+    !text: tr('Servidor')
+    margin-top: 12
+    height: 16
 
   TextEdit
     id: serverHostTextEdit
-    !tooltip: tr('Make sure that your client uses\nthe correct game client version')
-    anchors.left: parent.left
-    anchors.right: serverListButton.left
-    anchors.top: serverLabel.bottom
-    margin-top: 2
-    margin-right: 4
+    height: 22
+    margin-top: 4
+
+  ServerListButton
+    id: serverListButton
+    !tooltip: tr('Lista de servidores')
+    margin-top: 4
+    @onClick: EnterGame.showServerList()
 
   MenuLabel
     id: clientLabel
-    !text: tr('Client Version')
-    anchors.left: parent.left
-    anchors.top: serverHostTextEdit.bottom
-    text-auto-resize: true
-    margin-right: 10
+    !text: tr('Versión del cliente')
+    height: 16
     margin-top: 8
 
   ComboBox
     id: clientComboBox
-    anchors.left: parent.left
-    anchors.right: parent.horizontalCenter
-    anchors.top: clientLabel.bottom
-    margin-top: 2
-    margin-right: 3
-    width: 90
+    margin-top: 4
     menu-scroll: true
     menu-height: 125
     menu-scroll-step: 25
 
   MenuLabel
     id: portLabel
-    !text: tr('Port')
-    anchors.left: serverPortTextEdit.left
-    anchors.top: serverHostTextEdit.bottom
+    !text: tr('Puerto')
+    height: 16
     margin-top: 8
-    text-auto-resize: true
 
   TextEdit
     id: serverPortTextEdit
     text: 7171
-    anchors.right: parent.right
-    anchors.left: parent.horizontalCenter
-    anchors.top: clientComboBox.top
-    margin-left: 3
+    height: 22
+    margin-top: 4
 
-  QtCheckBox
+  CheckBox
     id: autoLoginBox
     enabled: false
     visible: false
-    height: 0
-    !text: tr('Auto login')
-    anchors.left: parent.left
-    anchors.right: parent.right
-    anchors.top: prev.bottom
+    !text: tr('Entrar automáticamente')
 
-  QtCheckBox
+  CheckBox
     id: httpLoginBox
-    enabled: true
-    !text: tr('Enable HTTP login')
-    !tooltip: tr('If login fails using HTTPS (encrypted) try with HTTP (unencrypted)')
-    anchors.left: parent.left
-    anchors.right: parent.right
-    anchors.top: prev.bottom
-    margin-top: 2
+    !text: tr('Login por HTTP')
+    !tooltip: tr('Si falla el login por HTTPS (cifrado), prueba por HTTP (sin cifrar)')
+    height: 16
+    margin-top: 8
 
-  HorizontalSeparator
-    anchors.left: parent.left
-    anchors.right: parent.right
-    anchors.top: sepCuenta.top
+  FieldError
+    id: serverInfoLabel
+    visible: false
+    margin-top: 8
+    color: $otmmo-text-2
 
-  QtButton
-    !text: tr('Login')
-    anchors.right: parent.right
-    anchors.top: prev.bottom
-    margin-top: 9
-    size: 86 20
+  PrimaryButton
+    id: botonIngresar
+    !text: tr('Ingresar')
+    height: 32
+    margin-top: 16
+    ttf-font-size: $otmmo-size-md
     @onClick: EnterGame.doLogin()
 
-  QtButton
+  HorizontalSeparator
+    id: sepCuenta
+    margin-top: 16
+
+  FieldLabel
+    id: sinCuenta
+    !text: tr('¿Primera vez en Valdren?')
+    margin-top: 12
+    @onSetup: |
+      self:setVisible(Services and Services.createAccount and true or false)
+
+  Button
     id: btnCreateNewAccount
-    !text: tr('Create New Account')
-    anchors.left: parent.left
-    anchors.top: prev.bottom
-    margin-top: -17
-    size: 109 20
+    !text: tr('Crear cuenta')
+    height: 28
+    margin-top: 8
     @onClick: |
       self:disable()
       createWidgetAccount()
 
-    @onSetup: | 
+    @onSetup: |
       if Services and Servers_init and table.size(Servers_init) == 1 and Services.createAccount then
         self:setVisible(true)
       else
         self:setVisible(false)
       end
-
-  Label
-    id: serverInfoLabel
-    font: verdana-11px-rounded
-    anchors.top: prev.top
-    anchors.left: parent.left
-    margin-top: 5
-    color: green
-    text-auto-resize: true

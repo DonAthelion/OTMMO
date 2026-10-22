@@ -1,8 +1,8 @@
 MiniWindow < UIMiniWindow
   font: verdana-11px-antialised
-  ttf-font: cinzel
-  ttf-font-size: 11
-  color: #c7a86b
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text
   width: 192
   height: 200
   image-source: /images/ui/miniwindow_body
@@ -347,9 +347,11 @@ PhantomMiniWindow < UIMiniWindow
 FloatingInputWindow < UIWindow
   anchors.centerIn: parent
   font: verdana-11px-antialised
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-lg
   size: 200 200
   opacity: 1
-  color: #dfdfdf
+  color: $otmmo-text
   text-offset: 0 6
   text-align: top
   image-source:   /images/ui/window_new
@@ -362,7 +364,7 @@ FloatingInputWindow < UIWindow
   visible: false
 
   $disabled:
-    color: #dfdfdf88
+    color: $otmmo-text-disabled
 
   $dragging:
     opacity: 0.8

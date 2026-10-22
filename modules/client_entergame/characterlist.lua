@@ -289,7 +289,7 @@ local function getCharacterWorldLabel(characterInfo)
         return worldName
     end
 
-    return string.format('%s\n(%s)', worldName, pvpTypeText)
+    return string.format('%s · %s', worldName, pvpTypeText) -- OT-MMO: una sola línea
 end
 
 local function compareCharacters(a, b, sortColumn, sortAscending, pinnedLookup)
@@ -678,7 +678,40 @@ function CharacterList.terminate()
     CharacterList = nil
 end
 
+-- OT-MMO (22-oct): 2 personajes por cuenta, 5 con Premium. El servidor (cuentas.py) es quien manda; esto solo
+-- muestra el cupo y evita abrir la pantalla si ya está lleno.
+local cupo = { usados = 0, maximo = 2 }
+
+function CharacterList.nuevoPersonaje()
+    if cupo.usados >= cupo.maximo then
+        displayInfoBox(tr('Nuevo personaje'), cupo.maximo == 5 and tr('Tu cuenta ya tiene 5 personajes, el máximo.')
+            or tr('Tu cuenta ya tiene 2 personajes. Con Premium puedes tener hasta 5.'))
+        return
+    end
+    local cuenta, clave = G.account, G.password
+    CharacterList.hide()
+    CrearPersonaje.abrir({
+        modo = 'personaje', email = cuenta, password = clave,
+        cupo = ('Personaje %d de %d'):format(cupo.usados + 1, cupo.maximo),
+        alVolver = CharacterList.show,
+        alCrear = function()
+            EnterGame.setAccountName(g_crypt.encrypt(cuenta))
+            EnterGame.setPassword(g_crypt.encrypt(clave))
+            EnterGame.doLogin()
+        end,
+    })
+end
+
+local function pintarCupo()
+    local etiqueta = charactersWindow and charactersWindow:getChildById('cupo')
+    if etiqueta then
+        etiqueta:setText(('%d de %d personajes'):format(cupo.usados, cupo.maximo))
+    end
+end
+
 function CharacterList.create(characters, account, otui)
+    cupo.usados = #characters
+    cupo.maximo = (isPremiumAccount(account) or (account and tonumber(account.type or 0) >= 3)) and 5 or 2
     if not otui then
         otui = 'characterlist'
     end
@@ -754,6 +787,7 @@ function CharacterList.create(characters, account, otui)
     end
 
     updatePremiumBenefitsVisibility(account)
+    pintarCupo()
 
     CharacterList.rebuildCharactersList()
 
@@ -777,8 +811,9 @@ function CharacterList.rebuildCharactersList()
 
     local showAppearance = shouldShowAppearance()
     local showOutfits = showAppearance and getShowOutfits()
-    local oddRowColor = showAppearance and '#1a1813' or '#565656'
-    local evenRowColor = showAppearance and '#13110e' or '#4f4f4f'
+    -- OT-MMO: sin cebra; las filas se separan con una línea de borde (characterlist.otui)
+    local oddRowColor = 'alpha'
+    local evenRowColor = 'alpha'
     local focused = characterList:getFocusedChild()
     local focusName = focused and focused.characterName or g_settings.get('last-used-character')
     local focusWorld = focused and focused.worldName or g_settings.get('last-used-world')
@@ -1009,10 +1044,10 @@ function CharacterList.updateCharactersAppearance(widget, characterInfo, showOut
     end
 
     if nameLabel then
-        nameLabel:setMarginLeft(showOutfits and 65 or 5)
+        nameLabel:setMarginLeft(showOutfits and 80 or 12) -- OT-MMO: columnas de characterlist.otui
     end
 
-    widget:setHeight(showOutfits and 64 or 29)
+    widget:setHeight(showOutfits and 64 or 40)
 
     if mainCharacter then
         mainCharacter:setImageSource(characterInfo.main and '/images/game/entergame/maincharacter' or '')

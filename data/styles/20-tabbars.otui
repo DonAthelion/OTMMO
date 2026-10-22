@@ -26,51 +26,72 @@ TabBar < UITabBar
     id: buttonsPanel
     anchors.fill: parent
 TabBarPanel < Panel
+// GameTab (guía A.5, paso 2.4): la pestaña del juego. Texto text-2; hover y activa en text; la activa lleva un
+// subrayado de 2 px de acento (A.6b). Sin caja ni fondo. Unifica LibroPestana, LgPestana y DgPestana.
+// El estado «activa» es $checked (setChecked). El contenedor fija su alto (24) y el separador de 1 px debajo.
+GameTab < UIWidget
+  height: 24
+  padding: 0 12
+  text-auto-resize: true
+  text-align: center
+  focusable: false
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text-2
+  border-width-bottom: 2
+  border-color: alpha
+  change-cursor-image: true
+  cursor: pointer
+
+  $hover !disabled:
+    color: $otmmo-text
+
+  $checked:
+    color: $otmmo-text
+    border-color: $otmmo-accent
+
+  $disabled:
+    color: $otmmo-text-disabled
+    change-cursor-image: false
+
+// Pestañas de las ventanas heredadas (UITabBar): mismo aspecto que GameTab
 TabBarButton < UIButton
-  size: 17 18
-  image-source: /images/ui/tabbutton_square
-  image-color: #dfdfdf
-  image-clip: 0 0 98 18
-  image-border: 3
-  icon-color: #dfdfdf
-  color: #dfdfdf
+  size: 17 24
+  padding: 0 12
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text-2
+  icon-color: $otmmo-text-2
+  border-width-bottom: 2
+  border-color: alpha
   anchors.top: parent.top
-  padding: 5
 
   $first:
     anchors.left: parent.left
 
   $!first:
     anchors.left: prev.right
-    margin-left: 5
+    margin-left: 4
 
   $hover !checked:
-    image-clip: 0 18 98 18
-    color: #dfdfdf
+    color: $otmmo-text
+    icon-color: $otmmo-text
 
   $disabled:
-    image-color: #dfdfdf88
-    icon-color: #dfdfdf
+    color: $otmmo-text-disabled
+    icon-color: $otmmo-text-disabled
 
   $checked:
-    image-clip: 0 36 98 18
-    color: #dfdfdf
+    color: $otmmo-text
+    icon-color: $otmmo-text
+    border-color: $otmmo-accent
 
   $on !checked:
-    color: #de6f6f
+    color: $otmmo-warn
 
 TabBarRounded < TabBar
 TabBarRoundedPanel < TabBarPanel
 TabBarRoundedButton < TabBarButton
-  image-source: /images/ui/tabbutton_rounded
-  size: 22 23
-  image-clip: 0 0 22 23
-
-  $hover !checked:
-    image-clip: 0 23 22 23
-
-  $checked:
-    image-clip: 0 46 22 23
 
 TabBarVertical < UITabBar
   width: 96

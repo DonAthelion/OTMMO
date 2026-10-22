@@ -146,9 +146,10 @@ end
 
 local function updateLabelText()
     if enterGame:getChildById('clientComboBox') and tonumber(enterGame:getChildById('clientComboBox'):getText()) > 1080 then
-        enterGame:setText(tr("Journey Onwards"))
-        enterGame:getChildById('emailLabel'):setText(tr("Email:"))
-        enterGame:getChildById('rememberEmailBox'):setText(tr("Remember Email:"))
+        -- OT-MMO: textos de la ventana de entrada (entergame.otui), sin los de Tibia
+        enterGame:setText(tr("Iniciar sesión"))
+        enterGame:getChildById('emailLabel'):setText(tr("Email"))
+        enterGame:getChildById('rememberEmailBox'):setText(tr("Recordar email"))
     else
         enterGame:setText("Enter Game")
         enterGame:getChildById('emailLabel'):setText("Acc Name:")
@@ -550,6 +551,7 @@ function EnterGame.show()
     enterGame:show()
     enterGame:raise()
     enterGame:focus()
+    enterGame:getLayout():update() -- OT-MMO: recalcula el alto tras los setHeight de toggleStayLoggedBox
     hasAttemptedAuthenticator = false
 end
 
@@ -936,18 +938,13 @@ function EnterGame.setUniqueServer(host, port, protocol, windowWidth, windowHeig
         enterGame:getChildById(id):setMarginTop(0)
     end
 
-    local rememberEmailBox = enterGame:getChildById('rememberEmailBox')
-    rememberEmailBox:setMarginTop(5)
-
-    if not windowWidth then
-        windowWidth = 380
+    -- OT-MMO: el alto lo calcula el layout vertical de entergame.otui (fit-children); solo se fija si lo piden.
+    if windowWidth then
+        enterGame:setWidth(windowWidth)
     end
-    enterGame:setWidth(windowWidth)
-    if not windowHeight then
-        windowHeight = 181
+    if windowHeight then
+        enterGame:setHeight(windowHeight)
     end
-
-    enterGame:setHeight(windowHeight)
     enterGame.disableToken = true
     local server = Servers_init[host]
     enterGame.disableToken = not (server and server.useAuthenticator)
@@ -963,6 +960,7 @@ end
 function EnterGame.setServerInfo(message)
     local label = enterGame:getChildById('serverInfoLabel')
     label:setText(message)
+    label:setVisible(message and #message > 0) -- OT-MMO: oculto si no hay aviso (no deja hueco en el layout)
 end
 
 function EnterGame.disableMotd()

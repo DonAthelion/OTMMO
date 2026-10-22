@@ -11,22 +11,7 @@ LgSeccion < Label
   color: #a3824c
   text-auto-resize: true
 
-LgPestana < UIWidget
-  height: 22
-  padding: 0 10
-  text-auto-resize: true
-  ttf-font: cinzel
-  ttf-font-size: 10
-  color: #8a8170
-  border-width: 1
-  border-color: #2a2620
-  background-color: #00000000
-  $hover:
-    color: #ebe5d8
-  $checked:
-    color: #ebe5d8
-    border-color: #c7a86b
-    background-color: #c7a86b1a
+LgPestana < GameTab
 
 // Un logro: medalla con los puntos, nombre, texto y a la derecha la fecha o el progreso.
 LgFila < Panel

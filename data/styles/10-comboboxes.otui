@@ -1,174 +1,71 @@
-ComboBoxPopupScrollMenuButton < UIButton
-  height: 17
-  font: Verdana Bold-11px
-  text-align: left
-  text-offset: 4 0
-  color: #c0c0c0
-  background-color: alpha
-  margin: 1
-
-  $hover !disabled:
-    color: #f4f4f4
-    background-color: #86868750
-
-  $disabled:
-    color: #dfdfdf88
-
-ComboBoxPopupScrollMenu < UIPopupScrollMenu
-  image-source: /images/ui/combobox_square
-  image-clip: 0 60 98 20
-  image-border: 1
-
+// GameSelect (guía A.5, paso 2.4). desplegable.png (generar-piel.py) apila 4 estados de 20 px:
+// 0 normal · 20 hover · 40 abierto (borde acento) · 60 desactivado. Chevrón dentro del borde derecho (21 px).
+// El menú que se abre es el mismo PopupMenu del cliente (20-popupmenus): un solo menú contextual en todo el juego.
 ComboBoxPopupMenuButton < UIButton
-  height: 17
-  font: Verdana Bold-11px
+  height: 22
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-sm
   text-align: left
-  text-offset: 4 0
-  color: #c0c0c0
+  text-offset: 8 0
+  color: $otmmo-text
   background-color: alpha
-  margin: 1
 
   $hover !disabled:
-    color: #f4f4f4
-    background-color: #86868750
+    background-color: $otmmo-surface-hover
+
+  $checked:
+    color: $otmmo-accent
 
   $disabled:
-    color: #dfdfdf88
+    color: $otmmo-text-disabled
+
+ComboBoxPopupScrollMenuButton < ComboBoxPopupMenuButton
 
 ComboBoxPopupMenu < UIPopupMenu
-  image-source: /images/ui/combobox_square
-  image-clip: 0 60 98 20
-  image-border: 1
+  image-source: /images/ui/3pixel_frame_borderimage
+  image-border: 4
+  padding: 3
+
+ComboBoxPopupScrollMenu < UIPopupScrollMenu
+  image-source: /images/ui/3pixel_frame_borderimage
+  image-border: 4
+  padding: 3
 
 ComboBox < UIComboBox
-  font: Verdana Bold-11px
-  color: #c0c0c0
-  text-offset: -15 2
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text
+  text-align: left
+  text-offset: 8 0
   size: 91 20
-  image-source: /images/ui/combobox_square
+  image-source: /images/ui/desplegable
   image-border: 3
   image-border-right: 21
   image-clip: 0 0 91 20
 
   $hover !disabled:
-    image-clip: 0 0 91 20
+    image-clip: 0 20 91 20
 
   $on:
     image-clip: 0 40 91 20
 
-  $disabled:
-    color: #dfdfdf88
-    opacity: 0.8
-  
   $checked:
-    image-clip: 0 20 91 20
-
-ComboBoxRoundedPopupScrollMenuButton < UIButton
-  height: 23
-  font: verdana-11px-antialised
-  text-align: left
-  text-offset: 4 0
-  color: #dfdfdf
-  background-color: alpha
-
-  $hover !disabled:
-    color: #ffffff
-    background-color: #355d89
+    image-clip: 0 40 91 20
 
   $disabled:
-    color: #dfdfdf88
+    image-clip: 0 60 91 20
+    color: $otmmo-text-disabled
 
-ComboBoxRoundedPopupScrollMenu < UIPopupScrollMenu
-  image-source: /images/ui/combobox_rounded
-  image-clip: 0 69 91 23
-  image-border: 3
-
-ComboBoxRoundedPopupMenuButton < UIButton
-  height: 23
-  font: verdana-11px-antialised
-  text-align: left
-  text-offset: 4 0
-  color: #dfdfdf
-  background-color: alpha
-
-  $hover !disabled:
-    color: #ffffff
-    background-color: #355d89
-
-  $disabled:
-    color: #dfdfdf88
-
-ComboBoxRoundedPopupMenu < UIPopupMenu
-  image-source: /images/ui/combobox_rounded
-  image-clip: 0 69 91 23
-  image-border: 3
+ComboBoxRoundedPopupScrollMenuButton < ComboBoxPopupMenuButton
+ComboBoxRoundedPopupScrollMenu < ComboBoxPopupScrollMenu
+ComboBoxRoundedPopupMenuButton < ComboBoxPopupMenuButton
+ComboBoxRoundedPopupMenu < ComboBoxPopupMenu
 
 ComboBoxRounded < ComboBox
-  image-source: /images/ui/combobox_rounded
-  image-border: 3
 
-QtComboBoxPopupScrollMenuButton < UIButton
-  height: 23
-  font: verdana-11px-antialised
-  text-align: left
-  text-offset: 4 0
-  color: #dfdfdf
-  background-color: alpha
-  margin: 1
+QtComboBoxPopupScrollMenuButton < ComboBoxPopupMenuButton
+QtComboBoxPopupScrollMenu < ComboBoxPopupScrollMenu
+QtComboBoxPopupMenuButton < ComboBoxPopupMenuButton
+QtComboBoxPopupMenu < ComboBoxPopupMenu
 
-  $hover !disabled:
-    color: #dfdfdf
-    background-color: #355d89
-
-  $disabled:
-    color: #dfdfdf88
-
-QtComboBoxPopupScrollMenu < UIPopupScrollMenu
-  image-source: /images/ui/combobox_square
-  image-clip: 0 69 91 23
-  image-border: 1
-
-QtComboBoxPopupMenuButton < UIButton
-  height: 20
-  text-align: left
-  text-offset: 5 0
-  color: #c0c0c0ff
-  background-color: #ffffff00
-
-  $hover !disabled:
-    color: #f4f4f4ff
-    background-color: #ffffff1b
-
-  $!hover !disabled:
-    color: #c0c0c0ff
-    background-color: #ffffff00
-
-  $disabled:
-    color: #888888ff
-    background-color: #ffffff00
-
-QtComboBoxPopupMenu < UIPopupMenu
-  image-source: /images/ui/combobox_new
-  image-clip: 0 60 91 20
-  image-border: 2
-
-QtComboBox < UIComboBox
-  color: #c0c0c0ff
-  size: 91 20
-  text-offset: -11 0
-  text-align: center
-  image-source: /images/ui/combobox_new
-  image-border: 2
-  image-border-right: 22
-  image-clip: 0 0 91 20
-
-  $pressed !disabled:
-    image-clip: 0 20 91 20
-    text-offset: -10 1
-
-  $on:
-    image-clip: 0 20 91 20
-    text-offset: -10 1
-
-  $disabled:
-    image-clip: 0 40 91 20
+QtComboBox < ComboBox

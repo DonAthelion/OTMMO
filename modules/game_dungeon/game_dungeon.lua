@@ -59,8 +59,7 @@ local function mostrarBotin()
     end
     for _, tab in ipairs(ventana.pestanas:getChildren()) do
         local activa = tab.voc == pestana
-        tab:setColor(activa and '#ebe5d8' or '#8a8170')
-        tab:setBackgroundColor(activa and '#2a2620' or '#00000000')
+        tab:setChecked(activa) -- GameTab (data/styles/20-tabbars.otui): subrayado de acento
     end
 end
 

@@ -96,14 +96,14 @@ ImbuementTracker < MiniWindow
     anchors.top: miniwindowHeader.top
     anchors.left: miniwindowHeader.left
     anchors.right: miniwindowHeader.right
-    margin-top: 2
+    margin-top: 1
     margin-left: 20
     margin-right: 50
-    ttf-font: cinzel
-    ttf-font-size: 11
-    height: 13
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-sm
+    height: 15
     !text: tr('Imbuements')
-    color: #c7a86b
+    color: $otmmo-text
 
   MiniWindowContents
     id: contentsPanel

@@ -2032,7 +2032,7 @@ end
 
 -- OT-MMO: HUD flotante. El mundo ocupa la pantalla; la barra de habilidades va centrada abajo
 -- con el ancho de 10 botones y el chat flota abajo a la izquierda (se puede arrastrar).
-local HUD_BAR_WIDTH = 10 * 46 + 44 -- 10 botones de 46 px + flechas de la barra
+local HUD_BAR_WIDTH = 10 * 46 + 8 -- 10 botones de 46 px y el margen del contenedor (las flechas de Tibia van ocultas)
 local HUD_CHAT_SIZE = { width = 400, height = 170 }
 function layoutFloatingHud()
     bottomSplitter:hide() -- la división fija de la vista clásica no tiene sentido sobre el mapa

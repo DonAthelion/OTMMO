@@ -1,6 +1,22 @@
 -- @docclass
 g_tooltip = {}
 
+-- Tokens del Design System (data/styles/0-vars.otui, &otmmo-*). Lua no lee $var: se repiten aquí.
+-- GameTooltip (guía A.5): fondo surface, borde 1 px border, texto text, Geist 12.
+local OTMMO_TOOLTIP = {
+    background = '#232C32',  -- otmmo-surface
+    border = '#39444C',      -- otmmo-border
+    text = '#E2E5E6',        -- otmmo-text
+    text2 = '#9AA7AE',       -- otmmo-text-2
+    font = 'geist',          -- otmmo-font
+    fontStrong = 'geistsemibold', -- otmmo-font-strong
+    size = 12                -- otmmo-size-sm
+}
+
+local function aplicarFuente(widget, fuente)
+    pcall(function() widget:setTTFFont(fuente, OTMMO_TOOLTIP.size, 0, '#00000000') end)
+end
+
 -- private variables
 local toolTipLabel
 local SpecialToolTipLabel
@@ -142,20 +158,21 @@ function g_tooltip.init()
     addEvent(function()
         toolTipLabel = g_ui.createWidget('UILabel', rootWidget)
         toolTipLabel:setId('toolTip')
-        toolTipLabel:setBackgroundColor('#c0c0c0ff')
-        toolTipLabel:setTextAlign(AlignLeft)
-        toolTipLabel:setColor('#3f3f3fff')
-        toolTipLabel:setBorderColor("#4c4c4cff")
+        toolTipLabel:setBackgroundColor(OTMMO_TOOLTIP.background)
+        toolTipLabel:setTextAlign(AlignTopLeft)
+        toolTipLabel:setColor(OTMMO_TOOLTIP.text)
+        toolTipLabel:setBorderColor(OTMMO_TOOLTIP.border)
         toolTipLabel:setBorderWidth(1)
-        toolTipLabel:setTextOffset(topoint('5 3'))
+        toolTipLabel:setTextOffset(topoint('8 4'))
+        aplicarFuente(toolTipLabel, OTMMO_TOOLTIP.font)
         toolTipLabel:hide()
         toolTipLabel:setPhantom(true)
     end)
 
     addEvent(function()
         SpecialToolTipLabel = g_ui.createWidget('UIWidget', rootWidget)
-        SpecialToolTipLabel:setBackgroundColor('#c0c0c0ff')
-        SpecialToolTipLabel:setBorderColor("#4c4c4cff")
+        SpecialToolTipLabel:setBackgroundColor(OTMMO_TOOLTIP.background)
+        SpecialToolTipLabel:setBorderColor(OTMMO_TOOLTIP.border)
         SpecialToolTipLabel:setBorderWidth(1)
         SpecialToolTipLabel:setWidth(455)
         SpecialToolTipLabel:setPaddingTop(2)
@@ -198,7 +215,7 @@ function g_tooltip.display(text)
 
     toolTipLabel:setText(text)
     toolTipLabel:resizeToText()
-    toolTipLabel:resize(toolTipLabel:getWidth() + 4, toolTipLabel:getHeight() + 4)
+    toolTipLabel:resize(toolTipLabel:getWidth() + 8, toolTipLabel:getHeight() + 4)
     toolTipLabel:show()
     toolTipLabel:raise()
     toolTipLabel:enable()
@@ -220,7 +237,7 @@ function g_tooltip.parseColoreDisplay(text)
 
     toolTipLabel:parseColoredText(text)
     toolTipLabel:resizeToText()
-    toolTipLabel:resize(toolTipLabel:getWidth() + 4, toolTipLabel:getHeight() + 4)
+    toolTipLabel:resize(toolTipLabel:getWidth() + 8, toolTipLabel:getHeight() + 4)
     toolTipLabel:show()
     toolTipLabel:raise()
     toolTipLabel:enable()
@@ -253,9 +270,10 @@ function g_tooltip.displaySpecial(special)
             header:addAnchor(AnchorLeft, 'parent', AnchorLeft)
             header:setText(data.header)
             header:setTextAlign(AlignLeft)
-            header:setColor("#4c4c4cff")
+            header:setColor(OTMMO_TOOLTIP.text)
             header:setFont('verdana-11px-monochrome-underline')
-            header:setTextOffset(topoint('5 0'))
+            aplicarFuente(header, OTMMO_TOOLTIP.fontStrong)
+            header:setTextOffset(topoint('8 4'))
             header:resizeToText()
             header:resize(header:getWidth(), header:getHeight())
             headerW = header:getWidth()
@@ -271,8 +289,9 @@ function g_tooltip.displaySpecial(special)
         info:addAnchor(AnchorLeft, 'parent', AnchorLeft)
         info:setText(data.info:wrap(445))
         info:setTextAlign(AlignLeft)
-        info:setColor("#4c4c4cff")
-        info:setTextOffset(topoint('5 0'))
+        info:setColor(OTMMO_TOOLTIP.text2)
+        aplicarFuente(info, OTMMO_TOOLTIP.font)
+        info:setTextOffset(topoint('8 2'))
         info:resizeToText()
         info:resize(info:getWidth(), info:getHeight())
         width = width + math.max(headerW, info:getWidth())

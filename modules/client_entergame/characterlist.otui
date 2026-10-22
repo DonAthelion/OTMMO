@@ -1,23 +1,59 @@
+// OT-MMO (22-oct): lista de personajes con los tokens (guía A.2/A.5). Columnas Personaje · Nivel · Clase · Mundo;
+// la de Estado (recompensa diaria, ocultos) era de Tibia y queda oculta. Fila elegida: fondo surface + borde
+// acento de 1 px en los cuatro lados (nada de franja lateral). characterlist.lua usa estos ids: no renombrar.
+CLColumna < UIButton
+  height: 28
+  anchors.top: parent.top
+  anchors.left: parent.left
+  text-align: left
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text-2
+  image-source: /images/game/entergame/sort-button
+  image-clip: 0 0 7 4
+  image-size: 7 4
+  image-color: $otmmo-text-2
+  $hover:
+    color: $otmmo-text
+  $pressed:
+    image-clip: 0 4 7 4
+  $checked:
+    image-clip: 0 4 7 4
+  $!on:
+    image-source:
+  $on:
+    color: $otmmo-text
+    image-source: /images/game/entergame/sort-button
+
+CLDato < Label
+  anchors.top: parent.top
+  anchors.left: parent.left
+  margin-top: 24
+  text-auto-resize: true
+  color: $otmmo-text-2
+  $on:
+    color: $otmmo-text
+
 CharacterWidget < UIWidget
-  height: 14
+  height: 64
   background-color: alpha
+  border-width-bottom: 1
+  border-color-bottom: $otmmo-border
   &updateOnStates: |
     function(self)
       local focused = self:isFocused()
-      local children = self:getChildren()
-      for i=1,#children do
-        children[i]:setOn(focused)
+      for _, child in ipairs(self:getChildren()) do
+        child:setOn(focused)
       end
-      if self.rowColor then
-        if focused then
-          self:setBackgroundColor("#302c24")
-          self:setBorderWidth(1)
-          self:setBorderColor("#c7a86b80")
-        else
-          self:setBackgroundColor(self.rowColor)
-          self:setBorderWidth(0)
-          self:setBorderColor("alpha")
-        end
+      if focused then
+        self:setBackgroundColor('#232C32')
+        self:setBorderWidth(1)
+        self:setBorderColor('#C1A16B')
+      else
+        self:setBackgroundColor(self.rowColor or 'alpha')
+        self:setBorderWidth(0)
+        self:setBorderWidthBottom(1)
+        self:setBorderColorBottom('#39444C')
       end
       local pin = self:getChildById('pin')
       if pin then
@@ -25,408 +61,165 @@ CharacterWidget < UIWidget
       end
     end
   @onFocusChange: self:updateOnStates()
-  @onSetup: |
-    self:updateOnStates()
-    if g_game.getFeature(GameEnterGameShowAppearance) then
-      self:setHeight(64)
-    end
+  @onSetup: self:updateOnStates()
+  $hover !focus:
+    background-color: $otmmo-surface
 
   UICreature
     id: outfitCreatureBox
     size: 64 64
     anchors.top: parent.top
     anchors.left: parent.left
-    padding-left: 10
-    padding-bottom: 5
+    margin-left: 8
     fixed-creature-size: true
-    @onSetup: |
-      if not(g_game.getFeature(GameEnterGameShowAppearance)) then
-        self:hide()
-      end
+    phantom: true
 
   Label
     id: name
-    color: #bbbbbb
     anchors.top: parent.top
     anchors.left: parent.left
-    font: verdana-11px-monochrome
+    margin-top: 22
+    margin-left: 80
     text-auto-resize: true
-    background-color: alpha
-    text-offset: 2 0
-    @onSetup: |
-      if g_game.getFeature(GameEnterGameShowAppearance) then
-        self:setMarginLeft(65)
-      end
-
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-md
+    color: $otmmo-text
     $on:
-      color: #ffffff
+      color: $otmmo-text
 
   Label
     id: mainCharacter
     size: 9 8
-    anchors.top: parent.top
-    anchors.left: prev.right
-    margin-left: 6
-    margin-top: 2
+    anchors.verticalCenter: name.verticalCenter
+    anchors.left: name.right
+    margin-left: 8
     image-source: /images/game/entergame/maincharacter
     image-clip: 0 0 9 8
-    @onSetup: |
-      if not(g_game.getFeature(GameEnterGameShowAppearance)) then
-        self:hide()
-      end
+    phantom: true
 
   CheckBoxButton
     id: pin
     size: 12 12
-    anchors.top: parent.top
+    anchors.verticalCenter: name.verticalCenter
     anchors.left: parent.left
-    margin-left: 236
-    margin-top: 2
+    margin-left: 248
     visible: false
-    tooltip: Pin this character to have it always shown at the top of the list.
+    !tooltip: tr('Fijar arriba de la lista')
     icon-source: /game_questlog/images/icon-pin
-    @onSetup: |
-      if not(g_game.getFeature(GameEnterGameShowAppearance)) then
-        self:hide()
-      end
     @onCheckChange: onPinCharacter(self, self:isChecked())
     $checked:
-      tooltip: Remove pin from this character.
-      image-color: red
+      !tooltip: tr('Quitar de arriba de la lista')
+      image-color: $otmmo-accent
 
   Label
     id: statusDailyReward
+    visible: false
     size: 11 19
     anchors.top: parent.top
     anchors.left: parent.left
-    margin-left: 252
-    margin-top: 2
-    image-source: /images/game/entergame/dailyreward_collected
-    image-clip: 0 0 11 19
-    @onSetup: |
-      if not(g_game.getFeature(GameEnterGameShowAppearance)) then
-        self:hide()
-      end
 
   Label
     id: statusHidden
+    visible: false
     size: 11 19
     anchors.top: parent.top
     anchors.left: parent.left
-    margin-left: 267
-    margin-top: 2
-    image-source: /images/game/entergame/hidden
-    image-clip: 0 0 11 19
-    @onSetup: |
-      if not(g_game.getFeature(GameEnterGameShowAppearance)) then
-        self:hide()
-      end
 
-  Label
+  CLDato
     id: level
-    color: #bbbbbb
-    anchors.top: parent.top
-    anchors.left: parent.left
-    margin-left: 350
-    font: verdana-11px-monochrome
-    text-auto-resize: true
-    background-color: alpha
-    text-offset: 2 0
-    @onSetup: |
-      if not(g_game.getFeature(GameEnterGameShowAppearance)) then
-        self:hide()
-      end
+    margin-left: 280
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-md
 
-    $on:
-      color: #ffffff
-
-  Label
+  CLDato
     id: vocation
-    color: #bbbbbb
-    anchors.top: parent.top
-    anchors.left: parent.left
-    margin-left: 410
-    font: verdana-11px-monochrome
-    text-auto-resize: true
-    background-color: alpha
-    text-offset: 2 0
-    @onSetup: |
-      if not(g_game.getFeature(GameEnterGameShowAppearance)) then
-        self:hide()
-      end
+    margin-left: 360
 
-    $on:
-      color: #ffffff
-
-  Label
+  CLDato
     id: worldName
-    color: #bbbbbb
-    anchors.top: parent.top
-    font: verdana-11px-monochrome
-    text-auto-resize: true
-    text-wrap: true
-    background-color: alpha
-    &baseText: '(%s)'
-    @onSetup: |
-      if g_game.getFeature(GameEnterGameShowAppearance) then
-        self:addAnchor(AnchorLeft, 'parent', AnchorLeft)
-        self:setMarginLeft(502)
-        self:setWidth(225)
-        self:setHeight(26)
-        self.baseText = '%s'
-      else
-        self:addAnchor(AnchorRight, 'parent', AnchorRight)
-        self:setMarginRight(5)
-      end
-
-    $on:
-      color: #ffffff
+    margin-left: 470
+    &baseText: '%s'
 
 MainWindow
   id: charactersWindow
-  !text: tr('Character List')
+  !text: tr('Elige tu personaje')
+  size: 680 384
   visible: false
   @onEnter: CharacterList.doLogin()
   @onEscape: CharacterList.hide(true)
   @onSetup: |
     g_keyboard.bindKeyPress('Up', function() self:getChildById('characters'):focusPreviousChild(KeyboardFocusReason) end, self)
     g_keyboard.bindKeyPress('Down', function() self:getChildById('characters'):focusNextChild(KeyboardFocusReason) end, self)
-    if g_game.getFeature(GamePreviewState) then
-      if g_game.getFeature(GameEnterGameShowAppearance) then
-        self:setSize({width = 745, height = 270})
-        self:setText(tr('Select Character'))
-        self:setColor("#c0c0c0")
-      else
-        self:setSize({width = 350, height = 400})
-        self:setText(tr('Character List'))
-      end
-    else
-      self:setSize({width = 250, height = 248})
-    end
-
-  TextList
-    id: characters
-    background-color: #13110e
-    border-width-top: 1
-    border-color-top: black
-    border-width-left: 1
-    border-color-left: black
-    border-width-bottom: 1
-    border-color-bottom: #747474
-    border-width-right: 1
-    border-color-right: #747474
-    padding: 1 1 1 1
-    anchors.top: parent.top
-    anchors.left: parent.left
-    anchors.right: characterListScrollBar.left
-    anchors.bottom: accountStatusCaption.top
-    margin-bottom: 5
-    padding: 1
-    focusable: false
-    vertical-scrollbar: characterListScrollBar
-    auto-focus: first
-    @onSetup: |
-      if g_game.getFeature(GameEnterGameShowAppearance) then
-        self:setBackgroundColor("#13110e")
-        self:setPaddingTop(20)
-      else
-        self:setBackgroundColor("#565656")
-      end
 
   UIWidget
     id: characterTable
     anchors.left: parent.left
     anchors.right: characterListScrollBar.left
-    anchors.top: characters.top
-    height: 19
-    border-width: 1
-    border-color-top: #1B1B1A
-    border-color-left: #1B1B1A
-    border-color-right: #6b6b6b
-    border-color-bottom: #6b6b6b
-    background-color: #1a1813
-    @onSetup: |
-      if not(g_game.getFeature(GameEnterGameShowAppearance)) then
-        self:hide()
-      end
+    anchors.top: parent.top
+    height: 28
+    border-width-bottom: 1
+    border-color-bottom: $otmmo-border
 
-    UIButton
+    CLColumna
       id: characterSort
-      size: 250 14
-      anchors.top: parent.top
-      anchors.left: parent.left
-      margin-top: 2
-      !text: tr('Character')
-      text-offset: -30 0
-      font: verdana-11px-monochrome
-      color: #c0c0c0
-      image-source: /images/game/entergame/sort-button
-      image-clip: 0 0 7 4
-      image-size: 7 4
-      image-offset: 242 5
+      width: 270
+      margin-left: 0
+      text-offset: 80 0
+      image-offset: 150 12
+      !text: tr('Personaje')
       @onClick: onSortButtonClick(self, 1)
-      $pressed:
-        color: #9d9d9d
-        image-clip: 0 4 7 4
-      $checked:
-        image-clip: 0 4 7 4
-      $!on:
-        image-source:
-      $on:
-        image-source: /images/game/entergame/sort-button
 
-    UIButton
+    CLColumna
       id: statusSort
-      size: 100 14
-      anchors.top: parent.top
-      anchors.left: parent.left
-      margin-left: 250
-      margin-top: 2
-      !text: tr('Status')
-      text-offset: -20 0
-      font: verdana-11px-monochrome
-      color: #c0c0c0
-      image-source: /images/game/entergame/sort-button
-      image-clip: 0 0 7 4
-      image-size: 7 4
-      image-offset: 92 5
+      visible: false
+      width: 1
       @onClick: onSortButtonClick(self, 2)
-      $pressed:
-        color: #9d9d9d
-        image-clip: 0 4 7 4
-      $checked:
-        image-clip: 0 4 7 4
-      $!on:
-        image-source:
-      $on:
-        image-source: /images/game/entergame/sort-button
 
-    UIButton
+    CLColumna
       id: levelSort
-      size: 60 14
-      anchors.top: parent.top
-      anchors.left: parent.left
-      margin-left: 350
-      margin-top: 2
-      !text: tr('Level')
-      text-offset: -8 0
-      font: verdana-11px-monochrome
-      color: #c0c0c0
-      image-source: /images/game/entergame/sort-button
-      image-clip: 0 0 7 4
-      image-size: 7 4
-      image-offset: 52 5
+      width: 72
+      margin-left: 280
+      image-offset: 44 12
+      !text: tr('Nivel')
       @onClick: onSortButtonClick(self, 3)
-      $pressed:
-        color: #9d9d9d
-        image-clip: 0 4 7 4
-      $checked:
-        image-clip: 0 4 7 4
-      $!on:
-        image-source:
-      $on:
-        image-source: /images/game/entergame/sort-button
 
-    UIButton
+    CLColumna
       id: vocationSort
-      size: 90 14
-      anchors.top: parent.top
-      anchors.left: parent.left
-      margin-left: 410
-      margin-top: 2
-      !text: tr('Vocation')
-      text-offset: -10 0
-      font: verdana-11px-monochrome
-      color: #c0c0c0
-      image-source: /images/game/entergame/sort-button
-      image-clip: 0 0 7 4
-      image-size: 7 4
-      image-offset: 82 5
+      width: 100
+      margin-left: 360
+      image-offset: 42 12
+      !text: tr('Clase')
       @onClick: onSortButtonClick(self, 4)
-      $pressed:
-        color: #9d9d9d
-        image-clip: 0 4 7 4
-      $checked:
-        image-clip: 0 4 7 4
-      $!on:
-        image-source:
-      $on:
-        image-source: /images/game/entergame/sort-button
 
-    UIButton
+    CLColumna
       id: worldSort
-      size: 230 14
-      anchors.top: parent.top
-      anchors.left: parent.left
-      margin-left: 500
-      margin-top: 2
-      !text: tr('World')
-      text-offset: -85 0
-      font: verdana-11px-monochrome
-      color: #c0c0c0
-      image-source: /images/game/entergame/sort-button
-      image-clip: 0 0 7 4
-      image-size: 7 4
-      image-offset: 212 5
+      width: 150
+      margin-left: 470
+      image-offset: 48 12
+      !text: tr('Mundo')
       @onClick: onSortButtonClick(self, 5)
-      $pressed:
-        color: #9d9d9d
-        image-clip: 0 4 7 4
-      $checked:
-        image-clip: 0 4 7 4
-      $!on:
-        image-source:
-      $on:
-        image-source: /images/game/entergame/sort-button
+
+  TextList
+    id: characters
+    anchors.top: characterTable.bottom
+    anchors.left: parent.left
+    anchors.right: characterListScrollBar.left
+    anchors.bottom: buttonNuevo.top
+    margin-bottom: 16
+    background-color: alpha
+    focusable: false
+    vertical-scrollbar: characterListScrollBar
+    auto-focus: first
 
   VerticalScrollBar
     id: characterListScrollBar
     anchors.top: parent.top
-    anchors.bottom: accountStatusCaption.top
+    anchors.bottom: buttonNuevo.top
     anchors.right: parent.right
-    margin-bottom: 5
-    step: 14
+    margin-top: 28
+    margin-bottom: 16
+    step: 16
     pixels-scroll: true
-
-  VerticalSeparator
-    anchors.left: parent.left
-    anchors.top: parent.top
-    anchors.bottom: prev.bottom
-    margin-left: 249
-    @onSetup: |
-      if not(g_game.getFeature(GameEnterGameShowAppearance)) then
-        self:hide()
-      end
-
-  VerticalSeparator
-    anchors.left: parent.left
-    anchors.top: parent.top
-    anchors.bottom: prev.bottom
-    margin-left: 349
-    @onSetup: |
-      if not(g_game.getFeature(GameEnterGameShowAppearance)) then
-        self:hide()
-      end
-
-  VerticalSeparator
-    anchors.left: parent.left
-    anchors.top: parent.top
-    anchors.bottom: prev.bottom
-    margin-left: 409
-    @onSetup: |
-      if not(g_game.getFeature(GameEnterGameShowAppearance)) then
-        self:hide()
-      end
-
-  VerticalSeparator
-    anchors.left: parent.left
-    anchors.top: parent.top
-    anchors.bottom: prev.bottom
-    margin-left: 500
-    @onSetup: |
-      if not(g_game.getFeature(GameEnterGameShowAppearance)) then
-        self:hide()
-      end
 
   Label
     id: accountStatusCaption
@@ -498,6 +291,7 @@ MainWindow
 
   HorizontalSeparator
     id: separator
+    visible: false
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.bottom: premiumBenefitsPanel.top
@@ -694,33 +488,39 @@ MainWindow
   Button
     id: autoReconnect
     visible: false
+    width: 140
     anchors.left: parent.left
     anchors.bottom: parent.bottom
-    @onSetup: |
-      if g_game.getFeature(GameEnterGameShowAppearance) then
-        self:setWidth(140)
-      else
-        self:setWidth(75)
-        self:setFont('small-9px')
-      end
-    $!on:
-      image-color: red
-    $on:
-      image-color: green
 
   Button
-    id: buttonOk
-    !text: tr('Ok')
-    width: 64
-    anchors.right: next.left
+    id: buttonNuevo
+    !text: tr('Nuevo personaje')
+    size: 132 28
+    anchors.left: parent.left
     anchors.bottom: parent.bottom
-    margin-right: 10
+    @onClick: CharacterList.nuevoPersonaje()
+
+  Label
+    id: cupo
+    anchors.left: buttonNuevo.right
+    anchors.verticalCenter: buttonNuevo.verticalCenter
+    margin-left: 12
+    text-auto-resize: true
+    color: $otmmo-text-2
+
+  PrimaryButton
+    id: buttonOk
+    !text: tr('Entrar')
+    size: 96 28
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
     @onClick: CharacterList.doLogin()
 
   Button
     id: buttonCancel
-    !text: tr('Cancel')
-    width: 64
-    anchors.right: parent.right
+    !text: tr('Volver')
+    size: 88 28
+    anchors.right: buttonOk.left
     anchors.bottom: parent.bottom
+    margin-right: 8
     @onClick: CharacterList.hide(true)

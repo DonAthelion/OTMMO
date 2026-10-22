@@ -50,7 +50,7 @@ MainWindow
     anchors.left: parent.left
     anchors.right: parent.right
     margin-top: 14
-    height: 22
+    height: 24
     layout:
       type: horizontalBox
       spacing: 4

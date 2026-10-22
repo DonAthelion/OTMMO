@@ -29,6 +29,17 @@ local function enviar(texto)
     end
 end
 
+-- Para game_hud (contador del botón de misiones): cuántas están listas para entregar.
+function getListas()
+    local n = 0
+    for _, m in ipairs(activas) do
+        if m.completa then
+            n = n + 1
+        end
+    end
+    return n
+end
+
 -- Para game_mapa: marcas por NPC («!» / «?»)
 function getMarcas()
     return marcas

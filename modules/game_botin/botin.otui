@@ -1,0 +1,208 @@
+// OT-MMO: botín de jefe a dados (Necesidad, Codicia o Pasar), estilo WoW con la guía de diseño (tokens pizarra, Geist).
+// Una tarjeta por pieza; varias se apilan en BotinPila (a media altura, a la derecha). Lo llena game_botin.lua.
+BotinPila < Panel
+  width: 300
+  focusable: false
+  phantom: true
+  layout:
+    type: verticalBox
+    spacing: 8
+    fit-children: true
+
+// Ícono a 8 px del borde y texto detrás (el texto no respeta el padding: va con text-offset; los hijos sí, y el
+// Button base trae padding 10, de ahí el margen de -2). Pulsado baja el texto 1 px como el Button base.
+BotinBoton < Button
+  size: 84 24
+  text-align: left
+  text-offset: 28 0
+
+  $pressed !disabled:
+    text-offset: 28 1
+
+  UIWidget
+    id: icono
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: -2
+    size: 16 16
+    image-color: $otmmo-text
+    phantom: true
+
+BotinFila < Panel
+  height: 18
+  phantom: true
+
+  Label
+    id: nombre
+    anchors.left: parent.left
+    anchors.right: eleccion.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text-2
+    text-auto-resize: false
+    height: 16
+
+  Label
+    id: eleccion
+    anchors.right: tirada.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+    width: 76
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text-2
+    text-auto-resize: false
+    height: 16
+
+  Label
+    id: tirada
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 64
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text-2
+    text-align: right
+    text-auto-resize: false
+    height: 16
+
+BotinTirada < Panel
+  width: 300
+  height: 120
+  background-color: $otmmo-bg-2
+  border-width: 1
+  border-color: $otmmo-border
+  padding: 12
+
+  UIItem
+    id: item
+    anchors.top: parent.top
+    anchors.left: parent.left
+    size: 32 32
+    virtual: true
+    image-source: /images/ui/rarity_frames
+    image-clip: 0 0 32 32
+
+  Label
+    id: cuenta
+    anchors.top: parent.top
+    anchors.right: parent.right
+    width: 36
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text-2
+    text-align: right
+    text-auto-resize: false
+    height: 16
+
+  Label
+    id: nombre
+    anchors.top: item.top
+    anchors.left: item.right
+    anchors.right: cuenta.left
+    margin-left: 12
+    margin-right: 8
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-md
+    color: $otmmo-text
+    text-auto-resize: false
+    height: 16
+
+  Label
+    id: detalle
+    anchors.top: nombre.bottom
+    anchors.left: nombre.left
+    anchors.right: parent.right
+    margin-top: 2
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text-2
+    text-auto-resize: false
+    height: 16
+
+  Panel
+    id: botones
+    anchors.top: item.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 12
+    height: 24
+
+    BotinBoton
+      id: necesidad
+      anchors.top: parent.top
+      anchors.left: parent.left
+      width: 96
+      text: Necesidad
+
+    BotinBoton
+      id: codicia
+      anchors.top: parent.top
+      anchors.left: necesidad.right
+      margin-left: 6
+      text: Codicia
+
+    BotinBoton
+      id: pasar
+      anchors.top: parent.top
+      anchors.right: parent.right
+      text: Pasar
+
+  Label
+    id: motivo
+    anchors.top: botones.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 4
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    text-auto-resize: false
+    height: 14
+    visible: false
+
+  Label
+    id: estado
+    anchors.top: item.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 12
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text-2
+    text-auto-resize: false
+    height: 24
+    text-align: left
+    visible: false
+
+  Panel
+    id: filas
+    anchors.top: item.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+    height: 18
+    visible: false
+    layout:
+      type: verticalBox
+      fit-children: true
+
+  Panel
+    id: barra
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 4
+    background-color: $otmmo-bg
+    phantom: true
+
+    Panel
+      id: fill
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      width: 276
+      background-color: $otmmo-accent
+      phantom: true

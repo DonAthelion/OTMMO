@@ -676,6 +676,10 @@ function StatusIconBar.refreshIcons()
     if not statusIconPanel then
         return
     end
+    -- OT-MMO: los estados se ven arriba a la izquierda con su tiempo (game_estados, opcode 121). Esta columna de
+    -- Tibia ya no se muestra (pedido del usuario, 22-oct).
+    StatusIconBar.clearAll()
+    do return end
 
     if not g_game.isOnline() then
         StatusIconBar.clearAll()

@@ -1,28 +1,99 @@
-// OT-MMO: HUD de la esquina derecha (arte en arte/iconos-hud/build.py).
-// Micromenú: un botón-icono por ventana. Reposo tenue, hover pleno con borde oro, pulsado 1 px abajo,
-// ventana abierta = borde oro fijo (estado, no decoración).
-BotonMicro < UIButton
+// OT-MMO: HUD (fase 3, concepto A.6b de la guía de diseño).
+// Micromenú: grupo aparte a la derecha de la barra de acción, 6 botones con íconos de línea propios
+// (data/images/game/hud/iconos, scripts/generar-iconos-hud.py) y contador pequeño. Ventana abierta = borde acento.
+// Minimapa: contenedor pizarra con el minimapa redondo, N/S/E/O y dos columnas de botones (zoom, centrar, mapa |
+// buscar grupo, logros, misiones, opciones).
+BotonMicro < GameIconButton
   size: 32 32
-  image-source: /images/ui/item
-  image-color: #c8b898
-  opacity: 0.88
-  border-width: 1
-  border-color: #3a3326
-  $hover:
-    opacity: 1
-    border-color: #a3824c
-  $pressed:
-    margin-top: 1
-  $on:
-    opacity: 1
-    border-color: #e0c27a
 
-  UIItem
-    id: icono
+  GameCounter
+    id: contador
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: -5
+    margin-right: -5
+
+BotonMapa < GameIconButton
+  size: 28 28
+
+  GameCounter
+    id: contador
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: -5
+    margin-right: -5
+
+PuntoCardinal < Label
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-xs
+  color: $otmmo-text-2
+  text-auto-resize: true
+  phantom: true
+
+MarcoMinimapa < GameHudPanel
+  id: marcoMinimapa
+  size: 264 192
+
+  UIWidget
+    id: columnaIzq
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    size: 28 130
+    layout:
+      type: verticalBox
+      spacing: 6
+
+  UIWidget
+    id: hueco
     anchors.centerIn: parent
-    size: 30 30
-    virtual: true
+    size: 176 176
     phantom: true
+
+  UIWidget
+    id: columnaDer
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+    size: 28 130
+    layout:
+      type: verticalBox
+      spacing: 6
+
+  // aro y puntos cardinales: encima del minimapa (game_hud.lua lo sube tras mover el minimapa aquí)
+  UIWidget
+    id: rosa
+    anchors.fill: hueco
+    phantom: true
+    focusable: false
+    image-source: /images/game/hud/iconos/aro
+
+    PuntoCardinal
+      id: norte
+      text: N
+      color: $otmmo-text
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+
+    PuntoCardinal
+      id: sur
+      text: S
+      anchors.bottom: parent.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+
+    PuntoCardinal
+      id: este
+      text: E
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 2
+
+    PuntoCardinal
+      id: oeste
+      text: O
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 1
 
 CasillaBolsa < Item
   size: 34 34
@@ -31,8 +102,6 @@ CasillaBolsa < Item
 VentanaHud < Window
   size: 220 200
   focusable: false
-  ttf-font: cinzel
-  ttf-font-size: 13
   padding-top: 32
   padding-left: 10
   padding-right: 10
@@ -143,12 +212,12 @@ VentanaBolsas < VentanaHud
     anchors.right: parent.right
     color: #8a8170
 
-Micromenu < UIWidget
+Micromenu < GameHudPanel
   id: micromenu
   focusable: false
-  phantom: true
-  height: 32
+  height: 46
+  padding: 7
   layout:
     type: horizontalBox
-    spacing: 2
+    spacing: 4
     fit-children: true

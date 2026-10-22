@@ -75,34 +75,10 @@ function getBackground()
     return background
 end
 
--- ðŸ”„ example of how to use the particles widget
+-- OT-MMO: sin partículas en el fondo (guía A.10: nada de brillos ni decoración gratuita).
 function startBackgroundEffectLoop()
     if bgEffectEvent then
         removeEvent(bgEffectEvent)
         bgEffectEvent = nil
     end
-
-    local function switchEffect()
-        if not background then
-            return
-        end
-
-        local particlesWidget = background:getChildById('particles') -- background is the root widget of the background module
-        if not particlesWidget then
-            return
-        end
-
-        if toggleState then
-            particlesWidget:setEffect('background-effect')
-        else
-            particlesWidget:setEffect('background2-effect')
-        end
-        toggleState = not toggleState
-
-        -- repeat every 5 seconds (adjust the time you want)
-        bgEffectEvent = scheduleEvent(switchEffect, timeLoopBackgroundEffect)
-    end
-
-    -- start the first effect change
-    switchEffect()
 end

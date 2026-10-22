@@ -34,6 +34,8 @@ Module
     - game_mercado
     - game_avisos
     - game_objetivo
+    - game_estados
+    - game_botin
     - game_cine
     - game_impacto
     - game_outfit

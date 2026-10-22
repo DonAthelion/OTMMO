@@ -446,6 +446,12 @@ function getRamas()
     return datos and datos.ramas, datos and datos.espec
 end
 
+-- Para game_hud (contador del botón de talentos): puntos sin gastar en la rama elegida; nil si aún no hay datos.
+function getLibres()
+    local r = datos and ramaActual()
+    return r and libres(r) or nil
+end
+
 function pedirDatos()
     enviar('P')
 end

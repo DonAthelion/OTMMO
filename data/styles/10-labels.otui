@@ -1,5 +1,7 @@
 Label < UILabel
   font: $var-font
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-sm
   color: $var-text-color
 
   $disabled:
@@ -7,17 +9,35 @@ Label < UILabel
 
 FlatLabel < UILabel
   font: verdana-11px-antialised
-  color: #dfdfdf
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text
   size: 86 20
   text-offset: 3 3
   image-source: /images/ui/panel_flat
   image-border: 1
 
   $disabled:
-    color: #dfdfdf88
+    color: $otmmo-text-disabled
 
 MenuLabel < Label
 
 GameLabel < UILabel
   font: verdana-11px-antialised
-  color: #dfdfdf
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text
+
+// Etiqueta de campo (encima del campo) y error del campo (debajo). Guía A.5 / Taste: label arriba, error abajo.
+FieldLabel < Label
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text-2
+  height: 16
+
+FieldError < Label
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-error-text
+  text-wrap: true
+  text-auto-resize: true

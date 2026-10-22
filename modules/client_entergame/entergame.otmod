@@ -13,6 +13,7 @@ Module
     dofile 'entergame'
     dofile 'characterlist'
     dofile 'createAccount'
+    dofile 'crearPersonaje'
     EnterGame.init()
     CharacterList.init()
 

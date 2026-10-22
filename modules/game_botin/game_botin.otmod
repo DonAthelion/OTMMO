@@ -1,0 +1,9 @@
+Module
+  name: game_botin
+  description: OT-MMO - botin de jefe a dados (Necesidad, Codicia o Pasar), estilo WoW (opcode 122)
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_botin ]
+  @onLoad: botinController:init()
+  @onUnload: botinController:terminate()

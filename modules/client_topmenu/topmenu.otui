@@ -35,12 +35,14 @@ PingWidget < UIWidget
       
 TopMenuPanel 
   id: topMenu
+  // OT-MMO: sin losa; los iconos quedan a la derecha, en la fila del nombre del juego (client_background).
   anchors.top: parent.top
-  anchors.horizontalCenter: parent.horizontalCenter
-  width: 1020
+  anchors.left: parent.left
+  anchors.right: parent.right
   height: 32
-  image-source: /images/ui/top_bar_login
-  image-border: 5
+  margin-top: 10
+  margin-right: 20
+  image-source:
 
   TopMenuButtonsPanel
     id: topLeftTogglesPanel

@@ -50,16 +50,7 @@ DgBotin < Panel
     virtual: true
     phantom: true
 
-DgPestana < Label
-  height: 20
-  padding: 0 8
-  ttf-font: geistmono
-  ttf-font-size: 10
-  color: #8a8170
-  text-auto-resize: true
-  text-align: center
-  $hover:
-    color: #ebe5d8
+DgPestana < GameTab
 
 DgMiembro < Panel
   size: 146 150
@@ -208,10 +199,10 @@ MainWindow
     anchors.left: tBotin.left
     anchors.right: parent.right
     margin-top: 6
-    height: 21
+    height: 24
     layout:
       type: horizontalBox
-      spacing: 2
+      spacing: 4
 
   Panel
     id: lineaPestanas
@@ -219,7 +210,7 @@ MainWindow
     anchors.left: pestanas.left
     anchors.right: parent.right
     height: 1
-    background-color: #2a2620
+    background-color: $otmmo-border
 
   Panel
     id: rejilla
@@ -243,7 +234,7 @@ MainWindow
     height: 28
     text-auto-resize: false
     text-wrap: true
-    text: Botín personal: al vencer al jefe, cada uno recibe una pieza de su clase.
+    text: Botín de grupo: el jefe suelta 2 o 3 piezas y se tiran a dados (Necesidad, Codicia o Pasar).
 
   DgSeccion
     id: tEncuentros

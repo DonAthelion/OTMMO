@@ -1,34 +1,59 @@
+// GameButton (guía A.5). buttons.png (scripts/generar-piel.py) apila 6 estados de 20 px:
+// 0 normal (surface) · 20 hover (surface claro, borde claro) · 40 pulsado (bg-2) · 60 foco/seleccionado
+// (borde acento) · 80 desactivado (bg-2) · 100 seleccionado + hover (surface claro, borde acento).
+// Gana el último estado que aplica: el hover va ANTES que el seleccionado para no taparlo (Hombre/Mujer),
+// y el foco solo se pinta sin el ratón encima. Pulsado baja el texto 1 px (B.5).
 Button < UIButton
   font: cipsoftFont
-  color: #dfdfdfff
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text
   size: 43 20
-  text-offset: 0 2
+  text-offset: 0 0
   image-source: /images/ui/buttons
   image-clip: 0 0 43 20
-  image-border: 1
+  image-border: 3
   padding: 10
   opacity: 1.0
   click-sound: 2774
 
+  $focus !disabled !hover:
+    image-clip: 0 60 43 20
+
   $hover !disabled:
-    image-clip: 0 0 43 20
+    image-clip: 0 20 43 20
 
-  $pressed:
-    image-clip: 0 20 43 20
-    text-offset: 1 1
-  
-  $on:
-    image-clip: 0 20 43 20
-    text-offset: 1 1
+  $on !disabled:
+    image-clip: 0 60 43 20
 
-  $checked:
-    image-clip: 0 20 43 20
-    text-offset: 1 1
+  $checked !disabled:
+    image-clip: 0 60 43 20
+
+  $hover on !disabled:
+    image-clip: 0 100 43 20
+
+  $hover checked !disabled:
+    image-clip: 0 100 43 20
+
+  $pressed !disabled:
+    image-clip: 0 40 43 20
+    text-offset: 0 1
 
   $disabled:
-    color: #dfdfdf88
-    opacity: 0.8
+    image-clip: 0 80 43 20
+    color: $otmmo-text-disabled
+    opacity: 1.0
     change-cursor-image: false
+
+// GameButton principal: la acción primaria de una pantalla (Ingresar, Siguiente, Crear). Una por pantalla.
+// button_primary.png (generar-piel.py) apila 5 estados de 20 px: normal (acento) · hover · pulsado ·
+// foco (borde claro) · desactivado (bg-2). Texto bg sobre acento (contraste ~8:1).
+PrimaryButton < Button
+  image-source: /images/ui/button_primary
+  color: $otmmo-bg
+
+  $disabled:
+    color: $otmmo-text-disabled
 
 TabButton < UIButton
   size: 22 23
@@ -37,23 +62,23 @@ TabButton < UIButton
   image-clip: 0 0 22 23
   image-border: 3
   text-offset: 0 1
-  icon-color: #dfdfdf
-  color: #dfdfdf
+  icon-color: $otmmo-text
+  color: $otmmo-text-2
   change-cursor-image: true
   cursor: pointer
 
   $hover !on:
     image-clip: 0 23 22 23
-    color: #dfdfdf
+    color: $otmmo-text
 
   $disabled:
     image-color: #dfdfdf66
-    icon-color: #dfdfdf
+    icon-color: $otmmo-text-2
     change-cursor-image: false
 
   $on:
     image-clip: 0 46 22 23
-    color: #dfdfdf
+    color: $otmmo-text
 
 NextButton < UIButton
   size: 12 21
@@ -211,8 +236,11 @@ NextQtButton < UIButton
   $disabled:
     image-clip: 48 16 16 16
 
+// Mismos estados que Button (button.png: 0 normal · 23 hover · 46 pulsado).
 QtButton < UIButton
   font: cipsoftFont
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-sm
   size: 106 23
   text-offset: 0 0
   image-source: /images/ui/button
@@ -220,15 +248,18 @@ QtButton < UIButton
   image-border: 3
   padding: 5 10 5 10
   opacity: 1.0
-  color: #b9b9b9ff
+  color: $otmmo-text
 
-  $pressed:
+  $hover !disabled:
+    image-clip: 0 23 22 23
+
+  $pressed !disabled:
     image-clip: 0 46 22 23
-    text-offset: 1 1
+    text-offset: 0 1
 
   $disabled:
-    color: #dfdfdf88
-    opacity: 0.8
+    color: $otmmo-text-disabled
+    opacity: 1.0
 
 BigPremiumButton < UIButton
   size: 128 37

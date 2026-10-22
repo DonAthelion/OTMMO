@@ -1,11 +1,11 @@
 Window < UIWindow
   font: verdana-11px-antialised
-  ttf-font: cinzel
-  ttf-font-size: 13
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-lg
   size: 200 200
   opacity: 1
-  color: #c7a86b
-  text-offset: 0 6
+  color: $otmmo-text
+  text-offset: 0 5
   text-align: top
   image-source: /images/ui/window
   image-border: 6
@@ -17,7 +17,7 @@ Window < UIWindow
   display-sound: 2785
 
   $disabled:
-    color: #dfdfdf88
+    color: $otmmo-text-disabled
 
   $dragging:
     opacity: 0.8
@@ -53,8 +53,10 @@ UpdaterMainWindow < StaticWindow
 
 NewWindow < UIWindow
   font: Verdana Bold-11px
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-sm
   size: 200 200
-  color: #909090
+  color: $otmmo-text
   text-offset: -2 1
   image-source: /images/ui/popupwindow
   image-border: 4
@@ -81,8 +83,10 @@ NewStaticMainWindow < NewStaticWindow
 
 WindowCyclopedia < UIWindow
   font: Verdana Bold-11px
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-sm
   size: 200 200
-  color: #909090
+  color: $otmmo-text
   text-offset: -2 1
   image-source: /images/ui/popupwindow
   image-border: 4
@@ -94,8 +98,10 @@ WindowCyclopedia < UIWindow
 
 WindowPodium < UIWindow
   font: Verdana Bold-11px
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-sm
   size: 200 200
-  color: #909090
+  color: $otmmo-text
   text-offset: -2 1
   image-source: /images/ui/popupwindow
   image-border: 4

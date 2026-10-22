@@ -1,0 +1,9 @@
+Module
+  name: game_estados
+  description: OT-MMO - beneficios y perjuicios arriba a la izquierda, con el tiempo que les queda (opcode 121)
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_estados ]
+  @onLoad: estadosController:init()
+  @onUnload: estadosController:terminate()
