@@ -403,6 +403,13 @@ local function ajustarZonas()
     for _, z in ipairs(zonas) do
         local cam = z.mm:getCameraPosition()
         local ver = cam ~= nil and cam.z == z.z
+        if ver and z.redondo then
+            -- minimapa de la esquina: es redondo; lo que cae fuera del círculo no se dibuja
+            local a, b = z.mm:getRect(), z.w:getRect()
+            local dx = (b.x + b.width / 2) - (a.x + a.width / 2)
+            local dy = (b.y + b.height / 2) - (a.y + a.height / 2)
+            ver = dx * dx + dy * dy <= (a.width / 2) * (a.width / 2)
+        end
         z.w:setVisible(ver)
         if ver and z.r > 0 then
             local px = math.max(16, math.floor((2 * z.r + 1) * z.mm:getScale()))
@@ -416,7 +423,9 @@ end
 
 function pintarZonas()
     quitarZonas()
-    for _, mm in ipairs(minimapas()) do
+    for k, mm in ipairs(minimapas()) do
+        mm:setClipping(true) -- lo que se sale del recuadro del minimapa no se dibuja
+        local redondo = k == 1 and mm:getParent():getParent():getId() == 'mainmappanel'
         for _, m in ipairs(activas) do
             for _, d in ipairs(m.donde or {}) do
                 local pos = { x = d.x, y = d.y, z = d.z }
@@ -426,14 +435,14 @@ function pintarZonas()
                     area:setPhantom(true)
                     mm:insertChild(1, area) -- debajo de cruces, banderas y lugares
                     mm:centerInPosition(area, pos)
-                    table.insert(zonas, { w = area, mm = mm, z = d.z, r = d.r })
+                    table.insert(zonas, { w = area, mm = mm, z = d.z, r = d.r, redondo = redondo })
                 end
                 local icono = g_ui.createWidget('UIWidget', mm)
                 icono:setImageSource(IMG_OBJ .. 'obj-' .. d.tipo)
                 icono:setSize({ width = 13, height = 13 })
                 icono:setTooltip((TIPO[d.tipo] or '') .. ': ' .. m.nombre)
                 mm:centerInPosition(icono, pos)
-                table.insert(zonas, { w = icono, mm = mm, z = d.z, r = 0 })
+                table.insert(zonas, { w = icono, mm = mm, z = d.z, r = 0, redondo = redondo })
             end
         end
     end
@@ -458,10 +467,11 @@ function misionesController:onInit()
     diario = g_ui.displayUI('diario')
     diario:hide()
     seguimiento = g_ui.loadUI('seguimiento', modules.game_interface.getRootPanel())
+    -- a la izquierda de la columna derecha (minimapa, aljaba, bolsas): encima de ella tapaba esas ventanas (22-oct)
     seguimiento:addAnchor(AnchorTop, 'parent', AnchorTop)
-    seguimiento:addAnchor(AnchorRight, 'parent', AnchorRight)
-    seguimiento:setMarginTop(184)
-    seguimiento:setMarginRight(8)
+    seguimiento:addAnchor(AnchorRight, 'gameRightExtraPanel', AnchorLeft)
+    seguimiento:setMarginTop(8)
+    seguimiento:setMarginRight(10)
     seguimiento:hide()
     plegado = g_settings.getBoolean('misionesPlegado', false)
     ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
