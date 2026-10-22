@@ -254,6 +254,9 @@ function consoleController:onInit()
     end, consolePanel)
   
     g_keyboard.bindKeyDown('Enter', switchChatOnCall, consolePanel)
+    -- OT-MMO: si el foco quedó en otra ventana (mapa, misiones, buscador...), Enter no pasa por consolePanel y no abría
+    -- el chat. La raíz lo atiende solo cuando el foco no pasa por el chat ni por otra caja de texto (la del NPC).
+    g_keyboard.bindKeyDown('Enter', enterDesdeRaiz, rootWidget)
     g_keyboard.bindKeyDown('Escape', disableChatOnCall, consolePanel)
     g_keyboard.bindKeyPress('Ctrl+A', function()
         consoleTextEdit:clearText()
@@ -428,7 +431,35 @@ function switchChat(enabled)
     end
 end
 
+local enterDelChat = 0 -- g_clock.millis() del último Enter que atendió consolePanel
+function enterDesdeRaiz()
+    if g_clock.millis() - enterDelChat < 50 then
+        return false -- este mismo Enter ya lo atendió el chat (abrir o enviar)
+    end
+    local w = rootWidget
+    while w:getFocusedChild() do
+        w = w:getFocusedChild()
+        if w == consolePanel then
+            return false -- ya lo atendió switchChatOnCall
+        end
+    end
+    if w:getClassName() == 'UITextEdit' and w:isVisible() then
+        return false
+    end
+    switchChatOnCall()
+    if isChatEnabled() then
+        -- foco en toda la cadena hasta la raíz (recursiveFocus se salta los padres no enfocables y la deja rota)
+        local hijo, padre = consoleTextEdit, consoleTextEdit:getParent()
+        while padre do
+            padre:focusChild(hijo, ActiveFocusReason)
+            hijo, padre = padre, padre:getParent()
+        end
+    end
+    return true
+end
+
 function switchChatOnCall()
+    enterDelChat = g_clock.millis()
     if not g_game.isOnline() or modules.game_hotkeys.areHotkeysDisabled() then
         return
     end
@@ -469,6 +500,7 @@ end
 
 function consoleController:onTerminate()
     save()
+    g_keyboard.unbindKeyDown('Enter', enterDesdeRaiz, rootWidget)
     Keybind.delete("Chat Channel", "Close Current Channel")
     Keybind.delete("Chat Channel", "Next Channel")
     Keybind.delete("Chat Channel", "Previous Channel")
