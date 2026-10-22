@@ -1,0 +1,386 @@
+-- OT-MMO: misiones estilo WoW. Solo dibuja y pide: el servidor (server/scripts/misiones/misiones.lua) decide qué
+-- misión ofrece cada NPC, cuenta el progreso y da las recompensas. Opcode extendido 111 (JSON):
+--   «E|{activas, marcas}»  estado: misiones en curso y marcas por NPC («!» tiene misión, «?» puedes entregar)
+--   «V|{…}»                abre la ventana de una misión (modo ofrecer, progreso o entregar) · «M|texto» aviso
+--   El cliente envía «P» (pedir estado), «A|id» (aceptar), «C|id» (completar) y «X|id» (abandonar).
+-- Las marcas las pone este cliente sobre los NPC que ve: el estado es de cada jugador, así que no sirven los íconos de
+-- criatura del servidor, que ven todos.
+local OPCODE = 111
+local IMAGEN = { ['!'] = '/modules/game_misiones/images/marca-mision', ['?'] = '/modules/game_misiones/images/marca-entrega' }
+local ORO, APAGADO, CENIZA = '#c7a86b', '#8a8170', '#4b4539'
+local CALIDAD = { [1] = { 'Poco común', '#4cc94c' }, [2] = { 'Rara', '#3d8fe0' }, [3] = { 'Épica', '#b05ce6' } }
+local MAX_SEGUIDAS = 4
+
+misionesController = Controller:new()
+
+local ventana, diario, seguimiento = nil, nil, nil
+local activas, marcas = {}, {}
+local abierta, elegida = nil, nil
+local plegado = false
+local ciclo, cicloPos = nil, nil
+
+local function enviar(texto)
+    local protocol = g_game.getProtocolGame()
+    if protocol then
+        protocol:sendExtendedOpcode(OPCODE, texto)
+    end
+end
+
+local function porId(id)
+    for _, m in ipairs(activas) do
+        if m.id == id then
+            return m
+        end
+    end
+end
+
+-- Marcas sobre los NPC ------------------------------------------------------------------------------------------------
+-- Widgets de interfaz sobre el mapa (como el rótulo de crítico de game_impacto), no efectos adjuntos: un efecto
+-- pegado a la criatura lo tapa el muro de la casilla de arriba (Hermana Lys, junto al muro del templo).
+local capas = {} -- [idCriatura] = widget con la imagen de la marca
+
+local function quitarCapa(id)
+    if capas[id] then
+        capas[id]:destroy()
+        capas[id] = nil
+    end
+end
+
+-- Cada segundo: qué NPC a la vista llevan marca y cuál.
+local function pintarMarcas()
+    local yo = g_game.getLocalPlayer()
+    local mapa = modules.game_interface.getMapPanel()
+    if not yo or not mapa then
+        return
+    end
+    local vistos = {}
+    for _, c in ipairs(g_map.getSpectators(yo:getPosition(), false)) do
+        local quiere = c:isNpc() and marcas[c:getName()]
+        if quiere and IMAGEN[quiere] then
+            local id = c:getId()
+            vistos[id] = true
+            local w = capas[id]
+            if not w then
+                w = g_ui.createWidget('UIWidget', mapa)
+                w:setPhantom(true)
+                capas[id] = w
+            end
+            if w.simbolo ~= quiere then
+                w:setImageSource(IMAGEN[quiere])
+                w.simbolo = quiere
+            end
+        end
+    end
+    for id in pairs(capas) do
+        if not vistos[id] then
+            quitarCapa(id)
+        end
+    end
+end
+
+-- Cada 40 ms: encima del nombre del NPC, al tamaño de la casilla y con un balanceo lento (se ve de reojo).
+local function colocarMarcas()
+    local mapa = modules.game_interface.getMapPanel()
+    if not mapa then
+        return
+    end
+    local vaiven = math.sin(g_clock.millis() / 380) * 2
+    for id, w in pairs(capas) do
+        local c = g_map.getCreatureById(id)
+        local r = c and mapa:getTileRect(c:getPosition())
+        if r and r.width > 0 then
+            local ancho = math.floor(r.width * 0.6)
+            local alto = math.floor(ancho * 1.6)
+            w:resize(ancho, alto)
+            w:setPosition({ x = r.x + math.floor((r.width - ancho) / 2) - math.floor(r.width / 4),
+                            y = r.y - alto - math.floor(r.width * 0.5) + math.floor(vaiven) })
+            w:show()
+        else
+            w:hide()
+        end
+    end
+end
+
+-- L no debe abrir el diario mientras se escribe en otra caja (ventana de NPC, terminal), como I/B en game_hud.
+local function escribiendo()
+    local w = rootWidget
+    while w:getFocusedChild() do
+        w = w:getFocusedChild()
+    end
+    return w:getClassName() == 'UITextEdit' and w:isVisible()
+end
+
+-- Objetivos (ventana y diario) ------------------------------------------------------------------------------------------
+local function pintarObjetivos(panel, objetivos, conProgreso)
+    panel:destroyChildren()
+    for _, o in ipairs(objetivos) do
+        local w = g_ui.createWidget('MiObjetivo', panel)
+        local hecho = conProgreso and o.actual >= o.total
+        w.texto:setText(o.texto)
+        if o.total > 1 then
+            w.cuenta:setText(conProgreso and (o.actual .. '/' .. o.total) or tostring(o.total))
+        end
+        w.casilla:setBackgroundColor(hecho and ORO or '#00000000')
+        w.casilla:setBorderColor(hecho and ORO or CENIZA)
+        w.texto:setColor(hecho and APAGADO or '#b9b1a1')
+        w.cuenta:setColor(hecho and ORO or APAGADO)
+    end
+end
+
+local function meta(d)
+    return (d.cadena ~= '' and (d.cadena .. '  \183  ') or '') .. d.zona
+end
+
+-- Ventana de misión ----------------------------------------------------------------------------------------------------
+function abrirVentana(d)
+    abierta = d
+    ventana:setText(d.npc)
+    ventana.meta:setText(meta(d) .. (d.repetible == 'diaria' and '  \183  diaria' or ''))
+    ventana.nombre:setText(d.nombre)
+    ventana.texto:setText(d.texto)
+    pintarObjetivos(ventana.objetivos, d.objetivos, d.modo ~= 'ofrecer')
+    local r = d.recompensa
+    local partes = {}
+    if r.exp > 0 then table.insert(partes, r.exp .. ' de experiencia') end
+    if r.oro > 0 then table.insert(partes, r.oro .. ' de oro') end
+    ventana.exp:setText(table.concat(partes, '  \183  '))
+    ventana.premios:destroyChildren()
+    for _, o in ipairs(r.objetos) do
+        local w = g_ui.createWidget('MiPremio', ventana.premios)
+        w.marco.item:setItemId(o.id)
+        if o.n > 1 then
+            w.marco.item:setItemCount(o.n)
+        end
+        local c = CALIDAD[o.calidad or 0]
+        w.nombre:setText((o.n > 1 and (o.n .. ' \215 ') or '') .. o.nombre .. (c and ('\n' .. c[1]) or ''))
+        if c then
+            w.marco:setBorderColor(c[2])
+        end
+    end
+    local hayPremio = #partes > 0 or #r.objetos > 0
+    ventana.tRecompensa:setVisible(hayPremio)
+    ventana.exp:setVisible(hayPremio)
+    if d.modo == 'ofrecer' then
+        ventana.principal:setText('Aceptar')
+        ventana.secundario:setText('Rechazar')
+        ventana.secundario:show()
+    elseif d.modo == 'entregar' then
+        ventana.principal:setText('Completar')
+        ventana.secundario:setText('M\225s tarde')
+        ventana.secundario:show()
+    else
+        ventana.principal:setText('Entendido')
+        ventana.secundario:hide()
+    end
+    ventana:show()
+    ventana:raise()
+    ventana:focus()
+    -- la altura sigue al contenido: el texto y los premios varían mucho entre misiones
+    scheduleEvent(function()
+        if not ventana or not ventana:isVisible() then return end
+        local abajo = (hayPremio and ventana.premios or ventana.objetivos)
+        local fin = abajo:getY() + abajo:getHeight() - ventana:getY()
+        ventana:setHeight(math.max(300, fin + 26 + 22 + ventana:getPaddingBottom()))
+    end, 50)
+    scheduleEvent(function() -- el diálogo del NPC se abre justo después del saludo
+        if ventana and ventana:isVisible() then ventana:raise() end
+    end, 150)
+end
+
+function cerrarVentana()
+    abierta = nil
+    if ventana then
+        ventana:hide()
+    end
+end
+
+function principal()
+    if abierta and abierta.modo == 'ofrecer' then
+        enviar('A|' .. abierta.id)
+    elseif abierta and abierta.modo == 'entregar' then
+        enviar('C|' .. abierta.id)
+    end
+    cerrarVentana()
+end
+
+-- Diario (L) -----------------------------------------------------------------------------------------------------------
+local function pintarDiario()
+    diario.lista:destroyChildren()
+    local hay = #activas > 0
+    diario.vacio:setVisible(not hay)
+    diario.detalle:setVisible(hay)
+    if not hay then
+        diario.vacio:setText('No llevas misiones. Busca a quien tenga un \171!\187 dorado sobre la cabeza.')
+        return
+    end
+    if not porId(elegida) then
+        elegida = activas[1].id
+    end
+    for _, m in ipairs(activas) do
+        local f = g_ui.createWidget('MiFila', diario.lista)
+        f.nombre:setText(m.nombre)
+        f.meta:setText(m.completa and ('Lista: entrega ' .. m.recibe) or m.zona)
+        f.meta:setColor(m.completa and ORO or APAGADO)
+        f:setChecked(m.id == elegida)
+        f.onClick = function()
+            elegida = m.id
+            pintarDiario()
+        end
+    end
+    local m = porId(elegida)
+    local det = diario.detalle
+    det.meta:setText(meta(m))
+    det.nombre:setText(m.nombre)
+    det.texto:setText(m.texto)
+    pintarObjetivos(det.objetivos, m.objetivos, true)
+    det.entrega:setText('Se entrega ' .. m.recibe .. '.')
+    det.entrega:setColor(m.completa and ORO or '#b9b1a1')
+end
+
+function toggleDiario()
+    if not diario then
+        return
+    end
+    if diario:isVisible() then
+        return diario:hide()
+    end
+    pintarDiario()
+    diario:show()
+    diario:raise()
+    diario:focus()
+end
+
+function abandonar()
+    if elegida then
+        enviar('X|' .. elegida)
+    end
+end
+
+-- Seguimiento en pantalla ----------------------------------------------------------------------------------------------
+local function pintarSeguimiento()
+    for _, c in ipairs(seguimiento:getChildren()) do
+        if c:getId() ~= 'titulo' then
+            c:destroy()
+        end
+    end
+    seguimiento:setVisible(#activas > 0)
+    seguimiento.titulo:setText(plegado and ('Misiones (' .. #activas .. ')') or 'Misiones')
+    if plegado then
+        return
+    end
+    for i, m in ipairs(activas) do
+        if i > MAX_SEGUIDAS then
+            break
+        end
+        local n = g_ui.createWidget('MiSegNombre', seguimiento)
+        n:setText(m.nombre)
+        n:setColor(m.completa and ORO or '#ebe5d8')
+        if m.completa then
+            local l = g_ui.createWidget('MiSegLinea', seguimiento)
+            l:setText('Entrega ' .. m.recibe)
+            l:setColor(ORO)
+        else
+            for _, o in ipairs(m.objetivos) do
+                if o.actual < o.total then
+                    local l = g_ui.createWidget('MiSegLinea', seguimiento)
+                    l:setText(o.total > 1 and (o.actual .. '/' .. o.total .. '  ' .. o.texto) or o.texto)
+                end
+            end
+        end
+    end
+end
+
+function plegar()
+    plegado = not plegado
+    g_settings.set('misionesPlegado', plegado)
+    pintarSeguimiento()
+end
+
+-- Opcode -----------------------------------------------------------------------------------------------------------------
+local function onOpcode(protocol, opcode, buffer)
+    local tipo, resto = buffer:sub(1, 1), buffer:sub(3)
+    if tipo == 'M' then
+        return modules.game_textmessage.displayStatusMessage(resto)
+    end
+    local ok, d = pcall(json.decode, resto)
+    if not ok or type(d) ~= 'table' then
+        return g_logger.error('[misiones] datos ilegibles: ' .. tostring(d))
+    end
+    if tipo == 'E' then
+        activas, marcas = d.activas or {}, d.marcas or {}
+        pintarSeguimiento()
+        if diario:isVisible() then
+            pintarDiario()
+        end
+        pintarMarcas()
+    elseif tipo == 'V' then
+        abrirVentana(d)
+    end
+end
+
+-- Para probar sin servidor: modules.game_misiones.probar('E', '<json>')
+function probar(tipo, texto)
+    onOpcode(nil, OPCODE, tipo .. '|' .. texto)
+end
+
+function misionesController:onInit()
+    g_ui.importStyle('estilos')
+    ventana = g_ui.displayUI('ventana')
+    -- a la izquierda, como el marco de misión de WoW: el diálogo del NPC (centro) sigue a la vista
+    ventana:breakAnchors()
+    ventana:addAnchor(AnchorTop, 'parent', AnchorTop)
+    ventana:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+    ventana:setMarginTop(90)
+    ventana:setMarginLeft(24)
+    ventana:hide()
+    diario = g_ui.displayUI('diario')
+    diario:hide()
+    seguimiento = g_ui.loadUI('seguimiento', modules.game_interface.getRootPanel())
+    seguimiento:addAnchor(AnchorTop, 'parent', AnchorTop)
+    seguimiento:addAnchor(AnchorRight, 'parent', AnchorRight)
+    seguimiento:setMarginTop(184)
+    seguimiento:setMarginRight(8)
+    seguimiento:hide()
+    plegado = g_settings.getBoolean('misionesPlegado', false)
+    ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
+    Keybind.new('Ventanas', 'Misiones', { [CHAT_MODE.ON] = '', [CHAT_MODE.OFF] = 'L' }, '')
+    Keybind.bind('Ventanas', 'Misiones', { { type = KEY_DOWN, callback = function() if not escribiendo() then toggleDiario() end end } })
+    if g_game.isOnline() then
+        self:onGameStart()
+    end
+end
+
+function misionesController:onGameStart()
+    if ciclo then
+        removeEvent(ciclo)
+        removeEvent(cicloPos)
+    end
+    ciclo = cycleEvent(pintarMarcas, 1000)
+    cicloPos = cycleEvent(colocarMarcas, 40)
+    enviar('P')
+end
+
+function misionesController:onGameEnd()
+    if ciclo then
+        removeEvent(ciclo)
+        removeEvent(cicloPos)
+        ciclo, cicloPos = nil, nil
+    end
+    for id in pairs(capas) do
+        quitarCapa(id)
+    end
+    activas, marcas = {}, {}
+    cerrarVentana()
+    if diario then diario:hide() end
+    if seguimiento then seguimiento:hide() end
+end
+
+function misionesController:onTerminate()
+    self:onGameEnd()
+    ProtocolGame.unregisterExtendedOpcode(OPCODE)
+    Keybind.delete('Ventanas', 'Misiones')
+    for _, w in ipairs({ ventana, diario, seguimiento }) do
+        if w then w:destroy() end
+    end
+    ventana, diario, seguimiento = nil, nil, nil
+end

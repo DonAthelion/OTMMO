@@ -1,0 +1,100 @@
+// OT-MMO: ventana de una misión (ofrecer, progreso o entregar). Estilos en estilos.otui.
+MainWindow
+  id: ventanaMision
+  size: 440 532
+  text: Misión
+  background-color: #0e0d0bec
+  @onEscape: modules.game_misiones.cerrarVentana()
+
+  MiTexto
+    id: meta
+    anchors.top: parent.top
+    anchors.left: parent.left
+    color: #c7a86b
+
+  Label
+    id: nombre
+    anchors.top: meta.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    height: 22
+    ttf-font: cinzel
+    ttf-font-size: 17
+    color: #ebe5d8
+
+  UIWidget
+    id: raya
+    anchors.top: nombre.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 10
+    height: 1
+    background-color: #2a2620
+    phantom: true
+
+  MiCuerpo
+    id: texto
+    anchors.top: raya.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 14
+    margin-right: 6
+
+  MiSeccion
+    id: tObjetivos
+    anchors.top: texto.bottom
+    anchors.left: parent.left
+    margin-top: 18
+    text: Objetivos
+
+  Panel
+    id: objetivos
+    anchors.top: tObjetivos.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    layout:
+      type: verticalBox
+      fit-children: true
+
+  MiSeccion
+    id: tRecompensa
+    anchors.top: objetivos.bottom
+    anchors.left: parent.left
+    margin-top: 18
+    text: Recompensa
+
+  MiTexto
+    id: exp
+    anchors.top: tRecompensa.bottom
+    anchors.left: parent.left
+    margin-top: 6
+    color: #b9b1a1
+
+  Panel
+    id: premios
+    anchors.top: exp.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+    layout:
+      type: verticalBox
+      spacing: 4
+      fit-children: true
+
+  Button
+    id: principal
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    size: 120 26
+    color: #e8823a
+    @onClick: modules.game_misiones.principal()
+
+  Button
+    id: secundario
+    anchors.bottom: parent.bottom
+    anchors.right: principal.left
+    margin-right: 8
+    size: 90 26
+    @onClick: modules.game_misiones.cerrarVentana()

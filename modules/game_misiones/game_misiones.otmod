@@ -1,0 +1,9 @@
+Module
+  name: game_misiones
+  description: OT-MMO - misiones estilo WoW: ventana de mision, diario (L), seguimiento y marcas sobre los NPC
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_misiones ]
+  @onLoad: misionesController:init()
+  @onUnload: misionesController:terminate()

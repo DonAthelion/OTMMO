@@ -1,0 +1,134 @@
+// OT-MMO: misiones. Ventana de misión (al saludar a un NPC con «!» o «?»), diario (L) y seguimiento en pantalla.
+// Lo pinta game_misiones.lua con lo que manda el servidor (server/scripts/misiones/misiones.lua, opcode 111).
+MiTexto < Label
+  ttf-font: geistmono
+  ttf-font-size: 10
+  color: #8a8170
+  text-auto-resize: true
+
+MiSeccion < Label
+  ttf-font: cinzel
+  ttf-font-size: 10
+  color: #a3824c
+  text-auto-resize: true
+
+MiCuerpo < Label
+  text-wrap: true
+  text-auto-resize: true
+  ttf-font: geistmono
+  ttf-font-size: 11
+  color: #b9b1a1
+
+// Una línea de objetivo: casilla (llena si está hecho), texto y cuenta.
+MiObjetivo < Panel
+  height: 18
+
+  UIWidget
+    id: casilla
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    size: 8 8
+    border-width: 1
+    border-color: #4b4539
+    phantom: true
+
+  Label
+    id: texto
+    anchors.left: casilla.right
+    anchors.right: cuenta.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #b9b1a1
+
+  Label
+    id: cuenta
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 44
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #8a8170
+    text-align: right
+
+// Objeto de recompensa: marco con el ícono y el nombre al lado.
+MiPremio < Panel
+  height: 38
+
+  Panel
+    id: marco
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    size: 36 36
+    background-color: #0b0a08
+    border-width: 1
+    border-color: #4b4539
+
+    UIItem
+      id: item
+      anchors.centerIn: parent
+      size: 32 32
+      virtual: true
+      phantom: true
+
+  Label
+    id: nombre
+    anchors.left: marco.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
+    text-wrap: true
+    height: 30
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #b9b1a1
+
+// Fila del diario (lista de la izquierda).
+MiFila < UIWidget
+  height: 40
+  padding: 0 10
+  background-color: #00000000
+  $hover:
+    background-color: #1a1814
+  $checked:
+    background-color: #24201a
+
+  Label
+    id: nombre
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    ttf-font: cinzel
+    ttf-font-size: 11
+    color: #ebe5d8
+    phantom: true
+
+  Label
+    id: meta
+    anchors.top: nombre.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 2
+    ttf-font: geistmono
+    ttf-font-size: 9
+    color: #8a8170
+    phantom: true
+
+
+// Seguimiento: nombre de la misión y líneas de objetivo («3/8  Ratas del linde»).
+MiSegNombre < Label
+  margin-top: 6
+  text-wrap: true
+  text-auto-resize: true
+  ttf-font: cinzel
+  ttf-font-size: 10
+  color: #ebe5d8
+
+MiSegLinea < Label
+  text-wrap: true
+  text-auto-resize: true
+  ttf-font: geistmono
+  ttf-font-size: 9
+  color: #b9b1a1

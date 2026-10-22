@@ -1,0 +1,98 @@
+// OT-MMO: diario de misiones (L). Lista a la izquierda, detalle a la derecha. Estilos en estilos.otui.
+MainWindow
+  id: diarioMisiones
+  size: 600 440
+  text: Diario de misiones
+  background-color: #0e0d0bec
+  @onEscape: modules.game_misiones.toggleDiario()
+
+  Panel
+    id: lista
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    width: 210
+    layout:
+      type: verticalBox
+
+  UIWidget
+    id: separador
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: lista.right
+    margin-left: 12
+    width: 1
+    background-color: #2a2620
+    phantom: true
+
+  Panel
+    id: detalle
+    anchors.top: parent.top
+    anchors.left: separador.right
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-left: 18
+
+    MiTexto
+      id: meta
+      anchors.top: parent.top
+      anchors.left: parent.left
+      color: #c7a86b
+
+    Label
+      id: nombre
+      anchors.top: meta.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 6
+      height: 20
+      ttf-font: cinzel
+      ttf-font-size: 15
+      color: #ebe5d8
+
+    MiCuerpo
+      id: texto
+      anchors.top: nombre.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 12
+
+    MiSeccion
+      id: tObjetivos
+      anchors.top: texto.bottom
+      anchors.left: parent.left
+      margin-top: 16
+      text: Objetivos
+
+    Panel
+      id: objetivos
+      anchors.top: tObjetivos.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 6
+      layout:
+        type: verticalBox
+        fit-children: true
+
+    MiTexto
+      id: entrega
+      anchors.top: objetivos.bottom
+      anchors.left: parent.left
+      margin-top: 14
+      color: #b9b1a1
+
+    Button
+      id: abandonar
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      size: 100 26
+      text: Abandonar
+      @onClick: modules.game_misiones.abandonar()
+
+  MiCuerpo
+    id: vacio
+    anchors.centerIn: parent
+    width: 360
+    text-align: center
+    color: #8a8170
+    visible: false
