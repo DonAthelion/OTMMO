@@ -136,6 +136,10 @@ function callback.playerOnLook(player, inspectedThing, inspectedPosition, lookDi
 		end
 	elseif inspectedThing:isCreature() then
 		descriptionText = handleCreatureDescription(inspectedThing, lookDistance)
+		-- OT-MMO: título en el texto y ventana de perfil en el cliente (server/scripts/logros/logros.lua)
+		if inspectedThing:isPlayer() and Logros then
+			descriptionText = Logros.alMirar(player, inspectedThing, descriptionText)
+		end
 	end
 
 	if player:getGroup():getAccess() then
