@@ -135,10 +135,18 @@ local function cerrarCarga(id, ok)
         scheduleEvent(function() c.barra:destroy() end, 140)
         return
     end
+    c.barra.nombre:setText('Interrumpido')
+    -- la barra se calculó para el nombre de la habilidad («Montar» es más corto): que quepa el aviso
+    local necesita = c.barra.nombre:getTextSize().width + 34 + 18
+    if necesita > c.ancho then
+        c.barra:setX(c.barra:getX() - math.floor((necesita - c.ancho) / 2))
+        c.ancho = necesita
+        c.barra:setWidth(necesita)
+    end
+    c.barra.nombre:setWidth(c.barra.nombre:getTextSize().width + 2)
     pintar(c, 1)
     c.barra.punta:hide()
     c.barra.fill:setBackgroundColor(ROJO)
-    c.barra.nombre:setText('Interrumpido')
     scheduleEvent(function() c.barra:destroy() end, 650)
 end
 

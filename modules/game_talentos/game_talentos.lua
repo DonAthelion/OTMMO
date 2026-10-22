@@ -460,12 +460,20 @@ function talentosController:onInit()
     ventana = g_ui.displayUI('talentos')
     ventana:hide()
     ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
+    -- el servidor pide poner una habilidad en la barra (server/scripts/monturas/monturas.lua: al comprar una montura)
+    ProtocolGame.registerExtendedOpcode(115, function(protocol, opcode, buffer)
+        local palabras = buffer:match('^B|(.+)$')
+        if palabras then
+            ponerEnBarra(palabras)
+        end
+    end)
     Keybind.new('Ventanas', 'Talentos', { [CHAT_MODE.ON] = '', [CHAT_MODE.OFF] = 'N' }, '')
     Keybind.bind('Ventanas', 'Talentos', { { type = KEY_DOWN, callback = function() toggle() end } })
 end
 
 function talentosController:onTerminate()
     ProtocolGame.unregisterExtendedOpcode(OPCODE)
+    ProtocolGame.unregisterExtendedOpcode(115)
     Keybind.delete('Ventanas', 'Talentos')
     if ventana then
         ventana:destroy()

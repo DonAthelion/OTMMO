@@ -47,6 +47,9 @@ LIBRO_DATOS = {
         texto = 'Lluvia de flechas sobre el enemigo y las casillas de alrededor (3×3) que los ralentiza un 40 % durante 3 segundos.' },
     ['Llamar al Lobo'] = { tipo = 'Mascota',
         texto = 'Aparece tu lobo compañero (su vida y su mordida crecen con tu nivel). Si ya está contigo, lo cura un 40 % y lo trae a tu lado. No funciona en zona protegida.' },
+    -- Todas las clases
+    ['Montar'] = { tipo = 'Montura', carga = 1500,
+        texto = 'Llamas a tu montura (se compran en el establo de Vigilia, junto a la Puerta Oeste). Quédate quieto 1,5 segundos: moverte o recibir un golpe lo corta. Montado vas un 20 % más rápido, pero no puedes atacar ni lanzar hechizos. Úsala otra vez para bajar.' },
     ['Crear Flechas'] = { tipo = 'Apoyo',
         texto = 'Crea 30 flechas. Si ya llevas flechas en la aljaba se suman ahí (hasta 100); si no, van a la mochila.' },
     ['Orden de Caza'] = { tipo = 'Ataque', rama = true, cifra = { 10, 2, 16, 3, 'daño' },
