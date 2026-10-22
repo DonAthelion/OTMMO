@@ -1,7 +1,7 @@
 -- OT-MMO: intercambio entre jugadores, como el de Eldervale. El servidor (server/scripts/intercambio.lua, opcode 117)
 -- decide todo; aquí solo se pinta y se pide. Clic derecho sobre un jugador -> «Intercambiar con ...».
 local OPCODE = 117
-local ORO, APAGADO, VERDE = '#c7a86b', '#8a8170', '#6fae6a'
+local ORO, APAGADO, VERDE = OtmmoTheme.color.accent, OtmmoTheme.color.text2, OtmmoTheme.color.ok -- tokens
 
 intercambioController = Controller:new()
 
@@ -67,7 +67,7 @@ local function pintarOferta(col, oferta, vacioTexto)
         local w = g_ui.createWidget('InOferta', col.lista)
         w.marco.item:setItemId(3031)
         w.nombre:setText(miles(oferta.oro) .. ' de oro')
-        w.nombre:setColor(ORO)
+        w.nombre:setColor(OtmmoTheme.color.xp)
         w.cuenta:setText('')
         hay = true
     end
@@ -88,11 +88,11 @@ local function pintar()
 
     ventana.ofreces.titulo:setText('Ofreces')
     ventana.ofreces.estado:setText(d.acepte and 'Aceptado' or '')
-    ventana.ofreces:setBorderColor(d.acepte and ORO or '#2a2620')
+    ventana.ofreces:setBorderColor(d.acepte and ORO or OtmmoTheme.color.border)
     pintarOferta(ventana.ofreces, d.mia, 'No ofreces nada a\250n.')
     ventana.recibes.titulo:setText('Recibes')
     ventana.recibes.estado:setText(d.acepto and 'Aceptado' or '')
-    ventana.recibes:setBorderColor(d.acepto and ORO or '#2a2620')
+    ventana.recibes:setBorderColor(d.acepto and ORO or OtmmoTheme.color.border)
     pintarOferta(ventana.recibes, d.suya, 'A\250n no ofrece nada.')
 
     -- Filas de la mochila: se rehacen solo si cambia la lista; si no, se actualizan en su sitio (rehacerlas con cada
@@ -105,7 +105,7 @@ local function pintar()
         filas = {}
         ventana.mochila:destroyChildren()
         if #d.inv == 0 then
-            local t = g_ui.createWidget('InTexto', ventana.mochila)
+            local t = g_ui.createWidget('GameTextMuted', ventana.mochila)
             t:setText('No tienes objetos para ofrecer.')
         end
         for _, e in ipairs(d.inv) do
@@ -131,7 +131,7 @@ local function pintar()
             if f.pedido == e.ofrecido then f.pedido = nil end
             local n = f.pedido or e.ofrecido
             f.cuenta:setText(n .. ' / ' .. e.n)
-            f.cuenta:setColor(n > 0 and ORO or APAGADO)
+            f.cuenta:setColor(n > 0 and OtmmoTheme.color.text or APAGADO)
             f.todo:setText(n == e.n and 'Nada' or 'Todo')
         end
     end
@@ -193,8 +193,14 @@ local function onOpcode(protocol, opcode, buffer)
     end
 end
 
+-- Para probar sin servidor: modules.game_intercambio.probar('T|<json>') o probar('V|{"de":"Kit","segundos":30}')
+function probar(texto)
+    onOpcode(nil, OPCODE, texto)
+end
+
 function intercambioController:onInit()
     ventana = g_ui.displayUI('intercambio')
+    OtmmoVentanas.recordar(ventana, 'intercambio') -- posición entre sesiones (fase 4)
     ventana:hide()
     invitacion = g_ui.displayUI('invitacion')
     invitacion:hide()

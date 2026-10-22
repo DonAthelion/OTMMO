@@ -1,13 +1,12 @@
 // OT-MMO: mercado de Refugio. La abre el servidor al usar el tablón de ventas de la plaza.
-FilaOferta < UIWidget
+// Filas de lista sobre GameRow (la elegida en una TextList es la que tiene el foco). Textos: data/styles/50-otmmo.otui.
+FilaOferta < GameRow
   height: 40
-  background-color: alpha
   focusable: true
-  padding: 3 6
+  padding: 4 8
   $focus:
-    background-color: #302c24
-  $hover !focus:
-    background-color: #1a1813
+    background-color: $otmmo-surface
+    border-color: $otmmo-accent
 
   UIItem
     id: icono
@@ -20,16 +19,16 @@ FilaOferta < UIWidget
     id: accion
     anchors.right: parent.right
     anchors.verticalCenter: parent.verticalCenter
-    width: 70
+    width: 72
 
   Label
     id: precio
     anchors.right: accion.left
     anchors.verticalCenter: parent.verticalCenter
     margin-right: 8
-    ttf-font: geistmono
-    ttf-font-size: 12
-    color: #c7a86b
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text
     text-auto-resize: true
     phantom: true
 
@@ -39,32 +38,30 @@ FilaOferta < UIWidget
     anchors.left: icono.right
     anchors.right: precio.left
     margin-left: 8
-    margin-top: 3
-    ttf-font: cinzel
-    ttf-font-size: 12
-    color: #ebe5d8
+    margin-top: 2
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text
     phantom: true
 
   Label
     id: info
     anchors.bottom: parent.bottom
     anchors.left: nombre.left
-    margin-bottom: 3
-    ttf-font: geistmono
-    ttf-font-size: 10
-    color: #8a8170
+    margin-bottom: 2
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
     text-auto-resize: true
     phantom: true
 
-FilaMochila < UIWidget
+FilaMochila < GameRow
   height: 36
-  background-color: alpha
   focusable: true
   padding: 2 4
   $focus:
-    background-color: #302c24
-  $hover !focus:
-    background-color: #1a1813
+    background-color: $otmmo-surface
+    border-color: $otmmo-accent
 
   UIItem
     id: icono
@@ -79,61 +76,50 @@ FilaMochila < UIWidget
     anchors.left: icono.right
     anchors.right: parent.right
     anchors.verticalCenter: parent.verticalCenter
-    margin-left: 6
-    ttf-font: geistmono
-    ttf-font-size: 11
-    color: #ebe5d8
+    margin-left: 8
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text
     phantom: true
-
-EtiquetaMercado < Label
-  ttf-font: geistmono
-  ttf-font-size: 11
-  color: #b9b1a1
-  text-auto-resize: true
 
 MainWindow
   id: mercado
   text: Mercado de Refugio
-  size: 720 470
+  size: 720 472
   @onEscape: modules.game_mercado.cerrar()
 
-  Label
+  GameSection
     id: titulo
     anchors.top: parent.top
     anchors.left: parent.left
     text: En venta
-    ttf-font: cinzel
-    ttf-font-size: 14
-    color: #c7a86b
-    text-auto-resize: true
 
   TextEdit
     id: buscar
     anchors.verticalCenter: titulo.verticalCenter
     anchors.left: titulo.right
-    margin-left: 14
+    margin-left: 16
     width: 180
     placeholder: Buscar...
-    placeholder-color: #6b6458
+    placeholder-color: $otmmo-text-2
     @onTextChange: modules.game_mercado.filtrar()
 
-  EtiquetaMercado
+  GameNumber
     id: oro
     anchors.verticalCenter: titulo.verticalCenter
     anchors.right: lista.right
-    color: #c7a86b
 
   TextList
     id: lista
-    anchors.top: titulo.bottom
+    anchors.top: buscar.bottom
     anchors.left: parent.left
     anchors.bottom: cerrarBoton.top
-    margin-top: 10
+    margin-top: 8
     margin-bottom: 8
-    width: 430
-    background-color: #13110e
+    width: 432
+    background-color: $otmmo-bg
     border-width: 1
-    border-color: #4b4539
+    border-color: $otmmo-border
     padding: 2
     vertical-scrollbar: listaScroll
 
@@ -145,11 +131,10 @@ MainWindow
     step: 40
     pixels-scroll: true
 
-  EtiquetaMercado
+  GameTextMuted
     id: vacio
     anchors.centerIn: lista
     text: Nadie vende nada todavía.
-    color: #6b6458
 
   Panel
     id: vender
@@ -157,29 +142,25 @@ MainWindow
     anchors.left: listaScroll.right
     anchors.right: parent.right
     anchors.bottom: parent.bottom
-    margin-left: 14
+    margin-left: 16
 
-    Label
+    GameSection
       id: tituloVender
       anchors.top: parent.top
       anchors.left: parent.left
       text: Vender
-      ttf-font: cinzel
-      ttf-font-size: 14
-      color: #c7a86b
-      text-auto-resize: true
 
     TextList
       id: mochila
       anchors.top: tituloVender.bottom
       anchors.left: parent.left
       anchors.right: parent.right
-      margin-right: 14
+      margin-right: 12
       height: 196
-      margin-top: 10
-      background-color: #13110e
+      margin-top: 12
+      background-color: $otmmo-bg
       border-width: 1
-      border-color: #4b4539
+      border-color: $otmmo-border
       padding: 2
       vertical-scrollbar: mochilaScroll
 
@@ -191,7 +172,7 @@ MainWindow
       step: 36
       pixels-scroll: true
 
-    EtiquetaMercado
+    GameTextMuted
       id: etCantidad
       anchors.top: mochila.bottom
       anchors.left: parent.left
@@ -202,11 +183,11 @@ MainWindow
       id: cantidad
       anchors.top: etCantidad.bottom
       anchors.left: parent.left
-      margin-top: 3
-      width: 70
+      margin-top: 4
+      width: 72
       @onTextChange: modules.game_mercado.calcular()
 
-    EtiquetaMercado
+    GameTextMuted
       id: etPrecio
       anchors.top: mochila.bottom
       anchors.left: cantidad.right
@@ -219,10 +200,10 @@ MainWindow
       anchors.top: etPrecio.bottom
       anchors.left: etPrecio.left
       anchors.right: parent.right
-      margin-top: 3
+      margin-top: 4
       @onTextChange: modules.game_mercado.calcular()
 
-    EtiquetaMercado
+    GameText
       id: recibes
       anchors.top: precio.bottom
       anchors.left: parent.left
@@ -230,18 +211,19 @@ MainWindow
       margin-top: 8
       text-auto-resize: false
       text-wrap: true
-      height: 30
+      height: 32
 
-    Button
+    PrimaryButton
       id: publicar
       anchors.top: recibes.bottom
       anchors.left: parent.left
       anchors.right: parent.right
       margin-top: 4
+      height: 28
       text: Publicar
       @onClick: modules.game_mercado.publicar()
 
-    EtiquetaMercado
+    GameTextSmall
       id: reglas
       anchors.top: publicar.bottom
       anchors.left: parent.left
@@ -249,8 +231,7 @@ MainWindow
       margin-top: 8
       text-auto-resize: false
       text-wrap: true
-      height: 66
-      color: #6b6458
+      height: 64
       text: El objeto queda en custodia. Comisión del 5 % al vender. Máximo 10 ofertas; caducan a las 48 h.
 
   Button

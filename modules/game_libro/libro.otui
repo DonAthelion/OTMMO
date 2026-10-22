@@ -1,20 +1,14 @@
 // OT-MMO: libro de hechizos (P). Lo pinta game_libro.lua con SpellInfo (gamelib/spells.lua), las explicaciones de
-// datos.lua y la rama de game_talentos. Misma piel que talentos, misiones y mapa.
-LibroPestana < GameTab
-
+// datos.lua y la rama de game_talentos. Clases comunes de data/styles/50-otmmo.otui (fase 4).
 LibroCelda < UIWidget
   size: 92 80
   focusable: false
 
-  UIWidget
+  GameCell
     id: marco
-    size: 42 42
     anchors.top: parent.top
     anchors.horizontalCenter: parent.horizontalCenter
     margin-top: 4
-    background-color: #0b0a08
-    border-width: 1
-    border-color: #4b4539
     phantom: true
 
     UIWidget
@@ -23,48 +17,42 @@ LibroCelda < UIWidget
       anchors.centerIn: parent
       phantom: true
 
-  Label
+  GameTextSmall
     id: nombre
     anchors.top: marco.bottom
     anchors.left: parent.left
     anchors.right: parent.right
     margin-top: 4
-    height: 26
+    height: 28
+    text-auto-resize: false
     text-align: top
     text-wrap: true
-    ttf-font: geistmono
-    ttf-font-size: 9
-    color: #b9b1a1
+    color: $otmmo-text
     phantom: true
 
 LibroDato < Panel
-  height: 16
+  height: 20
 
-  Label
+  GameTextMuted
     id: clave
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
-    width: 70
-    ttf-font: geistmono
-    ttf-font-size: 10
-    color: #8a8170
+    width: 72
+    text-auto-resize: false
     phantom: true
 
-  Label
+  GameText
     id: valor
     anchors.left: clave.right
     anchors.right: parent.right
     anchors.verticalCenter: parent.verticalCenter
-    ttf-font: geistmono
-    ttf-font-size: 10
-    color: #ebe5d8
+    text-auto-resize: false
     phantom: true
 
 MainWindow
   id: ventanaLibro
   size: 660 480
   text: Libro de hechizos
-  background-color: #0e0d0bec
   @onEscape: modules.game_libro.toggle()
 
   Panel
@@ -100,30 +88,24 @@ MainWindow
       num-columns: 3
       flow: true
 
-  Label
+  GameParagraph
     id: vacia
     anchors.top: raya.bottom
     anchors.left: parent.left
     width: 300
-    margin-top: 14
-    text-wrap: true
-    text-auto-resize: true
+    margin-top: 16
     text-align: center
-    ttf-font: geistmono
-    ttf-font-size: 11
-    color: #8a8170
     visible: false
 
-  Label
+  GameTextSmall
     id: pista
     anchors.left: parent.left
     anchors.bottom: parent.bottom
-    width: 320
+    width: 300
+    height: 30
+    text-auto-resize: false
     text-wrap: true
-    text-auto-resize: true
-    ttf-font: geistmono
-    ttf-font-size: 9
-    color: #6b6355
+    text-align: bottomLeft
     text: Arrastra una habilidad a tu barra. Clic derecho: al primer hueco libre.
 
   UIWidget
@@ -131,9 +113,9 @@ MainWindow
     anchors.top: parent.top
     anchors.bottom: parent.bottom
     anchors.left: rejilla.right
-    margin-left: 14
+    margin-left: 16
     width: 1
-    background-color: #2a2620
+    background-color: $otmmo-border
     phantom: true
 
   Panel
@@ -144,14 +126,11 @@ MainWindow
     anchors.bottom: parent.bottom
     margin-left: 18
 
-    UIWidget
+    GameCell
       id: marco
       size: 54 54
       anchors.top: parent.top
       anchors.left: parent.left
-      background-color: #0b0a08
-      border-width: 1
-      border-color: #c7a86b
       phantom: true
 
       UIWidget
@@ -160,27 +139,23 @@ MainWindow
         anchors.centerIn: parent
         phantom: true
 
-    Label
+    GameTitle
       id: nombre
       anchors.top: marco.top
       anchors.left: marco.right
       anchors.right: parent.right
       margin-left: 12
-      margin-top: 6
-      height: 22
-      ttf-font: cinzel
-      ttf-font-size: 16
-      color: #ebe5d8
+      margin-top: 8
+      height: 20
+      text-auto-resize: false
 
-    Label
+    GameTextMuted
       id: tipo
       anchors.top: nombre.bottom
       anchors.left: nombre.left
       anchors.right: parent.right
       margin-top: 4
-      ttf-font: geistmono
-      ttf-font-size: 10
-      color: #a3824c
+      text-auto-resize: false
 
     Panel
       id: datos
@@ -199,40 +174,26 @@ MainWindow
       anchors.right: parent.right
       margin-top: 12
       height: 1
-      background-color: #2a2620
+      background-color: $otmmo-border
       phantom: true
 
-    Label
+    GameParagraph
       id: texto
       anchors.top: raya.bottom
       anchors.left: parent.left
       anchors.right: parent.right
       margin-top: 12
-      text-wrap: true
-      text-auto-resize: true
-      ttf-font: geistmono
-      ttf-font-size: 11
-      color: #b9b1a1
+      color: $otmmo-text
 
-    Label
+    GameParagraph
       id: cifra
       anchors.top: texto.bottom
       anchors.left: parent.left
       anchors.right: parent.right
       margin-top: 12
-      text-wrap: true
-      text-auto-resize: true
-      ttf-font: geistmono
-      ttf-font-size: 11
-      color: #c7a86b
 
-    Label
+    GameParagraph
       id: estado
       anchors.left: parent.left
       anchors.right: parent.right
       anchors.bottom: parent.bottom
-      text-wrap: true
-      text-auto-resize: true
-      ttf-font: geistmono
-      ttf-font-size: 10
-      color: #8a8170

@@ -4,7 +4,9 @@
 -- La barra de OTClient solo acepta soltar objetos, así que el arrastre es propio: al soltar se busca la casilla bajo
 -- el ratón (id «barra.botón») y se le asignan las palabras del hechizo.
 local CLASES = { [8] = 'Guardián', [7] = 'Cazador', [5] = 'Hechicero', [6] = 'Druida', [11] = 'Brujo' } -- translateVocation()
-local ORO, CENIZA, APAGADO = '#c7a86b', '#4b4539', '#8a8170'
+-- Tokens (corelib/ui/theme.lua): acento = elegida o en la barra; borde = reposo; borde claro = hover.
+local ORO, CENIZA, APAGADO = OtmmoTheme.color.accent, OtmmoTheme.color.border, OtmmoTheme.color.text2
+local HOVER, BLOQUEADA = OtmmoTheme.color.borderHover, OtmmoTheme.color.textDisabled
 
 libroController = Controller:new()
 
@@ -149,7 +151,7 @@ local function mostrarFicha(s)
         f.estado:setColor(APAGADO)
     elseif tecla then
         f.estado:setText('En tu barra: tecla ' .. tecla .. '.')
-        f.estado:setColor(ORO)
+        f.estado:setColor(OtmmoTheme.color.text)
     else
         f.estado:setText('No está en tu barra: arrástrala o usa clic derecho.')
         f.estado:setColor(APAGADO)
@@ -224,11 +226,11 @@ local function celda(s)
     w.nombre:setText(s.name)
     if motivo then
         w.marco.icono:setOpacity(0.35)
-        w.nombre:setColor(CENIZA)
+        w.nombre:setColor(BLOQUEADA)
     end
     w.marco:setBorderColor(s == elegido and ORO or CENIZA)
     w.onHoverChange = function(self, hovered)
-        self.marco:setBorderColor((hovered or s == elegido) and ORO or CENIZA)
+        self.marco:setBorderColor(s == elegido and ORO or (hovered and HOVER or CENIZA))
         mostrarFicha(hovered and s or elegido)
     end
     w.onMouseRelease = function(self, mousePos, boton)
@@ -347,9 +349,10 @@ end
 
 function libroController:onInit()
     ventana = g_ui.displayUI('libro')
+    OtmmoVentanas.recordar(ventana, 'libro') -- posición entre sesiones (fase 4)
     ventana:hide()
     for _, p in ipairs({ { 'clase', 'Clase' }, { 'rama', 'Rama de talentos' } }) do
-        local w = g_ui.createWidget('LibroPestana', ventana.pestanas)
+        local w = g_ui.createWidget('GameTab', ventana.pestanas)
         w:setId(p[1])
         w:setText(p[2])
         w:setTextAutoResize(true)

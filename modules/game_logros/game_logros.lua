@@ -1,10 +1,11 @@
--- OT-MMO: logros con títulos (Y), aviso dorado al conseguir uno y perfil del jugador al mirarlo. Solo pinta: el servidor
+-- OT-MMO: logros con títulos (Y), aviso al conseguir uno y perfil del jugador al mirarlo. Solo pinta: el servidor
 -- (server/scripts/logros/logros.lua, opcode 118) decide qué se consigue y qué enseña cada perfil.
 --   «L|{lista,puntos,titulo,titulos,equipo}» estado · «G|{nombre,puntos,titulo}» conseguido · «F|{…}» perfil
 --   cliente: «P» pedir · «T|id» título · «E|0/1» mostrar equipo · «V|nombre» ver perfil de alguien
 local OPCODE = 118
 local CATEGORIAS = { 'Todos', 'Progreso', 'Misiones', 'Jefes', 'Grupo', 'Exploración', 'Oficios', 'Monturas' }
-local CALIDAD = { [1] = '#4cc94c', [2] = '#3d8fe0', [3] = '#b05ce6', [4] = '#e8823a' }
+-- Colores de calidad: los mismos que en todo el cliente (gamelib/items.lua).
+local function colorCalidad(c) return ItemsDatabase and ItemsDatabase.calidadColor and ItemsDatabase.calidadColor[tostring(c)] end
 
 logrosController = Controller:new()
 
@@ -47,14 +48,11 @@ local function pintarLista()
             f.nombre:setText(l.nombre .. (l.titulo ~= '' and ('   \183  título «' .. l.titulo .. '»') or ''))
             f.texto:setText(l.texto)
             if hecho then
-                f.medalla:setColor('#f1e6c8')
-                f.medalla:setBorderColor('#c7a86b')
-                f.medalla:setBackgroundColor('#c7a86b26')
-                f.nombre:setColor('#ebe5d8')
-                f.texto:setColor('#b9b1a1')
+                f.medalla:setColor(OtmmoTheme.color.accent)
+                f.medalla:setBorderColor(OtmmoTheme.color.accent)
+                f.nombre:setColor(OtmmoTheme.color.text)
+                f.texto:setColor(OtmmoTheme.color.text2)
                 f.derecha:setText(fecha(l.fecha))
-                f.derecha:setColor('#a3824c')
-                f:setBorderColor('#3a3428')
             elseif l.meta then
                 f.derecha:setText(l.progreso .. ' / ' .. l.meta)
                 f.barra:show()
@@ -91,7 +89,7 @@ end
 local function crearPestanas()
     ventana.pestanas:destroyChildren()
     for _, c in ipairs(CATEGORIAS) do
-        local p = g_ui.createWidget('LgPestana', ventana.pestanas)
+        local p = g_ui.createWidget('GameTab', ventana.pestanas)
         p:setText(c)
         p:setChecked(c == categoria)
         p.onClick = function()
@@ -165,13 +163,12 @@ local function abrirPerfil(d)
     perfil.retrato.criatura:setOutfit({ type = a[1], head = a[2], body = a[3], legs = a[4], feet = a[5], addons = a[6], mount = 0 })
     perfil.logros:destroyChildren()
     if #d.logros == 0 then
-        local t = g_ui.createWidget('LgTexto', perfil.logros)
+        local t = g_ui.createWidget('GameTextMuted', perfil.logros)
         t:setText('Todavía ninguno.')
     end
     for _, l in ipairs(d.logros) do
-        local t = g_ui.createWidget('LgTexto', perfil.logros)
+        local t = g_ui.createWidget('GameText', perfil.logros)
         t:setText(fecha(l.fecha) .. '   ' .. l.nombre .. '  (' .. l.puntos .. ')')
-        t:setColor('#b9b1a1')
         t:setTooltip(l.texto)
     end
     perfil.equipo:destroyChildren()
@@ -181,8 +178,8 @@ local function abrirPerfil(d)
         local c = g_ui.createWidget('LgCasilla', perfil.equipo)
         c.item:setItemId(it.id)
         c:setTooltip(it.nombre)
-        if CALIDAD[it.calidad] then
-            c:setBorderColor(CALIDAD[it.calidad])
+        if colorCalidad(it.calidad) then
+            c:setBorderColor(colorCalidad(it.calidad))
         end
     end
     perfil:show()
@@ -218,6 +215,7 @@ end
 function logrosController:onInit()
     g_ui.importStyle('estilos')
     ventana = g_ui.displayUI('logros')
+    OtmmoVentanas.recordar(ventana, 'logros') -- posición entre sesiones (fase 4)
     ventana:hide()
     crearPestanas()
     ventana.titulo.onOptionChange = function(widget, texto, valor)
@@ -232,6 +230,7 @@ function logrosController:onInit()
     aviso:setMarginTop(70)
     aviso:hide()
     perfil = g_ui.displayUI('perfil')
+    OtmmoVentanas.recordar(perfil, 'perfil') -- posición entre sesiones (fase 4)
     perfil:hide()
     ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
     Keybind.new('Ventanas', 'Logros', { [CHAT_MODE.ON] = '', [CHAT_MODE.OFF] = 'Y' }, '')

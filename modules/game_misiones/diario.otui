@@ -3,7 +3,6 @@ MainWindow
   id: diarioMisiones
   size: 600 440
   text: Diario de misiones
-  background-color: #0e0d0bec
   @onEscape: modules.game_misiones.toggleDiario()
 
   Panel
@@ -22,7 +21,7 @@ MainWindow
     anchors.left: lista.right
     margin-left: 12
     width: 1
-    background-color: #2a2620
+    background-color: $otmmo-border
     phantom: true
 
   Panel
@@ -31,33 +30,30 @@ MainWindow
     anchors.left: separador.right
     anchors.right: parent.right
     anchors.bottom: parent.bottom
-    margin-left: 18
+    margin-left: 16
 
-    MiTexto
+    GameTextSmall
       id: meta
       anchors.top: parent.top
       anchors.left: parent.left
-      color: #c7a86b
 
-    Label
+    GameTitle
       id: nombre
       anchors.top: meta.bottom
       anchors.left: parent.left
       anchors.right: parent.right
-      margin-top: 6
+      margin-top: 4
       height: 20
-      ttf-font: cinzel
-      ttf-font-size: 15
-      color: #ebe5d8
+      text-auto-resize: false
 
-    MiCuerpo
+    GameParagraph
       id: texto
       anchors.top: nombre.bottom
       anchors.left: parent.left
       anchors.right: parent.right
       margin-top: 12
 
-    MiSeccion
+    GameSection
       id: tObjetivos
       anchors.top: texto.bottom
       anchors.left: parent.left
@@ -69,30 +65,28 @@ MainWindow
       anchors.top: tObjetivos.bottom
       anchors.left: parent.left
       anchors.right: parent.right
-      margin-top: 6
+      margin-top: 4
       layout:
         type: verticalBox
         fit-children: true
 
-    MiTexto
+    GameTextMuted
       id: entrega
       anchors.top: objetivos.bottom
       anchors.left: parent.left
-      margin-top: 14
-      color: #b9b1a1
+      margin-top: 12
 
     Button
       id: abandonar
       anchors.bottom: parent.bottom
       anchors.right: parent.right
-      size: 100 26
+      size: 100 24
       text: Abandonar
       @onClick: modules.game_misiones.abandonar()
 
-  MiCuerpo
+  GameParagraph
     id: vacio
     anchors.centerIn: parent
     width: 360
     text-align: center
-    color: #8a8170
     visible: false

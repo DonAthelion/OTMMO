@@ -8,10 +8,7 @@ Estrella < UIWidget
     image-source: /images/game/tablon/estrella
 
 // Marco con la presa: una criatura o un objeto (se muestra el que toque).
-Retrato < Panel
-  background-color: #13110e
-  border-width: 1
-  border-color: #4b4539
+Retrato < GamePanel
   phantom: true
 
   UICreature
@@ -28,15 +25,19 @@ Retrato < Panel
     virtual: true
     phantom: true
 
+// Fila de contrato: mismo hover y elegida que GameRow, pero la elegida es el foco de la TextList.
 FilaContrato < UIWidget
   height: 44
   background-color: alpha
+  border-width: 1
+  border-color: alpha
   focusable: true
-  padding: 4 6
+  padding: 4 8
   $focus:
-    background-color: #302c24
+    background-color: $otmmo-surface
+    border-color: $otmmo-accent
   $hover !focus:
-    background-color: #1a1813
+    background-color: $otmmo-surface-hover
 
   Retrato
     id: retrato
@@ -44,16 +45,15 @@ FilaContrato < UIWidget
     anchors.verticalCenter: parent.verticalCenter
     size: 36 36
 
-  Label
+  GameLabelStrong
     id: nombre
     anchors.top: parent.top
     anchors.left: retrato.right
     anchors.right: parent.right
     margin-left: 8
     margin-top: 2
-    ttf-font: cinzel
-    ttf-font-size: 12
-    color: #ebe5d8
+    text-auto-resize: false
+    height: 16
     phantom: true
 
   Panel
@@ -65,15 +65,12 @@ FilaContrato < UIWidget
     phantom: true
     layout: horizontalBox
 
-  Label
+  GameTextSmall
     id: marca
     anchors.bottom: parent.bottom
     anchors.right: parent.right
     margin-bottom: 2
-    ttf-font: geistmono
-    ttf-font-size: 10
-    color: #d07a41
-    text-auto-resize: true
+    color: $otmmo-warn
     phantom: true
 
 Recompensa < Item
@@ -82,10 +79,8 @@ Recompensa < Item
   virtual: true
   phantom: false
 
-Dato < Label
-  ttf-font: geistmono
-  ttf-font-size: 11
-  color: #b9b1a1
+Dato < GameTextMuted
+  text-auto-resize: false
   text-wrap: true
   text-vertical-auto-resize: true
 
@@ -100,11 +95,11 @@ MainWindow
     anchors.top: parent.top
     anchors.left: parent.left
     anchors.bottom: parent.bottom
-    width: 250
-    background-color: #13110e
+    width: 248
+    background-color: $otmmo-bg
     border-width: 1
-    border-color: #4b4539
-    padding: 2
+    border-color: $otmmo-border
+    padding: 4
     vertical-scrollbar: listaScroll
 
   VerticalScrollBar
@@ -121,7 +116,7 @@ MainWindow
     anchors.left: listaScroll.right
     anchors.right: parent.right
     anchors.bottom: botones.top
-    margin-left: 14
+    margin-left: 16
     margin-bottom: 8
 
     Retrato
@@ -130,22 +125,21 @@ MainWindow
       anchors.left: parent.left
       size: 84 84
 
-    Label
+    GameTitle
       id: nombre
       anchors.top: parent.top
       anchors.left: retrato.right
       anchors.right: parent.right
       margin-left: 12
-      height: 24
-      ttf-font: cinzel
-      ttf-font-size: 16
-      color: #c7a86b
+      margin-top: 4
+      height: 20
+      text-auto-resize: false
 
     Panel
       id: estrellas
       anchors.top: nombre.bottom
       anchors.left: nombre.left
-      margin-top: 6
+      margin-top: 4
       size: 60 14
       layout: horizontalBox
 
@@ -155,7 +149,7 @@ MainWindow
       anchors.left: nombre.left
       anchors.right: parent.right
       margin-top: 8
-      color: #ebe5d8
+      color: $otmmo-text
 
     Dato
       id: dificultad
@@ -169,38 +163,29 @@ MainWindow
       anchors.top: retrato.bottom
       anchors.left: parent.left
       anchors.right: parent.right
-      margin-top: 14
-      color: #8a8170
+      margin-top: 16
 
-    Label
+    GameSection
       id: tituloRecompensa
       anchors.top: descripcion.bottom
       anchors.left: parent.left
-      margin-top: 14
+      margin-top: 16
       !text: tr('Recompensas')
-      ttf-font: cinzel
-      ttf-font-size: 12
-      color: #c7a86b
-      text-auto-resize: true
 
     Panel
       id: recompensas
       anchors.top: tituloRecompensa.bottom
       anchors.left: parent.left
       anchors.right: parent.right
-      margin-top: 6
+      margin-top: 4
       height: 36
       layout: horizontalBox
 
-    Label
+    GameText
       id: experiencia
       anchors.top: recompensas.bottom
       anchors.left: parent.left
-      margin-top: 6
-      ttf-font: geistmono
-      ttf-font-size: 11
-      color: #93ae97
-      text-auto-resize: true
+      margin-top: 8
 
     Dato
       id: estado
@@ -208,7 +193,7 @@ MainWindow
       anchors.left: parent.left
       anchors.right: parent.right
       margin-top: 12
-      color: #d07a41
+      color: $otmmo-warn
 
   Panel
     id: botones
@@ -218,7 +203,7 @@ MainWindow
     height: 24
     layout:
       type: horizontalBox
-      spacing: 6
+      spacing: 8
 
     Button
       id: aceptar
@@ -238,5 +223,5 @@ MainWindow
     Button
       id: cerrarBoton
       !text: tr('Cerrar')
-      width: 74
+      width: 84
       @onClick: modules.game_tablon.cerrar()

@@ -1,18 +1,14 @@
 MainWindow
   id: ventanaPerfil
-  size: 460 380
+  size: 460 384
   text: Perfil
-  background-color: #0e0d0bec
   @onEscape: modules.game_logros.cerrarPerfil()
 
-  Panel
+  GamePanel
     id: retrato
     anchors.top: parent.top
     anchors.left: parent.left
     size: 112 112
-    background-color: #0b0a08
-    border-width: 1
-    border-color: #2a2620
 
     Creature
       id: criatura
@@ -20,7 +16,7 @@ MainWindow
       size: 96 96
       phantom: true
 
-  Label
+  GameTitle
     id: nombre
     anchors.top: parent.top
     anchors.left: retrato.right
@@ -28,38 +24,35 @@ MainWindow
     margin-left: 16
     margin-top: 4
     height: 24
-    ttf-font: cinzel
-    ttf-font-size: 18
-    color: #ebe5d8
+    ttf-font-size: $otmmo-size-xl
+    text-auto-resize: false
 
-  Label
+  GameText
     id: titulo
     anchors.top: nombre.bottom
     anchors.left: nombre.left
     anchors.right: parent.right
     height: 16
-    ttf-font: cinzel
-    ttf-font-size: 11
-    color: #c7a86b
+    color: $otmmo-accent
+    text-auto-resize: false
 
-  LgTexto
+  GameTextMuted
     id: linea
     anchors.top: titulo.bottom
     anchors.left: nombre.left
     margin-top: 8
-    color: #b9b1a1
 
-  LgTexto
+  GameTextMuted
     id: puntos
     anchors.top: linea.bottom
     anchors.left: nombre.left
-    margin-top: 6
+    margin-top: 4
 
-  LgSeccion
+  GameSection
     id: tLogros
     anchors.top: retrato.bottom
     anchors.left: parent.left
-    margin-top: 18
+    margin-top: 16
     text: Últimos logros
 
   Panel
@@ -67,13 +60,13 @@ MainWindow
     anchors.top: tLogros.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin-top: 6
+    margin-top: 8
     height: 84
     layout:
       type: verticalBox
-      spacing: 2
+      spacing: 4
 
-  LgSeccion
+  GameSection
     id: tEquipo
     anchors.top: logros.bottom
     anchors.left: parent.left
@@ -85,16 +78,16 @@ MainWindow
     anchors.top: tEquipo.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin-top: 6
+    margin-top: 8
     height: 40
     layout:
       type: horizontalBox
       spacing: 4
 
-  LgTexto
+  GameTextMuted
     id: oculto
     anchors.top: tEquipo.bottom
     anchors.left: parent.left
-    margin-top: 10
+    margin-top: 12
     text: Prefiere no mostrar su equipo.
     visible: false

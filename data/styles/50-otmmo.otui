@@ -19,6 +19,28 @@ GameText < Label
 GameTextMuted < GameText
   color: $otmmo-text-2
 
+// Párrafo (descripciones, diálogos): Geist 12 text-2, con ajuste de línea. Fijar el ancho con anclas.
+GameParagraph < GameTextMuted
+  text-wrap: true
+
+// Dato menor (metadatos de fila, pistas): Geist 11 text-2.
+GameTextSmall < GameTextMuted
+  ttf-font-size: $otmmo-size-xs
+
+// Nombre de una fila o de un objeto dentro de una ventana: SemiBold 12 text.
+GameLabelStrong < Label
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text
+  text-auto-resize: true
+
+// Título dentro del contenido (la misión elegida, la rama de talentos): SemiBold 15 text, sentence case.
+GameTitle < Label
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-lg
+  color: $otmmo-text
+  text-auto-resize: true
+
 // Números (vida, maná, precios, recargas): Geist Mono, cifras tabulares.
 GameNumber < Label
   ttf-font: $otmmo-font-num
@@ -36,6 +58,34 @@ GameHudPanel < UIWidget
   image-source: /images/ui/hud_marco
   image-border: 5
   focusable: false
+
+// Panel hundido dentro de una ventana (lista, detalle, columna): fondo bg, borde 1 px. Nunca uno dentro de otro.
+GamePanel < UIWidget
+  background-color: $otmmo-bg
+  border-width: 1
+  border-color: $otmmo-border
+  focusable: false
+
+// Casilla de ícono u objeto (libro, talentos, recompensas, botín): fondo bg, borde 1 px, 40 px para íconos de 32.
+// Estados: hover border-hover; activa/elegida ($on o $checked) borde de acento; desactivada al 50 %.
+GameCell < UIWidget
+  size: 40 40
+  background-color: $otmmo-bg
+  border-width: 1
+  border-color: $otmmo-border
+  focusable: false
+
+  $hover !disabled:
+    border-color: $otmmo-border-hover
+
+  $on:
+    border-color: $otmmo-accent
+
+  $checked:
+    border-color: $otmmo-accent
+
+  $disabled:
+    opacity: 0.5
 
 // Fila seleccionable de una lista: hover surface-hover, elegida surface con borde de acento (como la lista de personajes).
 GameRow < UIWidget

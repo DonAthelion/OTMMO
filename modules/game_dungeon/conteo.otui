@@ -1,4 +1,5 @@
 // OT-MMO: cuenta atrás de entrada al dungeon, en una franja oscura como los avisos de jefe.
+// Único tamaño grande del cliente fuera del cine: la cifra (Geist Mono 96), que se lee de reojo en medio del combate.
 UIWidget
   id: conteoDungeon
   height: 250
@@ -9,10 +10,10 @@ UIWidget
   padding-top: 18
   phantom: true
   focusable: false
-  background-color: #0b0a08b0
+  background-color: #10161CD0
   border-width-top: 1
   border-width-bottom: 1
-  border-color: #2a2620
+  border-color: $otmmo-border
 
   Label
     id: arriba
@@ -20,11 +21,11 @@ UIWidget
     anchors.left: parent.left
     anchors.right: parent.right
     height: 18
-    text: ENTRANDO EN
+    text: Entrando en
     text-align: center
-    ttf-font: geistmono
-    ttf-font-size: 12
-    color: #8a8170
+    ttf-font: geist
+    ttf-font-size: 13
+    color: $otmmo-text-2
 
   Label
     id: nombre
@@ -33,9 +34,9 @@ UIWidget
     anchors.right: parent.right
     height: 32
     text-align: center
-    ttf-font: cinzel
-    ttf-font-size: 22
-    color: #c7a86b
+    ttf-font: geistsemibold
+    ttf-font-size: 18
+    color: $otmmo-text
 
   Label
     id: numero
@@ -44,9 +45,9 @@ UIWidget
     anchors.right: parent.right
     height: 140
     text-align: center
-    ttf-font: cinzel
-    ttf-font-size: 110
-    color: #ebe5d8
+    ttf-font: geistmono
+    ttf-font-size: 96
+    color: $otmmo-text
 
   Label
     id: abajo
@@ -56,6 +57,6 @@ UIWidget
     height: 16
     text: Todo el grupo está listo
     text-align: center
-    ttf-font: geistmono
-    ttf-font-size: 10
-    color: #8a8170
+    ttf-font: geist
+    ttf-font-size: 12
+    color: $otmmo-text-2

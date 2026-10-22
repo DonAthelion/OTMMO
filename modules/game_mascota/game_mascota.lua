@@ -23,8 +23,8 @@ local function marcar()
     for modo, b in pairs(botones) do
         local si = modo == actual
         b:setBorderWidth(si and 2 or 1)
-        b:setBorderColor(si and '#c7a86b' or '#4b4539')
-        b:setBackgroundColor(si and '#c7a86b26' or '#0e0d0bd9')
+        b:setBorderColor(si and OtmmoTheme.color.accent or OtmmoTheme.color.border) -- activa = borde de acento, como la barra
+        b:setBackgroundColor(si and OtmmoTheme.color.surface or OtmmoTheme.color.bg .. 'F2')
     end
 end
 

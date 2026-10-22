@@ -13,21 +13,22 @@ local PASO = 40
 local GRACIA = 1500 -- ms que el aviso sigue en pantalla tras llegar a 0 si el servidor no lo quitó
 local DESTELLO = 220 -- ms del destello blanco del suelo al impactar
 
--- Por tipo: título, color, símbolo del icono.
+-- Por tipo: título, color (tokens del sistema; INTERRUMPE conserva el violeta de interrupción, sin token), símbolo.
 local TIPOS = {
-    ESCONDETE = { '¡ESCÓNDETE!', '#e8c050', '!' },
-    DEFIENDETE = { '¡DEFIÉNDETE!', '#e8823a', '§' },
+    ESCONDETE = { '¡ESCÓNDETE!', OtmmoTheme.color.accent, '!' },
+    DEFIENDETE = { '¡DEFIÉNDETE!', OtmmoTheme.color.warn, '§' },
     INTERRUMPE = { '¡INTERRUMPE!', '#b56ae0', '×' },
-    MUEVETE = { '¡SAL DEL ÁREA!', '#e04a3b', '»' },
-    SEPARENSE = { '¡ALÉJATE DE TUS COMPAÑEROS!', '#5aa8e0', '«' },
-    AGRUPENSE = { '¡AGRÚPENSE!', '#6ac08a', '+' },
+    MUEVETE = { '¡SAL DEL ÁREA!', OtmmoTheme.color.hp, '»' },
+    SEPARENSE = { '¡ALÉJATE DE TUS COMPAÑEROS!', OtmmoTheme.color.mana, '«' },
+    AGRUPENSE = { '¡AGRÚPENSE!', OtmmoTheme.color.ok, '+' },
 }
 -- Dibujo de cada habilidad (arte/iconos-jefe/build.py): posición en la tira jefe-32 / jefe-64.
 local ICONOS = { grito = 0, mazazo = 1, maldicion = 2, golpe = 3, llamado = 4, marca = 5, estallido = 6 }
 
 -- Color del suelo por tipo de zona (PELIGRO y SEGURO son solo de suelo).
-local SUELO = { PELIGRO = 'd8402f', SEGURO = '48c27a', DEFIENDETE = 'e8823a', INTERRUMPE = 'a855e0',
-                MUEVETE = 'd8402f', SEPARENSE = '5aa8e0', AGRUPENSE = '6ac08a' }
+-- Tokens (hp, ok, warn, mana) sin «#»; INTERRUMPE conserva su violeta (no hay token).
+local SUELO = { PELIGRO = 'C94242', SEGURO = '52A674', DEFIENDETE = 'D99A45', INTERRUMPE = 'a855e0',
+                MUEVETE = 'C94242', SEPARENSE = '347CCD', AGRUPENSE = '52A674' }
 
 avisosController = Controller:new()
 
@@ -111,7 +112,7 @@ end
 
 local function pintarZona(id, z, t)
     local m = mapa()
-    local color = SUELO[z.tipo] or 'd8402f'
+    local color = SUELO[z.tipo] or SUELO.PELIGRO
     local casillas = casillasDe(z)
     -- un widget por casilla, reutilizados entre pasos
     while #z.widgets < #casillas do
@@ -179,7 +180,7 @@ local function pintar()
             p:setBorderColor(color .. hex2(140 + 115 * latido))
             p.icono:setBackgroundColor(color .. hex2(rapido and (90 + 120 * latido) or 90))
             p.icono.dibujo:setOpacity(rapido and (0.75 + 0.25 * latido) or 1)
-            p.cuenta:setColor(rapido and color or '#ffffff')
+            p.cuenta:setColor(rapido and color or OtmmoTheme.color.text)
             if marco then
                 marco:setBorderColor(color .. hex2((rapido and 70 or 25) + (rapido and 90 or 35) * latido))
             end
@@ -207,7 +208,7 @@ local function pintar()
             local cerca = resta < 5000 -- las inminentes se encienden
             w.fill:setBackgroundColor(b.color .. (cerca and '70' or '38'))
             w.franja:setBackgroundColor(b.color .. (cerca and hex2(170 + 85 * (0.5 + 0.5 * math.sin(t / 120))) or 'a0'))
-            w.nombre:setColor(cerca and '#ffffff' or '#b9b1a1')
+            w.nombre:setColor(cerca and OtmmoTheme.color.text or OtmmoTheme.color.text2)
         end
     end
     for id, z in pairs(zonas) do
@@ -246,7 +247,7 @@ local function onOpcode(protocol, opcode, buffer)
     end
     local ahora = g_clock.millis()
     if p[1] == 'A' then
-        local tipo = TIPOS[p[3]] or { p[3], '#ebe5d8', '!' }
+        local tipo = TIPOS[p[3]] or { p[3], OtmmoTheme.color.text, '!' }
         local ms = tonumber(p[5]) or 0
         principal = { id = id, color = tipo[2], fin = ahora + ms, total = math.max(1, ms) }
         local w = panel.principal
@@ -273,7 +274,7 @@ local function onOpcode(protocol, opcode, buffer)
             barras[id].widget:destroy()
         end
         local ms = tonumber(p[4]) or 0
-        local tipo = TIPOS[p[5] or ''] or { '', '#c7a86b', '·' }
+        local tipo = TIPOS[p[5] or ''] or { '', OtmmoTheme.color.accent, '·' }
         local w = g_ui.createWidget('BarraAviso', proximas)
         w.nombre:setText(p[3] or '')
         local ic = ICONOS[p[6] or '']

@@ -45,7 +45,7 @@ local function mostrar(r)
     d.nombre:setText(r.nombre)
     local bloqueada = nivelOficio < r.nivel
     d.requisito:setText(string.format('Nivel %d · +%d de experiencia', r.nivel, r.xp))
-    d.requisito:setColor(bloqueada and '#a5463b' or '#b9b1a1')
+    d.requisito:setColor(bloqueada and OtmmoTheme.color.errorText or OtmmoTheme.color.text2)
     d.calidad:setText(r.equipo and 'Sale con calidad: común, poco común, rara o épica. Mejora con tu nivel.' or '')
     d.ingredientes:destroyChildren()
     for _, i in ipairs(r.ing) do
@@ -53,7 +53,7 @@ local function mostrar(r)
         fila.icono:setItemId(i.id)
         fila.nombre:setText(nombreDe(i.id))
         fila.cuenta:setText(string.format('%d / %d', i.tiene, i.necesita))
-        fila.cuenta:setColor(i.tiene >= i.necesita and '#93ae97' or '#a5463b')
+        fila.cuenta:setColor(i.tiene >= i.necesita and OtmmoTheme.color.ok or OtmmoTheme.color.errorText)
     end
     local ok = puede(r)
     ventana.botones.uno:setEnabled(ok)
@@ -81,6 +81,7 @@ local function abrir(partes)
 
     if not ventana then
         ventana = g_ui.displayUI('crafteo')
+        OtmmoVentanas.recordar(ventana, 'crafteo') -- posición entre sesiones (fase 4)
     end
     ventana:setText(partes[3] or 'Crafteo')
     ventana:show()
@@ -100,7 +101,7 @@ local function abrir(partes)
         fila.nombre:setText(r.nombre)
         fila.nivel:setText(nivelOficio >= r.nivel and ('Nivel ' .. r.nivel) or ('Requiere nivel ' .. r.nivel))
         if nivelOficio < r.nivel then
-            fila.nombre:setColor('#6b6458')
+            fila.nombre:setColor(OtmmoTheme.color.textDisabled)
             fila.icono:setOpacity(0.4)
         elseif not puede(r) then
             fila.nivel:setText('Nivel ' .. r.nivel .. ' · faltan materiales')

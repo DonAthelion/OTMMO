@@ -3,16 +3,15 @@ MainWindow
   id: ventanaBuscador
   size: 460 486
   text: Buscador de grupo
-  background-color: #0e0d0bec
   @onEscape: modules.game_buscador.toggle()
 
-  BuTexto
+  GameTextMuted
     id: meta
     anchors.top: parent.top
     anchors.left: parent.left
     text: Mazmorras en grupo  ·  1 Protector, 1 Sanador y 2 Daño
 
-  BuSeccion
+  GameSection
     id: tRol
     anchors.top: meta.bottom
     anchors.left: parent.left
@@ -28,13 +27,13 @@ MainWindow
     height: 104
     layout:
       type: horizontalBox
-      spacing: 10
+      spacing: 12
 
-  BuSeccion
+  GameSection
     id: tActividades
     anchors.top: roles.bottom
     anchors.left: parent.left
-    margin-top: 20
+    margin-top: 16
     text: Mazmorras
 
   Panel
@@ -42,41 +41,36 @@ MainWindow
     anchors.top: tActividades.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin-top: 6
+    margin-top: 8
     layout:
       type: verticalBox
       fit-children: true
 
-  UIWidget
+  GameDivider
     id: raya
     anchors.bottom: principal.top
     anchors.left: parent.left
     anchors.right: parent.right
-    margin-bottom: 14
-    height: 1
-    background-color: #2a2620
-    phantom: true
+    margin-bottom: 12
 
-  Label
+  GameLabelStrong
     id: estado
     anchors.top: raya.bottom
     anchors.left: parent.left
     anchors.right: principal.left
     margin-top: 12
-    ttf-font: cinzel
-    ttf-font-size: 12
-    color: #ebe5d8
+    text-auto-resize: false
+    height: 16
 
-  BuTexto
+  GameTextMuted
     id: falta
     anchors.top: estado.bottom
     anchors.left: parent.left
     margin-top: 4
 
-  Button
+  PrimaryButton
     id: principal
     anchors.bottom: parent.bottom
     anchors.right: parent.right
     size: 140 28
-    color: #e8823a
     @onClick: modules.game_buscador.principal()

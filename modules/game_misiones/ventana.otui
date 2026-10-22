@@ -3,49 +3,47 @@ MainWindow
   id: ventanaMision
   size: 440 532
   text: Misión
-  background-color: #0e0d0bec
   @onEscape: modules.game_misiones.cerrarVentana()
 
-  MiTexto
+  GameTextSmall
     id: meta
     anchors.top: parent.top
     anchors.left: parent.left
-    color: #c7a86b
 
-  Label
+  GameTitle
     id: nombre
     anchors.top: meta.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin-top: 6
+    margin-top: 4
     height: 22
-    ttf-font: cinzel
-    ttf-font-size: 17
-    color: #ebe5d8
+    text-auto-resize: false
+    ttf-font-size: $otmmo-size-xl
 
   UIWidget
     id: raya
     anchors.top: nombre.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin-top: 10
+    margin-top: 8
     height: 1
-    background-color: #2a2620
+    background-color: $otmmo-border
     phantom: true
 
-  MiCuerpo
+  GameParagraph
     id: texto
     anchors.top: raya.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin-top: 14
-    margin-right: 6
+    margin-top: 12
+    margin-right: 8
+    color: $otmmo-text
 
-  MiSeccion
+  GameSection
     id: tObjetivos
     anchors.top: texto.bottom
     anchors.left: parent.left
-    margin-top: 18
+    margin-top: 16
     text: Objetivos
 
   Panel
@@ -53,24 +51,23 @@ MainWindow
     anchors.top: tObjetivos.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin-top: 6
+    margin-top: 4
     layout:
       type: verticalBox
       fit-children: true
 
-  MiSeccion
+  GameSection
     id: tRecompensa
     anchors.top: objetivos.bottom
     anchors.left: parent.left
-    margin-top: 18
+    margin-top: 16
     text: Recompensa
 
-  MiTexto
+  GameText
     id: exp
     anchors.top: tRecompensa.bottom
     anchors.left: parent.left
-    margin-top: 6
-    color: #b9b1a1
+    margin-top: 4
 
   Panel
     id: premios
@@ -83,12 +80,11 @@ MainWindow
       spacing: 4
       fit-children: true
 
-  Button
+  PrimaryButton
     id: principal
     anchors.bottom: parent.bottom
     anchors.right: parent.right
-    size: 120 26
-    color: #e8823a
+    size: 120 24
     @onClick: modules.game_misiones.principal()
 
   Button
@@ -96,5 +92,5 @@ MainWindow
     anchors.bottom: parent.bottom
     anchors.right: principal.left
     margin-right: 8
-    size: 90 26
+    size: 88 24
     @onClick: modules.game_misiones.cerrarVentana()

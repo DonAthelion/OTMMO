@@ -95,81 +95,91 @@ MarcoMinimapa < GameHudPanel
       anchors.verticalCenter: parent.verticalCenter
       margin-left: 1
 
-CasillaBolsa < Item
-  size: 34 34
-  virtual: false
+CasillaBolsa < GameItemSlot
 
+// Ventanas del HUD (Personaje, Bolsas): marco Window de la piel, contenido con las clases de 50-otmmo.
 VentanaHud < Window
   size: 220 200
   focusable: false
-  padding-top: 32
-  padding-left: 10
-  padding-right: 10
-  padding-bottom: 10
+  padding-top: 36
+  padding-left: 12
+  padding-right: 12
+  padding-bottom: 12
 
   UIButton
     id: cerrar
     anchors.top: parent.top
     anchors.right: parent.right
-    margin-top: -26
-    margin-right: -2
-    size: 16 16
-    text: x
-    font: verdana-11px-rounded
-    color: #8a8170
+    margin-top: -30
+    margin-right: -4
+    size: 20 20
+    text: ×
+    text-align: center
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-lg
+    color: $otmmo-text-2
+    change-cursor-image: true
+    cursor: pointer
     $hover:
-      color: #ecd9a6
+      color: $otmmo-text
+    $pressed:
+      text-offset: 0 1
 
-EtiquetaHud < Label
-  ttf-font: geistmono
-  ttf-font-size: 11
-  color: #b9b1a1
-  text-auto-resize: true
-  phantom: true
+// Fila etiqueta + cifra (Vida 325 / 325): etiqueta Geist text-2, cifra Geist Mono a la derecha.
+FilaDato < Panel
+  height: 20
+
+  GameTextMuted
+    id: etiqueta
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    phantom: true
+
+  GameNumber
+    id: valor
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    phantom: true
 
 VentanaPersonaje < VentanaHud
   id: personaje
   text: Personaje
-  size: 212 290
+  size: 212 296
 
-  Label
+  GameTitle
     id: nombre
     anchors.top: parent.top
     anchors.left: parent.left
-    ttf-font: cinzel
-    ttf-font-size: 14
-    color: #ecd9a6
-    text-auto-resize: true
     phantom: true
 
-  EtiquetaHud
+  GameTextMuted
     id: clase
     anchors.top: nombre.bottom
     anchors.left: parent.left
-    margin-top: 2
+    margin-top: 4
+    phantom: true
 
-  UIWidget
+  GamePanel
     id: equipo
     anchors.top: clase.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin-top: 8
-    height: 168
+    margin-top: 12
+    height: 160
     phantom: true
 
-  EtiquetaHud
+  FilaDato
     id: vida
     anchors.top: equipo.bottom
     anchors.left: parent.left
+    anchors.right: parent.right
     margin-top: 8
-    color: #d07a6a
 
-  EtiquetaHud
+  FilaDato
     id: mana
     anchors.top: vida.bottom
     anchors.left: parent.left
-    margin-top: 2
-    color: #7f9fd0
+    anchors.right: parent.right
 
 VentanaBolsas < VentanaHud
   id: bolsas
@@ -189,28 +199,35 @@ VentanaBolsas < VentanaHud
       num-columns: 8
       flow: true
 
-  EtiquetaHud
+  GameParagraph
     id: vacio
     anchors.top: parent.top
     anchors.left: parent.left
     anchors.right: parent.right
     text-auto-resize: false
-    text-wrap: true
     height: 40
-    color: #8a8170
     visible: false
 
-  EtiquetaHud
-    id: oro
+  GameTextMuted
+    id: oroEtiqueta
     anchors.bottom: parent.bottom
     anchors.left: parent.left
-    color: #c7a86b
+    text: Oro
+    phantom: true
 
-  EtiquetaHud
+  GameNumber
+    id: oro
+    anchors.left: oroEtiqueta.right
+    anchors.verticalCenter: oroEtiqueta.verticalCenter
+    margin-left: 8
+    phantom: true
+
+  GameNumber
     id: cuenta
     anchors.bottom: parent.bottom
     anchors.right: parent.right
-    color: #8a8170
+    color: $otmmo-text-2
+    phantom: true
 
 Micromenu < GameHudPanel
   id: micromenu

@@ -1,9 +1,14 @@
 local showHighlightedUnderline = false
-local NPC_DIALOG_HEADER_COLOR = "white"
+-- OT-MMO (fase 4): tokens del Design System (OtmmoTheme, corelib/ui/theme.lua). Palabras clave en acento, no el azul
+-- de Tibia; lo que dice el NPC en text, lo que dice el jugador y la cabecera en text-2.
+local NPC_DIALOG_HEADER_COLOR = OtmmoTheme.color.text2
+local NPC_TEXT_COLOR = OtmmoTheme.color.text
+local PLAYER_TEXT_COLOR = OtmmoTheme.color.text2
+local KEYWORD_COLOR = OtmmoTheme.color.accent
 
 local function getHighlightedText(text, color, highlightColor)
-    color = color or "white"
-    highlightColor = highlightColor or "#1f9ffe"
+    color = color or NPC_TEXT_COLOR
+    highlightColor = highlightColor or KEYWORD_COLOR
     local firstBrace = text:find("{", 1, true)
     if not firstBrace then
         return string.format("{%s, %s}", text, color)
@@ -34,6 +39,8 @@ end
 local function createDialogLabel(consoleBuffer, entry)
     local label = g_ui.createWidget('ConsoleLabel', consoleBuffer)
     label:setId("consoleLabel" .. consoleBuffer:getChildCount())
+    -- OT-MMO (fase 4): texto del diálogo en Geist 12 como el resto de ventanas (ConsoleLabel trae la bitmap de Tibia)
+    pcall(function() label:setTTFFont(OtmmoTheme.font.text, OtmmoTheme.size.sm, 0, OtmmoTheme.color.bg) end)
 
     if entry.coloredData then
         label:setColoredText(entry.coloredData)
@@ -169,6 +176,8 @@ function controllerNpcTrader:initNpcWindow(creature, buttons)
     self:setupWindowDragBehavior()
     local creatureOutfit = self:findWidget("#creatureOutfit")
     if creatureOutfit then
+        creatureOutfit:setCreatureSize(64) -- dentro de la casilla de 64 del retrato, centrado (fase 4)
+        creatureOutfit:setCenter(true)
         if type(self.outfit) == "string" then
             creatureOutfit:setImageSource(self.outfit)
         else
@@ -218,12 +227,7 @@ function onNpcTalk(name, level, mode, text, channelId, creaturePos)
         local consoleBuffer = controllerNpcTrader:findWidget("#consoleBuffer")
         if consoleBuffer then
             controllerNpcTrader:ensureDialogHeader(consoleBuffer)
-            local consoleModule = modules.game_console
-            local SpeakTypes = consoleModule and consoleModule.SpeakTypes or {}
-            local color = '#5FF7F7'
-            if SpeakTypes[mode] and SpeakTypes[mode].color then
-                color = SpeakTypes[mode].color
-            end
+            local color = mode == MessageModes.NpcTo and PLAYER_TEXT_COLOR or NPC_TEXT_COLOR
             local fullText = text
             if mode == MessageModes.NpcFrom or mode == MessageModes.NpcFromStartBlock then
                 fullText = name .. " dice: " .. text
@@ -237,7 +241,7 @@ function onNpcTalk(name, level, mode, text, channelId, creaturePos)
                 clickable = true
             }
             if getHighlightedText then
-                entry.coloredData = getHighlightedText(fullText, color, "#1f9ffe")
+                entry.coloredData = getHighlightedText(fullText, color, KEYWORD_COLOR)
             end
             createDialogLabel(consoleBuffer, entry)
             controllerNpcTrader:enfocarEntrada()

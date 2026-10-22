@@ -727,6 +727,16 @@ function EnterGame.loginSuccess(requestId, jsonSession, jsonWorlds, jsonCharacte
         tokenWindow = nil
     end
 
+    -- El login (login-server, Go) manda UTF-8 y el cliente pinta cp1252: «Guardián» llegaba como «GuardiÃ¡n».
+    -- Se pasan a cp1252 los caracteres de 2 bytes de Latin-1 (á é í ó ú ñ...); con ASCII no cambia nada.
+    local function utf8ACp1252(s)
+        if type(s) ~= 'string' then return s end
+        return (s:gsub('[\194-\195][\128-\191]', function(c)
+            local b1, b2 = c:byte(1, 2)
+            return string.char((b1 - 192) * 64 + (b2 - 128))
+        end))
+    end
+
     local worlds = {}
     for _, world in ipairs(json.decode(jsonWorlds)) do
         worlds[world.id] = {
@@ -747,7 +757,7 @@ function EnterGame.loginSuccess(requestId, jsonSession, jsonWorlds, jsonCharacte
             main = character.ismaincharacter,
             dailyreward = character.dailyrewardstate,
             hidden = character.ishidden,
-            vocation = character.vocation,
+            vocation = utf8ACp1252(character.vocation),
             outfitid = character.outfitid,
             headcolor = character.headcolor,
             torsocolor = character.torsocolor,

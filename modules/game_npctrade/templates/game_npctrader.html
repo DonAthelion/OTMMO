@@ -48,19 +48,21 @@
     /* ==============================================================================================
        NPC INTERACTION (LEFT PANEL)
        ============================================================================================== */
-    /* Header & Visuals */
-    .img { width: 186px; height: 27px; }
-    .title { margin-left: 90px; margin-top: 8px; display: block; width: 75%; }
-    .podium { width: 65px; height: 67px; margin-left: 10px; }
-    .creature-display { width: 64px; height: 64px; margin-left: 10px; margin-top: 10px; }
+    /* Header & Visuals (OT-MMO, fase 4: sin el estandarte azul y oro ni el pedestal de Tibia).
+       Tokens de data/styles/0-vars.otui en hex (el CSS no lee $otmmo-*): bg #10161C, border #39444C,
+       text #E2E5E6, text-2 #9AA7AE, accent #C1A16B. Título en la cabecera de 27 px, como NewWindow. */
+    .title { margin-left: 12px; margin-top: 6px; display: block; width: 300px; height: 16px; --ttf-font: geistsemibold; --ttf-font-size: 12; color: #E2E5E6; }
+    .portrait { width: 64px; height: 64px; margin-left: 15px; margin-top: 39px; background-color: #10161C; --border-width: 1; --border-color: #39444C; }
+    .creature-display { width: 62px; height: 62px; margin-left: 1px; margin-top: 1px; --phantom: true; }
 
     /* Chat & Console */
-    .panelConsole { margin-top: 80px; --image-border: 4; padding: 1; padding-right: 12; padding-left: 4; padding-top: 4; padding-bottom: 4; height: 238px; --image-source: /images/ui/3pixel_frame_borderimage; }
-    .inputConsole { margin-bottom: 10px; display: inline-block; width: 288px; margin-left: 15px; margin-top: 5px; --placeholder: "Escribe aquí para hablar"; --placeholder-color: #6E706F}
-    .bottonChat { display: inline; margin-left: 308px; margin-bottom: 10px; font: cipsoftFont; }
+    .panelConsole { margin-top: 111px; padding: 4; padding-right: 12; height: 247px; background-color: #10161C; --border-width: 1; --border-color: #39444C; }
+    .inputConsole { margin-bottom: 10px; display: inline-block; width: 288px; margin-left: 15px; margin-top: 5px; --placeholder: "Escribe aquí para hablar"; --placeholder-color: #9AA7AE}
+    .bottonChat { display: inline; margin-left: 308px; margin-bottom: 10px; }
     
     /* Buttons Panel */
-    .panelBotons {height: 35px;  margin-bottom: 39px; --focusable: false; width: 100%; margin-left: 15px;}
+    /* Respuestas rápidas: a la derecha del retrato, centradas con él. */
+    .panelBotons { height: 24px; width: 270px; margin-left: 91px; margin-top: 59px; --focusable: false; }
     .npc-button { width: 19px; height: 19px; --icon-source: /game_npctrade/assets/images/icons-npcdialog; margin-right: 2px; }
 
     /* ==============================================================================================
@@ -127,13 +129,13 @@
         <scrollablepanel id="consoleBuffer" inverted-scroll="true" always-scroll-maximum="true" class="panelConsole panelBase" style="overflow: scroll; padding: 4px;" layout="type: verticalBox; align-bottom: true" placement="top-left">
         </scrollablepanel>
 
-        <img class="img" src="assets/images/blue-golden-flag-banner" placement="top-left" />
         <label class="title" placement="top-left">{{self.creatureName}}</label>
-        <img class="podium" src="assets/images/backdrop-npcdialog-podestal" placement="top-left" />
-        <uicreature id="creatureOutfit" class="creature-display" placement="top-left"></uicreature>
+        <div class="portrait" placement="top-left">
+            <uicreature id="creatureOutfit" class="creature-display"></uicreature>
+        </div>
 
 
-        <div id="panelBotons" placement="bottom-left" class="panelBotons">
+        <div id="panelBotons" placement="top-left" class="panelBotons">
             <button *for="local buttonData in self.buttons" class="npc-button" *tooltip="buttonData.text"
                 *icon-clip="self:getIconClip(buttonData.id)" onclick="self:onConsoleTextClicked(buttonData.text)">
 

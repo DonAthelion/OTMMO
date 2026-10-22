@@ -5,12 +5,14 @@
 local OPCODE = 108
 local CLASES = { [4] = 'Guardián', [2] = 'Druida', [1] = 'Hechicero', [3] = 'Cazador', [11] = 'Brujo' }
 local ORDEN = { 4, 2, 1, 3 }
-local RAREZA = { [0] = '#8a8170', '#93ae97', '#7f9fd0', '#b56ae0' } -- común, poco común, rara, épica
-local ESTADOS = { -- texto, color del texto, fondo de la franja, borde de la tarjeta
-    L = { 'LISTO', '#e8823a', '#2a1a10', '#8a4a22' },
-    E = { 'ESPERANDO', '#8a8170', '#0b0a08', '#2a2620' },
-    F = { 'LEJOS DEL PORTAL', '#d07a6a', '#1f1210', '#5a2a24' },
-    R = { 'LISTO · VEN AL PORTAL', '#d07a6a', '#1f1210', '#5a2a24' },
+-- Rareza: común en borde neutro; poco común ok, rara mana, épica púrpura (el color de rareza es de los pocos fuertes que la guía permite).
+local C = OtmmoTheme.color
+local RAREZA = { [0] = C.border, C.ok, C.mana, '#B56AE0' } -- común, poco común, rara, épica
+local ESTADOS = { -- texto, color del texto, fondo de la franja, borde de la tarjeta (tokens: listo = acento, problema = error)
+    L = { 'Listo', C.accent, C.surface, C.accent },
+    E = { 'Esperando', C.text2, C.bg2, C.border },
+    F = { 'Lejos del portal', C.errorText, C.bg2, C.hp },
+    R = { 'Listo, ven al portal', C.errorText, C.bg2, C.hp },
 }
 
 dungeonController = Controller:new()
@@ -69,7 +71,7 @@ local function pintarFicha(texto, miVoc)
     local encuentros = (f[11] or ''):split(';')
     ventana:setText(nombre)
     local nivel = nmax >= 99 and (nmin .. '+') or (nmin .. '-' .. nmax)
-    ventana.meta:setText(string.format('%s  ·  NIVEL %s  ·  %s A %s JUGADORES  ·  %d ENCUENTROS', dificultad:upper(), nivel, jmin, jmax, #encuentros))
+    ventana.meta:setText(string.format('%s  ·  Nivel %s  ·  %s a %s jugadores  ·  %d encuentros', dificultad, nivel, jmin, jmax, #encuentros))
     ventana.lema:setText(lema)
 
     ventana.enemigos:destroyChildren()
@@ -107,7 +109,7 @@ local function pintarFicha(texto, miVoc)
     for _, voc in ipairs(ORDEN) do
         if botin[voc] then
             pestana = pestana or voc
-            local tab = g_ui.createWidget('DgPestana', ventana.pestanas)
+            local tab = g_ui.createWidget('GameTab', ventana.pestanas)
             tab.voc = voc
             tab:setText(CLASES[voc])
             tab.onClick = function()
@@ -152,9 +154,10 @@ local function pintarMiembros(texto)
         else
             w.cara:hide()
             w.nombre:setText('Libre')
-            w.nombre:setColor('#4b4539')
-            w:setBackgroundColor('#0b0a08')
-            w:setBorderColor('#1a1813')
+            w.nombre:setColor(C.textDisabled)
+            w:setBackgroundColor(C.bg)
+            w:setBorderColor(C.border)
+            w:setOpacity(0.6)
         end
     end
     ventana.tGrupo:setText(string.format('Grupo  %d / %d', #filas, ventana.jmax))
@@ -163,7 +166,7 @@ local function pintarMiembros(texto)
     local yaListo = miEstado == 'L' or miEstado == 'R'
     ventana.listo:setEnabled(not yaListo)
     ventana.listo:setText(yaListo and 'Esperando...' or 'Listo')
-    ventana.aviso:setColor((miEstado == 'F' or miEstado == 'R') and '#d07a6a' or '#8a8170')
+    ventana.aviso:setColor((miEstado == 'F' or miEstado == 'R') and C.errorText or C.text2)
 end
 
 local function ocultarConteo()
@@ -186,6 +189,7 @@ end
 local function abrir(partes)
     if not ventana then
         ventana = g_ui.displayUI('dungeon')
+        OtmmoVentanas.recordar(ventana, 'dungeon') -- posición entre sesiones (fase 4)
     end
     if partes[2] ~= fichaTexto then
         fichaTexto = partes[2]

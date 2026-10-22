@@ -100,6 +100,7 @@ end
 local function abrir()
     if not ventana then
         ventana = g_ui.displayUI('mercado')
+        OtmmoVentanas.recordar(ventana, 'mercado') -- posición entre sesiones (fase 4)
     end
     ventana:show()
     ventana:raise()

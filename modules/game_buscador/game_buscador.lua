@@ -12,7 +12,7 @@ local ROLES = {
 }
 local NOMBRE_ROL = { P = 'Protector', S = 'Sanador', D = 'Daño' }
 local CLASE = { [1] = 'Hechicero', [2] = 'Druida', [3] = 'Cazador', [4] = 'Guardián', [11] = 'Brujo' } -- getId: 5-8 = promoción
-local ORO, APAGADO, BLANCO, VERDE, OXIDO = '#c7a86b', '#8a8170', '#ebe5d8', '#7fbf6a', '#b0643c'
+local ORO, APAGADO, BLANCO, VERDE, OXIDO = OtmmoTheme.color.accent, OtmmoTheme.color.text2, OtmmoTheme.color.text, OtmmoTheme.color.ok, OtmmoTheme.color.warn -- tokens
 
 buscadorController = Controller:new()
 
@@ -105,11 +105,11 @@ local function pintar()
         local puede = a.motivo == ''
         local marcada = acts[a.id] == true and (puede or c ~= nil)
         w.nombre:setText(a.nombre)
-        w.nombre:setColor(puede and BLANCO or APAGADO)
+        w.nombre:setColor(puede and BLANCO or OtmmoTheme.color.textDisabled)
         w.meta:setText(a.tipo .. '  ·  ' .. (a.max >= 99 and ('nivel ' .. a.min .. '+') or ('nivel ' .. a.min .. '-' .. a.max)))
         w.motivo:setText(a.motivo)
-        w.casilla:setBackgroundColor(marcada and ORO or '#00000000')
-        w.casilla:setBorderColor(marcada and ORO or '#4b4539')
+        w.casilla:setBackgroundColor(marcada and ORO or 'alpha')
+        w.casilla:setBorderColor(marcada and ORO or OtmmoTheme.color.borderHover)
         w:setChecked(marcada)
         w:setEnabled((puede and not c) or (c ~= nil and marcada))
         w.onClick = function()
@@ -305,6 +305,7 @@ end
 function buscadorController:onInit()
     g_ui.importStyle('estilos')
     ventana = g_ui.displayUI('buscador')
+    OtmmoVentanas.recordar(ventana, 'buscador') -- posición entre sesiones (fase 4)
     ventana:hide()
     listo = g_ui.displayUI('listo')
     listo:hide()

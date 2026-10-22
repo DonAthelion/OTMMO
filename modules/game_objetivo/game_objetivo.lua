@@ -10,7 +10,8 @@ local CLASES = { [1] = 'Guardi\225n', [11] = 'Guardi\225n', [2] = 'Cazador', [12
 local RANGOS = { ['varg el tuerto'] = 'Jefe', ['rey hueco'] = 'Jefe', ['centinela de prueba'] = 'Jefe',
                  ['coloso de ceniza'] = '\201lite' }
 local NOMBRES = { Regeneracion = 'Regeneraci\243n' } -- el servidor envía los nombres de carga sin acentos
-local ORO, BRASA, SANGRE, APAGADO = '#c7a86b', '#e8823a', '#a5463b', '#8a8170'
+local C = OtmmoTheme.color -- tokens (data/styles/0-vars.otui)
+local ORO, BRASA, SANGRE, APAGADO = C.accent, C.warn, C.hp, C.text2
 
 objetivoController = Controller:new()
 
@@ -42,7 +43,7 @@ local function mostrarCarga(nombre, ms, interrumpible)
     b.nombre:setText(nombre)
     b.fill:setBackgroundColor(interrumpible and BRASA or ORO)
     b.fill:setOpacity(0.35)
-    b:setBorderColor(interrumpible and BRASA or '#2a2620')
+    b:setBorderColor(interrumpible and BRASA or C.border)
     b.aviso:setVisible(interrumpible)
     b:show()
     local function paso()
@@ -119,14 +120,14 @@ local function actualizar()
     local texto, color = queEs(c)
     m.tipo:setText(texto)
     m.tipo:setColor(color)
-    -- jefe/élite: marco de oro; el resto, hierro
-    m:setBorderColor(color == ORO and ORO or '#2a2620')
-    m.retratoMarco:setBorderColor(color == ORO and ORO or '#4b4539')
+    -- jefe/élite: borde de acento; el resto, borde normal
+    m:setBorderColor(color == ORO and ORO or C.border)
+    m.retratoMarco:setBorderColor(color == ORO and ORO or C.border)
     pintarVida()
     panel:show()
 end
 
--- Amenaza (server/scripts/amenaza.lua, «A|pct|lleva»): verde lejos, amarillo desde el 80 %, naranja desde el 100 %
+-- Amenaza (server/scripts/amenaza.lua, «A|pct|lleva»): ok lejos, xp (amarillo) desde el 80 %, warn desde el 100 %
 -- (a punto de quitárselo al tanque), rojo cuando el monstruo va a por ti.
 local function pintarAmenaza(buffer)
     local w = panel and panel.amenaza
@@ -139,7 +140,7 @@ local function pintarAmenaza(buffer)
     end
     pct = tonumber(pct)
     w:setText((lleva == '1' and 'Te ataca  ' or 'Amenaza  ') .. pct .. ' %')
-    w:setColor(lleva == '1' and '#e0503c' or pct >= 100 and '#e8823a' or pct >= 80 and '#e3c44f' or '#5fc35f')
+    w:setColor(lleva == '1' and C.errorText or pct >= 100 and C.warn or pct >= 80 and C.xp or C.ok)
     w:show()
 end
 

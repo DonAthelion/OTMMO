@@ -2,46 +2,42 @@ MainWindow
   id: ventanaLogros
   size: 620 520
   text: Logros
-  background-color: #0e0d0bec
   @onEscape: modules.game_logros.toggle()
 
-  Label
+  GameNumber
     id: puntos
     anchors.top: parent.top
     anchors.left: parent.left
-    height: 26
-    ttf-font: cinzel
-    ttf-font-size: 18
-    color: #c7a86b
-    text-auto-resize: true
+    height: 24
+    ttf-font-size: $otmmo-size-xl
+    color: $otmmo-text
 
-  LgTexto
+  GameTextMuted
     id: resumen
     anchors.left: puntos.right
     anchors.bottom: puntos.bottom
-    margin-left: 10
-    margin-bottom: 4
+    margin-left: 12
+    margin-bottom: 3
 
-  LgTexto
+  GameTextMuted
     id: tTitulo
     anchors.top: puntos.bottom
     anchors.left: parent.left
-    margin-top: 10
+    margin-top: 12
     text: Título
 
   ComboBox
     id: titulo
     anchors.left: tTitulo.right
     anchors.verticalCenter: tTitulo.verticalCenter
-    margin-left: 10
-    size: 190 22
+    margin-left: 8
+    size: 192 22
 
   CheckBox
     id: mostrarEquipo
     anchors.right: parent.right
     anchors.verticalCenter: tTitulo.verticalCenter
-    width: 200
-    margin-right: 6
+    width: 208
     text: Mostrar mi equipo al mirarme
 
   Panel
@@ -49,8 +45,10 @@ MainWindow
     anchors.top: titulo.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin-top: 14
+    margin-top: 16
     height: 24
+    border-width-bottom: 1
+    border-color: $otmmo-border
     layout:
       type: horizontalBox
       spacing: 4
@@ -60,8 +58,8 @@ MainWindow
     anchors.top: pestanas.bottom
     anchors.right: parent.right
     anchors.bottom: parent.bottom
-    margin-top: 10
-    step: 46
+    margin-top: 8
+    step: 48
     pixels-scroll: true
 
   ScrollablePanel
@@ -70,9 +68,9 @@ MainWindow
     anchors.left: parent.left
     anchors.right: barraLista.left
     anchors.bottom: parent.bottom
-    margin-top: 10
+    margin-top: 8
     margin-right: 4
     vertical-scrollbar: barraLista
     layout:
       type: verticalBox
-      spacing: 4
+      spacing: 0

@@ -2,20 +2,20 @@
 Panel
   id: seguimientoMisiones
   width: 200
-  padding: 8 10 8 10
-  background-color: #0b0a08d0
+  padding: 8 12 8 12
+  background-color: #192127E6
+  border-width: 1
+  border-color: $otmmo-border
   phantom: false
   layout:
     type: verticalBox
     fit-children: true
     spacing: 2
 
-  Label
+  GameSection
     id: titulo
-    height: 17
-    ttf-font: cinzel
-    ttf-font-size: 11
-    color: #c7a86b
+    height: 16
+    text-auto-resize: false
     text: Misiones
     phantom: false
     @onClick: modules.game_misiones.plegar()

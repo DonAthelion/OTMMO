@@ -1,24 +1,9 @@
 // OT-MMO: ventana de talentos (N). Elegir especialización a nivel 10 y repartir puntos en su árbol.
 // Lo pinta game_talentos.lua con lo que manda el servidor (server/scripts/talentos/talentos.lua).
-TlTexto < Label
-  ttf-font: geistmono
-  ttf-font-size: 10
-  color: #8a8170
-  text-auto-resize: true
+// Clases comunes de data/styles/50-otmmo.otui (fase 4); los estados del cuadro los fija el Lua con tokens.
 
-TlSeccion < Label
-  ttf-font: cinzel
-  ttf-font-size: 10
-  color: #a3824c
-  text-auto-resize: true
-
-// Un cuadro del árbol: marco de 40, ícono de 32 y el rango en la esquina.
-TlCuadro < UIWidget
-  size: 40 40
-  background-color: #0e0d0b
-  border-width: 1
-  border-color: #2a2620
-
+// Un cuadro del árbol: casilla de 40, ícono de 32 y el rango en la esquina.
+TlCuadro < GameCell
   UIWidget
     id: icono
     anchors.centerIn: parent
@@ -33,36 +18,34 @@ TlCuadro < UIWidget
     anchors.bottom: parent.bottom
     margin-right: -6
     margin-bottom: -6
-    height: 13
+    height: 15
     padding: 0 3
     text-auto-resize: true
-    ttf-font: geistmono
-    ttf-font-size: 9
-    color: #8a8170
-    background-color: #0b0a08
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    background-color: $otmmo-bg
     border-width: 1
-    border-color: #2a2620
+    border-color: $otmmo-border
     phantom: true
 
 // Tramo de flecha de requisito (vertical u horizontal): lo coloca el script.
 TlVeta < UIWidget
-  background-color: #3a342b
+  background-color: $otmmo-border
   phantom: true
 
+// Puntos necesarios para abrir cada fila (0, 5, 10...), a la izquierda del árbol.
 TlFila < Label
   width: 26
-  ttf-font: geistmono
-  ttf-font-size: 9
-  color: #4b4539
+  ttf-font: $otmmo-font-num
+  ttf-font-size: $otmmo-size-xs
+  color: $otmmo-text-2
   text-align: right
   phantom: true
 
-// Tarjeta de rama en la pantalla de elección.
-TlRama < Panel
+// Rama en la pantalla de elección (una por especialización; el Lua marca la que se está confirmando).
+TlRama < GamePanel
   size: 196 392
-  background-color: #100f0c
-  border-width: 1
-  border-color: #2a2620
 
   UIWidget
     id: veta
@@ -70,18 +53,15 @@ TlRama < Panel
     anchors.left: parent.left
     anchors.right: parent.right
     height: 2
-    background-color: #c7a86b
+    background-color: $otmmo-accent
     phantom: true
 
-  UIWidget
+  GameCell
     id: marco
     anchors.top: parent.top
     anchors.horizontalCenter: parent.horizontalCenter
-    margin-top: 22
+    margin-top: 24
     size: 72 72
-    background-color: #0b0a08
-    border-width: 1
-    border-color: #4b4539
     phantom: true
 
   UIWidget
@@ -92,112 +72,95 @@ TlRama < Panel
     image-clip: 0 0 32 32
     phantom: true
 
-  Label
+  GameTitle
     id: nombre
     anchors.top: marco.bottom
     anchors.left: parent.left
     anchors.right: parent.right
     margin-top: 12
-    ttf-font: cinzel
-    ttf-font-size: 16
-    color: #ebe5d8
+    text-auto-resize: false
+    height: 20
     text-align: center
 
-  Label
+  GameTextMuted
     id: rol
     anchors.top: nombre.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin-top: 2
-    ttf-font: geistmono
-    ttf-font-size: 10
-    color: #a3824c
+    margin-top: 4
+    text-auto-resize: false
     text-align: center
 
-  Label
+  GameTextMuted
     id: lema
     anchors.top: rol.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin: 10 14 0 14
-    height: 44
+    margin: 12 12 0 12
+    height: 48
+    text-auto-resize: false
     text-wrap: true
-    ttf-font: geistmono
-    ttf-font-size: 10
-    color: #8a8170
     text-align: center
 
-  TlSeccion
+  GameSection
     id: tFirma
     anchors.top: lema.bottom
     anchors.left: parent.left
-    margin: 10 14 0 14
+    margin: 12 12 0 12
     text: Habilidad propia
 
-  Label
+  GameText
     id: firma
     anchors.top: tFirma.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin: 4 14 0 14
+    margin: 4 12 0 12
     height: 96
+    text-auto-resize: false
     text-wrap: true
-    ttf-font: geistmono
-    ttf-font-size: 10
-    color: #b9b1a1
 
   Button
     id: elegir
     anchors.bottom: parent.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin: 0 14 14 14
-    height: 26
-    color: #e8823a
+    margin: 0 12 12 12
+    height: 24
 
 MainWindow
   id: ventanaTalentos
   size: 640 548
   text: Talentos
-  // la piel deja ver el juego; aquí se lee mucho texto, así que el fondo es casi opaco
-  background-color: #0e0d0bec
   @onEscape: modules.game_talentos.cerrar()
 
-  //  Árbol 
+  // Árbol
   Panel
     id: arbolVista
     anchors.fill: parent
 
-    Label
+    GameTitle
       id: espec
       anchors.top: parent.top
       anchors.left: parent.left
-      ttf-font: cinzel
-      ttf-font-size: 16
-      color: #ebe5d8
-      text-auto-resize: true
 
-    TlTexto
+    GameTextMuted
       id: rol
       anchors.left: espec.right
       anchors.bottom: espec.bottom
-      margin-left: 10
-      margin-bottom: 2
+      margin-left: 8
+      margin-bottom: 1
 
-    Label
+    GameLabelStrong
       id: libres
       anchors.top: parent.top
       anchors.right: parent.right
-      ttf-font: cinzel
-      ttf-font-size: 16
-      color: #e8823a
-      text-auto-resize: true
+      ttf-font-size: $otmmo-size-md
 
-    TlTexto
+    GameTextSmall
       id: gastados
       anchors.top: libres.bottom
       anchors.right: parent.right
-      margin-top: 1
+      margin-top: 2
 
     UIWidget
       id: raya
@@ -206,14 +169,14 @@ MainWindow
       anchors.right: parent.right
       margin-top: 8
       height: 1
-      background-color: #2a2620
+      background-color: $otmmo-border
       phantom: true
 
     Panel
       id: arbol
       anchors.top: raya.bottom
       anchors.left: parent.left
-      margin-top: 18
+      margin-top: 16
       size: 318 400
 
     UIWidget
@@ -221,9 +184,9 @@ MainWindow
       anchors.top: raya.bottom
       anchors.bottom: pie.top
       anchors.left: arbol.right
-      margin: 0 0 10 10
+      margin: 0 0 8 8
       width: 1
-      background-color: #2a2620
+      background-color: $otmmo-border
       phantom: true
 
     // ficha fija del talento bajo el ratón (o de la habilidad propia)
@@ -233,16 +196,13 @@ MainWindow
       anchors.left: separador.right
       anchors.right: parent.right
       anchors.bottom: pie.top
-      margin: 18 0 10 18
+      margin: 16 0 8 16
 
-      UIWidget
+      GameCell
         id: marco
         anchors.top: parent.top
         anchors.left: parent.left
         size: 48 48
-        background-color: #0b0a08
-        border-width: 1
-        border-color: #4b4539
         phantom: true
 
       UIWidget
@@ -253,111 +213,89 @@ MainWindow
         image-clip: 0 0 32 32
         phantom: true
 
-      Label
+      GameLabelStrong
         id: nombre
         anchors.top: marco.top
         anchors.left: marco.right
         anchors.right: parent.right
         margin-left: 12
-        margin-top: 4
+        margin-top: 6
         height: 18
-        ttf-font: cinzel
-        ttf-font-size: 13
-        color: #ebe5d8
+        text-auto-resize: false
+        ttf-font-size: $otmmo-size-md
 
-      TlTexto
+      GameTextMuted
         id: tipo
         anchors.top: nombre.bottom
         anchors.left: nombre.left
         margin-top: 2
 
-      Label
+      GameText
         id: datos
         anchors.top: marco.bottom
         anchors.left: parent.left
         anchors.right: parent.right
         margin-top: 12
         text-wrap: true
-        text-auto-resize: true
-        ttf-font: geistmono
-        ttf-font-size: 10
-        color: #a3824c
 
-      TlSeccion
+      GameSection
         id: tAhora
         anchors.top: datos.bottom
         anchors.left: parent.left
         margin-top: 12
 
-      Label
+      GameParagraph
         id: ahora
         anchors.top: tAhora.bottom
         anchors.left: parent.left
         anchors.right: parent.right
         margin-top: 4
-        text-wrap: true
-        text-auto-resize: true
-        ttf-font: geistmono
-        ttf-font-size: 10
-        color: #b9b1a1
 
-      TlSeccion
+      GameSection
         id: tSiguiente
         anchors.top: ahora.bottom
         anchors.left: parent.left
         margin-top: 12
 
-      Label
+      GameParagraph
         id: siguiente
         anchors.top: tSiguiente.bottom
         anchors.left: parent.left
         anchors.right: parent.right
         margin-top: 4
-        text-wrap: true
-        text-auto-resize: true
-        ttf-font: geistmono
-        ttf-font-size: 10
-        color: #b9b1a1
 
-      Label
+      GameParagraph
         id: requisito
         anchors.top: siguiente.bottom
         anchors.left: parent.left
         anchors.right: parent.right
         margin-top: 12
-        text-wrap: true
-        text-auto-resize: true
-        ttf-font: geistmono
-        ttf-font-size: 10
-        color: #d07a6a
+        color: $otmmo-error-text
 
-      TlTexto
+      GameTextSmall
         id: ayuda
         anchors.bottom: parent.bottom
         anchors.left: parent.left
-        color: #4b4539
-        text: Clic: sumar   Clic derecho: quitar
+        text: Clic: sumar. Clic derecho: quitar.
 
     Panel
       id: pie
       anchors.bottom: parent.bottom
       anchors.left: parent.left
       anchors.right: parent.right
-      height: 26
+      height: 24
 
-      TlTexto
+      GameTextSmall
         id: reinicio
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter
-        color: #4b4539
 
-      Button
+      PrimaryButton
         id: aplicar
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
-        size: 110 26
+        size: 112 24
         text: Aplicar
-        color: #e8823a
         @onClick: modules.game_talentos.aplicar()
 
       Button
@@ -365,39 +303,36 @@ MainWindow
         anchors.right: aplicar.left
         anchors.verticalCenter: parent.verticalCenter
         margin-right: 8
-        size: 90 26
+        size: 88 24
         text: Deshacer
         @onClick: modules.game_talentos.deshacer()
 
-  //  Elección de rama (nivel 10) 
+  // Elección de rama (nivel 10)
   Panel
     id: eleccion
     anchors.fill: parent
     visible: false
 
-    Label
+    GameTitle
       id: titulo
       anchors.top: parent.top
       anchors.horizontalCenter: parent.horizontalCenter
-      ttf-font: cinzel
-      ttf-font-size: 18
-      color: #ebe5d8
-      text-auto-resize: true
+      ttf-font-size: $otmmo-size-xl
       text: Elige tu camino
 
-    TlTexto
+    GameTextMuted
       id: aviso
       anchors.top: titulo.bottom
       anchors.horizontalCenter: parent.horizontalCenter
-      margin-top: 6
+      margin-top: 8
 
     Panel
       id: ramas
       anchors.top: aviso.bottom
       anchors.horizontalCenter: parent.horizontalCenter
-      margin-top: 20
+      margin-top: 24
       size: 608 392
       layout:
         type: horizontalBox
-        spacing: 10
+        spacing: 8
         fit-children: true

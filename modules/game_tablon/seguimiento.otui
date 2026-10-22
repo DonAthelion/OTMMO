@@ -5,19 +5,15 @@ UIWidget
   phantom: true
   focusable: false
   visible: false
-  background-color: #0e0d0bcc
+  background-color: #192127E6
   border-width: 1
-  border-color: #302c24
+  border-color: $otmmo-border
 
-  Label
+  GameLabelStrong
     id: nombre
     anchors.top: parent.top
     anchors.horizontalCenter: parent.horizontalCenter
-    margin-top: 3
-    ttf-font: cinzel
-    ttf-font-size: 12
-    color: #c7a86b
-    text-auto-resize: true
+    margin-top: 4
     phantom: true
 
   Label
@@ -25,9 +21,8 @@ UIWidget
     anchors.bottom: parent.bottom
     anchors.horizontalCenter: parent.horizontalCenter
     margin-bottom: 4
-    ttf-font: geistmono
-    ttf-font-size: 11
-    ttf-stroke: 1 #000000
-    color: #ebe5d8
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
     text-auto-resize: true
     phantom: true

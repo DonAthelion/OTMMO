@@ -104,7 +104,7 @@ local function pintar()
     for _, r in ipairs(ROTULOS) do
         if conLugar[r[4]] then
             local w = g_ui.createWidget('MapaRotulo', mapa)
-            w:setText(r[1])
+            w:setText(r[4]) -- nombre en sentence case (guía B.3: nada de versalitas)
             poner(w, { x = r[2], y = r[3], z = 7 })
         end
     end
@@ -183,6 +183,7 @@ end
 
 function mapaController:onInit()
     ventana = g_ui.displayUI('mapa')
+    OtmmoVentanas.recordar(ventana, 'mapa') -- posición entre sesiones (fase 4)
     ventana:hide()
     mapa = ventana.mapa
     for _, id in ipairs({ 'floorUpButton', 'floorDownButton', 'zoomInButton', 'zoomOutButton', 'resetButton' }) do

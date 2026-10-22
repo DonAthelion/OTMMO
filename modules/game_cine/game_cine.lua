@@ -121,8 +121,9 @@ local function objetivos(tituloTxt, lista)
         local fila = g_ui.createWidget('FilaObjetivo', o)
         fila.texto:setText(f.texto)
         if f.hecho then
-            fila.marca:setBackgroundColor('#c7a86b')
-            fila.texto:setColor('#8a8170')
+            fila.marca:setBackgroundColor(OtmmoTheme.color.ok)
+            fila.marca:setBorderColor(OtmmoTheme.color.ok)
+            fila.texto:setColor(OtmmoTheme.color.text2)
         end
     end
     o:show()

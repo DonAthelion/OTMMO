@@ -3,16 +3,16 @@
 BarraAviso < UIWidget
   height: 18
   phantom: true
-  background-color: #0b0a08c8
+  background-color: #10161CC8
   border-width: 1
-  border-color: #2a2620
+  border-color: $otmmo-border
 
   UIWidget
     id: fill
     anchors.top: parent.top
     anchors.bottom: parent.bottom
     anchors.left: parent.left
-    margin: 1 1 1 5
+    margin: 1
     width: 1
     phantom: true
 
@@ -21,7 +21,8 @@ BarraAviso < UIWidget
     anchors.top: parent.top
     anchors.bottom: parent.bottom
     anchors.left: parent.left
-    width: 4
+    width: 0
+    visible: false
     phantom: true
 
   UIWidget
@@ -40,18 +41,20 @@ BarraAviso < UIWidget
     margin-left: 6
     width: 18
     text-align: center
-    font: verdana-11px-rounded
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-sm
+    ttf-stroke: 1 #10161C
     phantom: true
 
   Label
     id: nombre
     anchors.left: icono.right
     anchors.verticalCenter: parent.verticalCenter
-    margin-left: 5
-    ttf-font: geistmono
-    ttf-font-size: 10
-    ttf-stroke: 1 #000000
-    color: #ebe5d8
+    margin-left: 4
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-xs
+    ttf-stroke: 1 #10161C
+    color: $otmmo-text
     text-auto-resize: true
     phantom: true
 
@@ -59,11 +62,11 @@ BarraAviso < UIWidget
     id: tiempo
     anchors.right: parent.right
     anchors.verticalCenter: parent.verticalCenter
-    margin-right: 6
-    ttf-font: geistmono
-    ttf-font-size: 10
-    ttf-stroke: 1 #000000
-    color: #ebe5d8
+    margin-right: 8
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-xs
+    ttf-stroke: 1 #10161C
+    color: $otmmo-text
     text-auto-resize: true
     phantom: true
 
@@ -81,8 +84,9 @@ UIWidget
     height: 56
     phantom: true
     visible: false
-    background-color: #0b0a08b0
+    background-color: #10161CE0
     border-width: 1
+    border-color: $otmmo-border
 
     UIWidget
       id: icono
@@ -104,10 +108,10 @@ UIWidget
         id: simbolo
         anchors.fill: parent
         text-align: center
-        ttf-font: cinzel
-        ttf-font-size: 24
-        ttf-stroke: 2 #000000
-        color: #ffffff
+        ttf-font: $otmmo-font-strong
+        ttf-font-size: $otmmo-size-xl
+        ttf-stroke: 1 #10161C
+        color: $otmmo-text
         phantom: true
 
     Label
@@ -115,9 +119,9 @@ UIWidget
       anchors.top: parent.top
       anchors.left: icono.right
       margin: 6 0 0 10
-      ttf-font: cinzel
-      ttf-font-size: 20
-      ttf-stroke: 2 #000000
+      ttf-font: $otmmo-font-strong
+      ttf-font-size: $otmmo-size-xl
+      ttf-stroke: 1 #10161C
       text-auto-resize: true
       phantom: true
 
@@ -125,11 +129,11 @@ UIWidget
       id: habilidad
       anchors.top: titulo.bottom
       anchors.left: titulo.left
-      margin-top: 1
-      ttf-font: geistmono
-      ttf-font-size: 11
-      ttf-stroke: 1 #000000
-      color: #ebe5d8
+      margin-top: 2
+      ttf-font: $otmmo-font
+      ttf-font-size: $otmmo-size-sm
+      ttf-stroke: 1 #10161C
+      color: $otmmo-text
       text-auto-resize: true
       phantom: true
 
@@ -138,10 +142,10 @@ UIWidget
       anchors.right: parent.right
       anchors.verticalCenter: parent.verticalCenter
       margin-right: 12
-      ttf-font: cinzel
-      ttf-font-size: 26
-      ttf-stroke: 2 #000000
-      color: #ffffff
+      ttf-font: $otmmo-font-num
+      ttf-font-size: $otmmo-size-xl
+      ttf-stroke: 1 #10161C
+      color: $otmmo-text
       text-auto-resize: true
       phantom: true
 
@@ -151,7 +155,7 @@ UIWidget
       anchors.left: parent.left
       anchors.right: parent.right
       height: 3
-      background-color: #00000099
+      background-color: $otmmo-bg
       phantom: true
 
       UIWidget
@@ -168,10 +172,10 @@ UIWidget
     anchors.top: principal.bottom
     anchors.horizontalCenter: parent.horizontalCenter
     margin-top: 4
-    ttf-font: geistmono
-    ttf-font-size: 11
-    ttf-stroke: 1 #000000
-    color: #d9b44a
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-sm
+    ttf-stroke: 1 #10161C
+    color: $otmmo-accent
     text-auto-resize: true
     phantom: true
     visible: false
@@ -183,5 +187,5 @@ ProximasAvisos < UIWidget
   phantom: true
   layout:
     type: verticalBox
-    spacing: 2
+    spacing: 4
     fit-children: true

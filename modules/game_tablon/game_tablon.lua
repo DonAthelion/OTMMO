@@ -101,6 +101,7 @@ local function abrirLista(partes)
 
     if not ventana then
         ventana = g_ui.displayUI('tablon')
+        OtmmoVentanas.recordar(ventana, 'tablon') -- posición entre sesiones (fase 4)
     end
     ventana:show()
     ventana:raise()
@@ -116,7 +117,7 @@ local function abrirLista(partes)
         pintarRetrato(fila.retrato, c.imagen)
         fila.retrato.criatura:setSize({ width = 32, height = 32 })
         if c.id == activo.id then
-            fila.marca:setText(activo.estado == 2 and 'CUMPLIDO' or 'EN CURSO')
+            fila.marca:setText(activo.estado == 2 and 'Cumplido' or 'En curso')
             foco = fila
         end
         fila.onFocusChange = function(w, focused)
@@ -153,11 +154,11 @@ local function actualizarSeguimiento(partes)
     local cantidad = tonumber(partes[4]) or 0
     seguimiento.nombre:setText(partes[8] or '')
     if activo.estado == 2 then
-        seguimiento.progreso:setText('Cumplido - vuelve al tablón')
-        seguimiento.progreso:setColor('#93ae97')
+        seguimiento.progreso:setText('Cumplido: vuelve al tablón')
+        seguimiento.progreso:setColor(OtmmoTheme.color.ok)
     else
         seguimiento.progreso:setText(string.format('%s %d/%d   Desmayos %d/3', partes[7] or '', activo.progreso, cantidad, activo.desmayos))
-        seguimiento.progreso:setColor('#ebe5d8')
+        seguimiento.progreso:setColor(OtmmoTheme.color.text2)
     end
     seguimiento:show()
 end

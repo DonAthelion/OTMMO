@@ -1,13 +1,12 @@
 // OT-MMO: ventana de crafteo. La abre el servidor al usar una estación (yunque, mesa de alquimia, banco).
-FilaReceta < UIWidget
+// Filas de lista sobre GameRow (la elegida en una TextList es la que tiene el foco). Textos: data/styles/50-otmmo.otui.
+FilaReceta < GameRow
   height: 40
-  background-color: alpha
   focusable: true
-  padding: 3 6
+  padding: 4 8
   $focus:
-    background-color: #302c24
-  $hover !focus:
-    background-color: #1a1813
+    background-color: $otmmo-surface
+    border-color: $otmmo-accent
 
   UIItem
     id: icono
@@ -23,20 +22,20 @@ FilaReceta < UIWidget
     anchors.left: icono.right
     anchors.right: parent.right
     margin-left: 8
-    margin-top: 3
-    ttf-font: cinzel
-    ttf-font-size: 12
-    color: #ebe5d8
+    margin-top: 2
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text
     phantom: true
 
   Label
     id: nivel
     anchors.bottom: parent.bottom
     anchors.left: nombre.left
-    margin-bottom: 3
-    ttf-font: geistmono
-    ttf-font-size: 10
-    color: #8a8170
+    margin-bottom: 2
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
     text-auto-resize: true
     phantom: true
 
@@ -51,31 +50,17 @@ FilaIngrediente < Panel
     size: 34 34
     virtual: true
 
-  Label
+  GameText
     id: nombre
     anchors.left: icono.right
     anchors.verticalCenter: parent.verticalCenter
-    margin-left: 10
-    ttf-font: geistmono
-    ttf-font-size: 11
-    color: #ebe5d8
-    text-auto-resize: true
+    margin-left: 8
 
-  Label
+  GameNumber
     id: cuenta
     anchors.right: parent.right
     anchors.verticalCenter: parent.verticalCenter
-    margin-right: 6
-    ttf-font: geistmono
-    ttf-font-size: 11
-    text-auto-resize: true
-
-TextoCrafteo < Label
-  ttf-font: geistmono
-  ttf-font-size: 11
-  color: #b9b1a1
-  text-wrap: true
-  text-vertical-auto-resize: true
+    margin-right: 8
 
 MainWindow
   id: crafteo
@@ -83,24 +68,20 @@ MainWindow
   size: 640 440
   @onEscape: modules.game_crafteo.cerrar()
 
-  Label
+  GameLabelStrong
     id: oficio
     anchors.top: parent.top
     anchors.left: parent.left
-    ttf-font: cinzel
-    ttf-font-size: 14
-    color: #c7a86b
-    text-auto-resize: true
 
   Panel
     id: barra
     anchors.top: oficio.bottom
     anchors.left: parent.left
     margin-top: 4
-    size: 240 10
-    background-color: #13110e
+    size: 240 8
+    background-color: $otmmo-bg
     border-width: 1
-    border-color: #4b4539
+    border-color: $otmmo-border
 
     Panel
       id: fill
@@ -109,28 +90,26 @@ MainWindow
       anchors.left: parent.left
       margin: 1
       width: 1
-      background-color: #c7a86b
+      background-color: $otmmo-xp
 
-  Label
+  GameNumber
     id: xpTexto
     anchors.verticalCenter: barra.verticalCenter
     anchors.left: barra.right
     margin-left: 8
-    ttf-font: geistmono
-    ttf-font-size: 10
-    color: #8a8170
-    text-auto-resize: true
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
 
   TextList
     id: lista
     anchors.top: barra.bottom
     anchors.left: parent.left
     anchors.bottom: parent.bottom
-    margin-top: 10
+    margin-top: 12
     width: 240
-    background-color: #13110e
+    background-color: $otmmo-bg
     border-width: 1
-    border-color: #4b4539
+    border-color: $otmmo-border
     padding: 2
     vertical-scrollbar: listaScroll
 
@@ -148,17 +127,14 @@ MainWindow
     anchors.left: listaScroll.right
     anchors.right: parent.right
     anchors.bottom: botones.top
-    margin-left: 14
+    margin-left: 16
     margin-bottom: 8
 
-    Panel
+    GamePanel
       id: marco
       anchors.top: parent.top
       anchors.left: parent.left
       size: 72 72
-      background-color: #13110e
-      border-width: 1
-      border-color: #4b4539
 
       Item
         id: resultado
@@ -166,42 +142,40 @@ MainWindow
         size: 34 34
         virtual: true
 
-    Label
+    GameTitle
       id: nombre
       anchors.top: parent.top
       anchors.left: marco.right
       anchors.right: parent.right
       margin-left: 12
-      height: 24
-      ttf-font: cinzel
-      ttf-font-size: 16
-      color: #c7a86b
+      height: 20
+      text-auto-resize: false
 
-    TextoCrafteo
+    GameParagraph
       id: requisito
       anchors.top: nombre.bottom
       anchors.left: nombre.left
       anchors.right: parent.right
       margin-top: 4
+      text-auto-resize: false
+      text-vertical-auto-resize: true
 
-    TextoCrafteo
+    GameParagraph
       id: calidad
       anchors.top: requisito.bottom
       anchors.left: nombre.left
       anchors.right: parent.right
       margin-top: 4
-      color: #93ae97
+      text-auto-resize: false
+      text-vertical-auto-resize: true
+      color: $otmmo-ok
 
-    Label
+    GameSection
       id: tituloIngredientes
       anchors.top: marco.bottom
       anchors.left: parent.left
-      margin-top: 14
+      margin-top: 16
       text: Materiales
-      ttf-font: cinzel
-      ttf-font-size: 12
-      color: #c7a86b
-      text-auto-resize: true
 
     Panel
       id: ingredientes
@@ -209,7 +183,7 @@ MainWindow
       anchors.left: parent.left
       anchors.right: parent.right
       anchors.bottom: parent.bottom
-      margin-top: 6
+      margin-top: 8
       layout:
         type: verticalBox
 
@@ -218,12 +192,12 @@ MainWindow
     anchors.left: detalle.left
     anchors.right: parent.right
     anchors.bottom: parent.bottom
-    height: 24
+    height: 28
     layout:
       type: horizontalBox
-      spacing: 6
+      spacing: 8
 
-    Button
+    PrimaryButton
       id: uno
       text: Fabricar
       width: 96

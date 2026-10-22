@@ -1,24 +1,13 @@
 // OT-MMO: logros, aviso y perfil (game_logros.lua; servidor server/scripts/logros/logros.lua, opcode 118).
-LgTexto < Label
-  ttf-font: geistmono
-  ttf-font-size: 10
-  color: #8a8170
-  text-auto-resize: true
+// Textos, rótulos y pestañas: clases comunes de data/styles/50-otmmo.otui (GameText*, GameSection, GameTab).
 
-LgSeccion < Label
-  ttf-font: cinzel
-  ttf-font-size: 10
-  color: #a3824c
-  text-auto-resize: true
-
-LgPestana < GameTab
-
-// Un logro: medalla con los puntos, nombre, texto y a la derecha la fecha o el progreso.
-LgFila < Panel
-  height: 46
-  background-color: #00000000
-  border-width: 1
-  border-color: #1d1a15
+// Un logro: medalla con los puntos, nombre, texto y a la derecha la fecha o el progreso. Separador fino debajo.
+// Sin conseguir: todo en text-disabled; conseguido: el Lua lo pasa a text / text-2 y la medalla a acento.
+LgFila < UIWidget
+  height: 48
+  border-width-bottom: 1
+  border-color: $otmmo-border
+  focusable: false
 
   UIWidget
     id: medalla
@@ -27,12 +16,12 @@ LgFila < Panel
     margin-left: 8
     size: 32 32
     border-width: 1
-    border-color: #4b4539
-    background-color: #0b0a08
+    border-color: $otmmo-border
+    background-color: $otmmo-bg
     text-align: center
-    ttf-font: cinzel
-    ttf-font-size: 12
-    color: #6b6355
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text-disabled
     phantom: true
 
   Label
@@ -40,12 +29,12 @@ LgFila < Panel
     anchors.top: parent.top
     anchors.left: medalla.right
     anchors.right: derecha.left
-    margin-top: 7
-    margin-left: 10
+    margin-top: 8
+    margin-left: 12
     height: 16
-    ttf-font: cinzel
-    ttf-font-size: 11
-    color: #6b6355
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text-disabled
     phantom: true
 
   Label
@@ -53,10 +42,10 @@ LgFila < Panel
     anchors.top: nombre.bottom
     anchors.left: nombre.left
     anchors.right: derecha.left
-    height: 14
-    ttf-font: geistmono
-    ttf-font-size: 9
-    color: #6b6355
+    height: 16
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-disabled
     phantom: true
 
   Label
@@ -64,24 +53,24 @@ LgFila < Panel
     anchors.right: parent.right
     anchors.top: parent.top
     margin-top: 8
-    margin-right: 10
-    width: 110
+    margin-right: 8
+    width: 112
     text-align: right
-    ttf-font: geistmono
-    ttf-font-size: 9
-    color: #6b6355
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
     phantom: true
 
   Panel
     id: barra
     anchors.right: parent.right
     anchors.bottom: parent.bottom
-    margin-right: 10
-    margin-bottom: 10
-    size: 110 5
-    background-color: #13110e
+    margin-right: 8
+    margin-bottom: 12
+    size: 112 6
+    background-color: $otmmo-bg
     border-width: 1
-    border-color: #2a2620
+    border-color: $otmmo-border
     visible: false
     phantom: true
 
@@ -92,14 +81,12 @@ LgFila < Panel
       anchors.bottom: parent.bottom
       margin: 1
       width: 1
-      background-color: #9c7f45
+      background-color: $otmmo-xp
       phantom: true
 
-LgCasilla < Panel
-  size: 36 36
-  background-color: #0b0a08
-  border-width: 1
-  border-color: #2a2620
+// Pieza de equipo en el perfil: marco sin estados (el borde lleva el color de calidad desde Lua).
+LgCasilla < GamePanel
+  size: 40 40
 
   UIItem
     id: item

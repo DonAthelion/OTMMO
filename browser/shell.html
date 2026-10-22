@@ -230,6 +230,16 @@
               }
               removeRunDependency("syncfs");
             });
+            // OT-MMO: «reducir movimiento» del sistema -> /reducir-movimiento.txt ("1"/"0"). Lo lee
+            // client_background para no animar el faro del login (OTClient no ve prefers-reduced-motion).
+            try {
+              var mq = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+              var escribirMovimiento = function () {
+                try { FS.writeFile("/reducir-movimiento.txt", mq && mq.matches ? "1" : "0"); } catch (e) {}
+              };
+              escribirMovimiento();
+              if (mq && mq.addEventListener) mq.addEventListener("change", escribirMovimiento);
+            } catch (e) {}
           },
         ],
         print: (function () {

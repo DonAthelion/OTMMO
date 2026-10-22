@@ -10,9 +10,9 @@ EstadoIcono < UIWidget
     anchors.top: parent.top
     anchors.horizontalCenter: parent.horizontalCenter
     size: 30 30
-    background-color: #192127
+    background-color: $otmmo-bg-2
     border-width: 1
-    border-color: #39444C
+    border-color: $otmmo-border
     phantom: true
 
     UIWidget
@@ -48,7 +48,7 @@ EstadoIcono < UIWidget
       ttf-font: geistmono
       ttf-font-size: 11
       ttf-stroke: 1 #10161C
-      color: #E2E5E6
+      color: $otmmo-text
       text-auto-resize: true
       phantom: true
 
@@ -60,7 +60,7 @@ EstadoIcono < UIWidget
     ttf-font: geistmono
     ttf-font-size: 11
     ttf-stroke: 1 #10161C
-    color: #E2E5E6
+    color: $otmmo-text
     text-auto-resize: true
     phantom: true
 

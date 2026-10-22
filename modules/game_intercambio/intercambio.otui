@@ -1,90 +1,15 @@
 // OT-MMO: intercambio entre jugadores. Lo pinta game_intercambio.lua con lo que manda el servidor
-// (server/scripts/intercambio.lua, opcode 117). Misma piel que misiones, buscador y talentos.
-InTexto < Label
-  ttf-font: geistmono
-  ttf-font-size: 10
-  color: #8a8170
-  text-auto-resize: true
-
-InSeccion < Label
-  ttf-font: cinzel
-  ttf-font-size: 10
-  color: #a3824c
-  text-auto-resize: true
+// (server/scripts/intercambio.lua, opcode 117). Textos y rótulos: clases comunes de data/styles/50-otmmo.otui.
 
 // Objeto en una oferta: marco con el ícono, nombre y cantidad.
 InOferta < Panel
-  height: 30
+  height: 32
 
-  Panel
+  GamePanel
     id: marco
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
-    size: 28 28
-    background-color: #0b0a08
-    border-width: 1
-    border-color: #4b4539
-    phantom: true
-
-    UIItem
-      id: item
-      anchors.centerIn: parent
-      size: 26 26
-      virtual: true
-      phantom: true
-
-  Label
-    id: nombre
-    anchors.left: marco.right
-    anchors.right: cuenta.left
-    anchors.verticalCenter: parent.verticalCenter
-    margin-left: 8
-    ttf-font: geistmono
-    ttf-font-size: 10
-    color: #d9d1bf
-    phantom: true
-
-  Label
-    id: cuenta
-    anchors.right: parent.right
-    anchors.verticalCenter: parent.verticalCenter
-    width: 40
-    text-align: right
-    ttf-font: geistmono
-    ttf-font-size: 10
-    color: #8a8170
-    phantom: true
-
-InPaso < UIButton
-  size: 24 22
-  ttf-font: geistmono
-  ttf-font-size: 10
-  color: #d9d1bf
-  background-color: #17140f
-  border-width: 1
-  border-color: #4b4539
-  $hover:
-    border-color: #c7a86b
-    color: #f3e7c6
-  $pressed:
-    background-color: #2a2418
-
-// Fila de la mochila: ícono, nombre, ofrecido/tiene y los botones - + Todo.
-InFila < UIWidget
-  height: 34
-  background-color: #00000000
-  $hover:
-    background-color: #c7a86b10
-
-  Panel
-    id: marco
-    anchors.left: parent.left
-    anchors.verticalCenter: parent.verticalCenter
-    margin-left: 4
-    size: 30 30
-    background-color: #0b0a08
-    border-width: 1
-    border-color: #4b4539
+    size: 32 32
     phantom: true
 
     UIItem
@@ -99,22 +24,69 @@ InFila < UIWidget
     anchors.left: marco.right
     anchors.right: cuenta.left
     anchors.verticalCenter: parent.verticalCenter
-    margin-left: 10
-    ttf-font: geistmono
-    ttf-font-size: 10
-    color: #d9d1bf
+    margin-left: 8
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text
+    phantom: true
+
+  Label
+    id: cuenta
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 40
+    text-align: right
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text-2
+    phantom: true
+
+// Botón pequeño de la fila (- + Todo): el Button base a 24 px de alto.
+InPaso < Button
+  size: 24 24
+  padding: 0
+
+// Fila de la mochila: ícono, nombre, ofrecido/tiene y los botones - + Todo.
+InFila < GameRow
+  height: 36
+  padding: 0
+
+  GamePanel
+    id: marco
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    size: 32 32
+    phantom: true
+
+    UIItem
+      id: item
+      anchors.centerIn: parent
+      size: 28 28
+      virtual: true
+      phantom: true
+
+  Label
+    id: nombre
+    anchors.left: marco.right
+    anchors.right: cuenta.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text
     phantom: true
 
   Label
     id: cuenta
     anchors.right: menos.left
     anchors.verticalCenter: parent.verticalCenter
-    margin-right: 10
+    margin-right: 8
     width: 60
     text-align: right
-    ttf-font: geistmono
-    ttf-font-size: 10
-    color: #8a8170
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text-2
     phantom: true
 
   InPaso
@@ -135,27 +107,24 @@ InFila < UIWidget
     id: todo
     anchors.right: parent.right
     anchors.verticalCenter: parent.verticalCenter
-    margin-right: 6
-    width: 40
+    margin-right: 8
+    width: 44
     text: Todo
 
-// Columna de oferta (Ofreces / Recibes). Bloqueada (aceptada) = borde de oro.
-InColumna < Panel
-  background-color: #100f0c
-  border-width: 1
-  border-color: #2a2620
-  padding: 10
+// Columna de oferta (Ofreces / Recibes). Aceptada = borde de acento (desde Lua).
+InColumna < GamePanel
+  padding: 12
 
-  InSeccion
+  GameSection
     id: titulo
     anchors.top: parent.top
     anchors.left: parent.left
 
-  InTexto
+  GameTextMuted
     id: estado
     anchors.top: parent.top
     anchors.right: parent.right
-    color: #6fae6a
+    color: $otmmo-ok
 
   Panel
     id: lista
@@ -166,25 +135,21 @@ InColumna < Panel
     margin-top: 8
     layout:
       type: verticalBox
-      spacing: 2
+      spacing: 4
 
-  InTexto
+  GameTextMuted
     id: vacio
     anchors.centerIn: lista
-    color: #4b4539
 
 // Retrato (atuendo del personaje) con nombre y estado.
 InLado < Panel
   height: 56
 
-  Panel
+  GamePanel
     id: marco
     anchors.top: parent.top
     anchors.left: parent.left
     size: 52 52
-    background-color: #0b0a08
-    border-width: 1
-    border-color: #4b4539
 
     UICreature
       id: retrato
@@ -192,18 +157,14 @@ InLado < Panel
       size: 48 48
       phantom: true
 
-  Label
+  GameTitle
     id: nombre
     anchors.top: marco.top
     anchors.left: marco.right
     margin-top: 8
-    margin-left: 10
-    text-auto-resize: true
-    ttf-font: cinzel
-    ttf-font-size: 14
-    color: #ebe5d8
+    margin-left: 12
 
-  InTexto
+  GameTextMuted
     id: estado
     anchors.top: nombre.bottom
     anchors.left: nombre.left
@@ -213,7 +174,6 @@ MainWindow
   id: ventanaIntercambio
   size: 620 600
   text: Intercambio
-  background-color: #0e0d0bec
   @onEscape: modules.game_intercambio.cancelar()
 
   InLado
@@ -221,17 +181,6 @@ MainWindow
     anchors.top: parent.top
     anchors.left: parent.left
     width: 240
-
-  Label
-    id: trueque
-    anchors.top: parent.top
-    anchors.horizontalCenter: parent.horizontalCenter
-    margin-top: 16
-    text-auto-resize: true
-    ttf-font: cinzel
-    ttf-font-size: 11
-    color: #a3824c
-    text: < Trueque >
 
   InLado
     id: ellos
@@ -245,8 +194,8 @@ MainWindow
     anchors.left: parent.left
     anchors.right: parent.horizontalCenter
     margin-top: 12
-    margin-right: 6
-    height: 150
+    margin-right: 4
+    height: 152
 
   InColumna
     id: recibes
@@ -254,14 +203,14 @@ MainWindow
     anchors.left: parent.horizontalCenter
     anchors.right: parent.right
     margin-top: 12
-    margin-left: 6
-    height: 150
+    margin-left: 4
+    height: 152
 
-  InSeccion
+  GameSection
     id: tMochila
     anchors.top: ofreces.bottom
     anchors.left: parent.left
-    margin-top: 14
+    margin-top: 16
     text: Tu mochila
 
   VerticalScrollBar
@@ -269,9 +218,9 @@ MainWindow
     anchors.top: tMochila.bottom
     anchors.bottom: oroFila.top
     anchors.right: parent.right
-    margin-top: 6
-    margin-bottom: 10
-    step: 34
+    margin-top: 8
+    margin-bottom: 12
+    step: 36
     pixels-scroll: true
 
   ScrollablePanel
@@ -280,13 +229,13 @@ MainWindow
     anchors.left: parent.left
     anchors.right: mochilaBarra.left
     anchors.bottom: oroFila.top
-    margin-top: 6
-    margin-bottom: 10
+    margin-top: 8
+    margin-bottom: 12
     margin-right: 4
     vertical-scrollbar: mochilaBarra
     layout:
       type: verticalBox
-      spacing: 1
+      spacing: 0
 
   Panel
     id: oroFila
@@ -294,9 +243,9 @@ MainWindow
     anchors.right: parent.right
     anchors.bottom: pie.top
     margin-bottom: 12
-    height: 26
+    height: 24
 
-    InSeccion
+    GameSection
       id: tOro
       anchors.left: parent.left
       anchors.verticalCenter: parent.verticalCenter
@@ -307,14 +256,14 @@ MainWindow
       anchors.left: tOro.right
       anchors.verticalCenter: parent.verticalCenter
       margin-left: 12
-      size: 110 24
+      size: 112 24
       max-length: 9
 
-    InTexto
+    GameTextMuted
       id: oroMax
       anchors.left: oro.right
       anchors.verticalCenter: parent.verticalCenter
-      margin-left: 10
+      margin-left: 8
 
   Panel
     id: pie
@@ -323,18 +272,16 @@ MainWindow
     anchors.bottom: parent.bottom
     height: 28
 
-    InTexto
+    GameText
       id: estado
       anchors.left: parent.left
       anchors.verticalCenter: parent.verticalCenter
-      color: #b9b1a1
 
-    Button
+    PrimaryButton
       id: aceptar
       anchors.right: parent.right
       anchors.verticalCenter: parent.verticalCenter
-      size: 120 26
-      color: #e8823a
+      size: 120 28
       text: Aceptar
       @onClick: modules.game_intercambio.aceptar()
 
@@ -343,6 +290,6 @@ MainWindow
       anchors.right: aceptar.left
       anchors.verticalCenter: parent.verticalCenter
       margin-right: 8
-      size: 100 26
+      size: 100 28
       text: Cancelar
       @onClick: modules.game_intercambio.cancelar()

@@ -6,7 +6,9 @@
 -- debe estar al máximo; un punto planeado solo se quita si no deja huérfano a otro.
 local OPCODE = 109
 local LADO, PASO_X, PASO_Y, MARGEN = 40, 64, 56, 34
-local BRASA, ORO, VETA_ON, VETA_OFF, CENIZA, APAGADO = '#e8823a', '#c7a86b', '#a3824c', '#3a342b', '#2a2620', '#8a8170'
+-- Tokens (corelib/ui/theme.lua). Acento = al máximo o con puntos libres; borde claro = se puede sumar.
+local C = OtmmoTheme.color
+local BRASA, ORO, VETA_ON, VETA_OFF, CENIZA, APAGADO = C.accent, C.accent, C.text2, C.border, C.border, C.text2
 local TIPOS = { atributo = 'Pasivo', mejora = 'Mejora', critico = 'Pasivo', disparador = 'Pasivo', amenaza = 'Pasivo',
                 mascota = 'Mascota', activa = 'Habilidad nueva' }
 
@@ -143,7 +145,7 @@ local function mostrarFicha(t)
     end
     local n = total(t.id)
     clip(f.icono, t.icono)
-    f.marco:setBorderColor(n >= t.rangos and ORO or (n > 0 and BRASA or '#4b4539'))
+    f.marco:setBorderColor(n > 0 and ORO or C.border)
     f.nombre:setText(t.nombre)
     f.tipo:setText(string.format('%s  \183  fila %d', TIPOS[t.tipo] or 'Pasivo', t.fila))
     local d = 'Rango ' .. n .. '/' .. t.rangos
@@ -182,18 +184,18 @@ local function pintarCuadro(r, t, w)
     if n >= t.rangos then
         borde, ancho, color = ORO, 2, ORO
     elseif n > 0 then
-        borde, ancho, color = BRASA, 2, BRASA
+        borde, color = ORO, C.text
     elseif puedeSumar(r, t) then
-        borde, color = BRASA, BRASA
+        borde, color = C.borderHover, C.text
     end
     w:setBorderWidth(ancho)
     w:setBorderColor(borde)
-    w.icono:setImageColor(abierto and '#ffffff' or '#5c574e')
+    w.icono:setImageColor(abierto and '#ffffff' or C.text2)
     w.icono:setOpacity(abierto and 1 or 0.55)
     w.rango:setText(n .. '/' .. t.rangos)
     w.rango:setColor(color)
     w.rango:setBorderColor(pend > 0 and BRASA or CENIZA)
-    w.rango:setBackgroundColor(pend > 0 and '#2a1a10' or '#0b0a08')
+    w.rango:setBackgroundColor(pend > 0 and C.surface or C.bg)
 end
 
 local function pintarArbol()
@@ -216,7 +218,7 @@ local function pintarArbol()
         end
     end
     for f = 1, 7 do
-        v.arbol['f_' .. f]:setColor(filaAbierta(r, f) and APAGADO or '#3a342b')
+        v.arbol['f_' .. f]:setColor(filaAbierta(r, f) and APAGADO or C.textDisabled)
     end
     local p = planeados()
     v.pie.aplicar:setText(p > 0 and ('Aplicar (' .. p .. ')') or 'Aplicar')
@@ -464,6 +466,7 @@ end
 
 function talentosController:onInit()
     ventana = g_ui.displayUI('talentos')
+    OtmmoVentanas.recordar(ventana, 'talentos') -- posición entre sesiones (fase 4)
     ventana:hide()
     ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
     -- el servidor pide poner una habilidad en la barra (server/scripts/monturas/monturas.lua: al comprar una montura)

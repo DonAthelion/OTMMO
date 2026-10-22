@@ -1,0 +1,9 @@
+Arte del login "El Ultimo Faro" (solo login; no usar en el mapa).
+Origen: kit entregado por el usuario, /root/proyectos/ot-mmo-externos/valdren-login-kit/VALDREN_Login_Kit/ (23-oct-2026).
+Generado con scripts/login-faro-assets.py (repo principal):
+- fondo.png   = fondo_faro_pixel_1920x1080.png sin las 41 filas de arriba (banda oscura del recorte y 2 filas de mezcla) -> 1920x1039.
+- logo.png    = logo_valdren_transparente.png recortado al contenido, fundido abajo (70 px) y a la derecha (14 px)
+                porque el kit lo trae cortado; reducido a 600 px de ancho.
+- haz.png, aura.png, reflejo.png = dibujados por el script (equivalen a la capa SVG del kit: haz, brillo, reflejo).
+Limitacion: el fondo viene de una miniatura ampliada (~320x180 a 6x). Sustituir por la ilustracion final en alta
+resolucion manteniendo 1920x1039 o recalibrando LINTERNA_X/Y en modules/client_background/background.lua.

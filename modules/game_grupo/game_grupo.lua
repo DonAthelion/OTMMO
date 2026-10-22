@@ -6,17 +6,20 @@
 -- Posición y forma se guardan en los ajustes.
 local OPCODE = 105
 local ANCHO, ALTO, HUECO = 150, 38, 3
--- vocación del servidor -> clase, rol, color de la clase, fondo (el mismo, oscuro) y símbolo de rol
+-- vocación del servidor -> clase, rol y símbolo de rol. La vida va en hp para todos (guía: el color marca el
+-- estado, no la clase; antes cada clase tenía su tono, varios marrones).
+local C = OtmmoTheme.color
+local VIDA, FONDO = C.hp .. 'B3', C.bg2 .. 'F2' -- relleno al 70 %: el marco entero en rojo pleno se leía como alarma
 local CLASES = {
-    [4] = { nombre = 'Guardián', rol = 'Tanque', color = '#9c7a4c', fondo = '#2e2418dd', simbolo = 'T' },
-    [2] = { nombre = 'Druida', rol = 'Sanador', color = '#5f8f4f', fondo = '#1c2a18dd', simbolo = '+' },
-    [1] = { nombre = 'Hechicero', rol = 'Daño', color = '#5571a8', fondo = '#18202edd', simbolo = 'D' },
-    [3] = { nombre = 'Cazador', rol = 'Daño', color = '#8a8a4a', fondo = '#22221add', simbolo = 'D' },
-    [11] = { nombre = 'Brujo', rol = 'Daño', color = '#7a4a6a', fondo = '#241820dd', simbolo = 'D' },
+    [4] = { nombre = 'Guardián', rol = 'Tanque', color = VIDA, fondo = FONDO, simbolo = 'T' },
+    [2] = { nombre = 'Druida', rol = 'Sanador', color = VIDA, fondo = FONDO, simbolo = '+' },
+    [1] = { nombre = 'Hechicero', rol = 'Daño', color = VIDA, fondo = FONDO, simbolo = 'D' },
+    [3] = { nombre = 'Cazador', rol = 'Daño', color = VIDA, fondo = FONDO, simbolo = 'D' },
+    [11] = { nombre = 'Brujo', rol = 'Daño', color = VIDA, fondo = FONDO, simbolo = 'D' },
 }
 local FORMAS = { 'columna', 'fila', 'cuadricula' }
 local ETIQUETA = { columna = 'Columna', fila = 'Fila', cuadricula = 'Rejilla' }
-local SIN_CLASE = { nombre = '', rol = '', color = '#6b6458', fondo = '#141210dd', simbolo = '' }
+local SIN_CLASE = { nombre = '', rol = '', color = VIDA, fondo = FONDO, simbolo = '' }
 -- Hechizos que van al aliado elegido.
 local CON_ALIADO = { curar = true }
 
@@ -84,22 +87,23 @@ dibujar = function()
         marco:addAnchor(AnchorLeft, 'parent', AnchorLeft)
         marco:setMarginTop(fila * (ALTO + HUECO))
         marco:setMarginLeft(col * (ANCHO + HUECO))
-        marco.vida:setBackgroundColor(m.vida > 0 and clase.color or '#2a2622')
+        marco.vida:setBackgroundColor(m.vida > 0 and clase.color or C.bg)
         marco.vida:setWidth(math.max(1, math.floor((ANCHO - 2) * m.vida / 100)))
         marco.mana:setWidth(math.max(1, math.floor((ANCHO - 2) * m.mana / 100)))
         marco:setBackgroundColor(clase.fondo)
         marco.rol:setText(clase.simbolo)
         marco.nombre:setText((m.lider and '* ' or '') .. m.nombre)
         marco.pct:setText(m.vida > 0 and (m.vida .. '%') or 'Muerto')
+        marco.pct:setColor(m.vida > 0 and C.text or C.errorText)
         marco:setOpacity(m.cerca and 1 or 0.45) -- lejos: no se le puede curar
         marco:setTooltip(string.format('%s · %s (%s)\nClic: elegir · Clic derecho: curar', m.nombre, clase.nombre, clase.rol))
         if m.vida > 0 and m.vida < 35 then
-            marco:setBorderColor('#b0443a')
+            marco:setBorderColor(C.hp)
         end
         if m.nombre == aliado then
             sigue = true
             marco:setBorderWidth(2)
-            marco:setBorderColor('#e0c27a')
+            marco:setBorderColor(C.accent)
         end
         local nombre = m.nombre
         marco.onMouseRelease = function(w, pos, boton)
@@ -120,7 +124,7 @@ dibujar = function()
     local w = cols * ANCHO + (cols - 1) * HUECO
     local h = filas * ALTO + (filas - 1) * HUECO
     lista:setSize({ width = w, height = h })
-    ui:setSize({ width = math.max(w, ANCHO), height = h + 18 })
+    ui:setSize({ width = math.max(w, ANCHO), height = h + 20 }) -- cabecera 18 + 2 de aire
     ui.cabecera.forma:setText(ETIQUETA[forma])
 end
 

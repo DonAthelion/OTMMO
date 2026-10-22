@@ -7,12 +7,12 @@ ImCapa < UIWidget
     id: vineta
     anchors.fill: parent
     image-source: images/vineta
-    image-color: #b8322a
+    image-color: $otmmo-hp
     opacity: 0
     phantom: true
 
 // Rótulo de crítico: anclado al mundo donde cayó el golpe, sube y se apaga. Oro y no brasa: la brasa del HUD
-// significa «listo» y además se confunde con el naranja del daño de fuego.
+// significa «listo» y además se confunde con el naranja del daño de fuego. Acento del sistema, sin glow.
 ImCritico < UIWidget
   size: 120 44
   phantom: true
@@ -22,12 +22,12 @@ ImCritico < UIWidget
     anchors.top: parent.top
     anchors.horizontalCenter: parent.horizontalCenter
     text-auto-resize: true
-    ttf-font: geistmono
-    ttf-font-size: 10
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-xs
     ttf-stroke-width: 2
-    ttf-stroke-color: #0b0a08
-    color: #c7a86b
-    text: CRÍTICO
+    ttf-stroke-color: $otmmo-bg
+    color: $otmmo-accent
+    text: Crítico
     phantom: true
 
   Label
@@ -36,9 +36,9 @@ ImCritico < UIWidget
     anchors.horizontalCenter: parent.horizontalCenter
     margin-top: -2
     text-auto-resize: true
-    ttf-font: cinzel
-    ttf-font-size: 22
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-xl
     ttf-stroke-width: 2
-    ttf-stroke-color: #0b0a08
-    color: #e4c27c
+    ttf-stroke-color: $otmmo-bg
+    color: $otmmo-text
     phantom: true

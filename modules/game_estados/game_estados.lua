@@ -11,7 +11,8 @@ local ALTO = 45 -- casilla + tiempo debajo
 local AVISO = 5000 -- ms: en los últimos 5 s el ícono parpadea suave
 
 -- Colores de la guía (data/styles/0-vars.otui)
-local BORDE, VERDE, NARANJA, ROJO, AZUL, ACENTO, GRIS = '#39444C', '#52A674', '#D99A45', '#C94242', '#347CCD', '#C1A16B', '#9AA7AE'
+local C = OtmmoTheme.color
+local BORDE, VERDE, NARANJA, ROJO, AZUL, ACENTO, GRIS = C.border, C.ok, C.warn, C.hp, C.mana, C.accent, C.text2
 
 local CONDICION = '/game_healthcircle/images/conditions/player-state-flags-%s.png'
 local function cond(n) return { imagen = CONDICION:format(n) } end

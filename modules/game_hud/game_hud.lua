@@ -158,13 +158,32 @@ local function refrescarPersonaje()
     end
     personaje.nombre:setText(p:getName())
     personaje.clase:setText(string.format('Nivel %d · %s', p:getLevel(), CLASES[p:getVocation()] or 'Aventurero'))
-    personaje.vida:setText(string.format('Vida  %d / %d', p:getHealth(), p:getMaxHealth()))
-    personaje.mana:setText(string.format('Maná  %d / %d', p:getMana(), p:getMaxMana()))
+    personaje.vida.etiqueta:setText('Vida')
+    personaje.vida.valor:setText(string.format('%d / %d', p:getHealth(), p:getMaxHealth()))
+    personaje.mana.etiqueta:setText('Maná')
+    personaje.mana.valor:setText(string.format('%d / %d', p:getMana(), p:getMaxMana()))
+end
+
+-- Decisión del usuario (guía E): el muñeco de Personaje queda solo con el equipo. Fuera posturas, modos de
+-- combate, PvP, «Stop», capacidad, alma, bolsa «purse», bendiciones y la fila de condiciones de Tibia.
+-- Se ocultan (no se borran): game_inventory sigue teniéndolos y su lógica no cambia.
+local TIBIA_INVENTARIO = { 'changeSize', 'blessings', 'purseButton', 'standPosture', 'followPosture', 'expert', 'pvp',
+    'whiteHandBox', 'redFistBox', 'whiteDoveBox', 'yellowHandBox', 'attack', 'balanced', 'defense', 'stop', 'icons',
+    'soulPanel', 'capacityPanel' }
+
+function ocultarTibia(inv)
+    local panel = inv and inv.onPanel
+    if not panel then return end
+    for _, id in ipairs(TIBIA_INVENTARIO) do
+        local w = panel:getChildById(id)
+        if w then w:hide() end
+    end
 end
 
 local function montarEquipo()
     local ic = modules.game_inventory and modules.game_inventory.inventoryController
     local inv = ic and ic.ui
+    ocultarTibia(inv) -- cada vez: game_inventory vuelve a mostrar algunos (purse, modos) al refrescar
     if not inv or not personaje or inv:getParent() == personaje.equipo then
         return
     end
@@ -172,13 +191,13 @@ local function montarEquipo()
     inv:breakAnchors()
     inv:addAnchor(AnchorTop, 'parent', AnchorTop)
     inv:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
-    inv:setWidth(176)
+    inv:setWidth(124) -- tres columnas de casillas (8 + 3 x 34 + 2 x 3 + 8), centradas en el panel
+    inv:setMarginTop(2)
+    inv:setHeight(154)
     inv:setDraggable(false)
     inv:setImageSource('')
-    inv:setBackgroundColor('#0e0d0b80')
-    inv:setBorderWidth(1)
-    inv:setBorderColor('#2a2620')
-    if inv.onPanel and inv.onPanel.changeSize then inv.onPanel.changeSize:hide() end
+    inv:setBackgroundColor('alpha')
+    inv:setBorderWidth(0)
     inv:show()
 end
 
@@ -254,7 +273,7 @@ local function pintarBolsas()
                         return UIItem.onMouseRelease(self, pos, boton)
                     end
                     w:setBorderWidth(1)
-                    w:setBorderColor('#6b5230')
+                    w:setBorderColor(OtmmoTheme.color.borderHover)
                 end
             else
                 w:setOpacity(0.55)
@@ -265,9 +284,9 @@ local function pintarBolsas()
     panel:setHeight(filas * 36)
     bolsas.vacio:setVisible(#lista == 0)
     bolsas.vacio:setText('No llevas mochila: equipa una en la espalda (ventana Personaje, I).')
-    bolsas.oro:setText(string.format('Oro  %d', oro))
+    bolsas.oro:setText(tostring(oro))
     bolsas.cuenta:setText(string.format('%d / %d', usadas, total))
-    bolsas:setHeight(32 + (#lista == 0 and 44 or filas * 36) + 30)
+    bolsas:setHeight(36 + (#lista == 0 and 44 or filas * 36) + 8 + 18 + 12)
     if not bolsas.movida then -- pegada encima del micromenú mientras el jugador no la arrastre
         bolsas:breakAnchors()
         bolsas:addAnchor(AnchorBottom, 'micromenu', AnchorTop)
@@ -445,9 +464,10 @@ local function soloTitulo(w)
         end
         return false
     end
-    w.onMouseRelease = function()
+    w.onMouseRelease = function(self)
         local habia = agarre ~= nil
         agarre = nil
+        if habia and self.movida then OtmmoVentanas.guardar(self) end -- posición entre sesiones (fase 4)
         return habia
     end
 end
@@ -540,6 +560,8 @@ function hudController:onGameStart()
         bolsas:hide()
         soloTitulo(personaje)
         soloTitulo(bolsas)
+        OtmmoVentanas.recordar(personaje, 'personaje')
+        OtmmoVentanas.recordar(bolsas, 'bolsas')
         micromenu = g_ui.createWidget('Micromenu', raiz)
         -- grupo aparte a la derecha de la barra de acción, centrado con ella (A.6b)
         micromenu:addAnchor(AnchorLeft, 'gameBottomActionPanel', AnchorRight)

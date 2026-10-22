@@ -7,11 +7,14 @@
 -- criatura del servidor, que ven todos.
 local OPCODE = 111
 local IMAGEN = { ['!'] = '/modules/game_misiones/images/marca-mision', ['?'] = '/modules/game_misiones/images/marca-entrega' }
-local ORO, APAGADO, CENIZA = '#c7a86b', '#8a8170', '#4b4539'
-local CALIDAD = { [1] = { 'Poco común', '#4cc94c' }, [2] = { 'Rara', '#3d8fe0' }, [3] = { 'Épica', '#b05ce6' } }
+-- Tokens (corelib/ui/theme.lua); rareza con los colores comunes de gamelib/items.lua (los mismos del tooltip).
+local T = OtmmoTheme.color
+local ORO, APAGADO, CENIZA = T.accent, T.text2, T.border
+local CAL = (ItemsDatabase and ItemsDatabase.calidadColor) or {}
+local CALIDAD = { [1] = { 'Poco común', CAL['1'] or T.ok }, [2] = { 'Rara', CAL['2'] or T.mana }, [3] = { 'Épica', CAL['3'] or T.accent } }
 local MAX_SEGUIDAS = 4
 -- Dificultad por nivel, como WoW (misiones.lua: colorDe). Gris = da menos experiencia.
-local DIFICULTAD = { gris = '#8f8a80', verde = '#5fc35f', amarillo = '#e3c44f', naranja = '#e8823a', rojo = '#e0503c' }
+local DIFICULTAD = { gris = T.text2, verde = T.ok, amarillo = T.xp, naranja = T.warn, rojo = T.errorText }
 
 misionesController = Controller:new()
 
@@ -141,7 +144,7 @@ local function pintarObjetivos(panel, objetivos, conProgreso)
         end
         w.casilla:setBackgroundColor(hecho and ORO or '#00000000')
         w.casilla:setBorderColor(hecho and ORO or CENIZA)
-        w.texto:setColor(hecho and APAGADO or '#b9b1a1')
+        w.texto:setColor(hecho and APAGADO or T.text)
         w.cuenta:setColor(hecho and ORO or APAGADO)
     end
 end
@@ -156,7 +159,7 @@ function abrirVentana(d)
     ventana:setText(d.npc)
     ventana.meta:setText(meta(d) .. (d.nivel and ('  \183  nivel ' .. d.nivel) or '') .. (d.repetible == 'diaria' and '  \183  diaria' or ''))
     ventana.nombre:setText(d.nombre)
-    ventana.nombre:setColor(DIFICULTAD[d.color] or '#ebe5d8')
+    ventana.nombre:setColor(DIFICULTAD[d.color] or T.text)
     ventana.texto:setText(d.texto)
     pintarObjetivos(ventana.objetivos, d.objetivos, d.modo ~= 'ofrecer')
     local r = d.recompensa
@@ -181,16 +184,15 @@ function abrirVentana(d)
     premioElegido = nil
     local opciones = r.elegir or {}
     if #opciones > 0 then
-        local t = g_ui.createWidget('MiTexto', ventana.premios)
-        t:setText(d.modo == 'entregar' and 'Elige una:' or 'Podr\225s elegir una:')
-        t:setColor(ORO)
+        local t = g_ui.createWidget('GameSection', ventana.premios)
+        t:setText(d.modo == 'entregar' and 'Elige una' or 'Podr\225s elegir una')
         local marcos = {}
         for _, o in ipairs(opciones) do
             local w = g_ui.createWidget('MiPremio', ventana.premios)
             w.marco.item:setItemId(o.id)
             local c = CALIDAD[o.calidad or 0]
             w.nombre:setText(o.nombre .. (c and ('\n' .. c[1]) or ''))
-            local borde = c and c[2] or '#4b4539'
+            local borde = c and c[2] or CENIZA
             w.marco:setBorderColor(borde)
             table.insert(marcos, { w = w, borde = borde })
             if d.modo == 'entregar' then
@@ -202,7 +204,7 @@ function abrirVentana(d)
                     for _, mk in ipairs(marcos) do
                         mk.w.marco:setBorderWidth(mk.w == w and 2 or 1)
                         mk.w.marco:setBorderColor(mk.w == w and ORO or mk.borde)
-                        mk.w:setBackgroundColor(mk.w == w and '#c7a86b1a' or '#00000000')
+                        mk.w:setBackgroundColor(mk.w == w and T.surface or '#00000000')
                     end
                 end
             end
@@ -279,7 +281,7 @@ local function pintarDiario()
     for _, m in ipairs(activas) do
         local f = g_ui.createWidget('MiFila', diario.lista)
         f.nombre:setText(m.nombre)
-        f.nombre:setColor(DIFICULTAD[m.color] or '#ebe5d8')
+        f.nombre:setColor(DIFICULTAD[m.color] or T.text)
         f.meta:setText(m.completa and ('Lista: entrega ' .. m.recibe) or m.zona)
         f.meta:setColor(m.completa and ORO or APAGADO)
         f:setChecked(m.id == elegida)
@@ -295,7 +297,7 @@ local function pintarDiario()
     det.texto:setText(m.texto)
     pintarObjetivos(det.objetivos, m.objetivos, true)
     det.entrega:setText('Se entrega ' .. m.recibe .. '.')
-    det.entrega:setColor(m.completa and ORO or '#b9b1a1')
+    det.entrega:setColor(m.completa and ORO or APAGADO)
 end
 
 function toggleDiario()
@@ -335,7 +337,7 @@ local function pintarSeguimiento()
         end
         local n = g_ui.createWidget('MiSegNombre', seguimiento)
         n:setText(m.nombre)
-        n:setColor(m.completa and ORO or '#ebe5d8')
+        n:setColor(m.completa and ORO or T.text)
         if m.completa then
             local l = g_ui.createWidget('MiSegLinea', seguimiento)
             l:setText('Entrega ' .. m.recibe)
@@ -468,6 +470,7 @@ end
 function misionesController:onInit()
     g_ui.importStyle('estilos')
     ventana = g_ui.displayUI('ventana')
+    OtmmoVentanas.recordar(ventana, 'mision') -- posición entre sesiones (fase 4)
     -- a la izquierda, como el marco de misión de WoW: el diálogo del NPC (centro) sigue a la vista
     ventana:breakAnchors()
     ventana:addAnchor(AnchorTop, 'parent', AnchorTop)
@@ -476,6 +479,7 @@ function misionesController:onInit()
     ventana:setMarginLeft(24)
     ventana:hide()
     diario = g_ui.displayUI('diario')
+    OtmmoVentanas.recordar(diario, 'diario') -- posición entre sesiones (fase 4)
     diario:hide()
     seguimiento = g_ui.loadUI('seguimiento', modules.game_interface.getRootPanel())
     -- a la izquierda de la columna derecha (minimapa, aljaba, bolsas): encima de ella tapaba esas ventanas (22-oct)

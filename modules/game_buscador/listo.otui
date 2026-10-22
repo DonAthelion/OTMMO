@@ -1,27 +1,23 @@
 // OT-MMO: «¡Grupo listo!» del buscador de grupo: los cuatro, su rol, quién aceptó y el tiempo que queda.
 MainWindow
   id: grupoListo
-  size: 380 330
+  size: 380 332
   text: ¡Grupo listo!
-  background-color: #0e0d0bf4
 
-  BuTexto
+  GameTextMuted
     id: meta
     anchors.top: parent.top
     anchors.left: parent.left
-    color: #c7a86b
     text: Mazmorra
 
-  Label
+  GameTitle
     id: nombre
     anchors.top: meta.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin-top: 6
-    height: 22
-    ttf-font: cinzel
-    ttf-font-size: 16
-    color: #ebe5d8
+    margin-top: 4
+    height: 20
+    text-auto-resize: false
 
   UIWidget
     id: fondoBarra
@@ -29,17 +25,17 @@ MainWindow
     anchors.left: parent.left
     anchors.right: parent.right
     margin-top: 12
-    height: 3
-    background-color: #2a2620
+    height: 4
+    background-color: $otmmo-bg
     phantom: true
 
   UIWidget
     id: barra
     anchors.top: fondoBarra.top
     anchors.left: fondoBarra.left
-    height: 3
+    height: 4
     width: 0
-    background-color: #c7a86b
+    background-color: $otmmo-accent
     phantom: true
 
   Panel
@@ -47,24 +43,23 @@ MainWindow
     anchors.top: fondoBarra.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin-top: 14
+    margin-top: 12
     layout:
       type: verticalBox
       spacing: 4
       fit-children: true
 
-  BuTexto
+  GameTextMuted
     id: tiempo
     anchors.bottom: aceptar.top
     anchors.left: parent.left
     margin-bottom: 12
 
-  Button
+  PrimaryButton
     id: aceptar
     anchors.bottom: parent.bottom
     anchors.right: parent.right
     size: 120 28
-    color: #e8823a
     text: Aceptar
     @onClick: modules.game_buscador.responder(true)
 

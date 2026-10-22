@@ -12,9 +12,9 @@ UIWidget
     anchors.left: parent.left
     anchors.right: parent.right
     height: 64
-    background-color: #0e0d0bea
+    background-color: #192127F5
     border-width: 1
-    border-color: #2a2620
+    border-color: $otmmo-border
     phantom: true
 
     UIWidget
@@ -23,9 +23,9 @@ UIWidget
       anchors.left: parent.left
       margin: 4 0 0 4
       size: 56 56
-      background-color: #0b0a08
+      background-color: $otmmo-bg
       border-width: 1
-      border-color: #4b4539
+      border-color: $otmmo-border
       clipping: true
       phantom: true
 
@@ -45,11 +45,11 @@ UIWidget
       anchors.top: parent.top
       anchors.left: retratoMarco.right
       anchors.right: parent.right
-      margin: 7 10 0 10
+      margin: 6 8 0 8
       height: 17
-      ttf-font: cinzel
+      ttf-font: geistsemibold
       ttf-font-size: 13
-      color: #ebe5d8
+      color: $otmmo-text
       text-auto-resize: false
       phantom: true
 
@@ -57,24 +57,24 @@ UIWidget
       id: tipo
       anchors.top: nombre.bottom
       anchors.left: nombre.left
-      margin-top: 1
-      ttf-font: geistmono
-      ttf-font-size: 10
-      color: #8a8170
+      margin-top: 0
+      ttf-font: geist
+      ttf-font-size: 11
+      color: $otmmo-text-2
       text-auto-resize: true
       phantom: true
 
-    // vida: barra con borde y el % encima, legible sin depender del color
+    // vida: mismo aspecto que GameProgressBar (fondo bg, borde, cifra Geist Mono centrada con contorno bg)
     UIWidget
       id: vida
       anchors.bottom: parent.bottom
       anchors.left: retratoMarco.right
       anchors.right: parent.right
-      margin: 0 10 8 10
-      height: 12
-      background-color: #1a1714
+      margin: 0 8 4 8
+      height: 16
+      background-color: $otmmo-bg
       border-width: 1
-      border-color: #2a2620
+      border-color: $otmmo-border
       phantom: true
 
       UIWidget
@@ -84,18 +84,17 @@ UIWidget
         anchors.left: parent.left
         margin: 1
         width: 1
-        background-color: #a5463b
+        background-color: $otmmo-hp
         phantom: true
 
       Label
         id: pct
-        anchors.right: parent.right
-        anchors.verticalCenter: parent.verticalCenter
-        margin-right: 4
+        anchors.fill: parent
         ttf-font: geistmono
-        ttf-font-size: 9
-        color: #ebe5d8
-        text-auto-resize: true
+        ttf-font-size: 11
+        ttf-stroke: 1 #10161C
+        color: $otmmo-text
+        text-align: center
         phantom: true
 
   // amenaza (opcode 119): tu % frente al que va en cabeza, en la esquina del marco como el «%» de WoW
@@ -103,10 +102,10 @@ UIWidget
     id: amenaza
     anchors.top: marco.top
     anchors.right: marco.right
-    margin: 26 10 0 0
+    margin: 24 8 0 0
     ttf-font: geistmono
-    ttf-font-size: 10
-    color: #8a8170
+    ttf-font-size: 11
+    color: $otmmo-text-2
     text-auto-resize: true
     visible: false
     phantom: true
@@ -119,9 +118,9 @@ UIWidget
     anchors.right: parent.right
     margin: 4 0 0 64
     height: 22
-    background-color: #0e0d0bea
+    background-color: #192127F5
     border-width: 1
-    border-color: #2a2620
+    border-color: $otmmo-border
     visible: false
     phantom: true
 
@@ -132,7 +131,7 @@ UIWidget
       anchors.left: parent.left
       margin: 1
       width: 1
-      background-color: #c7a86b
+      background-color: $otmmo-accent
       opacity: 0.35
       phantom: true
 
@@ -141,9 +140,9 @@ UIWidget
       anchors.left: parent.left
       anchors.verticalCenter: parent.verticalCenter
       margin-left: 8
-      ttf-font: geistmono
-      ttf-font-size: 10
-      color: #ebe5d8
+      ttf-font: geistsemibold
+      ttf-font-size: 12
+      color: $otmmo-text
       text-auto-resize: true
       phantom: true
 
@@ -152,10 +151,10 @@ UIWidget
       anchors.left: nombre.right
       anchors.verticalCenter: parent.verticalCenter
       margin-left: 8
-      ttf-font: geistmono
-      ttf-font-size: 9
-      color: #e8823a
-      text: INTERRUMPE
+      ttf-font: geistsemibold
+      ttf-font-size: 11
+      color: $otmmo-warn
+      text: Interrumpe
       text-auto-resize: true
       visible: false
       phantom: true
@@ -166,7 +165,7 @@ UIWidget
       anchors.verticalCenter: parent.verticalCenter
       margin-right: 8
       ttf-font: geistmono
-      ttf-font-size: 10
-      color: #b9b1a1
+      ttf-font-size: 12
+      color: $otmmo-text-2
       text-auto-resize: true
       phantom: true

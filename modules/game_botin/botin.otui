@@ -1,13 +1,9 @@
 // OT-MMO: botín de jefe a dados (Necesidad, Codicia o Pasar), estilo WoW con la guía de diseño (tokens pizarra, Geist).
-// Una tarjeta por pieza; varias se apilan en BotinPila (a media altura, a la derecha). Lo llena game_botin.lua.
-BotinPila < Panel
-  width: 300
+// Una tarjeta por pieza; BotinPila cubre el mapa (fantasma, sin layout) y game_botin.lua coloca cada tarjeta en medio,
+// en el tercio inferior, sobre el estado.
+BotinPila < UIWidget
   focusable: false
   phantom: true
-  layout:
-    type: verticalBox
-    spacing: 8
-    fit-children: true
 
 // Ícono a 8 px del borde y texto detrás (el texto no respeta el padding: va con text-offset; los hijos sí, y el
 // Button base trae padding 10, de ahí el margen de -2). Pulsado baja el texto 1 px como el Button base.
@@ -68,13 +64,15 @@ BotinFila < Panel
     text-auto-resize: false
     height: 16
 
+// Una pieza = una barra ancha de una sola fila (como el botín de grupo de WoW): baja (60 px) para que tres quepan
+// apiladas entre el personaje y el estado también a 1366x768. [objeto | nombre y detalle | cuenta | botones].
 BotinTirada < Panel
-  width: 300
-  height: 120
+  width: 620
+  height: 60
   background-color: $otmmo-bg-2
   border-width: 1
   border-color: $otmmo-border
-  padding: 12
+  padding: 8 12
 
   UIItem
     id: item
@@ -85,17 +83,58 @@ BotinTirada < Panel
     image-source: /images/ui/rarity_frames
     image-clip: 0 0 32 32
 
-  Label
-    id: cuenta
+  Panel
+    id: botones
     anchors.top: parent.top
     anchors.right: parent.right
-    width: 36
+    margin-top: 4
+    size: 276 24
+
+    BotinBoton
+      id: necesidad
+      anchors.top: parent.top
+      anchors.left: parent.left
+      width: 96
+      text: Necesidad
+
+    BotinBoton
+      id: codicia
+      anchors.top: parent.top
+      anchors.left: necesidad.right
+      margin-left: 8
+      text: Codicia
+
+    BotinBoton
+      id: pasar
+      anchors.top: parent.top
+      anchors.right: parent.right
+      text: Pasar
+
+  Label
+    id: estado
+    anchors.top: botones.top
+    anchors.left: botones.left
+    anchors.right: botones.right
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text-2
+    text-auto-resize: false
+    height: 24
+    text-align: right
+    visible: false
+
+  Label
+    id: cuenta
+    anchors.top: botones.top
+    anchors.right: botones.left
+    margin-right: 12
+    width: 40
     ttf-font: $otmmo-font-num
     ttf-font-size: $otmmo-size-sm
     color: $otmmo-text-2
     text-align: right
     text-auto-resize: false
-    height: 16
+    height: 24
 
   Label
     id: nombre
@@ -114,67 +153,26 @@ BotinTirada < Panel
     id: detalle
     anchors.top: nombre.bottom
     anchors.left: nombre.left
-    anchors.right: parent.right
     margin-top: 2
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text-2
+    text-auto-resize: true
+    height: 16
+
+  // Por qué no hay Necesidad: en la misma línea que el detalle, para no crecer en alto.
+  Label
+    id: motivo
+    anchors.top: detalle.top
+    anchors.left: detalle.right
+    anchors.right: cuenta.left
+    margin-left: 8
+    margin-right: 8
     ttf-font: $otmmo-font
     ttf-font-size: $otmmo-size-sm
     color: $otmmo-text-2
     text-auto-resize: false
     height: 16
-
-  Panel
-    id: botones
-    anchors.top: item.bottom
-    anchors.left: parent.left
-    anchors.right: parent.right
-    margin-top: 12
-    height: 24
-
-    BotinBoton
-      id: necesidad
-      anchors.top: parent.top
-      anchors.left: parent.left
-      width: 96
-      text: Necesidad
-
-    BotinBoton
-      id: codicia
-      anchors.top: parent.top
-      anchors.left: necesidad.right
-      margin-left: 6
-      text: Codicia
-
-    BotinBoton
-      id: pasar
-      anchors.top: parent.top
-      anchors.right: parent.right
-      text: Pasar
-
-  Label
-    id: motivo
-    anchors.top: botones.bottom
-    anchors.left: parent.left
-    anchors.right: parent.right
-    margin-top: 4
-    ttf-font: $otmmo-font
-    ttf-font-size: $otmmo-size-xs
-    color: $otmmo-text-2
-    text-auto-resize: false
-    height: 14
-    visible: false
-
-  Label
-    id: estado
-    anchors.top: item.bottom
-    anchors.left: parent.left
-    anchors.right: parent.right
-    margin-top: 12
-    ttf-font: $otmmo-font
-    ttf-font-size: $otmmo-size-sm
-    color: $otmmo-text-2
-    text-auto-resize: false
-    height: 24
-    text-align: left
     visible: false
 
   Panel
@@ -194,7 +192,7 @@ BotinTirada < Panel
     anchors.bottom: parent.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    height: 4
+    height: 3
     background-color: $otmmo-bg
     phantom: true
 
@@ -203,6 +201,6 @@ BotinTirada < Panel
       anchors.top: parent.top
       anchors.bottom: parent.bottom
       anchors.left: parent.left
-      width: 276
+      width: 596
       background-color: $otmmo-accent
       phantom: true

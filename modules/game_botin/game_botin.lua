@@ -6,23 +6,87 @@
 --   E|id|respondieron|total  cuántos ya eligieron
 --   R|id|ganador|nombre^eleccion^tirada~...|texto   resultado; texto = línea para el chat
 -- Cliente -> servidor: N|id, C|id o P|id.
--- Las tarjetas se apilan a media altura a la derecha (no tapan el centro del combate, el HUD inferior ni el minimapa).
+-- Las tarjetas salen EN MEDIO, en el tercio inferior del mapa, justo encima del estado (game_vitals) y de la barra de
+-- acción. La primera queda abajo y las nuevas se apilan hacia ARRIBA (las que ya estaban no se mueven bajo el ratón).
+-- La pila no sube de MAX_ALTO del mapa (el personaje, su barra de lanzamiento y el centro del combate quedan libres):
+-- si no caben, se abre otra columna a la derecha y el conjunto se centra. Se recoloca al cambiar el tamaño del mapa.
 local OPCODE = 122
-local MARGEN = 16 -- px desde el borde derecho del mapa (escala de 4 de la guía)
+local SEP = 8 -- px entre tarjetas y sobre el estado (escala de 4 de la guía)
+local MAX_ALTO = 0.56 -- tope de la pila: 56 % del alto del mapa desde arriba (justo bajo los pies del personaje)
 local CIERRE = 8000 -- ms que se ve el resultado antes de cerrarse sola
 local AVISO = 5000 -- ms: en los últimos 5 s la barra pasa a advertencia
 local ICONOS = '/game_botin/iconos/'
 
 -- Tokens de la guía (data/styles/0-vars.otui): Lua no lee $var
-local TEXTO, TEXTO2, ACENTO, AVISOC, ACENTO_BARRA = '#E2E5E6', '#9AA7AE', '#C1A16B', '#D99A45', '#C1A16B'
-local DESACTIVADO = '#9AA7AE80'
+local C = OtmmoTheme.color
+local TEXTO, TEXTO2, ACENTO, AVISOC, ACENTO_BARRA = C.text, C.text2, C.accent, C.warn, C.accent
+local DESACTIVADO = C.textDisabled
 local NOMBRES = { N = 'Necesidad', C = 'Codicia', P = 'Pasar' }
 
 botinController = Controller:new()
 
 local pila = nil
 local tiradas = {} -- [id] = { w, fin, total, eleccion, resuelta }
+local orden = {} -- tarjetas por orden de llegada (la primera abajo)
 local reloj = nil
+
+-- Coloca las tarjetas: columnas que crecen hacia arriba desde encima del estado, centradas en el mapa.
+local function colocar()
+    if not pila or pila:isDestroyed() then
+        return
+    end
+    local vivas = {}
+    for _, w in ipairs(orden) do
+        if not w:isDestroyed() then
+            vivas[#vivas + 1] = w
+        end
+    end
+    orden = vivas
+    if #orden == 0 then
+        return
+    end
+    local mapa = pila:getRect()
+    local suelo = mapa.y + mapa.height - SEP
+    local raiz = modules.game_interface.getRootPanel()
+    local estado = raiz and raiz:recursiveGetChildById('vitals')
+    local barra = raiz and raiz:recursiveGetChildById('gameBottomActionPanel')
+    if estado and estado:isVisible() then
+        suelo = math.min(suelo, estado:getY() - SEP)
+    elseif barra and barra:isVisible() then
+        suelo = math.min(suelo, barra:getY() - SEP)
+    end
+    local techo = mapa.y + math.floor(mapa.height * MAX_ALTO)
+    local alto = math.max(0, suelo - techo)
+    local ancho = orden[1]:getWidth()
+    -- reparto en columnas: cada una se llena de abajo arriba hasta el techo
+    local columnas, col, usado = {}, {}, 0
+    for _, w in ipairs(orden) do
+        local h = w:getHeight()
+        if #col > 0 and usado + SEP + h > alto then
+            columnas[#columnas + 1] = col
+            col, usado = {}, 0
+        end
+        usado = usado + (#col > 0 and SEP or 0) + h
+        col[#col + 1] = w
+    end
+    columnas[#columnas + 1] = col
+    local caben = math.max(1, math.floor((mapa.width - 2 * SEP + SEP) / (ancho + SEP)))
+    local n = math.min(#columnas, caben)
+    local x0 = mapa.x + math.floor((mapa.width - (n * ancho + (n - 1) * SEP)) / 2)
+    for i, c in ipairs(columnas) do
+        local y = suelo
+        for _, w in ipairs(c) do
+            if i <= n then
+                y = y - w:getHeight()
+                w:setPosition({ x = x0 + (i - 1) * (ancho + SEP), y = y })
+                y = y - SEP
+                w:setVisible(true)
+            else
+                w:setVisible(false) -- no caben: esperan a que se cierre otra
+            end
+        end
+    end
+end
 
 local function enviar(texto)
     local protocol = g_game.getProtocolGame()
@@ -31,17 +95,13 @@ local function enviar(texto)
     end
 end
 
--- Alto de la tarjeta según lo que muestra: cabecera 32, bloque central y barra de 4.
+-- Alto de la tarjeta: una fila de 32 (objeto, nombre, botones), las filas del resultado si las hay y la barra de 3.
 local function ajustarAlto(t)
     local w = t.w
-    local centro
-    if w.filas:isVisible() then
-        centro = 8 + w.filas:getChildCount() * 18
-    else
-        centro = 12 + 24 + (w.motivo:isVisible() and 18 or 0)
-    end
-    local barra = w.barra:isVisible() and (12 + 4) or 0
-    w:setHeight(12 + 32 + centro + barra + 12)
+    local filas = w.filas:isVisible() and (8 + w.filas:getChildCount() * 18) or 0
+    local barra = w.barra:isVisible() and (8 + 3) or 0
+    w:setHeight(8 + 32 + filas + barra + 8)
+    colocar()
 end
 
 local function activarBoton(b, si)
@@ -59,6 +119,7 @@ local function cerrar(id)
             if not w:isDestroyed() then
                 w:destroy()
             end
+            colocar()
         end, 160)
     end
 end
@@ -131,6 +192,7 @@ local function nuevaTirada(buffer)
         tiradas[id] = nil
     end
     local w = g_ui.createWidget('BotinTirada', pila)
+    orden[#orden + 1] = w
     local t = { w = w, fin = g_clock.millis() + ms, plazo = ms }
     tiradas[id] = t
 
@@ -164,7 +226,7 @@ local function nuevaTirada(buffer)
         local motivo = f[9] ~= '' and f[9] or 'No es para tu clase'
         local frase = 'Necesidad: ' .. motivo:gsub('^%u', string.lower) .. '.'
         b.necesidad:setTooltip(frase)
-        w.motivo:setText(frase)
+        w.motivo:setText(motivo) -- la frase entera queda en el tooltip del botón
         w.motivo:show()
     end
     ajustarAlto(t)
@@ -282,6 +344,7 @@ local function limpiar()
         end
     end
     tiradas = {}
+    orden = {}
 end
 
 function botinController:onInit()
@@ -294,10 +357,10 @@ end
 
 function botinController:onGameStart()
     if not pila then
+        -- capa sin layout que cubre el mapa (fantasma: los clics pasan salvo sobre las tarjetas)
         pila = g_ui.createWidget('BotinPila', modules.game_interface.getRootPanel())
-        pila:addAnchor(AnchorRight, 'parent', AnchorRight)
-        pila:addAnchor(AnchorVerticalCenter, 'parent', AnchorVerticalCenter)
-        pila:setMarginRight(MARGEN)
+        pila:fill('gameMapPanel')
+        pila.onGeometryChange = function() colocar() end
     end
     if not reloj then
         reloj = cycleEvent(avanzar, 100)
