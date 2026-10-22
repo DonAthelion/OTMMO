@@ -81,14 +81,27 @@ MainWindow
     ttf-font-size: 10
     color: #8a8170
 
-  Panel
-    id: lista
+  // con las Tierras Altas ya no caben todos los lugares: la lista se desplaza con la rueda
+  VerticalScrollBar
+    id: listaBarra
     anchors.top: piso.bottom
-    anchors.left: zona.left
-    anchors.right: parent.right
     anchors.bottom: ayuda.top
     margin-top: 6
     margin-bottom: 8
+    anchors.right: parent.right
+    step: 18
+    pixels-scroll: true
+
+  ScrollablePanel
+    id: lista
+    anchors.top: piso.bottom
+    anchors.left: zona.left
+    anchors.right: listaBarra.left
+    anchors.bottom: ayuda.top
+    margin-top: 6
+    margin-bottom: 8
+    margin-right: 4
+    vertical-scrollbar: listaBarra
     layout:
       type: verticalBox
 

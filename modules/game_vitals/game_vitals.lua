@@ -55,44 +55,68 @@ end
 -- la carga, así que no hace falta seguir el paso). attachWidget daba coordenadas inválidas en la versión web.
 local OPCODE_LANZAMIENTO = 101
 local NOMBRES = { Regeneracion = 'Regeneración' } -- el servidor envía los nombres sin acentos
-local ANCHO, ALTO = 100, 24 -- nombre (14 px) + barra (10 px): los hijos fuera del padre no se dibujan
-local cargas = {} -- [idCriatura] = { barra, inicio, ms, evento }
+-- Estilo WoW con la paleta del juego: nombre a la izquierda y tiempo a la derecha DENTRO de la barra, que crece con
+-- el nombre (con 100 px fijos «Piedra de Hogar» salía cortado). Dorado al cargar, destello al terminar, rojo si se corta.
+local ANCHO_MIN, ALTO = 112, 16
+local ORO, ORO_CLARO, ROJO = '#b8924f', '#e6c98a', '#a5463b'
+local cargas = {} -- [idCriatura] = { barra, inicio, ms, ancho, evento }
 
-local function crearBarra()
+local function texto(padre, id, alinear)
+    local l = g_ui.createWidget('Label', padre)
+    l:setId(id)
+    l:addAnchor(AnchorTop, 'parent', AnchorTop)
+    l:addAnchor(AnchorBottom, 'parent', AnchorBottom)
+    l:setTextAlign(alinear)
+    l:setFont('verdana-11px-rounded')
+    l:setColor('#f4eee0')
+    l:setPhantom(true)
+    return l
+end
+
+local function crearBarra(nombreTexto)
     local barra = g_ui.createWidget('UIWidget', modules.game_interface.getMapPanel())
-    barra:setSize({ width = ANCHO, height = ALTO })
     barra:setPhantom(true)
-    local nombre = g_ui.createWidget('Label', barra)
-    nombre:setId('nombre')
-    nombre:addAnchor(AnchorTop, 'parent', AnchorTop)
-    nombre:addAnchor(AnchorLeft, 'parent', AnchorLeft)
-    nombre:addAnchor(AnchorRight, 'parent', AnchorRight)
-    nombre:setHeight(14)
-    nombre:setTextAlign(AlignCenter)
-    nombre:setFont('verdana-11px-rounded')
-    nombre:setColor('#ebe5d8')
-    nombre:setPhantom(true)
-    local fondo = g_ui.createWidget('UIWidget', barra)
-    fondo:setId('fondo')
-    fondo:addAnchor(AnchorBottom, 'parent', AnchorBottom)
-    fondo:addAnchor(AnchorLeft, 'parent', AnchorLeft)
-    fondo:addAnchor(AnchorRight, 'parent', AnchorRight)
-    fondo:setHeight(10)
-    fondo:setBackgroundColor('#0e0d0bcc')
-    fondo:setBorderWidth(1)
-    fondo:setBorderColor('#4b4539')
-    fondo:setPhantom(true)
-    local fill = g_ui.createWidget('UIWidget', fondo)
-    fill:setId('fill')
+    barra:setBackgroundColor('#0e0d0bd9')
+    barra:setBorderWidth(1)
+    barra:setBorderColor('#5a5040')
+    local fill = g_ui.createWidget('UIWidget', barra)
     fill:addAnchor(AnchorTop, 'parent', AnchorTop)
     fill:addAnchor(AnchorBottom, 'parent', AnchorBottom)
     fill:addAnchor(AnchorLeft, 'parent', AnchorLeft)
     fill:setMargin(1)
     fill:setWidth(1)
-    fill:setBackgroundColor('#d07a41')
+    fill:setBackgroundColor(ORO)
     fill:setPhantom(true)
-    barra.fill = fill
-    return barra
+    -- punta clara del relleno: se ve avanzar aunque la barra sea corta
+    local punta = g_ui.createWidget('UIWidget', barra)
+    punta:addAnchor(AnchorTop, 'parent', AnchorTop)
+    punta:addAnchor(AnchorBottom, 'parent', AnchorBottom)
+    punta:setMarginTop(1)
+    punta:setMarginBottom(1)
+    punta:setWidth(2)
+    punta:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+    punta:setBackgroundColor(ORO_CLARO)
+    punta:setPhantom(true)
+    local nombre = texto(barra, 'nombre', AlignLeft)
+    nombre:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+    nombre:setMarginLeft(5)
+    nombre:setText(nombreTexto)
+    local anchoNombre = nombre:getTextSize().width
+    nombre:setWidth(anchoNombre + 2)
+    local tiempo = texto(barra, 'tiempo', AlignRight)
+    tiempo:addAnchor(AnchorRight, 'parent', AnchorRight)
+    tiempo:setMarginRight(5)
+    tiempo:setWidth(34)
+    barra.fill, barra.punta, barra.nombre, barra.tiempo = fill, punta, nombre, tiempo
+    local ancho = math.max(ANCHO_MIN, anchoNombre + 34 + 18)
+    barra:setSize({ width = ancho, height = ALTO })
+    return barra, ancho
+end
+
+local function pintar(c, frac)
+    local w = math.max(1, math.floor((c.ancho - 2) * frac))
+    c.barra.fill:setWidth(w)
+    c.barra.punta:setMarginLeft(math.max(1, w - 1))
 end
 
 local function cerrarCarga(id, ok)
@@ -102,15 +126,20 @@ local function cerrarCarga(id, ok)
     end
     cargas[id] = nil
     removeEvent(c.evento)
+    c.barra.tiempo:setText('')
     if ok then
-        c.barra:destroy()
+        -- destello: llena y aclara un instante antes de irse
+        pintar(c, 1)
+        c.barra.fill:setBackgroundColor(ORO_CLARO)
+        c.barra.punta:hide()
+        scheduleEvent(function() c.barra:destroy() end, 140)
         return
     end
-    -- interrumpida: se queda un momento en rojo
-    c.barra.fill:setBackgroundColor('#a5463b')
-    c.barra.fill:setWidth(ANCHO - 2)
+    pintar(c, 1)
+    c.barra.punta:hide()
+    c.barra.fill:setBackgroundColor(ROJO)
     c.barra.nombre:setText('Interrumpido')
-    scheduleEvent(function() c.barra:destroy() end, 600)
+    scheduleEvent(function() c.barra:destroy() end, 650)
 end
 
 local function onLanzamiento(protocol, opcode, buffer)
@@ -125,18 +154,19 @@ local function onLanzamiento(protocol, opcode, buffer)
         if not criatura then
             return
         end
-        local c = { barra = crearBarra(), inicio = g_clock.millis(), ms = tonumber(partes[4]) or 1000 }
-        c.barra.nombre:setText(NOMBRES[partes[3]] or partes[3])
+        local barra, ancho = crearBarra(NOMBRES[partes[3]] or partes[3])
+        local c = { barra = barra, ancho = ancho, inicio = g_clock.millis(), ms = tonumber(partes[4]) or 1000 }
         local mapa = modules.game_interface.getMapPanel()
         local function paso()
             local r = mapa:getTileRect(criatura:getPosition())
             if r then
                 -- el personaje se dibuja desplazado 1/4 de casilla arriba a la izquierda; el nombre va encima
                 local d = r.width / 4
-                c.barra:setPosition({ x = r.x + r.width / 2 - d - ANCHO / 2, y = r.y - d - ALTO - 16 })
+                c.barra:setPosition({ x = r.x + r.width / 2 - d - c.ancho / 2, y = r.y - d - ALTO - 16 })
             end
-            local frac = math.min(1, (g_clock.millis() - c.inicio) / c.ms)
-            c.barra.fill:setWidth(math.max(1, math.floor((ANCHO - 2) * frac)))
+            local pasado = g_clock.millis() - c.inicio
+            pintar(c, math.min(1, pasado / c.ms))
+            c.barra.tiempo:setText((string.format('%.1f s', math.max(0, (c.ms - pasado) / 1000)):gsub('%.', ',')))
         end
         paso()
         c.evento = cycleEvent(paso, 30)
@@ -144,6 +174,17 @@ local function onLanzamiento(protocol, opcode, buffer)
     elseif partes[1] == 'X' then
         cerrarCarga(id, partes[3] == 'ok')
     end
+end
+
+-- Para probar sin servidor: modules.game_vitals.probarCarga('Piedra de Hogar', 4000[, true = interrumpir a la mitad])
+function probarCarga(nombre, ms, cortar)
+    local yo = g_game.getLocalPlayer()
+    if not yo then
+        return
+    end
+    local id = yo:getId()
+    onLanzamiento(nil, OPCODE_LANZAMIENTO, ('C|%d|%s|%d'):format(id, nombre, ms))
+    scheduleEvent(function() onLanzamiento(nil, OPCODE_LANZAMIENTO, ('X|%d|%s'):format(id, cortar and 'x' or 'ok')) end, cortar and ms / 2 or ms)
 end
 
 function vitalsController:onInit()

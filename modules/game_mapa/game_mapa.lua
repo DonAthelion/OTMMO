@@ -15,9 +15,14 @@ local ZONAS = {
     { 'Aldea del Molino', 1330, 1280, 1450, 1520 },
     { 'Bosque del Tuerto', 1100, 1280, 1330, 1520 },
     { 'Tierras Grises', 0, 0, 1100, 1150 },
+    { 'Mina de Hondahierro', 1580, 1100, 1700, 1240, 8 }, { 'Mina de Hondahierro', 1580, 1100, 1700, 1240, 9 },
+    { 'Mina de Hondahierro', 1580, 1100, 1700, 1240, 10 },
+    { 'Tierras Altas', 1330, 1040, 1700, 1262 },
 }
-local ROTULOS = { { 'VIGILIA', 1548, 1372 }, { 'ALDEA DEL MOLINO', 1395, 1366 }, { 'BOSQUE DEL TUERTO', 1232, 1386 } }
-local GRUPOS = { 'Vigilia', 'Aldea del Molino', 'Bosque del Tuerto' }
+-- El rótulo de una zona solo se pinta si el servidor mandó algún lugar de ella (áreas sin publicar: sin rótulo).
+local ROTULOS = { { 'VIGILIA', 1548, 1372, 'Vigilia' }, { 'ALDEA DEL MOLINO', 1395, 1366, 'Aldea del Molino' }, { 'BOSQUE DEL TUERTO', 1232, 1386, 'Bosque del Tuerto' },
+    { 'TIERRAS ALTAS', 1500, 1150, 'Tierras Altas' } }
+local GRUPOS = { 'Vigilia', 'Aldea del Molino', 'Bosque del Tuerto', 'Tierras Altas', 'Mina de Hondahierro' }
 
 mapaController = Controller:new()
 
@@ -92,10 +97,16 @@ end
 
 local function pintar()
     limpiar()
+    local conLugar = {}
+    for _, l in ipairs(lugares) do
+        conLugar[zonaDe(l)] = true
+    end
     for _, r in ipairs(ROTULOS) do
-        local w = g_ui.createWidget('MapaRotulo', mapa)
-        w:setText(r[1])
-        poner(w, { x = r[2], y = r[3], z = 7 })
+        if conLugar[r[4]] then
+            local w = g_ui.createWidget('MapaRotulo', mapa)
+            w:setText(r[1])
+            poner(w, { x = r[2], y = r[3], z = 7 })
+        end
     end
     for _, l in ipairs(lugares) do
         local w = g_ui.createWidget('MapaMarca', mapa)
