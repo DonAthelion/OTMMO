@@ -529,9 +529,17 @@ function Player:onTradeRequest(target, item)
 	return true
 end
 
+-- OT-MMO: tope de nivel 100 (decisión del usuario, 22-oct-2026). Nada pasa de la experiencia del nivel 100.
+local OTMMO_NIVEL_MAX = 100
+local OTMMO_EXP_MAX = math.floor(50 * OTMMO_NIVEL_MAX ^ 3 / 3 - 100 * OTMMO_NIVEL_MAX ^ 2 + 850 * OTMMO_NIVEL_MAX / 3 - 200)
+
+local function otmmoTope(player, exp)
+	return math.max(0, math.min(exp, OTMMO_EXP_MAX - player:getExperience()))
+end
+
 function Player:onGainExperience(target, exp, rawExp)
 	if not target or target:isPlayer() then
-		return exp
+		return otmmoTope(self, exp)
 	end
 
 	-- Soul regeneration
@@ -597,7 +605,7 @@ function Player:onGainExperience(target, exp, rawExp)
 	local baseRateExp = self:getFinalBaseRateExperience()
 
 	-- Return final experience value
-	return (exp * (1 + xpBoostPercent / 100 + lowLevelBonusExp / 100)) * staminaBonusXp * baseRateExp
+	return otmmoTope(self, (exp * (1 + xpBoostPercent / 100 + lowLevelBonusExp / 100)) * staminaBonusXp * baseRateExp)
 end
 
 function Player:onLoseExperience(exp)
