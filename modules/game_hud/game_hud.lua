@@ -34,6 +34,7 @@ local BOTONES = {
     { 'bolsas', 'Bolsas (B)', 2854, function() toggleBolsas() end },                  -- backpack
     { 'hechizos', 'Hechizos (P)', 3059, function() modules.game_libro.toggle() end }, -- spellbook
     { 'talentos', 'Talentos (N)', 12549, function() modules.game_talentos.toggle() end }, -- rama con hojas
+    { 'logros', 'Logros (Y)', 9206, function() modules.game_logros.toggle() end },     -- champion's cup
     { 'misiones', 'Misiones (L)', 2837, function() modules.game_misiones.toggleDiario() end }, -- libro pardo con marcador
     { 'enemigos', 'Enemigos (Ctrl+B)', 3114, function() modules.game_battle.toggle() end }, -- skull
     { 'grupo', 'Grupo', 3011, function() toggleGrupo() end },                         -- crown

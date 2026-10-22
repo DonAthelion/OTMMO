@@ -762,12 +762,7 @@ function createThingMenu(menuPosition, lookThing, useThing, creatureThing)
         end
     end
 
-    if lookThing and not lookThing:isCreature() and not lookThing:isNotMoveable() and lookThing:isPickupable() then
-        menu:addSeparator()
-        menu:addOption(tr('Trade with ...'), function()
-            startTradeWith(lookThing)
-        end)
-    end
+    -- OT-MMO: sin el «Trade with ...» de Tibia; el intercambio se abre con clic derecho sobre el jugador (game_intercambio)
 
     if lookThing then
         local parentContainer = lookThing:getParentContainer()
@@ -859,6 +854,11 @@ function createThingMenu(menuPosition, lookThing, useThing, creatureThing)
             if creatureThing:isPlayer() then
                 menu:addSeparator()
                 local creatureName = creatureThing:getName()
+                if modules.game_intercambio then
+                    menu:addOption('Intercambiar con ' .. creatureName, function()
+                        modules.game_intercambio.invitar(creatureName)
+                    end)
+                end
                 menu:addOption(tr('Message to %s', creatureName), function()
                     g_game.openPrivateChannel(creatureName)
                 end)

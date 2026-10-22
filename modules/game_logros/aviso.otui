@@ -1,0 +1,61 @@
+// Aviso de logro conseguido: arriba al centro, como WoW.
+UIWidget
+  id: avisoLogro
+  size: 380 64
+  background-color: #0e0d0bf0
+  border-width: 1
+  border-color: #c7a86b
+  phantom: true
+  focusable: false
+
+  UIWidget
+    id: medalla
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 12
+    size: 40 40
+    border-width: 1
+    border-color: #c7a86b
+    background-color: #c7a86b26
+    text-align: center
+    ttf-font: cinzel
+    ttf-font-size: 14
+    color: #f1e6c8
+    phantom: true
+
+  Label
+    id: arriba
+    anchors.top: parent.top
+    anchors.left: medalla.right
+    anchors.right: parent.right
+    margin-top: 10
+    margin-left: 12
+    height: 14
+    ttf-font: geistmono
+    ttf-font-size: 9
+    color: #a3824c
+    text: LOGRO CONSEGUIDO
+    phantom: true
+
+  Label
+    id: nombre
+    anchors.top: arriba.bottom
+    anchors.left: arriba.left
+    anchors.right: parent.right
+    margin-top: 2
+    height: 20
+    ttf-font: cinzel
+    ttf-font-size: 15
+    color: #f1e6c8
+    phantom: true
+
+  Label
+    id: titulo
+    anchors.top: nombre.bottom
+    anchors.left: arriba.left
+    anchors.right: parent.right
+    height: 12
+    ttf-font: geistmono
+    ttf-font-size: 9
+    color: #c7a86b
+    phantom: true

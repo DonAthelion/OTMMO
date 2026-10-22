@@ -1,0 +1,62 @@
+// OT-MMO: invitación de intercambio (arriba al centro, como el aviso de grupo listo).
+MainWindow
+  id: invitacionIntercambio
+  size: 340 190
+  text: Intercambio
+  background-color: #0e0d0bf4
+
+  Panel
+    id: marco
+    anchors.top: parent.top
+    anchors.left: parent.left
+    size: 52 52
+    background-color: #0b0a08
+    border-width: 1
+    border-color: #4b4539
+
+    UICreature
+      id: retrato
+      anchors.centerIn: parent
+      size: 48 48
+      phantom: true
+
+  Label
+    id: texto
+    anchors.top: marco.top
+    anchors.left: marco.right
+    anchors.right: parent.right
+    margin-left: 12
+    margin-top: 4
+    text-wrap: true
+    text-auto-resize: true
+    ttf-font: geistmono
+    ttf-font-size: 11
+    color: #d9d1bf
+
+  Label
+    id: tiempo
+    anchors.top: marco.bottom
+    anchors.left: parent.left
+    margin-top: 10
+    text-auto-resize: true
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #8a8170
+
+  Button
+    id: aceptar
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    size: 110 26
+    color: #e8823a
+    text: Aceptar
+    @onClick: modules.game_intercambio.responder(true)
+
+  Button
+    id: rechazar
+    anchors.right: aceptar.left
+    anchors.bottom: parent.bottom
+    margin-right: 8
+    size: 100 26
+    text: Rechazar
+    @onClick: modules.game_intercambio.responder(false)

@@ -1,0 +1,9 @@
+Module
+  name: game_intercambio
+  description: OT-MMO - intercambio entre jugadores (como Eldervale): dos lados, oro y aceptacion doble
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_intercambio ]
+  @onLoad: intercambioController:init()
+  @onUnload: intercambioController:terminate()

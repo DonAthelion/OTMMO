@@ -1,0 +1,78 @@
+MainWindow
+  id: ventanaLogros
+  size: 620 520
+  text: Logros
+  background-color: #0e0d0bec
+  @onEscape: modules.game_logros.toggle()
+
+  Label
+    id: puntos
+    anchors.top: parent.top
+    anchors.left: parent.left
+    height: 26
+    ttf-font: cinzel
+    ttf-font-size: 18
+    color: #c7a86b
+    text-auto-resize: true
+
+  LgTexto
+    id: resumen
+    anchors.left: puntos.right
+    anchors.bottom: puntos.bottom
+    margin-left: 10
+    margin-bottom: 4
+
+  LgTexto
+    id: tTitulo
+    anchors.top: puntos.bottom
+    anchors.left: parent.left
+    margin-top: 10
+    text: Título
+
+  ComboBox
+    id: titulo
+    anchors.left: tTitulo.right
+    anchors.verticalCenter: tTitulo.verticalCenter
+    margin-left: 10
+    size: 190 22
+
+  CheckBox
+    id: mostrarEquipo
+    anchors.right: parent.right
+    anchors.verticalCenter: tTitulo.verticalCenter
+    width: 200
+    margin-right: 6
+    text: Mostrar mi equipo al mirarme
+
+  Panel
+    id: pestanas
+    anchors.top: titulo.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 14
+    height: 22
+    layout:
+      type: horizontalBox
+      spacing: 4
+
+  VerticalScrollBar
+    id: barraLista
+    anchors.top: pestanas.bottom
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 10
+    step: 46
+    pixels-scroll: true
+
+  ScrollablePanel
+    id: lista
+    anchors.top: pestanas.bottom
+    anchors.left: parent.left
+    anchors.right: barraLista.left
+    anchors.bottom: parent.bottom
+    margin-top: 10
+    margin-right: 4
+    vertical-scrollbar: barraLista
+    layout:
+      type: verticalBox
+      spacing: 4

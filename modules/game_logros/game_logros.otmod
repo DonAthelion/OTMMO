@@ -1,0 +1,9 @@
+Module
+  name: game_logros
+  description: OT-MMO - logros con titulos (Y), aviso al conseguirlos y perfil del jugador al mirarlo
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_logros ]
+  @onLoad: logrosController:init()
+  @onUnload: logrosController:terminate()

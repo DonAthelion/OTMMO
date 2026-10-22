@@ -25,6 +25,42 @@ local function refresh()
     ui.crest.level:setText('Nv ' .. player:getLevel())
 end
 
+-- Experiencia (curva de Tibia; tope de nivel 100: server/canary/data/events/scripts/player.lua).
+local NIVEL_MAX = 100
+local function expNivel(n)
+    return math.floor((50 * (n - 1) ^ 3 - 150 * (n - 1) ^ 2 + 400 * (n - 1)) / 3)
+end
+
+local function miles(n)
+    local s = tostring(math.floor(n))
+    while true do
+        local r, k = s:gsub('^(-?%d+)(%d%d%d)', '%1.%2')
+        s = r
+        if k == 0 then break end
+    end
+    return s
+end
+
+local function refreshExp()
+    local player = g_game.getLocalPlayer()
+    local bar = vitalsController.ui and vitalsController.ui.exp
+    if not player or not bar then
+        return
+    end
+    local nivel, exp = player:getLevel(), player:getExperience()
+    if nivel >= NIVEL_MAX then
+        bar.fill:setWidth(bar:getWidth() - 2)
+        bar.text:setText('Nivel máximo')
+        return
+    end
+    local desde, hasta = expNivel(nivel), expNivel(nivel + 1)
+    local frac = math.max(0, math.min(1, (exp - desde) / math.max(1, hasta - desde)))
+    bar.fill:setWidth(math.max(1, math.floor((bar:getWidth() - 2) * frac)))
+    bar.text:setText(string.format('Nivel %d  \183  %s / %s  (%d %%)  \183  faltan %s', nivel, miles(exp - desde),
+        miles(hasta - desde), math.floor(frac * 100), miles(hasta - exp)))
+    bar:setTooltip(string.format('Experiencia total: %s\nNivel %d en %s', miles(exp), nivel + 1, miles(hasta)))
+end
+
 -- Objetivo: se muestra mientras se ataca a algo.
 local function refreshTarget()
     local ui = vitalsController.ui and vitalsController.ui.target
@@ -217,14 +253,15 @@ function vitalsController:onGameStart()
     self:registerEvents(LocalPlayer, {
         onHealthChange = refresh,
         onManaChange = refresh,
-        onLevelChange = refresh,
-        onVocationChange = refresh
+        onLevelChange = function() refresh() refreshExp() end,
+        onVocationChange = refresh,
+        onExperienceChange = refreshExp
     }):execute()
     self:registerEvents(g_game, { onAttackingCreatureChange = refreshTarget }):execute()
     self:registerEvents(Creature, { onHealthPercentChange = onTargetHealth }):execute()
     refreshTarget()
     -- El ancho de las barras se conoce tras el primer acomodo de la interfaz.
-    scheduleEvent(refresh, 100)
+    scheduleEvent(function() refresh() refreshExp() end, 100)
 
     -- La vida y el maná ya están aquí: se oculta la copia del panel derecho.
     scheduleEvent(function()

@@ -1,0 +1,348 @@
+// OT-MMO: intercambio entre jugadores. Lo pinta game_intercambio.lua con lo que manda el servidor
+// (server/scripts/intercambio.lua, opcode 117). Misma piel que misiones, buscador y talentos.
+InTexto < Label
+  ttf-font: geistmono
+  ttf-font-size: 10
+  color: #8a8170
+  text-auto-resize: true
+
+InSeccion < Label
+  ttf-font: cinzel
+  ttf-font-size: 10
+  color: #a3824c
+  text-auto-resize: true
+
+// Objeto en una oferta: marco con el ícono, nombre y cantidad.
+InOferta < Panel
+  height: 30
+
+  Panel
+    id: marco
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    size: 28 28
+    background-color: #0b0a08
+    border-width: 1
+    border-color: #4b4539
+    phantom: true
+
+    UIItem
+      id: item
+      anchors.centerIn: parent
+      size: 26 26
+      virtual: true
+      phantom: true
+
+  Label
+    id: nombre
+    anchors.left: marco.right
+    anchors.right: cuenta.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #d9d1bf
+    phantom: true
+
+  Label
+    id: cuenta
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 40
+    text-align: right
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #8a8170
+    phantom: true
+
+InPaso < UIButton
+  size: 24 22
+  ttf-font: geistmono
+  ttf-font-size: 10
+  color: #d9d1bf
+  background-color: #17140f
+  border-width: 1
+  border-color: #4b4539
+  $hover:
+    border-color: #c7a86b
+    color: #f3e7c6
+  $pressed:
+    background-color: #2a2418
+
+// Fila de la mochila: ícono, nombre, ofrecido/tiene y los botones - + Todo.
+InFila < UIWidget
+  height: 34
+  background-color: #00000000
+  $hover:
+    background-color: #c7a86b10
+
+  Panel
+    id: marco
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    size: 30 30
+    background-color: #0b0a08
+    border-width: 1
+    border-color: #4b4539
+    phantom: true
+
+    UIItem
+      id: item
+      anchors.centerIn: parent
+      size: 28 28
+      virtual: true
+      phantom: true
+
+  Label
+    id: nombre
+    anchors.left: marco.right
+    anchors.right: cuenta.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #d9d1bf
+    phantom: true
+
+  Label
+    id: cuenta
+    anchors.right: menos.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 10
+    width: 60
+    text-align: right
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #8a8170
+    phantom: true
+
+  InPaso
+    id: menos
+    anchors.right: mas.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 4
+    text: -
+
+  InPaso
+    id: mas
+    anchors.right: todo.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 4
+    text: +
+
+  InPaso
+    id: todo
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 6
+    width: 40
+    text: Todo
+
+// Columna de oferta (Ofreces / Recibes). Bloqueada (aceptada) = borde de oro.
+InColumna < Panel
+  background-color: #100f0c
+  border-width: 1
+  border-color: #2a2620
+  padding: 10
+
+  InSeccion
+    id: titulo
+    anchors.top: parent.top
+    anchors.left: parent.left
+
+  InTexto
+    id: estado
+    anchors.top: parent.top
+    anchors.right: parent.right
+    color: #6fae6a
+
+  Panel
+    id: lista
+    anchors.top: titulo.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 8
+    layout:
+      type: verticalBox
+      spacing: 2
+
+  InTexto
+    id: vacio
+    anchors.centerIn: lista
+    color: #4b4539
+
+// Retrato (atuendo del personaje) con nombre y estado.
+InLado < Panel
+  height: 56
+
+  Panel
+    id: marco
+    anchors.top: parent.top
+    anchors.left: parent.left
+    size: 52 52
+    background-color: #0b0a08
+    border-width: 1
+    border-color: #4b4539
+
+    UICreature
+      id: retrato
+      anchors.centerIn: parent
+      size: 48 48
+      phantom: true
+
+  Label
+    id: nombre
+    anchors.top: marco.top
+    anchors.left: marco.right
+    margin-top: 8
+    margin-left: 10
+    text-auto-resize: true
+    ttf-font: cinzel
+    ttf-font-size: 14
+    color: #ebe5d8
+
+  InTexto
+    id: estado
+    anchors.top: nombre.bottom
+    anchors.left: nombre.left
+    margin-top: 4
+
+MainWindow
+  id: ventanaIntercambio
+  size: 620 600
+  text: Intercambio
+  background-color: #0e0d0bec
+  @onEscape: modules.game_intercambio.cancelar()
+
+  InLado
+    id: yo
+    anchors.top: parent.top
+    anchors.left: parent.left
+    width: 240
+
+  Label
+    id: trueque
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 16
+    text-auto-resize: true
+    ttf-font: cinzel
+    ttf-font-size: 11
+    color: #a3824c
+    text: < Trueque >
+
+  InLado
+    id: ellos
+    anchors.top: parent.top
+    anchors.right: parent.right
+    width: 240
+
+  InColumna
+    id: ofreces
+    anchors.top: yo.bottom
+    anchors.left: parent.left
+    anchors.right: parent.horizontalCenter
+    margin-top: 12
+    margin-right: 6
+    height: 150
+
+  InColumna
+    id: recibes
+    anchors.top: yo.bottom
+    anchors.left: parent.horizontalCenter
+    anchors.right: parent.right
+    margin-top: 12
+    margin-left: 6
+    height: 150
+
+  InSeccion
+    id: tMochila
+    anchors.top: ofreces.bottom
+    anchors.left: parent.left
+    margin-top: 14
+    text: Tu mochila
+
+  VerticalScrollBar
+    id: mochilaBarra
+    anchors.top: tMochila.bottom
+    anchors.bottom: oroFila.top
+    anchors.right: parent.right
+    margin-top: 6
+    margin-bottom: 10
+    step: 34
+    pixels-scroll: true
+
+  ScrollablePanel
+    id: mochila
+    anchors.top: tMochila.bottom
+    anchors.left: parent.left
+    anchors.right: mochilaBarra.left
+    anchors.bottom: oroFila.top
+    margin-top: 6
+    margin-bottom: 10
+    margin-right: 4
+    vertical-scrollbar: mochilaBarra
+    layout:
+      type: verticalBox
+      spacing: 1
+
+  Panel
+    id: oroFila
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: pie.top
+    margin-bottom: 12
+    height: 26
+
+    InSeccion
+      id: tOro
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      text: Oro a ofrecer
+
+    TextEdit
+      id: oro
+      anchors.left: tOro.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 12
+      size: 110 24
+      max-length: 9
+
+    InTexto
+      id: oroMax
+      anchors.left: oro.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 10
+
+  Panel
+    id: pie
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 28
+
+    InTexto
+      id: estado
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      color: #b9b1a1
+
+    Button
+      id: aceptar
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      size: 120 26
+      color: #e8823a
+      text: Aceptar
+      @onClick: modules.game_intercambio.aceptar()
+
+    Button
+      id: cancelar
+      anchors.right: aceptar.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 8
+      size: 100 26
+      text: Cancelar
+      @onClick: modules.game_intercambio.cancelar()

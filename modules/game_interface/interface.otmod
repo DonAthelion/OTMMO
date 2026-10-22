@@ -21,12 +21,14 @@ Module
     - game_vitals
     - game_grupo
     - game_buscador
+    - game_intercambio
     - game_mascota
     - game_tablon
     - game_crafteo
     - game_dungeon
     - game_talentos
     - game_misiones
+    - game_logros
     - game_mapa
     - game_libro
     - game_mercado
