@@ -217,6 +217,8 @@ class PlayerFunctions {
 	static int luaPlayerAddMount(lua_State* L);
 	static int luaPlayerRemoveMount(lua_State* L);
 	static int luaPlayerHasMount(lua_State* L);
+	static int luaPlayerToggleMount(lua_State* L); // OT-MMO
+	static int luaPlayerIsMounted(lua_State* L); // OT-MMO
 
 	static int luaPlayerAddFamiliar(lua_State* L);
 	static int luaPlayerRemoveFamiliar(lua_State* L);

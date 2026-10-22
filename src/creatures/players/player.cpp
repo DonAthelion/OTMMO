@@ -6138,6 +6138,11 @@ bool Player::setFollowCreature(const std::shared_ptr<Creature> &creature) {
 }
 
 bool Player::setAttackedCreature(const std::shared_ptr<Creature> &creature) {
+	if (creature && isMounted()) { // OT-MMO: la montura es solo para moverse
+		sendCancelMessage("Desmonta para atacar.");
+		sendCancelTarget();
+		return false;
+	}
 	if (!Creature::setAttackedCreature(creature)) {
 		sendCancelTarget();
 		return false;
@@ -8035,8 +8040,12 @@ bool Player::toggleMount(bool mount) {
 		setCurrentMount(currentMount->id);
 		kv()->set("last-mount", currentMount->id);
 
-		if (currentMount->speed != 0) {
-			g_game().changeSpeed(static_self_cast<Player>(), currentMount->speed);
+		// OT-MMO: montado se va un 20 % más rápido que a pie y no se ataca (se suelta el objetivo)
+		otmmoMountSpeed = getBaseSpeed() * 20 / 100;
+		g_game().changeSpeed(static_self_cast<Player>(), otmmoMountSpeed);
+		if (getAttackedCreature()) {
+			setAttackedCreature(nullptr);
+			sendCancelTarget();
 		}
 	} else {
 		if (!isMounted()) {
@@ -8119,9 +8128,10 @@ bool Player::hasMount(const std::shared_ptr<Mount> &mount) const {
 }
 
 void Player::dismount() {
-	const auto &mount = g_game().mounts->getMountByID(getCurrentMount());
-	if (mount && mount->speed > 0) {
-		g_game().changeSpeed(static_self_cast<Player>(), -mount->speed);
+	// OT-MMO: se quita el +20 % que puso toggleMount (la velocidad de mounts.xml no se usa)
+	if (otmmoMountSpeed != 0) {
+		g_game().changeSpeed(static_self_cast<Player>(), -otmmoMountSpeed);
+		otmmoMountSpeed = 0;
 	}
 
 	defaultOutfit.lookMount = 0;
@@ -12307,8 +12317,9 @@ void Player::onCreatureAppear(const std::shared_ptr<Creature> &creature, bool is
 			sendBlessStatus();
 		}
 
-		if (getCurrentMount() != 0) {
-			toggleMount(true);
+		// OT-MMO: siempre se entra a pie; la montura se llama con la habilidad «Montar»
+		if (isMounted()) {
+			defaultOutfit.lookMount = 0;
 		}
 
 		g_game().changePlayerSpeed(static_self_cast<Player>(), 0);

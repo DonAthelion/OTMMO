@@ -310,6 +310,8 @@ void PlayerFunctions::init(lua_State* L) {
 	Lua::registerMethod(L, "Player", "addMount", PlayerFunctions::luaPlayerAddMount);
 	Lua::registerMethod(L, "Player", "removeMount", PlayerFunctions::luaPlayerRemoveMount);
 	Lua::registerMethod(L, "Player", "hasMount", PlayerFunctions::luaPlayerHasMount);
+	Lua::registerMethod(L, "Player", "toggleMount", PlayerFunctions::luaPlayerToggleMount); // OT-MMO
+	Lua::registerMethod(L, "Player", "isMounted", PlayerFunctions::luaPlayerIsMounted); // OT-MMO
 
 	Lua::registerMethod(L, "Player", "addFamiliar", PlayerFunctions::luaPlayerAddFamiliar);
 	Lua::registerMethod(L, "Player", "removeFamiliar", PlayerFunctions::luaPlayerRemoveFamiliar);
@@ -3051,6 +3053,37 @@ int PlayerFunctions::luaPlayerRemoveMount(lua_State* L) {
 		mountId = mount->id;
 	}
 	Lua::pushBoolean(L, player->untameMount(mountId));
+	return 1;
+}
+
+int PlayerFunctions::luaPlayerToggleMount(lua_State* L) {
+	// player:toggleMount(montar[, idMontura]) -- OT-MMO: lo usa la habilidad «Montar»; el cliente ya no puede montar
+	// solo. Con idMontura (una que tenga) la deja elegida antes; toggleMount(false, id) solo la elige.
+	const auto &player = Lua::getUserdataShared<Player>(L, 1, "Player");
+	if (!player) {
+		lua_pushnil(L);
+		return 1;
+	}
+	const auto mountId = Lua::getNumber<uint8_t>(L, 3, 0);
+	if (mountId > 0) {
+		const auto &mount = g_game().mounts->getMountByID(mountId);
+		if (mount && player->hasMount(mount)) {
+			player->setCurrentMount(mountId);
+			player->kv()->set("last-mount", mountId);
+		}
+	}
+	Lua::pushBoolean(L, player->toggleMount(Lua::getBoolean(L, 2)));
+	return 1;
+}
+
+int PlayerFunctions::luaPlayerIsMounted(lua_State* L) {
+	// player:isMounted() -- OT-MMO
+	const auto &player = Lua::getUserdataShared<Player>(L, 1, "Player");
+	if (!player) {
+		lua_pushnil(L);
+		return 1;
+	}
+	Lua::pushBoolean(L, player->isMounted());
 	return 1;
 }
 

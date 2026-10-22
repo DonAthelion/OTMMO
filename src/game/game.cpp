@@ -7222,6 +7222,11 @@ void Game::playerToggleMount(uint32_t playerId, bool mount) {
 		return;
 	}
 
+	// OT-MMO: montar solo con la habilidad «Montar» (server/scripts/monturas/); desde el cliente solo se baja.
+	if (mount) {
+		player->sendCancelMessage("Usa la habilidad Montar.");
+		return;
+	}
 	player->toggleMount(mount);
 }
 
@@ -7274,6 +7279,20 @@ void Game::playerChangeOutfit(const std::shared_ptr<Player> &player, Outfit_t ou
 		}
 
 		if (!player->hasMount(mount)) {
+			return;
+		}
+
+		// OT-MMO: a pie, la ventana solo deja elegida la montura que llamará la habilidad «Montar»
+		if (!player->isMounted()) {
+			player->setCurrentMount(mount->id);
+			player->kv()->set("last-mount", mount->id);
+			outfit.lookMount = 0;
+		}
+	}
+
+	if (outfit.lookMount != 0) {
+		const auto mount = mounts->getMountByClientID(outfit.lookMount);
+		if (!mount) {
 			return;
 		}
 

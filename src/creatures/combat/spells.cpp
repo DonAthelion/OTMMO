@@ -500,6 +500,11 @@ bool Spell::playerSpellCheck(const std::shared_ptr<Player> &player) const {
 		return true;
 	}
 
+	if (player->isMounted() && getName() != "Montar") { // OT-MMO: la montura es solo para moverse
+		player->sendCancelMessage("Desmonta para atacar.");
+		return false;
+	}
+
 	if (player->hasCondition(CONDITION_FEARED)) {
 		player->sendTextMessage(MESSAGE_FAILURE, "You are feared.");
 		return false;

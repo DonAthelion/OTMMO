@@ -304,6 +304,7 @@ public:
 	bool isMounted() const {
 		return defaultOutfit.lookMount != 0;
 	}
+	int32_t otmmoMountSpeed = 0; // OT-MMO: +20 % de la velocidad base mientras se va montado (toggleMount/dismount)
 	bool toggleMount(bool mount);
 	bool tameMount(uint8_t mountId);
 	bool untameMount(uint8_t mountId);
