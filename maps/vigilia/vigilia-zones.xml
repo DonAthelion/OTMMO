@@ -17,4 +17,12 @@
 	<zone name="Cloaca de Vigilia" zoneid="42" />
 	<zone name="Ciudad Alta" zoneid="43" />
 	<zone name="Campo de Vigilia" zoneid="44" />
+	<zone name="Paso del Norte" zoneid="50" />
+	<zone name="Fuerte Brasa" zoneid="51" />
+	<zone name="Pinar Blanco" zoneid="52" />
+	<zone name="Desfiladero de los Colmillos" zoneid="53" />
+	<zone name="Cumbres de Escarcha" zoneid="54" />
+	<zone name="Mina de Hondahierro" zoneid="55" />
+	<zone name="Dungeon de Gorruk (instancias)" zoneid="56" />
+	<zone name="Tierras Altas" zoneid="57" />
 </zones>
