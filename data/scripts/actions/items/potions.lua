@@ -42,13 +42,30 @@ local function magicshield(player)
 	player:addCondition(condition)
 end
 
+-- OT-MMO (22-oct, «para que los healers tengan sentido»): las pociones de vida y maná comparten una espera de 60 s en
+-- combate (10 s fuera) y curan un % de la vida o el maná máximos (campo pct). El cliente pinta la espera en la barra
+-- con el opcode 116 «P|ms» (client/otclient/modules/game_actionbar). Antes: cada segundo y cifras fijas de Tibia.
+local OTMMO_ST_POCION = 47230 -- os.time() del último trago
+local OTMMO_ESPERA_COMBATE, OTMMO_ESPERA_FUERA = 60, 10
+
+local function otmmoEnCombate(player)
+	if Hogar and Hogar.enCombate then
+		return Hogar.enCombate(player)
+	end
+	return player:isPzLocked()
+end
+
+local function otmmoEspera(player, segundos)
+	player:sendExtendedOpcode(116, "P|" .. (segundos * 1000))
+end
+
 local potions = {
 	[236] = { health = { 250, 350 }, vocations = { VOCATION.BASE_ID.PALADIN, VOCATION.BASE_ID.KNIGHT, VOCATION.BASE_ID.MONK }, level = 50, flask = 283, description = "Only knights, paladins and monks of level 50 or above may drink this fluid." },
 	[237] = { mana = { 115, 185 }, level = 50, flask = 283, description = "Only players of level 50 or above may drink this fluid." },
 	[238] = { mana = { 150, 250 }, vocations = { VOCATION.BASE_ID.SORCERER, VOCATION.BASE_ID.DRUID, VOCATION.BASE_ID.PALADIN, VOCATION.BASE_ID.MONK }, level = 80, flask = 284, description = "Only sorcerers, druids, paladins and monks of level 80 or above may drink this fluid." },
 	[239] = { health = { 425, 575 }, vocations = { VOCATION.BASE_ID.KNIGHT }, level = 80, flask = 284, description = "Only knights of level 80 or above may drink this fluid." },
-	[266] = { health = { 125, 175 }, flask = 285 },
-	[268] = { mana = { 75, 125 }, flask = 285 },
+	[266] = { health = { 125, 175 }, pct = { health = 25 }, level = 10, flask = 285, description = "Necesitas nivel 10 para beber esta poción." }, -- OT-MMO
+	[268] = { mana = { 75, 125 }, pct = { mana = 20 }, flask = 285 }, -- OT-MMO
 	[6558] = { transform = { id = { 236, 237 } }, effect = CONST_ME_DRAWBLOOD },
 	[7439] = { vocations = { VOCATION.BASE_ID.KNIGHT }, condition = berserk, effect = CONST_ME_MAGIC_RED, description = "Only knights may drink this potion.", text = "You feel stronger.", achievement = "Berserker" },
 	[7440] = { vocations = { VOCATION.BASE_ID.SORCERER, VOCATION.BASE_ID.DRUID }, condition = mastermind, effect = CONST_ME_MAGIC_BLUE, description = "Only sorcerers and druids may drink this potion.", text = "You feel smarter.", achievement = "Mastermind" },
@@ -56,7 +73,7 @@ local potions = {
 	[7642] = { health = { 250, 350 }, mana = { 100, 200 }, vocations = { VOCATION.BASE_ID.PALADIN, VOCATION.BASE_ID.MONK }, level = 80, flask = 284, description = "Only paladins and monks of level 80 or above may drink this fluid." },
 	[7643] = { health = { 650, 850 }, vocations = { VOCATION.BASE_ID.KNIGHT }, level = 130, flask = 284, description = "Only knights of level 130 or above may drink this fluid." },
 	[7644] = { combat = antidote, flask = 285 },
-	[7876] = { health = { 60, 90 }, flask = 285 },
+	[7876] = { health = { 60, 90 }, pct = { health = 15 }, flask = 285 }, -- OT-MMO
 	[23373] = { mana = { 425, 575 }, vocations = { VOCATION.BASE_ID.SORCERER, VOCATION.BASE_ID.DRUID }, level = 130, flask = 284, description = "Only druids and sorcerers of level 130 or above may drink this fluid." },
 	[23374] = { health = { 420, 580 }, mana = { 250, 350 }, vocations = { VOCATION.BASE_ID.PALADIN, VOCATION.BASE_ID.MONK }, level = 130, flask = 284, description = "Only paladins and monks of level 130 or above may drink this fluid." },
 	[23375] = { health = { 875, 1125 }, vocations = { VOCATION.BASE_ID.KNIGHT }, level = 200, flask = 284, description = "Only knights of level 200 or above may drink this fluid." },
@@ -86,11 +103,29 @@ function flaskPotion.onUse(player, item, fromPosition, target, toPosition, isHot
 	end
 
 	if potion.health or potion.mana or potion.combat then
-		if potion.health then
+		if potion.health or potion.mana then -- OT-MMO: espera compartida
+			local espera = otmmoEnCombate(player) and OTMMO_ESPERA_COMBATE or OTMMO_ESPERA_FUERA
+			local falta = player:getStorageValue(OTMMO_ST_POCION) + espera - os.time()
+			if falta > 0 and not player:getGroup():getAccess() then
+				player:sendCancelMessage(("Las pociones se recargan: faltan %d s."):format(falta))
+				otmmoEspera(player, falta)
+				return true
+			end
+			player:setStorageValue(OTMMO_ST_POCION, os.time())
+			otmmoEspera(player, otmmoEnCombate(player) and OTMMO_ESPERA_COMBATE or OTMMO_ESPERA_FUERA)
+		end
+		local pct = potion.pct
+		if pct and pct.health then
+			local v = math.max(1, math.floor(target:getMaxHealth() * pct.health / 100))
+			doTargetCombatHealth(player, target, COMBAT_HEALING, math.floor(v * 0.9), v, CONST_ME_MAGIC_BLUE)
+		elseif potion.health then
 			doTargetCombatHealth(player, target, COMBAT_HEALING, potion.health[1], potion.health[2], CONST_ME_MAGIC_BLUE)
 		end
 
-		if potion.mana then
+		if pct and pct.mana then
+			local v = math.max(1, math.floor(target:getMaxMana() * pct.mana / 100))
+			doTargetCombatMana(0, target, math.floor(v * 0.9), v, CONST_ME_MAGIC_BLUE)
+		elseif potion.mana then
 			doTargetCombatMana(0, target, potion.mana[1], potion.mana[2], CONST_ME_MAGIC_BLUE)
 		end
 
