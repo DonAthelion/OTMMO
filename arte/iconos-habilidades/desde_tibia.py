@@ -34,12 +34,19 @@ ELEGIDOS = [  # (nuestra habilidad, hechizo de Tibia, clientId de Tibia)
     ("Crear Flechas", "Conjure Poisoned Arrow", 103),  # clientId 22
 ]
 
+# Íconos propios (no hay equivalente en Tibia), detrás de los de ELEGIDOS: (habilidad, archivo con {tam})
+PROPIOS = [
+    ("Montar", AQUI.parent / "icono-montar" / "montar-{tam}.png"),  # clientId 23
+]
+
 if __name__ == "__main__":
     for tam in (32, 20):
         hoja = Image.open(SP / f"spell-icons-{tam}x{tam}.png").convert("RGBA")
-        tira = Image.new("RGBA", (tam * len(ELEGIDOS), tam))
+        tira = Image.new("RGBA", (tam * (len(ELEGIDOS) + len(PROPIOS)), tam))
         for i, (_, _, c) in enumerate(ELEGIDOS):
             tira.paste(hoja.crop((c * tam, 0, c * tam + tam, tam)), (i * tam, 0))
+        for j, (_, ruta) in enumerate(PROPIOS):
+            tira.paste(Image.open(str(ruta).format(tam=tam)).convert("RGBA"), ((len(ELEGIDOS) + j) * tam, 0))
         tira.save(SP / f"otmmo-{tam}x{tam}.png")
     t = Image.open(SP / "otmmo-32x32.png")
     t.resize((t.width * 4, 128), Image.NEAREST).save(AQUI / "preview-tibia.png")

@@ -440,6 +440,9 @@ function Gorruk.recompensar(inst)
 			entregar(p, ORO, math.random(150, 300), inst)
 			aviso(p, "Tu botín de Gorruk Rompehielos: monedas de oro.")
 		end
+		if p and Monturas then -- trofeo de montura rara (1 %, cada ganador tira; monturas/monturas.lua)
+			Monturas.tirar(p, "Gorruk Rompehielos")
+		end
 	end
 end
 

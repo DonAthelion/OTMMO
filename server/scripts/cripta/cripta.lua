@@ -838,6 +838,9 @@ function Cripta.recompensar(inst)
 				if equipo and equipo.setAttribute then
 					equipo:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, "Rareza: " .. r .. ". Botin del Rey Hueco.")
 				end
+				if Monturas then -- trofeo de montura rara (1 %), solo con el botín del día (monturas/monturas.lua)
+					Monturas.tirar(p, "Rey Hueco")
+				end
 				p:save()
 				aviso(p, "Recibes tu botin del Rey Hueco (" .. r .. "). Esta en tu mochila.")
 			end

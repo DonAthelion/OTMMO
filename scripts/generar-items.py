@@ -31,6 +31,28 @@ PROPIOS = {
 		<attribute key="description" value="Te devuelve a tu hogar en 10 segundos; moverte o recibir golpes la interrumpe. Se recarga en 15 minutos."/>
 		<attribute key="weight" value="210"/>
 	</item>""",  # era «charged ghost charm» (antes del 22-oct se usaba la «blank rune» 3147); server/scripts/hogar.lua
+    # Trofeos de monturas raras (server/scripts/monturas/monturas.lua): caen con 1 % de los jefes y enseñan la montura
+    # al usarlos desde nivel 30. Sin tildes: el nombre de items.xml llega al cliente (cp1252) sin convertir.
+    12308: """<item id="12308" article="unas" name="riendas de guerra" plural="riendas de guerra">
+		<attribute key="primarytype" value="taming items"/>
+		<attribute key="description" value="Sirven para domar un caballo de guerra (nivel 30). Usalas."/>
+		<attribute key="weight" value="200"/>
+	</item>""",  # era «reins»
+    12307: """<item id="12307" article="una" name="cincha de lobo de cristal" plural="cinchas de lobo de cristal">
+		<attribute key="primarytype" value="taming items"/>
+		<attribute key="description" value="Sirve para domar un lobo de cristal (nivel 30). Usala."/>
+		<attribute key="weight" value="200"/>
+	</item>""",  # era «harness»
+    12040: """<item id="12040" article="una" name="zarpa de pantera" plural="zarpas de pantera">
+		<attribute key="primarytype" value="taming items"/>
+		<attribute key="description" value="Sirve para domar una pantera de medianoche (nivel 30). Usala."/>
+		<attribute key="weight" value="150"/>
+	</item>""",  # era «panther paw»
+    12309: """<item id="12309" article="unas" name="escamas de draptor" plural="escamas de draptor">
+		<attribute key="primarytype" value="taming items"/>
+		<attribute key="description" value="Sirven para domar un draptor (nivel 30). Usalas."/>
+		<attribute key="weight" value="200"/>
+	</item>""",  # era «draptor scales»
 }
 PESOS = {"5880": 50, "5901": 100, "3115": 100, "3577": 100, "5909": 50}  # mineral de hierro, madera, hueso, carne, tela
 

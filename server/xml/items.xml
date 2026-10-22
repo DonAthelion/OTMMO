@@ -28871,8 +28871,9 @@
 		<attribute key="primarytype" value="creature products"/>
 		<attribute key="weight" value="150"/>
 	</item>
-	<item id="12040" article="a" name="panther paw">
-		<attribute key="primarytype" value="creature products"/>
+	<item id="12040" article="una" name="zarpa de pantera" plural="zarpas de pantera">
+		<attribute key="primarytype" value="taming items"/>
+		<attribute key="description" value="Sirve para domar una pantera de medianoche (nivel 30). Usala."/>
 		<attribute key="weight" value="150"/>
 	</item>
 	<item fromid="12041" toid="12042" name="frozen heart">
@@ -29300,18 +29301,19 @@
 		<attribute key="description" value="A hermit near Carlin might be able to tell you more about it"/>
 		<attribute key="weight" value="200"/>
 	</item>
-	<item id="12307" article="a" name="harness">
+	<item id="12307" article="una" name="cincha de lobo de cristal" plural="cinchas de lobo de cristal">
 		<attribute key="primarytype" value="taming items"/>
-		<attribute key="description" value="A hermit near Carlin might be able to tell you more about it"/>
+		<attribute key="description" value="Sirve para domar un lobo de cristal (nivel 30). Usala."/>
 		<attribute key="weight" value="200"/>
 	</item>
-	<item id="12308" article="a" name="reins">
+	<item id="12308" article="unas" name="riendas de guerra" plural="riendas de guerra">
 		<attribute key="primarytype" value="taming items"/>
-		<attribute key="description" value="A hermit near Carlin might be able to tell you more about it"/>
+		<attribute key="description" value="Sirven para domar un caballo de guerra (nivel 30). Usalas."/>
 		<attribute key="weight" value="200"/>
 	</item>
-	<item id="12309" article="a" name="draptor scales">
-		<attribute key="primarytype" value="creature products"/>
+	<item id="12309" article="unas" name="escamas de draptor" plural="escamas de draptor">
+		<attribute key="primarytype" value="taming items"/>
+		<attribute key="description" value="Sirven para domar un draptor (nivel 30). Usalas."/>
 		<attribute key="weight" value="200"/>
 	</item>
 	<item id="12310" article="a" name="haunch of boar" plural="haunches of boar">

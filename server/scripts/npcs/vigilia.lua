@@ -1,6 +1,6 @@
 -- NPC de Vigilia: la sacerdotisa y el maestro de clase del templo, el banquero, el tabernero y, en la Aldea del
 -- Molino, el posadero y la buhonera, Edda en la Torre del Linde, Brunna en los Talleres y los de las Tierras Altas
--- (Hilde, Ilse, Torvald, Greta, Osk, Dunmar; construir_tierras_altas.mts). Posiciones en
+-- (Hilde, Ilse, Torvald, Greta, Osk, Dunmar; construir_tierras_altas.mts) y Gaspar en el establo. Posiciones en
 -- maps/vigilia/construccion.json («npc»). Se habla con «hola» (o «hi») como con Maren.
 -- ponytail: textos y precios provisionales; revisar con el usuario.
 
@@ -100,6 +100,7 @@ local function posadero(npc, player, msg, h)
 end
 
 local pendientes = {} -- [playerId] = true: Corvo espera un «sí» para reiniciar los talentos
+local establo = {} -- [playerId] = clave de Monturas.BASICAS que Gaspar espera confirmar con «sí»
 
 local NPCS = {
 	crear({
@@ -203,6 +204,51 @@ local NPCS = {
 				end
 				player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 				return decir(npc, player, h, ("Hecho, %d de oro. Tu camino vuelve a estar abierto: elígelo en la ventana de talentos (N)."):format(r))
+			end
+			return false
+		end,
+	}),
+	-- Establo, fuera de la Puerta Oeste junto al camino (monturas/monturas.lua): vende las monturas básicas
+	crear({
+		nombre = "Gaspar", descripcion = "Gaspar, el caballerizo", pos = Position(1452, 1406, 7),
+		outfit = { lookType = 128, lookHead = 78, lookBody = 59, lookLegs = 58, lookFeet = 95 },
+		voz = "¡Caballos sanos y un burro con paciencia! A 20 pasos de aquí ya irás más rápido.",
+		saludo = "Buenas, |PLAYERNAME|. ¿Buscas un {caballo} o un {burro}? También te explico cómo {montar}.",
+		adios = "Que el camino te sea corto.",
+		responder = function(npc, player, msg, h)
+			local B = Monturas and Monturas.BASICAS
+			if not B then
+				return false
+			end
+			local clave = msg:find("alquiler") and "alquiler" or msg:find("tordo") and "tordo"
+				or msg:find("castan") and "castano" or msg:find("burro") and "burro"
+			if clave then
+				establo[player:getId()] = clave
+				return decir(npc, player, h, ("¿Te llevas el %s por %d de oro (encima o en el banco)? Di {sí}."):format(B[clave].nombre, B[clave].precio))
+			elseif msg:find("caballo") then
+				return decir(npc, player, h, ("Tengo el de {alquiler}, el {tordo} y el {castaño}, a %d de oro cada uno. Y un {burro} por %d, si no tienes prisa.")
+					:format(B.alquiler.precio, B.burro.precio))
+			elseif msg:find("montar") or msg:find("montura") then
+				return decir(npc, player, h, ("Desde nivel %d. Usa la habilidad Montar y quédate quieto un momento: si te mueves o te golpean, se espanta. Montado vas más rápido, pero no puedes pelear: para atacar, baja con la misma habilidad.")
+					:format(Monturas.NIVEL_BASICA))
+			elseif msg == "si" and establo[player:getId()] then
+				local m = B[establo[player:getId()]]
+				establo[player:getId()] = nil
+				if player:getLevel() < Monturas.NIVEL_BASICA then
+					return decir(npc, player, h, ("Vuelve cuando seas nivel %d: mis animales no cargan novatos."):format(Monturas.NIVEL_BASICA))
+				end
+				if player:hasMount(m.id) then
+					return decir(npc, player, h, "Ese ya es tuyo. Llámalo con la habilidad Montar.")
+				end
+				if not player:removeMoneyBank(m.precio) then
+					return decir(npc, player, h, ("No te alcanza: son %d de oro."):format(m.precio))
+				end
+				Monturas.dar(player, m.id)
+				player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+				return decir(npc, player, h, ("Es tuyo: un %s. Llámalo con la habilidad Montar; te la dejé en la barra."):format(m.nombre))
+			elseif msg == "no" then
+				establo[player:getId()] = nil
+				return decir(npc, player, h, "Como quieras. Aquí estaré.")
 			end
 			return false
 		end,
