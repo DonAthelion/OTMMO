@@ -486,6 +486,7 @@ local function completar(player, m, eleccion)
 	local r = m.recompensa or {}
 	local exp = expDe(player, m)
 	estado[player:getGuid()][m.id] = { estado = 2, prog = {}, fecha = os.time() }
+	if Logros then Logros.evento(player, "mision", m.id) end
 	guardar(player, m.id)
 	if (r.oro or 0) > 0 then
 		player:addMoney(r.oro)

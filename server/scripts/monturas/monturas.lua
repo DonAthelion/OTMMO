@@ -83,6 +83,13 @@ function Monturas.dar(player, id)
 	player:addMount(id)
 	player:toggleMount(false, id) -- solo la elige (a pie no hace nada más)
 	player:sendExtendedOpcode(Monturas.OPCODE_BARRA, "B|montar")
+	if Logros then
+		local rara = false
+		for _, m in pairs(Monturas.RARAS) do
+			rara = rara or m.id == id
+		end
+		Logros.evento(player, "montura", rara)
+	end
 end
 
 -- Tirada de trofeo de un jefe para un jugador (personal: cada ganador tira la suya).

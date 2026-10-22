@@ -212,6 +212,7 @@ local function fabricarUna(player, receta)
 	local despues = nivel(xp)
 	db.query(("INSERT INTO `otmmo_crafteo` (`player_id`, `receta`, `calidad`, `fecha`) VALUES (%d, %d, %s, %d)")
 		:format(player:getGuid(), receta.id, db.escapeString(calidad and calidad.nombre or ""), os.time()))
+	if Logros then Logros.evento(player, "crafteo") end
 	player:getPosition():sendMagicEffect(CONST_ME_BLOCKHIT)
 	local fabricado = receta.nombre .. (calidad and (" (" .. calidad.nombre .. ")") or "")
 	if calidad and calidad.bono > 0 and Equipo then
