@@ -124,8 +124,10 @@ local function pintar()
     verPiso()
 end
 
+-- Solo con la ventana abierta: cerrada, la cámara no está puesta y setCrossPosition fallaría. Un error aquí corta la
+-- cadena de onPositionChange y el minimapa de la esquina deja de seguir al jugador (pasó el 22-oct).
 local function alMoverse(_, pos)
-    if mapa and pos then
+    if mapa and pos and ventana:isVisible() and mapa:getCameraPosition() then
         mapa:setCrossPosition({ x = pos.x, y = pos.y, z = pos.z })
     end
 end
