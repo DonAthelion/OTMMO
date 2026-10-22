@@ -126,7 +126,27 @@ local function actualizar()
     panel:show()
 end
 
+-- Amenaza (server/scripts/amenaza.lua, «A|pct|lleva»): verde lejos, amarillo desde el 80 %, naranja desde el 100 %
+-- (a punto de quitárselo al tanque), rojo cuando el monstruo va a por ti.
+local function pintarAmenaza(buffer)
+    local w = panel and panel.amenaza
+    if not w then
+        return
+    end
+    local pct, lleva = buffer:match('^A|(%d+)|(%d)$')
+    if not pct then
+        return w:hide()
+    end
+    pct = tonumber(pct)
+    w:setText((lleva == '1' and 'Te ataca  ' or 'Amenaza  ') .. pct .. ' %')
+    w:setColor(lleva == '1' and '#e0503c' or pct >= 100 and '#e8823a' or pct >= 80 and '#e3c44f' or '#5fc35f')
+    w:show()
+end
+
 local function escuchar(opcode, buffer)
+    if opcode == 119 then
+        return pintarAmenaza(buffer)
+    end
     if not objetivo or (opcode ~= 101 and opcode ~= 106) then
         return
     end

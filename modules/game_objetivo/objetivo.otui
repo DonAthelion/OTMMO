@@ -98,6 +98,19 @@ UIWidget
         text-auto-resize: true
         phantom: true
 
+  // amenaza (opcode 119): tu % frente al que va en cabeza, en la esquina del marco como el «%» de WoW
+  Label
+    id: amenaza
+    anchors.top: marco.top
+    anchors.right: marco.right
+    margin: 26 10 0 0
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #8a8170
+    text-auto-resize: true
+    visible: false
+    phantom: true
+
   // carga del objetivo: nombre a la izquierda, tiempo a la derecha, relleno que avanza
   UIWidget
     id: carga
