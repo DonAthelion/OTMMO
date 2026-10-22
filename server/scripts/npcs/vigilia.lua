@@ -44,6 +44,10 @@ local function crear(def)
 		npcHandler:setMessage(MESSAGE_SENDTRADE, cp("Mira lo que tengo."))
 	end
 	npcHandler:setMessage(MESSAGE_GREET, cp(def.saludo))
+	npcHandler:setCallback(CALLBACK_GREET, function(npc, player) -- misiones: abre la ventana si hay algo que dar o entregar
+		if Misiones then Misiones.alSaludar(player, def.nombre) end
+		return true
+	end)
 	npcHandler:setMessage(MESSAGE_FAREWELL, cp(def.adios))
 	npcHandler:setMessage(MESSAGE_WALKAWAY, cp(def.adios))
 	if def.responder then

@@ -68,6 +68,7 @@ npcHandler:setMessage(MESSAGE_GREET, cp("Bienvenido, |PLAYERNAME|. ¿Quieres {co
 npcHandler:setMessage(MESSAGE_FAREWELL, cp("Buen camino, |PLAYERNAME|."))
 npcHandler:setMessage(MESSAGE_WALKAWAY, cp("Vuelve cuando quieras."))
 npcHandler:setMessage(MESSAGE_SENDTRADE, cp("Mira lo que tengo."))
+npcHandler:setCallback(CALLBACK_GREET, function(npc, player) if Misiones then Misiones.alSaludar(player, NOMBRE) end return true end) -- misiones/
 
 local foco = FocusModule:new()
 npcHandler:addModule(foco, npcConfig.name, true, true, true)

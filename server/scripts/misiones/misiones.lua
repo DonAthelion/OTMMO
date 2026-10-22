@@ -1,0 +1,509 @@
+-- Motor de misiones (datos en datos.lua; ventana, diario y seguimiento en client/otclient/modules/game_misiones).
+-- Estado por jugador en la tabla otmmo_misiones: estado 1 = en curso (progreso «1:3,2:1»), 2 = entregada (fecha).
+-- Opcode extendido 111 (JSON en cp1252):
+--   servidor → «E|{activas, marcas}» estado · «V|{…}» abre la ventana de una misión · «M|texto» aviso
+--   cliente  → «P» pedir estado · «A|id» aceptar · «C|id» completar · «X|id» abandonar
+-- Los NPC llaman a Misiones.alSaludar al saludarlos (npcs/vigilia.lua, npcs/maren.lua); el tablón, al usarlo.
+-- Muertes: EventCallback playerOnKill (Canary ya incluye a los del grupo con experiencia compartida).
+-- Lugares («llegar»): un repaso cada 2 s de los jugadores con un objetivo de ese tipo en curso.
+
+Misiones = Misiones or {}
+
+local OPCODE = 111
+local CERCA_NPC = 5 -- casillas para aceptar o entregar
+local ORO = 3031
+
+-- Tablones: un objeto del mundo que hace de «NPC» de los encargos (da / recibe = "tablon:<id>"). Se crean al arrancar.
+-- Van aquí y no en datos.lua porque el Action se registra al cargar y Canary no carga los scripts en orden.
+Misiones.TABLONES = {
+	-- 19236 = «world board» de Tibia (tablero con papeles clavados), en la plaza junto al pozo (rehacer_vigilia.mts)
+	aldea = { nombre = "Tablón de la Aldea", pos = Position(1395, 1389, 7), item = 19236, aid = 46401 },
+}
+
+local estado = {} -- [guid] = { [id] = { estado, prog = { [i] = n }, fecha } }
+local POR_ID = {}
+
+-- UTF-8 → cp1252 (el cliente usa cp1252): todo Latin-1 más las comillas y rayas de cp1252.
+local EXTRA = { [0x2014] = "\151", [0x2013] = "\150", [0x2026] = "\133", [0x201C] = "\147", [0x201D] = "\148",
+	[0x2018] = "\145", [0x2019] = "\146" }
+local function cp(s)
+	return (tostring(s):gsub("[\192-\239][\128-\191]+", function(c)
+		local b1, b2, b3 = c:byte(1, 3)
+		local code
+		if b1 < 224 then
+			code = (b1 - 192) * 64 + (b2 - 128)
+		elseif b3 then
+			code = (b1 - 224) * 4096 + (b2 - 128) * 64 + (b3 - 128)
+		end
+		if code and code < 256 then
+			return string.char(code)
+		end
+		return code and EXTRA[code] or "?"
+	end))
+end
+
+-- JSON mínimo: tablas con [1] = listas, el resto objetos; cadenas escapadas.
+local function json(v)
+	local t = type(v)
+	if t == "table" then
+		local partes = {}
+		if v[1] ~= nil or next(v) == nil and getmetatable(v) == "lista" then
+			for _, x in ipairs(v) do
+				partes[#partes + 1] = json(x)
+			end
+			return "[" .. table.concat(partes, ",") .. "]"
+		end
+		for k, x in pairs(v) do
+			partes[#partes + 1] = json(tostring(k)) .. ":" .. json(x)
+		end
+		return "{" .. table.concat(partes, ",") .. "}"
+	elseif t == "string" then
+		return '"' .. v:gsub('[%c"\\]', function(c)
+			return c == "\n" and "\\n" or c == '"' and '\\"' or c == "\\" and "\\\\" or ""
+		end) .. '"'
+	elseif t == "number" then
+		return tostring(math.floor(v) == v and math.floor(v) or v)
+	elseif t == "boolean" then
+		return tostring(v)
+	end
+	return "null"
+end
+
+local function lista(t)
+	return setmetatable(t or {}, { __metatable = "lista" })
+end
+
+local function enviar(player, tipo, datos)
+	player:sendExtendedOpcode(OPCODE, tipo .. "|" .. cp(type(datos) == "string" and datos or json(datos)))
+end
+
+local function aviso(player, texto)
+	enviar(player, "M", texto)
+end
+
+-- Estado ------------------------------------------------------------------------------------------------------------
+local function de(player, id)
+	local e = estado[player:getGuid()]
+	return e and e[id]
+end
+
+local function guardar(player, id)
+	local s = de(player, id)
+	if not s then
+		db.query(("DELETE FROM `otmmo_misiones` WHERE `player_id` = %d AND `mision` = %s"):format(player:getGuid(), db.escapeString(id)))
+		return
+	end
+	local p = {}
+	for i, n in pairs(s.prog) do
+		p[#p + 1] = i .. ":" .. n
+	end
+	db.query(("INSERT INTO `otmmo_misiones` (`player_id`, `mision`, `estado`, `progreso`, `fecha`) VALUES (%d, %s, %d, %s, %d) "
+		.. "ON DUPLICATE KEY UPDATE `estado` = VALUES(`estado`), `progreso` = VALUES(`progreso`), `fecha` = VALUES(`fecha`)")
+		:format(player:getGuid(), db.escapeString(id), s.estado, db.escapeString(table.concat(p, ",")), s.fecha))
+end
+
+local function cargar(player)
+	local e = {}
+	local q = db.storeQuery(("SELECT `mision`, `estado`, `progreso`, `fecha` FROM `otmmo_misiones` WHERE `player_id` = %d"):format(player:getGuid()))
+	if q then
+		repeat
+			local s = { estado = Result.getNumber(q, "estado"), prog = {}, fecha = Result.getNumber(q, "fecha") }
+			for i, n in Result.getString(q, "progreso"):gmatch("(%d+):(%d+)") do
+				s.prog[tonumber(i)] = tonumber(n)
+			end
+			e[Result.getString(q, "mision")] = s
+		until not Result.next(q)
+		Result.free(q)
+	end
+	estado[player:getGuid()] = e
+end
+
+local function hecha(player, id)
+	local s = de(player, id)
+	return s ~= nil and (s.estado == 2 or s.fecha > 0)
+end
+
+local function enCurso(player, m)
+	local s = de(player, m.id)
+	return s ~= nil and s.estado == 1
+end
+
+local function disponible(player, m)
+	if player:getLevel() < m.nivel or (m.previa and not hecha(player, m.previa)) then
+		return false
+	end
+	local s = de(player, m.id)
+	if not s then
+		return true
+	end
+	return s.estado == 2 and m.repetible == "diaria" and os.date("%Y%m%d", s.fecha) ~= os.date("%Y%m%d")
+end
+
+local function actual(player, m, i)
+	local o = m.objetivos[i]
+	if o.tipo == "traer" then
+		return math.min(o.n, player:getItemCount(o.item))
+	end
+	local s = de(player, m.id)
+	return math.min(o.n or 1, s and s.prog[i] or 0)
+end
+
+local function completa(player, m)
+	for i, o in ipairs(m.objetivos) do
+		if actual(player, m, i) < (o.n or 1) then
+			return false
+		end
+	end
+	return true
+end
+
+-- Nombre visible de quien da o recibe: un NPC o un tablón.
+local function quien(clave)
+	local t = clave:match("^tablon:(.+)$")
+	return t and Misiones.TABLONES[t] and Misiones.TABLONES[t].nombre or clave
+end
+
+-- «a Brann» / «en el tablón de la Aldea»: para «Entrega …» y «Vuelve …».
+local function aQuien(clave)
+	return clave:find("^tablon:") and ("en el " .. quien(clave):lower()) or ("a " .. quien(clave))
+end
+
+local function objetivosDe(player, m)
+	local t = lista()
+	for i, o in ipairs(m.objetivos) do
+		t[#t + 1] = { texto = o.texto, actual = enCurso(player, m) and actual(player, m, i) or 0, total = o.n or 1 }
+	end
+	return t
+end
+
+local function claseDe(player)
+	return player:getVocation():getBaseId()
+end
+
+local function recompensaDe(player, m)
+	local r = m.recompensa or {}
+	local objetos = lista()
+	for _, o in ipairs(r.objetos or {}) do
+		objetos[#objetos + 1] = { id = o[1], n = o[2], nombre = o[3] or ItemType(o[1]):getName() }
+	end
+	local pc = r.porClase and r.porClase[claseDe(player)]
+	if pc then
+		objetos[#objetos + 1] = { id = pc[1], n = 1, nombre = pc[2], calidad = r.calidad or 0 }
+	end
+	return { exp = r.exp or 0, oro = r.oro or 0, objetos = objetos }
+end
+
+function Misiones.enviarEstado(player)
+	local activas, marcas = lista(), {}
+	for _, m in ipairs(Misiones.LISTA) do
+		if enCurso(player, m) then
+			local lista_ = completa(player, m)
+			activas[#activas + 1] = { id = m.id, nombre = m.nombre, zona = m.zona, cadena = m.cadena or "",
+				objetivos = objetivosDe(player, m), completa = lista_, recibe = aQuien(m.recibe),
+				texto = lista_ and ("Entrega la misi\195\179n " .. aQuien(m.recibe) .. ".") or m.progreso }
+			if lista_ then
+				marcas[m.recibe] = "?"
+			end
+		elseif disponible(player, m) and marcas[m.da] ~= "?" then
+			marcas[m.da] = "!"
+		end
+	end
+	enviar(player, "E", { activas = activas, marcas = marcas })
+end
+
+local function ventana(player, m, modo)
+	local texto = modo == "ofrecer" and m.intro or modo == "entregar" and m.final or m.progreso
+	enviar(player, "V", { id = m.id, modo = modo, nombre = m.nombre, zona = m.zona, cadena = m.cadena or "",
+		npc = quien(modo == "ofrecer" and m.da or m.recibe), texto = texto, objetivos = objetivosDe(player, m),
+		recompensa = recompensaDe(player, m), repetible = m.repetible or "" })
+end
+
+-- ¿Está el jugador junto a quien da/recibe? (NPC por nombre a CERCA_NPC casillas, o el tablón)
+local function junto(player, clave)
+	local t = clave:match("^tablon:(.+)$")
+	local pos = player:getPosition()
+	if t then
+		local tb = Misiones.TABLONES[t]
+		return tb and tb.pos.z == pos.z and tb.pos:getDistance(pos) <= 3
+	end
+	for _, c in ipairs(Game.getSpectators(pos, false, false, CERCA_NPC, CERCA_NPC, CERCA_NPC, CERCA_NPC)) do
+		-- getSpectators busca por sectores y puede devolver algo más lejos: se mide la distancia de verdad
+		if c:isNpc() and c:getName() == clave and c:getPosition():getDistance(pos) <= CERCA_NPC then
+			return true
+		end
+	end
+	return false
+end
+
+-- Al saludar a un NPC (o usar un tablón): cuenta «hablar con», y abre entregar > ofrecer > progreso.
+function Misiones.alSaludar(player, clave)
+	if not estado[player:getGuid()] then
+		return
+	end
+	local cambio = false
+	for _, m in ipairs(Misiones.LISTA) do
+		if enCurso(player, m) then
+			local s = de(player, m.id)
+			for i, o in ipairs(m.objetivos) do
+				if o.tipo == "hablar" and o.npc == clave and (s.prog[i] or 0) < 1 then
+					s.prog[i] = 1
+					cambio = true
+					guardar(player, m.id)
+					player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp(m.nombre .. ": " .. o.texto .. " (hecho)."))
+				end
+			end
+		end
+	end
+	if cambio then
+		Misiones.enviarEstado(player)
+	end
+	local ofrecer, progreso
+	for _, m in ipairs(Misiones.LISTA) do
+		if m.recibe == clave and enCurso(player, m) then
+			if completa(player, m) then
+				return ventana(player, m, "entregar")
+			end
+			progreso = progreso or m
+		end
+		if m.da == clave and not ofrecer and disponible(player, m) then
+			ofrecer = m
+		end
+	end
+	if ofrecer then
+		return ventana(player, ofrecer, "ofrecer")
+	end
+	if progreso then
+		return ventana(player, progreso, "progreso")
+	end
+	if clave:find("^tablon:") then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp("No hay encargos nuevos para ti. Vuelve mañana."))
+	end
+end
+
+-- Acciones del cliente -------------------------------------------------------------------------------------------------
+local function aceptar(player, m)
+	if not disponible(player, m) then
+		return aviso(player, "Esa misi\195\179n no est\195\161 disponible.")
+	end
+	if not junto(player, m.da) then
+		return aviso(player, "Ac\195\169rcate a " .. quien(m.da) .. ".")
+	end
+	local s = de(player, m.id)
+	estado[player:getGuid()][m.id] = { estado = 1, prog = {}, fecha = s and s.fecha or 0 }
+	guardar(player, m.id)
+	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp("Misión aceptada: " .. m.nombre .. "."))
+	Misiones.enviarEstado(player)
+end
+
+local function darObjeto(player, id, n)
+	local item = Game.createItem(id, n)
+	if not item then
+		return
+	end
+	if player:addItemEx(item, false) ~= RETURNVALUE_NOERROR then
+		local buzon = player:getInbox() -- el buzón solo acepta con FLAG_NOLIMIT (inbox.cpp)
+		if buzon then
+			buzon:addItemEx(item, INDEX_WHEREEVER, FLAG_NOLIMIT)
+		end
+	end
+end
+
+local function completar(player, m)
+	if not enCurso(player, m) or not completa(player, m) then
+		return aviso(player, "A\195\186n no has terminado esa misi\195\179n.")
+	end
+	if not junto(player, m.recibe) then
+		return aviso(player, "Ac\195\169rcate a " .. quien(m.recibe) .. ".")
+	end
+	for _, o in ipairs(m.objetivos) do
+		if o.tipo == "traer" and not player:removeItem(o.item, o.n) then
+			return aviso(player, "Te faltan objetos para entregar.")
+		end
+	end
+	local r = m.recompensa or {}
+	estado[player:getGuid()][m.id] = { estado = 2, prog = {}, fecha = os.time() }
+	guardar(player, m.id)
+	if (r.oro or 0) > 0 then
+		player:addMoney(r.oro)
+	end
+	for _, o in ipairs(r.objetos or {}) do
+		darObjeto(player, o[1], o[2])
+	end
+	local pc = r.porClase and r.porClase[claseDe(player)]
+	if pc and Equipo and Equipo.dar then
+		-- Equipo.dar ya convierte nombre y descripción a cp1252 (Cine.limpio): aquí van en UTF-8
+		Equipo.dar(player, pc[1], r.calidad or 0, pc[2], "Recompensa de la misión " .. m.nombre .. ".")
+	end
+	if (r.exp or 0) > 0 then
+		player:addExperience(r.exp, true)
+	end
+	player:getPosition():sendMagicEffect(CONST_ME_FIREWORK_YELLOW)
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp(("Misión completada: %s. +%d de experiencia%s.")
+		:format(m.nombre, r.exp or 0, (r.oro or 0) > 0 and (", +" .. r.oro .. " de oro") or "")))
+	Misiones.enviarEstado(player)
+	-- en una cadena, quien recibe suele dar la siguiente: se ofrece en el acto
+	for _, sig in ipairs(Misiones.LISTA) do
+		if sig.da == m.recibe and disponible(player, sig) then
+			return ventana(player, sig, "ofrecer")
+		end
+	end
+end
+
+local function abandonar(player, m)
+	local s = de(player, m.id)
+	if not s or s.estado ~= 1 then
+		return
+	end
+	-- un repetible ya entregado antes vuelve a «entregado» (conserva la fecha); si no, se borra
+	estado[player:getGuid()][m.id] = s.fecha > 0 and { estado = 2, prog = {}, fecha = s.fecha } or nil
+	guardar(player, m.id)
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp("Misión abandonada: " .. m.nombre .. "."))
+	Misiones.enviarEstado(player)
+end
+
+-- Progreso: muertes y lugares ------------------------------------------------------------------------------------------
+local function sumar(player, m, i, n)
+	local s = de(player, m.id)
+	local o = m.objetivos[i]
+	local antes = s.prog[i] or 0
+	if antes >= (o.n or 1) then
+		return
+	end
+	s.prog[i] = math.min(o.n or 1, antes + n)
+	guardar(player, m.id)
+	if o.tipo == "matar" then
+		player:sendTextMessage(MESSAGE_STATUS, cp(("%s: %d/%d"):format(o.texto, s.prog[i], o.n)))
+	else
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp(m.nombre .. ": " .. o.texto .. " (hecho)."))
+	end
+	if completa(player, m) then
+		local destino = m.recibe:find("^tablon:") and ("al " .. quien(m.recibe):lower()) or ("con " .. quien(m.recibe))
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp(("%s: listo. Vuelve %s."):format(m.nombre, destino)))
+	end
+	Misiones.enviarEstado(player)
+end
+
+local matar = EventCallback("MisionesAlMatar")
+function matar.playerOnKill(player, monster)
+	if not player or not monster or not monster:isMonster() or monster:getMaster() or not estado[player:getGuid()] then
+		return
+	end
+	local nombre = monster:getName()
+	for _, m in ipairs(Misiones.LISTA) do
+		if enCurso(player, m) then
+			for i, o in ipairs(m.objetivos) do
+				if o.tipo == "matar" and o.monstruo == nombre then
+					sumar(player, m, i, 1)
+				end
+			end
+		end
+	end
+end
+matar:register()
+
+local function dentro(pos, a)
+	return pos.z == a[5] and pos.x >= a[1] and pos.x <= a[3] and pos.y >= a[2] and pos.y <= a[4]
+end
+
+-- ponytail: repaso de lugares cada 2 s; si hay muchos jugadores, pasar a un MoveEvent por zona.
+local lugares = GlobalEvent("MisionesLugares")
+function lugares.onThink(interval)
+	for _, player in ipairs(Game.getPlayers()) do
+		if estado[player:getGuid()] then
+			local pos = player:getPosition()
+			for _, m in ipairs(Misiones.LISTA) do
+				if enCurso(player, m) then
+					for i, o in ipairs(m.objetivos) do
+						if o.tipo == "llegar" and actual(player, m, i) < 1 and dentro(pos, o.area) then
+							sumar(player, m, i, 1)
+						end
+					end
+				end
+			end
+		end
+	end
+	return true
+end
+lugares:interval(2000)
+lugares:register()
+
+-- Eventos ---------------------------------------------------------------------------------------------------------------
+local opcode = CreatureEvent("MisionesOpcode")
+function opcode.onExtendedOpcode(player, op, buffer)
+	if op ~= OPCODE or not estado[player:getGuid()] then
+		return
+	end
+	local tipo, id = buffer:sub(1, 1), buffer:sub(3)
+	local m = POR_ID[id]
+	if tipo == "P" then
+		Misiones.enviarEstado(player)
+	elseif m and tipo == "A" then
+		aceptar(player, m)
+	elseif m and tipo == "C" then
+		completar(player, m)
+	elseif m and tipo == "X" then
+		abandonar(player, m)
+	end
+end
+opcode:register()
+
+local entrar = CreatureEvent("MisionesLogin")
+function entrar.onLogin(player)
+	cargar(player)
+	player:registerEvent("MisionesOpcode")
+	addEvent(function(pid)
+		local p = Player(pid)
+		if p then
+			Misiones.enviarEstado(p)
+		end
+	end, 1500, player:getId())
+	return true
+end
+entrar:register()
+
+local salir = CreatureEvent("MisionesLogout")
+function salir.onLogout(player)
+	estado[player:getGuid()] = nil
+	return true
+end
+salir:register()
+
+-- Tablones: un objeto del mundo que da y recibe encargos.
+local tablon = Action()
+function tablon.onUse(player, item)
+	for clave, t in pairs(Misiones.TABLONES) do
+		if item:getActionId() == t.aid then
+			Misiones.alSaludar(player, "tablon:" .. clave)
+			return true
+		end
+	end
+	return false
+end
+for _, t in pairs(Misiones.TABLONES) do
+	tablon:aid(t.aid)
+end
+tablon:register()
+
+local arranque = GlobalEvent("MisionesArranque")
+function arranque.onStartup()
+	db.query([[CREATE TABLE IF NOT EXISTS `otmmo_misiones` (
+		`player_id` INT NOT NULL, `mision` VARCHAR(32) NOT NULL,
+		`estado` TINYINT NOT NULL DEFAULT 1, `progreso` VARCHAR(255) NOT NULL DEFAULT '', `fecha` INT NOT NULL DEFAULT 0,
+		PRIMARY KEY (`player_id`, `mision`))]])
+	for _, m in ipairs(Misiones.LISTA) do
+		POR_ID[m.id] = m
+	end
+	for _, t in pairs(Misiones.TABLONES) do
+		local tile = Tile(t.pos)
+		local it = tile and (tile:getItemById(t.item) or Game.createItem(t.item, 1, t.pos))
+		if it then
+			it:setActionId(t.aid)
+			it:setAttribute(ITEM_ATTRIBUTE_NAME, cp(t.nombre:lower()))
+			it:setAttribute(ITEM_ATTRIBUTE_ARTICLE, "el")
+			it:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, cp("Encargos para quien quiera ganarse unas monedas. Úsalo para leerlos."))
+		end
+	end
+	return true
+end
+arranque:register()
