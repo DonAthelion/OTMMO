@@ -17,7 +17,8 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 ORIGEN = RAIZ / "tools/talentos"
 DESTINO = RAIZ / "server/scripts/talentos/datos.lua"
-CLASES = ["guardian", "cazador", "druida", "hechicero"]
+CLASES = ["guardian", "cazador", "druida", "hechicero", "brujo"]
+SPELL_ID_CLASE = {"brujo": 213}  # 211 Crear Flechas y 212 Montar ya estaban: el Brujo empieza en 213
 SPELL_ID = 201  # ids de hechizo de las firmas: 201.. (libres en Canary; el cliente los usa para la recarga)
 
 
@@ -47,6 +48,7 @@ def main():
               "Talentos = Talentos or {}", "Talentos.RAMAS, Talentos.JSON, Talentos.FIRMAS = {}, {}, {}", ""]
     sid = SPELL_ID
     for clase in CLASES:
+        sid = SPELL_ID_CLASE.get(clase, sid)
         archivo = ORIGEN / f"{clase}.json"
         r = subprocess.run([sys.executable, "-I", str(ORIGEN / "validar.py"), str(archivo)], capture_output=True, text=True)
         if r.returncode != 0 or "OK" not in r.stdout:
@@ -70,7 +72,7 @@ def main():
         lineas.append(f"Talentos.JSON.{clase} = {lua_str(json.dumps(limpia(d['especializaciones']), ensure_ascii=False, separators=(',', ':')))}")
         lineas.append("")
     DESTINO.write_text("\n".join(lineas) + "\n", encoding="ascii")
-    print(f"{DESTINO}: {sid - SPELL_ID} ramas (hechizos de firma {SPELL_ID}-{sid - 1})")
+    print(f"{DESTINO}: ramas generadas (último hechizo de firma {sid - 1})")
 
 
 if __name__ == "__main__":

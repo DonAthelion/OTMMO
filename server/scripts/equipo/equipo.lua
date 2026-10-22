@@ -9,7 +9,7 @@
 Equipo = {}
 EquipoFuentes = EquipoFuentes or {} -- { { "dónde se consigue", { ids } } }: lo llenan el kit, las tiendas, el crafteo y los dungeons
 
-local CLASES = { [1] = "Hechicero", [2] = "Druida", [3] = "Cazador", [4] = "Guardián" }
+local CLASES = { [1] = "Hechicero", [2] = "Druida", [3] = "Cazador", [4] = "Guardián", [11] = "Brujo" }
 local TIPOS = { tela = "Tela", cuero = "Cuero", placas = "Placas", arma = "Arma", escudo = "Escudo", libro = "Libro", accesorio = "Accesorio" }
 -- Bonus que da una condición, una por bonus: cambiar un anillo no toca la vida que da la armadura.
 local STATS = {
@@ -54,7 +54,7 @@ end
 
 local function listaClases(f)
 	local t = {}
-	for id = 1, 4 do
+	for _, id in ipairs({ 1, 2, 3, 4, 11 }) do
 		if f.clases[id] then
 			t[#t + 1] = CLASES[id]
 		end

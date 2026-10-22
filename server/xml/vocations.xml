@@ -150,4 +150,17 @@
 		<gem quality="1" name="spiritualist gem" />
 		<gem quality="2" name="greater spiritualist gem" />
 	</vocation>
+	<!-- OT-MMO: el Brujo (22-oct), mismas cifras que el Hechicero; server/scripts/clases/brujo.lua -->
+	<vocation id="11" clientid="6" baseid="11" name="Brujo" description="un brujo" magicshield="1" gaincap="10" gainhp="5" gainmana="30" gainhpticks="12000" gainhpamount="1" gainmanaticks="3000" gainmanaamount="2" manamultiplier="1.1" attackspeed="2000" basespeed="110" soulmax="100" gainsoulticks="120000" fromvoc="11" avatarlooktype="1595">
+		<formula meleeDamage="1.0" distDamage="1.0" defense="1.0" armor="1.0" />
+		<mitigation multiplier="1.26" primaryShield="2.0" secondaryShield="1.2" />
+		<pvp damageReceivedMultiplier="1.0" damageDealtMultiplier ="1.0"/>
+		<skill id="0" multiplier="1.5" />
+		<skill id="1" multiplier="2.0" />
+		<skill id="2" multiplier="2.0" />
+		<skill id="3" multiplier="2.0" />
+		<skill id="4" multiplier="2.0" />
+		<skill id="5" multiplier="1.5" />
+		<skill id="6" multiplier="1.1" />
+	</vocation>
 </vocations>

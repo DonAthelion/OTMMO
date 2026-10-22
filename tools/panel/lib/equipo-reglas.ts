@@ -7,17 +7,18 @@ export const CLASES = [
   { id: 2, nombre: "Druida" },
   { id: 3, nombre: "Cazador" },
   { id: 4, nombre: "Guardián" },
+  { id: 11, nombre: "Brujo" },
 ] as const;
 const NOMBRE_CLASE: Record<number, string> = Object.fromEntries(CLASES.map((c) => [c.id, c.nombre]));
 
 /** clases = las que se proponen al elegir el tipo (decisión del 21-oct, como en WoW); null = no se propone nada. */
 export const TIPOS = [
-  { id: "tela", nombre: "Tela", clases: [1, 2] },
+  { id: "tela", nombre: "Tela", clases: [1, 2, 11] },
   { id: "cuero", nombre: "Cuero", clases: [3] },
   { id: "placas", nombre: "Placas", clases: [4] },
   { id: "arma", nombre: "Arma", clases: null },
   { id: "escudo", nombre: "Escudo", clases: [4] },
-  { id: "libro", nombre: "Libro", clases: [1, 2] },
+  { id: "libro", nombre: "Libro", clases: [1, 2, 11] },
   { id: "accesorio", nombre: "Accesorio", clases: [] },
 ] as const satisfies readonly { id: string; nombre: string; clases: readonly number[] | null }[];
 export type Tipo = "" | (typeof TIPOS)[number]["id"];
@@ -145,7 +146,7 @@ export function validarPieza(e: unknown): { valores: ValoresPieza | null; errore
   if (!Array.isArray(o.clases)) errores.clases = "Lista de clases no válida.";
   else {
     const ids = o.clases.map(entero);
-    if (ids.some((id) => id === null || !NOMBRE_CLASE[id])) errores.clases = "Solo valen Hechicero (1), Druida (2), Cazador (3) y Guardián (4).";
+    if (ids.some((id) => id === null || !NOMBRE_CLASE[id])) errores.clases = "Solo valen Hechicero (1), Druida (2), Cazador (3), Guardián (4) y Brujo (11).";
     else clases = [...new Set(ids as number[])].sort((a, b) => a - b);
   }
 

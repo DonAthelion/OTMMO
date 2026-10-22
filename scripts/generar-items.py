@@ -58,7 +58,7 @@ PESOS = {"5880": 50, "5901": 100, "3115": 100, "3577": 100, "5909": 50}  # miner
 
 # Vocaciones de Tibia -> id de clase de OT-MMO (server/xml/vocations.xml). El Monje no existe en el juego.
 CLASE = {"sorcerer": 1, "druid": 2, "paladin": 3, "knight": 4}
-TIPO_CLASES = {"tela": "1,2", "cuero": "3", "placas": "4", "libro": "1,2", "escudo": "4", "accesorio": ""}
+TIPO_CLASES = {"tela": "1,2,11", "cuero": "3", "placas": "4", "libro": "1,2,11", "escudo": "4", "accesorio": ""}  # 11 = Brujo (tela, como los magos)
 RANURA = {"head": "cabeza", "armor": "cuerpo", "body": "cuerpo", "legs": "piernas", "feet": "pies", "necklace": "collar",
           "ring": "anillo", "hand": "mano", "shield": "mano", "right-hand": "mano", "two-handed": "mano",
           "dualwielding": "mano", "ammo": "municion"}
@@ -98,7 +98,7 @@ def clasificar(nombre, ranura, arma, clases_tibia):
     if "quiver" in n:
         return "arma", "3"
     if arma == "wand":
-        return "arma", "2" if "rod" in n else "1"
+        return "arma", "2" if "rod" in n else "1,11"  # varitas: Hechicero y Brujo
     if arma in ("distance", "ammunition", "ammo", "missile"):
         return "arma", "3"
     if arma in ("sword", "axe", "club"):
@@ -106,11 +106,11 @@ def clasificar(nombre, ranura, arma, clases_tibia):
     if arma == "shield":
         return "escudo", "4"
     if arma == "spellbook":
-        return "libro", "1,2"
+        return "libro", "1,2,11"
     if ranura in ("collar", "anillo"):
         return "accesorio", ""
     if clases_tibia and set(clases_tibia) <= {1, 2}:
-        return "tela", "1,2"
+        return "tela", "1,2,11"
     if clases_tibia == [3]:
         return "cuero", "3"
     if clases_tibia == [4]:

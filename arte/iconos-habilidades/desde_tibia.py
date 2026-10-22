@@ -39,14 +39,29 @@ PROPIOS = [
     ("Montar", AQUI.parent / "icono-montar" / "montar-{tam}.png"),  # clientId 23
 ]
 
+# Detrás de los propios (para no mover los clientId de arriba): el Brujo (22-oct), clientId 24-32.
+BRUJO = [
+    ("Saeta de Ceniza", "Death Strike", 36),        # 24
+    ("Marca de Ceniza", "maldición", 29),           # 25
+    ("Beber Aliento", "Life Drain", 56),            # 26
+    ("Tributo Gris", "sangre por maná", 54),        # 27
+    ("Llamar al Tizón", "invocar fuego", 26),       # 28
+    ("Visión del Pozo", "miedo", 147),              # 29
+    ("Peste Gris", "firma de Marchitez", 46),       # 30
+    ("Llamar al Carcelero", "firma de Vínculo", 149),  # 31
+    ("Erupción del Pozo", "firma de Brasa", 50),    # 32
+]
+
 if __name__ == "__main__":
     for tam in (32, 20):
         hoja = Image.open(SP / f"spell-icons-{tam}x{tam}.png").convert("RGBA")
-        tira = Image.new("RGBA", (tam * (len(ELEGIDOS) + len(PROPIOS)), tam))
+        tira = Image.new("RGBA", (tam * (len(ELEGIDOS) + len(PROPIOS) + len(BRUJO)), tam))
         for i, (_, _, c) in enumerate(ELEGIDOS):
             tira.paste(hoja.crop((c * tam, 0, c * tam + tam, tam)), (i * tam, 0))
         for j, (_, ruta) in enumerate(PROPIOS):
             tira.paste(Image.open(str(ruta).format(tam=tam)).convert("RGBA"), ((len(ELEGIDOS) + j) * tam, 0))
+        for k, (_, _, c) in enumerate(BRUJO):
+            tira.paste(hoja.crop((c * tam, 0, c * tam + tam, tam)), ((len(ELEGIDOS) + len(PROPIOS) + k) * tam, 0))
         tira.save(SP / f"otmmo-{tam}x{tam}.png")
     t = Image.open(SP / "otmmo-32x32.png")
     t.resize((t.width * 4, 128), Image.NEAREST).save(AQUI / "preview-tibia.png")

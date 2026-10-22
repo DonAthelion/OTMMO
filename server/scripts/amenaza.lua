@@ -145,7 +145,8 @@ function alRecibirDanio.onHealthChange(creature, attacker, primaryDamage, primar
 	-- Invocación de un jugador (el lobo del Cazador): su daño crece con el nivel del amo y la amenaza es del amo.
 	local amo = attacker and attacker:isMonster() and attacker:getMaster()
 	if amo and amo:isPlayer() and primaryType ~= COMBAT_HEALING then
-		local f = Cazador and Cazador.factorLobo(amo) or 1
+		local f = Brujo and Brujo.factorDemonio and Brujo.factorDemonio(attacker, amo) -- demonios del Brujo
+		f = f or (Cazador and Cazador.factorLobo(amo)) or 1
 		primaryDamage, secondaryDamage = math.floor(primaryDamage * f), math.floor(secondaryDamage * f)
 		attacker = amo
 	elseif creature:isMonster() and attacker and attacker:isPlayer() and primaryType ~= COMBAT_HEALING and Talentos then

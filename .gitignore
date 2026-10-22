@@ -5,3 +5,6 @@ client/assets/
 deploy/.env
 __pycache__/
 arte/*/piezas/
+arte/criaturas/lobo/*.png
+arte/criaturas/oso/*.png
+arte/criaturas-descartadas/*/*.png

@@ -17,7 +17,19 @@ end
 -- Modos de la mascota, como en WoW (pedido del 22-oct): 0 defensivo (por defecto: ataca lo que atacas y a quien te ataque
 -- a ti o al lobo), 1 pasivo (no ataca y te sigue; lo hace el motor con monster:setSummonPassive), 2 agresivo (ataca a
 -- cualquier enemigo cercano). El cliente (modules/game_mascota) lo cambia por el opcode 114 «M|n» y recibe «E|modo|lobo».
-Mascota = { OPCODE = 114, ST = 47220 }
+-- Vale para cualquier mascota cuyo nombre esté en Mascota.NOMBRES (el lobo aquí; los demonios en clases/brujo.lua).
+Mascota = Mascota or {}
+Mascota.OPCODE, Mascota.ST = 114, 47220
+Mascota.NOMBRES = Mascota.NOMBRES or {}
+Mascota.NOMBRES[LOBO] = true
+
+local function mascotaDe(player)
+	for _, s in ipairs(player:getSummons()) do
+		if Mascota.NOMBRES[s:getName()] then
+			return s
+		end
+	end
+end
 local MODOS = { [0] = "Defensivo", [1] = "Pasivo", [2] = "Agresivo" }
 
 local function modoDe(player)
@@ -26,11 +38,11 @@ local function modoDe(player)
 end
 
 local function avisarMascota(player)
-	player:sendExtendedOpcode(Mascota.OPCODE, ("E|%d|%d"):format(modoDe(player), loboDe(player) and 1 or 0))
+	player:sendExtendedOpcode(Mascota.OPCODE, ("E|%d|%d"):format(modoDe(player), mascotaDe(player) and 1 or 0))
 end
 
 function Mascota.aplicar(player, lobo)
-	lobo = lobo or loboDe(player)
+	lobo = lobo or mascotaDe(player)
 	if lobo and lobo.setSummonPassive then -- el binario viejo no lo tiene: entonces el pasivo no hace nada
 		lobo:setSummonPassive(modoDe(player) == 1)
 	end
@@ -287,7 +299,7 @@ do
 	local repaso = GlobalEvent("MascotaRepaso")
 	function repaso.onThink(interval)
 		for _, p in ipairs(Game.getPlayers()) do
-			local lobo = loboDe(p)
+			local lobo = mascotaDe(p)
 			if (conLobo[p:getId()] or false) ~= (lobo ~= nil) then
 				conLobo[p:getId()] = lobo ~= nil or nil
 				avisarMascota(p)

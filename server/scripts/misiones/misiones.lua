@@ -185,8 +185,10 @@ local function objetivosDe(player, m)
 	return t
 end
 
+-- Recompensas por clase: el Brujo (11) viste tela y usa varita, así que recibe las del Hechicero (1).
 local function claseDe(player)
-	return player:getVocation():getBaseId()
+	local b = player:getVocation():getBaseId()
+	return b == 11 and 1 or b
 end
 
 -- Como WoW: rojo 5+ niveles por encima, naranja 3-4, amarillo ±2, verde hasta 5 por debajo, gris desde 6 por debajo

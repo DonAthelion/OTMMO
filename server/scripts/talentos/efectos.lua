@@ -9,6 +9,9 @@ local ATRIBUTOS = {
 	robustez = function(r) return { vida = 2 * r } end,
 	piel_curtida = function(r) return { vida = 3 * r } end,
 	corazon_brasa = function(r) return { vida = ({ 3, 6, 10 })[r] } end,
+	piel_ceniza = function(r) return { vida = ({ 3, 6, 10 })[r] } end, -- Brujo (las tres ramas)
+	piel_ceniza_v = function(r) return { vida = ({ 3, 6, 10 })[r] } end,
+	piel_ceniza_b = function(r) return { vida = ({ 3, 6, 10 })[r] } end,
 	manantial_interior = function(r) return { mana = 2 * r } end,
 	animo_sereno = function(r) return { mana = 2 * r } end,
 	reserva_profunda = function(r) return { mana = 4 * r } end,
@@ -83,10 +86,10 @@ end
 
 local function critico(player)
 	return Talentos.rango(player, "instinto_caza") + Talentos.rango(player, "ojo_del_depredador")
-		+ Talentos.rango(player, "mente_ignea"), Talentos.rango(player, "ojo_de_la_tormenta") * 2
+		+ Talentos.rango(player, "mente_ignea") + Talentos.rango(player, "ojo_del_pozo"), Talentos.rango(player, "ojo_de_la_tormenta") * 2
 end
 
-local MAGIA = { [COMBAT_FIREDAMAGE] = true, [COMBAT_ICEDAMAGE] = true, [COMBAT_ENERGYDAMAGE] = true, [COMBAT_EARTHDAMAGE] = true }
+local MAGIA = { [COMBAT_FIREDAMAGE] = true, [COMBAT_ICEDAMAGE] = true, [COMBAT_ENERGYDAMAGE] = true, [COMBAT_EARTHDAMAGE] = true, [COMBAT_DEATHDAMAGE] = true }
 
 -- Golpe de un jugador a un monstruo (lo llama amenaza.lua antes de sumar la amenaza). Devuelve los daños nuevos.
 function Talentos.alGolpear(player, target, primary, ptipo, secondary, stipo, origin)

@@ -11,8 +11,8 @@ Talentos = Talentos or {}
 
 local OPCODE = 109
 Talentos.NIVEL_ESPEC = 10
-local CLASE = { [1] = "hechicero", [2] = "druida", [3] = "cazador", [4] = "guardian" }
-local NOMBRE_CLASE = { hechicero = "Hechicero", druida = "Druida", cazador = "Cazador", guardian = "Guardi\225n" }
+local CLASE = { [1] = "hechicero", [2] = "druida", [3] = "cazador", [4] = "guardian", [11] = "brujo" }
+local NOMBRE_CLASE = { hechicero = "Hechicero", druida = "Druida", cazador = "Cazador", guardian = "Guardi\225n", brujo = "Brujo" }
 -- ponytail: precio fijo por escalones; si la economía lo pide, moverlo al panel.
 local REINICIO = { base = 50, paso = 50, tope = 500, baja = 7 * 24 * 3600 } -- 50, 100, 150... 500; un escalón menos por semana
 
@@ -195,6 +195,7 @@ local function elegir(player, id)
 	e.espec, e.rangos = r.id, {}
 	player:learnSpell(r.firma.nombre)
 	guardar(player)
+	if Logros then Logros.evento(player, "rama") end
 	refrescar(player)
 	player:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, ("Eliges el camino de %s. Aprendes %s; ya est\225 en tu lista de hechizos.")
@@ -252,6 +253,7 @@ local function aplicarPlan(player, plan)
 	end
 	e.rangos = nuevo
 	guardar(player)
+	if Logros and gastados(e) >= Talentos.puntos(player) then Logros.evento(player, "talentos") end
 	refrescar(player)
 	if Talentos.alCambiar then
 		Talentos.alCambiar(player)

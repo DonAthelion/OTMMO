@@ -7,6 +7,7 @@ local CLASES = {
 	druida = { vocacion = 2, nombre = "Druida", vida = 200, mana = 160, arma = 3066 }, -- snakebite rod
 	hechicero = { vocacion = 1, nombre = "Hechicero", vida = 180, mana = 180, arma = 3074 }, -- wand of vortex
 	cazador = { vocacion = 3, nombre = "Cazador", vida = 220, mana = 110, arma = 3350, municion = 3447 }, -- bow + 100 flechas
+	brujo = { vocacion = 11, nombre = "Brujo", vida = 180, mana = 180, arma = 3074 }, -- wand of vortex (como el Hechicero)
 }
 
 local elegirClase = TalkAction("!clase")
@@ -27,7 +28,7 @@ function elegirClase.onSay(player, words, param)
 
 	local clase = CLASES[param:lower():gsub("%s+", "")]
 	if not clase then
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Elige tu clase: !clase guardian, !clase druida, !clase hechicero o !clase cazador.")
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Elige tu clase: !clase guardian, !clase druida, !clase hechicero, !clase cazador o !clase brujo.")
 		return true
 	end
 

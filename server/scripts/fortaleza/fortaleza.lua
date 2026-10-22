@@ -373,6 +373,7 @@ local BOTIN = {
 	[1] = { { 3075, "varita de aliento de dragón" }, { 7991, "túnica de mago" }, { 7992, "sombrero de mago" }, { 3401, "calzas élficas" } },
 	[3] = { { 7438, "arco élfico" }, { 3571, "capa de explorador" }, { 3575, "capucha de guardabosques" }, { 8095, "pantalones de explorador" } },
 }
+BOTIN[11] = BOTIN[1] -- Brujo: viste tela y usa varita, como el Hechicero
 EquipoFuentes = EquipoFuentes or {}
 for _, lista in pairs(BOTIN) do
 	for _, pieza in ipairs(lista) do
