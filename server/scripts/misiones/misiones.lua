@@ -384,12 +384,7 @@ local function sumar(player, m, i, n)
 	Misiones.enviarEstado(player)
 end
 
-local matar = EventCallback("MisionesAlMatar")
-function matar.playerOnKill(player, monster)
-	if not player or not monster or not monster:isMonster() or monster:getMaster() or not estado[player:getGuid()] then
-		return
-	end
-	local nombre = monster:getName()
+local function acreditar(player, nombre)
 	for _, m in ipairs(Misiones.LISTA) do
 		if enCurso(player, m) then
 			for i, o in ipairs(m.objetivos) do
@@ -397,6 +392,41 @@ function matar.playerOnKill(player, monster)
 					sumar(player, m, i, 1)
 				end
 			end
+		end
+	end
+end
+
+-- Canary llama a playerOnKill por cada jugador que hizo daño (y por todo el grupo si comparte experiencia). Aquí la
+-- muerte cuenta además para los del grupo a 30 casillas en el mismo piso (el sanador que no pega), una vez por jugador.
+local GRUPO_DIST = 30
+local contados = {} -- [monsterId] = { [guid] = true }
+local matar = EventCallback("MisionesAlMatar")
+function matar.playerOnKill(player, monster)
+	if not player or not monster or not monster:isMonster() or monster:getMaster() then
+		return
+	end
+	local mid = monster:getId()
+	local hechos = contados[mid]
+	if not hechos then
+		hechos = {}
+		contados[mid] = hechos
+		addEvent(function() contados[mid] = nil end, 1000)
+	end
+	local candidatos = { player }
+	local party = player:getParty()
+	if party then
+		candidatos[#candidatos + 1] = party:getLeader()
+		for _, p in ipairs(party:getMembers()) do
+			candidatos[#candidatos + 1] = p
+		end
+	end
+	local pos, nombre = monster:getPosition(), monster:getName()
+	for _, p in ipairs(candidatos) do
+		local g = p and p:getGuid()
+		local pp = p and p:getPosition()
+		if g and not hechos[g] and estado[g] and pp.z == pos.z and pp:getDistance(pos) <= GRUPO_DIST then
+			hechos[g] = true
+			acreditar(p, nombre)
 		end
 	end
 end

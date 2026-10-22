@@ -77,6 +77,66 @@ Misiones.LISTA = {
 		final = "Buen trabajo. Toma, algo mejor para ti que esos trapos. Si vas a seguir hacia el bosque, ten cuidado: los lobos cazan en pareja y, al fondo, la Fortaleza del Tuerto no es sitio para ir solo. En el tablón de la Aldea siempre hay encargos.",
 	},
 
+	-- Cadena «La sombra del Tuerto» (Bosque del Tuerto, niveles 4-10; la da Edda en la Torre del Linde) ----------
+	{
+		id = "bosque1", nombre = "La vigía del linde", zona = "Bosque del Tuerto", cadena = "La sombra del Tuerto",
+		da = "Aldo", recibe = "Edda", nivel = 4, previa = "faro4",
+		objetivos = {
+			{ tipo = "hablar", npc = "Edda", texto = "Preséntate a Edda, en la Torre del Linde" },
+		},
+		recompensa = { exp = 150, oro = 20 },
+		intro = "Si vas a meterte en el bosque, preséntate antes a Edda, la vigía de la Torre del Linde. Lleva años mirando entre esos árboles y sabe por dónde se mueve cada lobo y cada bandido. Dile que vas de mi parte.",
+		progreso = "La Torre del Linde está al final del camino, al oeste. Edda casi nunca baja de su puesto.",
+		final = "¿Te manda Aldo? Bien. Me sobran ojos y me faltan brazos. El bosque se volvió peligroso desde que el Tuerto se hizo fuerte en la vieja fortaleza.",
+	},
+	{
+		id = "bosque2", nombre = "Colmillos en el linde", zona = "Bosque del Tuerto", cadena = "La sombra del Tuerto",
+		da = "Edda", recibe = "Edda", nivel = 4, previa = "bosque1",
+		objetivos = {
+			{ tipo = "matar", monstruo = "Lobo", n = 10, texto = "Lobos del linde" },
+		},
+		recompensa = { exp = 350, oro = 35 },
+		intro = "Los lobos ya no huyen de las antorchas: alguien los alimenta para que guarden el camino. Mata diez antes de que se acostumbren a la carne de viajero.",
+		progreso = "Los lobos cazan en pareja entre los primeros árboles. Pelea con la espalda contra un tronco.",
+		final = "Diez menos. Fíjate en esto: algunos llevaban collar. Alguien los está criando.",
+	},
+	{
+		id = "bosque3", nombre = "Los furtivos", zona = "Bosque del Tuerto", cadena = "La sombra del Tuerto",
+		da = "Edda", recibe = "Edda", nivel = 5, previa = "bosque2",
+		objetivos = {
+			{ tipo = "matar", monstruo = "Cazador Furtivo", n = 5, texto = "Cazadores furtivos" },
+			{ tipo = "matar", monstruo = "Perro Rastreador", n = 3, texto = "Perros rastreadores" },
+		},
+		recompensa = { exp = 450, oro = 45, objetos = { { 7876, 3, "poción de vida pequeña" } } },
+		intro = "Los collares son de los cazadores furtivos del campamento del sur. Crían perros para el Tuerto y le venden pieles. Desármalos: cinco furtivos y tres de sus perros rastreadores.",
+		progreso = "El campamento de los furtivos está al sur del camino, entre los árboles. Los perros te olerán antes de que los veas.",
+		final = "Entre sus cosas había un mapa con una cueva marcada al noroeste. Contrabando. El Tuerto no solo roba: comercia.",
+	},
+	{
+		id = "bosque4", nombre = "La cueva de los contrabandistas", zona = "Bosque del Tuerto", cadena = "La sombra del Tuerto",
+		da = "Edda", recibe = "Edda", nivel = 7, previa = "bosque3",
+		objetivos = {
+			{ tipo = "llegar", area = { 1236, 1354, 1252, 1370, 8 }, texto = "Baja a la cueva, al noroeste bajo la colina" }, -- construccion.json bosque.rampa 1244,1362,8
+			{ tipo = "matar", monstruo = "Contrabandista", n = 6, texto = "Contrabandistas" },
+			{ tipo = "matar", monstruo = "Saqueador", n = 4, texto = "Saqueadores" },
+		},
+		recompensa = { exp = 600, oro = 60 },
+		intro = "La cueva del mapa está al noroeste, bajo la colina. Baja, mira lo que guardan y haz que lo piensen dos veces: seis contrabandistas y cuatro saqueadores.",
+		progreso = "La boca de la cueva está al noroeste, en la falda de la colina. Lleva pociones: ahí abajo no hay a quién pedir ayuda.",
+		final = "Armas, víveres y sellos de la fortaleza. Todo va para el Tuerto. Ya no es un bandido con suerte: está armando un ejército.",
+	},
+	{
+		id = "bosque5", nombre = "El Tuerto", zona = "Bosque del Tuerto", cadena = "La sombra del Tuerto",
+		da = "Edda", recibe = "Edda", nivel = 8, previa = "bosque4",
+		objetivos = {
+			{ tipo = "matar", monstruo = "Varg el Tuerto", n = 1, texto = "Varg el Tuerto, en su fortaleza" },
+		},
+		recompensa = { exp = 800, oro = 150, objetos = { { 7876, 5, "poción de vida pequeña" } } },
+		intro = "La fortaleza está al final del camino del oeste. No vayas solo: reúne un grupo, cruza el portal y acaba con Varg el Tuerto. Mientras él viva, el bosque será suyo.",
+		progreso = "El portal de la fortaleza está al final del camino del oeste. Busca grupo: el Tuerto no pelea limpio.",
+		final = "¿Varg el Tuerto, muerto? Esta noche nadie en la Aldea dormirá con la puerta atrancada. Toma, te lo ganaste. Y escucha: más allá del bosque, al norte, se abre el Paso. Allí el Tuerto era el menor de los problemas.",
+	},
+
 	-- Encargos repetibles (tablón de la Aldea) -------------------------------------------------------------------
 	{
 		id = "aldea_lobos", nombre = "Lobos en los trigales", zona = "Aldea del Molino",
@@ -88,5 +148,16 @@ Misiones.LISTA = {
 		intro = "SE PAGA. Los lobos bajan del bosque a los trigales y ya se llevaron dos ovejas. Ocho pieles de lobo menos y la Aldea duerme tranquila. Cobrar en este mismo tablón. (Un encargo por día.)",
 		progreso = "El encargo sigue clavado en el tablón: ocho lobos del bosque, al oeste de la Torre del Linde.",
 		final = "Alguien de la Aldea ha dejado una bolsa de monedas clavada junto al encargo. Vuelve mañana: siempre hay más.",
+	},
+	{
+		id = "aldea_bandidos", nombre = "Bandidos en el camino", zona = "Aldea del Molino",
+		da = "tablon:aldea", recibe = "tablon:aldea", nivel = 7, previa = "bosque3", repetible = "diaria",
+		objetivos = {
+			{ tipo = "matar", monstruo = "Bandido", n = 6, texto = "Bandidos del bosque" },
+		},
+		recompensa = { exp = 300, oro = 50 },
+		intro = "SE PAGA. Los bandidos del Tuerto asaltan a los carreteros del Molino. Seis bandidos menos y el camino vuelve a ser nuestro. Cobrar en este tablón. (Un encargo por día.)",
+		progreso = "El encargo sigue en el tablón: seis bandidos, más adentro del bosque.",
+		final = "Una bolsa de monedas te espera clavada junto al encargo, con una nota: «De los carreteros del Molino».",
 	},
 }

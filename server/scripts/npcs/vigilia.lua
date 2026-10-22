@@ -1,5 +1,5 @@
 -- NPC de Vigilia: la sacerdotisa y el maestro de clase del templo, el banquero, el tabernero y, en la Aldea del
--- Molino, el posadero y la buhonera. Posiciones en
+-- Molino, el posadero y la buhonera, y Edda en la Torre del Linde. Posiciones en
 -- maps/vigilia/construccion.json («npc»). Se habla con «hola» (o «hi») como con Maren.
 -- ponytail: textos y precios provisionales; revisar con el usuario.
 
@@ -239,6 +239,22 @@ local NPCS = {
 			{ itemName = "cuero", clientId = 5878, sell = 2 },
 			{ itemName = "carne", clientId = 3577, sell = 1 },
 		},
+	}),
+	-- Torre del Linde (rehacer_vigilia.mts, TORRE_LINDE 1313-1317 × 1386-1390): da la cadena del Bosque (misiones/)
+	crear({
+		nombre = "Edda", descripcion = "Edda, la vigía del linde", pos = Position(1319, 1389, 7),
+		outfit = { lookType = 137, lookHead = 78, lookBody = 59, lookLegs = 59, lookFeet = 95 },
+		voz = "Nada se mueve en ese bosque sin que yo lo vea.",
+		saludo = "Alto, |PLAYERNAME|. Más allá empieza el Bosque del Tuerto. ¿Quieres saber del {bosque} o del {tuerto}?",
+		adios = "Mantén los ojos abiertos.",
+		responder = function(npc, player, msg, h)
+			if msg:find("bosque") then
+				return decir(npc, player, h, "Lobos en la entrada, furtivos con sus perros al sur y una cueva de contrabandistas al noroeste, bajo la colina.")
+			elseif msg:find("tuerto") then
+				return decir(npc, player, h, "Varg el Tuerto. Se hizo fuerte en la vieja fortaleza, al final del camino del oeste. No vayas solo.")
+			end
+			return false
+		end,
 	}),
 }
 
