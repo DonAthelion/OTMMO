@@ -6,6 +6,10 @@
 -- Los NPC llaman a Misiones.alSaludar al saludarlos (npcs/vigilia.lua, npcs/maren.lua); el tablón, al usarlo.
 -- Muertes: EventCallback playerOnKill (Canary ya incluye a los del grupo con experiencia compartida).
 -- Lugares («llegar»): un repaso cada 2 s de los jugadores con un objetivo de ese tipo en curso.
+-- «recoger»: objetos del mundo (Misiones.NODOS en datos.lua) que se usan con una carga de 2 s; cada jugador los ve
+-- disponibles (sin competir) y cada uno tiene su propia espera por objeto. «botin»: al matar al monstruo, si llevas la
+-- misión, cae con «prob» %. Los dos cuentan en la misión sin dar objetos (no llenan la mochila).
+-- Nivel de la misión («nivelRec», o «nivel»): color en la ventana y menos experiencia si el jugador la supera por 6+.
 
 Misiones = Misiones or {}
 
@@ -180,6 +184,33 @@ local function claseDe(player)
 	return player:getVocation():getBaseId()
 end
 
+-- Como WoW: rojo 5+ niveles por encima, naranja 3-4, amarillo ±2, verde hasta 5 por debajo, gris desde 6 por debajo
+-- (y entonces da menos experiencia).
+local function nivelDe(m)
+	return m.nivelRec or m.nivel
+end
+
+local function colorDe(player, m)
+	local d = nivelDe(m) - player:getLevel()
+	return d >= 5 and "rojo" or d >= 3 and "naranja" or d >= -2 and "amarillo" or d >= -5 and "verde" or "gris"
+end
+
+local FACTOR_GRIS = { [6] = 0.8, [7] = 0.6, [8] = 0.4, [9] = 0.2 }
+local function expDe(player, m)
+	local base = (m.recompensa or {}).exp or 0
+	local d = player:getLevel() - nivelDe(m)
+	return d <= 5 and base or math.floor(base * (FACTOR_GRIS[d] or 0.1))
+end
+
+-- Recompensa a elegir: «elegir» = lista para todos o { [vocación base] = lista }; cada opción { id, "nombre", calidad }.
+local function opcionesDe(player, m)
+	local e = (m.recompensa or {}).elegir
+	if not e then
+		return nil
+	end
+	return e[claseDe(player)] or (e[1] and type(e[1][1]) == "number" and e) or nil
+end
+
 local function recompensaDe(player, m)
 	local r = m.recompensa or {}
 	local objetos = lista()
@@ -190,7 +221,11 @@ local function recompensaDe(player, m)
 	if pc then
 		objetos[#objetos + 1] = { id = pc[1], n = 1, nombre = pc[2], calidad = r.calidad or 0 }
 	end
-	return { exp = r.exp or 0, oro = r.oro or 0, objetos = objetos }
+	local elegir = lista()
+	for i, o in ipairs(opcionesDe(player, m) or {}) do
+		elegir[#elegir + 1] = { n = i, id = o[1], nombre = o[2], calidad = o[3] or r.calidad or 0 }
+	end
+	return { exp = expDe(player, m), oro = r.oro or 0, objetos = objetos, elegir = elegir }
 end
 
 function Misiones.enviarEstado(player)
@@ -198,7 +233,7 @@ function Misiones.enviarEstado(player)
 	for _, m in ipairs(Misiones.LISTA) do
 		if enCurso(player, m) then
 			local lista_ = completa(player, m)
-			activas[#activas + 1] = { id = m.id, nombre = m.nombre, zona = m.zona, cadena = m.cadena or "",
+			activas[#activas + 1] = { id = m.id, nombre = m.nombre, zona = m.zona, cadena = m.cadena or "", color = colorDe(player, m), nivel = nivelDe(m),
 				objetivos = objetivosDe(player, m), completa = lista_, recibe = aQuien(m.recibe),
 				texto = lista_ and ("Entrega la misi\195\179n " .. aQuien(m.recibe) .. ".") or m.progreso }
 			if lista_ then
@@ -213,7 +248,7 @@ end
 
 local function ventana(player, m, modo)
 	local texto = modo == "ofrecer" and m.intro or modo == "entregar" and m.final or m.progreso
-	enviar(player, "V", { id = m.id, modo = modo, nombre = m.nombre, zona = m.zona, cadena = m.cadena or "",
+	enviar(player, "V", { id = m.id, modo = modo, nombre = m.nombre, zona = m.zona, cadena = m.cadena or "", color = colorDe(player, m), nivel = nivelDe(m),
 		npc = quien(modo == "ofrecer" and m.da or m.recibe), texto = texto, objetivos = objetivosDe(player, m),
 		recompensa = recompensaDe(player, m), repetible = m.repetible or "" })
 end
@@ -309,12 +344,17 @@ local function darObjeto(player, id, n)
 	end
 end
 
-local function completar(player, m)
+local function completar(player, m, eleccion)
 	if not enCurso(player, m) or not completa(player, m) then
 		return aviso(player, "A\195\186n no has terminado esa misi\195\179n.")
 	end
 	if not junto(player, m.recibe) then
 		return aviso(player, "Ac\195\169rcate a " .. quien(m.recibe) .. ".")
+	end
+	local opciones = opcionesDe(player, m)
+	local elegido = opciones and opciones[tonumber(eleccion) or 0]
+	if opciones and not elegido then
+		return aviso(player, "Elige una recompensa.")
 	end
 	for _, o in ipairs(m.objetivos) do
 		if o.tipo == "traer" and not player:removeItem(o.item, o.n) then
@@ -322,6 +362,7 @@ local function completar(player, m)
 		end
 	end
 	local r = m.recompensa or {}
+	local exp = expDe(player, m)
 	estado[player:getGuid()][m.id] = { estado = 2, prog = {}, fecha = os.time() }
 	guardar(player, m.id)
 	if (r.oro or 0) > 0 then
@@ -335,12 +376,17 @@ local function completar(player, m)
 		-- Equipo.dar ya convierte nombre y descripción a cp1252 (Cine.limpio): aquí van en UTF-8
 		Equipo.dar(player, pc[1], r.calidad or 0, pc[2], "Recompensa de la misión " .. m.nombre .. ".")
 	end
-	if (r.exp or 0) > 0 then
-		player:addExperience(r.exp, true)
+	if elegido and Equipo and Equipo.dar then
+		Equipo.dar(player, elegido[1], elegido[3] or r.calidad or 0, elegido[2], "Recompensa de la misión " .. m.nombre .. ".")
+	elseif elegido then
+		darObjeto(player, elegido[1], 1)
+	end
+	if exp > 0 then
+		player:addExperience(exp, true)
 	end
 	player:getPosition():sendMagicEffect(CONST_ME_FIREWORK_YELLOW)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp(("Misión completada: %s. +%d de experiencia%s.")
-		:format(m.nombre, r.exp or 0, (r.oro or 0) > 0 and (", +" .. r.oro .. " de oro") or "")))
+		:format(m.nombre, exp, (r.oro or 0) > 0 and (", +" .. r.oro .. " de oro") or "")))
 	Misiones.enviarEstado(player)
 	-- en una cadena, quien recibe suele dar la siguiente: se ofrece en el acto
 	for _, sig in ipairs(Misiones.LISTA) do
@@ -372,7 +418,7 @@ local function sumar(player, m, i, n)
 	end
 	s.prog[i] = math.min(o.n or 1, antes + n)
 	guardar(player, m.id)
-	if o.tipo == "matar" then
+	if o.tipo == "matar" or o.tipo == "botin" or o.tipo == "recoger" then
 		player:sendTextMessage(MESSAGE_STATUS, cp(("%s: %d/%d"):format(o.texto, s.prog[i], o.n)))
 	else
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp(m.nombre .. ": " .. o.texto .. " (hecho)."))
@@ -388,7 +434,7 @@ local function acreditar(player, nombre)
 	for _, m in ipairs(Misiones.LISTA) do
 		if enCurso(player, m) then
 			for i, o in ipairs(m.objetivos) do
-				if o.tipo == "matar" and o.monstruo == nombre then
+				if o.monstruo == nombre and (o.tipo == "matar" or o.tipo == "botin" and math.random(100) <= (o.prob or 50)) then
 					sumar(player, m, i, 1)
 				end
 			end
@@ -458,20 +504,67 @@ end
 lugares:interval(2000)
 lugares:register()
 
+-- Recoger: objetos del mundo (Misiones.NODOS en datos.lua: { clave, pos, item, verbo }). Todos los de una clave cuentan
+-- para el mismo objetivo; cada jugador tiene su propia espera por objeto, así nadie le quita la planta a otro.
+local AID_NODO = 46410
+local ESPERA_NODO = 60 -- s hasta que el mismo objeto vuelve a servirle a ese jugador
+local usados = {} -- [guid] = { [«x,y,z»] = os.time() }
+local NODO_POR_POS = {}
+
+local nodo = Action()
+function nodo.onUse(player, item)
+	local pos = item:getPosition()
+	local clave = ("%d,%d,%d"):format(pos.x, pos.y, pos.z)
+	local n = NODO_POR_POS[clave]
+	if not n or not estado[player:getGuid()] then
+		return false
+	end
+	local mision, obj
+	for _, m in ipairs(Misiones.LISTA) do
+		if enCurso(player, m) then
+			for i, o in ipairs(m.objetivos) do
+				if o.tipo == "recoger" and o.objeto == n.clave and actual(player, m, i) < o.n then
+					mision, obj = m, i
+				end
+			end
+		end
+	end
+	if not mision then
+		player:sendCancelMessage(cp("Ahora no te hace falta."))
+		return true
+	end
+	local u = usados[player:getGuid()] or {}
+	usados[player:getGuid()] = u
+	if u[clave] and os.time() - u[clave] < ESPERA_NODO then
+		player:sendCancelMessage(cp("Aquí ya no queda nada. Prueba en otro sitio."))
+		return true
+	end
+	Lanzamiento.iniciar(player, nil, 0, cp(n.verbo or "Recogiendo"), 2000, function(p)
+		if enCurso(p, mision) then
+			u[clave] = os.time()
+			pos:sendMagicEffect(CONST_ME_MAGIC_GREEN)
+			sumar(p, mision, obj, 1)
+		end
+	end, { danio = true })
+	return true
+end
+nodo:aid(AID_NODO)
+nodo:register()
+
 -- Eventos ---------------------------------------------------------------------------------------------------------------
 local opcode = CreatureEvent("MisionesOpcode")
 function opcode.onExtendedOpcode(player, op, buffer)
 	if op ~= OPCODE or not estado[player:getGuid()] then
 		return
 	end
-	local tipo, id = buffer:sub(1, 1), buffer:sub(3)
+	local tipo, id, extra = buffer:sub(1, 1), buffer:sub(3):match("^([^|]*)|?(.*)$")
 	local m = POR_ID[id]
 	if tipo == "P" then
 		Misiones.enviarEstado(player)
 	elseif m and tipo == "A" then
 		aceptar(player, m)
 	elseif m and tipo == "C" then
-		completar(player, m)
+		completar(player, m, extra)
 	elseif m and tipo == "X" then
 		abandonar(player, m)
 	end
@@ -523,6 +616,16 @@ function arranque.onStartup()
 		PRIMARY KEY (`player_id`, `mision`))]])
 	for _, m in ipairs(Misiones.LISTA) do
 		POR_ID[m.id] = m
+	end
+	for _, n in ipairs(Misiones.NODOS or {}) do
+		local tile = Tile(n.pos)
+		local it = tile and (tile:getItemById(n.item) or Game.createItem(n.item, 1, n.pos))
+		if it then
+			it:setActionId(AID_NODO)
+			NODO_POR_POS[("%d,%d,%d"):format(n.pos.x, n.pos.y, n.pos.z)] = n
+		else
+			logger.warn("[Misiones] no se pudo poner el objeto «{}» en {}", n.clave, n.pos:toString())
+		end
 	end
 	for _, t in pairs(Misiones.TABLONES) do
 		local tile = Tile(t.pos)

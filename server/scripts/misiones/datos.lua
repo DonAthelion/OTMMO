@@ -131,10 +131,104 @@ Misiones.LISTA = {
 		objetivos = {
 			{ tipo = "matar", monstruo = "Varg el Tuerto", n = 1, texto = "Varg el Tuerto, en su fortaleza" },
 		},
-		recompensa = { exp = 800, oro = 150, objetos = { { 7876, 5, "poción de vida pequeña" } } },
+		recompensa = {
+			exp = 800, oro = 150, calidad = 1, objetos = { { 7876, 5, "poción de vida pequeña" } },
+			elegir = { -- equipo de nivel 8 de cada clase (otmmo_equipo)
+				[1] = { { 3075, "varita de aliento de dragón" }, { 7991, "túnica de mago" }, { 7992, "sombrero de mago" } },
+				[2] = { { 3070, "vara de luz de luna" }, { 7991, "túnica de mago" }, { 7992, "sombrero de mago" } },
+				[3] = { { 7438, "arco élfico" }, { 3571, "capa de explorador" }, { 3575, "capucha de madera" } },
+				[4] = { { 3316, "hacha orca" }, { 3359, "armadura de latón" }, { 3351, "yelmo de acero" } },
+			},
+		},
 		intro = "La fortaleza está al final del camino del oeste. No vayas solo: reúne un grupo, cruza el portal y acaba con Varg el Tuerto. Mientras él viva, el bosque será suyo.",
 		progreso = "El portal de la fortaleza está al final del camino del oeste. Busca grupo: el Tuerto no pelea limpio.",
 		final = "¿Varg el Tuerto, muerto? Esta noche nadie en la Aldea dormirá con la puerta atrancada. Toma, te lo ganaste. Y escucha: más allá del bosque, al norte, se abre el Paso. Allí el Tuerto era el menor de los problemas.",
+	},
+
+	-- Misiones sueltas (estilo WoW: cada punto de misiones da varias; matar, recoger y botín) ---------------------
+	-- Vigilia
+	{
+		id = "maren_arandanos", nombre = "Arándanos del arroyo", zona = "Vigilia", da = "Maren", recibe = "Maren",
+		nivel = 1, nivelRec = 2, previa = "faro1",
+		objetivos = { { tipo = "recoger", objeto = "arandano", n = 6, texto = "Arándanos del arroyo" } },
+		recompensa = { exp = 200, oro = 15 },
+		intro = "Mis pociones pequeñas llevan arándano y se me acabó. Junto al arroyo, entre la puerta oeste y la Aldea, crecen arbustos cargados. Tráeme seis puñados. Usa el arbusto y ten paciencia: si te pegan, se te caen.",
+		progreso = "Los arbustos están al otro lado de la puerta oeste, antes del puente del arroyo.",
+		final = "¡Qué buen color! Con esto salen pociones para una semana. Toma, por las molestias.",
+	},
+	{
+		id = "oren_deuda", nombre = "Una deuda en la Aldea", zona = "Vigilia", da = "Oren", recibe = "Oren",
+		nivel = 2, nivelRec = 3, previa = "faro1",
+		objetivos = { { tipo = "hablar", npc = "Mirta", texto = "Recuérdale a Mirta su deuda, en la Aldea" } },
+		recompensa = { exp = 150, oro = 10 },
+		intro = "Mirta, la buhonera de la Aldea, me debe tres cargamentos de flechas. No es mala persona, solo olvidadiza. Si pasas por allí, recuérdaselo con buenas maneras.",
+		progreso = "Mirta tiene su puesto junto al pozo de la Aldea del Molino.",
+		final = "¿Dice que pagará en primavera? Mirta siempre dice lo mismo. Gracias igualmente: aquí tienes tu parte.",
+	},
+	{
+		id = "brann_carne", nombre = "Carne para la taberna", zona = "Vigilia", da = "Brann", recibe = "Brann",
+		nivel = 3, nivelRec = 4, previa = "faro2",
+		objetivos = { { tipo = "botin", monstruo = "Lobo", n = 6, prob = 60, texto = "Carne de lobo" } },
+		recompensa = { exp = 350, oro = 30 },
+		intro = "Los marineros piden estofado y el carnicero no baja del monte. Los lobos del Bosque del Tuerto tienen carne dura pero sabrosa. Tráeme seis buenas piezas.",
+		progreso = "Los lobos rondan la entrada del bosque, pasada la Torre del Linde. No todos dejan carne aprovechable.",
+		final = "¡Esto es carne! Esta noche, estofado para todo el puerto. Toma, y vuelve a cenar cuando quieras.",
+	},
+	-- Aldea del Molino
+	{
+		id = "aldo_grano", nombre = "Sacos de grano", zona = "Aldea del Molino", da = "Aldo", recibe = "Aldo",
+		nivel = 2, nivelRec = 3, previa = "faro3",
+		objetivos = { { tipo = "recoger", objeto = "saco", n = 6, texto = "Sacos de grano" } },
+		recompensa = { exp = 300, oro = 25 },
+		intro = "La cosecha quedó repartida en cajas por los campos del sur y el molinero no da abasto. Recoge seis sacos de grano antes de que llueva.",
+		progreso = "Las cajas están junto a los trigales del sur de la Aldea.",
+		final = "Seis sacos: pan para todo el invierno. Eres más útil que mi sobrino.",
+	},
+	{
+		id = "mirta_serpientes", nombre = "Piel de serpiente", zona = "Aldea del Molino", da = "Mirta", recibe = "Mirta",
+		nivel = 3, nivelRec = 4, previa = "faro3",
+		objetivos = { { tipo = "botin", monstruo = "Serpiente", n = 5, prob = 50, texto = "Pieles de serpiente" } },
+		recompensa = { exp = 350, oro = 30 },
+		intro = "Con piel de serpiente hago carcajes que se venden solos. Las del linde son pequeñas pero resistentes. ¿Me traes cinco pieles sanas?",
+		progreso = "Las serpientes se esconden entre la hierba alta, cerca de la Torre del Linde.",
+		final = "Pieles buenas, sin agujeros. Te guardaré el primer carcaj que salga.",
+	},
+	{
+		id = "mirta_musgo", nombre = "Musgo de la cueva", zona = "Bosque del Tuerto", da = "Mirta", recibe = "Mirta",
+		nivel = 7, nivelRec = 8, previa = "bosque3",
+		objetivos = { { tipo = "recoger", objeto = "musgo", n = 6, texto = "Musgo de las piedras de la cueva" } },
+		recompensa = { exp = 600, oro = 50, objetos = { { 268, 3, "poción de maná" } } },
+		intro = "En la cueva de los contrabandistas crece un musgo que hace que las pociones de maná duren el doble. Raspa seis piedras musgosas y te pagaré en pociones.",
+		progreso = "La cueva está al noroeste del bosque, bajo la colina. El musgo crece en las piedras de las salas.",
+		final = "Huele a humedad y a dinero. Toma tus pociones, bien ganadas.",
+	},
+	-- Torre del Linde
+	{
+		id = "edda_cepos", nombre = "Cepos entre los arbustos", zona = "Bosque del Tuerto", da = "Edda", recibe = "Edda",
+		nivel = 5, nivelRec = 6, previa = "bosque2",
+		objetivos = { { tipo = "recoger", objeto = "cepo", n = 6, texto = "Cepos desarmados" } },
+		recompensa = { exp = 500, oro = 40 },
+		intro = "Los furtivos esconden cepos entre los arbustos del sur, cerca de su campamento. Ya perdimos dos perros de la Aldea. Revisa los arbustos y desarma seis.",
+		progreso = "Los arbustos con cepos están al sur del camino, alrededor del campamento de los furtivos.",
+		final = "Seis cepos menos. Los furtivos van a estar de muy mal humor.",
+	},
+	{
+		id = "edda_cartas", nombre = "Cartas del contrabando", zona = "Bosque del Tuerto", da = "Edda", recibe = "Edda",
+		nivel = 7, nivelRec = 8, previa = "bosque3",
+		objetivos = { { tipo = "botin", monstruo = "Contrabandista", n = 4, prob = 40, texto = "Cartas selladas" } },
+		recompensa = { exp = 650, oro = 50 },
+		intro = "Los contrabandistas se escriben con alguien de Vigilia. Quiero esas cartas: algunos las llevan encima. Tráeme cuatro.",
+		progreso = "Busca entre los contrabandistas de la cueva. No todos llevan cartas.",
+		final = "El sello es del puerto de Vigilia... Alguien en la ciudad le vende al Tuerto. Esto no acaba aquí.",
+	},
+	{
+		id = "edda_armas", nombre = "Las armas del Tuerto", zona = "Bosque del Tuerto", da = "Edda", recibe = "Edda",
+		nivel = 8, nivelRec = 9, previa = "bosque4",
+		objetivos = { { tipo = "botin", monstruo = "Bandido", n = 6, prob = 50, texto = "Espadas melladas" } },
+		recompensa = { exp = 750, oro = 60 },
+		intro = "Si el Tuerto se queda sin armas, sus bandidos se lo pensarán dos veces. Quítales seis espadas a los bandidos del bosque.",
+		progreso = "Los bandidos están más adentro del bosque, camino de la fortaleza.",
+		final = "Las fundiremos en la fragua de la Aldea. Una herradura vale más que una espada mellada.",
 	},
 
 	-- Encargos repetibles (tablón de la Aldea) -------------------------------------------------------------------
@@ -161,3 +255,16 @@ Misiones.LISTA = {
 		final = "Una bolsa de monedas te espera clavada junto al encargo, con una nota: «De los carreteros del Molino».",
 	},
 }
+
+-- Objetos del mundo para «recoger» (misiones.lua los crea al arrancar con la acción 46410). Todos fijos (no se pueden
+-- levantar) y en casillas abiertas lejos de los caminos (elegidas con un script sobre server/world/otmmo.otbm).
+Misiones.NODOS = {}
+local function nodos(clave, item, verbo, lista)
+	for _, p in ipairs(lista) do
+		Misiones.NODOS[#Misiones.NODOS + 1] = { clave = clave, item = item, verbo = verbo, pos = Position(p[1], p[2], p[3] or 7) }
+	end
+end
+nodos("arandano", 3699, "Recogiendo arándanos", { { 1426, 1375 }, { 1428, 1386 }, { 1432, 1383 }, { 1435, 1378 }, { 1437, 1393 }, { 1441, 1387 }, { 1450, 1411 }, { 1451, 1377 } })
+nodos("saco", 116, "Cargando el saco", { { 1360, 1426 }, { 1363, 1404 }, { 1367, 1421 }, { 1378, 1407 }, { 1394, 1412 }, { 1395, 1416 }, { 1396, 1403 }, { 1402, 1428 } })
+nodos("cepo", 3681, "Desarmando el cepo", { { 1208, 1443 }, { 1210, 1451 }, { 1211, 1425 }, { 1211, 1460 }, { 1219, 1458 }, { 1231, 1445 }, { 1233, 1454 }, { 1240, 1461 } })
+nodos("musgo", 1840, "Raspando el musgo", { { 1219, 1350, 8 }, { 1235, 1342, 8 }, { 1238, 1335, 8 }, { 1248, 1328, 8 }, { 1250, 1324, 8 }, { 1260, 1343, 8 }, { 1261, 1347, 8 }, { 1263, 1350, 8 } })
