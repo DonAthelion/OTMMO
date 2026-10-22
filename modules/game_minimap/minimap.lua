@@ -130,6 +130,10 @@ function mapController:onGameStart()
     if g_resources.fileExists(minimapFile) then
         loadFnc(minimapFile)
     end
+    -- OT-MMO: el mundo entero (tools/map-editor/scripts/generar_minimapa.mts) encima de lo explorado: mapa sin niebla
+    if otmm and g_resources.fileExists('/mapa-mundo.otmm') then
+        g_minimap.loadOtmm('/mapa-mundo.otmm')
+    end
 
     self.ui.minimapBorder.minimap:load()
 end

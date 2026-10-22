@@ -1,0 +1,9 @@
+Module
+  name: game_mapa
+  description: OT-MMO - mapa del juego (M): el mundo entero con lugares, marcas de mision y tu posicion
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_mapa ]
+  @onLoad: mapaController:init()
+  @onUnload: mapaController:terminate()

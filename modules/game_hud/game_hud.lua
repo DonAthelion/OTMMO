@@ -40,7 +40,7 @@ local BOTONES = {
     { 'amigos', 'Amigos (Ctrl+P)', 6538, function() modules.game_viplist.toggle() end }, -- valentine's card
     { 'oficios', 'Oficios', 3460, function() g_game.talk('!oficios') end },           -- hammer
     { 'contratos', 'Contratos', 639, function() aviso('Los contratos se aceptan en el tablón del Campamento; el seguimiento sale arriba al centro.') end }, -- scroll
-    { 'mapa', 'Mapa', 5090, function() modules.game_minimap.fullscreen() end },       -- treasure map
+    { 'mapa', 'Mapa (M)', 5090, function() modules.game_mapa.toggle() end },            -- treasure map
     { 'opciones', 'Opciones', 8775, function() modules.client_options.toggle() end }, -- gear wheel
     { 'salir', 'Salir', 1949, function() modules.game_interface.tryLogout(true) end }, -- magic forcefield (portal)
 }

@@ -26,6 +26,11 @@ local function enviar(texto)
     end
 end
 
+-- Para game_mapa: marcas por NPC («!» / «?»)
+function getMarcas()
+    return marcas
+end
+
 local function porId(id)
     for _, m in ipairs(activas) do
         if m.id == id then

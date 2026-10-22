@@ -1,0 +1,115 @@
+// OT-MMO: mapa del juego (M). Lo pinta game_mapa.lua con el minimapa completo (data/mapa-mundo.otmm) y los lugares que
+// manda el servidor (server/scripts/mapa.lua, opcode 113).
+MapaFila < UIWidget
+  height: 18
+  focusable: false
+  $hover:
+    background-color: #c7a86b14
+
+  UIWidget
+    id: icono
+    size: 13 13
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    phantom: true
+
+  Label
+    id: nombre
+    anchors.left: icono.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #b9b1a1
+    phantom: true
+
+MapaZona < Label
+  ttf-font: cinzel
+  ttf-font-size: 10
+  color: #a3824c
+  height: 16
+  margin-top: 8
+
+MapaRotulo < Label
+  ttf-font: cinzel
+  ttf-font-size: 12
+  color: #efe3c2b0
+  text-auto-resize: true
+  phantom: true
+
+MapaMarca < UIWidget
+  size: 13 13
+  focusable: false
+
+MainWindow
+  id: ventanaMapa
+  size: 840 560
+  text: Mapa
+  background-color: #0e0d0bec
+  @onEscape: modules.game_mapa.toggle()
+
+  Minimap
+    id: mapa
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    width: 580
+    clipping: true
+    border-width: 1
+    border-color: #2a2620
+
+  Label
+    id: zona
+    anchors.top: parent.top
+    anchors.left: mapa.right
+    anchors.right: parent.right
+    margin-left: 18
+    height: 22
+    ttf-font: cinzel
+    ttf-font-size: 15
+    color: #ebe5d8
+
+  Label
+    id: piso
+    anchors.top: zona.bottom
+    anchors.left: zona.left
+    anchors.right: parent.right
+    height: 14
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #8a8170
+
+  Panel
+    id: lista
+    anchors.top: piso.bottom
+    anchors.left: zona.left
+    anchors.right: parent.right
+    anchors.bottom: ayuda.top
+    margin-top: 6
+    margin-bottom: 8
+    layout:
+      type: verticalBox
+
+  Label
+    id: ayuda
+    anchors.left: zona.left
+    anchors.right: parent.right
+    anchors.bottom: centrar.top
+    margin-bottom: 10
+    text-wrap: true
+    text-auto-resize: true
+    ttf-font: geistmono
+    ttf-font-size: 9
+    color: #6b6355
+    text: Rueda: acercar o alejar. Arrastra para mover. Clic: caminar hasta ahí.
+
+  Button
+    id: centrar
+    anchors.left: zona.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 26
+    text: Centrar en mí
+    @onClick: modules.game_mapa.centrar()
