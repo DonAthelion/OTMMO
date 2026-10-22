@@ -533,6 +533,14 @@
                                 "useObject": 268,
                                 "useType": "UseOnYourself"
                             }
+                        },
+                        {
+                            "actionBar": 1,
+                            "actionButton": 5,
+                            "actionsetting": {
+                                "chatText": "crear flechas",
+                                "sendAutomatically": true
+                            }
                         }
                     ]
                 },

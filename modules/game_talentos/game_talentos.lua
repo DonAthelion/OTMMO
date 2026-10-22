@@ -461,6 +461,23 @@ function talentosController:onTerminate()
     end
 end
 
+-- Cazadores ya creados: «Crear Flechas» llegó el 22-oct; se pone una vez por personaje en el primer hueco de la barra
+-- (los nuevos la traen en la casilla 5 del perfil Paladin de game_actionbar).
+function talentosController:onGameStart()
+    scheduleEvent(function()
+        local yo = g_game.getLocalPlayer()
+        local voc = yo and yo:getVocation()
+        if not (voc == 2 or voc == 12) then -- Paladin = Cazador (game_actionbar: perfilPorVocacion)
+            return
+        end
+        local clave = 'flechasEnBarra_' .. yo:getName()
+        if not g_settings.getBoolean(clave, false) then
+            ponerEnBarra('crear flechas')
+            g_settings.set(clave, true)
+        end
+    end, 2500)
+end
+
 function talentosController:onGameEnd()
     cerrar()
     datos, plan = nil, {}
