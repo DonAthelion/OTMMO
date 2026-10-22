@@ -2,17 +2,21 @@
 --
 -- Cada monstruo con el evento "Amenaza" guarda una tabla jugador -> amenaza y ataca al que más tiene.
 --   * Daño:      amenaza = daño × multiplicador de clase (Guardián ×2).
---   * Curación:  amenaza = curación efectiva × 0,5, repartida entre los monstruos que pelean con el curado.
+--   * Curación:  amenaza = curación efectiva × 0,75 para CADA monstruo que pelea con el curado (22-oct, «los healers
+--                deben generar mucho aggro al curar»; en WoW es ×0,5 repartida: aquí curar pesa más y el tanque
+--                tiene que trabajar para sujetar a los monstruos).
 --   * Provocar:  el Guardián pasa a tener 10 % más que el primero y el monstruo queda fijado en él 4 s.
--- Para quitarle el monstruo al objetivo actual hay que superarlo en un 10 % (evita que salte cada golpe).
+--   * Golpe Aturdidor suma amenaza extra (como Hender Armadura en WoW): clases/guardian.lua.
+-- Para quitarle el monstruo al objetivo actual hay que superarlo en un 10 % cuerpo a cuerpo y en un 30 % a distancia
+-- (la regla 110 % / 130 % de WoW). Cada jugador ve su amenaza en el marco de objetivo (opcode 119, game_objetivo).
 -- Los monstruos nunca cambian de objetivo por su cuenta (changeTarget.chance = 0 en su definición).
 
 Amenaza = {}
 
 local GUARDIAN = 4
 local MULT_CLASE = { [GUARDIAN] = 2.0 }
-local MULT_CURACION = 0.5
-local MARGEN_CAMBIO = 1.10
+local MULT_CURACION = 0.75
+local MARGEN_CAMBIO, MARGEN_DISTANCIA = 1.10, 1.30
 local BLOQUEO_PROVOCAR = 4000 -- ms
 local DISTANCIA_MAX = 12 -- más lejos que esto, el jugador sale de la tabla
 
@@ -68,7 +72,9 @@ function Amenaza.reevaluar(monster)
 
 	local actual = monster:getTarget()
 	local actualId = actual and actual:isPlayer() and actual:getId() or nil
-	if actualId and actualId ~= mejorId and tabla[actualId] and mejor <= tabla[actualId] * MARGEN_CAMBIO then
+	local nuevo = Player(mejorId)
+	local cerca = nuevo and nuevo:getPosition():getDistance(monster:getPosition()) <= 1
+	if actualId and actualId ~= mejorId and tabla[actualId] and mejor <= tabla[actualId] * (cerca and MARGEN_CAMBIO or MARGEN_DISTANCIA) then
 		return -- el nuevo no supera al actual por el margen: se queda donde está
 	end
 	if actualId ~= mejorId then
@@ -112,7 +118,7 @@ function Amenaza.curacion(curandero, curado, cantidad)
 	if #enPelea == 0 then
 		return
 	end
-	local parte = cantidad * MULT_CURACION / #enPelea
+	local parte = cantidad * MULT_CURACION -- sin repartir: cada monstruo se la apunta entera
 	for _, monster in ipairs(enPelea) do
 		Amenaza.sumar(monster, curandero, parte)
 		Amenaza.reevaluar(monster)
@@ -198,3 +204,31 @@ function verAmenaza.onSay(player, words, param)
 end
 verAmenaza:groupType("normal")
 verAmenaza:register()
+
+-- Medidor de amenaza: cada 0,5 s, a cada jugador que tiene como objetivo un monstruo con tabla, su % frente al que
+-- está en cabeza y si es él quien lleva al monstruo. «A|pct|1» (1 = lo llevas tú), «A|-» si no hay dato.
+local medidor = GlobalEvent("AmenazaMedidor")
+local ultimo = {}
+function medidor.onThink(interval)
+	for _, p in ipairs(Game.getPlayers()) do
+		local t = p:getTarget()
+		local msg = "A|-"
+		local tabla = t and t:isMonster() and tablas[t:getId()]
+		if tabla and tabla[p:getId()] then
+			local primero = 0
+			for _, v in pairs(tabla) do
+				primero = math.max(primero, v)
+			end
+			local objetivo = t:getTarget()
+			local lleva = objetivo and objetivo:getId() == p:getId()
+			msg = ("A|%d|%d"):format(primero > 0 and math.floor(tabla[p:getId()] * 100 / primero) or 0, lleva and 1 or 0)
+		end
+		if ultimo[p:getId()] ~= msg then
+			ultimo[p:getId()] = msg
+			p:sendExtendedOpcode(119, msg)
+		end
+	end
+	return true
+end
+medidor:interval(500)
+medidor:register()

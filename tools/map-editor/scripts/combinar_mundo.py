@@ -12,7 +12,7 @@ Entradas (SOLO LECTURA):
 Se descarta: la isla de Refugio, el puente al Campamento, el mar viejo (se regenera) y todo lo de Vigilia que ya
 estaba publicado (sale de maps/vigilia). Spawns: los de las Tierras Grises del mundo + vigilia-monster.xml.
 Se puede correr las veces que haga falta sobre un mundo que ya es un combinado.
-Mar: agua 622 en todo el piso 7 a menos de MARGEN_MAR casillas de cualquier casilla pisable (como
+Mar: agua del pincel «sea» en todo el piso 7 a menos de MARGEN_MAR casillas de cualquier casilla pisable (como
 scripts/generar-mapa-vacio.py), también entre las zonas.
 """
 import struct
@@ -37,7 +37,14 @@ CAMPAMENTO = (1040, 995, 1048, 1005)    # Campamento (z7, PZ)
 SALA_PRUEBA = (1200, 1000, 1214, 1010)  # sala del Boss Warning System (z7)
 CRIPTA_Z = 8                            # las 4 copias de la Cripta (piso 8): ORIGEN 1100,900 y PASO_Y 40 en cripta.lua
 CRIPTA = (1095, 895, 1180, 1065)        # recuadro de las copias; el resto del piso 8 es de Vigilia (Cueva de los Contrabandistas)
-AGUA = 622
+# Agua de relleno: las mismas piezas del pincel «sea» que usa el mapa de Vigilia (grounds.xml de YATME), elegidas por la
+# posición para que no se repita el dibujo. Antes era 622 («clear water», otro azul): se veía una costura recta y
+# escalonada donde el mar de relleno tocaba el agua del mapa (auditoría visual del 22-oct).
+AGUA_SEA = [4597, 4597, 4597, 4598, 4599, 4600, 4601, 4602, 4609, 4610, 4611, 4612, 4613, 4614]
+
+
+def agua(x, y):
+    return AGUA_SEA[(x * 7349 + y * 1543 + (x * y) % 97) % len(AGUA_SEA)]
 MARGEN_MAR = 14
 
 # Reservas nuevas (zonas) para los portales que creará el servidor
@@ -155,7 +162,7 @@ def main():
         casillas[pos] = val
         copiadas[clave] += 1
 
-    # Mar: agua 622 a menos de MARGEN_MAR de cualquier casilla pisable del piso 7 (dilatación con sumas acumuladas)
+    # Mar: agua «sea» a menos de MARGEN_MAR de cualquier casilla pisable del piso 7 (dilatación con sumas acumuladas)
     def pisable(val):
         suelos = [i for i, _, _ in val[2] if objetos.get(i)]
         return bool(suelos) and suelos[-1] not in impasables
@@ -173,7 +180,7 @@ def main():
     for y, x in zip(*np.nonzero(cerca)):
         p = (int(x), int(y), 7)
         if p not in casillas:
-            casillas[p] = (0, None, ((AGUA, (), ()),), ())
+            casillas[p] = (0, None, ((agua(p[0], p[1]), (), ()),), ())
             mar += 1
 
     # Reservas de portales: deben ser pisables y libres (solo suelo)

@@ -89,7 +89,12 @@ do
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		local objetivo = creature:getTarget()
 		local ok = combat:execute(creature, variant)
+		if ok and objetivo and objetivo:isMonster() and Amenaza then -- amenaza extra, como Hender Armadura en WoW
+			Amenaza.sumar(objetivo, creature, 30 + creature:getLevel() * 4)
+			Amenaza.reevaluar(objetivo)
+		end
 		if ok and Combate then -- corta la canalización del objetivo si el encuentro la declaró interrumpible
 			Combate.interrumpir(creature:getTarget(), creature) -- server/scripts/combate/combate.lua
 		end
