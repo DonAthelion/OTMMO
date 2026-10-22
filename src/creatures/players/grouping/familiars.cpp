@@ -15,7 +15,11 @@
 #include "utils/tools.hpp"
 #include <creatures/creatures_definitions.hpp>
 
-std::vector<std::shared_ptr<Familiar>> familiars[VOCATION_LAST + 1];
+// OT-MMO: vocaciones propias por encima de VOCATION_LAST (el Brujo es la 11): sin esto, entrar con una leía fuera de
+// la tabla y el servidor se caía («Allocation failed»). Las que no tienen familiares devuelven una lista vacía.
+constexpr uint16_t OTMMO_VOCACIONES = 64;
+std::vector<std::shared_ptr<Familiar>> familiars[OTMMO_VOCACIONES];
+std::vector<std::shared_ptr<Familiar>> sinFamiliares;
 
 Familiars &Familiars::getInstance() {
 	return inject<Familiars>();
@@ -29,6 +33,10 @@ bool Familiars::reload() {
 }
 
 std::vector<std::shared_ptr<Familiar>> &Familiars::getFamiliars(uint16_t vocation) {
+	if (vocation >= OTMMO_VOCACIONES) {
+		sinFamiliares.clear();
+		return sinFamiliares;
+	}
 	return familiars[vocation];
 }
 
@@ -80,6 +88,9 @@ bool Familiars::loadFromXml() {
 }
 
 std::shared_ptr<Familiar> Familiars::getFamiliarByLookType(uint16_t vocation, uint16_t lookType) const {
+	if (vocation >= OTMMO_VOCACIONES) {
+		return nullptr;
+	}
 	if (auto it = std::ranges::find_if(familiars[vocation], [lookType](const auto &familiar_it) {
 			return familiar_it->lookType == lookType;
 		});

@@ -34,6 +34,7 @@ local config = {
 	[VOCATION.ID.KNIGHT] = kit({ { 7773, 1 }, { 3425, 1 } }, PLACAS), -- Guardián: hacha y escudo
 	[VOCATION.ID.DRUID] = kit({ { 3066, 1 } }, TELA, { { 268, 5 } }), -- Druida: vara y 5 pociones de maná
 	[VOCATION.ID.SORCERER] = kit({ { 3074, 1 } }, TELA, { { 268, 5 } }), -- Hechicero: varita y 5 pociones de maná
+	[11] = kit({ { 3074, 1 } }, TELA, { { 268, 3 }, { 7876, 3 } }), -- OT-MMO Brujo: varita; menos maná (tiene Tributo Gris) y 3 de vida
 	-- Cazador: arco, carcaj en la mano derecha con 100 flechas (en 15.x la munición va en el carcaj) y 3 de maná
 	[VOCATION.ID.PALADIN] = kit({ { 3350, 1 }, { 35562, 1, CONST_SLOT_RIGHT, { 3447, 100 } } }, CUERO, { { 268, 3 } }),
 }
