@@ -131,11 +131,16 @@ function defensa.onHealthChange(creature, attacker, primary, ptipo, secondary, s
 		end
 		return primary, ptipo, secondary, stipo
 	end
+	-- El daño llega en NEGATIVO: Canary llama a healthchange antes de pasarlo a positivo (game.cpp, combatChangeHealth).
+	-- Con math.max(0, daño - x) todo el daño físico a jugadores quedaba en 0 (bandidos sin daño, 22-oct).
 	if ptipo == COMBAT_PHYSICALDAMAGE then
-		primary = math.max(0, primary - Talentos.rango(creature, "piel_hierro"))
+		local ph = Talentos.rango(creature, "piel_hierro")
+		if ph > 0 then
+			primary = math.min(0, primary + ph)
+		end
 		local rep = Talentos.rango(creature, "represalia")
 		if rep > 0 and attacker and origin == ORIGIN_MELEE and math.random(100) <= 3 * rep then
-			local v = math.floor(primary / 2)
+			local v = math.floor(-primary / 2)
 			if v > 0 then
 				doTargetCombatHealth(creature, attacker, COMBAT_PHYSICALDAMAGE, -v, -v, CONST_ME_BLOCKHIT)
 			end
@@ -146,8 +151,8 @@ function defensa.onHealthChange(creature, attacker, primary, ptipo, secondary, s
 		if systemTime() > e.hasta then
 			escudos[creature:getId()] = nil
 		else
-			local quita = math.min(e.resto, primary)
-			primary, e.resto = primary - quita, e.resto - quita
+			local quita = math.min(e.resto, -primary)
+			primary, e.resto = primary + quita, e.resto - quita
 			if e.resto <= 0 then
 				escudos[creature:getId()] = nil
 			end
