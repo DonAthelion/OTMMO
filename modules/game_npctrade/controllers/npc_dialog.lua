@@ -130,6 +130,23 @@ function controllerNpcTrader:setupWindowDragBehavior()
     end
 end
 
+-- OT-MMO: el cursor va a la caja de la ventana del NPC al abrirla y tras cada respuesta. Si no, lo que se escribia
+-- sin hacer clic iba al juego y las letras abrian ventanas por sus atajos (B bolsas, M mapa, O buscador; 22-oct).
+-- focus() solo no basta: hay que enfocar toda la cadena de padres hasta la raiz.
+function controllerNpcTrader:enfocarEntrada()
+    scheduleEvent(function()
+        local input = self.ui and self.ui:isVisible() and self:findWidget(".inputConsole")
+        if not input or not input:isVisible() or not input:isEnabled() then
+            return
+        end
+        local hijo, padre = input, input:getParent()
+        while padre do
+            padre:focusChild(hijo, ActiveFocusReason)
+            hijo, padre = padre, padre:getParent()
+        end
+    end, 50)
+end
+
 function controllerNpcTrader:initNpcWindow(creature, buttons)
     if self:isLegacyMode() then
         return
@@ -159,6 +176,7 @@ function controllerNpcTrader:initNpcWindow(creature, buttons)
         end
     end
     self:cloneConsoleMessages()
+    self:enfocarEntrada()
 end
 
 function onNpcChatWindow(data)
@@ -222,6 +240,7 @@ function onNpcTalk(name, level, mode, text, channelId, creaturePos)
                 entry.coloredData = getHighlightedText(fullText, color, "#1f9ffe")
             end
             createDialogLabel(consoleBuffer, entry)
+            controllerNpcTrader:enfocarEntrada()
         end
     end
 end
