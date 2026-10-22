@@ -345,10 +345,12 @@ function ActionBarController:onInit()
     mouseGrabberWidget:setVisible(false)
     mouseGrabberWidget:setFocusable(false)
     mouseGrabberWidget.onMouseRelease = onDropActionButton
+    ProtocolGame.registerExtendedOpcode(116, onPociones)
 end
 
 --- Handles termination event
 function ActionBarController:onTerminate()
+    ProtocolGame.unregisterExtendedOpcode(116)
     ApiJson.saveData()
     cleanupMultiActionState()
     for _, actionbar in pairs(actionBars) do
@@ -647,6 +649,30 @@ function onUpdateLevel(localPlayer, level, levelPercent, oldLevel, oldLevelPerce
 end
 
 --- Handles multi-use cooldown updates
+-- OT-MMO: espera compartida de las pociones (server .../actions/items/potions.lua, opcode 116 «P|ms»): 60 s en combate,
+-- 10 s fuera. Solo se pinta en los botones de poción; el 1 s de «usar objeto» que manda Canary no la pisa.
+local finPociones = 0
+
+local function esPocion(button)
+    local item = button.item and button.cache and button.cache.itemId and button.item:getItem()
+    return item and item:getMarketData() and item:getMarketData().category == MarketCategory.Potions
+end
+
+function onPociones(protocol, opcode, buffer) -- sin local: onInit (mas arriba) la registra
+    local ms = tonumber(buffer:match('^P|(%d+)$') or '')
+    if not ms then
+        return
+    end
+    finPociones = g_clock.millis() + ms
+    for _, actionbar in pairs(activeActionBars) do
+        for _, button in pairs(actionbar.tabBar:getChildren()) do
+            if esPocion(button) then
+                updateCooldown(button, ms)
+            end
+        end
+    end
+end
+
 function onMultiUseCooldown(multiUseCooldown)
     for _, actionbar in pairs(activeActionBars) do
         for _, button in pairs(actionbar.tabBar:getChildren()) do
@@ -655,7 +681,8 @@ function onMultiUseCooldown(multiUseCooldown)
                 local item = button.item:getItem()
                 if item and item:isMultiUse() then
                     local marketArray = {MarketCategory.Potions, MarketCategory.Runes, MarketCategory.Tools}
-                    if table.contains(marketArray, item:getMarketData().category) then
+                    if table.contains(marketArray, item:getMarketData().category)
+                        and not (item:getMarketData().category == MarketCategory.Potions and g_clock.millis() < finPociones) then
                         updateCooldown(button, multiUseCooldown)
                     end
                 end
