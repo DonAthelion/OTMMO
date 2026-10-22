@@ -1,0 +1,9 @@
+Module
+  name: game_mascota
+  description: OT-MMO - modos de la mascota del Cazador (pasivo, defensivo, agresivo), como en WoW
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_mascota ]
+  @onLoad: mascotaController:init()
+  @onUnload: mascotaController:terminate()

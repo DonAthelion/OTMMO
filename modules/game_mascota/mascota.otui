@@ -1,0 +1,24 @@
+// OT-MMO: barra de la mascota (lobo del Cazador), a la izquierda de la barra de atajos. game_mascota.lua.
+MascotaBoton < UIWidget
+  size: 34 34
+  background-color: #0e0d0bd9
+  border-width: 1
+  border-color: #4b4539
+  $hover:
+    background-color: #1c1912e6
+
+  UIItem
+    id: icono
+    anchors.centerIn: parent
+    size: 32 32
+    virtual: true
+    phantom: true
+
+Panel
+  id: barraMascota
+  size: 110 34
+  focusable: false
+  phantom: true
+  layout:
+    type: horizontalBox
+    spacing: 4

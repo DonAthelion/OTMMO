@@ -363,9 +363,81 @@ local function onOpcode(protocol, opcode, buffer)
             pintarDiario()
         end
         pintarMarcas()
+        pintarZonas()
     elseif tipo == 'V' then
         abrirVentana(d)
     end
+end
+
+-- Marcas de objetivos en el minimapa de la esquina y en el mapa (M), como WoW: círculo dorado donde se caza o se
+-- recoge y un ícono para hablar, llegar o entregar. El servidor manda «donde» en cada misión activa
+-- (server/scripts/misiones/misiones.lua: dondeDe). Íconos: arte/iconos-objetivos/build.py.
+local IMG_OBJ = '/modules/game_misiones/images/'
+local zonas = {} -- { w, mm, z, r, tam }
+local cicloZonas = nil
+local TIPO = { caza = 'Cazar', recoger = 'Recoger', llegar = 'Ir a', hablar = 'Hablar', entregar = 'Entregar' }
+
+local function minimapas()
+    local l = {}
+    local esquina = rootWidget:recursiveGetChildById('mainmappanel')
+    local m1 = esquina and esquina:recursiveGetChildById('minimap')
+    if m1 then
+        table.insert(l, m1)
+    end
+    local ventanaMapa = rootWidget:recursiveGetChildById('ventanaMapa')
+    local m2 = ventanaMapa and ventanaMapa:getChildById('mapa')
+    if m2 then
+        table.insert(l, m2)
+    end
+    return l
+end
+
+local function quitarZonas()
+    for _, z in ipairs(zonas) do
+        z.w:destroy()
+    end
+    zonas = {}
+end
+
+local function ajustarZonas()
+    for _, z in ipairs(zonas) do
+        local cam = z.mm:getCameraPosition()
+        local ver = cam ~= nil and cam.z == z.z
+        z.w:setVisible(ver)
+        if ver and z.r > 0 then
+            local px = math.max(16, math.floor((2 * z.r + 1) * z.mm:getScale()))
+            if z.tam ~= px then
+                z.tam = px
+                z.w:setSize({ width = px, height = px })
+            end
+        end
+    end
+end
+
+function pintarZonas()
+    quitarZonas()
+    for _, mm in ipairs(minimapas()) do
+        for _, m in ipairs(activas) do
+            for _, d in ipairs(m.donde or {}) do
+                local pos = { x = d.x, y = d.y, z = d.z }
+                if d.r > 0 then
+                    local area = g_ui.createWidget('UIWidget')
+                    area:setImageSource(IMG_OBJ .. 'zona')
+                    area:setPhantom(true)
+                    mm:insertChild(1, area) -- debajo de cruces, banderas y lugares
+                    mm:centerInPosition(area, pos)
+                    table.insert(zonas, { w = area, mm = mm, z = d.z, r = d.r })
+                end
+                local icono = g_ui.createWidget('UIWidget', mm)
+                icono:setImageSource(IMG_OBJ .. 'obj-' .. d.tipo)
+                icono:setSize({ width = 13, height = 13 })
+                icono:setTooltip((TIPO[d.tipo] or '') .. ': ' .. m.nombre)
+                mm:centerInPosition(icono, pos)
+                table.insert(zonas, { w = icono, mm = mm, z = d.z, r = 0 })
+            end
+        end
+    end
+    ajustarZonas()
 end
 
 -- Para probar sin servidor: modules.game_misiones.probar('E', '<json>')
@@ -407,6 +479,10 @@ function misionesController:onGameStart()
     end
     ciclo = cycleEvent(pintarMarcas, 1000)
     cicloPos = cycleEvent(colocarMarcas, 40)
+    if cicloZonas then
+        removeEvent(cicloZonas)
+    end
+    cicloZonas = cycleEvent(ajustarZonas, 400) -- piso y zoom de cada minimapa
     enviar('P')
 end
 
@@ -419,6 +495,11 @@ function misionesController:onGameEnd()
     for id in pairs(capas) do
         quitarCapa(id)
     end
+    if cicloZonas then
+        removeEvent(cicloZonas)
+        cicloZonas = nil
+    end
+    quitarZonas()
     activas, marcas = {}, {}
     cerrarVentana()
     if diario then diario:hide() end
