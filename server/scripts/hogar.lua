@@ -2,11 +2,12 @@
 -- interrumpe; se recarga en 15 min. Solo en la isla (no en dungeons, expediciones ni salas de jefe) y fuera de combate.
 -- El hogar es el templo de Vigilia hasta que un posadero (Brann, Aldo) te lo cambia: «hogar». Si la pierdes, el
 -- posadero te da otra: «piedra». Todos la reciben al entrar (kit y personajes viejos).
--- Objeto: la «blank rune» de Tibia (3147), renombrada en items.xml.
+-- Objeto: el «charged ghost charm» de Tibia (8827, un orbe que brilla), renombrado en items.xml (scripts/generar-items.py).
+-- Hasta el 22-oct era la «blank rune» (3147): quien la lleve recibe la nueva al entrar.
 
 Hogar = {}
 
-local PIEDRA = 3147
+local PIEDRA, PIEDRA_VIEJA = 8827, 3147
 local CARGA = 10 * 1000
 local RECARGA = 15 * 60
 local ST_HOGAR, ST_USO, ST_DADA = 47200, 47201, 47202
@@ -72,6 +73,22 @@ function Hogar.darPiedra(player)
 	return buzon ~= nil and buzon:addItemEx(item, INDEX_WHEREEVER, FLAG_NOLIMIT) == RETURNVALUE_NOERROR
 end
 
+-- Durante la carga, un anillo de luz gira alrededor del personaje y el centro destella cada vuelta.
+local ANILLO = { { 0, -1 }, { 1, -1 }, { 1, 0 }, { 1, 1 }, { 0, 1 }, { -1, 1 }, { -1, 0 }, { -1, -1 } }
+local function anillo(pid, paso)
+	local p = Player(pid)
+	if not p or not Lanzamiento.cargando(p) then
+		return
+	end
+	local pos = p:getPosition()
+	local d = ANILLO[paso % #ANILLO + 1]
+	Position(pos.x + d[1], pos.y + d[2], pos.z):sendMagicEffect(CONST_ME_WHITE_ENERGY_SPARK)
+	if paso % #ANILLO == 0 then
+		pos:sendMagicEffect(CONST_ME_BLUE_ENERGY_SPARK)
+	end
+	addEvent(anillo, 160, pid, paso + 1)
+end
+
 local piedra = Action()
 function piedra.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local falta = player:getStorageValue(ST_USO) + RECARGA - os.time()
@@ -87,13 +104,17 @@ function piedra.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		player:sendCancelMessage("Aqui la piedra no responde. Sal primero por donde entraste.")
 		return true
 	end
-	Lanzamiento.iniciar(player, nil, 0, "Piedra de Hogar", CARGA, function(p)
+	local ok = Lanzamiento.iniciar(player, nil, 0, "Piedra de Hogar", CARGA, function(p)
 		p:setStorageValue(ST_USO, os.time())
-		p:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+		p:getPosition():sendMagicEffect(CONST_ME_PIXIE_GOING)
 		p:teleportTo(destino(p))
-		p:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+		p:getPosition():sendMagicEffect(CONST_ME_PIXIE_COMING)
+		p:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
 		p:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Vuelves a " .. lugar(p).nombre .. ".")
 	end, { danio = true })
+	if ok then
+		anillo(player:getId(), 0)
+	end
 	return true
 end
 piedra:id(PIEDRA)
@@ -102,7 +123,17 @@ piedra:register()
 -- Un segundo después del login: a un personaje nuevo, send_first_items.lua le da antes la mochila.
 local function entregar(playerId)
 	local player = Player(playerId)
-	if not player or player:getStorageValue(ST_DADA) >= 1 then
+	if not player then
+		return
+	end
+	local viejas = player:getItemCount(PIEDRA_VIEJA)
+	if viejas > 0 then
+		player:removeItem(PIEDRA_VIEJA, viejas)
+		if Hogar.darPiedra(player) then
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Tu Piedra de Hogar ahora brilla: es la misma, con otro aspecto.")
+		end
+	end
+	if player:getStorageValue(ST_DADA) >= 1 then
 		return
 	end
 	player:setStorageValue(ST_DADA, 1)

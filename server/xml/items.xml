@@ -7484,9 +7484,9 @@
 		<attribute key="duration" value="120"/>
 		<attribute key="decayTo" value="2296"/>
 	</item>
-	<item id="3147" article="una" name="piedra de hogar" plural="piedras de hogar">
+	<item id="3147" article="a" name="blank rune">
 		<attribute key="primarytype" value="magical items"/>
-		<attribute key="description" value="Te devuelve a tu hogar en 10 segundos; moverte o recibir golpes la interrumpe. Se recarga en 15 minutos."/>
+		<attribute key="type" value="rune"/>
 		<attribute key="weight" value="210"/>
 	</item>
 	<item id="3148" article="a" name="destroy field rune">
@@ -22987,9 +22987,10 @@
 		<attribute key="primarytype" value="quest items"/>
 		<attribute key="weight" value="2200"/>
 	</item>
-	<item id="8827" article="a" name="charged ghost charm">
-		<attribute key="primarytype" value="quest items"/>
-		<attribute key="weight" value="900"/>
+	<item id="8827" article="una" name="piedra de hogar" plural="piedras de hogar">
+		<attribute key="primarytype" value="magical items"/>
+		<attribute key="description" value="Te devuelve a tu hogar en 10 segundos; moverte o recibir golpes la interrumpe. Se recarga en 15 minutos."/>
+		<attribute key="weight" value="210"/>
 	</item>
 	<item id="8828" article="a" name="weapon matrix crystal">
 		<attribute key="primarytype" value="valuables"/>

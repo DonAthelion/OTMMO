@@ -26,11 +26,11 @@ ESTACIONES = [3458, 27665, 2319, 8995, 2743, 24414, 2535]  # Refugio (yunque, al
 # Peso en centésimas de oz.
 # Objetos propios sobre un id de Tibia: el <item> entero se sustituye.
 PROPIOS = {
-    3147: """<item id="3147" article="una" name="piedra de hogar" plural="piedras de hogar">
+    8827: """<item id="8827" article="una" name="piedra de hogar" plural="piedras de hogar">
 		<attribute key="primarytype" value="magical items"/>
 		<attribute key="description" value="Te devuelve a tu hogar en 10 segundos; moverte o recibir golpes la interrumpe. Se recarga en 15 minutos."/>
 		<attribute key="weight" value="210"/>
-	</item>""",  # era «blank rune»; server/scripts/hogar.lua
+	</item>""",  # era «charged ghost charm» (antes del 22-oct se usaba la «blank rune» 3147); server/scripts/hogar.lua
 }
 PESOS = {"5880": 50, "5901": 100, "3115": 100, "3577": 100, "5909": 50}  # mineral de hierro, madera, hueso, carne, tela
 

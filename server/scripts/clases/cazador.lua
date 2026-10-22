@@ -166,6 +166,41 @@ do
 	spell:register()
 end
 
+-- Crear Flechas: 30 flechas desde nivel 1 para que el Cazador no se quede sin munición (pedido del 22-oct). Van a la
+-- aljaba si ya lleva flechas ahí (hasta 100); si no, a la mochila.
+do
+	local FLECHA, N = 3447, 30
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		local player = creature:getPlayer()
+		if not player then
+			return false
+		end
+		local aljaba = player:getSlotItem(CONST_SLOT_AMMO)
+		if aljaba and aljaba:getId() == FLECHA and aljaba:getCount() + N <= 100 then
+			aljaba:transform(FLECHA, aljaba:getCount() + N)
+		elseif not player:addItem(FLECHA, N, false) then
+			player:sendCancelMessage(Cine.limpio("No te caben más flechas."))
+			player:getPosition():sendMagicEffect(CONST_ME_POFF)
+			return false
+		end
+		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+		return true
+	end
+	spell:name("Crear Flechas")
+	spell:words("crear flechas")
+	spell:group("support")
+	spell:vocation("cazador;true")
+	spell:id(211)
+	spell:cooldown(2 * 1000)
+	spell:groupCooldown(1000)
+	spell:level(1)
+	spell:mana(40)
+	spell:isSelfTarget(true)
+	spell:isAggressive(false)
+	spell:register()
+end
+
 -- El lobo compañero: un monstruo invocado (sigue al Cazador y ataca a su objetivo). Daño según el nivel del amo.
 do
 	local mType = Game.createMonsterType(LOBO)
