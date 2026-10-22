@@ -1,4 +1,5 @@
-// OT-MMO (pantallas de entrada). Login «El Último Faro» (23-oct): el arte del kit VALDREN_Login_Kit va SOLO aquí
+// OT-MMO (pantallas de entrada). 23-oct: el usuario quitó el fondo y el faro animado («el fondo sigue viéndose mal»); queda solo el logo sobre la pizarra.
+// Antes: Login «El Último Faro» (23-oct): el arte del kit VALDREN_Login_Kit va SOLO aquí
 // (fondo de login, lista y crear cuenta; se oculta al entrar al juego). Capas, de abajo arriba:
 //   arte (fondo a pantalla completa, recorte tipo cover) · haz (gira sobre la linterna) · aura (pulso) · reflejo (mar)
 //   · logo + «EL ÚLTIMO FARO» (solo con la ventana de login) · marca y versión.
@@ -20,67 +21,9 @@ Panel
   clipping: true
 
   FaroCapa
-    id: arte
-    image-smooth: true
-    image-source: /images/login/fondo
-
-  // Envoltorio sin imagen centrado en la linterna: UIWidget gira alrededor del centro de su rect y arrastra a
-  // sus hijos, así que el haz (mitad izquierda) gira sobre la linterna sin pintar una mitad vacía.
-  FaroCapa
-    id: haz
-
-    UIWidget
-      id: luz
-      phantom: true
-      focusable: false
-      image-smooth: true
-      image-source: /images/login/haz
-      anchors.right: parent.horizontalCenter
-      anchors.verticalCenter: parent.verticalCenter
-
-  FaroCapa
-    id: reflejo
-    image-smooth: true
-    image-source: /images/login/reflejo
-    opacity: 0.08
-
-  FaroCapa
-    id: aura
-    image-smooth: true
-    image-source: /images/login/aura
-    opacity: 0.8
-
-  FaroCapa
     id: logo
     image-smooth: true
     image-source: /images/login/logo
-    visible: false
-
-  // Sombra de 1 px del subtítulo (legible también sobre la torre iluminada, p. ej. a 390 px de ancho).
-  Label
-    id: subtituloSombra
-    !text: 'EL ÚLTIMO FARO'
-    anchors.top: subtitulo.top
-    anchors.left: subtitulo.left
-    margin-top: 1
-    margin-left: 1
-    ttf-font: $otmmo-font-strong
-    ttf-font-size: $otmmo-size-lg
-    color: #05080Bcc
-    text-auto-resize: true
-    phantom: true
-    visible: false
-
-  Label
-    id: subtitulo
-    !text: 'EL ÚLTIMO FARO'
-    anchors.top: logo.bottom
-    anchors.horizontalCenter: logo.horizontalCenter
-    ttf-font: $otmmo-font-strong
-    ttf-font-size: $otmmo-size-lg
-    color: $otmmo-accent
-    text-auto-resize: true
-    phantom: true
     visible: false
 
   Label

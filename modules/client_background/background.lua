@@ -81,6 +81,7 @@ end
 
 function arrancarFaro()
     pararFaro()
+    do return end -- 23-oct: sin fondo ni faro animado (el usuario los quitó); solo queda el logo
     if not background or not background:isVisible() or sinMovimiento() then
         if background then quieto() end
         return
@@ -105,11 +106,11 @@ end
 -- La ventana baja medio bloque con margin-top (con centerIn, el margen superior desplaza el centro).
 function colocarLogo()
     if not background then return end
-    local logo, sub, sombra, marca = capa('logo'), capa('subtitulo'), capa('subtituloSombra'), capa('marca')
+    local logo, marca = capa('logo'), capa('marca')
     local win = ventanaLogin()
     local visible = win and win:isVisible() and background:isVisible()
     if not visible then
-        logo:hide(); sub:hide(); sombra:hide(); marca:show()
+        logo:hide(); marca:show()
         return
     end
     local W, H = background:getWidth(), background:getHeight()
@@ -120,13 +121,12 @@ function colocarLogo()
     local bloque = 0
     if ancho >= 160 then
         local h = ancho * LOGO_H / LOGO_W
-        bloque = h + 16 + 16                            -- logo, subtítulo y separación con la ventana
+        bloque = h + 16                                 -- logo y separación con la ventana
         local arriba = (H - alto - bloque) / 2
         ponerEn(logo, (W - ancho) / 2, arriba, ancho, h)
-        sub:setMarginTop(-math.floor(h * 18 / LOGO_H))  -- justo bajo el fundido del adorno inferior
-        logo:show(); sub:show(); sombra:show(); marca:hide()
+        logo:show(); marca:hide()
     else
-        logo:hide(); sub:hide(); sombra:hide(); marca:show()           -- no cabe: queda la marca de arriba a la izquierda
+        logo:hide(); marca:show()           -- no cabe: queda la marca de arriba a la izquierda
     end
     local margen = math.floor(bloque / 2 + 0.5)
     if win:getMarginTop() ~= margen then
@@ -136,19 +136,7 @@ end
 
 function colocar()
     if not background then return end
-    local W, H = background:getWidth(), background:getHeight()
-    if W <= 0 or H <= 0 then return end
-    escala = math.max(W / ARTE_W, H / ARTE_H)          -- cover: sin deformar, recorta lo que sobra
-    local aw, ah = ARTE_W * escala, ARTE_H * escala
-    origenX = math.max(W - aw, math.min(0, W * FOCO_X - LINTERNA_X * escala))
-    origenY = (H - ah) * FOCO_Y
-    ponerEn(capa('arte'), origenX, origenY, aw, ah)
-    local haz = capa('haz')
-    centrarEnArte(haz, LINTERNA_X, LINTERNA_Y, HAZ_LARGO * 2, HAZ_ALTO)
-    haz:getChildById('luz'):setSize({ width = math.floor(HAZ_LARGO * escala + 0.5), height = math.floor(HAZ_ALTO * escala + 0.5) })
-    centrarEnArte(capa('aura'), LINTERNA_X, LINTERNA_Y, AURA, AURA)
-    centrarEnArte(capa('reflejo'), REFLEJO_X, REFLEJO_Y, REFLEJO_W, REFLEJO_H)
-    colocarLogo()
+    colocarLogo() -- 23-oct: sin capas del faro; solo el logo encima de la ventana de login
 end
 
 -- public functions
