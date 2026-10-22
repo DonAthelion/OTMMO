@@ -28,6 +28,7 @@ Module
     - game_talentos
     - game_misiones
     - game_mapa
+    - game_libro
     - game_mercado
     - game_avisos
     - game_objetivo

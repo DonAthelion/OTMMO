@@ -1,0 +1,253 @@
+// OT-MMO: libro de hechizos (P). Lo pinta game_libro.lua con SpellInfo (gamelib/spells.lua), las explicaciones de
+// datos.lua y la rama de game_talentos. Misma piel que talentos, misiones y mapa.
+LibroPestana < UIWidget
+  height: 26
+  focusable: false
+  ttf-font: cinzel
+  ttf-font-size: 11
+  color: #8a8170
+  text-align: center
+  border-width-bottom: 2
+  border-color: #00000000
+  $hover:
+    color: #ebe5d8
+  $checked:
+    color: #ebe5d8
+    border-color: #c7a86b
+  $disabled:
+    color: #4b4539
+
+LibroCelda < UIWidget
+  size: 92 80
+  focusable: false
+
+  UIWidget
+    id: marco
+    size: 42 42
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 4
+    background-color: #0b0a08
+    border-width: 1
+    border-color: #4b4539
+    phantom: true
+
+    UIWidget
+      id: icono
+      size: 32 32
+      anchors.centerIn: parent
+      phantom: true
+
+  Label
+    id: nombre
+    anchors.top: marco.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 4
+    height: 26
+    text-align: top
+    text-wrap: true
+    ttf-font: geistmono
+    ttf-font-size: 9
+    color: #b9b1a1
+    phantom: true
+
+LibroDato < Panel
+  height: 16
+
+  Label
+    id: clave
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    width: 70
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #8a8170
+    phantom: true
+
+  Label
+    id: valor
+    anchors.left: clave.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #ebe5d8
+    phantom: true
+
+MainWindow
+  id: ventanaLibro
+  size: 660 480
+  text: Libro de hechizos
+  background-color: #0e0d0bec
+  @onEscape: modules.game_libro.toggle()
+
+  Panel
+    id: pestanas
+    anchors.top: parent.top
+    anchors.left: parent.left
+    width: 320
+    height: 26
+    layout:
+      type: horizontalBox
+      spacing: 18
+
+  UIWidget
+    id: raya
+    anchors.top: pestanas.bottom
+    anchors.left: parent.left
+    width: 320
+    height: 1
+    background-color: #2a2620
+    phantom: true
+
+  Panel
+    id: rejilla
+    anchors.top: raya.bottom
+    anchors.left: parent.left
+    anchors.bottom: pista.top
+    width: 320
+    margin-top: 12
+    layout:
+      type: grid
+      cell-size: 100 84
+      cell-spacing: 4
+      num-columns: 3
+      flow: true
+
+  Label
+    id: vacia
+    anchors.top: raya.bottom
+    anchors.left: parent.left
+    width: 300
+    margin-top: 14
+    text-wrap: true
+    text-auto-resize: true
+    text-align: center
+    ttf-font: geistmono
+    ttf-font-size: 11
+    color: #8a8170
+    visible: false
+
+  Label
+    id: pista
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    width: 320
+    text-wrap: true
+    text-auto-resize: true
+    ttf-font: geistmono
+    ttf-font-size: 9
+    color: #6b6355
+    text: Arrastra una habilidad a tu barra. Clic derecho: al primer hueco libre.
+
+  UIWidget
+    id: separador
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: rejilla.right
+    margin-left: 14
+    width: 1
+    background-color: #2a2620
+    phantom: true
+
+  Panel
+    id: ficha
+    anchors.top: parent.top
+    anchors.left: separador.right
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-left: 18
+
+    UIWidget
+      id: marco
+      size: 54 54
+      anchors.top: parent.top
+      anchors.left: parent.left
+      background-color: #0b0a08
+      border-width: 1
+      border-color: #c7a86b
+      phantom: true
+
+      UIWidget
+        id: icono
+        size: 48 48
+        anchors.centerIn: parent
+        phantom: true
+
+    Label
+      id: nombre
+      anchors.top: marco.top
+      anchors.left: marco.right
+      anchors.right: parent.right
+      margin-left: 12
+      margin-top: 6
+      height: 22
+      ttf-font: cinzel
+      ttf-font-size: 16
+      color: #ebe5d8
+
+    Label
+      id: tipo
+      anchors.top: nombre.bottom
+      anchors.left: nombre.left
+      anchors.right: parent.right
+      margin-top: 4
+      ttf-font: geistmono
+      ttf-font-size: 10
+      color: #a3824c
+
+    Panel
+      id: datos
+      anchors.top: marco.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 16
+      layout:
+        type: verticalBox
+        fit-children: true
+
+    UIWidget
+      id: raya
+      anchors.top: datos.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 12
+      height: 1
+      background-color: #2a2620
+      phantom: true
+
+    Label
+      id: texto
+      anchors.top: raya.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 12
+      text-wrap: true
+      text-auto-resize: true
+      ttf-font: geistmono
+      ttf-font-size: 11
+      color: #b9b1a1
+
+    Label
+      id: cifra
+      anchors.top: texto.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 12
+      text-wrap: true
+      text-auto-resize: true
+      ttf-font: geistmono
+      ttf-font-size: 11
+      color: #c7a86b
+
+    Label
+      id: estado
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      text-wrap: true
+      text-auto-resize: true
+      ttf-font: geistmono
+      ttf-font-size: 10
+      color: #8a8170

@@ -1,0 +1,9 @@
+Module
+  name: game_libro
+  description: OT-MMO - libro de hechizos (P): habilidades de la clase y de la rama, con su explicacion; se arrastran a la barra
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ datos, game_libro ]
+  @onLoad: libroController:init()
+  @onUnload: libroController:terminate()

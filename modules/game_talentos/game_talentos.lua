@@ -393,6 +393,9 @@ local function onOpcode(protocol, opcode, buffer)
             local r = ramaActual()
             ponerEnBarra(r and r.firma.palabras)
         end
+        if modules.game_libro and modules.game_libro.alCambiarRama then
+            modules.game_libro.alCambiarRama()
+        end
         if abrirAlLlegar or d.abrir or ventana:isVisible() then
             abrirAlLlegar = false
             pintar()
@@ -436,6 +439,15 @@ function deshacer()
     plan = {}
     pintarArbol()
     mostrarFicha(nil)
+end
+
+-- Para game_libro (libro de hechizos): ramas de la clase y la elegida, sin abrir la ventana.
+function getRamas()
+    return datos and datos.ramas, datos and datos.espec
+end
+
+function pedirDatos()
+    enviar('P')
 end
 
 -- Para probar la ventana sin servidor: modules.game_talentos.probar('<json>')
