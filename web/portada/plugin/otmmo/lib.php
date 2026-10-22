@@ -1,0 +1,335 @@
+<?php
+/**
+ * Reglas de cuentas y personajes de OT-MMO para la portada. Son las MISMAS que server/cuentas/cuentas.py (la ventana
+ * «Crear cuenta» del cliente): si cambia una, cambiar la otra. La autoridad es el servidor: el formulario solo propone.
+ */
+defined('MYAAC') or die('Direct access not allowed!');
+
+// Personaje inicial: ciudad 1 («Vigilia») del mapa propio.
+const OTMMO_TOWN_ID = 1;
+const OTMMO_LOOKTYPE = ['hombre' => 128, 'mujer' => 136];
+const OTMMO_SEXO = ['hombre' => 1, 'mujer' => 0];
+const OTMMO_RESERVADOS = ['gm', 'god', 'admin', 'cm', 'tutor', 'staff', 'soporte', 'moderador'];
+
+/** Clases de la Fase 1 (vida/maná/capacidad = CLASES de cuentas.py y de server/scripts/talkactions/clase.lua). */
+function otmmo_clases(): array
+{
+	return [
+		'guardian' => ['vocation' => 4, 'vida' => 300, 'mana' => 40, 'cap' => 470, 'nombre' => 'Guardián',
+			'rol' => 'Tanque · Cuerpo a cuerpo', 'texto' => 'Atrae los golpes y los aguanta para que nadie del grupo caiga.'],
+		'druida' => ['vocation' => 2, 'vida' => 200, 'mana' => 160, 'cap' => 420, 'nombre' => 'Druida',
+			'rol' => 'Sanador · Apoyo · Daño', 'texto' => 'Mantiene vivo al grupo o hace caer la tormenta.'],
+		'hechicero' => ['vocation' => 1, 'vida' => 180, 'mana' => 180, 'cap' => 400, 'nombre' => 'Hechicero',
+			'rol' => 'Daño mágico', 'texto' => 'Fuego, hielo o maná puro: frágil de cerca, devastador de lejos.'],
+		'cazador' => ['vocation' => 3, 'vida' => 220, 'mana' => 110, 'cap' => 440, 'nombre' => 'Cazador',
+			'rol' => 'Distancia · Mascota', 'texto' => 'Arco, flechas y un lobo fiel. La clase más amable para empezar.'],
+		'brujo' => ['vocation' => 11, 'vida' => 180, 'mana' => 180, 'cap' => 400, 'nombre' => 'Brujo',
+			'rol' => 'Daño en el tiempo · Invocaciones', 'texto' => 'Roba vida, la guarda como ceniza y la gasta en manifestaciones del Pozo.'],
+	];
+}
+
+/** Nombre de clase por id de vocación (las promociones 5-8 y el Monje por si aparecen en la BD). */
+function otmmo_nombre_vocacion(int $id): string
+{
+	static $nombres = [0 => 'Sin clase', 1 => 'Hechicero', 2 => 'Druida', 3 => 'Cazador', 4 => 'Guardián', 5 => 'Hechicero',
+		6 => 'Druida', 7 => 'Cazador', 8 => 'Guardián', 9 => 'Monje', 10 => 'Monje', 11 => 'Brujo'];
+	return $nombres[$id] ?? 'Sin clase';
+}
+
+function oe($texto): string
+{
+	return htmlspecialchars((string)$texto, ENT_QUOTES, 'UTF-8');
+}
+
+/** accounts.name (varchar 32, UNIQUE) derivado del email: la BD misma impide dos cuentas con el mismo email. */
+function otmmo_nombre_cuenta(string $email): string
+{
+	return 'e' . substr(sha1(strtolower($email)), 0, 31);
+}
+
+function otmmo_error_email(string $email): ?string
+{
+	global $db;
+	if ($email === '' || strlen($email) > 254
+		|| !preg_match('/^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$/', $email)) {
+		return 'El email no tiene un formato válido.';
+	}
+	$st = $db->prepare('SELECT 1 FROM `accounts` WHERE `email` = ? OR `name` = ?');
+	$st->execute([$email, otmmo_nombre_cuenta($email)]);
+	return $st->fetch() ? 'Ya existe una cuenta con ese email.' : null;
+}
+
+/** Mismos requisitos que checkpassword de cuentas.py; devuelve la lista de lo que falta. */
+function otmmo_faltas_contrasena(string $pw): array
+{
+	$faltas = [];
+	if (strlen($pw) < 8 || strlen($pw) > 64) $faltas[] = 'entre 8 y 64 caracteres';
+	if (!preg_match('/[a-z]/', $pw)) $faltas[] = 'una minúscula';
+	if (!preg_match('/[A-Z]/', $pw)) $faltas[] = 'una mayúscula';
+	if (!preg_match('/[0-9]/', $pw)) $faltas[] = 'un número';
+	if ($pw !== '' && !preg_match('/^[\x21-\x7E]+$/', $pw)) $faltas[] = 'solo letras, números y símbolos sin espacios ni acentos';
+	return $faltas;
+}
+
+function otmmo_error_nombre(string $nombre): ?string
+{
+	global $db;
+	$len = strlen($nombre);
+	if ($len < 3 || $len > 25) {
+		return 'El nombre debe tener entre 3 y 25 letras.';
+	}
+	$palabras = explode(' ', $nombre);
+	if (count($palabras) > 3) {
+		return 'Usa como máximo 3 palabras.';
+	}
+	foreach ($palabras as $p) {
+		// Solo A-Z: el cliente pinta cp1252 y Canary manda el nombre tal cual (UTF-8); «Muñoz» saldría roto en el juego.
+		if (!preg_match("/^[A-Z][a-z']{1,13}$/", $p)) {
+			return 'Usa solo letras sin acentos; cada palabra empieza con mayúscula.';
+		}
+		if (in_array(strtolower($p), OTMMO_RESERVADOS, true)) {
+			return 'Ese nombre está reservado.';
+		}
+	}
+	$st = $db->prepare('SELECT 1 FROM `players` WHERE `name` = ?');
+	$st->execute([$nombre]);
+	return $st->fetch() ? 'Ese nombre ya está en uso.' : null;
+}
+
+/**
+ * «Premium»: premdays > 0 o cuenta de staff (type >= 3), igual que server/cuentas/cuentas.py (cambio del 22-oct en
+ * curso), y además accounts.lastday en el futuro, que es como lo calcula Canary.
+ */
+function otmmo_es_premium(int $cuentaId): bool
+{
+	global $db;
+	$st = $db->prepare('SELECT `premdays`, `lastday`, `type` FROM `accounts` WHERE `id` = ?');
+	$st->execute([$cuentaId]);
+	$c = $st->fetch(PDO::FETCH_ASSOC);
+	return $c && ((int)$c['premdays'] > 0 || (int)$c['lastday'] > time() || (int)$c['type'] >= 3);
+}
+
+function otmmo_limite_personajes(int $cuentaId): int
+{
+	return otmmo_es_premium($cuentaId) ? (int)config('otmmo_limite_personajes_premium') : (int)config('otmmo_limite_personajes');
+}
+
+function otmmo_personajes(int $cuentaId): array
+{
+	global $db;
+	$st = $db->prepare('SELECT `id`, `name`, `level`, `vocation`, `sex` FROM `players` WHERE `account_id` = ? AND `deletion` = 0 ORDER BY `id`');
+	$st->execute([$cuentaId]);
+	return $st->fetchAll(PDO::FETCH_ASSOC);
+}
+
+/** Valida sexo, clase y nombre. Devuelve [campo => mensaje]. */
+function otmmo_errores_personaje(string $nombre, string $sexo, string $clase): array
+{
+	$err = [];
+	if (!isset(OTMMO_SEXO[$sexo])) $err['sexo'] = 'Elige el sexo del personaje.';
+	if (!isset(otmmo_clases()[$clase])) $err['clase'] = 'Elige la clase del personaje.';
+	if ($e = otmmo_error_nombre($nombre)) $err['nombre'] = $e;
+	return $err;
+}
+
+/** INSERT del personaje: mismas columnas y valores que cuentas.py (más `created`, que lee MyAAC). Dentro de la transacción de quien llama. */
+function otmmo_insertar_personaje(int $cuentaId, string $nombre, string $sexo, string $clase): void
+{
+	global $db;
+	$c = otmmo_clases()[$clase];
+	$st = $db->prepare('INSERT INTO `players` (`name`, `group_id`, `account_id`, `level`, `vocation`, `health`, `healthmax`,'
+		. ' `experience`, `looktype`, `lookhead`, `lookbody`, `looklegs`, `lookfeet`, `mana`, `manamax`, `town_id`, `conditions`,'
+		. ' `cap`, `sex`, `created`) VALUES (?, 1, ?, 1, ?, ?, ?, 0, ?, 78, 106, 116, 95, ?, ?, ?, \'\', ?, ?, ?)');
+	$st->execute([$nombre, $cuentaId, $c['vocation'], $c['vida'], $c['vida'], OTMMO_LOOKTYPE[$sexo], $c['mana'], $c['mana'],
+		OTMMO_TOWN_ID, $c['cap'], OTMMO_SEXO[$sexo], time()]);
+}
+
+/**
+ * Límite de cuentas creadas por IP y hora (como CREATE_LIMIT de cuentas.py), en un archivo de la cache de MyAAC.
+ * ponytail: un solo contenedor; si hay réplicas, mover a la BD.
+ */
+function otmmo_registros_ip(string $ip, bool $registrar): int
+{
+	$ruta = CACHE . 'otmmo-registros.json';
+	$f = fopen($ruta, 'c+');
+	if (!$f) {
+		return 0;
+	}
+	flock($f, LOCK_EX);
+	$datos = json_decode(stream_get_contents($f) ?: '{}', true) ?: [];
+	$ahora = time();
+	foreach ($datos as $k => $veces) {
+		$datos[$k] = array_values(array_filter($veces, fn($t) => $ahora - $t < 3600));
+		if (!$datos[$k]) unset($datos[$k]);
+	}
+	if ($registrar) {
+		$datos[$ip][] = $ahora;
+	}
+	ftruncate($f, 0);
+	rewind($f);
+	fwrite($f, json_encode($datos));
+	flock($f, LOCK_UN);
+	fclose($f);
+	return count($datos[$ip] ?? []);
+}
+
+/** Inicia sesión en MyAAC con la cuenta recién creada (lo mismo que hace system/pages/account/login.php). */
+function otmmo_iniciar_sesion(int $cuentaId, string $contrasena): void
+{
+	session_regenerate_id();
+	setSession('account', $cuentaId);
+	setSession('password', encrypt($contrasena));
+}
+
+/** Campo oculto con el token CSRF de MyAAC. */
+function otmmo_csrf(): string
+{
+	return '<input type="hidden" name="csrf_token" value="' . oe(csrfToken()) . '">';
+}
+
+// --- IP del jugador -------------------------------------------------------------------------------------------------
+
+/** Privada, de loopback o reservada: la de un proxy propio (Caddy, red de Docker), nunca la de un jugador. */
+function otmmo_ip_de_confianza(string $ip): bool
+{
+	return filter_var($ip, FILTER_VALIDATE_IP) !== false
+		&& filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false;
+}
+
+/**
+ * IP real del jugador detrás de los Caddy (como server/cuentas/cuentas.py, que lee X-Forwarded-For). Solo se hace caso a
+ * X-Forwarded-For si quien conecta es un proxy de confianza (red privada), y se recorre de derecha a izquierda saltando
+ * proxies privados: la primera IP pública es la que vio nuestro primer proxy. Así un jugador no puede inventarse la IP
+ * escribiendo su propia cabecera (lo que él ponga queda a la izquierda y no se lee).
+ */
+function otmmo_ip_cliente(): string
+{
+	$ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+	if (!otmmo_ip_de_confianza($ip)) {
+		return $ip;
+	}
+	$saltos = array_reverse(array_filter(array_map('trim', explode(',', (string)($_SERVER['HTTP_X_FORWARDED_FOR'] ?? '')))));
+	foreach ($saltos as $salto) {
+		if (filter_var($salto, FILTER_VALIDATE_IP) === false) {
+			break;
+		}
+		$ip = $salto;
+		if (!otmmo_ip_de_confianza($salto)) {
+			break;
+		}
+	}
+	return $ip;
+}
+
+// --- Listas públicas ------------------------------------------------------------------------------------------------
+
+/**
+ * Personajes que nunca salen en listas públicas: cuenta 1 («Sample» de Canary y GOD), staff (group_id > 1), borrados y
+ * ocultos (players.hide). $a es el alias de la tabla players en la consulta.
+ */
+function otmmo_filtro_publico(string $a = 'p'): string
+{
+	return "`$a`.`group_id` = 1 AND `$a`.`account_id` <> 1 AND `$a`.`deletion` = 0 AND `$a`.`hide` = 0";
+}
+
+/** Además de lo anterior, fuera los personajes de prueba (config.portada.php: patrones con * y lista de nombres). */
+function otmmo_filtro_clasificacion(string $a = 'p'): string
+{
+	global $db;
+	$sql = otmmo_filtro_publico($a);
+	foreach ((array)config('otmmo_clasificacion_excluir_patrones') as $patron) {
+		$like = strtr((string)$patron, ['\\' => '\\\\', '%' => '\\%', '_' => '\\_', '*' => '%']);
+		$sql .= " AND `$a`.`name` NOT LIKE " . $db->quote($like);
+	}
+	$nombres = array_filter(array_map('strval', (array)config('otmmo_clasificacion_excluir_nombres')));
+	if ($nombres) {
+		$sql .= " AND `$a`.`name` NOT IN (" . implode(', ', array_map([$db, 'quote'], $nombres)) . ')';
+	}
+	return $sql;
+}
+
+/** Ids de vocación de cada clase (base y promoción). */
+function otmmo_vocaciones_de_clase(string $clave): array
+{
+	return ['guardian' => [4, 8], 'druida' => [2, 6], 'hechicero' => [1, 5], 'cazador' => [3, 7], 'brujo' => [11]][$clave] ?? [];
+}
+
+// --- Formato --------------------------------------------------------------------------------------------------------
+
+function otmmo_zona(): DateTimeZone
+{
+	return new DateTimeZone(config('otmmo_zona_reinicio'));
+}
+
+/** «22 oct 2026» (con hora si $hora). */
+function otmmo_fecha(int $t, bool $hora = false): string
+{
+	static $meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+	$d = (new DateTime('@' . $t))->setTimezone(otmmo_zona());
+	return $d->format('j') . ' ' . $meses[(int)$d->format('n') - 1] . ' ' . $d->format('Y') . ($hora ? ', ' . $d->format('H:i') : '');
+}
+
+function otmmo_hace(int $t): string
+{
+	$s = max(0, time() - $t);
+	if ($s < 3600) return 'hace ' . max(1, intdiv($s, 60)) . ' min';
+	if ($s < 86400) return 'hace ' . intdiv($s, 3600) . ' h';
+	$d = intdiv($s, 86400);
+	if ($d === 1) return 'ayer';
+	return $d < 30 ? "hace $d días" : otmmo_fecha($t);
+}
+
+function otmmo_num(int $n): string
+{
+	return number_format($n, 0, '.', ',');
+}
+
+function otmmo_enlace_personaje(string $nombre): string
+{
+	return '<a href="' . oe(getLink('personajes/' . rawurlencode($nombre))) . '">' . oe($nombre) . '</a>';
+}
+
+/** Nombres y títulos de los logros, de la lista del propio juego (server/scripts/logros/logros.lua, montado :ro). */
+function otmmo_logros_info(): array
+{
+	static $info = null;
+	if ($info !== null) {
+		return $info;
+	}
+	$info = [];
+	$lua = @file_get_contents('/srv/servidor/logros.lua');
+	if ($lua && preg_match_all('/\{\s*"([a-z0-9_]+)",\s*"([^"]+)",\s*"([^"]*)",\s*"[^"]*",\s*\d+(?:,\s*"([^"]+)")?/u', $lua, $mm, PREG_SET_ORDER)) {
+		foreach ($mm as $l) {
+			$info[$l[1]] = ['nombre' => $l[2], 'texto' => $l[3], 'titulo' => $l[4] ?? ''];
+		}
+	}
+	return $info;
+}
+
+/** Hora del reinicio diario en la zona del juego (globalServerSaveTime de config.lua está en UTC), o null. */
+function otmmo_hora_reinicio(): ?string
+{
+	global $config;
+	$guardado = trim((string)($config['lua']['globalServerSaveTime'] ?? ''), "\"' ");
+	if (!preg_match('/^(\d{1,2}):(\d{2})/', $guardado, $m)) {
+		return null;
+	}
+	$hora = new DateTime('today ' . $m[1] . ':' . $m[2], new DateTimeZone('UTC'));
+	return $hora->setTimezone(otmmo_zona())->format('H:i');
+}
+
+/** Página no encontrada dentro del tema (la de MyAAC está en inglés). */
+function otmmo_no_encontrado(string $texto = 'Esa página no existe o ya no está disponible.'): void
+{
+	global $title;
+	http_response_code(404);
+	$title = 'No encontrado';
+	echo '<header class="cab-pagina"><h1>No encontrado</h1><p class="bajada">' . oe($texto) . '</p></header>'
+		. '<p><a class="boton boton-sec" href="' . oe(BASE_URL) . '">Volver a la portada</a></p>';
+}
+
+/** Los rangos que crea Canary al fundar un gremio vienen en inglés; los que pongan los jugadores se dejan tal cual. */
+function otmmo_rango(string $rango): string
+{
+	return ['The Leader' => 'Líder', 'Vice-Leader' => 'Segundo al mando', 'Member' => 'Miembro'][$rango] ?? $rango;
+}

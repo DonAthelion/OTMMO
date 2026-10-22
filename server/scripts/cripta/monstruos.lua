@@ -1,5 +1,5 @@
--- Enemigos de La Cripta del Rey Hueco (fase 2). Balance pensado para un grupo de 4 de nivel ~8
--- (Guardián, Druida, Hechicero y uno más). Las habilidades especiales (cono, carga, marcas, invocaciones)
+-- Enemigos de La Cripta del Rey Hueco (fase 2). Etapa B (22-oct): nivel 18-22, cierre del tramo 1-20, grupo de 4
+-- (1 tanque, 1 sanador, 2 de daño). Números por encima de Gorruk (16-20): antes estaban pensados para nivel ~8. Las habilidades especiales (cono, carga, marcas, invocaciones)
 -- no están aquí: las controla server/scripts/cripta/cripta.lua.
 -- Canary carga los scripts en orden indefinido: este archivo no usa nada de los demás al cargarse.
 -- Nombres sin acentos: el cliente pinta cp1252 y Canary envía el nombre tal cual.
@@ -44,23 +44,23 @@ end
 definir({
 	nombre = "Capitan Osario",
 	descripcion = "el capitan osario",
-	experiencia = 150,
+	experiencia = 600, -- antes 150
 	outfit = { lookType = 298 },
-	vida = 600,
-	defensa = 8, armadura = 8,
-	voces = { interval = 6000, chance = 20, { text = "Formen filas, huesos!", yell = true } },
-	ataques = { { name = "melee", interval = 2000, chance = 100, minDamage = -8, maxDamage = -30 } },
+	vida = 1600, -- antes 600
+	defensa = 12, armadura = 10,
+	voces = { interval = 6000, chance = 20, { text = "Formen filas! La guardia no termina!", yell = true } },
+	ataques = { { name = "melee", interval = 2000, chance = 100, minDamage = -25, maxDamage = -90 } }, -- antes 8-30
 })
 
 -- Encuentro 2: el Osario. Su carga en línea (telegrafiada) la lanza cripta.lua.
 definir({
 	nombre = "Campeon Caido",
 	descripcion = "el campeon caido",
-	experiencia = 250,
+	experiencia = 900, -- antes 250
 	outfit = { lookType = 306 }, -- aspecto del «undead gladiator»
-	vida = 900,
-	defensa = 10, armadura = 10,
-	ataques = { { name = "melee", interval = 2000, chance = 100, minDamage = -10, maxDamage = -35 } },
+	vida = 2200, -- antes 900
+	defensa = 14, armadura = 12,
+	ataques = { { name = "melee", interval = 2000, chance = 100, minDamage = -30, maxDamage = -100 } }, -- antes 10-35
 })
 
 -- Invocación de la fase 2 del Rey Hueco.
@@ -69,24 +69,29 @@ definir({
 	descripcion = "un siervo hueco",
 	experiencia = 0,
 	outfit = { lookType = 37 },
-	vida = 120,
+	vida = 400, -- antes 120
 	velocidad = 90,
-	defensa = 2, armadura = 2,
-	ataques = { { name = "melee", interval = 2000, chance = 100, minDamage = -4, maxDamage = -14 } },
+	defensa = 4, armadura = 4,
+	ataques = { { name = "melee", interval = 2000, chance = 100, minDamage = -15, maxDamage = -45 } }, -- antes 4-14
 })
 
 -- Jefe final. Sus fases, inmunidades y ataques especiales: Cripta.rey en cripta.lua.
 definir({
 	nombre = "Rey Hueco",
 	descripcion = "el Rey Hueco",
-	experiencia = 1200,
+	experiencia = 6000, -- antes 1200 (Gorruk: 4000)
 	outfit = { lookType = 300 }, -- aspecto del «grim reaper»
-	vida = 3000,
+	vida = 7500, -- antes 3000 (Gorruk: 5200)
 	raza = "undead",
 	velocidad = 70,
-	defensa = 12, armadura = 12,
+	defensa = 16, armadura = 14,
 	empuja = true,
 	eventos = { "ReyHuecoDanio", "ReyHuecoMuerte" },
-	voces = { interval = 8000, chance = 15, { text = "Mi reino no termina con mi carne.", yell = true } },
-	ataques = { { name = "melee", interval = 2000, chance = 100, minDamage = -15, maxDamage = -45 } },
+	-- Canon (Biblia §3): Edric se sacrificó y perdió su identidad. No es un rey que se niega a morir: es un cascarón
+	-- que repite ecos de un juramento sin entenderlo. Voces sin acentos (el nombre y las voces van tal cual al cliente).
+	voces = { interval = 8000, chance = 15,
+		{ text = "...que no se apague... la luz...", yell = true },
+		{ text = "Lo jure... ya no se a quien...", yell = true },
+		{ text = "Nadie pasa. Esa fue... la promesa.", yell = true } },
+	ataques = { { name = "melee", interval = 2000, chance = 100, minDamage = -40, maxDamage = -115 } }, -- antes 15-45
 })

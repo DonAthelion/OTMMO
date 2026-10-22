@@ -99,6 +99,19 @@ local function posadero(npc, player, msg, h)
 	return false
 end
 
+-- Rumores de Brann (Biblia §8, capa 1): rotan por día. Canon (§3, §5): el Rey Hueco es un rey que perdió su nombre, no
+-- uno que se niega a morir; en el tramo 1-20 se oye de marcas raras, nunca qué es el Pozo.
+local RUMORES = {
+	"Dicen que bajo el puerto, en la cripta, hay un rey que ya no sabe su nombre. Repite algo, siempre lo mismo, como quien reza.",
+	"Mi abuela juraba que una noche se apagaron ocho fuegos más allá del mar. Ocho. Y que solo el nuestro siguió encendido.",
+	"Llegan cajas al malecón con una marca rara: nueve rayos alrededor de una llama. Nadie en el puerto admite que sean suyas.",
+	"En las Tierras Grises un coloso de ceniza camina de noche. Los que vuelven de allí no hablan mucho.",
+	"Anselmo, el farero, no baja del cabo ni para comer. Dice que la linterna pide más de lo que le dan.",
+}
+local function rumorDelDia()
+	return RUMORES[(tonumber(os.date("%j")) or 1) % #RUMORES + 1]
+end
+
 local pendientes = {} -- [playerId] = true: Corvo espera un «sí» para reiniciar los talentos
 local establo = {} -- [playerId] = clave de Monturas.BASICAS que Gaspar espera confirmar con «sí»
 
@@ -174,9 +187,30 @@ local NPCS = {
 		},
 		responder = function(npc, player, msg, h)
 			if msg:find("rumor") then
-				return decir(npc, player, h, "Dicen que bajo la cripta del puerto un rey de huesos se niega a morir. Y que en las Tierras Grises un coloso de ceniza camina de noche.")
+				return decir(npc, player, h, rumorDelDia())
 			end
 			return posadero(npc, player, msg, h)
+		end,
+	}),
+	-- El Último Faro (rehacer_vigilia.mts, FARO_C 1606,1467; casilla libre en el piso de abajo de la torre, zona
+	-- protegida 15): el farero. Recibe la cadena «Nueve rayos» (misiones/datos_faro.lua) y da la del medallón.
+	crear({
+		nombre = "Anselmo", descripcion = "Anselmo, el farero del Último Faro", pos = Position(1606, 1467, 7),
+		outfit = { lookType = 128, lookHead = 0, lookBody = 86, lookLegs = 86, lookFeet = 116, lookAddons = 0 },
+		voz = "La linterna no se apaga. No mientras yo suba esas escaleras.",
+		saludo = "Cierra la puerta, |PLAYERNAME|, que entra la sal. ¿Vienes por el {faro}, por la {linterna} o por esa {marca}?",
+		adios = "Mira la luz al volver a casa. Siempre está ahí.",
+		responder = function(npc, player, msg, h)
+			if msg:find("linterna") then
+				return decir(npc, player, h, "Cercos de hierro, cristal pulido, aceite y cadenas. Las piezas se gastan de una forma que mi maestro tampoco entendía. Se cambian, y basta. Si faltan, la luz tiembla.")
+			elseif msg:find("marca") or msg:find("rayo") then
+				return decir(npc, player, h, "Nueve rayos alrededor de una llama. Está en la placa de bronce de la puerta, tan vieja como la torre. Qué significa, ya nadie lo sabe.")
+			elseif msg:find("fuego") then
+				return decir(npc, player, h, "Mi abuelo decía que una noche se apagaron ocho fuegos más allá del mar. Cuentos de farero... supongo.")
+			elseif msg:find("faro") then
+				return decir(npc, player, h, "Vigilia nació alrededor de esta luz. Yo solo la mantengo encendida, y cada invierno cuesta más. Pregúntame por la {linterna}, si quieres, o por los {fuegos}.")
+			end
+			return false
 		end,
 	}),
 	-- Maestro de clase: reinicia los talentos por oro (server/scripts/talentos/talentos.lua). Dos pasos: «olvidar» y «sí».

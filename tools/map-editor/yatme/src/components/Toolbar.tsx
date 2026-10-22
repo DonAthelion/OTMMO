@@ -226,6 +226,8 @@ export function Toolbar({
         'separator',
         { label: 'Map Properties...', disabled: !hasMap, onClick: onOpenMapProperties },
         { label: 'Edit Towns...', disabled: !hasMap, onClick: onOpenEditTowns },
+        'separator',
+        { label: 'Diagnóstico de casas', shortcut: 'Shift+D', disabled: !hasMap, checked: editorSettings.showHouseDiagnostics, onClick: () => onToggleSetting('showHouseDiagnostics') },
       ],
     },
     {
@@ -242,6 +244,7 @@ export function Toolbar({
         { heading: 'Overlays' },
         { label: 'Show Zones', checked: editorSettings.showZoneOverlay, onClick: () => onToggleSetting('showZoneOverlay') },
         { label: 'Show Houses', checked: editorSettings.showHouseOverlay, onClick: () => onToggleSetting('showHouseOverlay') },
+        { label: 'Diagnóstico de casas', shortcut: 'Shift+D', checked: editorSettings.showHouseDiagnostics, onClick: () => onToggleSetting('showHouseDiagnostics') },
         { label: 'Show Waypoints', checked: editorSettings.showWaypointOverlay, onClick: () => onToggleSetting('showWaypointOverlay') },
         { label: 'Show Lights', shortcut: 'L', checked: editorSettings.showLights, onClick: () => onToggleSetting('showLights') },
         { label: 'Show Minimap', shortcut: 'Shift+M', checked: editorSettings.showMinimap, onClick: () => onToggleSetting('showMinimap') },

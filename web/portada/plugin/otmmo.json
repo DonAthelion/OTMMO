@@ -1,0 +1,57 @@
+{
+	"name": "VALDREN",
+	"description": "Portada, cuentas, personajes, clasificación y gremios de VALDREN con las reglas del juego (mismas que server/cuentas/cuentas.py). Sustituye a las páginas de MyAAC que ve un jugador; las que no tienen versión propia dan «no disponible».",
+	"version": "2.0",
+	"author": "Equipo VALDREN",
+	"contact": "",
+	"require": { "myaac": "1.9" },
+	"routes-default-priority": 100,
+	"routes": {
+		"Portada": { "pattern": "/", "file": "plugins/otmmo/portada.php", "method": "GET" },
+
+		"Novedades": { "pattern": "/novedades", "file": "plugins/otmmo/novedades.php", "method": "GET" },
+		"Novedad": { "pattern": "/novedades/{id:int}", "file": "plugins/otmmo/novedades.php", "method": "GET" },
+		"Novedades (MyAAC)": { "pattern": "/news", "file": "plugins/otmmo/novedades.php", "method": "GET" },
+		"Archivo (MyAAC)": { "pattern": "/news/archive", "file": "plugins/otmmo/novedades.php", "method": "GET" },
+		"Novedad (MyAAC)": { "pattern": "/news/{id:int}", "file": "plugins/otmmo/novedades.php", "method": "GET" },
+		"Novedad archivo (MyAAC)": { "pattern": "/news/archive/{id:int}", "file": "plugins/otmmo/novedades.php", "method": "GET" },
+
+		"Clasificación": { "pattern": "/clasificacion", "file": "plugins/otmmo/clasificacion.php", "method": "GET" },
+		"Clasificación (MyAAC)": { "redirect_from": "/highscores", "redirect_to": "clasificacion" },
+		"Clasificación (MyAAC, con filtros)": { "pattern": "/highscores/{resto:.+}", "file": "plugins/otmmo/clasificacion.php", "method": "GET" },
+
+		"En línea": { "pattern": "/en-linea", "file": "plugins/otmmo/en-linea.php", "method": "GET" },
+		"En línea (MyAAC)": { "redirect_from": "/online", "redirect_to": "en-linea" },
+
+		"Personajes": { "pattern": "/personajes", "file": "plugins/otmmo/personaje.php", "method": "GET" },
+		"Ficha de personaje": { "pattern": "/personajes/{name:[^/]+}", "file": "plugins/otmmo/personaje.php", "method": "GET" },
+		"Personajes (MyAAC)": { "pattern": "/characters", "file": "plugins/otmmo/personaje.php", "method": "GET,POST" },
+		"Ficha de personaje (MyAAC)": { "pattern": "/characters/{name:[^/]+}", "file": "plugins/otmmo/personaje.php", "method": "GET,POST" },
+
+		"Gremios": { "pattern": "/gremios", "file": "plugins/otmmo/gremios.php", "method": "GET" },
+		"Ficha de gremio": { "pattern": "/gremios/{guild:[^/]+}", "file": "plugins/otmmo/gremios.php", "method": "GET" },
+		"Gremios (MyAAC)": { "pattern": "/guilds", "file": "plugins/otmmo/gremios.php", "method": "GET,POST" },
+		"Ficha de gremio (MyAAC)": { "pattern": "/guilds/{guild:[^/]+}", "file": "plugins/otmmo/gremios.php", "method": "GET,POST" },
+
+		"Crear cuenta": { "pattern": "/account/create", "file": "plugins/otmmo/crear-cuenta.php", "method": "GET,POST" },
+		"Crear personaje": { "pattern": "/account/character/create", "file": "plugins/otmmo/crear-personaje.php", "method": "GET,POST" },
+		"Crear personaje (ruta nueva)": { "pattern": "/account/characters/create", "file": "plugins/otmmo/crear-personaje.php", "method": "GET,POST" },
+		"Mi cuenta": { "pattern": "/account/manage", "file": "plugins/otmmo/mi-cuenta.php", "method": "GET,POST" },
+		"Mi cuenta (raíz)": { "pattern": "/account", "file": "plugins/otmmo/mi-cuenta.php", "method": "GET,POST" },
+		"Iniciar sesión": { "pattern": "/account/login", "file": "plugins/otmmo/mi-cuenta.php", "method": "GET,POST" },
+		"Cerrar sesión": { "pattern": "/account/logout", "file": "plugins/otmmo/salir.php", "method": "GET" },
+		"Cambiar contraseña": { "pattern": "/account/password", "file": "plugins/otmmo/cambiar-contrasena.php", "method": "GET,POST" },
+		"Cambiar contraseña (ruta nueva)": { "pattern": "/account/change-password", "file": "plugins/otmmo/cambiar-contrasena.php", "method": "GET,POST" },
+		"Sin registro de MyAAC": { "redirect_from": "/account/register", "redirect_to": "account/create" },
+		"Sin registro de MyAAC (nuevo)": { "redirect_from": "/account/register/new", "redirect_to": "account/manage" },
+
+		"Sin versión propia: email": { "pattern": "/account/email", "file": "plugins/otmmo/no-disponible.php", "method": "*" },
+		"Sin versión propia: datos": { "pattern": "/account/info", "file": "plugins/otmmo/no-disponible.php", "method": "*" },
+		"Sin versión propia: nombre": { "pattern": "/account/character/name", "file": "plugins/otmmo/no-disponible.php", "method": "*" },
+		"Sin versión propia: sexo": { "pattern": "/account/character/sex", "file": "plugins/otmmo/no-disponible.php", "method": "*" },
+		"Sin versión propia: borrar": { "pattern": "/account/character/delete", "file": "plugins/otmmo/no-disponible.php", "method": "*" },
+		"Sin versión propia: cuenta": { "pattern": "/account/{accion:(?:lost|change-email|change-info|change-comment|characters?/[a-z-]+|generate[a-z_-]*|confirm[a-z_-]*|resend[a-z_-]*|register[a-z/_-]*)}[/{resto:.*}]", "file": "plugins/otmmo/no-disponible.php", "method": "*" },
+		"Sin versión propia: secciones": { "pattern": "/{seccion:(?:houses|monsters|creatures|spells|bans|team|last-kills|lastkills|faq|gallery|forum|changelog|change-log|records|server-info|serverinfo|ots-info|commands|downloads|exp-stages|exp-table|experience-table|points|gifts|polls|guild|buypoints)}[/{resto:.*}]", "file": "plugins/otmmo/no-disponible.php", "method": "*" }
+	},
+	"autoload": { "pages": false, "commands": false, "themes": false, "admin-pages": false, "settings": false, "install": false, "init": false }
+}

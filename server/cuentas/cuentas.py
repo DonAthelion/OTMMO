@@ -25,8 +25,9 @@ DB = dict(
     charset="utf8mb4",
     autocommit=False,
 )
-WORLD = os.environ.get("SERVER_NAME", "OT-MMO")
+WORLD = os.environ.get("SERVER_NAME", "Valdren")
 CREATE_LIMIT = int(os.environ.get("CREATE_LIMIT_PER_HOUR", "3"))  # cuentas CREADAS por IP y hora
+SLOTS, SLOTS_PREMIUM = 2, 5  # personajes por cuenta (decisión 22-oct)
 TRY_LIMIT = 30  # intentos de crear (con o sin éxito) por IP y hora: un error de tecleo no debe bloquear
 CHECK_LIMIT = 120  # consultas de validación por IP y minuto
 
@@ -43,6 +44,16 @@ CLASES = {
 # El cliente manda el TEXTO del botón elegido: «male/female» o, traducido en es.lua, «hombre/mujer».
 LOOKTYPE = {"male": 128, "female": 136, "hombre": 128, "mujer": 136}
 SEX = {"male": 1, "female": 0, "hombre": 1, "mujer": 0}
+# Atuendos por clase (22-oct): Ciudadano para todos + 2 de la clase. Misma tabla que server/scripts/apariencias.lua
+# (que los da al entrar) y client_entergame/crearPersonaje.lua. El resto se desbloquea jugando.
+ATUENDOS_CLASE = {  # vocación -> {sexo: (looktypes)}; sexo 1 = hombre, 0 = mujer
+    4: {1: (128, 131, 134), 0: (136, 139, 142)},  # Guardián: Ciudadano, Caballero, Guerrero
+    2: {1: (128, 144, 1824), 0: (136, 148, 1825)},  # Druida: Ciudadano, Druida, Monje
+    1: {1: (128, 130, 145), 0: (136, 138, 149)},  # Hechicero: Ciudadano, Mago, Hechicero Arcano
+    3: {1: (128, 129, 143), 0: (136, 137, 147)},  # Cazador: Ciudadano, Cazador, Bárbaro
+    11: {1: (128, 154, 133), 0: (136, 158, 141)},  # Brujo: Ciudadano, Chamán, Invocador
+}
+COLORES_DEF = (78, 106, 116, 95)  # cabeza, torso, piernas, pies por defecto
 
 EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$")
 # ponytail: solo A-Z. Canary manda el nombre al cliente tal cual está en la BD (UTF-8) y el cliente
@@ -50,8 +61,8 @@ EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2
 NAME_WORD_RE = re.compile(r"^[A-Z][a-z']{1,13}$")
 RESERVED = ("gm", "god", "admin", "cm", "tutor", "staff", "soporte", "moderador")
 NAME_PARTS = (
-    ["Aldric", "Bran", "Caelan", "Dorian", "Edric", "Fenwick", "Garrick", "Hollis", "Ivar", "Jorund",
-     "Kael", "Lucan", "Maren", "Nyra", "Orin", "Rowena", "Seren", "Tamsin", "Ulric", "Vesna"],
+    ["Aldric", "Bran", "Caelan", "Dorian", "Fenwick", "Garrick", "Hollis", "Ivar", "Jorund",
+     "Kael", "Lucan", "Nyra", "Orin", "Rowena", "Seren", "Tamsin", "Ulric", "Vesna"],
     ["Ceniza", "Cuervo", "Espina", "Hierro", "Niebla", "Ruina", "Sombra", "Brasa", "Escarcha", "Musgo"],
 )
 
@@ -120,7 +131,7 @@ def name_error(name):
     return None
 
 
-def create(email, password, name, sex, clase):
+def create(email, password, name, sex, clase, req=None):
     """Cuenta + personaje en una sola transacción: o se crean los dos o ninguno."""
     if sex not in SEX:
         return "Elige el sexo del personaje."
@@ -142,18 +153,82 @@ def create(email, password, name, sex, clase):
                 (account_name(email), email, pw_hash, int(time.time())),
             )
             account_id = cur.lastrowid
-            cur.execute(
-                "INSERT INTO players (name, group_id, account_id, level, vocation, health, healthmax, experience,"
-                " looktype, lookhead, lookbody, looklegs, lookfeet, mana, manamax, town_id, conditions, cap, sex)"
-                " VALUES (%s, 1, %s, 1, %s, %s, %s, 0, %s, 78, 106, 116, 95, %s, %s, %s, '', %s, %s)",
-                (name, account_id, base["vocation"], base["vida"], base["vida"], LOOKTYPE[sex],
-                 base["mana"], base["mana"], TOWN_ID, base["cap"], SEX[sex]),
-            )
+            insert_player(cur, account_id, name, base, sex, apariencia(req or {}, sex, base["vocation"]))
         c.commit()
         return None
     except pymysql.err.IntegrityError:
         c.rollback()  # carrera: otro registro tomó el email o el nombre entre la validación y el INSERT
         return "Ese email o nombre acaba de ser registrado. Prueba con otro."
+    finally:
+        c.close()
+
+
+def apariencia(req, sex, vocacion):
+    """LookType/LookHead/LookBody/LookLegs/LookFeet del cliente, validados. Lo que falte o no valga queda por
+    defecto: atuendo Citizen del sexo y los colores de siempre. Colores = índice 0-132 de la paleta de Tibia."""
+    sexo = SEX[sex]
+    try:
+        tipo = int(req.get("LookType", LOOKTYPE[sex]))
+    except (TypeError, ValueError):
+        tipo = LOOKTYPE[sex]
+    if tipo not in ATUENDOS_CLASE[vocacion][sexo]:
+        tipo = LOOKTYPE[sex]
+    colores = []
+    for clave, defecto in zip(("LookHead", "LookBody", "LookLegs", "LookFeet"), COLORES_DEF):
+        try:
+            v = int(req.get(clave, defecto))
+        except (TypeError, ValueError):
+            v = defecto
+        colores.append(v if 0 <= v <= 132 else defecto)
+    return (tipo, *colores)
+
+
+def insert_player(cur, account_id, name, base, sex, look=None):
+    look = look or (LOOKTYPE[sex], *COLORES_DEF)
+    cur.execute(
+        "INSERT INTO players (name, group_id, account_id, level, vocation, health, healthmax, experience,"
+        " looktype, lookhead, lookbody, looklegs, lookfeet, mana, manamax, town_id, conditions, cap, sex)"
+        " VALUES (%s, 1, %s, 1, %s, %s, %s, 0, %s, %s, %s, %s, %s, %s, %s, %s, '', %s, %s)",
+        (name, account_id, base["vocation"], base["vida"], base["vida"], *look,
+         base["mana"], base["mana"], TOWN_ID, base["cap"], SEX[sex]),
+    )
+
+
+def create_character(email, password, name, sex, clase, req=None):
+    """Personaje nuevo en una cuenta que ya existe. Se autentica con el mismo email y contraseña del login."""
+    if sex not in SEX:
+        return "Elige el sexo del personaje."
+    if clase not in CLASES:
+        return "Elige la clase del personaje."
+    err = name_error(name)
+    if err:
+        return err
+    pw_hash = hashlib.sha1(password.encode()).hexdigest()
+    c = db()
+    try:
+        with c.cursor() as cur:
+            # FOR UPDATE: dos peticiones a la vez no pueden pasar las dos el límite.
+            # Por email, como login-server: las cuentas hechas a mano (kits, admin) no tienen el name derivado.
+            cur.execute("SELECT id, premdays, type FROM accounts WHERE email = %s AND password = %s"
+                        " ORDER BY id LIMIT 1 FOR UPDATE", (email, pw_hash))
+            row = cur.fetchone()
+            if not row:
+                c.rollback()
+                return "Email o contraseña incorrectos."
+            account_id, premdays, tipo = row
+            # ponytail: «premium» = premdays de Canary (o cuenta de staff, type >= 3); un admin los da a mano.
+            limite = SLOTS_PREMIUM if premdays > 0 or tipo >= 3 else SLOTS
+            cur.execute("SELECT COUNT(*) FROM players WHERE account_id = %s AND deletion = 0", (account_id,))
+            if cur.fetchone()[0] >= limite:
+                c.rollback()
+                return f"Tu cuenta ya tiene {limite} personajes, el máximo." + ("" if limite == SLOTS_PREMIUM else
+                       f" Con Premium son {SLOTS_PREMIUM}.")
+            insert_player(cur, account_id, name, CLASES[clase], sex, apariencia(req or {}, sex, CLASES[clase]["vocation"]))
+        c.commit()
+        return None
+    except pymysql.err.IntegrityError:
+        c.rollback()
+        return "Ese nombre acaba de ser registrado. Prueba con otro."
     finally:
         c.close()
 
@@ -168,7 +243,10 @@ def suggest_name():
 
 def handle(req, ip):
     kind = req.get("type")
-    if kind == "createaccountandcharacter":
+    if kind == "createcharacter":
+        if not allowed(ip, "create_try", TRY_LIMIT, 3600):
+            return {"Success": False, "errorCode": 429, "errorMessage": "Demasiados intentos. Intenta más tarde."}
+    elif kind == "createaccountandcharacter":
         # Solo las cuentas creadas cuentan para el límite de 3; los intentos fallidos tienen su propio tope.
         if not allowed(ip, "create", CREATE_LIMIT, 3600, record=False) or not allowed(ip, "create_try", TRY_LIMIT, 3600):
             return {"Success": False, "errorCode": 429,
@@ -199,11 +277,19 @@ def handle(req, ip):
     if kind == "createaccountandcharacter":
         err = create(str(req.get("EMail", "")).strip().lower(), str(req.get("Password", "")),
                      str(req.get("CharacterName", "")).strip(), str(req.get("CharacterSex", "")).lower(),
-                     str(req.get("CharacterVocation", "")).lower())
+                     str(req.get("CharacterVocation", "")).lower(), req)
         if err:
             return {"Success": False, "errorCode": 1, "errorMessage": err}
         allowed(ip, "create", CREATE_LIMIT, 3600)  # registra la cuenta creada
         print(f"cuenta creada desde {ip}", flush=True)
+        return {"Success": True}
+    if kind == "createcharacter":
+        err = create_character(str(req.get("EMail", "")).strip().lower(), str(req.get("Password", "")),
+                               str(req.get("CharacterName", "")).strip(), str(req.get("CharacterSex", "")).lower(),
+                               str(req.get("CharacterVocation", "")).lower(), req)
+        if err:
+            return {"Success": False, "errorCode": 1, "errorMessage": err}
+        print(f"personaje creado desde {ip}", flush=True)
         return {"Success": True}
     return {"errorCode": 400, "errorMessage": "Solicitud desconocida."}
 

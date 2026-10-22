@@ -8,7 +8,8 @@
 --      salen dos trolls de escarcha de las grietas (hasta 4).
 --   3. El trono de Gorruk Rompehielos: «Pisotón» cada ~12 s (cruz marcada alrededor de él, 2,5 s para salir),
 --      «Estalactitas» cada ~9 s (una casilla marcada bajo cada jugador, hasta 3) y al 50 % llama a dos berserkers.
--- Botín personal por clase (armas de nivel 15-20 y equipo de nivel 8) con la calidad que tire Equipo.
+-- Botín: materiales para cada uno y 2-3 piezas por clase (armas de nivel 15-20, equipo de nivel 8) para el grupo, a
+-- dados con la calidad que tire Equipo (botin_dados.lua).
 -- Antes de publicar el mapa no hay casillas: el portal no se crea y nada se puede abrir.
 
 Gorruk = {}
@@ -387,7 +388,7 @@ function danio.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 end
 danio:register()
 
--- Botín personal ------------------------------------------------------------------------------------------------------
+-- Botín --------------------------------------------------------------------------------------------------------------
 -- [vocación] = { { objeto, nombre en español } }, respetando el tipo de armadura de cada clase (equipo/equipo.lua).
 local BOTIN = {
 	[4] = { { 3323, "hacha enana" }, { 3317, "hacha bárbara" }, { 17812, "ratana" }, { 3359, "armadura de latón" }, { 3372, "grebas de latón" }, { 3409, "escudo de acero" } },
@@ -414,37 +415,36 @@ local function entregar(player, id, cantidad, inst)
 	return item
 end
 
+-- Solo cobran los que siguen vivos dentro de la copia (morir te saca de inst.miembros). Oro, mineral y hierro para cada
+-- uno y su tirada personal de montura (1 %); el equipo, 2 o 3 piezas para el grupo, se tira a dados (botin_dados.lua).
 function Gorruk.recompensar(inst)
-	local ganadores = {}
-	for guid, nombre in pairs(inst.participantes) do
-		ganadores[guid] = nombre
-	end
-	for _, p in ipairs(dentro(inst)) do
-		ganadores[p:getGuid()] = p:getName()
-	end
-	for _, nombre in pairs(ganadores) do
-		local p = Player(nombre)
-		local lista = p and BOTIN[p:getVocation():getBaseId()]
-		if lista then
-			local pieza = lista[math.random(#lista)]
-			local calidad = Equipo.tirarCalidad()
-			Equipo.dar(p, pieza[1], calidad.n, pieza[2], ("Calidad %s. Botín de Gorruk Rompehielos."):format(calidad.nombre))
-			db.query(("INSERT INTO `otmmo_recompensas` (`player_id`, `instancia`, `jefe`, `item`, `cantidad`, `fecha`) VALUES (%d, %d, 'Gorruk Rompehielos', %d, 1, %d)")
-				:format(p:getGuid(), inst.id, pieza[1], os.time()))
-			entregar(p, ORO, math.random(150, 300), inst)
-			entregar(p, MINERAL, math.random(2, 5), inst)
-			entregar(p, HIERRO, math.random(1, 2), inst)
-			p:save()
-			p:sendTextMessage(MESSAGE_EVENT_ADVANCE, Cine.limpio("Tu botín de Gorruk Rompehielos: ") .. Equipo.nombreColor(("%s (%s)"):format(pieza[2], calidad.nombre), calidad.n)
-				.. Cine.limpio(", monedas de oro, mineral y hierro. Está en tu mochila."))
-		elseif p then
-			entregar(p, ORO, math.random(150, 300), inst)
-			aviso(p, "Tu botín de Gorruk Rompehielos: monedas de oro.")
-		end
-		if p and Monturas then -- trofeo de montura rara (1 %, cada ganador tira; monturas/monturas.lua)
+	local vivos = dentro(inst)
+	for _, p in ipairs(vivos) do
+		entregar(p, ORO, math.random(150, 300), inst)
+		entregar(p, MINERAL, math.random(2, 5), inst)
+		entregar(p, HIERRO, math.random(1, 2), inst)
+		p:save()
+		aviso(p, "Tu botín de Gorruk Rompehielos: monedas de oro, mineral y hierro. El equipo se reparte a dados.")
+		if Monturas then -- trofeo de montura rara (1 %, cada uno tira la suya; monturas/monturas.lua)
 			Monturas.tirar(p, "Gorruk Rompehielos")
 		end
 	end
+	-- la pista del faro es progreso de misión, no botín: también para quien golpeó al jefe y murió
+	local pista = {}
+	for _, nombre in pairs(inst.participantes) do
+		pista[nombre] = true
+	end
+	for _, p in ipairs(vivos) do
+		pista[p:getName()] = true
+	end
+	for nombre in pairs(pista) do
+		local p = Player(nombre)
+		if p and Pistas then -- pista del faro (pistas_faro.lua): registro de envíos, una vez por personaje
+			Pistas.dar(p, "registro")
+		end
+	end
+	BotinDados.repartir({ jefe = "Gorruk Rompehielos", inst = inst.id, origen = "Botín de Gorruk Rompehielos", jugadores = vivos,
+		pool = BOTIN, piezas = BotinDados.cuantas(inst.tamano) })
 end
 
 local muerte = CreatureEvent("GorrukMuerte")
@@ -567,6 +567,25 @@ local function instanciaDe(player)
 	return nil
 end
 
+-- Morir te saca del dungeon para siempre (decisión del usuario, 23-oct): el jugador deja de ser miembro, así que ya no
+-- recibe cinemáticas ni avisos de la copia y el portal no lo devuelve a ella.
+local muerteJugador = CreatureEvent("GorrukMuerteJugador")
+function muerteJugador.onDeath(player)
+	local inst = instanciaDe(player)
+	if inst then
+		inst.miembros[player:getGuid()] = nil
+	end
+	return true
+end
+muerteJugador:register()
+
+local registroMuerte = CreatureEvent("GorrukMuerteLogin")
+function registroMuerte.onLogin(player)
+	player:registerEvent("GorrukMuerteJugador")
+	return true
+end
+registroMuerte:register()
+
 local function meter(inst, player)
 	inst.miembros[player:getGuid()] = player:getName()
 	player:teleportTo(pos(inst.copia, P.entrada))
@@ -601,6 +620,7 @@ function Gorruk.entrar(grupo)
 	for copia = 1, CFG.COPIAS do
 		if not instancias[copia] then
 			local inst = abrir(copia, grupo[1])
+			inst.tamano = #grupo -- cuántas piezas suelta Gorruk (BotinDados.cuantas)
 			logger.info("[Gorruk] copia {} abierta por {} ({} jugadores)", copia, grupo[1]:getName(), #grupo)
 			for _, m in ipairs(grupo) do
 				meter(inst, m)
@@ -721,7 +741,7 @@ function portal.onStepIn(creature, item, position, fromPosition)
 	local player = creature:getPlayer()
 	if player then
 		local propia = instanciaDe(player)
-		if propia then -- vuelve a su instancia (por ejemplo, tras morir)
+		if propia then -- vuelve a su instancia (tras !salir o la salida; quien muere ya no es miembro)
 			meter(propia, player)
 		else
 			Sala.pedir(player, FICHA)

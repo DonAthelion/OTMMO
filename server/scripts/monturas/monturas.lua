@@ -28,8 +28,9 @@ Monturas.RARAS = {
 	[12309] = { id = 6, nombre = "draptor" }, -- escamas de draptor (para el primer jefe de raid)
 }
 
--- Qué trofeo suelta cada jefe. Los de dungeon lo tiran dentro de su reparto de botín (respeta el botín personal y el
--- bloqueo diario: cripta/cripta.lua, gorruk/gorruk.lua); los de mundo, al morir (abajo). Raids futuras: añadir aquí.
+-- Qué trofeo suelta cada jefe. Los de dungeon lo tiran dentro de su reparto de botín, una tirada personal por cada vivo
+-- dentro (el equipo va a dados, la montura no; respeta el bloqueo diario: cripta/cripta.lua, gorruk/gorruk.lua); los de
+-- mundo, al morir (abajo). Raids futuras: añadir aquí.
 Monturas.JEFES = {
 	["Gorruk Rompehielos"] = 12308,
 	["Rey Hueco"] = 12040,

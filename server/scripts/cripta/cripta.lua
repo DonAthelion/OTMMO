@@ -24,7 +24,7 @@ local CFG = {
 	RADIO_GRUPO = 5, -- los del grupo a esta distancia del portal entran con el líder
 	MAX_GRUPO = 4,
 	DURACION = 45 * 60 * 1000, -- tiempo máximo de una instancia
-	VACIA_MAX = 5 * 60 * 1000, -- sin nadie dentro este tiempo: se cierra (da margen para volver tras morir)
+	VACIA_MAX = 5 * 60 * 1000, -- sin nadie dentro este tiempo: se cierra (margen para quien sale con !salir o se desconecta; quien muere ya no vuelve)
 	ESPERA_FIN = 60 * 1000, -- tras matar al jefe, tiempo para recoger y salir
 	BLOQUEO = 24 * 3600, -- un botín del Rey Hueco por personaje cada 24 h (segundos)
 	TICK = 500,
@@ -236,7 +236,7 @@ local function revisarObjetivos(inst)
 	if cambio then
 		objetivos(inst)
 		Cine.dialogo(miembrosEnLinea(inst), "Rey Hueco", REY_LOOK,
-			inst.hecho.osario and "Mi campeón ha caído… Vengan, entonces. El trono los espera." or "Mis guardias eran polvo. Ustedes también lo serán.", 4000)
+			inst.hecho.osario and "El campeón cae… como cayeron todos. Vengan. Alguien tiene que sostenerla…" or "Huesos que montan guardia… sin recordar para quién.", 4000)
 	end
 end
 
@@ -267,8 +267,8 @@ local function presentarRey(inst)
 	Cine.escena(j, {
 		{ en = 0, franjas = true },
 		{ en = 100, camara = rey:getPosition(), ms = 900 },
-		{ en = 900, titulo = { "Rey Hueco", "Señor de la Cripta", 3200 } },
-		{ en = 1400, dialogo = { "Rey Hueco", REY_LOOK, "¿Quién osa despertar al rey bajo la tierra? Arrodíllense… o únanse a mis huesos.", 3800 } },
+		{ en = 900, titulo = { "Rey Hueco", "Eco de un juramento", 3200 } },
+		{ en = 1400, dialogo = { "Rey Hueco", REY_LOOK, "¿Quién… me llama? No recuerdo… el nombre. Solo la promesa.", 3800 } },
 		{ en = 5000, camara = false },
 		{ en = 5200, franjas = false },
 	})
@@ -276,7 +276,7 @@ end
 
 -- Encuentro 2: el Campeón Caído carga en línea cada 12 s (aviso de 2 s) -----------------------------
 
-local CAMPEON = { CADA = 12000, AVISO = 2000, LARGO = 6, MIN = 40, MAX = 80 }
+local CAMPEON = { CADA = 12000, AVISO = 2000, LARGO = 6, MIN = 70, MAX = 140 } -- nivel 18-22 (antes 40-80)
 
 local function tickCampeon(inst)
 	local c = Creature(inst.campeonId or 0)
@@ -377,7 +377,7 @@ local HAB = {}
 HAB.golpe = { -- Golpe del Monarca: cono delante del rey; se evita apartándose del frente
 	nombre = "Golpe del Monarca", icono = "golpe", canaliza = 1500,
 	inicio = function(inst, rey, j, c)
-		marcar(inst, rey:getId(), cono(rey), 1500, { tipo = COMBAT_PHYSICALDAMAGE, min = 40, max = 80, efecto = CONST_ME_HITAREA })
+		marcar(inst, rey:getId(), cono(rey), 1500, { tipo = COMBAT_PHYSICALDAMAGE, min = 70, max = 140, efecto = CONST_ME_HITAREA }) -- antes 40-80
 	end,
 	fin = function() end,
 }
@@ -415,7 +415,7 @@ HAB.grito = { -- Grito Sepulcral: desde el trono; ¡ESCÓNDETE! tras una columna
 	inicio = function(inst, rey, j, c)
 		c.origen = pos(inst.copia, P.rey)
 		rey:teleportTo(c.origen, true) -- grita desde el trono: el origen no se mueve durante la canalización
-		rey:say("Silencio ante el rey!", TALKTYPE_MONSTER_YELL)
+		rey:say("Silencio! Que no se apague!", TALKTYPE_MONSTER_YELL)
 		local peligro, seguras = {}, {}
 		for _, p in ipairs(casillasTrono(inst)) do
 			if LineaVision.expuesto(c.origen, p) then peligro[#peligro + 1] = p else seguras[#seguras + 1] = p end
@@ -442,7 +442,7 @@ HAB.grito = { -- Grito Sepulcral: desde el trono; ¡ESCÓNDETE! tras una columna
 HAB.llamado = { -- Llamado de los Muertos: dos siervos; mientras vivan, el rey recibe la mitad de daño
 	nombre = "Llamado de los Muertos", icono = "llamado", canaliza = 2000,
 	inicio = function(inst, rey, j, c)
-		rey:say("Levantense, mis siervos!", TALKTYPE_MONSTER_YELL)
+		rey:say("Levantense! La guardia no termina!", TALKTYPE_MONSTER_YELL)
 		c.avisos = { Avisos.secundario({ encuentro = encuentro(inst), texto = "Llamado de los Muertos: ¡cambia de objetivo a los siervos!", ms = c.h.canaliza, jugadores = j }) }
 	end,
 	fin = function(inst, rey, j, c)
@@ -553,7 +553,7 @@ HAB.estallido = { -- Estallido de la Cripta: ¡SAL DEL ÁREA! Una casilla bajo c
 			anadir(pos(inst.copia, { math.random(TRONO[1], TRONO[3]), math.random(TRONO[2], TRONO[4]) }))
 		end
 		c.avisos = { Avisos.anunciar({ encuentro = encuentro(inst), tipo = "MUEVETE", habilidad = c.h.nombre, icono = c.h.icono, ms = c.h.canaliza, jugadores = j }) }
-		marcar(inst, rey:getId(), casillas, c.h.canaliza, { tipo = COMBAT_DEATHDAMAGE, min = 60, max = 110, efecto = CONST_ME_MORTAREA })
+		marcar(inst, rey:getId(), casillas, c.h.canaliza, { tipo = COMBAT_DEATHDAMAGE, min = 100, max = 180, efecto = CONST_ME_MORTAREA }) -- antes 60-110
 	end,
 	fin = function() end,
 }
@@ -652,7 +652,7 @@ end
 ESTADOS.FASE_1 = fase("FASE_1", "TRANSICION_2", REY.FASE_2)
 local entrarFase1 = ESTADOS.FASE_1.entrar
 ESTADOS.FASE_1.entrar = function(inst, rey)
-	rey:say("Arrodillense ante su rey.", TALKTYPE_MONSTER_YELL)
+	rey:say("Nadie pasa. Lo jure.", TALKTYPE_MONSTER_YELL)
 	sellar(inst, true)
 	Avisos.secundario({ encuentro = encuentro(inst), texto = "La entrada del trono se ha sellado.", ms = 3000, jugadores = miembrosEnLinea(inst) })
 	entrarFase1(inst, rey)
@@ -663,10 +663,10 @@ ESTADOS.TRANSICION_2 = {
 		cortar(inst, rey)
 		limpiarMarcas(inst)
 		inst.finTransicion = ahora() + REY.TRANSICION
-		rey:say("Mis muertos responden a su rey!", TALKTYPE_MONSTER_YELL)
+		rey:say("Los que juraron conmigo... responden!", TALKTYPE_MONSTER_YELL)
 		rey:teleportTo(pos(inst.copia, P.rey), true)
 		anunciarFase(inst, "Fase 2: el Rey Hueco llama a los muertos. Busquen las columnas.")
-		Cine.dialogo(miembrosEnLinea(inst), "Rey Hueco", REY_LOOK, "¡Levántense, mis muertos! Que su rey no luche solo.", 3500)
+		Cine.dialogo(miembrosEnLinea(inst), "Rey Hueco", REY_LOOK, "Juramos… todos juramos… ¡Levántense y cumplan!", 3500)
 	end,
 	tick = function(inst)
 		if ahora() >= inst.finTransicion then
@@ -682,9 +682,9 @@ ESTADOS.TRANSICION_3 = {
 		cortar(inst, rey)
 		limpiarMarcas(inst)
 		inst.finTransicion = ahora() + REY.TRANSICION
-		rey:say("La tumba los reclama!", TALKTYPE_MONSTER_YELL)
+		rey:say("Mi nombre... no esta... solo la promesa!", TALKTYPE_MONSTER_YELL)
 		anunciarFase(inst, "Fase 3: Furia del Rey Hueco. ¡Muévanse y sepárense!")
-		Cine.dialogo(miembrosEnLinea(inst), "Rey Hueco", REY_LOOK, "¡Basta! La tumba los reclama a todos.", 3500)
+		Cine.dialogo(miembrosEnLinea(inst), "Rey Hueco", REY_LOOK, "No recuerdo quién fui… pero recuerdo lo que juré. ¡No pasarán!", 3500)
 		for _, s in ipairs(siervosVivos(inst)) do -- los siervos que quedan revientan
 			local o = s:getPosition()
 			local area = {}
@@ -694,7 +694,7 @@ ESTADOS.TRANSICION_3 = {
 				end
 			end
 			s:remove()
-			golpear({ origen = rey:getId(), casillas = area, golpe = { tipo = COMBAT_DEATHDAMAGE, min = 20, max = 40, efecto = CONST_ME_MORTAREA } })
+			golpear({ origen = rey:getId(), casillas = area, golpe = { tipo = COMBAT_DEATHDAMAGE, min = 35, max = 70, efecto = CONST_ME_MORTAREA } }) -- antes 20-40
 		end
 		inst.siervos = {}
 		inst.ronda = 0
@@ -774,14 +774,15 @@ function reyDanio.onHealthChange(creature, attacker, primaryDamage, primaryType,
 end
 reyDanio:register()
 
--- Recompensas individuales ------------------------------------------------------------------------
--- Cada participante recibe su propio botín en la mochila (o en el buzón si no cabe). Se registra en
--- otmmo_recompensas, que también sirve para el bloqueo diario y para auditar.
+-- Recompensas ----------------------------------------------------------------------------------------------------
+-- Solo cobran los que siguen vivos dentro de la copia (morir te saca de inst.miembros) y no tienen el bloqueo diario:
+-- material para cada uno y su tirada personal de montura (1 %); el equipo, 2 o 3 piezas para el grupo, a dados entre
+-- ellos (botin_dados.lua). Todo queda en otmmo_recompensas, que también sirve para el bloqueo diario y para auditar.
 
 local BOTIN = {
 	material = { id = 3115, min = 2, max = 5 }, -- «bone»: material de fabricación (fase 4)
-	equipo = { 3441, 3324, 3337 }, -- bone shield, skull staff, bone club
-	rarezas = { { "Comun", 80 }, { "Poco comun", 20 } },
+	-- equipo del Rey Hueco para los dados; quién puede pedirlo por Necesidad lo dice Equipo (hoy los tres son de Guardián)
+	equipo = { [4] = { { 3441, "escudo de hueso" }, { 3337, "garrote de hueso" }, { 3324, "bastón de calavera" } } },
 }
 
 local function bloqueado(guid)
@@ -804,48 +805,44 @@ local function entregar(player, id, cantidad, inst)
 	return item
 end
 
-local function rareza()
-	local tirada, acum = math.random(100), 0
-	for _, r in ipairs(BOTIN.rarezas) do
-		acum = acum + r[2]
-		if tirada <= acum then
-			return r[1]
-		end
-	end
-	return BOTIN.rarezas[1][1]
-end
-
 function Cripta.recompensar(inst)
-	-- Participantes: quien golpeó al jefe y quien esté dentro de la copia al morir (el sanador incluido).
-	local ganadores = {}
-	for guid, nombre in pairs(inst.participantes) do
-		ganadores[guid] = nombre
-	end
+	local vivos, conBotin = {}, {}
 	for _, p in ipairs(miembrosEnLinea(inst)) do
 		if copiaDe(p:getPosition()) == inst.copia then
-			ganadores[p:getGuid()] = p:getName()
+			vivos[#vivos + 1] = p
 		end
 	end
-	for guid, nombre in pairs(ganadores) do
+	for _, p in ipairs(vivos) do -- el bloqueo se mira ANTES de entregar nada (lo entregado ya cuenta como botín del día)
+		if bloqueado(p:getGuid()) then
+			aviso(p, "Hoy ya recibiste el botin del Rey Hueco. Vuelve manana.")
+		else
+			conBotin[#conBotin + 1] = p
+		end
+	end
+	for _, p in ipairs(conBotin) do
+		entregar(p, BOTIN.material.id, math.random(BOTIN.material.min, BOTIN.material.max), inst)
+		if Monturas then -- trofeo de montura rara (1 %), solo con el botín del día (monturas/monturas.lua)
+			Monturas.tirar(p, "Rey Hueco")
+		end
+		p:save()
+		aviso(p, "Tu botin del Rey Hueco: huesos para fabricar. El equipo se reparte a dados.")
+	end
+	-- la pista del faro es progreso de misión, no botín: también para quien golpeó al jefe y murió, haya botín o no
+	local pista = {}
+	for _, nombre in pairs(inst.participantes) do
+		pista[nombre] = true
+	end
+	for _, p in ipairs(vivos) do
+		pista[p:getName()] = true
+	end
+	for nombre in pairs(pista) do
 		local p = Player(nombre)
-		if p then
-			if bloqueado(guid) then
-				aviso(p, "Hoy ya recibiste el botin del Rey Hueco. Vuelve manana.")
-			else
-				entregar(p, BOTIN.material.id, math.random(BOTIN.material.min, BOTIN.material.max), inst)
-				local r = rareza()
-				local equipo = entregar(p, BOTIN.equipo[math.random(#BOTIN.equipo)], 1, inst)
-				if equipo and equipo.setAttribute then
-					equipo:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, "Rareza: " .. r .. ". Botin del Rey Hueco.")
-				end
-				if Monturas then -- trofeo de montura rara (1 %), solo con el botín del día (monturas/monturas.lua)
-					Monturas.tirar(p, "Rey Hueco")
-				end
-				p:save()
-				aviso(p, "Recibes tu botin del Rey Hueco (" .. r .. "). Esta en tu mochila.")
-			end
+		if p and Pistas then -- pista del faro (pistas_faro.lua): una vez por personaje
+			Pistas.dar(p, "medallon")
 		end
 	end
+	BotinDados.repartir({ jefe = "Rey Hueco", inst = inst.id, origen = "Botín del Rey Hueco", jugadores = conBotin,
+		pool = BOTIN.equipo, piezas = BotinDados.cuantas(inst.tamano) })
 end
 
 local reyMuerte = CreatureEvent("ReyHuecoMuerte")
@@ -864,7 +861,7 @@ function reyMuerte.onDeath(creature)
 	inst.hecho.rey = true
 	objetivos(inst)
 	local j = miembrosEnLinea(inst)
-	Cine.dialogo(j, "Rey Hueco", REY_LOOK, "Mi corona… vuelve… al polvo…", 3000)
+	Cine.dialogo(j, "Rey Hueco", REY_LOOK, "La luz… que no se apague… ceniza…", 3000)
 	Cine.escena(j, { { en = 2500, franjas = true }, { en = 2700, hacer = function()
 		Cine.victoria(j, "MISIÓN CUMPLIDA", 5500)
 	end }, { en = 6500, franjas = false } })
@@ -960,6 +957,26 @@ local function instanciaDe(player)
 	return nil
 end
 
+-- Morir te saca del dungeon para siempre (decisión del usuario, 23-oct; mismo patrón que fortaleza.lua y gorruk.lua):
+-- el jugador deja de ser miembro, así que ya no recibe cinemáticas ni avisos de la copia y el portal no lo devuelve.
+-- Ya no cobra botín (solo los vivos dentro); si había golpeado al jefe, sigue recibiendo la pista del faro.
+local muerteJugador = CreatureEvent("CriptaMuerteJugador")
+function muerteJugador.onDeath(player)
+	local inst = instanciaDe(player)
+	if inst then
+		inst.miembros[player:getGuid()] = nil
+	end
+	return true
+end
+muerteJugador:register()
+
+local registroMuerte = CreatureEvent("CriptaMuerteLogin")
+function registroMuerte.onLogin(player)
+	player:registerEvent("CriptaMuerteJugador")
+	return true
+end
+registroMuerte:register()
+
 local function meter(inst, player)
 	inst.miembros[player:getGuid()] = player:getName()
 	player:teleportTo(pos(inst.copia, P.entrada))
@@ -968,7 +985,7 @@ local function meter(inst, player)
 	addEvent(function() -- tras la carga del mapa nuevo
 		local p = Player(yo)
 		if p then
-			Cine.escena({ p }, { { en = 0, franjas = true }, { en = 300, titulo = { "La Cripta del Rey Hueco", "Mazmorra · de 1 a 4 aventureros", 4200 } }, { en = 4600, franjas = false } })
+			Cine.escena({ p }, { { en = 0, franjas = true }, { en = 300, titulo = { "La Cripta del Rey Hueco", "Mazmorra · nivel 18-22 · grupo de 4", 4200 } }, { en = 4600, franjas = false } })
 			objetivos(inst)
 		end
 	end, 600)
@@ -983,6 +1000,7 @@ function Cripta.entrar(grupo)
 	for copia = 1, CFG.COPIAS do
 		if not instancias[copia] then
 			local inst = abrir(copia, grupo[1])
+			inst.tamano = #grupo -- cuántas piezas suelta el Rey Hueco (BotinDados.cuantas)
 			logger.info("[Cripta] copia {} abierta por {} ({} jugadores)", copia, grupo[1]:getName(), #grupo)
 			for _, m in ipairs(grupo) do
 				meter(inst, m)
@@ -996,19 +1014,21 @@ function Cripta.entrar(grupo)
 	end
 end
 
--- Ficha para la ventana de entrada. El nivel es provisional: la cripta pasará a un área posterior.
+-- Ficha para la ventana de entrada. Etapa B (22-oct): nivel 18-22, cierre del tramo 1-20 (antes 1-99 provisional).
+-- Grupo pensado de 4 (1 tanque, 1 sanador, 2 de daño); como la Fortaleza y Gorruk, el mínimo para entrar es 2.
 local FICHA = {
-	nombre = "La Cripta del Rey Hueco", dificultad = "Normal", nivel = { 1, 99 }, jugadores = { 2, CFG.MAX_GRUPO },
-	lema = "Bajo el puerto duerme un rey que no acepta su muerte.",
+	nombre = "La Cripta del Rey Hueco", dificultad = "Normal", nivel = { 18, 22 }, jugadores = { 2, CFG.MAX_GRUPO },
+	lema = "Bajo el puerto duerme un rey que ya no recuerda quién fue.",
 	portal = CFG.PORTAL, radio = CFG.RADIO_GRUPO,
 	enemigos = { { "Esqueleto Errante", { lookType = 33 } }, { "Capitán Osario", { lookType = 298 } }, { "Campeón Caído", { lookType = 306 } } },
 	jefe = { "Rey Hueco", { lookType = REY_LOOK }, "Tajo · siervos · Marca de la Muerte" },
 	encuentros = { "La Guardia de Huesos", "El Osario", "El trono del Rey Hueco" },
-	botin = { -- [vocación] = { { objeto, rareza 0 común … 3 épica } }
-		[4] = { { 3441, 1 }, { 3337, 1 }, { BOTIN.material.id, 0 } },
-		[2] = { { 3324, 1 }, { BOTIN.material.id, 0 } },
-		[1] = { { 3324, 1 }, { BOTIN.material.id, 0 } },
-		[3] = { { 3337, 1 }, { BOTIN.material.id, 0 } },
+	botin = { -- [vocación] = { { objeto, rareza 0 común … 3 épica } }: lo que cada clase puede pedir por Necesidad (Equipo)
+		[4] = { { 3441, 1 }, { 3337, 1 }, { 3324, 1 }, { BOTIN.material.id, 0 } },
+		[2] = { { BOTIN.material.id, 0 } },
+		[1] = { { BOTIN.material.id, 0 } },
+		[3] = { { BOTIN.material.id, 0 } },
+		[11] = { { BOTIN.material.id, 0 } },
 	},
 	entrar = function(grupo)
 		Cripta.entrar(grupo)
@@ -1101,7 +1121,7 @@ function portal.onStepIn(creature, item, position, fromPosition)
 	local player = creature:getPlayer()
 	if player then
 		local propia = instanciaDe(player)
-		if propia then -- vuelve a su instancia (por ejemplo, tras morir)
+		if propia then -- vuelve a su instancia (salió con !salir o se desconectó; quien murió ya no es miembro)
 			meter(propia, player)
 		else
 			Sala.pedir(player, FICHA)

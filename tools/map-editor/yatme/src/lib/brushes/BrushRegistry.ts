@@ -191,6 +191,11 @@ export class BrushRegistry {
     }
   }
 
+  /** OT-MMO: todos los pinceles de suelo (reglas de casas: dueños de los bordes). */
+  allGroundBrushes(): GroundBrush[] {
+    return [...this.brushesByName.values()]
+  }
+
   getBrushByName(name: string): GroundBrush | undefined {
     return this.brushesByName.get(name)
   }

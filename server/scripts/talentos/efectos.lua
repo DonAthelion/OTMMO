@@ -68,10 +68,21 @@ function Talentos.aplicar(player)
 end
 
 -- Escudos que absorben daño (Golpe de Escudo, Corteza Protectora): uno por jugador, el nuevo sustituye al viejo.
-local escudos = {} -- [playerId] = { resto, hasta (ms) }
-function Talentos.escudo(player, cantidad, ms)
-	escudos[player:getId()] = { resto = math.floor(cantidad), hasta = systemTime() + ms }
+local escudos = {} -- [playerId] = { resto, hasta (ms), clave, ms }
+-- clave: qué escudo es, para el panel de estados del cliente (estados.lua, opcode 121).
+function Talentos.escudo(player, cantidad, ms, clave)
+	escudos[player:getId()] = { resto = math.floor(cantidad), hasta = systemTime() + ms, clave = clave or "escudo", ms = ms }
 	player:getPosition():sendMagicEffect(CONST_ME_BLOCKHIT)
+end
+
+-- El escudo vivo de un jugador (o nil): { resto, hasta, clave, ms }. Lo lee estados.lua.
+function Talentos.escudoDe(player)
+	local e = escudos[player:getId()]
+	if e and (e.resto <= 0 or systemTime() > e.hasta) then
+		escudos[player:getId()] = nil
+		return nil
+	end
+	return e
 end
 
 -- Ardiendo (Bola de Fuego): 3 golpes de fuego cada 2 s; Combustión Lenta lo sube.

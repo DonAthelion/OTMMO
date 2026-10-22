@@ -330,3 +330,93 @@ body {
     background: var(--bg-surface-2);
   }
 }
+
+/* Catálogo de sprites (/sprites): tokens de la guía de diseño de OT-MMO (pizarra, A.2) acotados a esta sección.
+   Bordes de 1 px, radios de 2-5 px, sin sombras. El resto del panel sigue con su paleta carbón/dorado. */
+.pizarra {
+  --bg: #10161c;
+  --bg-2: #192127;
+  --surface: #232c32;
+  --border: #39444c;
+  --text: #e2e5e6;
+  --text-2: #9aa7ae;
+  --accent: #c1a16b;
+  --warn: #d99a45;
+  color: var(--text);
+  font-size: 14px;
+}
+.pizarra .campo-p {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+  color: var(--text);
+  outline: none;
+  font-size: 14px;
+}
+.pizarra .campo-p::placeholder { color: var(--text-2); opacity: 0.8; }
+.pizarra .campo-p:hover { border-color: #4a5760; }
+.pizarra .campo-p:focus { border-color: var(--accent); }
+.pizarra select.campo-p { width: auto; padding-right: 2rem; }
+.pizarra .boton-p {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 4px;
+  padding: 0.4rem 0.75rem;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.15s;
+}
+.pizarra .boton-p:hover { border-color: #4a5760; background: #2a343b; }
+.pizarra .boton-p:active { transform: translateY(1px); }
+.pizarra .filtro-p {
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+  color: var(--text-2);
+  border-radius: 4px;
+  padding: 0.25rem 0.6rem;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+.pizarra .filtro-p:hover { color: var(--text); border-color: #4a5760; }
+.pizarra .filtro-p[aria-pressed="true"] { color: var(--text); border-color: var(--accent); background: #2a2b26; }
+.pizarra .ranura-p {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: border-color 0.12s, background-color 0.12s;
+}
+.pizarra .ranura-p:hover { background: var(--surface); border-color: #4a5760; }
+.pizarra .ranura-p[aria-pressed="true"] { border-color: var(--accent); background: var(--surface); }
+.pizarra .fondo-cuadros .ranura-p,
+.pizarra .fondo-cuadros {
+  background-color: #1c242a;
+  background-image: conic-gradient(#232c32 25%, transparent 0 50%, #232c32 0 75%, transparent 0);
+  background-size: 16px 16px;
+}
+.pizarra .etiqueta-p {
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0 0.4rem;
+  color: var(--text-2);
+}
+.pizarra .chip-licencia {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 3px;
+  padding: 0 0.4rem;
+  font-size: 12px;
+  font-weight: 600;
+}
+.pizarra :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.pizarra .tira { image-rendering: pixelated; }
+@keyframes otsp-tira {
+  to { transform: translateX(-100%); }
+}

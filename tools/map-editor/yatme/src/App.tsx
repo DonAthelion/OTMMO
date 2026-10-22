@@ -31,6 +31,8 @@ import { scrubZoneFromTiles } from './lib/zoneCleanup'
 import { scrubHouseFromTiles } from './lib/houseCleanup'
 import { ZonePalette } from './components/ZonePalette'
 import { HousePalette } from './components/HousePalette'
+import { HouseDiagnosticsPanel } from './components/HouseDiagnosticsPanel'
+import { useHouseDiagnostics } from './hooks/useHouseDiagnostics'
 import { CreaturePalette } from './components/CreaturePalette'
 import { WaypointPalette } from './components/WaypointPalette'
 import type { CreatureDatabase } from './lib/creatures/CreatureDatabase'
@@ -51,6 +53,7 @@ const RENDERER_SYNC: Partial<Record<BooleanSettingKey, (r: MapRendererType, v: b
   selectionBorder: (r, v) => r.setShowSelectionBorder(v),
   showZoneOverlay: (r, v) => r.setShowZoneOverlay(v),
   showHouseOverlay: (r, v) => r.setShowHouseOverlay(v),
+  showHouseDiagnostics: (r, v) => r.setShowHouseDiagnostics(v),
   showMonsterSpawns: (r, v) => r.setShowMonsterSpawnOverlay(v),
   showNpcSpawns: (r, v) => r.setShowNpcSpawnOverlay(v),
   showMonsters: (r, v) => r.setShowMonsters(v),
@@ -448,6 +451,20 @@ function App() {
     setEditingSpawn(null)
   }, [editingSpawn, mutatorReady])
 
+  // ── OT-MMO: modo diagnóstico de casas ─────────────────────────────
+  const diagnostico = useHouseDiagnostics({
+    enabled: !loading && editorSettings.showHouseDiagnostics,
+    mapData, houses: sidecarsData.houses, appearances: appearancesData, itemRegistry,
+    brushRegistry: brushRegistryState, renderer: rendererReady, mapFilename, tileVersion,
+  })
+  const irACasilla = useCallback((x: number, y: number, z: number) => {
+    const r = rendererRef.current
+    if (!r) return
+    r.setFloor(z)
+    r.centerOn(x, y)
+    r.pingTile(x, y, z)
+  }, [rendererRef])
+
   // Derive house name for the currently inspected tile
   const inspectedHouseName = (() => {
     if (!selectedTilePos || !mapData) return null
@@ -705,6 +722,17 @@ function App() {
           onExportHouses={handleExportHouses}
           onImportHouses={handleImportHouses}
           onClose={() => updateSetting('showHousePalette', false)}
+        />
+      )}
+
+      {/* OT-MMO: diagnóstico de casas — right side */}
+      {!loading && editorSettings.showHouseDiagnostics && (
+        <HouseDiagnosticsPanel
+          style={{ right: 68 + (editorSettings.showHousePalette ? 288 : 0) + (editorSettings.showZonePalette ? 268 : 0) }}
+          estado={diagnostico}
+          onIr={irACasilla}
+          onSeleccion={(p) => rendererRef.current?.setSelectedHouseProblem(p)}
+          onClose={() => updateSetting('showHouseDiagnostics', false)}
         />
       )}
 

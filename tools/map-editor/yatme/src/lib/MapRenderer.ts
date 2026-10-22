@@ -5,6 +5,8 @@ import { TileRenderer } from './TileRenderer'
 import { SelectionOverlay } from './SelectionOverlay'
 import { ZoneOverlay } from './ZoneOverlay'
 import { HouseOverlay } from './HouseOverlay'
+import { HouseDiagnosticOverlay } from './casas/HouseDiagnosticOverlay'
+import type { Problema } from './casas/reglasCasas'
 import { BoundaryOverlay } from './BoundaryOverlay'
 import { GridOverlay } from './GridOverlay'
 import { ClientBoxOverlay } from './ClientBoxOverlay'
@@ -43,6 +45,8 @@ export class MapRenderer implements InputHost {
   private selection: SelectionOverlay
   private zoneOverlay: ZoneOverlay
   private houseOverlay: HouseOverlay
+  // OT-MMO: modo diagnóstico de casas (reglas de viviendas, Regla 15)
+  private houseDiagnostics: HouseDiagnosticOverlay
   private monsterSpawnOverlay: SpawnOverlay
   private npcSpawnOverlay: SpawnOverlay
   private boundaryOverlay: BoundaryOverlay
@@ -96,6 +100,7 @@ export class MapRenderer implements InputHost {
     this.selection = new SelectionOverlay()
     this.zoneOverlay = new ZoneOverlay()
     this.houseOverlay = new HouseOverlay()
+    this.houseDiagnostics = new HouseDiagnosticOverlay()
     this.boundaryOverlay = new BoundaryOverlay(mapData.width, mapData.height)
     this.gridOverlay = new GridOverlay()
     this.clientBoxOverlay = new ClientBoxOverlay()
@@ -136,6 +141,7 @@ export class MapRenderer implements InputHost {
 
     // House overlay (between zone overlay and selection overlay)
     this.mapContainer.addChild(this.houseOverlay.container)
+    this.mapContainer.addChild(this.houseDiagnostics.container)
 
     // Spawn overlays (between house overlay and selection overlay)
     this.mapContainer.addChild(this.monsterSpawnOverlay.container)
@@ -161,6 +167,7 @@ export class MapRenderer implements InputHost {
       this.gridOverlay.container,
       this.zoneOverlay.container,
       this.houseOverlay.container,
+      this.houseDiagnostics.container,
       this.monsterSpawnOverlay.container,
       this.npcSpawnOverlay.container,
       this.waypointOverlay.container,
@@ -250,6 +257,7 @@ export class MapRenderer implements InputHost {
     this.minimap.markDirty()
     this.zoneOverlay.markDirty()
     this.houseOverlay.markDirty()
+    this.houseDiagnostics.markDirty()
     this.monsterSpawnOverlay.markDirty()
     this.npcSpawnOverlay.markDirty()
     this.waypointOverlay.markDirty()
@@ -344,6 +352,13 @@ export class MapRenderer implements InputHost {
   }
 
   // ── House overlay ─────────────────────────────────────────────
+
+  // ── OT-MMO: diagnóstico de casas ─────────────────────────────
+
+  get showHouseDiagnostics(): boolean { return this.houseDiagnostics.visible }
+  setShowHouseDiagnostics(enabled: boolean): void { this.houseDiagnostics.setVisible(enabled) }
+  setHouseDiagnostics(problemas: Problema[]): void { this.houseDiagnostics.setProblemas(problemas) }
+  setSelectedHouseProblem(p: Problema | null): void { this.houseDiagnostics.setSeleccionado(p) }
 
   markHouseOverlayDirty(): void {
     this.houseOverlay.markDirty()
@@ -695,6 +710,8 @@ export class MapRenderer implements InputHost {
     this.houseOverlay.updateContainerOffset(this.camera.getFloorOffset(this.camera.floor))
     this.houseOverlay.rebuild(this.camera.floor, this.chunkManager.index, floorKeys, visibleKeys)
 
+    this.houseDiagnostics.update(this.camera.floor, this.camera.getFloorOffset(this.camera.floor))
+
     this.monsterSpawnOverlay.updateContainerOffset(this.camera.getFloorOffset(this.camera.floor))
     this.monsterSpawnOverlay.rebuild(this.camera.floor, this.chunkManager.index, floorKeys, visibleKeys)
 
@@ -734,6 +751,7 @@ export class MapRenderer implements InputHost {
     this.npcSpawnOverlay.destroy()
     this.monsterSpawnOverlay.destroy()
     this.houseOverlay.destroy()
+    this.houseDiagnostics.destroy()
     this.zoneOverlay.destroy()
     this.clientBoxOverlay.destroy()
     this.gridOverlay.destroy()

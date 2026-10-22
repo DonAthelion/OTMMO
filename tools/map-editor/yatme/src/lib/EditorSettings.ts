@@ -20,6 +20,8 @@ export interface EditorSettings {
   showZoneOverlay: boolean
   showHousePalette: boolean
   showHouseOverlay: boolean
+  /** OT-MMO: modo diagnóstico de casas (panel + capa de problemas) */
+  showHouseDiagnostics: boolean
   showCreaturePalette: boolean
 
   // Creatures
@@ -69,6 +71,7 @@ export const DEFAULT_SETTINGS: EditorSettings = {
   showZoneOverlay: false,
   showHousePalette: false,
   showHouseOverlay: false,
+  showHouseDiagnostics: false,
   showCreaturePalette: false,
   showMonsters: true,
   showMonsterSpawns: true,

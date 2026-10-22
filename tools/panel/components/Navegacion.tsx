@@ -11,6 +11,7 @@ const ITEMS: Item[] = [
   { href: "/equipo", texto: "Equipo", min: "viewer" },
   { href: "/mapas", texto: "Mapas", min: "viewer" },
   { href: "/mapas/publicar", texto: "Publicar mapa", min: "mapper" },
+  { href: "/sprites", texto: "Sprites", min: "viewer" },
   { href: "/registro", texto: "Registro", min: "admin" },
 ];
 const NIVEL = { viewer: 1, mapper: 2, admin: 3 };

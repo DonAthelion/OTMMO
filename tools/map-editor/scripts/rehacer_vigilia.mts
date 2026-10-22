@@ -12,6 +12,10 @@
 // Antes de escribir comprueba con un BFS (escaleras, rampas, rejillas y escaleras de mano incluidas) que todo se
 // alcanza a pie desde el templo. Escribe vigilia.otbm, vigilia-house.xml, vigilia-zones.xml, vigilia-monster.xml
 // y construccion.json («vigilia2»; las coordenadas que usan los scripts del servidor salen de ahí).
+// Casas (vault OT-MMO/mapas/reglas-casas.md, módulo yatme/src/lib/casas/reglasCasas.ts): cada lote pasa antes la
+// comprobación de colocación de la Regla 14 (si falla, el lote se salta y se dice por qué); las esquinas NE y SO
+// conservan el suelo de fuera (antes asomaba un cuadro de tarima); y al final validarCasas (Regla 15) bloquea la
+// escritura si hay errores. Si junto al mapa hay metadatos con casas «editadaAMano», no se rehace nada (Regla 16).
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -77,11 +81,19 @@ const gb = (n: string) => reg.getBrushByName(n) ?? (() => { throw new Error(`sue
 const wb = (n: string) => reg.getWallBrushByName(n) ?? (() => { throw new Error(`pared «${n}»`) })()
 const tb = (n: string) => reg.getTableBrushByName(n) ?? (() => { throw new Error(`mesa «${n}»`) })()
 const db = (n: string) => reg.getDoodadBrushByName(n) ?? (() => { throw new Error(`doodad «${n}»`) })()
+// Reglas de viviendas: mismo módulo que el modo diagnóstico del editor
+const { oraculoNode, reglas } = await import('./casas_node.mts')
+const oraculoCasas = oraculoNode(reg, objetos)
 
 // ── Mapa ─────────────────────────────────────────────────────────────────────────────────────────────────────
 const map = parseOtbm(new Uint8Array(fs.readFileSync(MAPA)))
 for (const m of ['[BOSQUE]', '[FORTALEZA]']) if (!map.rawDescriptions.some(d => d.includes(m))) { console.error(`${MAPA} no tiene ${m}`); process.exit(1) }
 if (map.rawDescriptions.some(d => d.includes('[VIGILIA2]'))) { console.error(`${MAPA} ya tiene [VIGILIA2]. Restaura un respaldo.`); process.exit(1) }
+{ // Regla 16: nunca destruir una casa que un mapper haya tocado a mano
+  const metaCasas = path.join(DIR, path.basename(MAPA, '.otbm') + '-casas.json')
+  const aMano = fs.existsSync(metaCasas) ? Object.entries(JSON.parse(fs.readFileSync(metaCasas, 'utf8')).casas ?? {}).filter(([, m]: any) => m?.editadaAMano).map(([id]) => id) : []
+  if (aMano.length) { console.error(`${metaCasas}: casas editadas a mano (${aMano.join(', ')}); rehacer la ciudad las destruiría. Quita la marca o sácalas antes.`); process.exit(1) }
+}
 const mut = new MapMutator(map, appearances)
 mut.brushRegistry = reg
 mut.beginBatch('Vigilia 2')
@@ -716,7 +728,22 @@ const libreParaCasa = (r: R, z: number, muroX?: number, muroY?: number) => celda
 })
 // Edificio de casas: tipo 'casa' (1 planta), 'alta' (2 plantas, una casa con escalera dentro) o 'bloque'
 // (planta baja: escalera común + 1 casa; arriba: 2 pisos que dan al rellano).
+// Esquinas NE y SO: la pared ahí es un poste y deja ver el suelo de la casilla. En la planta del terreno se
+// devuelve el suelo que había (hierba, roca); en las plantas altas se quita y queda solo el poste, como en Tibia
+// (vault mapas/casas-implementacion.md). El tejado se remata después con rematar_tejados_casas.mts.
+function sueloEsquinas(r: R, z: number) {
+  return [[r.x1, r.y0], [r.x0, r.y1]].map(([x, y]) => ({ x, y, suelo: T(x, y, z)?.items.find(i => flags(i.id).bank && !reg.borderItemIds.has(i.id)) }))
+}
+function limpiarEsquinas(r: R, zBase: number, previo: ReturnType<typeof sueloEsquinas>, pisos: number[]) {
+  for (const z of pisos) for (const [x, y] of [[r.x1, r.y0], [r.x0, r.y1]]) {
+    const t = T(x, y, z); if (!t) continue
+    const antes = z === zBase ? previo.find(p => p.x === x && p.y === y)?.suelo : undefined
+    mut.setTileItems(x, y, z, antes ? [{ id: antes.id }, ...t.items.filter(i => !flags(i.id).bank)] : t.items.filter(i => !flags(i.id).bank))
+    suma('esquinas_sin_tarima')
+  }
+}
 function edificio(r: R, z: number, lado: 'N' | 'S' | 'E' | 'O', tipo: 'casa' | 'alta' | 'bloque', calleNombre: string) {
+  const esquinasAntes = sueloEsquinas(r, z)
   const muro = z === 6 ? elegir(['stone wall', 'stone wall', 'brick wall']) : elegir(MUROS_CASA)
   const suelos = ['wooden floor', 'wooden floor', 'dark wooden floor', 'light wooden floor']
   const piso1 = elegir(suelos)
@@ -743,6 +770,7 @@ function edificio(r: R, z: number, lado: 'N' | 'S' | 'E' | 'O', tipo: 'casa' | '
     } else tejado(r, z - 1, tejadoDeMuro(muro, z))
     casasReg.push({ id, calle: calleNombre, tipo, rect: r, z, pisos: tipo === 'alta' ? [z, z - 1] : [z], puerta: pp, entrada })
     objetivos.push({ nombre: `casa ${id} (puerta)`, pos: pp })
+    limpiarEsquinas(r, z, esquinasAntes, tipo === 'alta' ? [z, z - 1] : [z])
     return
   }
   // bloque: escalera común en una franja de 3 a un extremo
@@ -788,6 +816,26 @@ function edificio(r: R, z: number, lado: 'N' | 'S' | 'E' | 'O', tipo: 'casa' | '
   tejado(r, z - 2, tejadoDeMuro(muro, z))
   casasReg.push({ id: id0, calle: calleNombre, tipo: 'bajo', rect: resto, z, puerta: sal.puerta, entrada: sal.entrada })
   objetivos.push({ nombre: `casa ${id0} (puerta)`, pos: sal.puerta }, { nombre: `bloque ${calleNombre} ${numero} (rellano)`, pos: [sx, sy - 1, z - 1] })
+  limpiarEsquinas(r, z, esquinasAntes, [z, z - 1])
+}
+// Regla 14 antes de construir un lote: puerta prevista en el centro de la fachada (sin azar, para no cambiar la
+// semilla). Si algo crítico falla, el lote no se construye.
+const pueblosPlan = [{ id: 1, name: 'Vigilia', templeX: TEMPLO_PUEBLO[0], templeY: TEMPLO_PUEBLO[1], templeZ: TEMPLO_PUEBLO[2] }]
+let redCasas: Set<string> | null = null
+const lotesInvalidos: string[] = []
+function colocacionValida(r: R, z: number, frente: 'N' | 'S' | 'E' | 'O', tipo: 'casa' | 'alta' | 'bloque', nombre: string) {
+  redCasas ??= reglas.redPublica(new reglas.VistaMapa(map.tiles, oraculoCasas), pueblosPlan.map(t => ({ x: t.templeX, y: t.templeY, z: t.templeZ })))
+  const cx = Math.floor((r.x0 + r.x1) / 2), cy = Math.floor((r.y0 + r.y1) / 2)
+  const puertaP = frente === 'S' ? { x: cx, y: r.y1, z } : frente === 'N' ? { x: cx, y: r.y0, z } : frente === 'E' ? { x: r.x1, y: cy, z } : { x: r.x0, y: cy, z }
+  const d = frente === 'S' ? [0, 1] : frente === 'N' ? [0, -1] : frente === 'E' ? [1, 0] : [-1, 0]
+  const plan = {
+    id: siguienteCasa, townId: 1, nombre, puerta: puertaP, salida: { x: puertaP.x + d[0], y: puertaP.y + d[1], z },
+    plantas: tipo === 'casa' ? [{ z, rect: r }] : [{ z, rect: r }, { z: z - 1, rect: r }],
+    parcelaValida: (x: number, y: number) => libreParaCasa(rect(x, y, x, y), z),
+  }
+  const res = reglas.comprobarColocacion({ tiles: map.tiles, casas: casas as any, pueblos: pueblosPlan, objetos: oraculoCasas }, plan, redCasas)
+  if (!res.valida) lotesInvalidos.push(`${nombre} (${r.x0},${r.y0})-(${r.x1},${r.y1}) z${z}: ${res.criticos.join('; ')}`)
+  return res.valida
 }
 // Relleno: a lo largo de cada calle, edificios a ambos lados con la fachada a 1 casilla de jardín (regla C8),
 // separados entre sí por 1 casilla como mínimo (callejones). El tamaño y el tipo salen al azar con semilla fija.
@@ -811,6 +859,7 @@ function rellenar(lista: { nombre: string; pts: [number, number][]; r: number }[
         const ancho = frente === 'N' || frente === 'S' ? r.x1 - r.x0 + 1 : r.y1 - r.y0 + 1, fondo = frente === 'N' || frente === 'S' ? r.y1 - r.y0 + 1 : r.x1 - r.x0 + 1
         const tirada = Math.random()
         const tipo = (frente === 'N' || frente === 'S') && ancho >= 10 && fondo >= 8 && tirada < 0.6 ? 'bloque' : tirada < 0.5 ? 'alta' : 'casa'
+        if (!colocacionValida(r, z, frente, tipo, `${c.nombre} ${casasReg.filter(q => q.calle === c.nombre).length + 1}`)) continue
         edificio(r, z, frente, tipo, c.nombre)
         reservar(r, 1)
       }
@@ -822,6 +871,7 @@ const SEDES = [rect(1580, 1378, 1594, 1390), rect(1555, 1356, 1567, 1367), rect(
 for (const [n, s] of SEDES.entries()) {
   if (!libreParaCasa(s, 6)) { console.warn(`sede ${n + 1} no cabe`); continue }
   const muro = 'stone wall'
+  const esquinasAntes = sueloEsquinas(s, 6)
   piso(s, 6, 'dark wooden floor'); muros(s, 6, muro); ocupar(s, 6)
   const lado: 'N' | 'S' | 'O' = n === 0 ? 'N' : n === 1 ? 'S' : 'O'
   const { puerta: pp, entrada } = salida(s, lado, 6)
@@ -837,6 +887,7 @@ for (const [n, s] of SEDES.entries()) {
   ventanas(s, 5, [])
   tejado(s, 4, 'pizarra')
   reservar(s, 1)
+  limpiarEsquinas(s, 6, esquinasAntes, [6, 5])
   casasReg.push({ id, calle: 'Ciudad Alta', tipo: 'sede', rect: s, z: 6, pisos: [6, 5], puerta: pp, entrada })
   objetivos.push({ nombre: `sede ${id} (puerta)`, pos: pp })
 }
@@ -981,6 +1032,16 @@ console.log('cifras', JSON.stringify(cifras))
 console.log('pasos', JSON.stringify(medidas))
 console.log(`alcanzables: ${alcanza.size} casillas; ${casas.length} casas; ${fallos.length} fallos`)
 for (const t of map.tiles.values()) for (const i of t.items) if (!objetos.has(i.id)) fallos.push(`id ${i.id} inexistente en ${t.x},${t.y},${t.z}`)
+// Regla 14 (paso 10) y Regla 15: la propiedad completa, con el mismo validador que el editor
+if (lotesInvalidos.length) console.log(`lotes descartados por la Regla 14: ${lotesInvalidos.length}\n  ${lotesInvalidos.join('\n  ')}`)
+{
+  const v = reglas.validarCasas({ tiles: map.tiles, casas: casas as any, pueblos: map.towns, objetos: oraculoCasas, meta: null, objetosDeTodoElMapa: false })
+  const cuenta: Record<string, number> = {}
+  for (const p of v.problemas) cuenta[`${p.severidad} ${p.codigo}`] = (cuenta[`${p.severidad} ${p.codigo}`] ?? 0) + 1
+  console.log(`reglas de casas: ${v.resumen.errores} errores, ${v.resumen.avisos} avisos ${JSON.stringify(cuenta)}`)
+  if (process.argv.includes('--avisos-casas')) for (const p of v.problemas) if (p.severidad === 'aviso') console.log(`  [aviso] ${p.codigo}: ${p.mensaje} ${p.posiciones.slice(0, 4).map(q => `${q.x},${q.y},${q.z}`).join(' ')}`)
+  for (const p of v.problemas) if (p.severidad === 'error') fallos.push(`[casas] ${p.codigo}: ${p.mensaje} ${p.posiciones.slice(0, 3).map(q => `${q.x},${q.y},${q.z}`).join(' ')}`)
+}
 if (fallos.length) { console.error(fallos.slice(0, 60).join('\n')); if (!process.argv.includes('--vista')) process.exit(1) }   // --vista: escribe igual, solo para mirar
 
 // ══ 10. Escribir ═════════════════════════════════════════════════════════════════════════════════════════════

@@ -8,7 +8,7 @@
 --      Aturdidor del Guardián lo corta); si termina, abre dos jaulas y salen dos perros más (hasta 4).
 --   3. El salón de Varg el Tuerto: «Hacha giratoria» cada ~13 s (casillas marcadas 5×5 a su alrededor, 2,5 s para
 --      salir; el golpe usa las MISMAS casillas que se ven) y al 50 % llama a su jauría (2 perros).
--- Botín personal y sin límite de veces: cada participante recibe una pieza de su clase con calidad.
+-- Botín sin límite de veces: oro y cuero para cada uno y 2-3 piezas de equipo para el grupo, a dados (botin_dados.lua).
 -- Todo lo mueve UN reloj de 500 ms (Fortaleza.tick), como la Cripta.
 
 Fortaleza = {}
@@ -363,7 +363,7 @@ function vargDanio.onHealthChange(creature, attacker, primaryDamage, primaryType
 end
 vargDanio:register()
 
--- Botín personal ---------------------------------------------------------------------------------------------
+-- Botín ------------------------------------------------------------------------------------------------------
 -- [vocación] = { { objeto, nombre en español } }, respetando el tipo de armadura de cada clase (equipo/equipo.lua).
 -- Calidad: la tira Equipo con las probabilidades de otmmo_calidades (panel); los bonus de cada pieza también son del panel.
 -- El equipo legendario queda para las raids.
@@ -392,33 +392,18 @@ local function entregar(player, id, cantidad, inst)
 	return item
 end
 
+-- Solo cobran los que siguen vivos dentro de la copia (morir te saca de inst.miembros). Oro y cuero para cada uno; el
+-- equipo, 2 o 3 piezas para el grupo, se tira a dados (botin_dados.lua).
 function Fortaleza.recompensar(inst)
-	local ganadores = {}
-	for guid, nombre in pairs(inst.participantes) do
-		ganadores[guid] = nombre
+	local vivos = dentro(inst)
+	for _, p in ipairs(vivos) do
+		entregar(p, ORO, math.random(60, 140), inst)
+		entregar(p, CUERO, math.random(1, 3), inst)
+		p:save()
+		aviso(p, "Tu botín de Varg el Tuerto: monedas de oro y cuero. El equipo se reparte a dados.")
 	end
-	for _, p in ipairs(dentro(inst)) do
-		ganadores[p:getGuid()] = p:getName()
-	end
-	for _, nombre in pairs(ganadores) do
-		local p = Player(nombre)
-		local lista = p and BOTIN[p:getVocation():getBaseId()]
-		if lista then
-			local pieza = lista[math.random(#lista)]
-			local calidad = Equipo.tirarCalidad()
-			Equipo.dar(p, pieza[1], calidad.n, pieza[2], ("Calidad %s. Botín de Varg el Tuerto."):format(calidad.nombre))
-			db.query(("INSERT INTO `otmmo_recompensas` (`player_id`, `instancia`, `jefe`, `item`, `cantidad`, `fecha`) VALUES (%d, %d, 'Varg el Tuerto', %d, 1, %d)")
-				:format(p:getGuid(), inst.id, pieza[1], os.time()))
-			entregar(p, ORO, math.random(60, 140), inst)
-			entregar(p, CUERO, math.random(1, 3), inst)
-			p:save()
-			p:sendTextMessage(MESSAGE_EVENT_ADVANCE, Cine.limpio("Tu botín de Varg el Tuerto: ") .. Equipo.nombreColor(("%s (%s)"):format(pieza[2], calidad.nombre), calidad.n)
-				.. Cine.limpio(", monedas de oro y cuero. Está en tu mochila."))
-		elseif p then
-			entregar(p, ORO, math.random(60, 140), inst)
-			aviso(p, "Tu botín de Varg el Tuerto: monedas de oro.")
-		end
-	end
+	BotinDados.repartir({ jefe = "Varg el Tuerto", inst = inst.id, origen = "Botín de Varg el Tuerto", jugadores = vivos,
+		pool = BOTIN, piezas = BotinDados.cuantas(inst.tamano) })
 end
 
 local vargMuerte = CreatureEvent("VargMuerte")
@@ -542,6 +527,25 @@ local function instanciaDe(player)
 	return nil
 end
 
+-- Morir te saca del dungeon para siempre (decisión del usuario, 23-oct): el jugador deja de ser miembro, así que ya no
+-- recibe cinemáticas ni avisos de la copia y el portal no lo devuelve a ella.
+local muerteJugador = CreatureEvent("FortalezaMuerteJugador")
+function muerteJugador.onDeath(player)
+	local inst = instanciaDe(player)
+	if inst then
+		inst.miembros[player:getGuid()] = nil
+	end
+	return true
+end
+muerteJugador:register()
+
+local registroMuerte = CreatureEvent("FortalezaMuerteLogin")
+function registroMuerte.onLogin(player)
+	player:registerEvent("FortalezaMuerteJugador")
+	return true
+end
+registroMuerte:register()
+
 local function meter(inst, player)
 	inst.miembros[player:getGuid()] = player:getName()
 	player:teleportTo(pos(inst.copia, P.entrada))
@@ -560,6 +564,7 @@ function Fortaleza.entrar(grupo)
 	for copia = 1, CFG.COPIAS do
 		if not instancias[copia] then
 			local inst = abrir(copia, grupo[1])
+			inst.tamano = #grupo -- cuántas piezas suelta Varg (BotinDados.cuantas)
 			logger.info("[Fortaleza] copia {} abierta por {} ({} jugadores)", copia, grupo[1]:getName(), #grupo)
 			for _, m in ipairs(grupo) do
 				meter(inst, m)
@@ -680,7 +685,7 @@ function portal.onStepIn(creature, item, position, fromPosition)
 	local player = creature:getPlayer()
 	if player then
 		local propia = instanciaDe(player)
-		if propia then -- vuelve a su instancia (por ejemplo, tras morir)
+		if propia then -- vuelve a su instancia (tras !salir o la salida; quien muere ya no es miembro)
 			meter(propia, player)
 		else
 			Sala.pedir(player, FICHA)

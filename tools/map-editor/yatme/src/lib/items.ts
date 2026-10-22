@@ -1,7 +1,7 @@
 import type { AppearanceData } from './appearances'
 import { B } from './base'
 
-export type ItemType = 'depot' | 'mailbox' | 'trashholder' | 'container' | 'door' | 'magicfield' | 'teleport' | 'bed' | 'key'
+export type ItemType = 'depot' | 'mailbox' | 'trashholder' | 'container' | 'door' | 'magicfield' | 'teleport' | 'bed' | 'key' | 'ladder'
 
 export interface ItemInfo {
   id: number
@@ -74,7 +74,7 @@ export async function loadItems(
           charges = parseInt(value, 10)
           break
         case 'type': {
-          const validTypes = ['depot', 'mailbox', 'trashholder', 'container', 'door', 'magicfield', 'teleport', 'bed', 'key']
+          const validTypes = ['depot', 'mailbox', 'trashholder', 'container', 'door', 'magicfield', 'teleport', 'bed', 'key', 'ladder']  // OT-MMO: + ladder (reglas de casas)
           if (validTypes.includes(value.toLowerCase())) itemType = value.toLowerCase() as ItemType
           break
         }

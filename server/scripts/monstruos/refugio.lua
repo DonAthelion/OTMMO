@@ -51,16 +51,18 @@ end
 base({
 	nombre = "Esqueleto Errante",
 	descripcion = "un esqueleto errante",
-	experiencia = 30,
+	-- Etapa B (22-oct): solo se usa en la Cripta del Rey Hueco, que pasó a nivel 18-22. Antes: 30 de experiencia,
+	-- 50 de vida, daño 0-8 y defensa/armadura 2.
+	experiencia = 110,
 	outfit = { lookType = 33 },
 	-- balance 20-oct (2): con armadura 10 el Guardián nivel 7 (hacha, habilidad 10) le quitaba ~2 de vida
 	-- por segundo y tardaba medio minuto en matarlo. Armadura y defensa casi nulas: el golpe entra entero.
-	vida = 50,
+	vida = 260,
 	cadaver = 5972,
 	velocidad = 75,
-	defensa = 2,
-	armadura = 2,
-	ataques = { { name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -8 } },
+	defensa = 6,
+	armadura = 5,
+	ataques = { { name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -60 } },
 })
 
 base({

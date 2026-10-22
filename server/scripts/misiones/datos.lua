@@ -127,7 +127,7 @@ for _, m in ipairs({
 		recompensa = { exp = 600, oro = 60 },
 		intro = "La cueva del mapa está al noroeste, bajo la colina. Baja, mira lo que guardan y haz que lo piensen dos veces: seis contrabandistas y cuatro saqueadores.",
 		progreso = "La boca de la cueva está al noroeste, en la falda de la colina. Lleva pociones: ahí abajo no hay a quién pedir ayuda.",
-		final = "Armas, víveres y sellos de la fortaleza. Todo va para el Tuerto. Ya no es un bandido con suerte: está armando un ejército.",
+		final = "Armas, víveres y sellos de la fortaleza. Todo va para el Tuerto. Ya no es un bandido con suerte: está armando un ejército. Y en algunas cajas hay una marca que no conozco: nueve rayos alrededor de una llama.",
 	},
 	{
 		id = "bosque5", nombre = "El Tuerto", zona = "Bosque del Tuerto", cadena = "La sombra del Tuerto",

@@ -1,4 +1,4 @@
--- Brujo (vocación 11): pactó con lo que vive en el Pozo, bajo el Último Faro. Daño de ceniza en el tiempo, roba vida,
+-- Brujo (vocación 11): contrato con manifestaciones del Pozo (Biblia §3; el Pozo no es una criatura y su sitio no se revela antes del nivel 20). Daño de ceniza en el tiempo, roba vida,
 -- cambia vida por maná y llama a demonios del Pozo. Diseño: vault OT-MMO/clases/brujo.md (inspirado en el brujo de WoW
 -- y en el warlock de D&D, con nombres y mecánica propios).
 --

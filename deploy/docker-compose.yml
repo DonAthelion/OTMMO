@@ -42,6 +42,7 @@ services:
       - ../server/world:/canary/data-canary/world/otmmo:ro
       # Clases (Fase 1): vocaciones propias, hechizos propios y SIN los hechizos de Tibia (carpeta vacía encima).
       - ../server/xml/vocations.xml:/canary/data/XML/vocations.xml:ro
+      - ../server/xml/outfits.xml:/canary/data/XML/outfits.xml:ro  # atuendos por clase (apariencias.lua)
       # Armas con los nombres de clase nuevos (scripts/generar-items.py).
       - ../server/xml/items.xml:/canary/data/items/items.xml:ro
       - ../server/vacio:/canary/data/scripts/spells:ro
@@ -137,12 +138,15 @@ services:
       # Autorizado por el usuario el 21-oct, pero queda en "0" hasta instalar el ejecutor del host
       # (tools/panel/systemd/): sin él las peticiones se quedarían en cola y se ejecutarían de golpe al instalarlo.
       PANEL_PUBLICAR_HABILITADO: "1"
+      PANEL_OTSP_DIR: /sprites-otsp
     volumes:
       - ../maps:/repo/maps:ro
       - ../server/world:/repo/server/world:ro
       - ../.git:/repo/.git:ro
       - ../tools/panel/trabajos:/repo/tools/panel/trabajos
       - /var/lib/otmmo-panel/estado:/estado:ro
+      # Catálogo del OpenTibia Sprite Pack (CC-BY 4.0) para /sprites: lo genera tools/sprites/otsp_catalogo.py en el host.
+      - /var/lib/otmmo-panel/sprites-otsp:/sprites-otsp:ro
     depends_on:
       db:
         condition: service_healthy
@@ -176,6 +180,30 @@ services:
     networks:
       canary:
         aliases: [otmmo-editor]
+
+  # Portada web del juego: MyAAC 1.9.5 + tema y plugin propios (web/portada/). PHP 8.4.27 fijado por digest (PHP2Shell,
+  # ver web/portada/Dockerfile). SOLO local por ahora: 127.0.0.1:8096, sin red canary ni Caddy público.
+  # Levantar solo este servicio: docker compose -p otmmo -f deploy/docker-compose.yml --env-file deploy/.env up -d --no-deps --build portada
+  # Instalar/reaplicar ajustes (con respaldo de la BD antes):  ... exec -u www-data portada php /opt/portada/instalar.php
+  portada:
+    build: ../web/portada
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      DB_HOST: db
+      DB_NAME: otmmo
+      DB_USER: otmmo
+      DB_PASSWORD: ${DB_PASSWORD}
+      # Enlace de «Jugar en el navegador» (por defecto la raíz del dominio público, ver web/portada/config.portada.php).
+      PORTADA_URL_CLIENTE: ${PORTADA_URL_CLIENTE:-}
+    ports:
+      - "127.0.0.1:8096:80"
+    volumes:
+      - ./server/config.lua:/srv/config-canary.lua:ro   # el entrypoint genera una copia que MyAAC sepa leer
+      - ../server/scripts/logros/logros.lua:/srv/servidor/logros.lua:ro
+    depends_on:
+      db:
+        condition: service_healthy
 
 networks:
   canary:

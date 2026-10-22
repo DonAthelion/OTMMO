@@ -83,7 +83,7 @@ do
 			Amenaza.reevaluar(target)
 		end
 		local absorbe = (20 + player:getLevel() * 2) * Talentos.mult(player, "juramento_escudo", 0.10)
-		Talentos.escudo(player, absorbe, 6000)
+		Talentos.escudo(player, absorbe, 6000, "golpe_escudo")
 		return true
 	end
 	registrar(spell, { nombre = "Golpe de Escudo", palabras = "golpe de escudo", grupo = "attack", vocacion = "guardian",
@@ -251,7 +251,7 @@ do
 			return false
 		end
 		local absorbe = (20 + player:getLevel() * 4) * Talentos.mult(player, "corteza_gruesa", 0.04)
-		Talentos.escudo(target, absorbe, 12000)
+		Talentos.escudo(target, absorbe, 12000, "corteza")
 		local rapido = Talentos.rango(player, "corteza_ligera")
 		if rapido > 0 then
 			local h = Condition(CONDITION_HASTE)
@@ -368,6 +368,13 @@ do
 	Talentos.cargasArcanas = function(player)
 		local c = cargas[player:getId()]
 		return (c and c.hasta > os.time()) and c.n or 0
+	end
+	-- Para el panel de estados (estados.lua): cargas y cuándo se pierden (os.time()), o nil.
+	Talentos.cargasArcanasInfo = function(player)
+		local c = cargas[player:getId()]
+		if c and c.hasta > os.time() then
+			return c.n, c.hasta
+		end
 	end
 
 	local combat = Combat()

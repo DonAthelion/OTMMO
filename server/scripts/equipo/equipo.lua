@@ -208,6 +208,17 @@ function Equipo.permite(player, itemId)
 	return true
 end
 
+-- Ficha de un objeto para otros sistemas (botin_dados.lua): tipo en español, nivel, clases que pueden usarlo y si la
+-- vocación base dada es una de ellas. Los objetos que no están en la tabla los puede usar cualquiera.
+function Equipo.info(itemId, vocBase)
+	local f = datos[itemId]
+	if not f then
+		return { tipo = "", nivel = 0, clases = "Todas las clases", deClase = true }
+	end
+	local deClase = not f.conClases or f.clases[vocBase or 0] == true
+	return { tipo = TIPOS[f.tipo] or "", nivel = f.nivel, clases = f.conClases and listaClases(f) or "Todas las clases", deClase = deClase }
+end
+
 local function calidadDe(item)
 	local n = tonumber(item:getCustomAttribute("calidad"))
 	return n and calidades[n] or nil
