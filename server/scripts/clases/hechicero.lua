@@ -15,7 +15,11 @@ do
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
-		return combat:execute(creature, variant)
+		local ok = combat:execute(creature, variant)
+		if ok and creature:isPlayer() then -- Economía Arcana: 3-15 % menos maná
+			Talentos.devolverMana(creature, 10 * 0.03 * Talentos.rango(creature, "economia_arcana"))
+		end
+		return ok
 	end
 	spell:name("Proyectil Arcano")
 	spell:words("proyectil arcano")
@@ -42,10 +46,24 @@ do
 	local lento = Condition(CONDITION_PARALYZE)
 	lento:setParameter(CONDITION_PARAM_TICKS, 3000)
 	lento:setFormula(-0.5, 0, -0.5, 0)
-	combat:addCondition(lento)
 
-	function onGetFormulaValuesNova(player, level, maglevel)
-		return -(10 + level * 2), -(18 + level * 3)
+	-- La ralentización va por objetivo: Invierno Temprano la alarga 1 s por rango.
+	function onTargetCreatureNova(creature, target)
+		local r = creature and creature:isPlayer() and Talentos.rango(creature, "invierno_temprano") or 0
+		if r > 0 then
+			local c = lento:clone()
+			c:setParameter(CONDITION_PARAM_TICKS, 3000 + 1000 * r)
+			target:addCondition(c)
+		else
+			target:addCondition(lento)
+		end
+		return true
+	end
+	combat:setCallback(CALLBACK_PARAM_TARGETCREATURE, "onTargetCreatureNova")
+
+	function onGetFormulaValuesNova(player, level, maglevel) -- talento: Aliento Gélido
+		local m = Talentos.mult(player, "aliento_gelido", 0.05)
+		return -(10 + level * 2) * m, -(18 + level * 3) * m
 	end
 
 	combat:setCallback(CALLBACK_PARAM_LEVELMAGICVALUE, "onGetFormulaValuesNova")

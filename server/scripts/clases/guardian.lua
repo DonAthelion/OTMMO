@@ -44,11 +44,16 @@ do
 	muro:setParameter(CONDITION_PARAM_TICKS, 6000)
 	muro:setParameter(CONDITION_PARAM_BUFF_DAMAGERECEIVED, 50)
 	muro:setParameter(CONDITION_PARAM_BUFF_SPELL, true)
-	combat:addCondition(muro)
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
-		return combat:execute(creature, variant)
+		if not combat:execute(creature, variant) then
+			return false
+		end
+		local c = muro:clone() -- Muro Templado: +1/2/3 s
+		c:setParameter(CONDITION_PARAM_TICKS, 6000 + 1000 * (creature:isPlayer() and Talentos.rango(creature, "muro_templado") or 0))
+		creature:addCondition(c)
+		return true
 	end
 	spell:name("Muro de Escudos")
 	spell:words("muro de escudos")

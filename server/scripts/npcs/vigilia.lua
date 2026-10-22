@@ -1,5 +1,5 @@
--- NPC de Vigilia: la sacerdotisa del templo, el banquero, el tabernero y, en la Aldea del Molino, el posadero y la
--- buhonera. Posiciones en
+-- NPC de Vigilia: la sacerdotisa y el maestro de clase del templo, el banquero, el tabernero y, en la Aldea del
+-- Molino, el posadero y la buhonera. Posiciones en
 -- maps/vigilia/construccion.json («npc»). Se habla con «hola» (o «hi») como con Maren.
 -- ponytail: textos y precios provisionales; revisar con el usuario.
 
@@ -94,6 +94,8 @@ local function posadero(npc, player, msg, h)
 	return false
 end
 
+local pendientes = {} -- [playerId] = true: Corvo espera un «sí» para reiniciar los talentos
+
 local NPCS = {
 	crear({
 		nombre = "Hermana Lys", descripcion = "la Hermana Lys, guardiana del Último Faro", pos = Position(1512, 1389, 7),
@@ -169,6 +171,35 @@ local NPCS = {
 				return decir(npc, player, h, "Dicen que bajo la cripta del puerto un rey de huesos se niega a morir. Y que en las Tierras Grises un coloso de ceniza camina de noche.")
 			end
 			return posadero(npc, player, msg, h)
+		end,
+	}),
+	-- Maestro de clase: reinicia los talentos por oro (server/scripts/talentos/talentos.lua). Dos pasos: «olvidar» y «sí».
+	crear({
+		nombre = "Corvo", descripcion = "Corvo, maestro de clase del templo", pos = Position(1506, 1390, 7),
+		outfit = { lookType = 130, lookHead = 95, lookBody = 94, lookLegs = 95, lookFeet = 115, lookAddons = 1 },
+		voz = "Cada camino se puede desandar. Tiene su precio.",
+		saludo = "Hola, |PLAYERNAME|. Conozco los caminos de cada clase. Puedo ayudarte a {olvidar} tus {talentos}.",
+		adios = "Que tu camino sea el bueno.",
+		responder = function(npc, player, msg, h)
+			if msg:find("talento") then
+				return decir(npc, player, h, "A nivel 10 tu clase se divide en ramas: abre la ventana de talentos con la N. Si te equivocas, aquí se olvida, por oro.")
+			elseif msg:find("olvid") or msg:find("reinici") then
+				if not Talentos.espec(player) then
+					return decir(npc, player, h, "Aún no has elegido camino. No hay nada que olvidar.")
+				end
+				pendientes[player:getId()] = true
+				return decir(npc, player, h, ("Olvidarás tu rama y tus puntos, y elegirás de nuevo. Te costará %d de oro (encima o en el banco). ¿Lo hago? Di {sí}.")
+					:format(Talentos.precioReinicio(player)))
+			elseif (msg == "si" or msg == "sí") and pendientes[player:getId()] then
+				pendientes[player:getId()] = nil
+				local ok, r = Talentos.reiniciar(player)
+				if not ok then
+					return decir(npc, player, h, r)
+				end
+				player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+				return decir(npc, player, h, ("Hecho, %d de oro. Tu camino vuelve a estar abierto: elígelo en la ventana de talentos (N)."):format(r))
+			end
+			return false
 		end,
 	}),
 	-- Aldea del Molino, a medio camino del Bosque del Tuerto (rehacer_vigilia.mts)

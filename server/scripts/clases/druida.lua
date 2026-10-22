@@ -8,15 +8,20 @@ do
 	combat:setParameter(COMBAT_PARAM_DISPEL, CONDITION_PARALYZE)
 	combat:setParameter(COMBAT_PARAM_AGGRESSIVE, false)
 
-	function onGetFormulaValuesCurar(player, level, maglevel)
-		return 25 + level * 3, 35 + level * 4
+	function onGetFormulaValuesCurar(player, level, maglevel) -- talentos: Manos Templadas, Manos Firmes
+		local m = Talentos.mult(player, "manos_templadas", 0.03) * Talentos.mult(player, "manos_firmes", 0.04)
+		return (25 + level * 3) * m, (35 + level * 4) * m
 	end
 
 	combat:setCallback(CALLBACK_PARAM_LEVELMAGICVALUE, "onGetFormulaValuesCurar")
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
-		return combat:execute(creature, variant)
+		local ok = combat:execute(creature, variant)
+		if ok and creature:isPlayer() then -- Paso Sereno: 2-10 % menos maná en las curas
+			Talentos.devolverMana(creature, 15 * 0.02 * Talentos.rango(creature, "paso_sereno"))
+		end
+		return ok
 	end
 	spell:name("Curacion Directa")
 	spell:words("curar")
@@ -52,7 +57,14 @@ do
 	-- Solo jugadores: un área no agresiva también alcanzaría a los monstruos.
 	function onTargetCreatureRegenerar(creature, target)
 		if target:isPlayer() then
-			target:addCondition(regen)
+			local r = creature:isPlayer() and Talentos.rango(creature, "raiz_profunda") or 0 -- Raíz Profunda: +2/4/6 s
+			if r > 0 then
+				local c = regen:clone()
+				c:setParameter(CONDITION_PARAM_TICKS, 12000 + 2000 * r)
+				target:addCondition(c)
+			else
+				target:addCondition(regen)
+			end
 		end
 		return true
 	end
@@ -68,6 +80,7 @@ do
 		end
 		return Lanzamiento.iniciar(player, 160, 25, "Regeneracion", 2000, function(p)
 			combat:execute(p, variant)
+			Talentos.devolverMana(p, 25 * 0.02 * Talentos.rango(p, "paso_sereno"))
 		end)
 	end
 	spell:name("Regeneracion")
@@ -90,20 +103,30 @@ do
 	combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_PLANTATTACK)
 	combat:setParameter(COMBAT_PARAM_DISTANCEEFFECT, CONST_ANI_EARTH)
 
+	-- La inmovilidad se pone en onCastSpell: Raíces Punzantes la alarga 0,5 s por rango.
 	local raices = Condition(CONDITION_PARALYZE)
 	raices:setParameter(CONDITION_PARAM_TICKS, 3000)
 	raices:setFormula(-1, 0, -1, 0)
-	combat:addCondition(raices)
 
-	function onGetFormulaValuesRaices(player, level, maglevel)
-		return -(3 + level), -(6 + level)
+	function onGetFormulaValuesRaices(player, level, maglevel) -- talentos: Raíces Punzantes, Espinas Afiladas
+		local m = Talentos.mult(player, "raices_punzantes", 0.1) * Talentos.mult(player, "espinas_afiladas", 0.1)
+		return -(3 + level) * m, -(6 + level) * m
 	end
 
 	combat:setCallback(CALLBACK_PARAM_LEVELMAGICVALUE, "onGetFormulaValuesRaices")
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
-		return combat:execute(creature, variant)
+		local target = Creature(variant:getNumber())
+		if not combat:execute(creature, variant) then
+			return false
+		end
+		if target and target:getHealth() > 0 then
+			local c = raices:clone()
+			c:setParameter(CONDITION_PARAM_TICKS, 3000 + 500 * (creature:isPlayer() and Talentos.rango(creature, "raices_punzantes") or 0))
+			target:addCondition(c)
+		end
+		return true
 	end
 	spell:name("Raices")
 	spell:words("raices")

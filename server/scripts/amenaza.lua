@@ -142,10 +142,14 @@ function alRecibirDanio.onHealthChange(creature, attacker, primaryDamage, primar
 		local f = Cazador and Cazador.factorLobo(amo) or 1
 		primaryDamage, secondaryDamage = math.floor(primaryDamage * f), math.floor(secondaryDamage * f)
 		attacker = amo
+	elseif creature:isMonster() and attacker and attacker:isPlayer() and primaryType ~= COMBAT_HEALING and Talentos then
+		-- críticos y «% más daño» de los talentos (server/scripts/talentos/efectos.lua)
+		primaryDamage, secondaryDamage = Talentos.alGolpear(attacker, creature, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
 	end
 	if creature:isMonster() and attacker and attacker:isPlayer() and primaryType ~= COMBAT_HEALING then
 		local danio = math.abs(primaryDamage) + math.abs(secondaryDamage)
-		Amenaza.sumar(creature, attacker, danio * (MULT_CLASE[attacker:getVocation():getId()] or 1))
+		local voz = Talentos and Talentos.mult(attacker, "voz_mando", 0.06) or 1 -- talento Voz de Mando
+		Amenaza.sumar(creature, attacker, danio * (MULT_CLASE[attacker:getVocation():getId()] or 1) * voz)
 		Amenaza.reevaluar(creature)
 	end
 	return primaryDamage, primaryType, secondaryDamage, secondaryType

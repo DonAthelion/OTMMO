@@ -21,15 +21,20 @@ do
 	combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_HITAREA)
 	combat:setParameter(COMBAT_PARAM_DISTANCEEFFECT, CONST_ANI_SIMPLEARROW)
 
-	function onGetFormulaValuesDisparo(player, level, maglevel)
-		return -(14 + level * 2), -(24 + level * 3)
+	function onGetFormulaValuesDisparo(player, level, maglevel) -- talentos: Ojo del Rastreador, Puntas Afiladas
+		local m = Talentos.mult(player, "ojo_del_rastreador", 0.03) * Talentos.mult(player, "puntas_afiladas", 0.04)
+		return -(14 + level * 2) * m, -(24 + level * 3) * m
 	end
 
 	combat:setCallback(CALLBACK_PARAM_LEVELMAGICVALUE, "onGetFormulaValuesDisparo")
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
-		return combat:execute(creature, variant)
+		local ok = combat:execute(creature, variant)
+		if ok and creature:isPlayer() then -- Puntería Serena: 15/30/45 % menos maná
+			Talentos.devolverMana(creature, 10 * 0.15 * Talentos.rango(creature, "punteria_serena"))
+		end
+		return ok
 	end
 	spell:name("Disparo Certero")
 	spell:words("disparo certero")
@@ -61,7 +66,8 @@ do
 	combat:addCondition(lento)
 
 	function onGetFormulaValuesLluvia(player, level, maglevel)
-		return -(8 + level * 2), -(15 + level * 3)
+		local m = Talentos.mult(player, "ojo_del_rastreador", 0.03)
+		return -(8 + level * 2) * m, -(15 + level * 3) * m
 	end
 
 	combat:setCallback(CALLBACK_PARAM_LEVELMAGICVALUE, "onGetFormulaValuesLluvia")
@@ -103,11 +109,11 @@ Cazador = {}
 -- El melee del lobo es fijo en su tipo: amenaza.lua lo escala con esto al golpear (nivel 10 ≈ ×2,1) y suma la
 -- amenaza al Cazador.
 function Cazador.factorLobo(amo)
-	return 1 + amo:getLevel() / 9
+	return (1 + amo:getLevel() / 9) * Talentos.mult(amo, "colmillos_afilados", 0.04)
 end
 
 function Cazador.ajustarLobo(lobo, player)
-	local vida = 60 + player:getLevel() * 12
+	local vida = math.floor((60 + player:getLevel() * 12) * Talentos.mult(player, "pelaje_grueso", 0.06))
 	lobo:setMaxHealth(vida)
 	lobo:addHealth(vida)
 end
@@ -121,7 +127,8 @@ do
 		end
 		local lobo = loboDe(player)
 		if lobo then
-			lobo:addHealth(math.floor(lobo:getMaxHealth() * 0.4))
+			lobo:addHealth(math.floor(lobo:getMaxHealth() * 0.4 * Talentos.mult(player, "lazos_de_sangre", 0.15)))
+			Talentos.acortarEspera(player, 194, 20000 - 2000 * Talentos.rango(player, "lazos_de_sangre"))
 			if lobo:getPosition():getDistance(player:getPosition()) > 2 then
 				lobo:teleportTo(player:getPosition(), true)
 			end
@@ -140,6 +147,7 @@ do
 			return false
 		end
 		Cazador.ajustarLobo(lobo, player)
+		Talentos.acortarEspera(player, 194, 20000 - 2000 * Talentos.rango(player, "lazos_de_sangre"))
 		lobo:changeSpeed(math.max(player:getSpeed() - lobo:getBaseSpeed(), 0))
 		lobo:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 		return true

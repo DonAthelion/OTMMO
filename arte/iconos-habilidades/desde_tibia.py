@@ -20,6 +20,17 @@ ELEGIDOS = [  # (nuestra habilidad, hechizo de Tibia, clientId de Tibia)
     ("Disparo Certero", "Conjure Arrow", 105),
     ("Lluvia de Flechas", "Conjure Explosive Arrow", 108),
     ("Llamar al Lobo", "Summon Creature", 117),
+    # habilidades propias de las ramas de talentos (clientId 12-21 = hechizos 201-210; tools/talentos/*.json «icono»)
+    ("Golpe de Escudo", "firma de Protector", 125),
+    ("Tajo Sangriento", "firma de Verdugo", 17),
+    ("Orden de Caza", "firma de Bestias", 175),
+    ("Tiro Tensado", "firma de Puntería", 120),
+    ("Floración", "firma de Sanación", 57),
+    ("Corteza Protectora", "firma de Amparo", 104),
+    ("Furia del Cielo", "firma de Tormenta", 51),
+    ("Bola de Fuego", "firma de Fuego", 27),
+    ("Lanza de Escarcha", "firma de Hielo", 159),
+    ("Descarga Arcana", "firma de Arcano", 40),
 ]
 
 if __name__ == "__main__":
