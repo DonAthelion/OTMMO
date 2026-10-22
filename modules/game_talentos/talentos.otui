@@ -1,0 +1,403 @@
+// OT-MMO: ventana de talentos (N). Elegir especialización a nivel 10 y repartir puntos en su árbol.
+// Lo pinta game_talentos.lua con lo que manda el servidor (server/scripts/talentos/talentos.lua).
+TlTexto < Label
+  ttf-font: geistmono
+  ttf-font-size: 10
+  color: #8a8170
+  text-auto-resize: true
+
+TlSeccion < Label
+  ttf-font: cinzel
+  ttf-font-size: 10
+  color: #a3824c
+  text-auto-resize: true
+
+// Un cuadro del árbol: marco de 40, ícono de 32 y el rango en la esquina.
+TlCuadro < UIWidget
+  size: 40 40
+  background-color: #0e0d0b
+  border-width: 1
+  border-color: #2a2620
+
+  UIWidget
+    id: icono
+    anchors.centerIn: parent
+    size: 32 32
+    image-source: /images/game/spells/spell-icons-32x32
+    image-clip: 0 0 32 32
+    phantom: true
+
+  Label
+    id: rango
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-right: -6
+    margin-bottom: -6
+    height: 13
+    padding: 0 3
+    text-auto-resize: true
+    ttf-font: geistmono
+    ttf-font-size: 9
+    color: #8a8170
+    background-color: #0b0a08
+    border-width: 1
+    border-color: #2a2620
+    phantom: true
+
+// Tramo de flecha de requisito (vertical u horizontal): lo coloca el script.
+TlVeta < UIWidget
+  background-color: #3a342b
+  phantom: true
+
+TlFila < Label
+  width: 26
+  ttf-font: geistmono
+  ttf-font-size: 9
+  color: #4b4539
+  text-align: right
+  phantom: true
+
+// Tarjeta de rama en la pantalla de elección.
+TlRama < Panel
+  size: 196 392
+  background-color: #100f0c
+  border-width: 1
+  border-color: #2a2620
+
+  UIWidget
+    id: veta
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 2
+    background-color: #c7a86b
+    phantom: true
+
+  UIWidget
+    id: marco
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 22
+    size: 72 72
+    background-color: #0b0a08
+    border-width: 1
+    border-color: #4b4539
+    phantom: true
+
+  UIWidget
+    id: icono
+    anchors.centerIn: marco
+    size: 64 64
+    image-source: /images/game/spells/spell-icons-32x32
+    image-clip: 0 0 32 32
+    phantom: true
+
+  Label
+    id: nombre
+    anchors.top: marco.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 12
+    ttf-font: cinzel
+    ttf-font-size: 16
+    color: #ebe5d8
+    text-align: center
+
+  Label
+    id: rol
+    anchors.top: nombre.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 2
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #a3824c
+    text-align: center
+
+  Label
+    id: lema
+    anchors.top: rol.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 10 14 0 14
+    height: 44
+    text-wrap: true
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #8a8170
+    text-align: center
+
+  TlSeccion
+    id: tFirma
+    anchors.top: lema.bottom
+    anchors.left: parent.left
+    margin: 10 14 0 14
+    text: Habilidad propia
+
+  Label
+    id: firma
+    anchors.top: tFirma.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 4 14 0 14
+    height: 96
+    text-wrap: true
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #b9b1a1
+
+  Button
+    id: elegir
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 0 14 14 14
+    height: 26
+    color: #e8823a
+
+MainWindow
+  id: ventanaTalentos
+  size: 640 548
+  text: Talentos
+  // la piel deja ver el juego; aquí se lee mucho texto, así que el fondo es casi opaco
+  background-color: #0e0d0bec
+  @onEscape: modules.game_talentos.cerrar()
+
+  //  Árbol 
+  Panel
+    id: arbolVista
+    anchors.fill: parent
+
+    Label
+      id: espec
+      anchors.top: parent.top
+      anchors.left: parent.left
+      ttf-font: cinzel
+      ttf-font-size: 16
+      color: #ebe5d8
+      text-auto-resize: true
+
+    TlTexto
+      id: rol
+      anchors.left: espec.right
+      anchors.bottom: espec.bottom
+      margin-left: 10
+      margin-bottom: 2
+
+    Label
+      id: libres
+      anchors.top: parent.top
+      anchors.right: parent.right
+      ttf-font: cinzel
+      ttf-font-size: 16
+      color: #e8823a
+      text-auto-resize: true
+
+    TlTexto
+      id: gastados
+      anchors.top: libres.bottom
+      anchors.right: parent.right
+      margin-top: 1
+
+    UIWidget
+      id: raya
+      anchors.top: gastados.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8
+      height: 1
+      background-color: #2a2620
+      phantom: true
+
+    Panel
+      id: arbol
+      anchors.top: raya.bottom
+      anchors.left: parent.left
+      margin-top: 18
+      size: 318 400
+
+    UIWidget
+      id: separador
+      anchors.top: raya.bottom
+      anchors.bottom: pie.top
+      anchors.left: arbol.right
+      margin: 0 0 10 10
+      width: 1
+      background-color: #2a2620
+      phantom: true
+
+    // ficha fija del talento bajo el ratón (o de la habilidad propia)
+    Panel
+      id: ficha
+      anchors.top: raya.bottom
+      anchors.left: separador.right
+      anchors.right: parent.right
+      anchors.bottom: pie.top
+      margin: 18 0 10 18
+
+      UIWidget
+        id: marco
+        anchors.top: parent.top
+        anchors.left: parent.left
+        size: 48 48
+        background-color: #0b0a08
+        border-width: 1
+        border-color: #4b4539
+        phantom: true
+
+      UIWidget
+        id: icono
+        anchors.centerIn: marco
+        size: 32 32
+        image-source: /images/game/spells/spell-icons-32x32
+        image-clip: 0 0 32 32
+        phantom: true
+
+      Label
+        id: nombre
+        anchors.top: marco.top
+        anchors.left: marco.right
+        anchors.right: parent.right
+        margin-left: 12
+        margin-top: 4
+        height: 18
+        ttf-font: cinzel
+        ttf-font-size: 13
+        color: #ebe5d8
+
+      TlTexto
+        id: tipo
+        anchors.top: nombre.bottom
+        anchors.left: nombre.left
+        margin-top: 2
+
+      Label
+        id: datos
+        anchors.top: marco.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 12
+        text-wrap: true
+        text-auto-resize: true
+        ttf-font: geistmono
+        ttf-font-size: 10
+        color: #a3824c
+
+      TlSeccion
+        id: tAhora
+        anchors.top: datos.bottom
+        anchors.left: parent.left
+        margin-top: 12
+
+      Label
+        id: ahora
+        anchors.top: tAhora.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 4
+        text-wrap: true
+        text-auto-resize: true
+        ttf-font: geistmono
+        ttf-font-size: 10
+        color: #b9b1a1
+
+      TlSeccion
+        id: tSiguiente
+        anchors.top: ahora.bottom
+        anchors.left: parent.left
+        margin-top: 12
+
+      Label
+        id: siguiente
+        anchors.top: tSiguiente.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 4
+        text-wrap: true
+        text-auto-resize: true
+        ttf-font: geistmono
+        ttf-font-size: 10
+        color: #b9b1a1
+
+      Label
+        id: requisito
+        anchors.top: siguiente.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 12
+        text-wrap: true
+        text-auto-resize: true
+        ttf-font: geistmono
+        ttf-font-size: 10
+        color: #d07a6a
+
+      TlTexto
+        id: ayuda
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        color: #4b4539
+        text: Clic: sumar   Clic derecho: quitar
+
+    Panel
+      id: pie
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      height: 26
+
+      TlTexto
+        id: reinicio
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        color: #4b4539
+
+      Button
+        id: aplicar
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        size: 110 26
+        text: Aplicar
+        color: #e8823a
+        @onClick: modules.game_talentos.aplicar()
+
+      Button
+        id: deshacer
+        anchors.right: aplicar.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-right: 8
+        size: 90 26
+        text: Deshacer
+        @onClick: modules.game_talentos.deshacer()
+
+  //  Elección de rama (nivel 10) 
+  Panel
+    id: eleccion
+    anchors.fill: parent
+    visible: false
+
+    Label
+      id: titulo
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      ttf-font: cinzel
+      ttf-font-size: 18
+      color: #ebe5d8
+      text-auto-resize: true
+      text: Elige tu camino
+
+    TlTexto
+      id: aviso
+      anchors.top: titulo.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 6
+
+    Panel
+      id: ramas
+      anchors.top: aviso.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 20
+      size: 608 392
+      layout:
+        type: horizontalBox
+        spacing: 10
+        fit-children: true

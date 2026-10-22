@@ -214,6 +214,8 @@ return {
     -- Kept only so g_sounds.setAudioEnabled has a persisted default at client startup;
     -- muting/unmuting at runtime is handled by the master volume slider (see soundMaster below).
     enableAudio                       = true,
+    impactoDestellos                  = true, -- OT-MMO game_impacto: destello sobre la criatura golpeada
+    impactoTemblor                    = true, -- OT-MMO game_impacto: temblor del mapa con golpes fuertes
     enableLights                      = {
         value = true,
         action = function(value, options, controller, panels, extraWidgets)

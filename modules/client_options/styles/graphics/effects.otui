@@ -187,3 +187,22 @@ UIWidget
       @onSetup: |
         local value = modules.client_options.getOption('setBossAreaCreatureEffectAlphaScroll')
         self:setText(tr('Boss Area Creature Effect: %s %%', value))
+
+  // OT-MMO: game_impacto (accesibilidad: se pueden apagar)
+  SmallReversedQtPanel
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 7
+    height: 44
+
+    OptionCheckBox
+      id: impactoDestellos
+      !text: tr('Destello al golpear')
+      !tooltip: tr('La criatura golpeada se aclara un instante.')
+
+    OptionCheckBox
+      id: impactoTemblor
+      anchors.top: prev.bottom
+      !text: tr('Temblor con golpes fuertes')
+      !tooltip: tr('El mapa tiembla un instante al recibir un golpe muy fuerte.')

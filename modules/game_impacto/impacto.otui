@@ -1,0 +1,44 @@
+// OT-MMO: capas del impacto del combate (game_impacto.lua). Todo es phantom: nunca roba clics al mapa.
+ImCapa < UIWidget
+  phantom: true
+
+  // borde rojo de golpe fuerte y de poca vida (imagen blanca teñida)
+  UIWidget
+    id: vineta
+    anchors.fill: parent
+    image-source: images/vineta
+    image-color: #b8322a
+    opacity: 0
+    phantom: true
+
+// Rótulo de crítico: anclado al mundo donde cayó el golpe, sube y se apaga. Oro y no brasa: la brasa del HUD
+// significa «listo» y además se confunde con el naranja del daño de fuego.
+ImCritico < UIWidget
+  size: 120 44
+  phantom: true
+
+  Label
+    id: rotulo
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    text-auto-resize: true
+    ttf-font: geistmono
+    ttf-font-size: 10
+    ttf-stroke-width: 2
+    ttf-stroke-color: #0b0a08
+    color: #c7a86b
+    text: CRÍTICO
+    phantom: true
+
+  Label
+    id: valor
+    anchors.top: rotulo.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: -2
+    text-auto-resize: true
+    ttf-font: cinzel
+    ttf-font-size: 22
+    ttf-stroke-width: 2
+    ttf-stroke-color: #0b0a08
+    color: #e4c27c
+    phantom: true

@@ -23,9 +23,12 @@ Module
     - game_tablon
     - game_crafteo
     - game_dungeon
+    - game_talentos
     - game_mercado
     - game_avisos
+    - game_objetivo
     - game_cine
+    - game_impacto
     - game_outfit
     - game_skills
     - game_containers

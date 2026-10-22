@@ -33,6 +33,7 @@ local BOTONES = {
     { 'personaje', 'Personaje (I)', 3357, function() togglePersonaje() end },          -- plate armor
     { 'bolsas', 'Bolsas (B)', 2854, function() toggleBolsas() end },                  -- backpack
     { 'hechizos', 'Hechizos', 3059, function() modules.game_spelllist.toggle() end }, -- spellbook
+    { 'talentos', 'Talentos (N)', 12549, function() modules.game_talentos.toggle() end }, -- rama con hojas
     { 'enemigos', 'Enemigos (Ctrl+B)', 3114, function() modules.game_battle.toggle() end }, -- skull
     { 'grupo', 'Grupo', 3011, function() toggleGrupo() end },                         -- crown
     { 'amigos', 'Amigos (Ctrl+P)', 6538, function() modules.game_viplist.toggle() end }, -- valentine's card

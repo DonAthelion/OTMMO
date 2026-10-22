@@ -1,0 +1,9 @@
+Module
+  name: game_objetivo
+  description: OT-MMO - marco de objetivo (retrato, vida, carga del enemigo)
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_objetivo ]
+  @onLoad: objetivoController:init()
+  @onUnload: objetivoController:terminate()

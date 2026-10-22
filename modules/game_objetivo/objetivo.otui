@@ -1,0 +1,159 @@
+// OT-MMO: marco de objetivo (estilo WoW). Lo coloca y lo llena game_objetivo.lua.
+// Un contenedor transparente con el marco y, debajo, la barra de carga: los hijos fuera del padre no se dibujan.
+UIWidget
+  id: objetivo
+  size: 268 98
+  phantom: true
+  focusable: false
+
+  UIWidget
+    id: marco
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 64
+    background-color: #0e0d0bea
+    border-width: 1
+    border-color: #2a2620
+    phantom: true
+
+    UIWidget
+      id: retratoMarco
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin: 4 0 0 4
+      size: 56 56
+      background-color: #0b0a08
+      border-width: 1
+      border-color: #4b4539
+      clipping: true
+      phantom: true
+
+      // el retrato: la criatura ampliada y subida para que se vea el torso; el recuadro la recorta
+      UICreature
+        id: retrato
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: parent.top
+        margin-top: -6
+        size: 72 72
+        creature-size: 96
+        creature-center: true
+        phantom: true
+
+    Label
+      id: nombre
+      anchors.top: parent.top
+      anchors.left: retratoMarco.right
+      anchors.right: parent.right
+      margin: 7 10 0 10
+      height: 17
+      ttf-font: cinzel
+      ttf-font-size: 13
+      color: #ebe5d8
+      text-auto-resize: false
+      phantom: true
+
+    Label
+      id: tipo
+      anchors.top: nombre.bottom
+      anchors.left: nombre.left
+      margin-top: 1
+      ttf-font: geistmono
+      ttf-font-size: 10
+      color: #8a8170
+      text-auto-resize: true
+      phantom: true
+
+    // vida: barra con borde y el % encima, legible sin depender del color
+    UIWidget
+      id: vida
+      anchors.bottom: parent.bottom
+      anchors.left: retratoMarco.right
+      anchors.right: parent.right
+      margin: 0 10 8 10
+      height: 12
+      background-color: #1a1714
+      border-width: 1
+      border-color: #2a2620
+      phantom: true
+
+      UIWidget
+        id: fill
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        margin: 1
+        width: 1
+        background-color: #a5463b
+        phantom: true
+
+      Label
+        id: pct
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-right: 4
+        ttf-font: geistmono
+        ttf-font-size: 9
+        color: #ebe5d8
+        text-auto-resize: true
+        phantom: true
+
+  // carga del objetivo: nombre a la izquierda, tiempo a la derecha, relleno que avanza
+  UIWidget
+    id: carga
+    anchors.top: marco.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 4 0 0 64
+    height: 22
+    background-color: #0e0d0bea
+    border-width: 1
+    border-color: #2a2620
+    visible: false
+    phantom: true
+
+    UIWidget
+      id: fill
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      margin: 1
+      width: 1
+      background-color: #c7a86b
+      opacity: 0.35
+      phantom: true
+
+    Label
+      id: nombre
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      ttf-font: geistmono
+      ttf-font-size: 10
+      color: #ebe5d8
+      text-auto-resize: true
+      phantom: true
+
+    Label
+      id: aviso
+      anchors.left: nombre.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      ttf-font: geistmono
+      ttf-font-size: 9
+      color: #e8823a
+      text: INTERRUMPE
+      text-auto-resize: true
+      visible: false
+      phantom: true
+
+    Label
+      id: tiempo
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 8
+      ttf-font: geistmono
+      ttf-font-size: 10
+      color: #b9b1a1
+      text-auto-resize: true
+      phantom: true

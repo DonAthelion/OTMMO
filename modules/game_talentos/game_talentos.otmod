@@ -1,0 +1,9 @@
+Module
+  name: game_talentos
+  description: OT-MMO - ventana de talentos (N): elegir especializacion y repartir puntos
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_talentos ]
+  @onLoad: talentosController:init()
+  @onUnload: talentosController:terminate()
