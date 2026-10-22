@@ -8,8 +8,8 @@ KIT, OUT = sys.argv[1], sys.argv[2]
 BANDA = 41          # banda oscura de arriba (artefacto del recorte) + 2 filas de bloques de mezcla (29-40)
 LX, LY = 1600, 201 - BANDA   # linterna medida en el arte (centroide del brillo), ya sin la banda
 
-# 1) Fondo: versión «pixel» sin la banda -> 1920x1039
-fondo = Image.open(KIT + '/fondo_faro_pixel_1920x1080.png').convert('RGB').crop((0, BANDA, 1920, 1080))
+# 1) Fondo: versión «suave» sin la banda (23-oct: la pixel se veía «super pixelada») -> 1920x1039
+fondo = Image.open(KIT + '/fondo_faro_suave_1920x1080.webp').convert('RGB').crop((0, BANDA, 1920, 1080))
 fondo.save(OUT + '/fondo.png', optimize=True)
 
 # 2) Logo: recorte al contenido, y el corte duro de abajo y de la derecha se funde (el kit lo trae cortado)
