@@ -10,12 +10,15 @@ local IMAGEN = { ['!'] = '/modules/game_misiones/images/marca-mision', ['?'] = '
 local ORO, APAGADO, CENIZA = '#c7a86b', '#8a8170', '#4b4539'
 local CALIDAD = { [1] = { 'Poco común', '#4cc94c' }, [2] = { 'Rara', '#3d8fe0' }, [3] = { 'Épica', '#b05ce6' } }
 local MAX_SEGUIDAS = 4
+-- Dificultad por nivel, como WoW (misiones.lua: colorDe). Gris = da menos experiencia.
+local DIFICULTAD = { gris = '#8f8a80', verde = '#5fc35f', amarillo = '#e3c44f', naranja = '#e8823a', rojo = '#e0503c' }
 
 misionesController = Controller:new()
 
 local ventana, diario, seguimiento = nil, nil, nil
 local activas, marcas = {}, {}
 local abierta, elegida = nil, nil
+local premioElegido = nil -- n de la recompensa a elegir marcada en la ventana
 local plegado = false
 local ciclo, cicloPos = nil, nil
 
@@ -140,8 +143,9 @@ end
 function abrirVentana(d)
     abierta = d
     ventana:setText(d.npc)
-    ventana.meta:setText(meta(d) .. (d.repetible == 'diaria' and '  \183  diaria' or ''))
+    ventana.meta:setText(meta(d) .. (d.nivel and ('  \183  nivel ' .. d.nivel) or '') .. (d.repetible == 'diaria' and '  \183  diaria' or ''))
     ventana.nombre:setText(d.nombre)
+    ventana.nombre:setColor(DIFICULTAD[d.color] or '#ebe5d8')
     ventana.texto:setText(d.texto)
     pintarObjetivos(ventana.objetivos, d.objetivos, d.modo ~= 'ofrecer')
     local r = d.recompensa
@@ -162,7 +166,38 @@ function abrirVentana(d)
             w.marco:setBorderColor(c[2])
         end
     end
-    local hayPremio = #partes > 0 or #r.objetos > 0
+    -- a elegir (como WoW): se marca una con clic; solo al entregar hace falta haber elegido
+    premioElegido = nil
+    local opciones = r.elegir or {}
+    if #opciones > 0 then
+        local t = g_ui.createWidget('MiTexto', ventana.premios)
+        t:setText(d.modo == 'entregar' and 'Elige una:' or 'Podr\225s elegir una:')
+        t:setColor(ORO)
+        local marcos = {}
+        for _, o in ipairs(opciones) do
+            local w = g_ui.createWidget('MiPremio', ventana.premios)
+            w.marco.item:setItemId(o.id)
+            local c = CALIDAD[o.calidad or 0]
+            w.nombre:setText(o.nombre .. (c and ('\n' .. c[1]) or ''))
+            local borde = c and c[2] or '#4b4539'
+            w.marco:setBorderColor(borde)
+            table.insert(marcos, { w = w, borde = borde })
+            if d.modo == 'entregar' then
+                w:setPhantom(false) -- Panel y sus hijos dejan pasar el clic por defecto
+                w.marco:setPhantom(true)
+                w.nombre:setPhantom(true)
+                w.onClick = function()
+                    premioElegido = o.n
+                    for _, mk in ipairs(marcos) do
+                        mk.w.marco:setBorderWidth(mk.w == w and 2 or 1)
+                        mk.w.marco:setBorderColor(mk.w == w and ORO or mk.borde)
+                        mk.w:setBackgroundColor(mk.w == w and '#c7a86b1a' or '#00000000')
+                    end
+                end
+            end
+        end
+    end
+    local hayPremio = #partes > 0 or #r.objetos > 0 or #opciones > 0
     ventana.tRecompensa:setVisible(hayPremio)
     ventana.exp:setVisible(hayPremio)
     if d.modo == 'ofrecer' then
@@ -203,7 +238,15 @@ function principal()
     if abierta and abierta.modo == 'ofrecer' then
         enviar('A|' .. abierta.id)
     elseif abierta and abierta.modo == 'entregar' then
-        enviar('C|' .. abierta.id)
+        if #(abierta.recompensa.elegir or {}) > 0 then
+            if not premioElegido then
+                modules.game_textmessage.displayFailureMessage('Elige una recompensa.')
+                return
+            end
+            enviar('C|' .. abierta.id .. '|' .. premioElegido)
+        else
+            enviar('C|' .. abierta.id)
+        end
     end
     cerrarVentana()
 end
@@ -225,6 +268,7 @@ local function pintarDiario()
     for _, m in ipairs(activas) do
         local f = g_ui.createWidget('MiFila', diario.lista)
         f.nombre:setText(m.nombre)
+        f.nombre:setColor(DIFICULTAD[m.color] or '#ebe5d8')
         f.meta:setText(m.completa and ('Lista: entrega ' .. m.recibe) or m.zona)
         f.meta:setColor(m.completa and ORO or APAGADO)
         f:setChecked(m.id == elegida)
