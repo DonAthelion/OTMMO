@@ -1,7 +1,7 @@
 -- Buscador de grupo por rol (como el «Dungeon Finder» de WoW). Cada jugador marca sus roles (Protector, Sanador,
 -- Daño, según su clase) y las mazmorras que quiere; el buscador junta 1 Protector + 1 Sanador + 2 Daño por orden de
 -- llegada, les pregunta a los cuatro («¡Grupo listo!», 30 s) y, si todos aceptan, forma el grupo del juego (líder: el
--- Protector) y los mete en la mazmorra con su propia función de entrada (Fortaleza.entrar, Cripta.entrar).
+-- Protector) y los mete en la mazmorra con su propia función de entrada (Fortaleza.entrar, Cripta.entrar, Gorruk.entrar).
 -- Un grupo ya formado se apunta entero (lo apunta el líder) y el buscador completa los huecos.
 -- Solo en la isla y fuera de combate (Hogar.enIsla / Hogar.enCombate). El cliente (modules/game_buscador) solo dibuja.
 --
@@ -30,6 +30,7 @@ local POR_RAMA = { protector = "P", verdugo = "D", sanacion = "S", amparo = "S",
 -- Mazmorras que entran por el buscador. La ficha (nombre, nivel, entrar) la publica cada mazmorra.
 local ACTIVIDADES = {
 	{ id = "fortaleza", tipo = "Mazmorra", ficha = function() return Fortaleza and Fortaleza.FICHA end },
+	{ id = "gorruk", tipo = "Mazmorra", ficha = function() return Gorruk and Gorruk.disponible() and Gorruk.FICHA or nil end }, -- Tierras Altas (gorruk/gorruk.lua)
 	{ id = "cripta", tipo = "Mazmorra", ficha = function() return Cripta and Cripta.FICHA end,
 		bloqueo = function(p) return Cripta.bloqueado and Cripta.bloqueado(p:getGuid()) and "Ya recibiste su botín hoy" end },
 }

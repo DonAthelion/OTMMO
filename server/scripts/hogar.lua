@@ -1,6 +1,6 @@
 -- Piedra de Hogar (como la Hearthstone de WoW): 10 s de carga y vuelves a tu hogar. Moverte o recibir daño la
 -- interrumpe; se recarga en 15 min. Solo en la isla (no en dungeons, expediciones ni salas de jefe) y fuera de combate.
--- El hogar es el templo de Vigilia hasta que un posadero (Brann, Aldo) te lo cambia: «hogar». Si la pierdes, el
+-- El hogar es el templo de Vigilia hasta que un posadero (Brann, Aldo, Hilde) te lo cambia: «hogar». Si la pierdes, el
 -- posadero te da otra: «piedra». Todos la reciben al entrar (kit y personajes viejos).
 -- Objeto: el «charged ghost charm» de Tibia (8827, un orbe que brilla), renombrado en items.xml (scripts/generar-items.py).
 -- Hasta el 22-oct era la «blank rune» (3147): quien la lleve recibe la nueva al entrar.
@@ -13,13 +13,14 @@ local RECARGA = 15 * 60
 local ST_HOGAR, ST_USO, ST_DADA = 47200, 47201, 47202
 -- ponytail: caja de la isla (rehacer_vigilia.mts); Cripta, Fortaleza, sala y Tierras Grises quedan fuera.
 -- Si se abren áreas nuevas fuera de la caja, añadir su caja aquí.
-local ISLA = { { 1100, 1260, 1640, 1520 } }
+local ISLA = { { 1100, 1260, 1640, 1520 }, { 1330, 1040, 1700, 1262 } } -- isla · Tierras Altas y su mina (construir_tierras_altas.mts)
 
 -- 1 = templo del pueblo del jugador; el resto, posadas (posadero = nombre del NPC que la ofrece)
 Hogar.LUGARES = {
 	{ nombre = "el templo de Vigilia" },
 	{ nombre = "la taberna del Faro", pos = Position(1567, 1420, 7), posadero = "Brann" },
 	{ nombre = "la posada del Molino", pos = Position(1387, 1383, 7), posadero = "Aldo" },
+	{ nombre = "la posada de Fuerte Brasa", pos = Position(1485, 1219, 7), posadero = "Hilde" }, -- Tierras Altas
 }
 
 local function enIsla(p)
@@ -73,7 +74,8 @@ function Hogar.darPiedra(player)
 	return buzon ~= nil and buzon:addItemEx(item, INDEX_WHEREEVER, FLAG_NOLIMIT) == RETURNVALUE_NOERROR
 end
 
--- Durante la carga, un anillo de luz gira alrededor del personaje y el centro destella cada vuelta.
+-- Durante la carga, un anillo de luz dorada gira alrededor del personaje y el centro destella cada dos vueltas
+-- (efectos elegidos viéndolos en el cliente el 22-oct; las chispas blancas parecían grietas sobre el mármol).
 local ANILLO = { { 0, -1 }, { 1, -1 }, { 1, 0 }, { 1, 1 }, { 0, 1 }, { -1, 1 }, { -1, 0 }, { -1, -1 } }
 local function anillo(pid, paso)
 	local p = Player(pid)
@@ -82,9 +84,9 @@ local function anillo(pid, paso)
 	end
 	local pos = p:getPosition()
 	local d = ANILLO[paso % #ANILLO + 1]
-	Position(pos.x + d[1], pos.y + d[2], pos.z):sendMagicEffect(CONST_ME_WHITE_ENERGY_SPARK)
-	if paso % #ANILLO == 0 then
-		pos:sendMagicEffect(CONST_ME_BLUE_ENERGY_SPARK)
+	Position(pos.x + d[1], pos.y + d[2], pos.z):sendMagicEffect(CONST_ME_YELLOW_RINGS)
+	if paso % (2 * #ANILLO) == 0 then
+		pos:sendMagicEffect(CONST_ME_HOLYAREA)
 	end
 	addEvent(anillo, 160, pid, paso + 1)
 end

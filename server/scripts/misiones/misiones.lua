@@ -22,6 +22,8 @@ local ORO = 3031
 Misiones.TABLONES = {
 	-- 19236 = «world board» de Tibia (tablero con papeles clavados), en la plaza junto al pozo (rehacer_vigilia.mts)
 	aldea = { nombre = "Tablón de la Aldea", pos = Position(1395, 1389, 7), item = 19236, aid = 46401 },
+	-- junto a la hoguera de Fuerte Brasa (construir_tierras_altas.mts); sin el mapa publicado no se crea
+	fuerte = { nombre = "Tablón de Fuerte Brasa", pos = Position(1499, 1229, 7), item = 19236, aid = 46402 },
 }
 
 local estado = {} -- [guid] = { [id] = { estado, prog = { [i] = n }, fecha } }
@@ -134,6 +136,9 @@ end
 
 local function disponible(player, m)
 	if player:getLevel() < m.nivel or (m.previa and not hecha(player, m.previa)) then
+		return false
+	end
+	if m.disponibleSi and not m.disponibleSi(player) then -- condición propia (p. ej. que el mapa de la zona exista)
 		return false
 	end
 	local s = de(player, m.id)
@@ -384,6 +389,12 @@ local function completar(player, m, eleccion)
 	if exp > 0 then
 		player:addExperience(exp, true)
 	end
+	if m.alCompletar then -- efectos propios de una misión (p. ej. abrir el Paso del Norte)
+		local ok, err = pcall(m.alCompletar, player)
+		if not ok then
+			logger.error("[Misiones] alCompletar de {}: {}", m.id, err)
+		end
+	end
 	player:getPosition():sendMagicEffect(CONST_ME_FIREWORK_YELLOW)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp(("Misión completada: %s. +%d de experiencia%s.")
 		:format(m.nombre, exp, (r.oro or 0) > 0 and (", +" .. r.oro .. " de oro") or "")))
@@ -619,13 +630,13 @@ function arranque.onStartup()
 	end
 	for _, n in ipairs(Misiones.NODOS or {}) do
 		local tile = Tile(n.pos)
-		local it = tile and (tile:getItemById(n.item) or Game.createItem(n.item, 1, n.pos))
+		local it = tile and tile:getGround() and (tile:getItemById(n.item) or Game.createItem(n.item, 1, n.pos))
 		if it then
 			it:setActionId(AID_NODO)
 			NODO_POR_POS[("%d,%d,%d"):format(n.pos.x, n.pos.y, n.pos.z)] = n
-		else
+		elseif tile and tile:getGround() then
 			logger.warn("[Misiones] no se pudo poner el objeto «{}» en {}", n.clave, n.pos:toString())
-		end
+		end -- sin casilla (área sin publicar, como las Tierras Altas): se omite en silencio
 	end
 	for _, t in pairs(Misiones.TABLONES) do
 		local tile = Tile(t.pos)

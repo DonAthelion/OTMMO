@@ -11,6 +11,8 @@
 --                 { tipo = "llegar", area = { x0, y0, x1, y1, z }, texto = "Llega a la Aldea" } }
 --   recompensa = { exp = n, oro = n, objetos = { { id, n, "nombre en español" } }, porClase = { [voc] = { id, "nombre" } }, calidad = 1 }
 --   textos: intro (al ofrecer), progreso (si hablas antes de terminar), final (al entregar)
+--   opcionales: nivelRec (color y experiencia por nivel), recompensa.elegir = { [vocación] = { {id, nombre, calidad} } },
+--   alCompletar(player) (efecto propio al entregar), disponibleSi(player) (condición extra para ofrecerla)
 -- Experiencia: la cadena de Vigilia da ~1,5 niveles a un personaje de nivel 1-5 (curva de Tibia: nivel 3 = 200,
 -- nivel 4 = 400, nivel 5 = 700).
 
@@ -21,7 +23,9 @@ local ALDEA = { 1372, 1372, 1410, 1398, 7 }
 
 -- Los tablones (objetos del mundo que dan y reciben encargos, «tablon:<id>») se definen en misiones.lua.
 
-Misiones.LISTA = {
+-- Se AÑADE a la lista (datos_tierras_altas.lua también añade; Canary carga los scripts sin orden fijo).
+Misiones.LISTA = Misiones.LISTA or {}
+for _, m in ipairs({
 	-- Cadena «El Último Faro» (Vigilia, niveles 1-5) ---------------------------------------------------------------
 	{
 		id = "faro1", nombre = "La llama del Faro", zona = "Vigilia", cadena = "El Último Faro",
@@ -254,11 +258,13 @@ Misiones.LISTA = {
 		progreso = "El encargo sigue en el tablón: seis bandidos, más adentro del bosque.",
 		final = "Una bolsa de monedas te espera clavada junto al encargo, con una nota: «De los carreteros del Molino».",
 	},
-}
+}) do
+	table.insert(Misiones.LISTA, m)
+end
 
 -- Objetos del mundo para «recoger» (misiones.lua los crea al arrancar con la acción 46410). Todos fijos (no se pueden
 -- levantar) y en casillas abiertas lejos de los caminos (elegidas con un script sobre server/world/otmmo.otbm).
-Misiones.NODOS = {}
+Misiones.NODOS = Misiones.NODOS or {}
 local function nodos(clave, item, verbo, lista)
 	for _, p in ipairs(lista) do
 		Misiones.NODOS[#Misiones.NODOS + 1] = { clave = clave, item = item, verbo = verbo, pos = Position(p[1], p[2], p[3] or 7) }

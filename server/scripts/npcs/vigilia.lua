@@ -1,5 +1,6 @@
 -- NPC de Vigilia: la sacerdotisa y el maestro de clase del templo, el banquero, el tabernero y, en la Aldea del
--- Molino, el posadero y la buhonera, y Edda en la Torre del Linde. Posiciones en
+-- Molino, el posadero y la buhonera, Edda en la Torre del Linde, Brunna en los Talleres y los de las Tierras Altas
+-- (Hilde, Ilse, Torvald, Greta, Osk, Dunmar; construir_tierras_altas.mts). Posiciones en
 -- maps/vigilia/construccion.json («npc»). Se habla con «hola» (o «hi») como con Maren.
 -- ponytail: textos y precios provisionales; revisar con el usuario.
 
@@ -256,12 +257,129 @@ local NPCS = {
 			return false
 		end,
 	}),
+	-- Paso del Norte: Brunna da la misión que abre el derrumbe (misiones/datos_tierras_altas.lua, paso_norte.lua)
+	crear({
+		nombre = "Brunna", descripcion = "Brunna, la zapadora de los Talleres", pos = Position(1486, 1352, 7),
+		outfit = { lookType = 136, lookHead = 115, lookBody = 76, lookLegs = 58, lookFeet = 115 },
+		voz = "Un poco de pólvora y paciencia: así se abren las montañas.",
+		saludo = "¿Qué hay, |PLAYERNAME|? Si es por el {paso}, el {derrumbe} sigue ahí.",
+		adios = "Y no fumes cerca de mi pólvora.",
+		responder = function(npc, player, msg, h)
+			if msg:find("paso") or msg:find("derrumbe") then
+				if PasoNorte and PasoNorte.abierto(player) then
+					return decir(npc, player, h, "Para ti el paso está abierto: la Cornisa sube por el monte y la Lengua de Roca cruza el estrecho hasta Fuerte Brasa.")
+				end
+				return decir(npc, player, h, "El Paso del Norte se vino abajo hace años. Detrás están las Tierras Altas. Con pólvora y azufre lo vuelo, pero solo trabajo para quien Edda me mande.")
+			end
+			return false
+		end,
+	}),
+	-- Tierras Altas: se crean solo si su casilla existe (antes de publicar el mapa no hay casilla y no se crean)
+	crear({
+		nombre = "Hilde", descripcion = "Hilde, la posadera de Fuerte Brasa", pos = Position(1485, 1216, 7), tierrasAltas = true,
+		outfit = { lookType = 136, lookHead = 97, lookBody = 94, lookLegs = 114, lookFeet = 115 },
+		voz = "Sopa caliente y una manta: lo único que no falta en el fuerte.",
+		saludo = "Bienvenido a Fuerte Brasa, |PLAYERNAME|. ¿Quieres {comerciar}, saber del {fuerte} o hacer de la posada tu {hogar}?",
+		adios = "Que no te pille la ventisca.",
+		tienda = {
+			{ itemName = "pan", clientId = 3600, buy = 4 },
+			{ itemName = cp("jamón"), clientId = 3582, buy = 8 },
+			{ itemName = cp("poción de vida pequeña"), clientId = 7876, buy = 30 },
+			{ itemName = cp("poción de maná"), clientId = 268, buy = 65 },
+		},
+		responder = function(npc, player, msg, h)
+			if msg:find("fuerte") then
+				return decir(npc, player, h, "La capitana Ilse levantó la empalizada cuando los orcos bajaron del desfiladero. Desde entonces, aquí nadie duerme del todo.")
+			end
+			return posadero(npc, player, msg, h)
+		end,
+	}),
+	crear({
+		nombre = "Ilse", descripcion = "la capitana Ilse, de Fuerte Brasa", pos = Position(1505, 1223, 7), tierrasAltas = true,
+		outfit = { lookType = 142, lookHead = 95, lookBody = 114, lookLegs = 114, lookFeet = 95, lookAddons = 1 },
+		voz = "Ojos en el desfiladero. Siempre.",
+		saludo = "Capitana Ilse. Si vienes a ayudar, |PLAYERNAME|, pregunta por los {colmillos} o por la {mina}.",
+		adios = "Mantén la espada afilada.",
+		responder = function(npc, player, msg, h)
+			if msg:find("colmillo") then
+				return decir(npc, player, h, "El clan de los Colmillos baja por el desfiladero, al norte. Cada campamento está más hondo y mejor armado que el anterior.")
+			elseif msg:find("mina") then
+				return decir(npc, player, h, "Hondahierro era nuestra mina. Ahora es de Gorruk Rompehielos. Dunmar, el último minero, acampa delante de la boca.")
+			end
+			return false
+		end,
+	}),
+	crear({
+		nombre = "Torvald", descripcion = "Torvald, el herrero del fuerte", pos = Position(1484, 1234, 7), tierrasAltas = true,
+		outfit = { lookType = 131, lookHead = 78, lookBody = 76, lookLegs = 76, lookFeet = 115 },
+		voz = "Hierro orco: malo para espadas, bueno para herraduras.",
+		saludo = "Hola, |PLAYERNAME|. Herramientas y algo de {comerciar}. Compro mineral y hierro.",
+		adios = "Que el hierro te sea fiel.",
+		tienda = {
+			{ itemName = "cuerda", clientId = 3003, buy = 45 },
+			{ itemName = "pala", clientId = 3457, buy = 40 },
+			{ itemName = "pico", clientId = 3456, buy = 50 },
+			{ itemName = "mineral", clientId = 5880, sell = 3 },
+			{ itemName = "trozo de hierro", clientId = 3110, sell = 15 },
+			{ itemName = "diente de orco", clientId = 10196, sell = 12 },
+		},
+	}),
+	crear({
+		nombre = "Greta", descripcion = "Greta, la proveedora del fuerte", pos = Position(1506, 1234, 7), tierrasAltas = true,
+		outfit = { lookType = 136, lookHead = 79, lookBody = 63, lookLegs = 58, lookFeet = 95 },
+		voz = "Flechas, pan y pociones. Lo demás, que lo traiga el deshielo.",
+		saludo = "¡Buenas, |PLAYERNAME|! ¿Quieres {comerciar}? También compro pieles y patas.",
+		adios = "Abrígate.",
+		tienda = {
+			{ itemName = "pan", clientId = 3600, buy = 4 },
+			{ itemName = cp("poción de vida pequeña"), clientId = 7876, buy = 30 },
+			{ itemName = cp("poción de maná"), clientId = 268, buy = 65 },
+			{ itemName = "flecha", clientId = 3447, buy = 4 },
+			{ itemName = "cuero", clientId = 5878, sell = 2 },
+			{ itemName = "carne", clientId = 3577, sell = 1 },
+			{ itemName = "pata de lobo", clientId = 5897, sell = 10 },
+			{ itemName = "pata de oso", clientId = 5896, sell = 15 },
+		},
+	}),
+	crear({
+		nombre = "Osk", descripcion = "Osk, el trampero del Pinar Blanco", pos = Position(1429, 1199, 7), tierrasAltas = true,
+		outfit = { lookType = 129, lookHead = 78, lookBody = 59, lookLegs = 59, lookFeet = 95, lookAddons = 1 },
+		voz = "En la nieve, las huellas no mienten.",
+		saludo = "Shh. Habla bajo, |PLAYERNAME|, que espantas a los lobos. ¿Quieres saber del {pinar} o de las {cumbres}?",
+		adios = "Pisa donde pisa el lobo.",
+		responder = function(npc, player, msg, h)
+			if msg:find("pinar") then
+				return decir(npc, player, h, "Lobos invernales en manada y osos pardos que no duermen en invierno. Todo el Pinar Blanco es suyo hasta la costa.")
+			elseif msg:find("cumbre") then
+				return decir(npc, player, h, "Al noroeste, nieve hasta la rodilla y trolls de escarcha. Y en la hondonada, Garra Blanca: un oso del tamaño de una casa.")
+			end
+			return false
+		end,
+	}),
+	crear({
+		nombre = "Dunmar", descripcion = "Dunmar, el último minero de Hondahierro", pos = Position(1562, 1186, 7), tierrasAltas = true,
+		outfit = { lookType = 160, lookHead = 0, lookBody = 0, lookLegs = 0, lookFeet = 0 },
+		voz = "Treinta años picando esa montaña. No se la voy a dejar a un orco.",
+		saludo = "¿Otro valiente, |PLAYERNAME|? Pregunta por la {mina} o por {gorruk}.",
+		adios = "Si bajas, mira siempre al techo.",
+		responder = function(npc, player, msg, h)
+			if msg:find("mina") then
+				return decir(npc, player, h, "Tres pisos de galerías. Arriba, orcos mineros y escarabajos; más abajo, gólems que despertaron con tanto golpe.")
+			elseif msg:find("gorruk") then
+				return decir(npc, player, h, "Gorruk Rompehielos se sentó en el salón del fondo como si fuera un rey. Para llegar a él hace falta un grupo entero.")
+			end
+			return false
+		end,
+	}),
 }
 
 local arranque = GlobalEvent("VigiliaNpcArranque")
 function arranque.onStartup()
 	for _, n in ipairs(NPCS) do
-		if not Game.createNpc(n.nombre, n.pos) then
+		local tile = Tile(n.pos)
+		if n.tierrasAltas and not (tile and tile:getGround()) then
+			-- mapa de las Tierras Altas sin publicar: no se crea (sin error en el registro)
+		elseif not Game.createNpc(n.nombre, n.pos) then
 			logger.error("[Vigilia] no se pudo crear a {} en {}", n.nombre, n.pos:toString())
 		end
 	end

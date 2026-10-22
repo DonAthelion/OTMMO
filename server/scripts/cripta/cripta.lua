@@ -1126,7 +1126,7 @@ local salir = TalkAction("!salir")
 function salir.onSay(player)
 	if copiaDe(player:getPosition()) then
 		alTemplo(player)
-	elseif not (Fortaleza and Fortaleza.salir(player)) then
+	elseif not (Fortaleza and Fortaleza.salir(player)) and not (Gorruk and Gorruk.salir(player)) then
 		aviso(player, "No estas en ningun dungeon.")
 	end
 	return true

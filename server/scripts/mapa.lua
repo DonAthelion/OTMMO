@@ -13,7 +13,8 @@ local LUGARES = {
 	{ 1570, 1416, 7, "posada", "Taberna del Faro", "Brann: comida, cama y hogar para la Piedra de Hogar", "Brann" },
 	{ 1578, 1416, 7, "tienda", "Tienda de Maren", "Pociones y provisiones", "Maren" },
 	{ 1504, 1417, 7, "tablon", "Tablón del mercado", "Compra y vende con otros jugadores" },
-	{ 1475, 1353, 7, "taller", "Talleres", "Las cinco estaciones de crafteo" },
+	{ 1475, 1353, 7, "taller", "Talleres", "Las cinco estaciones de crafteo; Brunna, la zapadora, al lado", "Brunna" },
+	{ 1492, 1328, 7, "portal", "Paso del Norte", "El derrumbe que lleva a las Tierras Altas: lo abre Brunna (desde nivel 10)" },
 	{ 1552, 1432, 7, "portal", "Portal de expediciones", "Tablón de expediciones a las Tierras Grises" },
 	{ 1556, 1432, 7, "portal", "Portal de la Cripta", "Dungeon de 1 a 4 jugadores, una vez al día" },
 	{ 1560, 1432, 7, "portal", "Sala de prueba", "Prueba tu daño contra el Centinela" },
@@ -28,6 +29,18 @@ local LUGARES = {
 	{ 1244, 1362, 7, "cueva", "Cueva de los Contrabandistas", "Niveles 7 a 10" },
 	{ 1222, 1437, 7, "cueva", "Campamento de los furtivos", "Cazadores furtivos y perros rastreadores" },
 	{ 1178, 1400, 7, "mazmorra", "Fortaleza del Tuerto", "Dungeon de grupo: Varg el Tuerto" },
+	-- Tierras Altas (construir_tierras_altas.mts): solo se mandan cuando el mapa está publicado (ver construir())
+	{ 1505, 1223, 7, "vigia", "Fuerte Brasa", "La capitana Ilse da las misiones del fuerte", "Ilse" },
+	{ 1485, 1216, 7, "posada", "Posada de Fuerte Brasa", "Hilde: comida, cama y hogar para la Piedra de Hogar", "Hilde" },
+	{ 1506, 1234, 7, "tienda", "Provisiones de Greta", "Pociones, flechas; compra pieles y patas", "Greta" },
+	{ 1484, 1234, 7, "taller", "Herrería de Torvald", "Herramientas; compra mineral y hierro", "Torvald" },
+	{ 1499, 1229, 7, "tablon", "Tablón de Fuerte Brasa", "Encargos diarios", "tablon:fuerte" },
+	{ 1429, 1199, 7, "vigia", "Cabaña del trampero", "Osk conoce el Pinar Blanco y las cumbres", "Osk" },
+	{ 1562, 1186, 7, "vigia", "Campamento minero", "Dunmar, el último minero de Hondahierro", "Dunmar" },
+	{ 1522, 1156, 7, "cueva", "Desfiladero de los Colmillos", "Campamentos orcos, niveles 12 a 17" },
+	{ 1400, 1100, 7, "mazmorra", "Guarida de Garra Blanca", "Jefe raro de las Cumbres de Escarcha" },
+	{ 1606, 1195, 7, "cueva", "Mina de Hondahierro", "Tres pisos, niveles 15 a 20" },
+	{ 1640, 1121, 10, "mazmorra", "El salón de Gorruk", "Dungeon de grupo al fondo de la mina: Gorruk Rompehielos" },
 }
 
 local function esc(s)
@@ -36,12 +49,25 @@ end
 
 -- JSON una vez al cargar, en cp1252 como todo lo que va al cliente.
 local CP = { ["á"] = "\225", ["é"] = "\233", ["í"] = "\237", ["ó"] = "\243", ["ú"] = "\250", ["ñ"] = "\241", ["Ú"] = "\218" }
-local partes = {}
-for _, l in ipairs(LUGARES) do
-	partes[#partes + 1] = ('{"x":%d,"y":%d,"z":%d,"icono":"%s","nombre":"%s","detalle":"%s","npc":"%s"}')
-		:format(l[1], l[2], l[3], l[4], esc(l[5]), esc(l[6]), esc(l[7] or ""))
+-- Al arrancar: solo los lugares cuya casilla existe (las áreas sin publicar no salen en el mapa).
+local MENSAJE = "L|[]"
+local function construir()
+	local partes = {}
+	for _, l in ipairs(LUGARES) do
+		local t = Tile(Position(l[1], l[2], l[3]))
+		if t and t:getGround() then
+			partes[#partes + 1] = ('{"x":%d,"y":%d,"z":%d,"icono":"%s","nombre":"%s","detalle":"%s","npc":"%s"}')
+				:format(l[1], l[2], l[3], l[4], esc(l[5]), esc(l[6]), esc(l[7] or ""))
+		end
+	end
+	MENSAJE = ("L|[" .. table.concat(partes, ",") .. "]"):gsub("[\194-\195][\128-\191]", function(c) return CP[c] or "?" end)
 end
-local MENSAJE = ("L|[" .. table.concat(partes, ",") .. "]"):gsub("[\194-\195][\128-\191]", function(c) return CP[c] or "?" end)
+local arranque = GlobalEvent("MapaArranque")
+function arranque.onStartup()
+	construir()
+	return true
+end
+arranque:register()
 
 -- El cliente pide la lista con «P» al empezar la partida (y al recargar el módulo).
 local pedir = CreatureEvent("MapaOpcode")
