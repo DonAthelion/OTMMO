@@ -39,6 +39,8 @@ local function enCombate(player)
 	return c ~= nil and c:getTicks() > configManager.getNumber(configKeys.PZ_LOCKED) - 10000
 end
 
+Hogar.enIsla, Hogar.enCombate = enIsla, enCombate -- también los usa el buscador de grupo (buscador.lua)
+
 local function lugar(player)
 	return Hogar.LUGARES[player:getStorageValue(ST_HOGAR)] or Hogar.LUGARES[1]
 end

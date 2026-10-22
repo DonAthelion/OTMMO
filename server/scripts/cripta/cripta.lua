@@ -1011,6 +1011,7 @@ local FICHA = {
 		Cripta.entrar(grupo)
 	end,
 }
+Cripta.FICHA, Cripta.bloqueado = FICHA, bloqueado -- el buscador de grupo (buscador.lua): entrada y bloqueo diario
 
 local function tickInstancia(copia, inst)
 	if ahora() - inst.inicio > CFG.DURACION then

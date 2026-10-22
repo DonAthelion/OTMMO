@@ -657,6 +657,7 @@ for voc, lista in pairs(BOTIN) do
 		FICHA.botin[voc][#FICHA.botin[voc] + 1] = { pieza[1], 1 }
 	end
 end
+Fortaleza.FICHA = FICHA -- el buscador de grupo (buscador.lua) entra con FICHA.entrar
 
 -- Eventos ------------------------------------------------------------------------------------------------
 local arranque = GlobalEvent("FortalezaArranque")
