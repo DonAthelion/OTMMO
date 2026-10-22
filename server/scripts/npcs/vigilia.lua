@@ -80,6 +80,20 @@ local function decir(npc, player, handler, texto)
 	return true
 end
 
+-- Posaderos: cambian el hogar de la Piedra de Hogar y reponen la piedra perdida (server/scripts/hogar.lua).
+local function posadero(npc, player, msg, h)
+	if msg:find("hogar") then
+		local lugar = Hogar.fijar(player, npc:getName())
+		return lugar and decir(npc, player, h, "Hecho: tu hogar es " .. lugar .. ". La Piedra de Hogar te traerá aquí.")
+	elseif msg:find("piedra") then
+		if Hogar.darPiedra(player) then
+			return decir(npc, player, h, "Toma, una Piedra de Hogar nueva. No la pierdas.")
+		end
+		return decir(npc, player, h, "Ya llevas una Piedra de Hogar encima.")
+	end
+	return false
+end
+
 local NPCS = {
 	crear({
 		nombre = "Hermana Lys", descripcion = "la Hermana Lys, guardiana del Último Faro", pos = Position(1512, 1389, 7),
@@ -143,7 +157,7 @@ local NPCS = {
 		nombre = "Brann", descripcion = "Brann, el tabernero del Faro", pos = Position(1570, 1416, 7),
 		outfit = { lookType = 128, lookHead = 78, lookBody = 58, lookLegs = 58, lookFeet = 76 },
 		voz = "¡Pan caliente y jamón para el camino!",
-		saludo = "¡Pasa, |PLAYERNAME|! ¿Quieres {comerciar} o te cuento un {rumor}?",
+		saludo = "¡Pasa, |PLAYERNAME|! ¿Quieres {comerciar}, que te cuente un {rumor} o hacer de esta taberna tu {hogar}?",
 		adios = "¡Vuelve con historias!",
 		tienda = {
 			{ itemName = "pan", clientId = 3600, buy = 4 },
@@ -154,7 +168,7 @@ local NPCS = {
 			if msg:find("rumor") then
 				return decir(npc, player, h, "Dicen que bajo la cripta del puerto un rey de huesos se niega a morir. Y que en las Tierras Grises un coloso de ceniza camina de noche.")
 			end
-			return false
+			return posadero(npc, player, msg, h)
 		end,
 	}),
 	-- Aldea del Molino, a medio camino del Bosque del Tuerto (rehacer_vigilia.mts)
@@ -162,7 +176,7 @@ local NPCS = {
 		nombre = "Aldo", descripcion = "Aldo, el posadero del Molino", pos = Position(1386, 1379, 7),
 		outfit = { lookType = 128, lookHead = 58, lookBody = 77, lookLegs = 76, lookFeet = 115 },
 		voz = "Sopa caliente para quien vuelve del bosque.",
-		saludo = "Bienvenido a la posada, |PLAYERNAME|. ¿Quieres {comerciar} algo de comer o saber del {bosque}?",
+		saludo = "Bienvenido a la posada, |PLAYERNAME|. ¿Quieres {comerciar} algo de comer, saber del {bosque} o hacer de la posada tu {hogar}?",
 		adios = "Cuídate de los lobos.",
 		tienda = {
 			{ itemName = "pan", clientId = 3600, buy = 4 },
@@ -173,7 +187,7 @@ local NPCS = {
 			if msg:find("bosque") then
 				return decir(npc, player, h, "Al oeste, pasando la Torre del Linde. Lobos en la entrada, bandidos más adentro y, al fondo, la Fortaleza del Tuerto. No vayas solo a la fortaleza.")
 			end
-			return false
+			return posadero(npc, player, msg, h)
 		end,
 	}),
 	crear({

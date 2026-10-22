@@ -24,6 +24,14 @@ ESTACIONES = [3458, 27665, 2319, 8995, 2743, 24414, 2535]  # Refugio (yunque, al
 # Materiales de crafteo (server/scripts/crafteo/crafteo.lua) más livianos: con los pesos de Tibia
 # (hueso 9,5 oz, carne 13 oz) unas pocas recolecciones llenaban la capacidad de un personaje nuevo.
 # Peso en centésimas de oz.
+# Objetos propios sobre un id de Tibia: el <item> entero se sustituye.
+PROPIOS = {
+    3147: """<item id="3147" article="una" name="piedra de hogar" plural="piedras de hogar">
+		<attribute key="primarytype" value="magical items"/>
+		<attribute key="description" value="Te devuelve a tu hogar en 10 segundos; moverte o recibir golpes la interrumpe. Se recarga en 15 minutos."/>
+		<attribute key="weight" value="210"/>
+	</item>""",  # era «blank rune»; server/scripts/hogar.lua
+}
 PESOS = {"5880": 50, "5901": 100, "3115": 100, "3577": 100, "5909": 50}  # mineral de hierro, madera, hueso, carne, tela
 
 # Vocaciones de Tibia -> id de clase de OT-MMO (server/xml/vocations.xml). El Monje no existe en el juego.
@@ -172,6 +180,9 @@ def main():
     for item_id, peso in PESOS.items():
         xml, n = re.subn(rf'(<item id="{item_id}"[^>]*(?<!/)>.*?<attribute key="weight" value=")\d+(")', rf"\g<1>{peso}\2", xml, count=1, flags=re.S)
         n_peso += n
+    for item_id, nuevo in PROPIOS.items():
+        xml, n = re.subn(rf'<item id="{item_id}"[^>]*(?<!/)>.*?</item>', lambda m: nuevo, xml, count=1, flags=re.S)
+        assert n == 1, item_id
     DESTINO.write_text(xml, encoding="utf-8")
     escribir_semilla(filas)
     tipos = {}
