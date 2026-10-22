@@ -209,6 +209,7 @@ local function pintarDiario()
     local hay = #activas > 0
     diario.vacio:setVisible(not hay)
     diario.detalle:setVisible(hay)
+    diario.separador:setVisible(hay)
     if not hay then
         diario.vacio:setText('No llevas misiones. Busca a quien tenga un \171!\187 dorado sobre la cabeza.')
         return
