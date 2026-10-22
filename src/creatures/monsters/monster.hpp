@@ -157,6 +157,9 @@ public:
 	bool isRewardBoss() const;
 	bool isHostile() const;
 	bool isFamiliar() const;
+	// OT-MMO: invocación en modo pasivo (mascota del Cazador): no ataca y sigue al amo (server/scripts/clases/cazador.lua)
+	void setSummonPassive(bool passive) { summonPassive = passive; }
+	bool isSummonPassive() const { return summonPassive; }
 	bool canSeeInvisibility() const override;
 	bool canSee(const Position &pos) override; // OT-MMO: alcance de Tibia, no el de la vista ampliada
 	uint32_t getManaCost() const;
@@ -454,6 +457,7 @@ private:
 	bool canFlee = false;
 	bool isWalkingBack = false;
 	bool isIdle = true;
+	bool summonPassive = false;
 	bool extraMeleeAttack = false;
 	bool randomStepping = false;
 	bool ignoreFieldDamage = false;

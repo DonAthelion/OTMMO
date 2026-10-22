@@ -28,6 +28,7 @@ void MonsterFunctions::init(lua_State* L) {
 	Lua::registerMethod(L, "Monster", "getSpawnPosition", MonsterFunctions::luaMonsterGetSpawnPosition);
 	Lua::registerMethod(L, "Monster", "isInSpawnRange", MonsterFunctions::luaMonsterIsInSpawnRange);
 	Lua::registerMethod(L, "Monster", "isIdle", MonsterFunctions::luaMonsterIsIdle);
+	Lua::registerMethod(L, "Monster", "setSummonPassive", MonsterFunctions::luaMonsterSetSummonPassive);
 	Lua::registerMethod(L, "Monster", "setIdle", MonsterFunctions::luaMonsterSetIdle);
 	Lua::registerMethod(L, "Monster", "isTarget", MonsterFunctions::luaMonsterIsTarget);
 	Lua::registerMethod(L, "Monster", "isOpponent", MonsterFunctions::luaMonsterIsOpponent);
@@ -214,6 +215,21 @@ int MonsterFunctions::luaMonsterIsIdle(lua_State* L) {
 	} else {
 		lua_pushnil(L);
 	}
+	return 1;
+}
+
+int MonsterFunctions::luaMonsterSetSummonPassive(lua_State* L) {
+	// monster:setSummonPassive(passive) -- OT-MMO: mascota en modo pasivo
+	const auto &monster = Lua::getUserdataShared<Monster>(L, 1, "Monster");
+	if (!monster) {
+		lua_pushnil(L);
+		return 1;
+	}
+	monster->setSummonPassive(Lua::getBoolean(L, 2));
+	if (Lua::getBoolean(L, 2)) {
+		monster->setAttackedCreature(nullptr);
+	}
+	Lua::pushBoolean(L, true);
 	return 1;
 }
 

@@ -1337,6 +1337,15 @@ void Monster::updateSummonTarget() {
 	const auto &attackedCreature = getAttackedCreature();
 	const auto &followCreature = getFollowCreature();
 	const auto &master = getMaster();
+	if (summonPassive) { // OT-MMO: modo pasivo, solo seguir al amo
+		if (attackedCreature) {
+			setAttackedCreature(nullptr);
+		}
+		if (master && followCreature != master) {
+			setFollowCreature(master);
+		}
+		return;
+	}
 	if (attackedCreature.get() == this) {
 		setFollowCreature(nullptr);
 	} else if (attackedCreature && followCreature != attackedCreature) {
@@ -1370,6 +1379,9 @@ void Monster::onFollowCreatureComplete(const std::shared_ptr<Creature> &creature
 }
 
 bool Monster::setAttackedCreature(const std::shared_ptr<Creature> &creature) {
+	if (creature && summonPassive) { // OT-MMO: la mascota pasiva no recibe el objetivo del amo
+		return false;
+	}
 	const auto previous = getAttackedCreature();
 	const bool result = Creature::setAttackedCreature(creature);
 	if (previous != getAttackedCreature()) {
