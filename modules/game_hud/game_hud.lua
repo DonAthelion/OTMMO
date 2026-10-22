@@ -37,6 +37,7 @@ local BOTONES = {
     { 'misiones', 'Misiones (L)', 2837, function() modules.game_misiones.toggleDiario() end }, -- libro pardo con marcador
     { 'enemigos', 'Enemigos (Ctrl+B)', 3114, function() modules.game_battle.toggle() end }, -- skull
     { 'grupo', 'Grupo', 3011, function() toggleGrupo() end },                         -- crown
+    { 'buscador', 'Buscar grupo (O)', 3076, function() modules.game_buscador.toggle() end }, -- crystal ball
     { 'amigos', 'Amigos (Ctrl+P)', 6538, function() modules.game_viplist.toggle() end }, -- valentine's card
     { 'oficios', 'Oficios', 3460, function() g_game.talk('!oficios') end },           -- hammer
     { 'contratos', 'Contratos', 639, function() aviso('Los contratos se aceptan en el tablón del Campamento; el seguimiento sale arriba al centro.') end }, -- scroll

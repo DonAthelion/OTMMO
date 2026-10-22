@@ -1,0 +1,178 @@
+// OT-MMO: buscador de grupo por rol (O). Lo pinta game_buscador.lua con lo que manda el servidor
+// (server/scripts/buscador.lua, opcode 112). Misma piel que talentos y misiones.
+BuTexto < Label
+  ttf-font: geistmono
+  ttf-font-size: 10
+  color: #8a8170
+  text-auto-resize: true
+
+BuSeccion < Label
+  ttf-font: cinzel
+  ttf-font-size: 10
+  color: #a3824c
+  text-auto-resize: true
+
+// Rol: marco con el objeto, nombre y una nota («Sugerido», «No es de tu clase»). Marcado = borde de oro.
+BuRol < UIWidget
+  size: 136 104
+  background-color: #100f0c
+  border-width: 1
+  border-color: #2a2620
+  $hover !disabled:
+    border-color: #4b4539
+  $checked:
+    background-color: #1a1712
+    border-color: #c7a86b
+  $disabled:
+    opacity: 0.35
+
+  UIWidget
+    id: marco
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 12
+    size: 44 44
+    background-color: #0b0a08
+    border-width: 1
+    border-color: #4b4539
+    phantom: true
+
+  UIItem
+    id: item
+    anchors.centerIn: marco
+    size: 32 32
+    virtual: true
+    phantom: true
+
+  Label
+    id: nombre
+    anchors.top: marco.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+    text-align: center
+    ttf-font: cinzel
+    ttf-font-size: 12
+    color: #ebe5d8
+    phantom: true
+
+  Label
+    id: nota
+    anchors.top: nombre.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 3
+    text-align: center
+    ttf-font: geistmono
+    ttf-font-size: 9
+    color: #8a8170
+    phantom: true
+
+// Mazmorra: casilla, nombre, «Mazmorra · nivel 8-12» y, si no puede, el motivo a la derecha.
+BuActividad < UIWidget
+  height: 46
+  padding: 0 12
+  background-color: #00000000
+  $hover !disabled:
+    background-color: #1a1814
+  $checked:
+    background-color: #1a1712
+
+  UIWidget
+    id: casilla
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    size: 10 10
+    border-width: 1
+    border-color: #4b4539
+    phantom: true
+
+  Label
+    id: nombre
+    anchors.top: parent.top
+    anchors.left: casilla.right
+    anchors.right: motivo.left
+    margin-top: 8
+    margin-left: 12
+    ttf-font: cinzel
+    ttf-font-size: 12
+    color: #ebe5d8
+    phantom: true
+
+  Label
+    id: meta
+    anchors.top: nombre.bottom
+    anchors.left: nombre.left
+    anchors.right: nombre.right
+    margin-top: 3
+    ttf-font: geistmono
+    ttf-font-size: 9
+    color: #8a8170
+    phantom: true
+
+  Label
+    id: motivo
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 170
+    text-align: right
+    ttf-font: geistmono
+    ttf-font-size: 9
+    color: #b0643c
+    phantom: true
+
+// Integrante del grupo listo: rol, nombre, clase y nivel, y si ya aceptó.
+BuMiembro < Panel
+  height: 30
+
+  Label
+    id: rol
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    width: 82
+    ttf-font: cinzel
+    ttf-font-size: 10
+    color: #c7a86b
+
+  Label
+    id: nombre
+    anchors.left: rol.right
+    anchors.right: estado.left
+    anchors.top: parent.top
+    margin-top: 2
+    ttf-font: geistmono
+    ttf-font-size: 11
+    color: #ebe5d8
+
+  Label
+    id: meta
+    anchors.left: nombre.left
+    anchors.top: nombre.bottom
+    anchors.right: nombre.right
+    margin-top: 1
+    ttf-font: geistmono
+    ttf-font-size: 9
+    color: #8a8170
+
+  Label
+    id: estado
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 80
+    text-align: right
+    ttf-font: geistmono
+    ttf-font-size: 10
+    color: #8a8170
+
+// En cola: pastilla arriba al centro con el tiempo de espera; con clic abre la ventana.
+BuPastilla < UIWidget
+  size: 210 22
+  background-color: #0e0d0bd8
+  border-width: 1
+  border-color: #4b4539
+  ttf-font: geistmono
+  ttf-font-size: 10
+  color: #c7a86b
+  text-align: center
+  $hover:
+    border-color: #c7a86b

@@ -1,0 +1,9 @@
+Module
+  name: game_buscador
+  description: OT-MMO - buscador de grupo por rol (O) para las mazmorras
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_buscador ]
+  @onLoad: buscadorController:init()
+  @onUnload: buscadorController:terminate()

@@ -1,0 +1,82 @@
+// OT-MMO: buscador de grupo por rol (O). Estilos en estilos.otui.
+MainWindow
+  id: ventanaBuscador
+  size: 460 486
+  text: Buscador de grupo
+  background-color: #0e0d0bec
+  @onEscape: modules.game_buscador.toggle()
+
+  BuTexto
+    id: meta
+    anchors.top: parent.top
+    anchors.left: parent.left
+    text: Mazmorras en grupo  ·  1 Protector, 1 Sanador y 2 Daño
+
+  BuSeccion
+    id: tRol
+    anchors.top: meta.bottom
+    anchors.left: parent.left
+    margin-top: 16
+    text: Tu rol
+
+  Panel
+    id: roles
+    anchors.top: tRol.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+    height: 104
+    layout:
+      type: horizontalBox
+      spacing: 10
+
+  BuSeccion
+    id: tActividades
+    anchors.top: roles.bottom
+    anchors.left: parent.left
+    margin-top: 20
+    text: Mazmorras
+
+  Panel
+    id: actividades
+    anchors.top: tActividades.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    layout:
+      type: verticalBox
+      fit-children: true
+
+  UIWidget
+    id: raya
+    anchors.bottom: principal.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-bottom: 14
+    height: 1
+    background-color: #2a2620
+    phantom: true
+
+  Label
+    id: estado
+    anchors.top: raya.bottom
+    anchors.left: parent.left
+    anchors.right: principal.left
+    margin-top: 12
+    ttf-font: cinzel
+    ttf-font-size: 12
+    color: #ebe5d8
+
+  BuTexto
+    id: falta
+    anchors.top: estado.bottom
+    anchors.left: parent.left
+    margin-top: 4
+
+  Button
+    id: principal
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    size: 140 28
+    color: #e8823a
+    @onClick: modules.game_buscador.principal()
