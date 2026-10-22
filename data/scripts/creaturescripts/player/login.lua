@@ -8,8 +8,8 @@ function playerLoginGlobal.onLogin(player)
 	-- Welcome
 	local loginStr
 	if player:getLastLoginSaved() == 0 then
-		loginStr = "Please choose your outfit."
-		player:sendOutfitWindow()
+		-- OT-MMO (22-oct): el aspecto ya se elige en la pantalla de crear personaje; no abrir la ventana de atuendo.
+		loginStr = "Bienvenido a " .. SERVER_NAME .. "."
 		local startStreakLevel = configManager.getNumber(configKeys.START_STREAK_LEVEL)
 		if startStreakLevel > 0 then
 			player:setStreakLevel(startStreakLevel)
@@ -17,7 +17,7 @@ function playerLoginGlobal.onLogin(player)
 
 		db.query("UPDATE `players` SET `istutorial` = 0 WHERE `id` = " .. player:getGuid())
 	else
-		loginStr = string.format("Your last visit in %s: %s.", SERVER_NAME, os.date("%d %b %Y %X", player:getLastLoginSaved()))
+		loginStr = string.format("Tu última visita a %s: %s.", SERVER_NAME, os.date("%d %b %Y %X", player:getLastLoginSaved()))
 	end
 	player:sendTextMessage(MESSAGE_LOGIN, loginStr)
 
