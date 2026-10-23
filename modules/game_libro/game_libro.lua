@@ -33,8 +33,13 @@ local function nivel()
     return yo and yo:getLevel() or 1
 end
 
-local function esFirma(s) -- habilidades propias de las ramas: 201-210 y las del Brujo, 213-215
-    return (s.id >= 201 and s.id <= 210) or (s.id >= 213 and s.id <= 215)
+local function esFirma(s) -- habilidades de las ramas: 201-210, las del Brujo 213-215 y las marcadas rama = true (23-oct)
+    return s.rama or (s.id >= 201 and s.id <= 210) or (s.id >= 213 and s.id <= 215)
+end
+
+local function aprendida(nombre)
+    local t = modules.game_talentos and modules.game_talentos.getAprendidos and modules.game_talentos.getAprendidos()
+    return t and t[nombre] or false
 end
 
 -- Ramas de talentos: { [nombre de la firma] = nombre de la rama } y la firma de la rama elegida.
@@ -43,7 +48,7 @@ local function ramas()
     if modules.game_talentos and modules.game_talentos.getRamas then
         lista, espec = modules.game_talentos.getRamas()
     end
-    local porFirma, mia, nombreRama = {}, nil, nil
+    local porFirma, mia, nombreRama, activas = {}, nil, nil, {}
     for _, r in ipairs(lista or {}) do
         if r.firma then
             porFirma[r.firma.nombre] = r.nombre
@@ -51,14 +56,25 @@ local function ramas()
                 mia, nombreRama = r.firma.nombre, r.nombre
             end
         end
+        for _, t in ipairs(r.talentos or {}) do -- activas del árbol: [nombre] = { rama, fila, mía }
+            if t.tipo == 'activa' then
+                activas[t.nombre] = { rama = r.nombre, fila = t.fila, mia = r.id == espec }
+            end
+        end
     end
-    return porFirma, mia, nombreRama, lista ~= nil
+    return porFirma, mia, nombreRama, lista ~= nil, activas
 end
 
 local function hechizos(firmas)
     local v, lista = vocacion(), {}
+    local ocultas = {} -- las viejas de una versión «Gran» ya aprendida no salen (la Gran ocupa su sitio)
     for _, s in pairs(SpellInfo.Default) do
-        if table.contains(s.vocations, v) and esFirma(s) == firmas then
+        if s.reemplaza and aprendida(s.name) then
+            ocultas[s.reemplaza] = true
+        end
+    end
+    for _, s in pairs(SpellInfo.Default) do
+        if table.contains(s.vocations, v) and esFirma(s) == firmas and not ocultas[s.name] then
             table.insert(lista, s)
         end
     end
@@ -68,6 +84,17 @@ end
 
 -- ¿Se puede usar ya? Devuelve nil o el motivo para pintarla en gris.
 local function bloqueo(s)
+    if s.talento then -- activa del árbol: se gana poniendo el punto
+        local _, _, _, _, activas = ramas()
+        local a = activas[s.name]
+        if aprendida(s.name) then
+            return nil
+        end
+        if not a then
+            return 'Habilidad de otra rama'
+        end
+        return (a.mia and '' or ('Rama ' .. a.rama .. ': ')) .. 'talento de la fila ' .. a.fila .. ' del árbol (N)'
+    end
     if esFirma(s) then
         local porFirma, mia = ramas()
         if mia ~= s.name then
@@ -77,6 +104,9 @@ local function bloqueo(s)
     end
     if s.level > nivel() then
         return 'Nivel ' .. s.level
+    end
+    if s.maestro and not aprendida(s.name) then -- se compra con el maestro (server/scripts/clases/maestro_precios.lua)
+        return 'Apréndela con Corvo, el maestro de clase del templo'
     end
 end
 

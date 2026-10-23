@@ -351,6 +351,35 @@ local function pintar()
     end
 end
 
+-- Hechizos aprendidos (needLearn: maestro de clase y activas del árbol), del servidor por el opcode 115 «L|n;n…»
+-- (server/scripts/clases/maestro.lua). Los usa game_libro para pintar en gris lo que aún no sabes.
+local aprendidos = {}
+
+-- «R|viejas|nuevas»: versión «Gran …» aprendida; en todas las barras, las palabras viejas pasan a ser las nuevas.
+local function reemplazarEnBarras(viejas, nuevas)
+    local ab = modules.game_actionbar
+    local api = ab and ab.ApiJson
+    if not api or not viejas or not nuevas then
+        return
+    end
+    local cambio = false
+    for _, e in pairs(api.getMappings() or {}) do
+        local a = e.actionsetting
+        if a and a.chatText == viejas and e.actionBar and e.actionButton then
+            api.createOrUpdateText(e.actionBar, e.actionButton, nuevas, a.sendAutomatically ~= false)
+            cambio = true
+            local barra = ab.actionBars and ab.actionBars[e.actionBar]
+            local w = barra and barra.tabBar:getChildById(e.actionBar .. '.' .. e.actionButton)
+            if w and ab.updateButton then
+                ab.updateButton(w)
+            end
+        end
+    end
+    if cambio then
+        api.saveData()
+    end
+end
+
 -- Al elegir rama, su habilidad propia va al primer hueco de la barra principal (como WoW). Botones 1-10.
 local function ponerEnBarra(palabras)
     local ab = modules.game_actionbar
@@ -443,6 +472,11 @@ function deshacer()
     mostrarFicha(nil)
 end
 
+-- Para game_libro: { [nombre] = true } de los hechizos needLearn que ya sabes.
+function getAprendidos()
+    return aprendidos
+end
+
 -- Para game_libro (libro de hechizos): ramas de la clase y la elegida, sin abrir la ventana.
 function getRamas()
     return datos and datos.ramas, datos and datos.espec
@@ -473,7 +507,22 @@ function talentosController:onInit()
     ProtocolGame.registerExtendedOpcode(115, function(protocol, opcode, buffer)
         local palabras = buffer:match('^B|(.+)$')
         if palabras then
-            ponerEnBarra(palabras)
+            return ponerEnBarra(palabras)
+        end
+        local lista = buffer:match('^L|(.*)$')
+        if lista then
+            aprendidos = {}
+            for n in lista:gmatch('[^;]+') do
+                aprendidos[n] = true
+            end
+            if modules.game_libro and modules.game_libro.alCambiarRama then
+                modules.game_libro.alCambiarRama()
+            end
+            return
+        end
+        local viejas, nuevas = buffer:match('^R|([^|]+)|(.+)$')
+        if viejas then
+            reemplazarEnBarras(viejas, nuevas)
         end
     end)
     Keybind.new('Ventanas', 'Talentos', { [CHAT_MODE.ON] = '', [CHAT_MODE.OFF] = 'N' }, '')
@@ -509,5 +558,5 @@ end
 
 function talentosController:onGameEnd()
     cerrar()
-    datos, plan = nil, {}
+    datos, plan, aprendidos = nil, {}, {}
 end
