@@ -8,6 +8,10 @@
 // Tramos (TRAMOS más abajo):
 //   vigilia-marismas  istmo de la Calzada Vieja (y 1518-1976): bosque de ribera → aliseda → carrizal, Lago Gris con su
 //                     orilla, Río Turbio y Arroyo del Espinazo, y El Espinazo (montaña infranqueable) hasta el mar este.
+//   brezal-bahia      Brezal del oeste y Bosque templado desde el Bosque del Tuerto, la Muralla al norte del Bosque, la Bahía
+//                     de las Campanas, costa acantilada y salinas alrededor de la caja VACÍA de la región 4.
+//   relieve-espinazo  solo relieve (espolones, rocas, piedras) sobre El Espinazo ya pintado en vigilia-marismas.
+// (vigilia-marismas se publicó con la versión del commit 73675b63b; repetirlo hoy daría variaciones menores.)
 //
 // Qué es «relleno» (lo único que se repinta):
 //   · casilla vacía;
@@ -38,6 +42,7 @@ if (MAPA.includes(`${path.sep}server${path.sep}`) || (SALIDA && SALIDA.includes(
 const ATLAS = JSON.parse(fs.readFileSync(path.join(RAIZ, 'maps/atlas/isla.json'), 'utf8'))
 
 type P2 = [number, number]
+type R4 = [number, number, number, number]
 const TRAMOS: Record<string, {
   rect: [number, number, number, number]   // caja de trabajo (incluida); fuera de ella no se pinta nada
   semilla: number
@@ -45,8 +50,20 @@ const TRAMOS: Record<string, {
   xOeste: (y: number) => number            // límite oeste por fila (la Senda del Salinero es otro tramo)
   rios: string[]                           // ids de atlas.rios que se pintan (solo su parte dentro del tramo)
   rioExtra?: Record<string, P2[]>          // ejes sustitutos (p. ej. el Turbio desemboca donde hay agua construida)
-  orillaTramo: [number, number]            // filas donde la playa de barro del tramo es relleno (mover_cenagal.mts)
+  arenas: { brocha: string; r: R4 }[]      // playas construidas que cuentan como relleno (solo se cubren con tierra o roca)
   templo: [number, number, number]; destino: [number, number, number]; nombreDestino: string
+  espinazo?: boolean; lago?: boolean         // El Espinazo (todo lo que queda al este de su borde oeste) y el Lago Gris
+  muralla?: [number, number]                 // tramo x0-x1 de la Muralla de las Tierras Altas que se pinta (banda de montaña)
+  yNorteF?: (x: number) => number            // límite norte por columna (si no, yNorte + ruido)
+  xEste?: number
+  marForzado?: R4[]                          // agua obligatoria (canales que separan regiones: que no haya atajos)
+  protegerMar?: R4[]                         // agua construida que no se repinta aunque el atlas diga tierra (ríos de Vigilia)
+  cajasVacias?: R4[]                         // regiones sin construir: no se pinta nada dentro
+  marLleno?: R4                              // dentro de esta caja todo el mar vacío se pinta (bahías), no solo la orilla
+  acantilados?: string[]                     // biomas cuya orilla de mar es acantilado (montaña) salvo calas
+  relieve?: R4                               // pasada de relieve sobre la montaña (rocas, espolones en el borde)
+  soloRelieve?: boolean                      // el tramo solo aplica el relieve (no pinta terreno)
+  controles?: { nombre: string; p: [number, number]; regla: 'igual' | 'inalcanzable' | 'despues_de_destino' }[]
 }> = {
   'vigilia-marismas': {
     rect: [1240, 1500, 1790, 1995], semilla: 20261023, yNorte: 1518, ySur: 1976,
@@ -57,7 +74,38 @@ const TRAMOS: Record<string, {
     // El Turbio del atlas sigue por (1500,2020) DENTRO de las Marismas ya construidas: aquí se le hace desembocar en
     // el agua que ya hay al este de la marisma (x 1490-1584, y 1976-1990), sin tocar lo construido.
     rioExtra: { turbio: [[1562, 1915], [1550, 1950], [1544, 1978], [1550, 1995]] },
-    orillaTramo: [1521, 1966],
+    arenas: [{ brocha: 'muddy sand', r: [0, 1521, 9999, 1966] }],
+    templo: [1512, 1397, 7], destino: [1400, 1971, 7], nombreDestino: 'Juncobruma', espinazo: true, lago: true,
+  },
+  // Tramo 2: Brezal del oeste + Bosque templado (desde el Bosque del Tuerto), la Muralla al norte del Bosque, la Bahía de
+  // las Campanas (mar) y su orilla sur: costa acantilada al oeste de la región 4 y salinas entre la región 4 y las
+  // Marismas (continúa la costa provisional del tramo 1). La caja de la región 4 queda VACÍA.
+  'brezal-bahia': {
+    rect: [590, 1240, 1345, 2250], semilla: 20261024, yNorte: 1300, ySur: 2232, xEste: 1345,
+    // al norte: la Muralla (montaña) desde x 1140; al oeste de ella, costa provisional en y ≈ 1300 (el pinar es otro tramo)
+    yNorteF: (x: number) => x >= 1140 ? 1258 + Math.floor((nz(x, 0, 14, 160) + 1) * 3) : 1296 + Math.floor((nz(x, 0, 18, 161) + 1) * 6),
+    xOeste: () => 590,
+    rios: [], muralla: [1140, 1350],
+    arenas: [{ brocha: 'sand', r: [1130, 1300, 1345, 1492] }, { brocha: 'muddy sand', r: [1235, 1960, 1275, 2232] }],
+    // la ría (Bosque ↔ istmo) sigue siendo agua: el atlas pone tierra en (1200-1290, 1515-1522) y eso uniría el Bosque
+    // del Tuerto con el istmo sin pasar por el puente de la Calzada
+    marForzado: [[1215, 1476, 1345, 1545]],
+    protegerMar: [[1300, 1280, 1360, 1492], [1215, 1476, 1600, 1520]],   // el Río del Tuerto bajo la Muralla y la ría
+    cajasVacias: [[830, 1936, 1024, 2200]],                             // región 4 (Costa de las Campanas), sin construir
+    marLleno: [590, 1300, 1330, 1965],
+    acantilados: ['costa'],
+    relieve: [590, 1240, 1345, 2250],
+    templo: [1512, 1397, 7], destino: [1400, 1971, 7], nombreDestino: 'Juncobruma',
+    controles: [
+      { nombre: 'istmo (esquina NO)', p: [1305, 1532], regla: 'igual' },
+      { nombre: 'Tierras Grises (solo por portal)', p: [1080, 1000], regla: 'inalcanzable' },
+      { nombre: 'salinas (solo por las Marismas)', p: [1120, 2000], regla: 'despues_de_destino' },
+    ],
+  },
+  // Relieve de El Espinazo ya pintado en el tramo 1 (publicado): más rocas y espolones en su borde oeste
+  'relieve-espinazo': {
+    rect: [1590, 1500, 1790, 1995], semilla: 20261025, yNorte: 1500, ySur: 1995, xOeste: () => 1590, rios: [], arenas: [],
+    relieve: [1590, 1500, 1790, 1995], soloRelieve: true,
     templo: [1512, 1397, 7], destino: [1400, 1971, 7], nombreDestino: 'Juncobruma',
   },
 }
@@ -108,10 +156,12 @@ const ejeX = (y: number) => {   // x del eje del Espinazo en la fila y (el eje b
   }
   return y < ESP[0][1] ? ESP[0][0] : ESP[ESP.length - 1][0]
 }
+const MUR: P2[] = ATLAS.cordillera.muralla_norte.eje, MUR_MEDIO = ATLAS.cordillera.muralla_norte.grosor / 2
 const RIOS = C.rios.map(id => { const r = ATLAS.rios.find((q: any) => q.id === id); return { id, eje: (C.rioExtra?.[id] ?? r.eje) as P2[], medio: r.ancho / 2 } })
 const BIOMAS: { id: string; poligono: P2[] }[] = ATLAS.biomas.filter((b: any) => b.poligono)
 
 // costa y lago: deformación fina (no deben moverse mucho); biomas: la del atlas (amplitud 45)
+const dentroR = (r: R4, x: number, y: number) => x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]
 const warp = (x: number, y: number, esc: number, amp: number, s: number): P2 =>
   [x + nz(x, y, esc, s) * amp, y + nz(x, y, esc, s + 50) * amp]
 function clase(x: number, y: number): string {
@@ -119,6 +169,10 @@ function clase(x: number, y: number): string {
   if (!enPoligono(COSTA, cx, cy)) return 'mar'
   const [rx, ry] = warp(x, y, 14, 4, S0 + 6)   // los ríos serpentean
   for (const r of RIOS) if (dLinea(r.eje, rx, ry) <= r.medio + nz(x, y, 6, S0 + 2) * 1.2) return 'agua'
+  for (const r of C.marForzado ?? []) if (dentroR(r, x + nz(x, y, 12, S0 + 19) * 9, y + nz(x, y, 12, S0 + 22) * 6)) return 'mar'   // borde quebrado
+  if (C.muralla && x >= C.muralla[0] + nz(x, y, 10, S0 + 13) * 16 && x <= C.muralla[1]
+      && dLinea(MUR, x, y) <= MUR_MEDIO + nz(x, y, 40, S0 + 14) * 10 + nz(x, y, 7, S0 + 15) * 3) return 'montana'
+  if (!C.lago && !C.espinazo) return 'tierra'
   const [lx, ly] = warp(x, y, 24, 14, S0 + 3)   // ensenadas grandes (60) + orilla quebrada (24)
   if (enPoligono(LAGO, lx + nz(x, y, 60, S0 + 11) * 22, ly + nz(x, y, 60, S0 + 12) * 12)) return 'agua'
   const borde = ejeX(y) - ESP_MEDIO + nz(x, y, 55, S0 + 9) * 14 + nz(x, y, 20, S0 + 4) * 10 + nz(x, y, 6, S0 + 8) * 3
@@ -151,8 +205,8 @@ function esRelleno(x: number, y: number): boolean {
   if (!t || t.items.length === 0) return true
   if (t.houseId) return false
   const b = brochaDe(t)
-  if (b === 'sea') return t.items.every((i: any) => flags(i.id).bank || esBorde(i.id))
-  if (b === 'muddy sand' && y >= C.orillaTramo[0] && y <= C.orillaTramo[1])
+  if (b === 'sea') return !(C.protegerMar ?? []).some(r => dentroR(r, x, y)) && t.items.every((i: any) => flags(i.id).bank || esBorde(i.id))
+  if (C.arenas.some(a => a.brocha === b && dentroR(a.r, x, y)))
     return t.items.every((i: any) => flags(i.id).bank || esBorde(i.id) || !flags(i.id).unpass)
   return false
 }
@@ -185,18 +239,22 @@ function bfs(origen: [number, number, number]) {
   }
   return pasos
 }
-const antes = bfs(C.templo).get(`${C.destino[0]},${C.destino[1]}`)
+const pasosAntes = bfs(C.templo)
+const antes = pasosAntes.get(`${C.destino[0]},${C.destino[1]}`)
 if (antes === undefined) throw new Error(`${C.nombreDestino} ya era inalcanzable antes de rellenar`)
 
 // ── 1. Plano: clase y bioma por casilla ───────────────────────────────────────────────────────────────────────
-const yN = (x: number) => C.yNorte + Math.floor((nz(x, 0, 14, S0 + 60) + 1) * 4)
+const yN = (x: number) => C.yNorteF ? C.yNorteF(x) : C.yNorte + Math.floor((nz(x, 0, 14, S0 + 60) + 1) * 4)
 const yS = (x: number) => C.ySur + Math.floor(nz(x, 0, 16, S0 + 61) * 12)
-const dentroTramo = (x: number, y: number) => x >= C.xOeste(y) && y >= yN(x) && y <= yS(x)
+const dentroTramo = (x: number, y: number) => x >= C.xOeste(y) && x <= (C.xEste ?? 1e9) && y >= yN(x) && y <= yS(x)
+  && !(C.cajasVacias ?? []).some(r => dentroR(r, x, y))
 const plano = new Map<string, { c: string; b?: string }>()
 for (let y = RY0; y <= RY1; y++) for (let x = RX0; x <= RX1; x++) {
+  if (C.soloRelieve) break
   if (!dentroTramo(x, y) || !esRelleno(x, y)) continue
   const c = clase(x, y)
-  if (c !== 'tierra' && T(x, y) && brochaDe(T(x, y)) === 'muddy sand') continue   // la playa del tramo solo se cubre con tierra
+  if (T(x, y) && brochaDe(T(x, y)) !== 'sea' && c !== 'tierra' && c !== 'montana') continue   // la playa solo se cubre con tierra o roca
+  if (T(x, y) && brochaDe(T(x, y)) === 'sea' && (c === 'mar' || c === 'agua')) continue   // ya es agua: no se repinta
   plano.set(`${x},${y}`, c === 'tierra' ? { c, b: bioma(x, y) } : { c })
 }
 const claseEn = (x: number, y: number) => plano.get(`${x},${y}`)?.c
@@ -213,10 +271,42 @@ const MAR = 14
   }
   for (const k of cerca) {
     const [x, y] = k.split(',').map(Number)
-    if (x < RX0 || x > RX1 || y < RY0 || y > RY1 || T(x, y)) continue
+    if (x < RX0 || x > RX1 || y < RY0 || y > RY1 || T(x, y) || (C.cajasVacias ?? []).some(r => dentroR(r, x, y))) continue
     if (!plano.has(k)) plano.set(k, { c: 'mar' })
   }
-  for (const [k, v] of [...plano]) if (v.c === 'mar' && !cerca.has(k) && !T(...(k.split(',').map(Number) as P2))) plano.delete(k)
+  // bahía: el mar vacío se pinta hasta LLENO casillas de cualquier tierra (BFS desde la tierra): en la boca abierta al oeste
+  // el borde del agua pintada sigue la costa en curvas, no una línea recta
+  const LLENO = 130, dTierra = new Map<string, number>()
+  if (C.marLleno) {
+    const cola: P2[] = []
+    const [mx0, my0, mx1, my1] = C.marLleno
+    for (let y = my0 - 2; y <= my1 + 2; y++) for (let x = mx0 - 2; x <= mx1 + 2; x++) {
+      const v = plano.get(`${x},${y}`), t = T(x, y)
+      if ((v && v.c !== 'mar' && v.c !== 'agua') || (!v && t && brochaDe(t) !== 'sea')) { dTierra.set(`${x},${y}`, 0); cola.push([x, y]) }
+    }
+    for (let i = 0; i < cola.length; i++) {
+      const [x, y] = cola[i], d = dTierra.get(`${x},${y}`)!
+      if (d >= LLENO) continue
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+        const a = x + dx, b = y + dy, k = `${a},${b}`
+        if (a < mx0 || a > mx1 || b < my0 || b > my1 || dTierra.has(k)) continue
+        dTierra.set(k, d + 1); cola.push([a, b])
+      }
+    }
+  }
+  const lleno = (k: string) => (dTierra.get(k) ?? 1e9) <= LLENO - Math.round((nz(...(k.split(',').map(Number) as P2), 25, S0 + 23) + 1) * 15)
+  for (const [k, v] of [...plano]) if (v.c === 'mar' && !cerca.has(k) && !lleno(k) && !T(...(k.split(',').map(Number) as P2))) plano.delete(k)
+}
+// acantilados: la orilla de mar de ciertos biomas se vuelve roca (1-3 casillas), con calas de arena cada tanto
+if (C.acantilados?.length) {
+  const marCerca = (x: number, y: number, r: number) => { for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if (claseEn(x + dx, y + dy) === 'mar') return Math.max(Math.abs(dx), Math.abs(dy)); return 99 }
+  for (const [k, v] of plano) {
+    if (v.c !== 'tierra' || !C.acantilados.includes(v.b!)) continue
+    const [x, y] = k.split(',').map(Number), d = marCerca(x, y, 3)
+    if (d > 3 || nz(x, y, 30, S0 + 17) > 0.5) continue   // cala
+    const hondo = nz(x, y, 9, S0 + 18)
+    if (d === 1 || (d === 2 && hondo > -0.2) || (d === 3 && hondo > 0.35)) v.c = 'montana'
+  }
 }
 
 // distancias útiles
@@ -267,7 +357,16 @@ function sueloTierra(x: number, y: number, b: string): string {
       return n > 0.64 ? 'dirt mud' : n < 0.22 && m > 0.6 ? 'light swampdirt' : 'grass'
     case 'ribera':
       return agua <= 3 && m > 0.62 ? 'dirt mud' : n > 0.76 ? 'dirt' : 'grass'
-    default:   // bosque, monte
+    case 'brezal':   // monte abierto: hierba con calvas de tierra
+      return n > 0.68 ? 'dirt' : 'grass'
+    case 'costa':
+      return n > 0.72 ? 'dirt' : 'grass'
+    case 'salinas':   // eras de sal: arena con charcas de agua salada y barro
+      if (pozos && pozo > 0.76) return 'sea'
+      return n > 0.62 ? 'muddy sand' : 'sand'
+    case 'ceniza':
+      return n > 0.45 || m > 0.6 ? 'dirt' : 'grass'   // («rocky ground» traería bordes que el mapa no usa)
+    default:   // bosque, pinar_mixto, monte
       return n > 0.74 ? 'dirt' : 'grass'
   }
 }
@@ -289,6 +388,8 @@ const V = {
   alisos: usar([5391, 5392, 5394, 5396, 5398]), secos: usar([5393, 5395, 5397]),
   arbustos: usar([3681]), bayas: usar([3699]), flores: usar([3656, 3654, 3655]), setas: usar([3725, 3726, 3723]),
   matas: usar([21935, 6217, 6218, 6215]), musgo: usar([4579]), piedras: usar([1855, 1857, 1858, 1856]),
+  pinos: usar([3614, 7024, 3682]), muertos: usar([3627, 3628, 3634]),
+  musgoPiedra: usar([1847, 4579]),
   canas: usar([3688]), nenufares: usar([3689, 3693]), pantano: usar([3690, 3687, 3685]), raices: usar([3635, 16384]),
 }
 const ROCAS = [[1783, 1784, 1785, 1786], [1787, 1788, 1789, 1790]].filter(r => r.every(i => usadosAntes.has(i)))
@@ -313,6 +414,7 @@ for (const k of claves) {
     continue
   }
   if (v.c === 'mar' || v.c === 'agua') continue
+  if (s === 'sea') continue   // charca de las salinas
   if (s === 'swamp' || s === 'dark swamp') {   // charcas: nenúfares y hojas sobre el agua
     if (r < 0.14) poner(x, y, elegir(V.nenufares), 'nenufares')
     continue
@@ -327,13 +429,26 @@ for (const k of claves) {
     else if (r < 0.2) poner(x, y, elegir(V.matas), 'matas')
     continue
   }
-  const pArbol = { bosque: [0.42, 0.03], ribera: [0.38, 0.02], aliso: [0.3, 0.02], carrizal: [0.1, 0.006], marisma: [0.06, 0.004], monte: [0.22, 0.012] }[b] ?? [0.2, 0.01]
+  if (b === 'salinas') {   // sin árboles: piedras, alguna mata y cañas junto a las charcas
+    if (libre && agua <= 1 && r < 0.12) poner(x, y, elegir(V.canas), 'canas')
+    else if (r < 0.03) poner(x, y, elegir(V.piedras), 'piedras')
+    else if (r < 0.07) poner(x, y, elegir(V.matas), 'matas')
+    continue
+  }
+  if (b === 'ceniza') {
+    if (libre && r < 0.02) poner(x, y, elegir(V.muertos), 'arboles_muertos')
+    else if (r < 0.08) poner(x, y, elegir(V.piedras), 'piedras')
+    continue
+  }
+  const pArbol = { bosque: [0.42, 0.03], pinar_mixto: [0.45, 0.03], pinar: [0.45, 0.03], ribera: [0.38, 0.02], aliso: [0.3, 0.02], carrizal: [0.1, 0.006], marisma: [0.06, 0.004], monte: [0.22, 0.012], brezal: [0.1, 0.006], costa: [0.12, 0.008] }[b] ?? [0.2, 0.01]
   const pa = enMancha ? pArbol[0] * Math.min(1, (mancha - 0.56) / 0.12 + 0.35) : pArbol[1]
   if (libre && r < pa) {
     const arbol = b === 'carrizal' || b === 'marisma' ? (Math.random() < 0.6 ? elegir(V.secos) : elegir(V.alisos))
       : b === 'aliso' ? (agua <= 3 || Math.random() < 0.35 ? elegir(V.sauces) : Math.random() < 0.6 ? elegir(V.alisos) : elegir(V.frondosos))
       : b === 'ribera' ? (agua <= 3 && Math.random() < 0.6 ? elegir(V.sauces) : Math.random() < 0.88 ? elegir(V.frondosos) : elegir(V.abetos))
       : b === 'bosque' ? (Math.random() < 0.7 ? elegir(V.frondosos) : elegir(V.abetos))
+      : b === 'pinar_mixto' || b === 'pinar' ? (Math.random() < 0.65 ? elegir(V.pinos) : elegir(V.frondosos))
+      : b === 'brezal' || b === 'costa' ? (Math.random() < 0.6 ? elegir(V.abetos) : elegir(V.frondosos))
       : (Math.random() < 0.7 ? elegir(V.frondosos) : elegir(V.abetos))
     poner(x, y, arbol, 'arboles'); continue
   }
@@ -345,6 +460,14 @@ for (const k of claves) {
     else if (r2 < 0.2) poner(x, y, elegir([...V.matas, ...V.musgo]), 'matas')
     continue
   }
+  if (b === 'brezal' || b === 'costa') {   // brezo: matorral espeso en manchas, flores y piedras sueltas
+    if (libre && (enMancha || mancha > 0.45) && r2 < 0.12) poner(x, y, elegir(V.arbustos), 'arbustos')
+    else if (libre && mancha > 0.4 && r2 < 0.14) poner(x, y, elegir(V.abetos), 'abetos_brezal')
+    else if (ruido(x, y, 6, S0 + 91) > 0.62 && r2 < 0.3) poner(x, y, elegir(V.flores), 'flores')
+    else if (r2 < 0.33) poner(x, y, elegir(V.piedras), 'piedras')
+    else if (r2 < 0.5) poner(x, y, elegir(V.matas), 'matas')
+    continue
+  }
   if (libre && (enMancha || mancha > 0.48) && r2 < 0.05) { poner(x, y, elegir(V.arbustos), 'arbustos'); continue }
   if (libre && b === 'ribera' && enMancha && r2 < 0.058) { poner(x, y, elegir(V.bayas), 'bayas'); continue }
   if (b === 'aliso' && libre && agua <= 2 && r2 < 0.1) { poner(x, y, elegir(V.canas), 'canas'); continue }
@@ -353,19 +476,72 @@ for (const k of claves) {
   if (r2 < (b === 'aliso' ? 0.26 : 0.2)) poner(x, y, elegir(b === 'aliso' ? [...V.matas, ...V.musgo] : V.matas), 'matas')
 }
 
+// ── 3b. Relieve de la montaña ─────────────────────────────────────────────────────────────────────────────────
+// Solo sobre terreno de este script: lo pintado ahora (tramos normales) o, con soloRelieve, lo de un tramo anterior
+// (casillas sin casa ni zona). 1) espolones: la hierba pegada a la montaña se vuelve roca en lenguas (borde oeste
+// quebrado); 2) rocas de 2×2, piedras y musgo sobre la montaña, más densos junto al borde; 3) piedras y algún árbol
+// muerto al pie.
+const relieveCambiadas = new Set<string>()
+if (C.relieve) {
+  const [ax, ay, bx, by] = C.relieve
+  const propia = (x: number, y: number) => {
+    const t = T(x, y); if (!t || t.houseId || (t.zones?.length ?? 0) > 0) return false
+    return C.soloRelieve ? dentroR(C.relieve!, x, y) : plano.has(`${x},${y}`)
+  }
+  const esMonte = (x: number, y: number) => brochaDe(T(x, y)) === 'mountain'
+  const dMonteR = (x: number, y: number, r: number) => { for (let d = 1; d <= r; d++) for (let dy = -d; dy <= d; dy++) for (let dx = -d; dx <= d; dx++) if (Math.max(Math.abs(dx), Math.abs(dy)) === d && esMonte(x + dx, y + dy)) return d; return 99 }
+  const BLANDOS = new Set(['grass', 'dirt', 'dirt mud', 'muddy floor', 'sand', 'light swampdirt', 'rocky ground', 'muddy sand'])
+  const libreDeBloqueo = (t: any) => t.items.every((i: any) => flags(i.id).bank || esBorde(i.id) || !flags(i.id).unpass)
+  const espolones: { x: number; y: number; z: number }[] = []
+  for (let y = ay; y <= by; y++) for (let x = ax; x <= bx; x++) {
+    if (!propia(x, y) || esMonte(x, y)) continue
+    const t = T(x, y)!, b = brochaDe(t)
+    if (!b || !BLANDOS.has(b) || !libreDeBloqueo(t)) continue
+    if (C.soloRelieve ? false : (dCalzada.get(`${x},${y}`) ?? 99) <= 6 || dConstruido.has(`${x},${y}`)) continue
+    const d = dMonteR(x, y, 3), n = nz(x, y, 6, S0 + 120) + nz(x, y, 16, S0 + 121) * 0.5
+    if (d === 1 && n > 0.15 || d === 2 && n > 0.45 || d === 3 && n > 0.8) espolones.push({ x, y, z: 7 })
+  }
+  for (const p of espolones) { mut.setTileItems(p.x, p.y, 7, [{ id: reg.pickRandomItem(gb('mountain')) }]); relieveCambiadas.add(`${p.x},${p.y}`) }
+  mut.borderizeSelection(espolones)
+  suma('espolones', espolones.length)
+  const borde = (x: number, y: number) => [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]].some(([dx, dy]) => !esMonte(x + dx, y + dy))
+  for (let y = ay; y <= by; y++) for (let x = ax; x <= bx; x++) {
+    if (!propia(x, y)) continue
+    const t = T(x, y)!
+    if (!t.items.every((i: any) => flags(i.id).bank || esBorde(i.id))) continue
+    const r = Math.random()
+    if (esMonte(x, y)) {
+      const bloque = [[0, 0], [1, 0], [0, 1], [1, 1]]
+      if (ROCAS.length && r < 0.03 && bloque.every(([dx, dy]) => propia(x + dx, y + dy) && esMonte(x + dx, y + dy) && !borde(x + dx, y + dy)
+          && T(x + dx, y + dy)!.items.every((i: any) => flags(i.id).bank || esBorde(i.id)))) {
+        const ids = elegir(ROCAS)
+        bloque.forEach(([dx, dy], i) => { mut.addItem(x + dx, y + dy, 7, { id: ids[i] }); relieveCambiadas.add(`${x + dx},${y + dy}`) })
+        suma('relieve_rocas_2x2')
+      } else if (r < (borde(x, y) ? 0.1 : 0.06)) { poner(x, y, elegir(V.piedras), 'relieve_piedras'); relieveCambiadas.add(`${x},${y}`) }
+      else if (r < 0.075) { poner(x, y, elegir(V.musgoPiedra), 'relieve_musgo'); relieveCambiadas.add(`${x},${y}`) }
+    } else if (dMonteR(x, y, 2) <= 2) {
+      if (r < 0.06) { poner(x, y, elegir(V.piedras), 'relieve_piedras_pie'); relieveCambiadas.add(`${x},${y}`) }
+      else if (r < 0.07 && (C.soloRelieve || (dCalzada.get(`${x},${y}`) ?? 99) > 6)) { poner(x, y, elegir(V.muertos), 'relieve_arboles_muertos'); relieveCambiadas.add(`${x},${y}`) }
+    }
+  }
+}
+
 // ── 4. Comprobaciones ─────────────────────────────────────────────────────────────────────────────────────────
 const fallos: string[] = []
-for (const [k, h] of construido) { const [x, y] = k.split(',').map(Number); if (huella(T(x, y)) !== h) fallos.push(`construido cambiado en (${x},${y}): ${h} → ${huella(T(x, y))}`) }
+for (const [k, h] of construido) {
+  if (relieveCambiadas.has(k) || (C.soloRelieve && C.relieve && dentroR(C.relieve, ...(k.split(',').map(Number) as P2)) && !T(...(k.split(',').map(Number) as P2))?.zones?.length)) continue
+  const [x, y] = k.split(',').map(Number); if (huella(T(x, y)) !== h) fallos.push(`construido cambiado en (${x},${y}): ${h} → ${huella(T(x, y))}`)
+}
 const pasos = bfs(C.templo)
 const despues = pasos.get(`${C.destino[0]},${C.destino[1]}`)
 if (despues === undefined) fallos.push(`${C.nombreDestino} inalcanzable`)
-else if (despues < antes * 0.9) fallos.push(`atajo: ${C.nombreDestino} a ${despues} pasos (antes ${antes})`)
+else if (despues < antes) fallos.push(`atajo: ${C.nombreDestino} a ${despues} pasos (antes ${antes})`)
 let alEste = 0, enLago = 0, alcanzablesNuevas = 0
 const LAGO_ADENTRO = (x: number, y: number) => enPoligono(LAGO, x, y) && dLinea([...LAGO, LAGO[0]], x, y) > 30   // el centro del lago (la orilla se deforma hasta ~25)
 for (const k of pasos.keys()) {
   const [x, y] = k.split(',').map(Number)
   if (plano.has(k)) alcanzablesNuevas++
-  if (y >= C.yNorte && y <= C.ySur + 6 && x > ejeX(y)) alEste++
+  if ((C.espinazo || C.soloRelieve) && y >= C.yNorte && y <= C.ySur + 6 && x > ejeX(y)) alEste++
   if (LAGO_ADENTRO(x, y)) enLago++
 }
 if (alEste) fallos.push(`${alEste} casillas alcanzables al este de la cresta del Espinazo`)
@@ -374,6 +550,22 @@ const nuevos = new Set<number>()
 for (const k of plano.keys()) { const t = T(...(k.split(',').map(Number) as P2)); for (const i of t?.items ?? []) if (!usadosAntes.has(i.id)) nuevos.add(i.id) }
 const desc = [...nuevos].map(i => `${i}${esBorde(i) ? '(borde)' : ''}`)
 if ([...nuevos].some(i => !esBorde(i))) fallos.push(`objetos que el mapa no usaba: ${desc.join(' ')}`)
+const controles: Record<string, number | string> = {}
+for (const c of C.controles ?? []) {
+  const a = pasosAntes.get(`${c.p[0]},${c.p[1]}`), d = pasos.get(`${c.p[0]},${c.p[1]}`)
+  controles[c.nombre] = `${a ?? '—'} → ${d ?? '—'}`
+  if (c.regla === 'igual' && a !== d) fallos.push(`atajo: ${c.nombre} ${a} → ${d} pasos`)
+  if (c.regla === 'inalcanzable' && d !== undefined) fallos.push(`${c.nombre} se alcanza a pie (${d} pasos)`)
+  if (c.regla === 'despues_de_destino' && d !== undefined && despues !== undefined && d <= despues) fallos.push(`atajo: ${c.nombre} a ${d} pasos, antes que ${C.nombreDestino} (${despues})`)
+}
+// Tierras Altas (y < 1262) solo por el Paso del Norte, que cambia de piso: a pie por el piso 7 no debe llegarse a nada nuevo
+{
+  const norte = (m: Map<string, number>) => [...m.keys()].filter(k => +k.split(',')[1] < 1262).length
+  const a = norte(pasosAntes), d = norte(pasos)
+  controles['casillas alcanzables al norte de la Muralla (y<1262)'] = `${a} → ${d}`
+  if (d > a) fallos.push(`atajo: ${d - a} casillas nuevas alcanzables al norte de la Muralla`)
+}
+console.log(`controles BFS (antes → después): ${JSON.stringify(controles)}`)
 const medidas = { [`${C.nombreDestino}_antes`]: antes, [`${C.nombreDestino}_despues`]: despues, casillas_nuevas_alcanzables: alcanzablesNuevas }
 console.log(`tramo ${TRAMO}: ${plano.size} casillas pintadas; ${JSON.stringify(cifras)}`)
 console.log(`medidas (pasos 4-vecinos desde el templo): ${JSON.stringify(medidas)}`)

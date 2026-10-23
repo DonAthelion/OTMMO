@@ -9344,6 +9344,81 @@
     "Juncobruma_despues": 738,
     "casillas_nuevas_alcanzables": 47367
    }
+  },
+  "brezal-bahia": {
+   "rect": [
+    590,
+    1240,
+    1345,
+    2250
+   ],
+   "semilla": 20261024,
+   "casillas": 563693,
+   "cifras": {
+    "clase_mar": 248730,
+    "clase_tierra": 305580,
+    "bioma_pinar": 1087,
+    "bioma_monte": 61673,
+    "bioma_pinar_mixto": 7879,
+    "clase_montana": 9383,
+    "bioma_bosque": 57135,
+    "bioma_brezal": 105395,
+    "bioma_costa": 52584,
+    "bioma_salinas": 11463,
+    "bioma_marisma": 2430,
+    "bioma_ceniza": 6394,
+    "matas": 45532,
+    "piedras_pie": 325,
+    "flores": 12918,
+    "arboles": 17201,
+    "arbustos": 14758,
+    "setas": 1210,
+    "abetos_pie": 170,
+    "piedras_monte": 373,
+    "musgo_monte": 138,
+    "rocas_2x2": 104,
+    "piedras": 26154,
+    "abetos_brezal": 4272,
+    "canas": 52,
+    "plantas_pantano": 68,
+    "nenufares": 40,
+    "raices": 10,
+    "arboles_muertos": 137,
+    "espolones": 564,
+    "relieve_piedras_pie": 177,
+    "relieve_piedras": 429,
+    "relieve_arboles_muertos": 32,
+    "relieve_rocas_2x2": 164,
+    "relieve_musgo": 137
+   },
+   "medidas": {
+    "Juncobruma_antes": 738,
+    "Juncobruma_despues": 738,
+    "casillas_nuevas_alcanzables": 260880
+   }
+  },
+  "relieve-espinazo": {
+   "rect": [
+    1590,
+    1500,
+    1790,
+    1995
+   ],
+   "semilla": 20261025,
+   "casillas": 0,
+   "cifras": {
+    "espolones": 670,
+    "relieve_piedras_pie": 247,
+    "relieve_piedras": 1407,
+    "relieve_musgo": 453,
+    "relieve_rocas_2x2": 666,
+    "relieve_arboles_muertos": 36
+   },
+   "medidas": {
+    "Juncobruma_antes": 738,
+    "Juncobruma_despues": 738,
+    "casillas_nuevas_alcanzables": 0
+   }
   }
  }
 }
