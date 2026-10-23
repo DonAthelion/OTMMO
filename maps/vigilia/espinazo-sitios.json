@@ -1,0 +1,142 @@
+{
+ "nota": "Sitios marcados para la tanda de contenido de El Espinazo (sin monstruos ni scripts todavía). Piso 6 salvo lo indicado.",
+ "rampas": [
+  {
+   "nombre": "Subida de Vigilia",
+   "z7": [
+    1631,
+    1440
+   ],
+   "z6_llegada": [
+    1632,
+    1440
+   ]
+  },
+  {
+   "nombre": "Subida del Puente del Lago",
+   "z7": [
+    1672,
+    1676
+   ],
+   "z6_llegada": [
+    1673,
+    1676
+   ]
+  }
+ ],
+ "puente_lago": {
+  "y": 1676,
+  "x": [
+   1509,
+   1645
+  ],
+  "z": 7
+ },
+ "pasarela_vigilia": {
+  "y": 1440,
+  "x": [
+   1603,
+   1629
+  ],
+  "z": 7
+ },
+ "miradores": [
+  {
+   "nombre": "Mirador del Mar (norte)",
+   "pos": [
+    1708,
+    1530,
+    6
+   ]
+  },
+  {
+   "nombre": "Mirador del Lago (norte)",
+   "pos": [
+    1660,
+    1575,
+    6
+   ]
+  },
+  {
+   "nombre": "Mirador del Mar (sur)",
+   "pos": [
+    1729,
+    1612,
+    6
+   ]
+  },
+  {
+   "nombre": "Mirador del Lago (sur)",
+   "pos": [
+    1673,
+    1648,
+    6
+   ]
+  }
+ ],
+ "vetas": [
+  {
+   "pos": [
+    1666,
+    1468,
+    6
+   ],
+   "nota": "roca junto al sendero: poner aquí la veta de mineral"
+  },
+  {
+   "pos": [
+    1686,
+    1514,
+    6
+   ],
+   "nota": "roca junto al sendero: poner aquí la veta de mineral"
+  },
+  {
+   "pos": [
+    1688,
+    1562,
+    6
+   ],
+   "nota": "roca junto al sendero: poner aquí la veta de mineral"
+  },
+  {
+   "pos": [
+    1698,
+    1654,
+    6
+   ],
+   "nota": "roca junto al sendero: poner aquí la veta de mineral"
+  }
+ ],
+ "elite": {
+  "pos": [
+   1673,
+   1648,
+   6
+  ],
+  "radio": 4,
+  "nota": "élite raro (cabra o grifo de las cumbres) en el Mirador del Lago (sur)"
+ },
+ "ermita": {
+  "pos": [
+   1702,
+   1630,
+   6
+  ],
+  "area": [
+   1699,
+   1627,
+   1705,
+   1633
+  ],
+  "nota": "claro de 7×7 reservado para una ermita o ruina con historia"
+ },
+ "cofre": {
+  "pos": [
+   1675,
+   1557,
+   6
+  ],
+  "nota": "final del ramal ciego al oeste del sendero"
+ }
+}

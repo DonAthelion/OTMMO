@@ -1,0 +1,131 @@
+// Paleta de los biomas del atlas (maps/atlas/isla.json): suelo + vegetación propios por bioma, para que al cruzar de uno
+// a otro se NOTE (decisión del usuario, 23-oct). La usan repintar_biomas.mts (mapa) y lamina_biomas.mts (lámina 40×40).
+// Todos los objetos existen en appearances del cliente y son fijos (no se pueden coger); los suelos son brochas de
+// grounds.xml (YATME/RME), así que el borderize pone sus bordes de transición.
+//
+//   suelo(b, x, y, c)  → nombre de brocha de suelo        c = { agua: distancia 1..3 al agua (99 = lejos), pozos: si se
+//   deco(b, x, y, c, r, s) → id de objeto o null            permiten charcas aquí, libre: si se permite algo que bloquee }
+const hash = (x: number, y: number, s: number) => { let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(s, 982451653)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296 }
+export const ruido = (x: number, y: number, esc: number, s: number) => {
+  const fx = x / esc, fy = y / esc, x0 = Math.floor(fx), y0 = Math.floor(fy), tx = fx - x0, ty = fy - y0
+  const sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty)
+  const a = hash(x0, y0, s), b = hash(x0 + 1, y0, s), c = hash(x0, y0 + 1, s), d = hash(x0 + 1, y0 + 1, s)
+  return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy
+}
+export const fbm = (x: number, y: number, esc: number, s: number) => 0.6 * ruido(x, y, esc, s) + 0.3 * ruido(x, y, esc / 2.3, s + 7) + 0.1 * ruido(x, y, esc / 5, s + 13)
+const S = 900   // semillas propias de la paleta
+
+export type Ctx = { agua: number; pozos: boolean; libre: boolean }
+export const AGUA_PALETA = new Set(['sea', 'swamp', 'dark swamp', 'dirty water'])   // no se pisan
+export const BIOMAS_PALETA = ['monte', 'brezal', 'bosque', 'ribera', 'aliso', 'carrizal', 'marisma', 'pinar', 'pinar_mixto', 'salinas', 'cienaga', 'ceniza', 'paramo', 'costa']
+
+export function suelo(b: string, x: number, y: number, c: Ctx): string {
+  const n = fbm(x, y, 9, S), g = fbm(x, y, 22, S + 1), m = ruido(x, y, 4, S + 2), pozo = fbm(x, y, 8, S + 3)
+  switch (b) {
+    case 'brezal': return n < 0.27 ? 'grass' : n > 0.79 ? 'dirt' : 'grass (dried)'
+    case 'bosque': return g > 0.56 ? 'forest floor' : 'grass (dark)'
+    case 'ribera': return c.agua <= 2 && m > 0.55 ? 'dirt mud' : g > 0.6 ? 'grass (dark)' : 'grass (lush)'
+    case 'aliso':
+      if (c.pozos && pozo > 0.77) return 'shallow water'
+      return g > 0.47 ? 'venore muddy floor' : 'grass (dark)'
+    case 'carrizal':
+      if (c.pozos && pozo > 0.7) return 'shallow water'
+      return g > 0.56 ? 'venore muddy floor' : 'reed'
+    case 'marisma':
+      if (c.pozos && pozo > 0.58) return 'shallow water'
+      return g > 0.6 ? 'reed' : 'muddy floor'
+    case 'pinar': return g > 0.58 ? 'snow' : n > 0.8 ? 'dirt' : 'forest floor'
+    case 'pinar_mixto': return g < 0.42 ? 'grass (dark)' : 'forest floor'
+    case 'salinas':
+      if (c.pozos && pozo > 0.76) return 'shallow water'
+      return g > 0.6 ? 'white gravel' : 'salt floor'
+    case 'ceniza': return g > 0.6 ? 'dark dirt' : 'basalt floor'
+    case 'paramo': return g > 0.52 ? 'crystal floor' : n > 0.68 ? 'white gravel' : 'glistening stone floor'
+    case 'costa': return g > 0.55 ? 'grass (dried)' : 'grass'
+    case 'cienaga':   // agua oscura con islotes de barro negro (los islotes no deben unirse: lo comprueba el BFS)
+      if (pozo > 0.74 && n > 0.5) return 'darkest mud'
+      return g > 0.5 ? 'dirty water' : 'dark swamp'
+    default: return n > 0.74 ? 'dirt' : 'grass'   // monte
+  }
+}
+
+const L = {
+  frondosos: [3621, 3622, 3615, 3617, 3619], abetos: [3614, 3682], pinos: [7024, 3626, 3614], nevados: [7023, 3609],
+  sauces: [3616], alisos: [5391, 5392, 5394, 5396, 5398], secos: [5393, 5395, 5397], muertos: [958, 3627, 3628, 3634],
+  arbustos: [3681], matasSecas: [3698], moradas: [38027, 38028, 30426], tinta: [30425], helechos: [18866, 18867, 18868, 18869, 18870, 18871, 18872, 18873, 18874],
+  helechosGrandes: [3751, 3754], setas: [15121, 15122, 15123], matas: [21935, 6217, 6218, 6215], musgo: [4579], piedras: [1855, 1857, 1858, 1856],
+  juncos: [30624, 30623], canas: [3688], nenufares: [38059, 38060], sal: [25356, 25357, 25358, 25359], raices: [38331, 38332, 38333, 38334, 38335, 38336, 38337, 38338, 38339, 38340],
+  raicesGordas: [18558, 16384], huesos: [10336, 20179], cenizas: [2140], piedraOscura: [17679],
+  cristales: [14952, 14958], cristalesSueltos: [39484, 39485, 39486, 39487, 39488, 15846, 15847, 15848, 15849], cristalGrande: [14951], grietas: [43902],
+}
+// los huesos sueltos 6394-6400 y las grietas 6284/6285 son piezas de muro (validar_orientacion los toma por muros mal puestos)
+export const OBJETOS_PALETA = [...new Set(Object.values(L).flat())]
+const el = (l: number[], r: number) => l[Math.floor(r * 997) % l.length]
+
+// r: azar 0..1 de la casilla; s: suelo ya elegido. Devuelve el objeto (o null).
+export function deco(b: string, x: number, y: number, c: Ctx, r: number, s: string): number | null {
+  const mancha = fbm(x, y, 13, S + 10), claro = ruido(x, y, 5, S + 11), flor = ruido(x, y, 6, S + 12)
+  const enMancha = mancha > 0.55 && claro > 0.22
+  const t = (p: number) => { const ok = r < p; r = ok ? r / p : (r - p) / (1 - p); return ok }   // sorteos encadenados
+  if (s === 'shallow water') return t(0.18) ? el(L.nenufares, r) : c.libre && t(0.06) ? el(L.juncos, r) : null
+  if (s === 'dirty water' || s === 'dark swamp') return t(0.06) ? el(L.raices, r) : t(0.012) && c.libre ? el(L.raicesGordas, r) : null
+  switch (b) {
+    case 'brezal':
+      if (c.libre && t(enMancha ? 0.03 : 0.004)) return el(L.abetos, r)
+      if (c.libre && t(mancha > 0.45 ? 0.07 : 0.02)) return el(L.matasSecas, r)
+      if (flor > 0.55 && t(0.3)) return el(L.moradas, r)
+      if (c.libre && t(0.01)) return el(L.tinta, r)
+      if (t(0.03)) return el(L.piedras, r)
+      return t(0.12) ? el(L.matas, r) : null
+    case 'bosque': case 'ribera': {
+      const p = b === 'bosque' ? 0.42 : 0.3
+      if (c.libre && t(enMancha ? p : 0.02)) return b === 'ribera' && c.agua <= 3 && r < 0.6 ? el(L.sauces, r) : el(L.frondosos, r)
+      if (c.libre && b === 'ribera' && c.agua <= 2 && t(0.12)) return el(L.juncos, r)
+      if (t(enMancha ? 0.16 : 0.06)) return el(L.helechos, r)
+      if (c.libre && t(0.015)) return el(L.helechosGrandes, r)
+      if (t(enMancha ? 0.06 : 0.015)) return el(L.setas, r)
+      return t(0.1) ? el(L.matas, r) : null
+    }
+    case 'aliso':
+      if (c.libre && t(enMancha ? 0.28 : 0.02)) return c.agua <= 3 || r < 0.4 ? el(L.sauces, r) : el(L.alisos, r)
+      if (c.libre && t(c.agua <= 2 ? 0.2 : 0.05)) return el(L.juncos, r)
+      if (t(0.05)) return el(L.canas, r)
+      return t(0.12) ? el([...L.musgo, ...L.helechos], r) : null
+    case 'carrizal': case 'marisma':
+      if (c.libre && t(b === 'carrizal' ? 0.3 : 0.18)) return el(L.juncos, r)
+      if (c.libre && t(0.01)) return el(L.secos, r)
+      if (t(0.06)) return el(L.canas, r)
+      return t(0.06) ? el(L.musgo, r) : null
+    case 'pinar': case 'pinar_mixto':
+      if (c.libre && t(enMancha ? 0.4 : 0.03)) return s === 'snow' ? el(L.nevados, r) : b === 'pinar_mixto' && r < 0.35 ? el(L.frondosos, r) : el(L.pinos, r)
+      if (t(0.06)) return el(L.piedras, r)
+      return t(0.05) ? el(L.musgo, r) : null
+    case 'salinas':
+      if (t(0.05)) return el(L.sal, r)
+      return t(0.02) ? el(L.piedras, r) : null
+    case 'cienaga':   // islote de barro negro
+      if (c.libre && t(0.18)) return el(L.muertos, r)
+      if (c.libre && t(0.05)) return el(L.raicesGordas, r)
+      return t(0.15) ? el(L.raices, r) : null
+    case 'ceniza':
+      if (c.libre && t(0.022)) return el(L.muertos, r)
+      if (c.libre && t(0.012)) return el(L.huesos, r)
+      if (t(0.07)) return el(L.cenizas, r)
+      if (c.libre && t(0.008)) return el(L.piedraOscura, r)
+      return t(0.04) ? el(L.piedras, r) : null
+    case 'paramo':
+      if (c.libre && t(0.007)) return el(L.cristalGrande, r)
+      if (t(0.05)) return el(L.cristales, r)
+      if (t(0.05)) return el(L.cristalesSueltos, r)
+      return t(0.045) ? el(L.grietas, r) : null
+    case 'costa':
+      if (c.libre && t(enMancha ? 0.1 : 0.006)) return el(L.abetos, r)
+      if (c.libre && t(0.04)) return el(L.arbustos, r)
+      if (t(0.05)) return el(L.piedras, r)
+      return t(0.12) ? el(L.matas, r) : null
+    default:   // monte
+      if (c.libre && t(enMancha ? 0.22 : 0.012)) return r < 0.7 ? el(L.frondosos, r) : el(L.abetos, r)
+      if (c.libre && t(enMancha || mancha > 0.48 ? 0.05 : 0.01)) return el(L.arbustos, r)
+      return t(0.18) ? el(L.matas, r) : null
+  }
+}

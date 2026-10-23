@@ -54,7 +54,9 @@ def main():
     T = 32 * escala
     W, H = round((x1 - x0 + 1) * T), round((y1 - y0 + 1) * T)
     img = Image.new("RGBA", (W, H), (0, 0, 0, 255))
-    tiles = sorted(d["tiles"], key=lambda t: (t[1], t[0]))
+    # pisos: del más bajo (número mayor) al más alto; cada piso de arriba se dibuja 32 px más arriba y a la izquierda
+    tiles = sorted(d["tiles"], key=lambda t: (-(t[3] if len(t) > 3 else 7), t[1], t[0]))
+    zbase = max((t[3] if len(t) > 3 else 7) for t in tiles) if tiles else 7
 
     def orden(ids):
         a = aps
@@ -65,8 +67,10 @@ def main():
         resto = [i for i in ids if i not in suelo + clip + abajo + arriba]
         return suelo + clip + abajo + resto[::-1] + arriba
 
-    for x, y, ids in tiles:
-        px, py = (x - x0) * 32, (y - y0) * 32
+    for t in tiles:
+        x, y, ids = t[0], t[1], t[2]
+        dz = zbase - (t[3] if len(t) > 3 else 7)
+        px, py = (x - x0) * 32 - dz * 32, (y - y0) * 32 - dz * 32
         elev = 0
         for iid in orden(ids):
             a = aps.get(iid)
