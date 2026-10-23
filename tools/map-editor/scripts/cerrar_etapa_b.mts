@@ -285,8 +285,9 @@ for (const c of CARTELES) {
   suma('carteles')
 }
 // Tablón de encargos de Vigilia (19236 «world board», como el de la Aldea): en la plaza del mercado
-const TABLON_VIGILIA = sitioLibre(1508, 1416, 7, 6)
-poner(TABLON_VIGILIA[0], TABLON_VIGILIA[1], 7, 19236); reservar(TABLON_VIGILIA[0], TABLON_VIGILIA[1], 7, 0)
+// 24-oct: ahora es un atril (28268) en 1510,1417 (decorar_interiores.mts §11; misiones.lua TABLONES.vigilia)
+const TABLON_VIGILIA = sitioLibre(1510, 1417, 7, 6)
+poner(TABLON_VIGILIA[0], TABLON_VIGILIA[1], 7, 28268); reservar(TABLON_VIGILIA[0], TABLON_VIGILIA[1], 7, 0)
 
 // NPC nuevos (npcs/vigilia.lua) y nodos de «recoger» de las misiones memorables (misiones/datos_secundarias.lua): no
 // llevan objeto en el mapa (los crea el servidor al arrancar), pero sus casillas se eligen y se comprueban aquí.

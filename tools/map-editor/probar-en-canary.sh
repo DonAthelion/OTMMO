@@ -27,6 +27,9 @@ mkdir -p "$RUN/world"
 cp "$MAPA" "$RUN/world/otmmo.otbm"
 # Los XML laterales se resuelven por el nombre guardado DENTRO del otbm (atributos 11/13/23/24): se copian todos.
 find "$(dirname "$MAPA")" -maxdepth 1 -name '*.xml' -exec cp {} "$RUN/world/" \;
+# mapas de instancias (server/world/instancias/*.otbm, los carga el script Instancias al arrancar): sin ellos Canary avisa
+# «missing or corrupted» y la prueba falla aunque el mapa principal esté bien
+[[ -d "$RAIZ/server/world/instancias" ]] && cp -r "$RAIZ/server/world/instancias" "$RUN/world/"
 cp "$RAIZ/deploy/server/config.lua" "$RUN/config.lua"
 if [[ -n "${SIN_VALIDAR:-}" ]]; then
   # Solo para comprobar que este script detecta un mapa que Canary rechaza (control negativo).

@@ -38,7 +38,7 @@ export type CodigoInterior =
   | 'puerta_tapada' | 'paso_estrecho' | 'casillas_aisladas'
   | 'estacion_tapada' | 'estacion_inalcanzable' | 'libre_ocupada' | 'libre_inalcanzable'
   | 'depot_lockers_insuficientes' | 'locker_sin_interruptor' | 'locker_inalcanzable' | 'locker_depotid' | 'depot_sin_buzon' | 'depot_sin_pz'
-  | 'taberna_pocas_mesas'
+  | 'taberna_pocas_mesas' | 'letrero_en_muro' | 'suelo_fuera_de_muros'
 
 export interface ProblemaInterior {
   codigo: CodigoInterior
@@ -342,7 +342,38 @@ export function validarInteriores(ctx: ContextoInteriores): ResultadoInteriores 
       if (mesas * 14 < pub) add(def, 'taberna_pocas_mesas', 'I13', 'aviso', `${mesas} casillas de mesa o barra para ${pub} casillas públicas (mínimo 1 por cada 14; Tibia 1 por 7)`, [p0])
     }
   }
+  // I19-I20: fachadas de TODOS los edificios que no son casas (las casas las mira validarCasas: suelo_en_esquina)
+  for (const p of revisarFachadas(v, o)) problemas.push(p)
   const resumen = { errores: 0, avisos: 0, info: 0 }
   for (const p of problemas) resumen[p.severidad === 'error' ? 'errores' : p.severidad === 'aviso' ? 'avisos' : 'info']++
   return { problemas, salas, resumen }
+}
+
+/** Letreros de tienda 5331-5386 (doodads «… shop sign», «tavern sign», «depot sign»…). */
+export const LETREROS_TIENDA = new Set(Array.from({ length: 5386 - 5331 + 1 }, (_, i) => 5331 + i))
+
+/** I19: poste de esquina NE/SO de un edificio sin houseId con el suelo del interior asomando (o flotando en una
+ *  planta alta). I20: letrero de tienda colgado en la casilla del muro (en Tibia va en la casilla de fuera). */
+export function revisarFachadas(v: VistaMapa, o: OraculoInteriores): ProblemaInterior[] {
+  const out: ProblemaInterior[] = []
+  const suelo = (t: OtbmTile | undefined) => t?.items.find(i => o.esSuelo(i.id) && !o.esBorde(i.id))?.id
+  const muro = (x: number, y: number, z: number) => v.tienePared(v.t(x, y, z))
+  const esquinas: Pos[] = [], letreros: Pos[] = []
+  for (const t of v.tiles.values()) {
+    if (t.z > 7 || t.houseId != null || !v.tienePared(t)) continue
+    if (t.items.some(i => LETREROS_TIENDA.has(i.id))) letreros.push({ x: t.x, y: t.y, z: t.z })
+    if (v.esPuerta(t)) continue
+    const s = suelo(t); if (s == null) continue
+    const { x, y, z } = t
+    const ne = muro(x - 1, y, z) && muro(x, y + 1, z) && !muro(x + 1, y, z) && !muro(x, y - 1, z)
+    const so = muro(x, y - 1, z) && muro(x + 1, y, z) && !muro(x - 1, y, z) && !muro(x, y + 1, z)
+    if (!ne && !so) continue
+    const fuera = (ne ? [[1, 0], [0, -1]] : [[-1, 0], [0, 1]]).map(([dx, dy]) => suelo(v.t(x + dx, y + dy, z))).filter((id): id is number => id != null && !o.tejado(id))
+    if (fuera.includes(s)) continue
+    if (!fuera.length && !v.t(x, y, z + 1)) continue
+    esquinas.push({ x, y, z })
+  }
+  if (esquinas.length) out.push({ codigo: 'suelo_fuera_de_muros', regla: 'I19', severidad: 'aviso', interior: 'edificios', mensaje: `${esquinas.length} esquinas NE/SO de edificios (no casas) con el suelo del interior asomando fuera del muro`, posiciones: esquinas.slice(0, 50) })
+  if (letreros.length) out.push({ codigo: 'letrero_en_muro', regla: 'I20', severidad: 'aviso', interior: 'edificios', mensaje: `${letreros.length} letreros de tienda colgados en la casilla del muro (van fuera: al sur de un muro horizontal o al este de uno vertical)`, posiciones: letreros })
+  return out
 }

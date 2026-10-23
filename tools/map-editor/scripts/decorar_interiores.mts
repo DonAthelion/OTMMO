@@ -158,6 +158,9 @@ function vaciar(id: string, i = 0, opciones: { sueloSala?: number } = {}) {
   return s
 }
 
+// Bajada al piso de abajo: 414 «stairs» (floorchange down) se ve con sus peldaños. 413 y 438 son huecos con el centro
+// TRANSPARENTE: el cliente de Tibia lo pinta negro, pero nuestro cliente web deja ver el color de fondo (azul).
+const BAJADA = 414
 const hechos: string[] = []
 const quiere = (id: string) => !SOLO || SOLO.includes(id)
 
@@ -179,7 +182,7 @@ if (quiere('depot')) {
   cabina(1528, 1409, 7, true, SUELO7); cabina(1532, 1409, 7, true, SUELO7)
   for (const y of [1410, 1411, 1412]) pared(1531, y, 7)
   // escalera al sótano: 3 bajadas (413) contra el muro sur; abajo, «stairs» 1947 (floorchange north)
-  for (const x of [1532, 1533, 1534]) sueloId(x, 1416, 7, 413)
+  for (const x of [1532, 1533, 1534]) sueloId(x, 1416, 7, BAJADA)
   poner(1528, 1414, 7, 3501)                           // buzón junto a la entrada (puerta 1527,1413)
   poner(1528, 1416, 7, 2526)                           // papelera
   poner(1530, 1416, 7, 2110)                           // brasero
@@ -237,6 +240,7 @@ if (quiere('taberna')) {
   colgar(1561, 1414, 7, 'O', 'lampara'); colgar(1561, 1419, 7, 'O', 'lampara'); colgar(1561, 1421, 7, 'O', 'cuadro')
   // planta alta: salón (oeste) y cuartos (este)
   vaciar('taberna-salon')
+  sueloId(1562, 1421, 6, BAJADA)                              // la bajada de siempre, con peldaños (antes 413)
   for (const x of [1563, 1564]) { mesa(x, 1416, 6); poner(x, 1415, 6, 2360); poner(x, 1417, 6, 2358) }
   mesa(1563, 1413, 6, 'bookcase'); mesa(1564, 1413, 6, 'bookcase')
   for (const [x, y] of [[1564, 1419], [1565, 1419], [1564, 1420], [1565, 1420]]) alfombra(x, y, 6, 'brown carpet')
@@ -333,6 +337,7 @@ if (quiere('posada')) {
   colgar(1384, 1379, 7, 'O', 'lampara'); colgar(1384, 1383, 7, 'O', 'lampara'); colgar(1384, 1385, 7, 'O', 'cuadro')
   colgar(1392, 1377, 7, 'N', 'pizarra', 'Posada del Molino. Aldo vende pan, jamon y pociones pequenas. Di hogar para despertar aqui con la Piedra de Hogar.')
   vaciar('posada-salon')
+  sueloId(1385, 1384, 6, BAJADA)
   mesa(1386, 1378, 6, 'bookcase'); mesa(1387, 1378, 6, 'bookcase')
   mesa(1387, 1381, 6); poner(1387, 1380, 6, 2360); poner(1387, 1382, 6, 2358); poner(1385, 1378, 6, 9162); poner(1388, 1382, 6, 8521)
   for (const [x, y] of [[1386, 1384], [1387, 1384], [1386, 1385], [1387, 1385]]) alfombra(x, y, 6, 'brown carpet')
@@ -380,6 +385,82 @@ if (quiere('fuerte')) {
   hechos.push('Fuerte Brasa: posada con barra cerrada (tonel), horno y toneles, mesa con 4 sillas, jergones, 3 lámparas, trofeo y pizarra; herrería con fragua, yunque, fuelle, armero y moldes; provisiones con cajas y barriles; 2-3 lámparas por sala')
 }
 
+// ══ 11. Plaza del Faro: puestos de mercado con toldo apoyado (reglas M1-M5) y atril de encargos ═══════════════════════
+// Tibia (Thais, Liberty Bay, Yalahar; solo estudio local): el toldo es suelo «marquee» en el piso de ARRIBA, desplazado
+// una casilla al sureste respecto a lo que cubre (el piso de arriba se dibuja una casilla arriba-izquierda), y SIEMPRE
+// con su borde (borders.xml): faldón en los lados y, en las esquinas de delante, los postes. Sin borde parece flotar.
+// Debajo: mostrador de 3, género a los lados por detrás y el hueco del vendedor en medio.
+const PUESTOS = [
+  { x: 1505, toldo: 'striped marquee red white (horizontal)', borde: 215, poste: 5186, genero: [116, 2525] },
+  { x: 1516, toldo: 'striped marquee blue yellow (horizontal)', borde: 217, poste: 5202, genero: [8550, 9164] },
+  { x: 1521, toldo: 'marquee green (horizontal)', borde: 219, poste: 5227, genero: [2520, 8771] },
+]
+const Y_MOSTRADOR = 1417
+const TOLDO_IDS = new Set<number>(), BORDES: Record<number, Record<string, number>> = {}
+for (const m of leer(path.join(MAT, 'borders/borders.xml')).matchAll(/<border id="(\d+)"[^>]*>(.*?)<\/border>/gs)) {
+  if (![215, 217, 219].includes(+m[1])) continue
+  BORDES[+m[1]] = {}; for (const b of m[2].matchAll(/<borderitem edge="(\w+)"\s+item="(\d+)"/g)) { BORDES[+m[1]][b[1]] = +b[2]; TOLDO_IDS.add(+b[2]) }
+}
+for (const n of PUESTOS.map(p => p.toldo)) for (const it of (gb(n) as any).items ?? []) TOLDO_IDS.add(it.id ?? it)
+for (const id of [5159, 5173, 5212, 5186, 5202, 5227]) TOLDO_IDS.add(id)
+if (quiere('mercado')) {
+  // quitar los puestos de Vigilia 2 (rehacer_vigilia.mts §6.3) y el tablón de encargos viejo (19236 en 1508,1416)
+  for (let y = 1415; y <= 1420; y++) for (let x = 1503; x <= 1527; x++) {
+    for (const z of [6, 7]) {
+      const t = T(x, y, z); if (!t) continue
+      sinCasa(x, y, z)
+      const antes = t.items.length
+      if (z === 6) t.items = t.items.filter(i => !TOLDO_IDS.has(i.id))
+      else if (y >= 1416 && y <= 1418) t.items = t.items.filter(i => !(i.id === 19236 || i.id === 28268 || RI.MOSTRADORES.has(i.id) || [2523, 2471, 3605, 116, 2525, 8550, 9164, 2520, 8771].includes(i.id)))
+      if (t.items.length !== antes) { marcar(x, y, z); suma('mercado quitados', antes - t.items.length) }
+      if (z === 6 && !t.items.length) map.tiles.delete(k3(x, y, z))
+    }
+  }
+  for (const p of PUESTOS) {
+    for (let dx = 0; dx < 3; dx++) mesa(p.x + dx, Y_MOSTRADOR, 7)
+    poner(p.x, Y_MOSTRADOR - 1, 7, p.genero[0]); poner(p.x + 2, Y_MOSTRADOR - 1, 7, p.genero[1])
+    // toldo: cubre (x..x+2, y-1..y) → en z6 va en (x+1..x+3, y..y+1); anillo de borde alrededor (como rematar_tejados)
+    const A = { x0: p.x + 1, y0: Y_MOSTRADOR, x1: p.x + 3, y1: Y_MOSTRADOR + 1 }
+    for (let y = A.y0; y <= A.y1; y++) for (let x = A.x0; x <= A.x1; x++) { marcar(x, y, 6); mut.setTileItems(x, y, 6, [{ id: reg.pickRandomItem(gb(p.toldo)) }]) }
+    const B = BORDES[p.borde]
+    const pieza = (x: number, y: number, e: string) => { marcar(x, y, 6); const t = mut.getOrCreateTile(x, y, 6)!; if (!t.items.some(i => i.id === B[e])) t.items.push({ id: B[e] }) }
+    for (let x = A.x0; x <= A.x1; x++) { pieza(x, A.y0 - 1, 's'); pieza(x, A.y1 + 1, 'n') }
+    for (let y = A.y0; y <= A.y1; y++) { pieza(A.x0 - 1, y, 'e'); pieza(A.x1 + 1, y, 'w') }
+    pieza(A.x0 - 1, A.y0 - 1, 'cse'); pieza(A.x1 + 1, A.y0 - 1, 'csw'); pieza(A.x0 - 1, A.y1 + 1, 'cne'); pieza(A.x1 + 1, A.y1 + 1, 'cnw')
+    // postes (piezas «pole» del mismo toldo, como en Thais): en las dos esquinas de delante, bajando hasta el empedrado
+    for (const x of [A.x0, A.x1]) { marcar(x, A.y1 + 1, 6); const t = T(x, A.y1 + 1, 6)!; if (!t.items.some(i => i.id === p.poste)) t.items.push({ id: p.poste }) }
+  }
+  // atril de encargos (escritorio con vela y pergaminos, 28268): distinto del tablón del mercado (23548, mercado.lua)
+  poner(1510, 1417, 7, 28268)
+  hechos.push('mercado: 3 puestos (mostrador de 3, género detrás, toldo de 3 × 2 con faldón y postes en el piso de arriba) y atril de encargos en 1510,1417 en lugar del segundo tablón')
+}
+
+// ══ 12. Letreros de negocio en la FACHADA (regla I20) ════════════════════════════════════════════════════════════════
+// Tibia (≈ 150 letreros de tienda 5331-5386 medidos): nunca en la casilla del muro; van en la casilla de FUERA pegada
+// al muro: la pieza «sur» (id par) al sur de un muro horizontal (20 de 23 con muro) y la «este» (impar) al este de un
+// muro vertical (26 de 30). Se ven desde la calle y no bloquean. Fachadas que miran al norte o al oeste no admiten
+// letrero colgado: ahí va un cartel de pie (2012) con texto junto a la puerta. Dentro solo quedan las pizarras de precios.
+const LETREROS = new Set(Array.from({ length: 5386 - 5331 + 1 }, (_, i) => 5331 + i))
+if (quiere('letreros')) {
+  for (const t of map.tiles.values()) {
+    if (t.z !== 7 || t.x < 1370 || t.x > 1610 || t.y < 1200 || t.y > 1430 || t.houseId != null) continue
+    if (!t.items.some(i => LETREROS.has(i.id)) || !t.items.some(i => esPared(i.id))) continue
+    marcar(t.x, t.y, 7); t.items = t.items.filter(i => !LETREROS.has(i.id)); suma('letreros quitados de muros')
+  }
+  const colgado: [number, number, number, string][] = [
+    [1575, 1424, 5362, 'Maren (fachada sur, junto a la puerta)'], [1565, 1424, 5366, 'Taberna del Faro'], [1388, 1387, 5366, 'Posada del Molino'],
+    [1528, 1418, 5372, 'Depósito (fachada sur)'], [1485, 1354, 5381, 'Talleres (fachada este)'], [1484, 1222, 5366, 'posada de Fuerte Brasa'],
+    [1488, 1234, 5383, 'herrería de Fuerte Brasa (fachada este)'],
+  ]
+  for (const [x, y, id] of colgado) poner(x, y, 7, id)
+  const dePie: [number, number, string][] = [
+    [1526, 1405, 'Banco de Oren.'], [1526, 1412, 'Deposito de Vigilia. Taquillas aqui y en el sotano.'],
+    [1452, 1404, 'Establo de Gaspar: monturas.'], [1507, 1230, 'Provisiones de Greta.'],
+  ]
+  for (const [x, y, texto] of dePie) poner(x, y, 7, 2012, { text: texto })
+  hechos.push(`letreros: ${colgado.length} colgados por fuera (al sur o al este del muro) y ${dePie.length} carteles de pie (banco, depot, establo, provisiones); fuera los de los muros`)
+}
+
 // segunda pasada: el pincel alinea cada pieza con sus vecinas; repintar deja el mismo resultado en cada ejecución
 for (const [x, y, z, n] of mesasPintadas) mut.paintTable(x, y, z, tb(n))
 mut.commitBatch()
@@ -404,7 +485,7 @@ const lockers = [...map.tiles.values()].filter(t => t.items.some(i => RI.LOCKERS
 for (const t of lockers) if (!N8.slice(0, 4).some(([dx, dy]) => redDespues.has(k3(t.x + dx, t.y + dy, t.z)))) fallo(`locker inalcanzable ${t.x},${t.y},${t.z}`)
 const objetivos: [string, P, number][] = [
   ['templo', [1512, 1397, 7], 0], ['hogar taberna', [1567, 1420, 7], 0], ['hogar posada', [1387, 1383, 7], 0], ['hogar fuerte', [1485, 1219, 7], 0],
-  ['tablón mercado', [1504, 1417, 7], 1], ['Oren', [1534, 1406, 7], 2], ['Brann', [1570, 1416, 7], 2], ['Maren', [1578, 1416, 7], 2], ['Aldo', [1386, 1379, 7], 2],
+  ['tablón mercado', [1504, 1417, 7], 1], ['atril de encargos', [1510, 1417, 7], 1], ['Oren', [1534, 1406, 7], 2], ['Brann', [1570, 1416, 7], 2], ['Maren', [1578, 1416, 7], 2], ['Aldo', [1386, 1379, 7], 2],
   ['Lys', [1512, 1389, 7], 2], ['Corvo', [1506, 1390, 7], 2], ['Gaspar', [1452, 1406, 7], 1], ['Hilde', [1485, 1216, 7], 2], ['Torvald', [1484, 1234, 7], 1], ['Greta', [1506, 1234, 7], 1],
   ['yunque', [1468, 1347, 7], 1], ['tajo', [1474, 1347, 7], 1], ['costura', [1480, 1347, 7], 1], ['alquimia', [1470, 1358, 7], 1], ['horno', [1480, 1358, 7], 1],
   ['planta alta taberna', [1562, 1420, 6], 0], ['planta alta posada', [1385, 1383, 6], 0], ['sótano del depot', [1533, 1417, 8], 0],

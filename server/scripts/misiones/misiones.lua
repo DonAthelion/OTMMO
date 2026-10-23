@@ -26,7 +26,9 @@ Misiones.TABLONES = {
 	fuerte = { nombre = "Tablón de Fuerte Brasa", pos = Position(1499, 1229, 7), item = 19236, aid = 46402 },
 	-- Etapa B (cierre, 23-oct): en la plaza del mercado, junto al tablón del mercado (cerrar_etapa_b.mts lo pone en el
 	-- mapa; si el mapa aún no lo trae, se crea al arrancar como los demás). Encargos: misiones/datos_secundarias.lua.
-	vigilia = { nombre = "Tablón de Vigilia", pos = Position(1508, 1416, 7), item = 19236, aid = 46403 },
+	-- 24-oct: atril (28268 «writing desk», escritorio con vela y pergaminos) para no repetir el tablón del mercado
+	-- (23548) en la misma plaza; decorar_interiores.mts §11 lo pone en el mapa.
+	vigilia = { nombre = "Tablón de Vigilia", pos = Position(1510, 1417, 7), item = 28268, aid = 46403 },
 }
 
 local estado = {} -- [guid] = { [id] = { estado, prog = { [i] = n }, fecha } }
