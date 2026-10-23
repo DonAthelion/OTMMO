@@ -2,12 +2,12 @@
 """Dibuja maps/atlas/isla.png desde isla.json (+ construido.png en rojo). Determinista. Uso: python3 -I render_atlas.py"""
 import json, math
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 AQUI = Path(__file__).resolve().parent
 D = json.loads((AQUI / "isla.json").read_text(encoding="utf-8"))
 S = 0.62                      # px por tile
-X0, Y0, X1, Y1 = 760, 900, 1830, 3090
+X0, Y0, X1, Y1 = 560, 900, 1830, 3090
 W, H = int((X1 - X0) * S), int((Y1 - Y0) * S)
 LEG = 330
 TPM = D["meta"]["tiles_por_minuto"]
@@ -34,19 +34,19 @@ col = {b["id"]: tuple(b["color"]) for b in D["biomas"]}
 terr = Image.new("RGB", (W, H), col["monte"])
 for b in D["biomas"]:
     if "poligono" in b:
-        terr.paste(col[b["id"]], mask=mask_poly(b["poligono"]))
+        terr.paste(col[b["id"]], mask=mask_poly(b["poligono"]).filter(ImageFilter.GaussianBlur(D["feather_tiles"] * S / 2)))
 for t in D["transiciones"]:          # degradado entre dos biomas
     x0, y0, x1, y1 = t["caja"]
     a, c = col[t["de"]], col[t["a"]]
     g = Image.new("RGB", (W, H))
     gp = g.load()
-    for py in range(int((y0 - Y0) * S), int((y1 - Y0) * S)):
-        for px in range(int((x0 - X0) * S), int((x1 - X0) * S)):
+    for py in range(max(0, int((y0 - Y0) * S)), min(H, int((y1 - Y0) * S))):
+        for px in range(max(0, int((x0 - X0) * S)), min(W, int((x1 - X0) * S))):
             u = (py - (y0 - Y0) * S) / max(1, (y1 - y0) * S) if t["eje"] == "y" else (px - (x0 - X0) * S) / max(1, (x1 - x0) * S)
             gp[px, py] = tuple(int(a[i] + (c[i] - a[i]) * u) for i in range(3))
     m = Image.new("L", (W, H), 0)
     ImageDraw.Draw(m).rectangle([(x0 - X0) * S, (y0 - Y0) * S, (x1 - X0) * S, (y1 - Y0) * S], fill=255)
-    terr.paste(g, mask=m)
+    terr.paste(g, mask=m.filter(ImageFilter.GaussianBlur(D["feather_tiles"] * S / 2)))
 img.paste(terr, (0, 0), land)
 dr = ImageDraw.Draw(img, "RGBA")
 dr.line(PL(D["costa"]["isla_principal"] + [D["costa"]["isla_principal"][0]]), fill=(235, 225, 190), width=2)
@@ -92,22 +92,24 @@ rc = [(255, 120, 120), (120, 200, 255), (130, 230, 150), (255, 200, 90), (220, 1
 for r in D["regiones"]:
     c = rc[r["n"] - 1]
     x0, y0, x1, y1 = r["caja"]
-    dr.rectangle([P((x0, y0)), P((x1, y1))], outline=c + (255,), width=2)
+    dr.rounded_rectangle([P((x0, y0)), P((x1, y1))], radius=26, outline=c + (255,), width=2)
     for s in r.get("sub", []):
-        a = s["caja"]; dr.rectangle([P((a[0], a[1])), P((a[2], a[3]))], outline=c + (160,))
+        a = s["caja"]; dr.rounded_rectangle([P((a[0], a[1])), P((a[2], a[3]))], radius=8, outline=c + (160,))
     tx, ty = P((x0, y0))
     dr.rectangle([tx, ty - 15, tx + 8 + 7 * len(f"{r['n']} {r['nombre']}") * 0.95, ty - 1], fill=(0, 0, 0, 170))
     dr.text((tx + 3, ty - 14), f"{r['n']} {r['nombre']} ({r['bandas']})", fill=c, font=f(11, True))
 for t in D["transitos"]:
     x0, y0, x1, y1 = t["caja"]
-    dr.rectangle([P((x0, y0)), P((x1, y1))], outline=(255, 255, 255, 200))
+    dr.rounded_rectangle([P((x0, y0)), P((x1, y1))], radius=12, outline=(255, 255, 255, 200))
     cam = next((c for c in D["caminos"] if c["nombre"] == t["nombre"] or t["id"] == "T3" and c["id"] == "faro_caido" or t["id"] == "T2" and c["id"] == "senda_salinero"), None)
     mins = largo(cam["puntos"]) / TPM if cam else (x1 - x0) / TPM
-    mx, my = P(((x0 + x1) / 2, (y0 + y1) / 2))
     txt = f"{t['id']} {t['nombre']} ~{mins:.1f} min"
-    off = 14 if t["id"] in ("T1", "T3") else (-4)
-    dr.rectangle([mx + off, my - 8, mx + off + 6.4 * len(txt), my + 6], fill=(0, 0, 0, 170))
-    dr.text((mx + off + 2, my - 8), txt, fill=(255, 255, 255), font=f(10))
+    if t["id"] == "T2":
+        mx, my = P((x0, y1 + 22))
+    else:
+        mx, my = P((x1 + 8, (y0 + y1) / 2))
+    dr.rectangle([mx, my - 8, mx + 6.4 * len(txt), my + 6], fill=(0, 0, 0, 190))
+    dr.text((mx + 2, my - 8), txt, fill=(255, 255, 255), font=f(10))
 # cruces
 for c in D["cruces"]:
     x, y = P(c["pos"]); dr.rectangle([x - 4, y - 4, x + 4, y + 4], fill=(255, 140, 0), outline=(0, 0, 0))
@@ -127,13 +129,15 @@ for m in D["transporte"]["muelles"]:
         fx, fy = P(m["fuera_mapa"]); fx = min(max(fx, 8), W - 8); fy = min(max(fy, 8), H - 8)
         dr.line([(x, y), (fx, fy)], fill=(80, 220, 255, 200), width=2)
         dr.text((fx - 40 if fx > W / 2 else fx, fy - 14), m["ruta"].split(":")[0][:30], fill=(150, 235, 255), font=f(10), stroke_width=2, stroke_fill=(0, 0, 0))
-for p in D["transporte"]["portales"]:
+for k, p in enumerate(D["transporte"]["portales"]):
     x, y = P(p["pos"]); dr.ellipse([x - 6, y - 6, x + 6, y + 6], outline=(220, 120, 255), width=3)
-    dr.text((x + 8, y - 6), p["id"] + " " + p["destino"], fill=(230, 170, 255), font=f(10), stroke_width=2, stroke_fill=(0, 0, 0))
+    ly = 20 + 13 * (k % 3) if p["id"] != "portal1" else -6
+    if p["id"] != "portal1": dr.line([(x, y), (x + 14, y + ly)], fill=(220, 120, 255, 200))
+    dr.text((x + 16 if p["id"] != "portal1" else x + 8, y + ly), p["id"] + " " + p["destino"], fill=(230, 170, 255), font=f(10), stroke_width=2, stroke_fill=(0, 0, 0))
 # rejilla de y con minutos (borde izquierdo)
 for y in range(1000, 3100, 200):
     py = P((0, y))[1]; dr.line([(0, py), (10, py)], fill=(255, 255, 255)); dr.text((12, py - 6), f"y {y}", fill=(200, 210, 220), font=f(10))
-for x in range(800, 1800, 200):
+for x in range(600, 1800, 200):
     px = P((x, 0))[0]; dr.line([(px, H - 10), (px, H)], fill=(255, 255, 255)); dr.text((px + 2, H - 22), f"x {x}", fill=(200, 210, 220), font=f(10))
 # rosa de vientos y barra de escala
 sx, sy = W - 200, H - 40
