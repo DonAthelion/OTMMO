@@ -32,21 +32,23 @@ tg = mask_poly(D["costa"]["tierras_grises_islote"]["poligono"])
 land.paste(255, mask=tg)
 col = {b["id"]: tuple(b["color"]) for b in D["biomas"]}
 terr = Image.new("RGB", (W, H), col["monte"])
+import numpy as np
+rng = np.random.RandomState(D["ruido"]["semilla"])
+def campo(celda):
+    lo = rng.uniform(-1, 1, (H // celda + 4, W // celda + 4)).astype(np.float32)
+    return np.asarray(Image.fromarray(lo, "F").resize((W + 4 * celda, H + 4 * celda), Image.BICUBIC))[:H, :W]
+amp = D["ruido"]["amplitud_tiles"] * S
+dx = campo(60) * amp + campo(22) * amp * 0.35
+dy = campo(60) * amp + campo(22) * amp * 0.35
+YY, XX = np.indices((H, W))
+SY = np.clip(YY + dy, 0, H - 1).astype(int); SX = np.clip(XX + dx, 0, W - 1).astype(int)
+def irregular(pts):
+    a = np.asarray(mask_poly(pts))[SY, SX]
+    return Image.fromarray(a).filter(ImageFilter.GaussianBlur(D["feather_tiles"] * S / 3))
 for b in D["biomas"]:
     if "poligono" in b:
-        terr.paste(col[b["id"]], mask=mask_poly(b["poligono"]).filter(ImageFilter.GaussianBlur(D["feather_tiles"] * S / 2)))
-for t in D["transiciones"]:          # degradado entre dos biomas
-    x0, y0, x1, y1 = t["caja"]
-    a, c = col[t["de"]], col[t["a"]]
-    g = Image.new("RGB", (W, H))
-    gp = g.load()
-    for py in range(max(0, int((y0 - Y0) * S)), min(H, int((y1 - Y0) * S))):
-        for px in range(max(0, int((x0 - X0) * S)), min(W, int((x1 - X0) * S))):
-            u = (py - (y0 - Y0) * S) / max(1, (y1 - y0) * S) if t["eje"] == "y" else (px - (x0 - X0) * S) / max(1, (x1 - x0) * S)
-            gp[px, py] = tuple(int(a[i] + (c[i] - a[i]) * u) for i in range(3))
-    m = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(m).rectangle([(x0 - X0) * S, (y0 - Y0) * S, (x1 - X0) * S, (y1 - Y0) * S], fill=255)
-    terr.paste(g, mask=m.filter(ImageFilter.GaussianBlur(D["feather_tiles"] * S / 2)))
+        terr.paste(col[b["id"]], mask=irregular(b["poligono"]))
+terr.paste(col["ceniza"], mask=tg)
 img.paste(terr, (0, 0), land)
 dr = ImageDraw.Draw(img, "RGBA")
 dr.line(PL(D["costa"]["isla_principal"] + [D["costa"]["isla_principal"][0]]), fill=(235, 225, 190), width=2)
