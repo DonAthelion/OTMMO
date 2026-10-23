@@ -1,0 +1,48 @@
+// OT-MMO: cartel de zona (opcode 124, server/scripts/zonas.lua). Centro-alto de la pantalla: filete dorado, nombre grande
+// (Geist semibold), subtitulo en gris y otro filete. Todo phantom: nunca tapa clics del mapa. Estilo del cartel de cine.
+CartelZona < UIWidget
+  size: 640 120
+  phantom: true
+  focusable: false
+  visible: false
+
+  UIWidget
+    id: linea1
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    size: 300 1
+    background-color: $otmmo-accent
+    phantom: true
+
+  Label
+    id: nombre
+    anchors.top: linea1.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 12
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: 36
+    ttf-stroke: 2 #10161C
+    color: $otmmo-text
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: sub
+    anchors.top: nombre.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 4
+    ttf-font: $otmmo-font
+    ttf-font-size: 18
+    ttf-stroke: 1 #10161C
+    color: $otmmo-accent
+    text-auto-resize: true
+    phantom: true
+
+  UIWidget
+    id: linea2
+    anchors.top: sub.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 12
+    size: 300 1
+    background-color: $otmmo-accent
+    phantom: true

@@ -38,6 +38,7 @@ Module
     - game_estados
     - game_botin
     - game_cine
+    - game_zonas
     - game_impacto
     - game_outfit
     - game_skills

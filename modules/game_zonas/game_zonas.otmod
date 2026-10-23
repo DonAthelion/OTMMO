@@ -1,0 +1,9 @@
+Module
+  name: game_zonas
+  description: OT-MMO - cartel de zona al entrar (como en WoW) y nombre de la zona junto al minimapa
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_zonas ]
+  @onLoad: zonasController:init()
+  @onUnload: zonasController:terminate()
