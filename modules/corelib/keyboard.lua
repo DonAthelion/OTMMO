@@ -173,8 +173,63 @@ function determineKeyComboDesc(keyCode, keyboardModifiers)
     return translateKeyCombo(keyCombo)
 end
 
+-- VALDREN (23-oct): guardián común de los atajos. Mientras una caja de texto tiene el foco (chat abierto, diálogo con
+-- un NPC, buscador, cualquier UITextEdit editable y visible), las teclas que escriben (letras, números, signos,
+-- espacio, teclado numérico; solas o con Shift, o con AltGr) son para la caja: ningún atajo de juego atado a otro
+-- widget (raíz, gameRootPanel, barra de acción, ventanas) se dispara. Los que llevan Ctrl o Alt, las F1-F12,
+-- Enter, Escape, Tab y las flechas siguen funcionando. Solo se filtran KeyDown y KeyPress: el KeyUp se deja pasar
+-- para que lo que empezó antes de enfocar la caja (caminar con la tecla pulsada) termine bien.
+local function teclaQueEscribe(keyCode, keyboardModifiers)
+    local imprimible = (keyCode >= KeySpace and keyCode <= KeyTilde) or
+        (keyCode >= KeyNumpad0 and keyCode <= KeyNumpad9)
+    if not imprimible then
+        return false
+    end
+    local ctrl = bit.band(keyboardModifiers, bit.bor(KeyboardCtrlModifier, KeyboardPrimaryModifier)) ~= 0
+    local alt = bit.band(keyboardModifiers, KeyboardAltModifier) ~= 0
+    local meta = bit.band(keyboardModifiers, KeyboardMetaModifier) ~= 0
+    if ctrl and alt then
+        return true -- AltGr (teclados en español: @, #, [, ]...)
+    end
+    return not ctrl and not alt and not meta
+end
+
+-- La caja de texto que recibe el teclado ahora mismo, o nil.
+function g_keyboard.cajaConFoco()
+    local w = rootWidget
+    while w do
+        local hijo = w:getFocusedChild()
+        if not hijo then
+            break
+        end
+        w = hijo
+    end
+    if not w or w:getClassName() ~= 'UITextEdit' or not w:isVisible() or not w:isEnabled() then
+        return nil
+    end
+    if w.isEditable and not w:isEditable() then
+        return nil
+    end
+    return w
+end
+
+function g_keyboard.escribiendo()
+    return g_keyboard.cajaConFoco() ~= nil
+end
+
+local function atajoBloqueado(widget, keyCode, keyboardModifiers)
+    if not teclaQueEscribe(keyCode, keyboardModifiers) then
+        return false
+    end
+    local caja = g_keyboard.cajaConFoco()
+    return caja ~= nil and caja ~= widget -- lo que la propia caja ate a sus teclas sí corre
+end
+
 local function onWidgetKeyDown(widget, keyCode, keyboardModifiers)
     if keyCode == KeyUnknown then
+        return false
+    end
+    if atajoBloqueado(widget, keyCode, keyboardModifiers) then
         return false
     end
     local callback
@@ -201,6 +256,9 @@ local function onWidgetKeyPress(widget, keyCode, keyboardModifiers, autoRepeatTi
         return false
     end
     if not widget.boundKeyPressCombos then
+        return false
+    end
+    if atajoBloqueado(widget, keyCode, keyboardModifiers) then
         return false
     end
     local callback = widget.boundKeyPressCombos[determineKeyComboDesc(keyCode, keyboardModifiers)]

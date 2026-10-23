@@ -146,7 +146,7 @@ BrowserWindow::BrowserWindow() {
 }
 
 void BrowserWindow::terminate() {
-    emscripten_set_mouseup_callback("#canvas", this, EM_TRUE, nullptr);
+    emscripten_set_mouseup_callback(EMSCRIPTEN_EVENT_TARGET_WINDOW, this, EM_TRUE, nullptr);
     emscripten_set_mousedown_callback("#canvas", this, EM_TRUE, nullptr);
     emscripten_set_wheel_callback("#canvas", this, EM_TRUE, nullptr);
     emscripten_set_mousemove_callback("#canvas", this, EM_TRUE, nullptr);
@@ -192,7 +192,7 @@ void BrowserWindow::poll() {
     if (!m_running) {
         m_visible = true;
 
-        emscripten_set_mouseup_callback("#canvas", this, EM_TRUE, ([](int eventType, const EmscriptenMouseEvent* event, void* userData) -> EM_BOOL {
+        emscripten_set_mouseup_callback(EMSCRIPTEN_EVENT_TARGET_WINDOW, this, EM_TRUE, ([](int eventType, const EmscriptenMouseEvent* event, void* userData) -> EM_BOOL {
             static_cast<BrowserWindow*>(userData)->handleMouseCallback(eventType, event);
             return EM_TRUE;
         }));
@@ -321,32 +321,41 @@ extern "C" {
 }
 
 void BrowserWindow::handleMouseCallback(int eventType, const EmscriptenMouseEvent* mouseEvent) {
-    if (!m_usingTouch && mouseEvent->screenX != 0 && mouseEvent->screenY != 0 && mouseEvent->clientX != 0 && mouseEvent->clientY != 0 && mouseEvent->targetX != 0 && mouseEvent->targetY != 0) {
-        int button = mouseEvent->button;
-        g_dispatcher.addEvent([this, eventType, button] {
-            m_inputEvent.reset();
-            m_inputEvent.type = (eventType == EMSCRIPTEN_EVENT_MOUSEDOWN) ? Fw::MousePressInputEvent : Fw::MouseReleaseInputEvent;
-            switch (button) {
-                case 0:
-                    m_inputEvent.mouseButton = Fw::MouseLeftButton;
-                    if (eventType == EMSCRIPTEN_EVENT_MOUSEDOWN) { m_mouseButtonStates |= 1 << Fw::MouseLeftButton; } else { g_dispatcher.addEvent([this] { m_mouseButtonStates &= ~(1 << Fw::MouseLeftButton); }); }
-                    break;
-                case 2:
-                    m_inputEvent.mouseButton = Fw::MouseRightButton;
-                    if (eventType == EMSCRIPTEN_EVENT_MOUSEDOWN) { m_mouseButtonStates |= 1 << Fw::MouseRightButton; } else { g_dispatcher.addEvent([this] { m_mouseButtonStates &= ~(1 << Fw::MouseRightButton); }); }
-                    break;
-                case 1:
-                    m_inputEvent.mouseButton = Fw::MouseMidButton;
-                    if (eventType == EMSCRIPTEN_EVENT_MOUSEDOWN) { m_mouseButtonStates |= 1 << Fw::MouseMidButton; } else { g_dispatcher.addEvent([this] { m_mouseButtonStates &= ~(1 << Fw::MouseMidButton); }); }
-                    break;
-                default:
-                    m_inputEvent.type = Fw::NoInputEvent;
-                    break;
-            }
-            if (m_inputEvent.type != Fw::NoInputEvent && m_onInputEvent)
-                m_onInputEvent(m_inputEvent);
-        });
+    // VALDREN (23-oct): la suelta se escucha en la ventana del navegador (antes solo en el canvas). Si el jugador soltaba
+    // el boton fuera del canvas (fuera del navegador, sobre otra cosa de la pagina), la suelta no llegaba nunca y lo
+    // pulsado o arrastrado (una ventana, un objeto) se quedaba pegado al raton. La suelta de la ventana no trae
+    // coordenadas utiles fuera del canvas: se usa la ultima posicion conocida, y solo se envia si ese boton estaba
+    // pulsado (asi un clic en otra parte de la pagina no llega al juego).
+    const bool suelta = eventType == EMSCRIPTEN_EVENT_MOUSEUP;
+    if (m_usingTouch)
+        return;
+    if (!suelta && !(mouseEvent->screenX != 0 && mouseEvent->screenY != 0 && mouseEvent->clientX != 0 && mouseEvent->clientY != 0 && mouseEvent->targetX != 0 && mouseEvent->targetY != 0))
+        return;
+    const int button = mouseEvent->button;
+    g_dispatcher.addEvent([this, eventType, button] { dispatchMouseButton(eventType, button); });
+}
+
+void BrowserWindow::dispatchMouseButton(int eventType, int button) {
+    Fw::MouseButton fwButton;
+    switch (button) {
+        case 0: fwButton = Fw::MouseLeftButton; break;
+        case 2: fwButton = Fw::MouseRightButton; break;
+        case 1: fwButton = Fw::MouseMidButton; break;
+        default: return;
     }
+    const bool down = eventType == EMSCRIPTEN_EVENT_MOUSEDOWN;
+    const int bit = 1 << fwButton;
+    if (!down && !(m_mouseButtonStates & bit))
+        return; // suelta de un boton que no se pulso en el juego (o ya soltado)
+    m_inputEvent.reset();
+    m_inputEvent.type = down ? Fw::MousePressInputEvent : Fw::MouseReleaseInputEvent;
+    m_inputEvent.mouseButton = fwButton;
+    if (down)
+        m_mouseButtonStates |= bit;
+    else
+        g_dispatcher.addEvent([this, bit] { m_mouseButtonStates &= ~bit; });
+    if (m_onInputEvent)
+        m_onInputEvent(m_inputEvent);
 }
 
 void BrowserWindow::handleMouseWheelCallback(const EmscriptenWheelEvent* event) {
@@ -501,6 +510,13 @@ void BrowserWindow::handleKeyboardCallback(int eventType, const EmscriptenKeyboa
 
 void BrowserWindow::handleFocusCallback(int eventType, const EmscriptenFocusEvent* event) {
     releaseAllKeys();
+    if (eventType == EMSCRIPTEN_EVENT_BLUR) {
+        // VALDREN: al perder el foco (Alt+Tab con el boton pulsado) se suelta lo pulsado, como con las teclas
+        g_dispatcher.addEvent([this] {
+            for (const int button : { 0, 2, 1 })
+                dispatchMouseButton(EMSCRIPTEN_EVENT_MOUSEUP, button);
+        });
+    }
     if (eventType == EMSCRIPTEN_EVENT_FOCUS) {
         m_focused = true;
     } else if (eventType == EMSCRIPTEN_EVENT_BLUR) {

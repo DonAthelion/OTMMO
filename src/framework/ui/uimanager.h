@@ -97,6 +97,7 @@ private:
     UIWidgetPtr m_draggingWidget;
     UIWidgetPtr m_hoveredWidget;
     UIWidgetPtr m_pressedWidget;
+    ticks_t m_lostReleaseSince{ 0 }; // VALDREN: suelta del raton perdida (ver inputEvent)
     UIWidgetList m_hoveredWidgets;
     UIWidgetList m_pressedWidgets;
     bool m_hoverUpdateScheduled{ false };

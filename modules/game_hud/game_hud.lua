@@ -330,10 +330,19 @@ local function abrirSubBolsas()
     end
 end
 
+local mochilaEspalda, asegurarMochila, programarPintado -- definidas más abajo
+
 local function pintarBolsas()
     refrescoProgramado = nil
     if not bolsas or not bolsas:isVisible() then return end
     local panel = bolsas.casillas
+    -- 23-oct: no se rehace la cuadrícula con una casilla arrastrándose (se destruiría a medio arrastre y el ícono podía
+    -- quedarse pegado al ratón): se repinta al soltar.
+    local arrastrada = g_ui.getDraggingWidget()
+    if arrastrada and not arrastrada:isDestroyed() and arrastrada:getParent() == panel then
+        refrescoProgramado = scheduleEvent(pintarBolsas, 200)
+        return
+    end
     panel:destroyChildren()
     local usadas, total, oro = 0, 0, 0
     local lista = contenedores()
@@ -365,17 +374,74 @@ local function pintarBolsas()
     local filas = math.max(1, math.ceil(total / 8))
     panel:setHeight(filas * 36)
     bolsas.vacio:setVisible(#lista == 0)
-    bolsas.vacio:setText('No llevas mochila: equipa una en la espalda (ventana Personaje, I).')
+    if #lista == 0 and mochilaEspalda() then
+        bolsas.vacio:setText('Abriendo tu mochila...')
+        scheduleEvent(function() -- si se cerró (p. ej. al usarla desde Personaje), se vuelve a pedir
+            if bolsas and bolsas:isVisible() and #contenedores() == 0 then
+                asegurarMochila()
+                programarPintado()
+            end
+        end, 2100)
+    else
+        bolsas.vacio:setText('No llevas mochila: equipa una en la espalda (ventana Personaje, I).')
+    end
     bolsas.oro:setText(tostring(oro))
     bolsas.cuenta:setText(string.format('%d / %d', usadas, total))
     bolsas:setHeight(36 + (#lista == 0 and 44 or filas * 36) + 8 + 18 + 12)
     acomodarDerecha() -- pegada encima del micromenú mientras el jugador no la arrastre
 end
 
-local function programarPintado()
+function programarPintado()
     if not refrescoProgramado then
         refrescoProgramado = scheduleEvent(pintarBolsas, 30)
     end
+end
+
+-- La mochila de la espalda, si es un contenedor.
+function mochilaEspalda()
+    local p = g_game.getLocalPlayer()
+    local espalda = p and p:getInventoryItem(InventorySlotBack)
+    return espalda and espalda:isContainer() and espalda or nil
+end
+
+-- ¿Este contenedor abierto es la mochila de la espalda? (raíz, mismo objeto y, si se sabe, en la ranura del personaje)
+local function esLaMochila(c, espalda)
+    local it = c:getContainerItem()
+    if not espalda or not it or c:hasParent() or it:getId() ~= espalda:getId() then return false end
+    local pos = it:getPosition()
+    return not pos or pos.x == 65535
+end
+
+-- 23-oct: «si abro Bolsas directamente me dice que no tengo bolsa». Antes solo se pedía abrir la mochila si no había
+-- NINGÚN contenedor abierto (por miedo a cerrarla pidiéndola dos veces): con el buzón de la tienda, un cadáver o un
+-- cofre abierto, no se pedía y la ventana decía «No llevas mochila» aunque la hubiera. Ahora: si la mochila ya está
+-- abierta se adopta; si no, se pide (una vez cada 2 s como mucho, por si el servidor no contesta).
+local ultimoPedido = 0
+function asegurarMochila()
+    if #contenedores() > 0 then return end
+    local espalda = mochilaEspalda()
+    if not espalda then return end
+    -- el servidor puede haberla abierto ya al entrar (antes de que el equipo estuviera cargado). Se mira también la
+    -- lista del motor: pedir abrir una mochila ya abierta la CERRARÍA (el servidor alterna).
+    pcall(function()
+        for id, c in pairs(g_game.getContainers() or {}) do
+            if type(c) == 'userdata' and not todos[id] then todos[id] = c end
+        end
+    end)
+    for id, c in pairs(todos) do
+        if esLaMochila(c, espalda) then
+            nuestros[id] = c
+            if c.window then c.window:hide() end
+        end
+    end
+    if #contenedores() > 0 then
+        abrirSubBolsas()
+        return
+    end
+    if g_clock.millis() - ultimoPedido < 2000 then return end
+    ultimoPedido = g_clock.millis()
+    pendientes[#pendientes + 1] = espalda:getId()
+    g_game.open(espalda, nil)
 end
 
 function toggleBolsas()
@@ -389,23 +455,7 @@ function toggleBolsas()
     bolsas:raise()
     marcar('bolsas', true)
     if #contenedores() == 0 then
-        local p = g_game.getLocalPlayer()
-        local espalda = p and p:getInventoryItem(InventorySlotBack)
-        -- el servidor puede haberla abierto ya al entrar (antes de que el equipo estuviera cargado)
-        for id, c in pairs(todos) do
-            local it = c:getContainerItem()
-            local raiz = not c:hasParent()
-            if raiz and (not espalda or not it or it:getId() == espalda:getId()) then
-                nuestros[id] = c
-                if c.window then c.window:hide() end
-            end
-        end
-        if #contenedores() > 0 then
-            abrirSubBolsas()
-        elseif espalda and espalda:isContainer() and next(todos) == nil then -- abrir una ya abierta la cerraría
-            pendientes[#pendientes + 1] = espalda:getId()
-            g_game.open(espalda, nil)
-        end
+        asegurarMochila()
     else
         abrirSubBolsas()
     end
@@ -537,6 +587,13 @@ local function soloTitulo(w)
         return false
     end
     w.onMouseMove = function(self, pos)
+        -- 23-oct: si la suelta del botón no llegó (p. ej. se soltó fuera de la ventana o del navegador), la ventana se
+        -- quedaba pegada al ratón. Sin el botón pulsado, el agarre se termina aquí.
+        if agarre and not g_window.isMouseButtonPressed(MouseLeftButton) then
+            agarre = nil
+            if self.movida then OtmmoVentanas.guardar(self) end
+            return false
+        end
         if agarre then
             self:setPosition({ x = pos.x - agarre.x, y = pos.y - agarre.y })
             self:bindRectToParent()

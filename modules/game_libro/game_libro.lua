@@ -292,6 +292,12 @@ local function pintar()
     end
     ventana.pestanas.clase:setText(CLASES[vocacion()] or 'Clase')
     ventana.pestanas.rama:setText(nombreRama and ('Rama: ' .. nombreRama) or 'Rama de talentos')
+    -- 23-oct: si se repinta con un arrastre en curso, la celda arrastrada se destruye sin pasar por su onDragLeave
+    -- (sus campos Lua ya no existen): el ícono flotante y el cursor de mira se quedaban pegados.
+    if flotante then
+        g_mouse.popCursor('target')
+        soltarFlotante()
+    end
     ventana.rejilla:destroyChildren()
     local lista = hechizos(pestana == 'rama')
     if not elegido or not table.contains(lista, elegido) then

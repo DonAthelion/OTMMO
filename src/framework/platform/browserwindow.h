@@ -64,6 +64,7 @@ public:
 
     void handleResizeCallback(const EmscriptenUiEvent* event);
     void handleMouseCallback(int eventType, const EmscriptenMouseEvent* event);
+    void dispatchMouseButton(int eventType, int button);
     void handleMouseWheelCallback(const EmscriptenWheelEvent* event);
     void handleMouseMotionCallback(const EmscriptenMouseEvent* event);
     void handleKeyboardCallback(int eventType, const EmscriptenKeyboardEvent* event);

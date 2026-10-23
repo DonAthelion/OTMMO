@@ -24,6 +24,7 @@
 
 #include "uiwidget.h"
 #include "framework/core/eventdispatcher.h"
+#include "framework/core/clock.h"
 #include "framework/core/modulemanager.h"
 #include "framework/core/resourcemanager.h"
 #include "framework/graphics/graphics.h"
@@ -153,6 +154,29 @@ void UIManager::inputEvent(const InputEvent& event)
         }
         case Fw::MouseMoveInputEvent:
         {
+#ifdef __EMSCRIPTEN__
+            // VALDREN (23-oct): «si uso la UI mientras camino, se queda arrastrandose». Si la suelta del boton se pierde
+            // (soltar fuera del canvas, eventos del navegador reordenados entre hilos con PROXY_TO_PTHREAD mientras
+            // llegan teclas), el widget pulsado/arrastrado se quedaba pegado al raton. Si el boton izquierdo ya NO
+            // esta pulsado durante mas de 150 ms y seguimos con algo pulsado o arrastrado, se suelta aqui como si
+            // hubiera llegado la suelta (se deja caer donde esta el raton, sin clic).
+            if ((m_pressedWidget || m_draggingWidget) && !g_window.isMouseButtonPressed(Fw::MouseLeftButton)) {
+                if (m_lostReleaseSince == 0)
+                    m_lostReleaseSince = g_clock.millis();
+                else if (g_clock.millis() - m_lostReleaseSince > 150) {
+                    m_lostReleaseSince = 0;
+                    if (m_draggingWidget)
+                        updateDraggingWidget(nullptr, event.mousePos);
+                    if (m_pressedWidget) {
+                        if (m_pressedWidget->isOnHtml())
+                            updatePressedWidgetHTML(UIWidgetList{}, event.mousePos, false);
+                        else
+                            updatePressedWidget(nullptr, event.mousePos, false);
+                    }
+                }
+            } else
+                m_lostReleaseSince = 0;
+#endif
             // start dragging when moving a pressed widget
             if (m_pressedWidget && m_pressedWidget->isDraggable() && m_draggingWidget != m_pressedWidget) {
                 // only drags when moving more than 4 pixels
