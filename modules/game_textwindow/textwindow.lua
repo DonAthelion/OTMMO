@@ -29,6 +29,7 @@ end
 
 function onGameEditText(id, itemId, maxLength, text, writer, time)
     local textWindow = g_ui.createWidget('TextWindow', rootWidget)
+    OtmmoVentanas.recordar(textWindow, 'texto')
 
     local writeable = #text < maxLength and maxLength > 0
     local textItem = textWindow:getChildById('textItem')
@@ -116,6 +117,7 @@ end
 
 function onGameEditList(id, doorId, text)
     local textWindow = g_ui.createWidget('TextWindow', rootWidget)
+    OtmmoVentanas.recordar(textWindow, 'texto')
 
     local textEdit = textWindow:getChildById('text')
     local description = textWindow:getChildById('description')

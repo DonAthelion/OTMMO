@@ -218,6 +218,7 @@ function UIMiniWindow:onVisibilityChange(visible)
 end
 
 function UIMiniWindow:onDragEnter(mousePos)
+    if OtmmoVentanas and OtmmoVentanas.bloqueada() then return false end
     local parent = self:getParent()
     if not parent then
         return false

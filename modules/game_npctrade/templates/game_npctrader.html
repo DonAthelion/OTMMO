@@ -33,16 +33,16 @@
     .iconBox { width: 40px; height: 40px; flex-shrink: 0; min-width: 40px; --virtual: true}
     .borderGrey { border: 1 #39444C; }
     .sunkenBorder { --border-width: 1; --border-color: #39444C; background-color: #10161C; }
-    .panelBase { width: 345px; display: block; margin-left: 15px; }
+    .panelBase { width: 347px; display: block; margin-left: 16px; } /* + relleno 4/12 = caja de 363 */
     .windowBtn { width: 12px; height: 12px; --image-source: /images/ui/miniwindow_buttons; --image-size: 14 14; margin-top: 7px; }
 
     /* ==============================================================================================
        MAIN WINDOW & STRUCTURE
        ============================================================================================== */
-    .modal-message { width: 400px; height: 400px; display: block; --image-source: /images/ui/window_new; --image-border: 6; --image-border-top: 27; }
-    .leftPanel {width: 395px; height: 400px; float: left;}
-    .rightPanel { width: 195px; height: 368px; margin-top: 27px; margin-left: 10px; float: left;}
-    .verticalSep { height: 340px; margin-top: 25px; float: left;  margin-left: -10px;}
+    .modal-message { width: 400px; height: 480px; display: block; --image-source: /images/ui/window_new; --image-border: 6; --image-border-top: 27; }
+    .leftPanel {width: 395px; height: 480px; float: left;}
+    .rightPanel { width: 195px; height: 448px; margin-top: 27px; margin-left: 10px; float: left;}
+    .verticalSep { height: 420px; margin-top: 25px; float: left;  margin-left: -10px;}
     .dragHandle { height: 27px; background-color: alpha; }
     .closeButton { --image-clip: 28 0 14 14; margin-right: 10px; }
     .closeButton:hover { --image-clip: 28 14 14 14; }
@@ -58,18 +58,18 @@
        Tokens de data/styles/0-vars.otui en hex (el CSS no lee $otmmo-*): bg #10161C, border #39444C,
        text #E2E5E6, text-2 #9AA7AE, accent #C1A16B. Título en la cabecera de 27 px, como NewWindow. */
     .title { margin-left: 12px; margin-top: 6px; display: block; width: 300px; height: 16px; --ttf-font: geistsemibold; --ttf-font-size: 12; color: #E2E5E6; }
-    .portrait { width: 64px; height: 64px; margin-left: 15px; margin-top: 39px; background-color: #10161C; --border-width: 1; --border-color: #39444C; }
+    .portrait { width: 64px; height: 64px; margin-left: 16px; margin-top: 39px; background-color: #10161C; --border-width: 1; --border-color: #39444C; }
     .creature-display { width: 62px; height: 62px; margin-left: 1px; margin-top: 1px; --phantom: true; }
 
-    /* Chat & Console */
-    .panelConsole { margin-top: 111px; padding: 4; padding-right: 12; height: 247px; background-color: #10161C; --border-width: 1; --border-color: #39444C; }
-    .inputConsole { margin-bottom: 10px; display: inline-block; width: 288px; margin-left: 15px; margin-top: 5px; --placeholder: "Escribe aquí para hablar"; --placeholder-color: #9AA7AE}
-    .bottonChat { display: inline; margin-left: 308px; margin-bottom: 10px; }
+    /* Chat & Console. 23-oct (2): debajo del retrato van las pestañas Conversación | Misiones (templates/npc_dialogo.otui,
+       las crea npc_dialog.lua); la consola y el panel de misiones ocupan la misma caja (top 147, 363 x 291) y la entrada
+       queda SIEMPRE visible: escribir vuelve a Conversación. Gutter de 16 a ambos lados (antes 15 / 35). */
+    .panelConsole { margin-top: 147px; padding: 4; padding-right: 12; height: 291px; background-color: #10161C; --border-width: 1; --border-color: #39444C; }
+    .inputConsole { margin-bottom: 12px; display: inline-block; width: 287px; margin-left: 16px; margin-top: 5px; --placeholder: "Escribe aquí para hablar"; --placeholder-color: #9AA7AE}
+    .bottonChat { display: inline; width: 48px; margin-left: 311px; margin-bottom: 12px; } /* 48 + relleno 20 = 68: acaba en 379, el borde de la caja */
     
-    /* Buttons Panel */
-    /* Respuestas rápidas: a la derecha del retrato, centradas con él. */
-    .panelBotons { height: 24px; width: 270px; margin-left: 91px; margin-top: 59px; --focusable: false; }
-    .npc-button { width: 19px; height: 19px; --icon-source: /game_npctrade/assets/images/icons-npcdialog; margin-right: 2px; }
+    /* Respuestas rápidas (Sí, No, Comerciar, Adiós...): botones de texto a la derecha del retrato. Ya no son los
+       íconos de Tibia (palomita, X, mano); las crea npc_dialog.lua (montarRespuestas) con NpcRespuesta. */
 
     /* ==============================================================================================
        TRADE INTERFACE (RIGHT PANEL)
@@ -84,7 +84,7 @@
     .bottonTrade:active { --image-clip: 28 28 14 14; }
 
     /* Item List */
-    .tradeListScroll { height: 196; margin: 4 0; background-color: #10161C; overflow: scroll; }
+    .tradeListScroll { height: 276; margin: 4 0; background-color: #10161C; overflow: scroll; }
     .tradeScrollBar { width: 12px; height: 215px; margin-right: 2px; background-color: #10161C; }
     .itemListContainer { width: 175px; height: 215px; }
     .tradeListItem { height: 48; padding: 4 4; border: 1 #10161C; margin-left: 2px; margin-top: 2px; }
@@ -138,13 +138,6 @@
             <uicreature id="creatureOutfit" class="creature-display"></uicreature>
         </div>
 
-
-        <div id="panelBotons" placement="top-left" class="panelBotons">
-            <button *for="local buttonData in self.buttons" class="npc-button" *tooltip="buttonData.text"
-                *icon-clip="self:getIconClip(buttonData.id)" onclick="self:onConsoleTextClicked(buttonData.text)">
-
-            </button>
-        </div>
         <input id="chatInput" class="inputConsole" placement="bottom-left" />
         <button id="chatModeButton" class="bottonChat" placement="bottom-left" onclick="self:toggleChatMode()">{{self.chatMode}}</button>
     </div>

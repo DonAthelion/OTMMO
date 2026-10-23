@@ -30,6 +30,7 @@ function UIWindow:onFocusChange(focused)
 end
 
 function UIWindow:onDragEnter(mousePos)
+    if OtmmoVentanas and OtmmoVentanas.bloqueada() then return false end
     self:breakAnchors()
     self.movingReference = {
         x = mousePos.x - self:getX(),

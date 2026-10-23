@@ -517,6 +517,15 @@ MainWindow
     @onClick: CharacterList.doLogin()
 
   Button
+    id: buttonBorrar
+    !text: tr('Borrar personaje')
+    size: 132 28
+    anchors.right: buttonCancel.left
+    anchors.bottom: parent.bottom
+    margin-right: 8
+    @onClick: CharacterList.borrarPersonaje()
+
+  Button
     id: buttonCancel
     !text: tr('Volver')
     size: 88 28

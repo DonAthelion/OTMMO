@@ -90,6 +90,9 @@ end
 
 local function onWidgetHoverChange(widget, hovered)
     if hovered then
+        g_tooltip.hide()
+        g_tooltip.hideSpecial()
+        currentHoveredWidget = nil
         if widget.tooltip and not g_mouse.isPressed() then
             g_tooltip.display(widget.tooltip)
             currentHoveredWidget = widget

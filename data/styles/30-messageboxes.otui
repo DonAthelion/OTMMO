@@ -12,6 +12,19 @@ MessageBoxWindow < UIMessageBox
   $on:
     image-border-bottom: 2
 
+  UIButton
+    id: otmmoClose
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 3
+    margin-right: 4
+    size: 22 22
+    text: x
+    color: $otmmo-text-2
+    background-color: $otmmo-surface
+    tooltip: Cerrar
+    @onClick: OtmmoVentanas.cerrar(self:getParent())
+
   UIWidget
     id: miniwindowTopBar
     anchors.top: parent.top
@@ -25,6 +38,7 @@ MessageBoxWindow < UIMessageBox
 
   Label
     id: title
+    phantom: true
     font: verdana-11px-antialised
     ttf-font: $otmmo-font-strong
     ttf-font-size: $otmmo-size-lg
@@ -79,6 +93,19 @@ MessageBoxShopWindow < UIMessageBox
   $on:
     image-border-bottom: 2
 
+  UIButton
+    id: otmmoClose
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 3
+    margin-right: 4
+    size: 22 22
+    text: x
+    color: $otmmo-text-2
+    background-color: $otmmo-surface
+    tooltip: Cerrar
+    @onClick: OtmmoVentanas.cerrar(self:getParent())
+
   UIWidget
     id: miniwindowTopBar
     anchors.top: parent.top
@@ -92,6 +119,7 @@ MessageBoxShopWindow < UIMessageBox
 
   Label
     id: title
+    phantom: true
     font: verdana-11px-antialised
     text-offset: 0 2
     text-align: top

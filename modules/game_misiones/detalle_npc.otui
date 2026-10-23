@@ -1,0 +1,80 @@
+// OT-MMO: ficha de una misión dentro de la pestaña Misiones del diálogo con NPC (ofrecer, progreso o entregar).
+// Estilos en estilos.otui. Los botones no van aquí: están fijos al pie de npc_panel.otui (acciones).
+Panel
+  id: ventanaMision
+  size: 340 532
+  @onEscape: modules.game_misiones.cerrarVentana()
+
+  GameTextSmall
+    id: meta
+    anchors.top: parent.top
+    anchors.left: parent.left
+
+  GameTitle
+    id: nombre
+    anchors.top: meta.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 4
+    height: 20
+    text-auto-resize: false
+
+  UIWidget
+    id: raya
+    anchors.top: nombre.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+    height: 1
+    background-color: $otmmo-border
+    phantom: true
+
+  GameParagraph
+    id: texto
+    anchors.top: raya.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 12
+    margin-right: 8
+    color: $otmmo-text
+
+  GameSection
+    id: tObjetivos
+    anchors.top: texto.bottom
+    anchors.left: parent.left
+    margin-top: 16
+    text: Objetivos
+
+  Panel
+    id: objetivos
+    anchors.top: tObjetivos.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 4
+    layout:
+      type: verticalBox
+      fit-children: true
+
+  GameSection
+    id: tRecompensa
+    anchors.top: objetivos.bottom
+    anchors.left: parent.left
+    margin-top: 16
+    text: Recompensa
+
+  GameText
+    id: exp
+    anchors.top: tRecompensa.bottom
+    anchors.left: parent.left
+    margin-top: 4
+
+  Panel
+    id: premios
+    anchors.top: exp.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+    layout:
+      type: verticalBox
+      spacing: 4
+      fit-children: true

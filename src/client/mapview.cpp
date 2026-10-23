@@ -929,7 +929,9 @@ uint8_t MapView::calcLastVisibleFloor() const
     if (m_posInfo.camera.isValid()) {
         // view only underground floors when below sea level
         if (m_posInfo.camera.z > g_gameConfig.getMapSeaFloor())
-            z = m_posInfo.camera.z + g_gameConfig.getMapAwareUndergroundFloorRange();
+            // Underground: never render a deeper cave through uncovered edge tiles.
+            // Keep the protocol awareness range unchanged; only rendering is restricted.
+            z = m_posInfo.camera.z;
         else
             z = g_gameConfig.getMapSeaFloor();
     }

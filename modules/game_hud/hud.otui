@@ -186,18 +186,29 @@ VentanaBolsas < VentanaHud
   text: Bolsas
   size: 316 120
 
-  UIWidget
+  ScrollablePanel
     id: casillas
     anchors.top: parent.top
     anchors.left: parent.left
-    anchors.right: parent.right
-    height: 36
+    anchors.right: scrollBolsas.left
+    anchors.bottom: oroEtiqueta.top
+    margin-bottom: 8
+    vertical-scrollbar: scrollBolsas
     layout:
       type: grid
       cell-size: 34 34
       cell-spacing: 2
       num-columns: 8
       flow: true
+
+  VerticalScrollBar
+    id: scrollBolsas
+    anchors.top: parent.top
+    anchors.right: parent.right
+    anchors.bottom: oroEtiqueta.top
+    margin-bottom: 8
+    step: 36
+    pixels-scroll: true
 
   GameParagraph
     id: vacio

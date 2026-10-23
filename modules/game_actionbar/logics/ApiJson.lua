@@ -1155,16 +1155,10 @@ function ApiJson.getHotkeyEntries(chatMode)
     return entries
 end
 
--- OT-MMO (23-oct): cada cambio de la barra se guarda al momento (medio segundo después, agrupado). Antes solo se
--- escribía al salir del juego: si se cerraba la pestaña, lo arrastrado a la barra se perdía.
+-- Guardar cada cambio antes de devolver el control: no perder el ultimo arrastre al recargar.
 do
-    local pendiente = nil
     local function guardarPronto()
-        if pendiente then return end
-        pendiente = scheduleEvent(function()
-            pendiente = nil
-            ApiJson.saveData()
-        end, 500)
+        ApiJson.saveData()
     end
     for _, nombre in ipairs({ 'createOrUpdateText', 'createOrUpdateAction', 'createOrUpdatePassive',
         'createOrUpdateSpecialAction', 'removeAction', 'createOrUpdateMultiAction', 'createOrUpdateMultiText',

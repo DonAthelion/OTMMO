@@ -2,7 +2,7 @@
 // La vida rellena el marco (hp, como el estado y el objetivo: el color es del estado, no de la clase); debajo, una
 // línea de maná. La clase va en el símbolo de rol y en el tooltip.
 MarcoMiembro < UIWidget
-  size: 150 38
+  size: 190 44
   background-color: #192127F2
   border-width: 1
   border-color: $otmmo-border
@@ -28,7 +28,7 @@ MarcoMiembro < UIWidget
     background-color: $otmmo-mana
     phantom: true
 
-  Label
+  UIWidget
     id: rol
     anchors.top: parent.top
     anchors.left: parent.left
@@ -51,6 +51,17 @@ MarcoMiembro < UIWidget
     ttf-font-size: 12
     ttf-stroke: 1 #10161C
     color: $otmmo-text
+    phantom: true
+
+  Label
+    id: nivel
+    anchors.bottom: mana.top
+    anchors.left: parent.left
+    margin: 0 4 2 5
+    ttf-font: geistmono
+    ttf-font-size: 11
+    color: $otmmo-text
+    text-auto-resize: true
     phantom: true
 
   Label
@@ -101,7 +112,7 @@ UIWidget
       id: forma
       anchors.right: parent.right
       anchors.verticalCenter: parent.verticalCenter
-      margin-right: 2
+      margin-right: 24
       size: 56 14
       text-align: center
       ttf-font: geist
@@ -114,10 +125,20 @@ UIWidget
       !tooltip: tr('Cambiar la forma: columna, fila o cuadrícula')
       @onClick: modules.game_grupo.cambiarForma()
 
+    UIButton
+      id: plegar
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      size: 20 16
+      text: -
+      color: $otmmo-text
+      background-color: $otmmo-surface
+      tooltip: Plegar / desplegar grupo
+
   UIWidget
     id: lista
     anchors.top: cabecera.bottom
     anchors.left: parent.left
     margin-top: 2
-    size: 150 38
+    size: 190 44
     phantom: true

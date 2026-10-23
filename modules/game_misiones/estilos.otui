@@ -200,3 +200,39 @@ MiRutaPiso < UIWidget
 MiMarcaObjetivo < UIWidget
   size: 19 19
   focusable: false
+
+// Lista de misiones de un NPC o tablón (pestaña Misiones del diálogo, ventana del tablón): fila GameRow con la marca
+// «!» / «?» (apagada en curso), el nombre y el estado debajo («Disponible», «Lista para entregar» en acento, «En curso»).
+MiFilaNpc < GameRow
+  height: 40
+  focusable: false
+  change-cursor-image: true
+  cursor: pointer
+
+  UIWidget
+    id: marca
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    size: 12 19
+    phantom: true
+
+  GameLabelStrong
+    id: nombre
+    anchors.top: parent.top
+    anchors.left: marca.right
+    anchors.right: parent.right
+    margin-top: 4
+    margin-left: 12
+    text-auto-resize: false
+    height: 16
+    phantom: true
+
+  GameTextSmall
+    id: estado
+    anchors.top: nombre.bottom
+    anchors.left: nombre.left
+    anchors.right: parent.right
+    margin-top: 2
+    text-auto-resize: false
+    height: 14
+    phantom: true

@@ -702,6 +702,40 @@ function CharacterList.nuevoPersonaje()
     })
 end
 
+-- 23-oct: «Borrar personaje». Pide escribir el nombre para confirmar; server/cuentas/cuentas.py (deletecharacter)
+-- vuelve a autenticar y se niega si está conectado, tiene casa o lidera un gremio.
+function CharacterList.borrarPersonaje()
+    local elegido = characterList and characterList:getFocusedChild()
+    if not elegido or not elegido.characterName then
+        displayInfoBox(tr('Borrar personaje'), tr('Elige primero el personaje que quieres borrar.'))
+        return
+    end
+    local nombre = elegido.characterName
+    local cuenta, clave = G.account, G.password
+    displayTextInputBox(tr('Borrar personaje'), tr('Se borrará para siempre. Escribe «%s» para confirmar:', nombre),
+        function(texto)
+            if (texto or ''):trim():lower() ~= nombre:lower() then
+                displayErrorBox(tr('Borrar personaje'), tr('El nombre no coincide. No se borró nada.'))
+                return
+            end
+            HTTP.post(Services.createAccount, json.encode({ type = 'deletecharacter', EMail = cuenta, Password = clave,
+                CharacterName = nombre }), function(message, err)
+                local parte = not err and message and message:match('{.*}')
+                local ok, r = pcall(json.decode, parte or '')
+                r = ok and type(r) == 'table' and r or nil
+                if not r then
+                    displayErrorBox(tr('Borrar personaje'), tr('No se pudo contactar al servidor. Intenta de nuevo.'))
+                elseif not r.Success then
+                    displayErrorBox(tr('Borrar personaje'), r.errorMessage or tr('No se pudo borrar el personaje.'))
+                else
+                    EnterGame.setAccountName(g_crypt.encrypt(cuenta))
+                    EnterGame.setPassword(g_crypt.encrypt(clave))
+                    EnterGame.doLogin()
+                end
+            end, false)
+        end)
+end
+
 local function pintarCupo()
     local etiqueta = charactersWindow and charactersWindow:getChildById('cupo')
     if etiqueta then

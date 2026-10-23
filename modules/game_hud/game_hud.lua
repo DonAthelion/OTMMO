@@ -49,6 +49,13 @@ local BOTONES = {
     { 'hechizos', 'Hechizos (P)', 'hechizos', function() modules.game_libro.toggle() end },
     { 'talentos', 'Talentos (N)', 'talentos', function() modules.game_talentos.toggle() end },
     { 'enemigos', 'Enemigos (Ctrl+B)', 'enemigos', function() modules.game_battle.toggle() end },
+    { 'bloqueo', 'Bloquear / desbloquear UI', 'ajustes', function() OtmmoVentanas.alternarBloqueo() end },
+    { 'pvp', 'Activar / desactivar ataques PvP', 'enemigos', function()
+        local activar = g_game.isSafeFight()
+        g_game.setSafeFight(not activar)
+        if g_game.getFeature(GamePVPMode) then g_game.setPVPMode(activar and PVPRedFist or PVPWhiteDove) end
+        aviso(activar and 'PvP activo fuera de zonas protegidas.' or 'Ataques a jugadores desactivados.')
+    end },
     { 'mas', 'Más', 'mas', function(boton) abrirMas(boton) end },
 }
 
@@ -161,7 +168,7 @@ function acomodarDerecha()
     end
     -- el seguimiento de misiones va a la izquierda del minimapa; si Personaje está abierto a la izquierda de la columna
     -- de Tibia (le taparía), el seguimiento se corre a la izquierda de Personaje
-    if seg then
+    if seg and not seg.movida then
         seg:breakAnchors()
         seg:addAnchor(AnchorTop, 'marcoMinimapa', AnchorTop)
         if personajeVisible and abajoTibia then
@@ -183,6 +190,11 @@ function acomodarDerecha()
 end
 
 local function refrescarContadores()
+    if botones.bloqueo then
+        botones.bloqueo:setOn(OtmmoVentanas.bloqueada())
+        botones.bloqueo:setTooltip(OtmmoVentanas.bloqueada() and 'UI bloqueada: clic para editar' or 'UI editable: clic para bloquear')
+    end
+    if botones.pvp then botones.pvp:setOn(not g_game.isSafeFight()) end
     local m = modules.game_misiones
     contador(botones.misiones, m and m.getListas and m.getListas() or nil)
     local t = modules.game_talentos
@@ -202,17 +214,7 @@ local function marcar(id, on)
 end
 
 function toggleGrupo()
-    local g = modules.game_grupo and modules.game_grupo.grupoController
-    local ui = g and g.ui
-    local player = g_game.getLocalPlayer()
-    if not player or player:getShield() == ShieldNone then
-        aviso('No estás en un grupo: Ctrl + clic derecho sobre un jugador, «Invitar al grupo».')
-        return
-    end
-    if ui then
-        ui:setVisible(not ui:isVisible())
-        marcar('grupo', ui:isVisible())
-    end
+    modules.game_grupo.toggle()
 end
 
 -- El borde oro de un botón = su ventana está abierta (estado real, mirando la ventana).
@@ -334,7 +336,7 @@ local mochilaEspalda, asegurarMochila, programarPintado -- definidas más abajo
 
 local function pintarBolsas()
     refrescoProgramado = nil
-    if not bolsas or not bolsas:isVisible() then return end
+    if not bolsas or not bolsas:isVisible() or bolsas.otmmoPlegados then return end
     local panel = bolsas.casillas
     -- 23-oct: no se rehace la cuadrícula con una casilla arrastrándose (se destruiría a medio arrastre y el ícono podía
     -- quedarse pegado al ratón): se repinta al soltar.
@@ -371,8 +373,9 @@ local function pintarBolsas()
             end
         end
     end
-    local filas = math.max(1, math.ceil(total / 8))
-    panel:setHeight(filas * 36)
+    local columnas = math.max(3, math.floor(panel:getWidth() / 36))
+    panel:getLayout():setNumColumns(columnas)
+    local filas = math.max(1, math.ceil(total / columnas))
     bolsas.vacio:setVisible(#lista == 0)
     if #lista == 0 and mochilaEspalda() then
         bolsas.vacio:setText('Abriendo tu mochila...')
@@ -387,7 +390,9 @@ local function pintarBolsas()
     end
     bolsas.oro:setText(tostring(oro))
     bolsas.cuenta:setText(string.format('%d / %d', usadas, total))
-    bolsas:setHeight(36 + (#lista == 0 and 44 or filas * 36) + 8 + 18 + 12)
+    if not bolsas.otmmoResized and not bolsas.otmmoPlegados then
+        bolsas:setHeight(math.min(480, 36 + (#lista == 0 and 44 or filas * 36) + 8 + 18 + 12))
+    end
     acomodarDerecha() -- pegada encima del micromenú mientras el jugador no la arrastre
 end
 
@@ -401,7 +406,7 @@ end
 function mochilaEspalda()
     local p = g_game.getLocalPlayer()
     local espalda = p and p:getInventoryItem(InventorySlotBack)
-    return espalda and espalda:isContainer() and espalda or nil
+    return espalda
 end
 
 -- ¿Este contenedor abierto es la mochila de la espalda? (raíz, mismo objeto y, si se sabe, en la ranura del personaje)
@@ -577,7 +582,7 @@ local function soloTitulo(w)
     w:setDraggable(false)
     local agarre = nil
     w.onMousePress = function(self, pos, boton)
-        if boton == MouseLeftButton and pos.y < self:getY() + 28 then
+        if not OtmmoVentanas.bloqueada() and boton == MouseLeftButton and pos.y < self:getY() + 28 then
             local x, y = self:getX(), self:getY()
             self:breakAnchors()
             self:setPosition({ x = x, y = y })
@@ -594,6 +599,7 @@ local function soloTitulo(w)
             if self.movida then OtmmoVentanas.guardar(self) end
             return false
         end
+        if OtmmoVentanas.bloqueada() then agarre = nil end
         if agarre then
             self:setPosition({ x = pos.x - agarre.x, y = pos.y - agarre.y })
             self:bindRectToParent()
@@ -635,6 +641,7 @@ local function montar()
         end
     end
     ocultarFlechas(raiz)
+    modules.game_actionbar.instalarFlotantes()
     -- el candado de Tibia pegado a la barra sobra: «Bloquear la barra» está en el menú «Más»
     local candado = raiz:recursiveGetChildById('lockPanel')
     if candado then
@@ -644,7 +651,7 @@ local function montar()
     -- Seguimiento de misiones: arriba a la derecha, a la izquierda del marco del minimapa (antes iba pegado al panel
     -- derecho de Tibia, que ahora queda debajo del marco)
     local seg = raiz:recursiveGetChildById('seguimientoMisiones')
-    if seg and marcoMapa then
+    if seg and marcoMapa and not seg.movida then
         seg:breakAnchors()
         seg:addAnchor(AnchorTop, 'marcoMinimapa', AnchorTop)
         seg:addAnchor(AnchorRight, 'marcoMinimapa', AnchorLeft)
@@ -702,7 +709,11 @@ function hudController:onGameStart()
         soloTitulo(personaje)
         soloTitulo(bolsas)
         OtmmoVentanas.recordar(personaje, 'personaje')
-        OtmmoVentanas.recordar(bolsas, 'bolsas')
+        OtmmoVentanas.recordar(bolsas, 'bolsas', { tamano = true })
+        OtmmoVentanas.redimensionar(bolsas, 180, 150, programarPintado)
+        bolsas.onUnfold = programarPintado
+        personaje.otmmoClose:hide()
+        bolsas.otmmoClose:hide()
         micromenu = g_ui.createWidget('Micromenu', raiz)
         -- grupo aparte abajo a la derecha, pegado al borde (23-oct) y a la altura de la barra principal
         micromenu:addAnchor(AnchorRight, 'parent', AnchorRight)
@@ -716,6 +727,14 @@ function hudController:onGameStart()
         marcoMapa:addAnchor(AnchorTop, 'parent', AnchorTop)
         marcoMapa:addAnchor(AnchorRight, 'parent', AnchorRight)
         marcoMapa:setMarginTop(8)
+        local agarre = g_ui.createWidget('UIButton', marcoMapa)
+        agarre:setId('moverMapa')
+        agarre:setText('Mapa')
+        agarre:setSize({ width = 70, height = 18 })
+        agarre:addAnchor(AnchorTop, 'parent', AnchorTop)
+        agarre:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+        agarre:setTooltip('Arrastra para mover el minimapa')
+        OtmmoVentanas.moverCon(marcoMapa, agarre, 'minimapa')
         marcoMapa:setMarginRight(0) -- pegado al borde derecho, como el resto de la columna (23-oct)
         for _, b in ipairs(BOTONES_MAPA_IZQ) do
             crearBoton('BotonMapa', marcoMapa.columnaIzq, b)
@@ -741,6 +760,12 @@ function hudController:onGameStart()
     scheduleEvent(montar, 1500) -- algunos módulos rehacen su panel al arrancar
     hudController:registerEvents(LocalPlayer, {
         onLevelChange = refrescarPersonaje, onHealthChange = refrescarPersonaje, onManaChange = refrescarPersonaje,
+        onInventoryChange = function(_, slot)
+            if slot == InventorySlotBack and bolsas and bolsas:isVisible() then
+                asegurarMochila()
+                programarPintado()
+            end
+        end,
     })
 end
 

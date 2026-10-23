@@ -101,6 +101,7 @@ function controllerNpcTrader:onGameEnd()
 end
 
 function controllerNpcTrader:onCloseNpcTrade()
+    modules.game_misiones.cerrarNpcMisiones()
     if self:isLegacyMode() then
         self:legacy_hide()
     else

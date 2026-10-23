@@ -429,6 +429,7 @@ function ActionBarController:onGameStart()
 end
 
 function ActionBarController:onGameEnd()
+    ApiJson.saveData()
     isLoaded = false
     cleanupMultiActionState()
     spellGroupCooldownCache = {}

@@ -6,22 +6,22 @@ Cursors
     image: default_window
     hot-spot: 0 0
   walk:
-    image: walkcursor
+    image: default_tibia
     hot-spot: 0 0
   talk:
-    image: talkcursor
+    image: default_tibia
     hot-spot: 0 0
   attack:
-    image: attackcursor
+    image: default_tibia
     hot-spot: 0 0	  
   quicklootcursor:
-    image: quicklootcursor
+    image: default_tibia
     hot-spot: 0 0  
   containercursor:
-    image: containercursor
+    image: default_tibia
     hot-spot: 0 0
   lookcursor:
-    image: lookcursor
+    image: default_tibia
     hot-spot: 0 0	
   target:
     image: targetcursor

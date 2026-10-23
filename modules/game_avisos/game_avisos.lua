@@ -21,6 +21,12 @@ local TIPOS = {
     MUEVETE = { '¡SAL DEL ÁREA!', OtmmoTheme.color.hp, '»' },
     SEPARENSE = { '¡ALÉJATE DE TUS COMPAÑEROS!', OtmmoTheme.color.mana, '«' },
     AGRUPENSE = { '¡AGRÚPENSE!', OtmmoTheme.color.ok, '+' },
+    -- Marismas de Cenagal (server/scripts/abadia/abadia.lua, monstruos/cenagal.lua): el servidor los usa cuando
+    -- Avisos.TIPOS los conoce; hasta entonces manda MUEVETE / AGRUPENSE / SEPARENSE
+    LUZ = { '¡LUZ!', OtmmoTheme.color.warn, '*' },
+    A_LA_LUZ = { '¡A LA LUZ!', OtmmoTheme.color.warn, '*' },
+    ECO = { 'ECO', '#9a9a9a', '~' },
+    LIBERALO = { '¡LIBÉRALO!', OtmmoTheme.color.hp, '!' },
 }
 -- Dibujo de cada habilidad (arte/iconos-jefe/build.py): posición en la tira jefe-32 / jefe-64.
 local ICONOS = { grito = 0, mazazo = 1, maldicion = 2, golpe = 3, llamado = 4, marca = 5, estallido = 6 }
@@ -28,7 +34,8 @@ local ICONOS = { grito = 0, mazazo = 1, maldicion = 2, golpe = 3, llamado = 4, m
 -- Color del suelo por tipo de zona (PELIGRO y SEGURO son solo de suelo).
 -- Tokens (hp, ok, warn, mana) sin «#»; INTERRUMPE conserva su violeta (no hay token).
 local SUELO = { PELIGRO = 'C94242', SEGURO = '52A674', DEFIENDETE = 'D99A45', INTERRUMPE = 'a855e0',
-                MUEVETE = 'C94242', SEPARENSE = '347CCD', AGRUPENSE = '52A674' }
+                MUEVETE = 'C94242', SEPARENSE = '347CCD', AGRUPENSE = '52A674',
+                LUZ = 'E8C35A', A_LA_LUZ = 'E8C35A', ECO = '8C8C8C' }
 
 avisosController = Controller:new()
 

@@ -1,4 +1,5 @@
 function controllerNpcTrader:onOpenNpcTrade(items, currencyId, currencyName)
+    modules.game_misiones.ocultarNpcMisiones()
     local ui = controllerNpcTrader.ui
     if not ui or not ui:isVisible() then
         controllerNpcTrader:initNpcWindow()

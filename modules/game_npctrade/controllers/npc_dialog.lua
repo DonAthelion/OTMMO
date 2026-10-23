@@ -95,6 +95,7 @@ function controllerNpcTrader:onConsoleTextClicked(widget, text)
         return
     end
 
+    modules.game_misiones.ocultarNpcMisiones()
     local npcTab = modules.game_console.consoleTabBar:getTab("NPCs")
     if npcTab then
         modules.game_console.sendMessage(text, npcTab)
@@ -156,6 +157,133 @@ function controllerNpcTrader:enfocarEntrada()
     end, 50)
 end
 
+-- VALDREN (23-oct, 2): cabecera en el Design System (templates/npc_dialogo.otui). Respuestas rápidas en botones de
+-- texto (fuera los íconos de Tibia de palomita, X y mano) y pestañas Conversación | Misiones con GameTab. El panel de
+-- misiones lo pinta game_misiones dentro de la misma caja que la consola; la entrada de texto queda siempre a la vista.
+local ETIQUETA_RESPUESTA = {
+    [KeywordButtonIcon.KEYWORDBUTTONICON_YES] = 'S\237',
+    [KeywordButtonIcon.KEYWORDBUTTONICON_NO] = 'No',
+    [KeywordButtonIcon.KEYWORDBUTTONICON_BYE] = 'Adi\243s',
+    [KeywordButtonIcon.KEYWORDBUTTONICON_GENERALTRADE] = 'Comerciar',
+    [KeywordButtonIcon.KEYWORDBUTTONICON_POTIONTRADE] = 'Pociones',
+    [KeywordButtonIcon.KEYWORDBUTTONICON_EQUIPMENTTRADE] = 'Equipo',
+    [KeywordButtonIcon.KEYWORDBUTTONICON_SAIL] = 'Viajar',
+    [KeywordButtonIcon.KEYWORDBUTTONICON_DEPOSITALL] = 'Depositar todo',
+    [KeywordButtonIcon.KEYWORDBUTTONICON_WITHDRAW] = 'Retirar',
+    [KeywordButtonIcon.KEYWORDBUTTONICON_BALANCE] = 'Saldo',
+}
+-- Íconos 32x32 (scripts/generar-iconos-npc.py) y tooltip de las cuatro respuestas de siempre.
+local ICONO_RESPUESTA = {
+    [KeywordButtonIcon.KEYWORDBUTTONICON_YES] = { '/images/game/npc/si', 'S\237' },
+    [KeywordButtonIcon.KEYWORDBUTTONICON_NO] = { '/images/game/npc/no', 'No' },
+    [KeywordButtonIcon.KEYWORDBUTTONICON_GENERALTRADE] = { '/images/game/npc/comerciar', 'Comerciar' },
+    [KeywordButtonIcon.KEYWORDBUTTONICON_BYE] = { '/images/game/npc/adios', 'Adi\243s' },
+}
+local RESPUESTAS_ANCHO, RESPUESTAS_ALTO, RESPUESTA_ALTO, HUECO = 287, 64, 32, 8
+local estilosCargados = false
+
+local function vivo(w)
+    return w and not w:isDestroyed()
+end
+
+-- Botones de texto en filas (con salto si no caben), centrados en vertical con el retrato. «Adiós» siempre al final.
+-- El botón manda la palabra del servidor (yes, no, bye, trade...): solo cambia lo que se lee.
+function controllerNpcTrader:montarRespuestas()
+    local panel = self.respuestas
+    if not vivo(panel) then
+        return
+    end
+    panel:destroyChildren()
+    local lista, adios = {}, nil
+    for _, b in ipairs(self.buttons or {}) do
+        if b.id == KeywordButtonIcon.KEYWORDBUTTONICON_BYE then adios = b else lista[#lista + 1] = b end
+    end
+    if adios then lista[#lista + 1] = adios end
+    local filas, x, y = 1, 0, 0
+    local botones = {}
+    for _, b in ipairs(lista) do
+        local icono = ICONO_RESPUESTA[b.id]
+        local w, ancho
+        if icono then
+            w = g_ui.createWidget('NpcRespuestaIcono', panel)
+            w:setIcon(icono[1])
+            w.tooltip = icono[2] -- lo muestra g_tooltip (corelib/ui/tooltip.lua) al pasar el ratón
+            ancho = 32
+        else
+            w = g_ui.createWidget('NpcRespuesta', panel)
+            local texto = ETIQUETA_RESPUESTA[b.id] or (b.text:sub(1, 1):upper() .. b.text:sub(2))
+            w:setText(texto)
+            ancho = math.max(56, w:getTextSize().width + 24)
+            w:setWidth(ancho)
+        end
+        if x > 0 and x + ancho > RESPUESTAS_ANCHO then
+            x, y, filas = 0, y + RESPUESTA_ALTO + HUECO, filas + 1
+        end
+        botones[#botones + 1] = { w = w, x = x, y = y }
+        x = x + ancho + HUECO
+        local palabra = b.text
+        w.onClick = function() self:onConsoleTextClicked(nil, palabra) end
+    end
+    local alto = filas * RESPUESTA_ALTO + (filas - 1) * HUECO
+    local arriba = math.max(0, math.floor((RESPUESTAS_ALTO - alto) / 2))
+    for _, e in ipairs(botones) do
+        e.w:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+        e.w:addAnchor(AnchorTop, 'parent', AnchorTop)
+        e.w:setMarginLeft(e.x)
+        e.w:setMarginTop(arriba + e.y)
+    end
+end
+
+function controllerNpcTrader:montarCabecera()
+    if not self.ui then
+        return
+    end
+    if not estilosCargados then
+        g_ui.importStyle('/modules/game_npctrade/templates/npc_dialogo')
+        estilosCargados = true
+    end
+    if not vivo(self.respuestas) or self.respuestas:getParent() ~= self.ui then
+        self.respuestas = g_ui.createWidget('NpcRespuestas', self.ui)
+    end
+    if not vivo(self.pestanas) or self.pestanas:getParent() ~= self.ui then
+        self.pestanas = g_ui.createWidget('NpcPestanas', self.ui)
+        self.pestanas.conversacion.onClick = function() self:elegirPestana('conversacion') end
+        self.pestanas.misiones.onClick = function() self:elegirPestana('misiones') end
+        self:marcarPestana('conversacion')
+        self:contarMisiones(0)
+    end
+    self:montarRespuestas()
+end
+
+-- Clic en una pestaña. Misiones pide al servidor la lista de ESTE NPC (N|id, validado allí por cercanía).
+function controllerNpcTrader:elegirPestana(cual)
+    if cual == 'misiones' then
+        modules.game_misiones.solicitarNpcMisiones()
+    else
+        modules.game_misiones.ocultarNpcMisiones()
+    end
+    self:enfocarEntrada()
+end
+
+-- Solo dibuja el estado; lo llama game_misiones al mostrar u ocultar su panel.
+function controllerNpcTrader:marcarPestana(cual)
+    local p = self.pestanas
+    if not vivo(p) then
+        return
+    end
+    p.conversacion:setChecked(cual ~= 'misiones')
+    p.misiones:setChecked(cual == 'misiones')
+end
+
+function controllerNpcTrader:contarMisiones(n)
+    local p = self.pestanas
+    if not vivo(p) then
+        return
+    end
+    p.contador:setText(tostring(n))
+    p.contador:setVisible(n > 0)
+end
+
 function controllerNpcTrader:initNpcWindow(creature, buttons)
     if self:isLegacyMode() then
         return
@@ -164,6 +292,7 @@ function controllerNpcTrader:initNpcWindow(creature, buttons)
     self.widthConsole = self.DEFAULT_CONSOLE_WIDTH
     self.isTradeOpen = false
     if creature then
+        self.creatureId = creature:getId()
         self.creatureName = creature:getName() or "Unknown"
         self.outfit = creature:getOutfit()
     else
@@ -176,9 +305,10 @@ function controllerNpcTrader:initNpcWindow(creature, buttons)
         self:loadHtml('templates/game_npctrader.html')
     end
     self:setupWindowDragBehavior()
+    self:montarCabecera()
     -- VALDREN: recuerda dónde la dejó el jugador (corelib/ui/ventanas.lua; se guarda al soltar la cabecera)
     if OtmmoVentanas and self.ui then
-        OtmmoVentanas.recordar(self.ui, 'npc')
+        OtmmoVentanas.recordar(self.ui, 'npc', { controles = false })
         -- el motor HTML centra la ventana (placement="center") después de crearla: se recoloca un instante después
         local ui = self.ui
         scheduleEvent(function()
@@ -195,6 +325,7 @@ function controllerNpcTrader:initNpcWindow(creature, buttons)
             creatureOutfit:setOutfit(self.outfit)
         end
     end
+    modules.game_misiones.onNpcDialog(self)
     self:cloneConsoleMessages()
     self:enfocarEntrada()
 end

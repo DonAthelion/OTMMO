@@ -245,11 +245,16 @@ end
 function vitalsController:onGameStart()
     local ui = self.ui
     ui:breakAnchors()
-    -- mismo ancho que la barra de acción, pegado encima (A.6b)
-    ui:addAnchor(AnchorBottom, 'gameBottomActionPanel', AnchorTop)
-    ui:addAnchor(AnchorLeft, 'gameBottomActionPanel', AnchorLeft)
-    ui:addAnchor(AnchorRight, 'gameBottomActionPanel', AnchorRight)
-    ui:setMarginBottom(8)
+    -- Las habilidades flotantes ya no viven en gameBottomActionPanel.
+    -- Mantener vitales independientes evita que el panel vacio los oculte.
+    ui:setWidth(470)
+    ui:addAnchor(AnchorBottom, 'parent', AnchorBottom)
+    ui:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+    ui:setMarginBottom(174)
+    ui.nivel:setPhantom(false)
+    ui.nivel:setTooltip('Arrastra para mover vida y mana')
+    OtmmoVentanas.moverCon(ui, ui.nivel, 'vitales')
+    ui:show()
     ui:raise()
     pintarBarras(ui)
 

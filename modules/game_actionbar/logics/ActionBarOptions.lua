@@ -151,7 +151,9 @@ end
 
 function updateVisibleWidgets()
     for _, actionBar in pairs(actionBars) do
-        if actionBar:isVisible() then
+        if actionBar.otmmoHost then
+            colocarFlotante(actionBar)
+        elseif actionBar:isVisible() then
             local tabBar = actionBar.tabBar
             local children = tabBar:getChildren()
             local dimension = actionBar.isVertical and tabBar:getHeight() or tabBar:getWidth()

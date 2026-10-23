@@ -1,0 +1,4 @@
+PlanoMarca < UIWidget
+  size: 13 13
+  focusable: false
+  phantom: false

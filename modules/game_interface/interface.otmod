@@ -30,6 +30,7 @@ Module
     - game_misiones
     - game_logros
     - game_mapa
+    - game_plano
     - game_libro
     - game_mercado
     - game_avisos

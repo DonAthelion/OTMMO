@@ -41,6 +41,11 @@ function getMapa()
 end
 
 local function zonaDe(pos)
+    -- dentro de una dungeon, el nombre de la copia (game_plano: plano sin niebla)
+    local plano = modules.game_plano and modules.game_plano.zonaDe and modules.game_plano.zonaDe(pos)
+    if plano then
+        return plano
+    end
     for _, z in ipairs(ZONAS) do
         if pos.x >= z[2] and pos.x <= z[4] and pos.y >= z[3] and pos.y <= z[5] and (not z[6] or z[6] == pos.z) then
             return z[1]
@@ -232,7 +237,10 @@ function centrar()
         return
     end
     local pos = yo:getPosition()
-    mapa:setCameraPosition(pos)
+    -- dentro de una dungeon, la copia entera encuadrada (game_plano); fuera, centrado en ti
+    if not (modules.game_plano and modules.game_plano.encuadrar and modules.game_plano.encuadrar(mapa)) then
+        mapa:setCameraPosition(pos)
+    end
     mapa:setCrossPosition({ x = pos.x, y = pos.y, z = pos.z })
     ventana.zona:setText(zonaDe(pos))
 end

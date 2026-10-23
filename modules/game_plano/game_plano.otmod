@@ -1,0 +1,9 @@
+Module
+  name: game_plano
+  description: OT-MMO - plano de la dungeon sin niebla en el minimapa y el mapa (M)
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_plano ]
+  @onLoad: planoController:init()
+  @onUnload: planoController:terminate()

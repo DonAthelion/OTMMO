@@ -269,3 +269,34 @@ RulesWindow < NewHeadlessWindow
       font: Verdana Bold-11px
       color: #c0c0c0
       text-auto-resize: true
+OtmmoWindowClose < UIButton
+  id: otmmoClose
+  size: 22 22
+  anchors.top: parent.top
+  anchors.right: parent.right
+  margin-top: -31
+  margin-right: -10
+  text: x
+  color: $otmmo-text-2
+  background-color: $otmmo-surface
+  !tooltip: tr('Cerrar')
+  @onClick: OtmmoVentanas.cerrar(self:getParent())
+  $hover:
+    color: $otmmo-text
+    background-color: $otmmo-border
+
+
+OtmmoWindowCollapse < UIButton
+  id: otmmoCollapse
+  size: 22 22
+  anchors.top: otmmoClose.top
+  anchors.right: otmmoClose.left
+  margin-right: 3
+  text: -
+  color: $otmmo-text-2
+  background-color: $otmmo-surface
+  !tooltip: tr('Plegar / desplegar')
+  @onClick: OtmmoVentanas.plegar(self:getParent())
+  $hover:
+    color: $otmmo-text
+    background-color: $otmmo-border

@@ -1,5 +1,16 @@
 UIGameMap = extends(UIMap, 'UIGameMap')
 
+-- A usable ground (for example sand 8770) must not hide a ladder placed on it.
+function UIGameMap.getUseThingForTile(tile)
+    local thing = tile:getTopUseThing()
+    if thing and thing:isGround() then
+        for _, item in ipairs(tile:getItems()) do
+            if item:getId() == 1948 then return item end
+        end
+    end
+    return thing
+end
+
 function UIGameMap.create()
     local gameMap = UIGameMap.internalCreate()
     gameMap:setKeepAspectRatio(true)
@@ -99,6 +110,8 @@ function UIGameMap:onMousePress()
 end
 
 function UIGameMap:onMouseMove()
+    g_tooltip.hide()
+    g_tooltip.hideSpecial()
     return false
 end
 
@@ -131,7 +144,7 @@ function UIGameMap:onMouseRelease(mousePosition, mouseButton)
     local tile = self:getTile(mousePosition)
     if tile then
         lookThing = tile:getTopLookThing()
-        useThing = tile:getTopUseThing()
+        useThing = UIGameMap.getUseThingForTile(tile)
         creatureThing = tile:getTopCreature()
     end
 
