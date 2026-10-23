@@ -35,6 +35,7 @@ const { parseBordersXml, parseGroundBrushesXml } = await import('../yatme/src/li
 const { parseWallBrushesXml } = await import('../yatme/src/lib/brushes/WallLoader.ts')
 const { parseCarpetBrushesXml } = await import('../yatme/src/lib/brushes/CarpetLoader.ts')
 const { parseDoodadBrushesXml } = await import('../yatme/src/lib/brushes/DoodadLoader.ts')
+const { revisarOrientacion, enderezarExtremos } = await import('../yatme/src/lib/orientacion.ts')
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url))
 const RAIZ = path.resolve(AQUI, '../../..')
@@ -276,6 +277,8 @@ for (let y = 0; y < LADO; y++) for (let x = 0; x < LADO; x++) {
 // Puente de cuerda (2253, tramo horizontal) sobre el río
 for (let y = 20; y <= 22; y++) for (let x = 11; x <= 14; x++) { mut.setTileItems(x, y, 7, [{ id: 2253 }]); brocha.set(k3(x, y, 7), 'puente'); pisable.add(k3(x, y, 7)) }
 mut.borderizeSelection(tocadas)
+// el borde del agua no va encima del puente (tapaba las cuerdas: se veía de casilla y media)
+for (let y = 20; y <= 22; y++) for (let x = 11; x <= 14; x++) mut.setTileItems(x, y, 7, [{ id: 2253 }])
 for (const [z, b, cas] of MUROS) for (const [x, y] of cas) { mut.paintWall(x, y, z, wb(b)); pisable.delete(k3(x, y, z)) }
 
 // La arena forceuse oculta la escala dinámica al usar la casilla (OTClient recorre suelo primero).
@@ -293,9 +296,22 @@ sueloUnico(...P.bajadaAdarve, 413)
 for (const [id, dir] of [[432, 'down'], [385, 'down'], [485, 'down'], [413, 'down'], [1954, 'south'], [1958, 'north']] as [number, string][])
   if (cambioPiso.get(id) !== dir) throw new Error(`floorchange de ${id}: ${cambioPiso.get(id)} (se esperaba ${dir})`)
 
-// Puertas fijas de la plantilla (cerradas; Lua les pone actionid y las abre): torre→patio y almacén
-poner(...P.puertaTorre, 6254); pisable.delete(k3(...P.puertaTorre))
-poner(...P.puertaAlmacen, 6256); pisable.delete(k3(...P.puertaAlmacen))
+// Puertas fijas de la plantilla (cerradas; Lua les pone actionid y las abre): torre→patio y almacén. La puerta va en
+// el sentido del muro que la sostiene: 6254 en un muro vertical (se pasa E↔O), 6256 en uno horizontal (N↔S). Lua
+// cuenta con esas dos (fortaleza.lua: conAid 6254, PUERTA_TORRE_ABIERTA 6255, PUERTA_ALMACEN_ABIERTA 6257).
+const esMuroEn = (x: number, y: number, z: number) => MUROS.some(([mz, , c]) => mz === z && c.some(p => p[0] === x && p[1] === y))
+const muroVertical = (x: number, y: number, z: number) => {
+  const v = esMuroEn(x, y - 1, z) && esMuroEn(x, y + 1, z), h = esMuroEn(x - 1, y, z) && esMuroEn(x + 1, y, z)
+  if (v === h) throw new Error(`(${x},${y},${z}): el hueco no está entre dos muros en línea`)
+  return v
+}
+for (const [p, quiere] of [[P.puertaTorre, 6254], [P.puertaAlmacen, 6256]] as [Pt, number][]) {
+  const id = muroVertical(...p) ? 6254 : 6256
+  if (id !== quiere) throw new Error(`puerta ${p}: el muro pide ${id} y fortaleza.lua usa ${quiere}`)
+  poner(...p, id); pisable.delete(k3(...p))
+}
+// Extremos de muro que dan a una puerta o a un hueco: pieza recta, como Tibia (YATME deja ahí un «pole»)
+enderezarExtremos(map, reg, flags)
 const PUERTAS = new Set([6254, 6256])
 
 // 3. Decoración
@@ -341,6 +357,14 @@ const antorcha = (x: number, y: number, z: number, encendida: boolean, grupo?: s
   const id = horizontal ? (encendida ? ANTORCHA_S_ON : ANTORCHA_S) : (encendida ? ANTORCHA_E_ON : ANTORCHA_E)
   poner(x, y, z, id); suma('luces'); if (grupo) LUCES[grupo].push([x, y, z])
 }
+// Objetos de muro con dos variantes [muro horizontal (sala al S), muro vertical (sala al E)]
+const CADENA: [number, number] = [5483, 5482], ARMERO_V = 6112, TRONO_O = 2356
+const colgar = (x: number, y: number, z: number, [h, v]: [number, number]) => {
+  if (!esMuro(x, y, z)) throw new Error(`colgar: (${x},${y},${z}) no es un muro`)
+  const id = pisable.has(k3(x, y + 1, z)) ? h : pisable.has(k3(x + 1, y, z)) ? v : 0
+  if (!id) throw new Error(`colgar: (${x},${y},${z}) no da a una sala por el S ni por el E`)
+  poner(x, y, z, id); suma('deco')
+}
 
 // z7 · Sección 1: la senda, el recodo del carro y la explanada (bosque y roca, luces encendidas: es su campamento)
 // Hogueras: la de la entrada arde desde el principio
@@ -372,26 +396,28 @@ for (const p of [[27, 15, 7], [39, 15, 7], [27, 25, 7], [39, 25, 7]] as Pt[]) lu
 doodad(30, 15, 7, 'map board', 'set-piece'); deco(32, 15, 7, 2471); doodad(36, 15, 7, 'weapon rack', 'set-piece')
 deco(28, 24, 7, 2523)
 // Torre, planta baja (cuerpo de guardia, sección 3): madera, armeros, camastros; antorchas apagadas
-doodad(53, 24, 7, 'armor rack', 'set-piece'); HITOS.push(['llegada a la torre', [53, 24, 7], 'armero'])
-doodad(50, 13, 7, 'weapon rack'); doodad(52, 13, 7, 'straw mat 2sqm'); doodad(44, 26, 7, 'straw mat 2sqm'); deco(41, 26, 7, 2523)
-for (const [x, y] of [[44, 11], [50, 11], [40, 15], [40, 25]] as [number, number][]) antorcha(x, y, 7, false, 's3')
+deco(53, 24, 7, ARMERO_V, 'set-piece');   // contra el muro E: la variante vertical
+ HITOS.push(['llegada a la torre', [53, 24, 7], 'armero'])
+deco(50, 12, 7, 6109); doodad(52, 13, 7, 'straw mat 2sqm'); doodad(44, 26, 7, 'straw mat 2sqm'); deco(41, 26, 7, 2523)   // armero pegado al muro N (6109), no suelto
+for (const [x, y] of [[44, 11], [48, 11], [40, 15], [40, 25]] as [number, number][]) antorcha(x, y, 7, false, 's3')
 
 // z8 · Sección 2: el sótano (losa, barro y paja, jaulas) — antorchas apagadas hasta matar a Garra
 for (const [cx, cy, d] of CELDAS) {
-  poner(cx, cy + d, 8, 2184); pisable.delete(k3(cx, cy + d, 8))                    // barrotes hacia la galería
+  poner(cx, cy + d, 8, muroVertical(cx, cy + d, 8) ? 2184 : 2185); pisable.delete(k3(cx, cy + d, 8))   // barrotes en el sentido del muro (2185 horizontal)
   if (Math.random() < 0.5) doodad(cx, cy, 8, 'bones'); else poner(cx, cy, 8, elegir([5484, 5486, 5488]))
 }
 // paja y barro sueltos en la galería (D34)
 for (let y = 34; y <= 37; y++) for (let x = 7; x <= 34; x++) if (libre(x, y, 8) && !reservado.has(k3(x, y, 8)) && Math.random() < 0.18) { poner(x, y, 8, elegir([5484, 5485, 5486, 5487, 5488, 5489, 5490])); suma('paja') }
 HITOS.push(['bajada al sótano', [28, 32, 8], 'jaula con huesos'])
 for (const [x, y] of [[34, 34], [7, 37]] as [number, number][]) luz([x, y, 8], BRASERO_OFF, 's2')
-antorcha(31, 30, 8, false, 's2'); antorcha(14, 33, 8, false, 's2'); antorcha(23, 33, 8, false, 's2'); antorcha(6, 26, 8, false, 's2')
+// (14,33) y (23,33) eran esquinas de las jaulas (pieza vertical): una antorcha de muro horizontal no se sostiene ahí
+antorcha(31, 30, 8, false, 's2'); antorcha(6, 35, 8, false, 's2'); antorcha(30, 33, 8, false, 's2'); antorcha(6, 26, 8, false, 's2')
 antorcha(6, 30, 8, false, 's2')
 // Borde del foso: braseros y el agujero (brilla, D20: lo hace Lua con un efecto)
 luz([5, 18, 8], BRASERO_OFF, 's2'); luz([13, 18, 8], BRASERO_OFF, 's2')
 // Almacén del Contable (opcional, D29c): cajas y barriles, el prisionero encadenado con la nota (Lua), el cofre
 for (const [x, y] of [[13, 45], [14, 45], [13, 44], [23, 39], [22, 39], [23, 40]] as [number, number][]) deco(x, y, 8, elegir([2471, 2473, 2523]))
-doodad(14, 40, 8, 'cage with a victim', 'set-piece'); doodad(15, 39, 8, 'wall chain')
+doodad(14, 40, 8, 'cage with a victim', 'set-piece'); colgar(15, 38, 8, CADENA)   // la cadena va en el muro, no en el suelo
 doodad(20, 45, 8, 'stack of scrolls', 'set-piece'); luz([13, 42, 8], BRASERO_OFF)
 // Túnel y Bodega (respiro, D3c): barriles, leña, la hoguera 3; antorchas apagadas hasta matar al Domador
 for (const [x, y] of [[31, 6], [32, 6], [31, 7], [39, 6], [39, 7], [38, 9]] as [number, number][]) deco(x, y, 8, elegir([2523, 2519, 2523]))
@@ -414,10 +440,11 @@ HITOS.push(['llegada al adarve', [40, 11, 6], 'estandarte del adarve'])
 doodad(40, 11, 6, 'barbarian banner', 'set-piece'); doodad(36, 21, 6, 'barbarian banner', 'set-piece'); doodad(30, 21, 6, 'barbarian banner', 'set-piece')
 for (const p of [[26, 9, 6], [43, 9, 6]] as Pt[]) luz(p, BRASERO_OFF, 's3')
 // Salón: trono al este, 2 columnas, 4 braseros en las esquinas (se encienden al abrirse la puerta), alfombra
-deco(P.trono[0], P.trono[1], 6, 7277, 'set-piece'); HITOS.push(['puerta del salón', [40, 15, 6], 'braseros de las esquinas del salón'])
+deco(P.trono[0], P.trono[1], 6, TRONO_O, 'set-piece');   // mira al O (a la puerta); el de piedra 7277 es media pieza y mira al S
+ HITOS.push(['puerta del salón', [40, 15, 6], 'braseros de las esquinas del salón'])
 deco(44, 17, 6, 2263); deco(44, 23, 6, 2263)
 for (const p of [[40, 15, 6], [54, 15, 6], [40, 25, 6], [54, 25, 6]] as Pt[]) luz(p, 2115)
-for (const [x, y] of [[42, 14], [52, 14], [39, 16], [39, 24]] as [number, number][]) antorcha(x, y, 6, false, 'salon')
+for (const [x, y] of [[43, 14], [51, 14], [39, 16], [39, 24]] as [number, number][]) antorcha(x, y, 6, false, 'salon')   // no encima del estandarte (42,15)
 for (let y = 19; y <= 21; y++) for (let x = 40; x <= 52; x++) mut.paintCarpet(x, y, 6, cbr('red carpet'))
 doodad(53, 16, 6, 'stack of scrolls'); deco(P.cofreVarg[0], P.cofreVarg[1], 6, 2472, 'set-piece')
 doodad(42, 15, 6, 'barbarian banner'); doodad(51, 25, 6, 'barbarian banner')
@@ -492,6 +519,9 @@ for (const t of map.tiles.values()) {
   if (t.x >= LADO || t.y >= LADO) fallos.push(`(${t.x},${t.y}) fuera de 56 × 56`)
 }
 if (flags(T(...P.escalaFoso)!.items[0].id).forceuse) fallos.push('suelo usable oculta la escala del foso')
+// Piezas con orientación (muros, puertas, rejas, colgados, tronos, armeros) y barreras de Lua que cierran su hueco
+const malOrientadas = revisarOrientacion(map, reg, { flags, barreras: BARRERAS })
+for (const e of malOrientadas) fallos.push(`orientación: ${e}`)
 // Enlaces entre pisos como los resuelve Canary (Tile::queryDestination): bajar por un objeto «down» lleva a (x,y,z+1)
 // desplazado según la subida de abajo; subir por «north» lleva a (x,y-1,z-1), por «south» a (x,y+1,z-1). La escala
 // (1948) la resuelve ladder_up.lua (al sur o la primera libre). La escala del foso es de Lua (actionid).
