@@ -1,0 +1,90 @@
+-- Cartel de zona (estilo WoW) y nombre de la zona junto al minimapa. Cliente: client/otclient/modules/game_zonas.
+-- Opcode extendido 124, mismo patrón que mapa.lua (113): el cliente pide con «P» al empezar la partida y recibe
+-- «Z|[[x1,y1,x2,y2,z1,z2,prioridad,"nombre","subtítulo",cartel], …]» en cp1252. El cliente calcula en qué zona está
+-- al moverse y pinta el cartel solo al cambiar. Gana la de MAYOR prioridad; con la misma prioridad, la de menor área.
+-- Rectángulos sacados de los ids de zona del mapa publicado (server/world/otmmo.otbm; ver otmmo-zones.xml).
+-- cartel = 0: solo el nombre junto al minimapa (las mazmorras ya sacan su título con cine.lua al entrar).
+-- Zonas de las copias de mazmorra: región x 4096-6143, y = 4096 + fila * 64 (ver instancias.lua).
+-- ponytail: lista a mano; si crece, generarla desde construccion.json como cenagal/plano.lua.
+
+local OPCODE = 124
+
+-- { x1, y1, x2, y2, z1, z2, prioridad, nombre, subtítulo, cartel }
+local ZONAS = {
+	-- Vigilia
+	{ 1452, 1292, 1616, 1481, 4, 7, 1, "Vigilia", "Ciudad del Último Faro", 1 },
+	{ 1546, 1336, 1608, 1406, 4, 6, 2, "Ciudad Alta", "Vigilia", 1 },
+	{ 1503, 1388, 1521, 1404, 7, 7, 3, "Templo del Último Faro", "Vigilia", 1 },
+	{ 1501, 1405, 1525, 1419, 7, 7, 3, "Plaza del Faro", "Vigilia", 1 },
+	{ 1527, 1403, 1539, 1422, 7, 8, 3, "Banco de Oren", "Vigilia", 1 },
+	{ 1561, 1412, 1571, 1423, 6, 7, 3, "Taberna del Faro", "Vigilia", 1 },
+	{ 1466, 1344, 1484, 1362, 7, 7, 3, "Talleres", "Vigilia · estaciones de crafteo", 1 },
+	{ 1603, 1464, 1609, 1470, 4, 7, 3, "El Último Faro", "Vigilia", 1 },
+	{ 1467, 1370, 1523, 1446, 8, 8, 2, "Cloaca de Vigilia", "Niveles 1 a 5", 1 },
+	-- Campos y Aldea del Molino
+	{ 1312, 1306, 1451, 1486, 7, 7, 1, "Campos de Vigilia", "Alrededores de la ciudad", 1 },
+	{ 1355, 1370, 1445, 1420, 7, 7, 2, "Aldea del Molino", "Pueblo del Camino del Molino", 1 },
+	-- Bosque del Tuerto
+	{ 1142, 1327, 1311, 1474, 7, 7, 1, "Bosque del Tuerto", "Niveles 1 a 10", 1 },
+	{ 1263, 1340, 1311, 1470, 7, 7, 2, "Linde del Bosque", "Bosque del Tuerto", 1 },
+	{ 1212, 1427, 1232, 1447, 7, 7, 2, "Campamento furtivo", "Bosque del Tuerto · niveles 4 a 7", 1 },
+	{ 1142, 1375, 1183, 1425, 7, 7, 2, "Fortaleza de los Bandidos", "Bosque del Tuerto", 1 },
+	{ 1215, 1313, 1280, 1362, 8, 9, 2, "Cueva de los Contrabandistas", "Niveles 7 a 10", 1 },
+	-- Tierras Altas
+	{ 1350, 1064, 1663, 1262, 6, 7, 1, "Tierras Altas", "Niveles 10 a 20", 1 },
+	{ 1488, 1262, 1496, 1326, 6, 7, 2, "Paso del Norte", "Tierras Altas", 1 },
+	{ 1474, 1208, 1516, 1244, 7, 7, 3, "Fuerte Brasa", "Tierras Altas", 1 },
+	{ 1365, 1140, 1465, 1258, 7, 7, 2, "Pinar Blanco", "Tierras Altas", 1 },
+	{ 1345, 1057, 1469, 1144, 7, 7, 2, "Cumbres de Escarcha", "Tierras Altas", 1 },
+	{ 1505, 1102, 1542, 1195, 7, 7, 2, "Desfiladero de los Colmillos", "Niveles 12 a 17", 1 },
+	{ 1584, 1118, 1685, 1232, 8, 10, 2, "Mina de Hondahierro", "Niveles 15 a 20", 1 },
+	-- Calzada Vieja y Marismas de Cenagal
+	{ 1349, 1487, 1445, 1970, 6, 7, 2, "Calzada Vieja", "Camino a las Marismas de Cenagal", 1 },
+	{ 1235, 1516, 1567, 2202, 7, 7, 1, "Marismas de Cenagal", "Niveles 20 a 30", 1 },
+	{ 1286, 1971, 1522, 2043, 7, 7, 2, "Juncales del Norte", "Marismas de Cenagal", 1 },
+	{ 1369, 1969, 1431, 2017, 7, 7, 3, "Juncobruma", "Marismas de Cenagal · niveles 20 a 30", 1 },
+	{ 1238, 2037, 1350, 2145, 7, 7, 2, "Turberas de Cenagal", "Marismas de Cenagal", 1 },
+	{ 1353, 2045, 1454, 2124, 7, 7, 2, "Lodazal de los Ojos", "Marismas de Cenagal", 1 },
+	{ 1455, 2045, 1559, 2141, 7, 7, 2, "Canales de los Anguileros", "Marismas de Cenagal", 1 },
+	{ 1267, 2127, 1529, 2197, 7, 7, 2, "Bosque Ahogado", "Marismas de Cenagal", 1 },
+	{ 1350, 2059, 1451, 2143, 8, 10, 2, "Ojos del Fango", "Niveles 24 a 30", 1 },
+	-- Copias de mazmorra (filas de 64 casillas desde y = 4096; cada copia ocupa «cada» filas)
+	{ 4096, 4096, 6143, 4351, 0, 15, 5, "La Fortaleza de los Bandidos", "Mazmorra · de 2 a 4 aventureros", 0 },
+	{ 4096, 4352, 6143, 4607, 0, 15, 5, "El salón de Gorruk", "Mazmorra · de 2 a 4 aventureros", 0 },
+	{ 4096, 4608, 6143, 4863, 0, 15, 5, "La Cripta del Rey Hueco", "Mazmorra · de 2 a 4 aventureros", 0 },
+	{ 4096, 5632, 6143, 5887, 0, 15, 5, "La Abadía Sumergida", "Mazmorra · de 2 a 4 aventureros", 0 },
+}
+
+local CP = { ["á"] = "\225", ["é"] = "\233", ["í"] = "\237", ["ó"] = "\243", ["ú"] = "\250", ["ñ"] = "\241",
+	["Á"] = "\193", ["É"] = "\201", ["Í"] = "\205", ["Ó"] = "\211", ["Ú"] = "\218", ["Ñ"] = "\209", ["ü"] = "\252", ["·"] = "\183" }
+
+local function esc(s)
+	return (s:gsub('[%c"\\]', ""))
+end
+
+local MENSAJE
+local function mensaje()
+	if not MENSAJE then
+		local partes = {}
+		for _, z in ipairs(ZONAS) do
+			partes[#partes + 1] = ('[%d,%d,%d,%d,%d,%d,%d,"%s","%s",%d]'):format(z[1], z[2], z[3], z[4], z[5], z[6], z[7], esc(z[8]), esc(z[9]), z[10])
+		end
+		MENSAJE = ("Z|[" .. table.concat(partes, ",") .. "]"):gsub("[\194-\195][\128-\191]", function(c) return CP[c] or "?" end)
+	end
+	return MENSAJE
+end
+
+local pedir = CreatureEvent("ZonasOpcode")
+function pedir.onExtendedOpcode(player, op, buffer)
+	if op == OPCODE and buffer == "P" then
+		player:sendExtendedOpcode(OPCODE, mensaje())
+	end
+end
+pedir:register()
+
+local entrar = CreatureEvent("ZonasLogin")
+function entrar.onLogin(player)
+	player:registerEvent("ZonasOpcode")
+	return true
+end
+entrar:register()
