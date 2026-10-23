@@ -9300,5 +9300,50 @@
    "Fortaleza": 20416
   },
   "nota": "solo Fortaleza"
+ },
+ "terreno": {
+  "vigilia-marismas": {
+   "rect": [
+    1240,
+    1500,
+    1790,
+    1995
+   ],
+   "semilla": 20261023,
+   "casillas": 197304,
+   "cifras": {
+    "clase_mar": 24806,
+    "clase_agua": 58949,
+    "clase_tierra": 76480,
+    "bioma_monte": 29631,
+    "clase_montana": 37069,
+    "bioma_bosque": 1762,
+    "bioma_ribera": 16294,
+    "bioma_aliso": 14160,
+    "bioma_carrizal": 13608,
+    "bioma_marisma": 976,
+    "bioma_salinas": 49,
+    "piedras_monte": 1304,
+    "matas": 11555,
+    "abetos_pie": 157,
+    "arboles": 5017,
+    "arbustos": 1521,
+    "flores": 1331,
+    "setas": 680,
+    "rocas_2x2": 388,
+    "piedras_pie": 285,
+    "musgo_monte": 569,
+    "bayas": 26,
+    "canas": 179,
+    "nenufares": 173,
+    "plantas_pantano": 406,
+    "raices": 50
+   },
+   "medidas": {
+    "Juncobruma_antes": 738,
+    "Juncobruma_despues": 738,
+    "casillas_nuevas_alcanzables": 47367
+   }
+  }
  }
 }

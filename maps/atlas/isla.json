@@ -8,7 +8,7 @@
   "velocidad_tiles_s": 3.3,
   "tiles_por_minuto": 198,
   "mapa_combinado": {
-   "TAM_actual": 2304,
+   "TAM_actual": 3072,
    "TAM_necesario": 3072,
    "decidido": "usuario 23-oct: TAM sube a 3072",
    "nota": "la isla llega a y 3020 (Cicatriz); con margen de mar 14 hacen falta 3072. La franja de instancias 4096-6143 queda libre"

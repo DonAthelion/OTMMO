@@ -46,7 +46,7 @@ AGUA_SEA = [4597, 4597, 4597, 4598, 4599, 4600, 4601, 4602, 4609, 4610, 4611, 46
 def agua(x, y):
     return AGUA_SEA[(x * 7349 + y * 1543 + (x * y) % 97) % len(AGUA_SEA)]
 MARGEN_MAR = 14
-TAM = 2304   # lado del mapa: la región 3 separada llega a y 2206 (+ margen de mar); antes 2048
+TAM = 3072   # lado del mapa: la isla del atlas llega a y ≈ 3010 (Cicatriz) + margen de mar; antes 2304 (y 2048)
 
 # Reservas nuevas (zonas) para los portales que creará el servidor
 RESERVAS = [

@@ -1,7 +1,7 @@
 // Minimapa completo del mundo para el cliente (formato OTMM de OTClient, src/client/minimap.cpp): el mapa del juego
 // (tecla M) y el minimapa muestran toda la isla desde el primer día, no solo lo que el jugador ya vio.
 //
-//   cd tools/map-editor/yatme && npx tsx ../scripts/generar_minimapa.mts [--mapa server/world/otmmo.otbm]
+//   cd tools/map-editor/yatme && npx tsx ../scripts/generar_minimapa.mts [--mapa server/world/otmmo.otbm] [--salida RUTA.otmm]
 //
 // Escribe client/otclient/data/mapa-mundo.otmm (game_minimap lo carga encima del minimapa guardado del jugador).
 // Hay que regenerarlo y recompilar el cliente cada vez que se publica un mapa nuevo.
@@ -20,7 +20,7 @@ const { parseOtbm } = await import('../yatme/src/lib/otbm.ts')
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const arg = (n: string) => process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : null
 const MAPA = path.resolve(arg('--mapa') ?? path.join(RAIZ, 'server/world/otmmo.otbm'))
-const SALIDA = path.join(RAIZ, 'client/otclient/data/mapa-mundo.otmm')
+const SALIDA = path.resolve(arg('--salida') ?? path.join(RAIZ, 'client/otclient/data/mapa-mundo.otmm'))   // --salida: probar sin tocar el cliente
 
 const things = path.join(RAIZ, 'client/otclient/data/things/1525')
 const tipo = protobuf.loadSync(path.join(RAIZ, 'tools/map-editor/yatme/appearances.proto')).lookupType('Appearances')
