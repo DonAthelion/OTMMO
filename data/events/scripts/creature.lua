@@ -3,6 +3,16 @@ function Creature:onTargetCombat(target)
 		return true
 	end
 
+	-- Protect summons owned by this player or by any member of their party.
+    local sourceOwner = self:isPlayer() and self or self:getMaster()
+    local targetOwner = target:isPlayer() and target or target:getMaster()
+    if sourceOwner and targetOwner and sourceOwner:isPlayer() and targetOwner:isPlayer() then
+        local party = sourceOwner:getParty()
+        if sourceOwner == targetOwner or (party and party == targetOwner:getParty()) then
+            return RETURNVALUE_YOUMAYNOTATTACKTHISCREATURE
+        end
+    end
+
 	if (target:isMonster() and self:isPlayer() and target:getMaster() == self) or (self:isMonster() and target:isPlayer() and self:getMaster() == target) then
 		return RETURNVALUE_YOUMAYNOTATTACKTHISCREATURE
 	end
