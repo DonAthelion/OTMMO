@@ -162,6 +162,14 @@ public:
 	bool isSummonPassive() const { return summonPassive; }
 	bool canSeeInvisibility() const override;
 	bool canSee(const Position &pos) override; // OT-MMO: alcance de Tibia, no el de la vista ampliada
+	// OT-MMO: radio de aviso (D4 de las reglas de dungeons). Solo limita ELEGIR objetivo cuando el monstruo no está en
+	// combate; quien le hace daño, el objetivo que ya tiene, las provocaciones y monster:selectTarget() desde Lua no se
+	// limitan, y la vista (seguir, cambiar de objetivo, lista de objetivos) sigue siendo la de canSee (11 casillas).
+	// -1 = usar monsterAggroRangeX/Y de config.lua; 0 = sin límite.
+	void setAggroRange(int32_t x, int32_t y) { aggroRangeX = x; aggroRangeY = y; }
+	int32_t getAggroRangeX() const;
+	int32_t getAggroRangeY() const;
+	bool canAcquireTarget(const std::shared_ptr<Creature> &creature) const;
 	uint32_t getManaCost() const;
 	RespawnType getRespawnType() const;
 	void setSpawnMonster(const std::shared_ptr<SpawnMonster> &newSpawnMonster);
@@ -458,6 +466,8 @@ private:
 	bool isWalkingBack = false;
 	bool isIdle = true;
 	bool summonPassive = false;
+	int32_t aggroRangeX = -1; // OT-MMO: radio de aviso (-1 = config.lua)
+	int32_t aggroRangeY = -1;
 	bool extraMeleeAttack = false;
 	bool randomStepping = false;
 	bool ignoreFieldDamage = false;

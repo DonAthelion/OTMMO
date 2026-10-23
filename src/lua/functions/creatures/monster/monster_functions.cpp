@@ -29,6 +29,8 @@ void MonsterFunctions::init(lua_State* L) {
 	Lua::registerMethod(L, "Monster", "isInSpawnRange", MonsterFunctions::luaMonsterIsInSpawnRange);
 	Lua::registerMethod(L, "Monster", "isIdle", MonsterFunctions::luaMonsterIsIdle);
 	Lua::registerMethod(L, "Monster", "setSummonPassive", MonsterFunctions::luaMonsterSetSummonPassive);
+	Lua::registerMethod(L, "Monster", "setAggroRange", MonsterFunctions::luaMonsterSetAggroRange);
+	Lua::registerMethod(L, "Monster", "getAggroRange", MonsterFunctions::luaMonsterGetAggroRange);
 	Lua::registerMethod(L, "Monster", "setIdle", MonsterFunctions::luaMonsterSetIdle);
 	Lua::registerMethod(L, "Monster", "isTarget", MonsterFunctions::luaMonsterIsTarget);
 	Lua::registerMethod(L, "Monster", "isOpponent", MonsterFunctions::luaMonsterIsOpponent);
@@ -231,6 +233,32 @@ int MonsterFunctions::luaMonsterSetSummonPassive(lua_State* L) {
 	}
 	Lua::pushBoolean(L, true);
 	return 1;
+}
+
+int MonsterFunctions::luaMonsterSetAggroRange(lua_State* L) {
+	// monster:setAggroRange(x[, y = x]) -- OT-MMO: radio de aviso para elegir objetivo fuera de combate (-1 = config.lua, 0 = sin límite)
+	const auto &monster = Lua::getUserdataShared<Monster>(L, 1, "Monster");
+	if (!monster) {
+		lua_pushnil(L);
+		return 1;
+	}
+	const auto x = Lua::getNumber<int32_t>(L, 2, -1);
+	const auto y = Lua::getNumber<int32_t>(L, 3, x);
+	monster->setAggroRange(x, y);
+	Lua::pushBoolean(L, true);
+	return 1;
+}
+
+int MonsterFunctions::luaMonsterGetAggroRange(lua_State* L) {
+	// monster:getAggroRange() -> x, y efectivos (0 = sin límite) -- OT-MMO
+	const auto &monster = Lua::getUserdataShared<Monster>(L, 1, "Monster");
+	if (!monster) {
+		lua_pushnil(L);
+		return 1;
+	}
+	lua_pushnumber(L, monster->getAggroRangeX());
+	lua_pushnumber(L, monster->getAggroRangeY());
+	return 2;
 }
 
 int MonsterFunctions::luaMonsterSetIdle(lua_State* L) {

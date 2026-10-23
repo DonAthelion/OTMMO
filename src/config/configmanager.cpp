@@ -91,6 +91,9 @@ bool ConfigManager::load() {
 	loadBoolConfig(L, DISABLE_MONSTER_ARMOR, "disableMonsterArmor", false);
 	loadBoolConfig(L, MONSTER_PERF_TEST_FORCE_ACTIVE, "monsterPerfTestForceActive", false);
 	loadBoolConfig(L, MONSTER_PERF_TEST_FRIENDLY_FIRE, "monsterPerfTestFriendlyFire", false);
+	// OT-MMO: radio de aviso global de los monstruos para ELEGIR objetivo sin estar en combate (0 = desactivado: la vista de 11)
+	loadIntConfig(L, MONSTER_AGGRO_RANGE_X, "monsterAggroRangeX", 0);
+	loadIntConfig(L, MONSTER_AGGRO_RANGE_Y, "monsterAggroRangeY", 0);
 	if (getBoolean(MONSTER_PERF_TEST_FORCE_ACTIVE) || getBoolean(MONSTER_PERF_TEST_FRIENDLY_FIRE)) {
 		g_logger().warn("[ConfigManager::load] - Monster perf-test flags are enabled; this benchmark-only stress mode should not be used in production.");
 	}

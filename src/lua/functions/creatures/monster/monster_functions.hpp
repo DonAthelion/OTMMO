@@ -30,6 +30,8 @@ private:
 
 	static int luaMonsterIsIdle(lua_State* L);
 	static int luaMonsterSetSummonPassive(lua_State* L);
+	static int luaMonsterSetAggroRange(lua_State* L);
+	static int luaMonsterGetAggroRange(lua_State* L);
 	static int luaMonsterSetIdle(lua_State* L);
 
 	static int luaMonsterIsTarget(lua_State* L);

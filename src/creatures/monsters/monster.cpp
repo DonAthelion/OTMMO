@@ -304,6 +304,32 @@ bool Monster::canSee(const Position &pos) {
 	return Creature::canSee(getPosition(), pos, MAP_MONSTER_VIEW_PORT_X, MAP_MONSTER_VIEW_PORT_Y);
 }
 
+int32_t Monster::getAggroRangeX() const {
+	return aggroRangeX >= 0 ? aggroRangeX : g_configManager().getNumber(MONSTER_AGGRO_RANGE_X);
+}
+
+int32_t Monster::getAggroRangeY() const {
+	return aggroRangeY >= 0 ? aggroRangeY : g_configManager().getNumber(MONSTER_AGGRO_RANGE_Y);
+}
+
+bool Monster::canAcquireTarget(const std::shared_ptr<Creature> &creature) const {
+	// OT-MMO: radio de aviso. Fuera de combate, solo se elige a quien está dentro del rectángulo ±X × ±Y o ya le hizo daño.
+	if (!creature || isSummon() || getAttackedCreature()) {
+		return true;
+	}
+	const int32_t rx = getAggroRangeX();
+	const int32_t ry = getAggroRangeY();
+	if (rx <= 0 || ry <= 0) {
+		return true;
+	}
+	if (damageMap.contains(creature->getID())) {
+		return true;
+	}
+	const Position &myPos = getPosition();
+	const Position &pos = creature->getPosition();
+	return Position::getDistanceX(myPos, pos) <= rx && Position::getDistanceY(myPos, pos) <= ry;
+}
+
 bool Monster::canSeeInvisibility() const {
 	return isImmune(CONDITION_INVISIBLE);
 }
@@ -563,7 +589,7 @@ void Monster::processMovementAiRefresh(const std::shared_ptr<Creature> &creature
 				}
 			}
 		}
-	} else if (isOpponent(creature)) {
+	} else if (isOpponent(creature) && canAcquireTarget(creature)) { // OT-MMO: radio de aviso
 		// We have no target, so try to pick this one.
 		deferTargetSelection(creature->getID());
 	}
@@ -941,7 +967,7 @@ bool Monster::searchTargetImmediate(TargetSearchType_t searchType) {
 
 	for (const auto &targetRef : targetList) {
 		const auto &creature = targetRef.creature.lock();
-		if (creature && isTarget(creature, monsterPerfTestFriendlyFire)) {
+		if (creature && isTarget(creature, monsterPerfTestFriendlyFire) && canAcquireTarget(creature)) { // OT-MMO: radio de aviso
 			if (skipCurrentUnreachable && creature == currentAttacked) {
 				continue;
 			}
@@ -1063,6 +1089,9 @@ bool Monster::searchTargetImmediate(TargetSearchType_t searchType) {
 		if (skipCurrentUnreachable && creature == currentAttacked) {
 			return false;
 		}
+		if (!canAcquireTarget(creature)) { // OT-MMO: radio de aviso
+			return false;
+		}
 		return selectTarget(creature, monsterPerfTestFriendlyFire);
 	});
 }
@@ -1146,7 +1175,7 @@ void Monster::prepareTargetSearchCompute(uint64_t generation) {
 
 	for (const auto &targetRef : targetList) {
 		const auto &creature = targetRef.creature.lock();
-		if (!creature || creature->getHealth() <= 0 || !isTarget(creature, monsterPerfTestFriendlyFire)) {
+		if (!creature || creature->getHealth() <= 0 || !isTarget(creature, monsterPerfTestFriendlyFire) || !canAcquireTarget(creature)) { // OT-MMO: radio de aviso
 			continue;
 		}
 		if (fallbackIds.size() < MAX_TARGET_RANK_CANDIDATES) {
@@ -1273,6 +1302,7 @@ void Monster::completeTargetSearchCompute(uint64_t generation, uint64_t stateEpo
 	if (const auto &suggested = g_game().getCreatureByID(result.suggestedCreatureId)) {
 		const bool eligible = suggested->getHealth() > 0
 			&& isTarget(suggested, monsterPerfTestFriendlyFire)
+			&& canAcquireTarget(suggested) // OT-MMO: radio de aviso
 			&& (!skipCurrentUnreachable || suggested != currentAttacked)
 			&& (targetDistance == 1 || canUseAttack(origin, suggested));
 		if (eligible && selectTarget(suggested, monsterPerfTestFriendlyFire)) {
@@ -1285,7 +1315,7 @@ void Monster::completeTargetSearchCompute(uint64_t generation, uint64_t stateEpo
 			continue;
 		}
 		const auto &candidate = g_game().getCreatureByID(creatureId);
-		if (!candidate || candidate->getHealth() <= 0 || !isTarget(candidate, monsterPerfTestFriendlyFire) || (skipCurrentUnreachable && candidate == currentAttacked)) {
+		if (!candidate || candidate->getHealth() <= 0 || !isTarget(candidate, monsterPerfTestFriendlyFire) || !canAcquireTarget(candidate) || (skipCurrentUnreachable && candidate == currentAttacked)) { // OT-MMO: radio de aviso
 			continue;
 		}
 		if (selectTarget(candidate, monsterPerfTestFriendlyFire)) {
