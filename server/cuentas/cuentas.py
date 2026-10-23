@@ -84,6 +84,19 @@ def allowed(ip, bucket, limit, window, record=True):
         return True
 
 
+def client_ip(xff, peer):
+    """IP real del jugador. Detrás de dos Caddy, la cadena es «lo que mande el cliente…, IP real, proxies privados»:
+    la primera la puede inventar el jugador, así que se toma la última IP pública leyendo de derecha a izquierda."""
+    import ipaddress
+    for parte in reversed([x.strip() for x in (xff or "").split(",") if x.strip()]):
+        try:
+            if not ipaddress.ip_address(parte).is_private:
+                return parte
+        except ValueError:
+            continue
+    return peer
+
+
 def db():
     return pymysql.connect(**DB)
 
@@ -296,8 +309,7 @@ def handle(req, ip):
 
 class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
-        # Detrás de dos Caddy: el primero de X-Forwarded-For es el jugador (web/Caddyfile confía en los proxies privados).
-        ip = (self.headers.get("X-Forwarded-For") or self.client_address[0]).split(",")[0].strip()
+        ip = client_ip(self.headers.get("X-Forwarded-For"), self.client_address[0])
         try:
             length = int(self.headers.get("Content-Length", 0))
             if length > 4096:
