@@ -16,6 +16,23 @@
 --      !qa donde                posición actual
 --      !qa rel x y z            a (x, y, z) relativos a la esquina de la copia de dungeon en la que se está
 --      !qa npc Nombre           posición del NPC
+--   Para probar hechizos (23-oct, tanda Guardián/Cazador):
+--      !qa oro n                suma n de oro al banco
+--      !qa crear Nombre n [dx dy]  crea n monstruos vivos a (dx, dy) del jugador (por defecto 2, 0)
+--      !qa vida Nombre n        los de ese nombre a 10 casillas pasan a n de vida máxima y llena
+--      !qa objetivo Nombre      el jugador ataca al más cercano de ese nombre (los hechizos con objetivo lo usan)
+--      !qa ver [r]              registra los monstruos a r casillas: vida, posición, velocidad, inmóvil, a quién atacan
+--      !qa yo                   vida, maná, posición, nivel y los hechizos que sabe de una lista
+--      !qa mirar n|s|e|o        cambia hacia dónde mira
+--      !qa empujar Nombre dx dy lleva al más cercano de ese nombre a (dx, dy) del jugador
+--      !qa golpe Nombre n       el más cercano de ese nombre le pega n al jugador (con !qa mortal se nota)
+--      !qa mortal               el jugador deja de ser inmortal (para Interponerse / Último Bastión)
+--      !qa sinespera            quita las esperas de todos los hechizos del jugador y le llena el maná
+--      !qa quitar [r]           borra los monstruos a r casillas (sin matarlos)
+--      !qa paso dx dy           teletransporte relativo
+--      !qa esperas id id …      ms que le quedan a la espera de esos hechizos
+--      !qa casilla dx dy        objetos de esa casilla y si bloquea el paso
+--      !qa marcas Nombre        multiplicador de daño de las marcas (Control.multMarcas) del más cercano de ese nombre
 
 local function log(fmt, ...)
 	logger.info("[QA] " .. fmt, ...)
@@ -32,10 +49,18 @@ do
 		return cancel(self, texto, ...)
 	end
 	function Player.sendExtendedOpcode(self, opcode, buffer, ...)
-		if opcode == 111 or opcode == 122 then
+		if opcode == 111 or opcode == 122 or opcode == 115 or (opcode == 109 and tostring(buffer):sub(1, 1) == "M") then
 			log("{} OP{} {}", self:getName(), opcode, tostring(buffer):sub(1, 900))
 		end
 		return op(self, opcode, buffer, ...)
+	end
+end
+
+do -- lo que dicen los NPC (Npc:say), para leer los diálogos en el log
+	local nsay = Npc.say
+	function Npc.say(self, texto, ...)
+		log("NPC {} dice: {}", self:getName(), tostring(texto):sub(1, 600))
+		return nsay(self, texto, ...)
 	end
 end
 
@@ -235,6 +260,120 @@ function qa.onSay(player, words, param)
 	elseif c == "npc" then
 		local n = Npc((a[2] or ""):gsub("_", " "))
 		log("{} npc {}: {}", player:getName(), a[2], n and n:getPosition():toString() or "NO EXISTE")
+	elseif c == "oro" then
+		player:setBankBalance(player:getBankBalance() + (tonumber(a[2]) or 0))
+		log("{} oro: banco {}", player:getName(), player:getBankBalance())
+	elseif c == "crear" then
+		local nombre = (a[2] or ""):gsub("_", " ")
+		local pos, ids = player:getPosition(), {}
+		local p = Position(pos.x + (tonumber(a[4]) or 2), pos.y + (tonumber(a[5]) or 0), pos.z)
+		for _ = 1, tonumber(a[3]) or 1 do
+			local m = Game.createMonster(nombre, p, true, true)
+			if m then
+				ids[#ids + 1] = m:getId() .. "@" .. m:getPosition():toString()
+			end
+		end
+		log("{} crear {}: {}", player:getName(), nombre, table.concat(ids, " "))
+	elseif c == "vida" then
+		local nombre = (a[2] or ""):gsub("_", " ")
+		local n, k = tonumber(a[3]) or 1000, 0
+		for _, m in ipairs(cerca(player, 10, function(x) return x:getName() == nombre end)) do
+			m:setMaxHealth(n)
+			m:addHealth(n)
+			k = k + 1
+		end
+		log("{} vida {} {}: {}", player:getName(), nombre, n, k)
+	elseif c == "objetivo" then
+		local nombre = (a[2] or ""):gsub("_", " ")
+		local m = cerca(player, 10, function(x) return x:getName() == nombre end)[1]
+		if m then
+			player:setTarget(m)
+		end
+		log("{} objetivo {}: {}", player:getName(), nombre, m and (m:getId() .. " a " .. m:getPosition():getDistance(player:getPosition())) or "no está")
+	elseif c == "ver" then
+		local l = {}
+		for _, m in ipairs(cerca(player, tonumber(a[2]) or 8, function() return true end)) do
+			local t = m:getTarget()
+			l[#l + 1] = ("%s#%d %d/%d %d,%d vel %d%s%s%s -> %s"):format(m:getName(), m:getId(), m:getHealth(), m:getMaxHealth(),
+				m:getPosition().x - player:getPosition().x, m:getPosition().y - player:getPosition().y, m:getSpeed(),
+				((m:hasCondition(CONDITION_PARALYZE) or m:hasCondition(CONDITION_PARALYZE, 4960) or m:hasCondition(CONDITION_PARALYZE, 4961)) and " PARAL" or "")
+					.. ((m:hasCondition(CONDITION_ROOTED) or m:hasCondition(CONDITION_ROOTED, 4960)) and " RAIZ" or ""), (m:hasCondition(CONDITION_POISON) or m:hasCondition(CONDITION_POISON, 4962)) and " VENENO" or "",
+				(m:hasCondition(CONDITION_BLEEDING) or m:hasCondition(CONDITION_BLEEDING, 4963)) and " SANGRA" or "", t and t:getName() or "-")
+		end
+		log("{} ver: {}", player:getName(), table.concat(l, " | "))
+	elseif c == "yo" then
+		local sabe = {}
+		for _, n in ipairs(a) do
+			if n ~= "yo" then
+				local nn = n:gsub("_", " ")
+				sabe[#sabe + 1] = nn .. "=" .. tostring(player:hasLearnedSpell(nn))
+			end
+		end
+		log("{} yo: nv {} vida {}/{} mana {}/{} pos {} banco {} {}", player:getName(), player:getLevel(), player:getHealth(), player:getMaxHealth(),
+			player:getMana(), player:getMaxMana(), player:getPosition():toString(), player:getBankBalance(), table.concat(sabe, " "))
+	elseif c == "mirar" then
+		local d = ({ n = DIRECTION_NORTH, s = DIRECTION_SOUTH, e = DIRECTION_EAST, o = DIRECTION_WEST })[a[2] or "n"]
+		player:setDirection(d)
+		log("{} mirar {}", player:getName(), a[2])
+	elseif c == "empujar" then
+		local nombre = (a[2] or ""):gsub("_", " ")
+		local m = cerca(player, 10, function(x) return x:getName() == nombre end)[1]
+		local pos = player:getPosition()
+		if m then
+			m:teleportTo(Position(pos.x + tonumber(a[3]), pos.y + tonumber(a[4]), pos.z), true)
+		end
+		log("{} empujar {}: {}", player:getName(), nombre, m and m:getPosition():toString() or "no está")
+	elseif c == "golpe" then
+		local nombre = (a[2] or ""):gsub("_", " ")
+		local m = cerca(player, 10, function(x) return x:getName() == nombre end)[1]
+		local antes = player:getHealth()
+		if m then
+			doTargetCombatHealth(m, player, COMBAT_PHYSICALDAMAGE, -tonumber(a[3]), -tonumber(a[3]), CONST_ME_DRAWBLOOD)
+		end
+		log("{} golpe {} {}: vida {} -> {}", player:getName(), nombre, a[3], antes, player:getHealth())
+	elseif c == "mortal" then
+		player:unregisterEvent("QaInmortal")
+		log("{} mortal", player:getName())
+	elseif c == "sinespera" then
+		for id = 1, 260 do
+			player:removeCondition(CONDITION_SPELLCOOLDOWN, CONDITIONID_DEFAULT, id)
+		end
+		for g = 1, 4 do
+			player:removeCondition(CONDITION_SPELLGROUPCOOLDOWN, CONDITIONID_DEFAULT, g)
+		end
+		player:addMana(player:getMaxMana())
+		player:addHealth(player:getMaxHealth())
+		log("{} sinespera", player:getName())
+	elseif c == "quitar" then
+		local n = 0
+		for _, m in ipairs(cerca(player, tonumber(a[2]) or 10)) do
+			m:remove()
+			n = n + 1
+		end
+		log("{} quitar: {}", player:getName(), n)
+	elseif c == "esperas" then
+		local l = {}
+		for i = 2, #a do
+			local cd = player:getCondition(CONDITION_SPELLCOOLDOWN, CONDITIONID_DEFAULT, tonumber(a[i]))
+			l[#l + 1] = a[i] .. "=" .. (cd and cd:getTicks() or 0)
+		end
+		log("{} esperas: {}", player:getName(), table.concat(l, " "))
+	elseif c == "paso" then
+		local pos = player:getPosition()
+		player:teleportTo(Position(pos.x + tonumber(a[2]), pos.y + tonumber(a[3]), pos.z), false)
+		log("{} paso -> {}", player:getName(), player:getPosition():toString())
+	elseif c == "casilla" then
+		local pos = player:getPosition()
+		local p = Position(pos.x + tonumber(a[2]), pos.y + tonumber(a[3]), pos.z)
+		local t, l = Tile(p), {}
+		for _, it in ipairs(t and t:getItems() or {}) do
+			l[#l + 1] = it:getId() .. (it:getActionId() > 0 and ("(aid " .. it:getActionId() .. ")") or "")
+		end
+		log("{} casilla {} {}: objetos [{}] bloquea {}", player:getName(), a[2], a[3], table.concat(l, ","), tostring(t and t:hasFlag(TILESTATE_BLOCKSOLID)))
+	elseif c == "marcas" then
+		local nombre = (a[2] or ""):gsub("_", " ")
+		local m = cerca(player, 10, function(x) return x:getName() == nombre end)[1]
+		log("{} marcas {}: {}", player:getName(), nombre, m and Control and Control.multMarcas(player, m) or "no está")
 	elseif c == "vocacion" then
 		player:setVocation(Vocation(tonumber(a[2])))
 		log("{} vocacion {}", player:getName(), player:getVocation():getName())

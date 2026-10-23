@@ -130,7 +130,7 @@ local RUMORES_HILDE = {
 	"Mi abuelo contaba que antes había fuegos en el horizonte, al norte, sobre el mar. Ocho. Yo nunca los vi.",
 }
 
-local pendientes = {} -- [playerId] = true: Corvo espera un «sí» para reiniciar los talentos
+local pendientes = {} -- [playerId] = "reiniciar" o la entrada de Maestro.HECHIZOS que Corvo espera confirmar con «sí»
 local establo = {} -- [playerId] = clave de Monturas.BASICAS que Gaspar espera confirmar con «sí»
 
 local NPCS = {
@@ -232,11 +232,13 @@ local NPCS = {
 		end,
 	}),
 	-- Maestro de clase: reinicia los talentos por oro (server/scripts/talentos/talentos.lua). Dos pasos: «olvidar» y «sí».
+	-- También enseña los hechizos de clase de nivel 15-100 (clases/maestro.lua; precios en clases/maestro_precios.lua):
+	-- «hechizos» los lista, decir el nombre de uno lo ofrece y «sí» lo compra. Esos textos ya vienen en cp1252.
 	crear({
 		nombre = "Corvo", descripcion = "Corvo, maestro de clase del templo", pos = Position(1506, 1390, 7),
 		outfit = { lookType = 130, lookHead = 95, lookBody = 94, lookLegs = 95, lookFeet = 115, lookAddons = 1 },
 		voz = "Cada camino se puede desandar. Tiene su precio.",
-		saludo = "Hola, |PLAYERNAME|. Conozco los caminos de cada clase. Puedo ayudarte a {olvidar} tus {talentos}.",
+		saludo = "Hola, |PLAYERNAME|. Conozco los caminos de cada clase. Te enseño {hechizos} de tu clase y puedo ayudarte a {olvidar} tus {talentos}.",
 		adios = "Que tu camino sea el bueno.",
 		responder = function(npc, player, msg, h)
 			if msg:find("talento") then
@@ -245,9 +247,24 @@ local NPCS = {
 				if not Talentos.espec(player) then
 					return decir(npc, player, h, "Aún no has elegido camino. No hay nada que olvidar.")
 				end
-				pendientes[player:getId()] = true
+				pendientes[player:getId()] = "reiniciar"
 				return decir(npc, player, h, ("Olvidarás tu rama y tus puntos, y elegirás de nuevo. Te costará %d de oro (encima o en el banco). ¿Lo hago? Di {sí}.")
 					:format(Talentos.precioReinicio(player)))
+			elseif Maestro.buscar(player, msg) then -- «aprender grito de guerra» (las palabras del hechizo solas lo lanzan)
+				local e = Maestro.buscar(player, msg)
+				local texto, espera = Maestro.ofrecer(player, e)
+				pendientes[player:getId()] = espera and e or nil
+				h:say(texto, npc, player)
+				return true
+			elseif msg:find("hechiz") or msg:find("aprend") or msg:find("ensen") then
+				h:say(Maestro.texto(player), npc, player)
+				return true
+			elseif (msg == "si" or msg == "sí") and type(pendientes[player:getId()]) == "table" then
+				local e = pendientes[player:getId()]
+				pendientes[player:getId()] = nil
+				local _, texto = Maestro.ensenar(player, e)
+				h:say(texto, npc, player)
+				return true
 			elseif (msg == "si" or msg == "sí") and pendientes[player:getId()] then
 				pendientes[player:getId()] = nil
 				local ok, r = Talentos.reiniciar(player)

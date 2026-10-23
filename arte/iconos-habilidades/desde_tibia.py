@@ -52,16 +52,49 @@ BRUJO = [
     ("Erupción del Pozo", "firma de Brasa", 50),    # 32
 ]
 
+# Detrás del Brujo: tanda del 23-oct (Guardián, Cazador, Centinela, Trampero), clientId 33-58. Las de rama usan el
+# mismo ícono que su cuadro en tools/talentos/*.json.
+NUEVOS = [
+    ("Grito de Guerra", "grito", 20),                 # 33
+    ("Embestida", "carga", 101),                      # 34
+    ("Interponerse", "escudo al aliado", 106),        # 35
+    ("Gran Golpe Aturdidor", "golpe", 23),            # 36
+    ("Cadena", "arrastre", 18),                       # 37
+    ("Pisotón", "suelo", 24),                         # 38
+    ("Desafío", "desafío", 111),                      # 39
+    ("Remolino de Cadenas", "remolino", 19),          # 40
+    ("Último Bastión", "escudo", 122),                # 41
+    ("Salto Atrás", "carrera", 100),                  # 42
+    ("Marca del Cazador", "marca", 146),              # 43
+    ("Disparo Conmocionante", "flecha", 137),         # 44
+    ("Gran Disparo Certero", "flecha brillante", 139),  # 45
+    ("Disparo Múltiple", "flechas", 141),             # 46
+    ("Flecha Envenenada", "flecha verde", 99),        # 47
+    ("Ojo de Halcón", "ojo", 113),                    # 48
+    ("Andanada", "ráfaga", 104),                      # 49
+    ("Flecha del Último Faro", "linterna", 114),      # 50
+    ("Escudo Lanzado", "firma de Centinela", 157),    # 51
+    ("Trampa de Cepo", "firma de Trampero", 153),     # 52
+    ("Muro de Contención", "Centinela fila 4", 110),  # 53
+    ("Grilletes", "Centinela fila 5", 154),           # 54
+    ("Zona Prohibida", "Centinela fila 7", 169),      # 55
+    ("Trampa Explosiva", "Trampero fila 4", 126),     # 56
+    ("Red", "Trampero fila 5", 167),                  # 57
+    ("Campo de Trampas", "Trampero fila 7", 183),     # 58
+]
+
 if __name__ == "__main__":
     for tam in (32, 20):
         hoja = Image.open(SP / f"spell-icons-{tam}x{tam}.png").convert("RGBA")
-        tira = Image.new("RGBA", (tam * (len(ELEGIDOS) + len(PROPIOS) + len(BRUJO)), tam))
+        tira = Image.new("RGBA", (tam * (len(ELEGIDOS) + len(PROPIOS) + len(BRUJO) + len(NUEVOS)), tam))
         for i, (_, _, c) in enumerate(ELEGIDOS):
             tira.paste(hoja.crop((c * tam, 0, c * tam + tam, tam)), (i * tam, 0))
         for j, (_, ruta) in enumerate(PROPIOS):
             tira.paste(Image.open(str(ruta).format(tam=tam)).convert("RGBA"), ((len(ELEGIDOS) + j) * tam, 0))
         for k, (_, _, c) in enumerate(BRUJO):
             tira.paste(hoja.crop((c * tam, 0, c * tam + tam, tam)), ((len(ELEGIDOS) + len(PROPIOS) + k) * tam, 0))
+        for k, (_, _, c) in enumerate(NUEVOS):
+            tira.paste(hoja.crop((c * tam, 0, c * tam + tam, tam)), ((len(ELEGIDOS) + len(PROPIOS) + len(BRUJO) + k) * tam, 0))
         tira.save(SP / f"otmmo-{tam}x{tam}.png")
     t = Image.open(SP / "otmmo-32x32.png")
     t.resize((t.width * 4, 128), Image.NEAREST).save(AQUI / "preview-tibia.png")

@@ -452,6 +452,239 @@
           "implementacion": "Combat físico con callback: ×3 si el objetivo tiene < 30 %; si muere, removeCondition SPELLCOOLDOWN de su id."
         }
       ]
+    },
+    {
+      "id": "centinela",
+      "nombre": "Centinela",
+      "rol": "Control de masas",
+      "lema": "Donde planta el escudo, nadie pasa.",
+      "color": "#8a86b8",
+      "firma": {
+        "nombre": "Escudo Lanzado",
+        "spellId": 222,
+        "icono": 157,
+        "mana": 15,
+        "espera_s": 8,
+        "carga_ms": 0,
+        "alcance": 5,
+        "efecto": "Lanzas el escudo: daño físico y aturde 1 s; rebota a 2 enemigos más a 3 casillas, que también quedan aturdidos.",
+        "implementacion": "talentos/ramas_nuevas.lua: doTargetCombatHealth + CONDITION_PARALYZE -1 a cada uno; rebotes = monstruos más cercanos al anterior."
+      },
+      "talentos": [
+        {
+          "id": "brazo_escudo",
+          "nombre": "Brazo de Escudo",
+          "fila": 1,
+          "col": 1,
+          "rangos": 5,
+          "tipo": "atributo",
+          "icono": 112,
+          "requiere": null,
+          "efecto": "Tu habilidad de escudo sube {1/2/3/4/5}.",
+          "activa": null,
+          "implementacion": "efectos.lua ATRIBUTOS (SKILL_SHIELD)."
+        },
+        {
+          "id": "vista_centinela",
+          "nombre": "Vista de Centinela",
+          "fila": 1,
+          "col": 2,
+          "rangos": 5,
+          "tipo": "mejora",
+          "icono": 7,
+          "requiere": null,
+          "efecto": "Escudo Lanzado hace {6/12/18/24/30} % más daño.",
+          "activa": null,
+          "implementacion": "talentos/ramas_nuevas.lua: fórmula del Escudo Lanzado."
+        },
+        {
+          "id": "aguante",
+          "nombre": "Aguante",
+          "fila": 1,
+          "col": 3,
+          "rangos": 5,
+          "tipo": "atributo",
+          "icono": 97,
+          "requiere": null,
+          "efecto": "Tu vida máxima sube {2/4/6/8/10} %.",
+          "activa": null,
+          "implementacion": "efectos.lua ATRIBUTOS (vida)."
+        },
+        {
+          "id": "rebote_extra",
+          "nombre": "Rebote Extra",
+          "fila": 2,
+          "col": 1,
+          "rangos": 2,
+          "tipo": "mejora",
+          "icono": 168,
+          "requiere": null,
+          "efecto": "Escudo Lanzado rebota a {1/2} enemigos más.",
+          "activa": null,
+          "implementacion": "talentos/ramas_nuevas.lua: número de rebotes."
+        },
+        {
+          "id": "golpe_seco",
+          "nombre": "Golpe Seco",
+          "fila": 2,
+          "col": 2,
+          "rangos": 3,
+          "tipo": "mejora",
+          "icono": 23,
+          "requiere": "vista_centinela",
+          "efecto": "Escudo Lanzado aturde {0,5/1/1,5} s más.",
+          "activa": null,
+          "implementacion": "talentos/ramas_nuevas.lua: duración del aturdido."
+        },
+        {
+          "id": "voz_alarma",
+          "nombre": "Voz de Alarma",
+          "fila": 2,
+          "col": 4,
+          "rangos": 5,
+          "tipo": "amenaza",
+          "icono": 21,
+          "requiere": null,
+          "efecto": "Generas {6/12/18/24/30} % más amenaza.",
+          "activa": null,
+          "implementacion": "amenaza.lua (como Voz de Mando)."
+        },
+        {
+          "id": "piel_centinela",
+          "nombre": "Piel de Centinela",
+          "fila": 3,
+          "col": 1,
+          "rangos": 5,
+          "tipo": "atributo",
+          "icono": 161,
+          "requiere": null,
+          "efecto": "Recibes {1/2/3/4/5} % menos daño.",
+          "activa": null,
+          "implementacion": "efectos.lua: BUFF_DAMAGERECEIVED (como Piel Escarchada)."
+        },
+        {
+          "id": "cadenas_templadas",
+          "nombre": "Cadenas Templadas",
+          "fila": 3,
+          "col": 3,
+          "rangos": 5,
+          "tipo": "mejora",
+          "icono": 18,
+          "requiere": null,
+          "efecto": "Muro de Contención y Grilletes duran {0,5/1/1,5/2/2,5} s más.",
+          "activa": null,
+          "implementacion": "talentos/ramas_nuevas.lua: duración."
+        },
+        {
+          "id": "muro_contencion",
+          "nombre": "Muro de Contención",
+          "fila": 4,
+          "col": 2,
+          "rangos": 1,
+          "tipo": "activa",
+          "icono": 110,
+          "requiere": null,
+          "efecto": "Levantas un muro de 3 casillas delante de ti que nadie cruza durante 6 s.",
+          "activa": {
+            "mana": 30,
+            "espera_s": 20,
+            "carga_ms": 0,
+            "alcance": 0,
+            "efecto": "Muro de 3 casillas delante de ti (perpendicular a donde miras) que bloquea el paso 6 s."
+          },
+          "implementacion": "talentos/ramas_nuevas.lua: 3 «magic wall» (2128) delante, perpendiculares a donde miras; se quitan al acabar."
+        },
+        {
+          "id": "temple",
+          "nombre": "Temple",
+          "fila": 4,
+          "col": 4,
+          "rangos": 5,
+          "tipo": "atributo",
+          "icono": 124,
+          "requiere": null,
+          "efecto": "Tu maná máximo sube {2/4/6/8/10} %.",
+          "activa": null,
+          "implementacion": "efectos.lua ATRIBUTOS (mana)."
+        },
+        {
+          "id": "grilletes",
+          "nombre": "Grilletes",
+          "fila": 5,
+          "col": 2,
+          "rangos": 1,
+          "tipo": "activa",
+          "icono": 154,
+          "requiere": "muro_contencion",
+          "efecto": "Los enemigos a 2 casillas de ti quedan inmóviles 3 s.",
+          "activa": {
+            "mana": 35,
+            "espera_s": 25,
+            "carga_ms": 0,
+            "alcance": 2,
+            "efecto": "Todos los enemigos a 2 casillas de ti quedan inmóviles 3 s."
+          },
+          "implementacion": "talentos/ramas_nuevas.lua: CONDITION_PARALYZE -1 a los monstruos a 2 casillas."
+        },
+        {
+          "id": "escudo_certero",
+          "nombre": "Escudo Certero",
+          "fila": 5,
+          "col": 3,
+          "rangos": 5,
+          "tipo": "mejora",
+          "icono": 106,
+          "requiere": null,
+          "efecto": "La espera de Escudo Lanzado baja {0,5/1/1,5/2/2,5} s.",
+          "activa": null,
+          "implementacion": "talentos/ramas_nuevas.lua: Talentos.acortarEspera."
+        },
+        {
+          "id": "guardia_inamovible",
+          "nombre": "Guardia Inamovible",
+          "fila": 6,
+          "col": 2,
+          "rangos": 5,
+          "tipo": "mejora",
+          "icono": 146,
+          "requiere": "grilletes",
+          "efecto": "Los enemigos presos de tus Grilletes reciben {4/8/12/16/20} % más daño.",
+          "activa": null,
+          "implementacion": "efectos.lua alGolpear: marca de Grilletes (con el rango del que los lanzó)."
+        },
+        {
+          "id": "ultimo_aviso",
+          "nombre": "Último Aviso",
+          "fila": 6,
+          "col": 4,
+          "rangos": 3,
+          "tipo": "disparador",
+          "icono": 95,
+          "requiere": null,
+          "efecto": "Al aturdir con Escudo Lanzado, {5/10/15} % de que se recargue al instante.",
+          "activa": null,
+          "implementacion": "talentos/ramas_nuevas.lua: quita la espera."
+        },
+        {
+          "id": "zona_prohibida",
+          "nombre": "Zona Prohibida",
+          "fila": 7,
+          "col": 2,
+          "rangos": 1,
+          "tipo": "activa",
+          "icono": 169,
+          "requiere": "guardia_inamovible",
+          "efecto": "Marcas un área de 5×5 a tu alrededor: los enemigos dentro no pueden salir durante 8 s.",
+          "activa": {
+            "mana": 50,
+            "espera_s": 60,
+            "carga_ms": 0,
+            "alcance": 2,
+            "efecto": "Área de 5×5 a tu alrededor durante 8 s: los enemigos que estaban dentro no pueden salir."
+          },
+          "implementacion": "talentos/ramas_nuevas.lua: cada 200 ms, quien sale vuelve a su última casilla dentro."
+        }
+      ]
     }
   ]
 }

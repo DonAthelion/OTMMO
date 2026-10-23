@@ -452,6 +452,239 @@
      "implementacion": "Lanzamiento.iniciar para la barra de 6 s y un addEvent cada 1 s que dispara mientras siga cargando (Lanzamiento.cargando); quitar 1 flecha por disparo y parar si no hay."
     }
    ]
+  },
+  {
+   "id": "trampero",
+   "nombre": "Trampero",
+   "rol": "Control a distancia",
+   "lema": "La presa nunca ve el hierro hasta que muerde.",
+   "color": "#8a9a4e",
+   "firma": {
+    "nombre": "Trampa de Cepo",
+    "spellId": 223,
+    "icono": 153,
+    "mana": 15,
+    "espera_s": 10,
+    "carga_ms": 0,
+    "alcance": 0,
+    "efecto": "Dejas un cepo a tus pies (30 s): el primer enemigo que lo pisa recibe daño y queda inmóvil 3 s.",
+    "implementacion": "talentos/ramas_nuevas.lua: objeto 3482 en el suelo (no se puede coger) y repaso cada 200 ms de quién lo pisa."
+   },
+   "talentos": [
+    {
+     "id": "muelles_tensos",
+     "nombre": "Muelles Tensos",
+     "fila": 1,
+     "col": 1,
+     "rangos": 5,
+     "tipo": "mejora",
+     "icono": 118,
+     "requiere": null,
+     "efecto": "Trampa de Cepo inmoviliza {0,5/1/1,5/2/2,5} s más.",
+     "activa": null,
+     "implementacion": "talentos/ramas_nuevas.lua: duración."
+    },
+    {
+     "id": "dientes_hierro",
+     "nombre": "Dientes de Hierro",
+     "fila": 1,
+     "col": 2,
+     "rangos": 5,
+     "tipo": "mejora",
+     "icono": 16,
+     "requiere": null,
+     "efecto": "Tus trampas hacen {6/12/18/24/30} % más daño.",
+     "activa": null,
+     "implementacion": "talentos/ramas_nuevas.lua: daño de cepo y trampa explosiva."
+    },
+    {
+     "id": "pulso_firme",
+     "nombre": "Pulso Firme",
+     "fila": 1,
+     "col": 3,
+     "rangos": 5,
+     "tipo": "atributo",
+     "icono": 113,
+     "requiere": null,
+     "efecto": "Tienes {1/2/3/4/5} más de distancia.",
+     "activa": null,
+     "implementacion": "efectos.lua ATRIBUTOS (SKILL_DISTANCE)."
+    },
+    {
+     "id": "cebo",
+     "nombre": "Cebo",
+     "fila": 2,
+     "col": 1,
+     "rangos": 3,
+     "tipo": "mejora",
+     "icono": 98,
+     "requiere": null,
+     "efecto": "Tus trampas duran {10/20/30} s más en el suelo.",
+     "activa": null,
+     "implementacion": "talentos/ramas_nuevas.lua: vida de la trampa."
+    },
+    {
+     "id": "mano_rapida",
+     "nombre": "Mano Rápida",
+     "fila": 2,
+     "col": 2,
+     "rangos": 3,
+     "tipo": "mejora",
+     "icono": 100,
+     "requiere": "muelles_tensos",
+     "efecto": "La espera de Trampa de Cepo baja {1/2/3} s.",
+     "activa": null,
+     "implementacion": "talentos/ramas_nuevas.lua: Talentos.acortarEspera."
+    },
+    {
+     "id": "paso_silencioso",
+     "nombre": "Paso Silencioso",
+     "fila": 2,
+     "col": 4,
+     "rangos": 5,
+     "tipo": "amenaza",
+     "icono": 93,
+     "requiere": null,
+     "efecto": "Generas {5/10/15/20/25} % menos amenaza.",
+     "activa": null,
+     "implementacion": "amenaza.lua."
+    },
+    {
+     "id": "puas",
+     "nombre": "Púas",
+     "fila": 3,
+     "col": 1,
+     "rangos": 5,
+     "tipo": "mejora",
+     "icono": 152,
+     "requiere": null,
+     "efecto": "Trampa de Cepo hace sangrar: {10/20/30/40/50} % de su daño durante 6 s.",
+     "activa": null,
+     "implementacion": "talentos/ramas_nuevas.lua: CONDITION_BLEEDING con dueño."
+    },
+    {
+     "id": "ojo_trampero",
+     "nombre": "Ojo del Trampero",
+     "fila": 3,
+     "col": 3,
+     "rangos": 5,
+     "tipo": "critico",
+     "icono": 147,
+     "requiere": null,
+     "efecto": "Tienes {1/2/3/4/5} % más probabilidad de crítico.",
+     "activa": null,
+     "implementacion": "efectos.lua critico()."
+    },
+    {
+     "id": "trampa_explosiva",
+     "nombre": "Trampa Explosiva",
+     "fila": 4,
+     "col": 2,
+     "rangos": 1,
+     "tipo": "activa",
+     "icono": 126,
+     "requiere": null,
+     "efecto": "Dejas una trampa a tus pies (30 s): al pisarla estalla con daño de fuego en 3×3.",
+     "activa": {
+      "mana": 25,
+      "espera_s": 12,
+      "carga_ms": 0,
+      "alcance": 0,
+      "efecto": "Trampa a tus pies (30 s); el primer enemigo que la pisa la hace estallar: fuego en 3×3."
+     },
+     "implementacion": "talentos/ramas_nuevas.lua: como el cepo, con área de fuego al saltar."
+    },
+    {
+     "id": "piel_rastreador",
+     "nombre": "Piel de Rastreador",
+     "fila": 4,
+     "col": 4,
+     "rangos": 5,
+     "tipo": "atributo",
+     "icono": 97,
+     "requiere": null,
+     "efecto": "Tu vida máxima sube {2/4/6/8/10} %.",
+     "activa": null,
+     "implementacion": "efectos.lua ATRIBUTOS (vida)."
+    },
+    {
+     "id": "red",
+     "nombre": "Red",
+     "fila": 5,
+     "col": 2,
+     "rangos": 1,
+     "tipo": "activa",
+     "icono": 167,
+     "requiere": "trampa_explosiva",
+     "efecto": "Lanzas una red: el objetivo queda inmóvil 4 s y los que están a su lado, 2 s.",
+     "activa": {
+      "mana": 25,
+      "espera_s": 15,
+      "carga_ms": 0,
+      "alcance": 6,
+      "efecto": "Red al objetivo: inmóvil 4 s; los enemigos a 1 casilla de él, 2 s."
+     },
+     "implementacion": "talentos/ramas_nuevas.lua: CONDITION_PARALYZE -1."
+    },
+    {
+     "id": "mecha_corta",
+     "nombre": "Mecha Corta",
+     "fila": 5,
+     "col": 3,
+     "rangos": 5,
+     "tipo": "mejora",
+     "icono": 102,
+     "requiere": null,
+     "efecto": "Trampa Explosiva hace {6/12/18/24/30} % más daño.",
+     "activa": null,
+     "implementacion": "talentos/ramas_nuevas.lua: daño de la explosión."
+    },
+    {
+     "id": "nudos_dobles",
+     "nombre": "Nudos Dobles",
+     "fila": 6,
+     "col": 2,
+     "rangos": 5,
+     "tipo": "mejora",
+     "icono": 104,
+     "requiere": "red",
+     "efecto": "Red inmoviliza al objetivo {0,5/1/1,5/2/2,5} s más.",
+     "activa": null,
+     "implementacion": "talentos/ramas_nuevas.lua: duración."
+    },
+    {
+     "id": "presa_atrapada",
+     "nombre": "Presa Atrapada",
+     "fila": 6,
+     "col": 4,
+     "rangos": 3,
+     "tipo": "mejora",
+     "icono": 146,
+     "requiere": null,
+     "efecto": "Haces {4/8/12} % más daño a los enemigos presos de tus trampas o tu Red.",
+     "activa": null,
+     "implementacion": "efectos.lua alGolpear: marca de trampa."
+    },
+    {
+     "id": "campo_trampas",
+     "nombre": "Campo de Trampas",
+     "fila": 7,
+     "col": 2,
+     "rangos": 1,
+     "tipo": "activa",
+     "icono": 183,
+     "requiere": "nudos_dobles",
+     "efecto": "Siembras 4 cepos a 2 casillas de ti, uno por lado (20 s).",
+     "activa": {
+      "mana": 50,
+      "espera_s": 45,
+      "carga_ms": 0,
+      "alcance": 0,
+      "efecto": "Cuatro cepos a 2 casillas de ti (norte, sur, este, oeste) que duran 20 s."
+     },
+     "implementacion": "talentos/ramas_nuevas.lua: 4 cepos a la vez."
+    }
+   ]
   }
  ]
 }

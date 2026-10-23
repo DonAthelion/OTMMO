@@ -20,6 +20,8 @@ DESTINO = RAIZ / "server/scripts/talentos/datos.lua"
 CLASES = ["guardian", "cazador", "druida", "hechicero", "brujo"]
 SPELL_ID_CLASE = {"brujo": 213}  # 211 Crear Flechas y 212 Montar ya estaban: el Brujo empieza en 213
 SPELL_ID = 201  # ids de hechizo de las firmas: 201.. (libres en Canary; el cliente los usa para la recarga)
+# Una rama nueva lleva su id fijo en firma.spellId (Centinela 222, Trampero 223, 23-oct): si se numerara en orden, las
+# firmas de las clases de detrás cambiarían de id y el cliente perdería su ícono y su recarga.
 
 
 def lua_str(s: str) -> str:
@@ -57,17 +59,20 @@ def main():
         lineas.append(f"Talentos.RAMAS.{clase} = {{")
         for e in d["especializaciones"]:
             f = e["firma"]
-            e["firma"]["spellId"] = sid
+            fijo = f.get("spellId")
+            sid_e = fijo or sid
+            e["firma"]["spellId"] = sid_e
             # palabras del hechizo = nombre en minúsculas y sin acentos (firmas.lua); el cliente las pone en la barra
             e["firma"]["palabras"] = unicodedata.normalize("NFD", f["nombre"].lower()).encode("ascii", "ignore").decode()
             lineas.append(f"\t{{ id = {lua_str(e['id'])}, nombre = {lua_str(e['nombre'])}, firma = {{ nombre = {lua_str(f['nombre'])}, "
-                          f"spellId = {sid}, mana = {f.get('mana') or 0}, espera = {f.get('espera_s') or 0}, carga = {f.get('carga_ms') or 0}, alcance = {f.get('alcance') or 0} }},")
+                          f"spellId = {sid_e}, mana = {f.get('mana') or 0}, espera = {f.get('espera_s') or 0}, carga = {f.get('carga_ms') or 0}, alcance = {f.get('alcance') or 0} }},")
             lineas.append("\t\ttalentos = {")
             for t in e["talentos"]:
                 req = lua_str(t["requiere"]) if t.get("requiere") else "nil"
                 lineas.append(f"\t\t\t{{ id = {lua_str(t['id'])}, nombre = {lua_str(t['nombre'])}, fila = {t['fila']}, rangos = {t['rangos']}, requiere = {req}, tipo = {lua_str(t['tipo'])} }},")
             lineas.append("\t\t},\n\t},")
-            sid += 1
+            if not fijo:
+                sid += 1
         lineas.append("}")
         lineas.append(f"Talentos.JSON.{clase} = {lua_str(json.dumps(limpia(d['especializaciones']), ensure_ascii=False, separators=(',', ':')))}")
         lineas.append("")

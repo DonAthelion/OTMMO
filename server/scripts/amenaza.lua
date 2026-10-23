@@ -91,7 +91,8 @@ function Amenaza.sumar(monster, player, cantidad)
 	tablas[id][player:getId()] = (tablas[id][player:getId()] or 0) + cantidad
 end
 
-function Amenaza.provocar(monster, guardian)
+-- ms: cuánto queda fijado en el Guardián (por defecto BLOQUEO_PROVOCAR; Desafío y Último Bastión lo alargan).
+function Amenaza.provocar(monster, guardian, ms)
 	local id = monster:getId()
 	tablas[id] = tablas[id] or {}
 	local primero = 0
@@ -99,7 +100,7 @@ function Amenaza.provocar(monster, guardian)
 		primero = math.max(primero, valor)
 	end
 	tablas[id][guardian:getId()] = math.max(primero * MARGEN_CAMBIO, (tablas[id][guardian:getId()] or 0) + 1)
-	bloqueos[id] = { jugador = guardian:getId(), hasta = systemTime() + BLOQUEO_PROVOCAR }
+	bloqueos[id] = { jugador = guardian:getId(), hasta = systemTime() + (ms or BLOQUEO_PROVOCAR) }
 	monster:selectTarget(guardian)
 end
 
@@ -156,6 +157,9 @@ function alRecibirDanio.onHealthChange(creature, attacker, primaryDamage, primar
 	if creature:isMonster() and attacker and attacker:isPlayer() and primaryType ~= COMBAT_HEALING then
 		local danio = math.abs(primaryDamage) + math.abs(secondaryDamage)
 		local voz = Talentos and Talentos.mult(attacker, "voz_mando", 0.06) or 1 -- talento Voz de Mando
+		if Talentos then -- Voz de Alarma (Centinela, +6 %/rango) y Paso Silencioso (Trampero, -5 %/rango)
+			voz = voz * Talentos.mult(attacker, "voz_alarma", 0.06) * Talentos.mult(attacker, "paso_silencioso", -0.05)
+		end
 		Amenaza.sumar(creature, attacker, danio * (MULT_CLASE[attacker:getVocation():getId()] or 1) * voz)
 		Amenaza.reevaluar(creature)
 	end

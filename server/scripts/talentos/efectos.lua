@@ -18,6 +18,12 @@ local ATRIBUTOS = {
 	brazo_pesado = function(r) return { [CONDITION_PARAM_SKILL_SWORD] = r, [CONDITION_PARAM_SKILL_AXE] = r, [CONDITION_PARAM_SKILL_CLUB] = r } end,
 	ojo_de_halcon = function(r) return { [CONDITION_PARAM_SKILL_DISTANCE] = r } end,
 	escudo_firme = function(r) return { [CONDITION_PARAM_SKILL_SHIELD] = r } end,
+	-- Centinela y Trampero (23-oct)
+	brazo_escudo = function(r) return { [CONDITION_PARAM_SKILL_SHIELD] = r } end,
+	aguante = function(r) return { vida = 2 * r } end,
+	temple = function(r) return { mana = 2 * r } end,
+	pulso_firme = function(r) return { [CONDITION_PARAM_SKILL_DISTANCE] = r } end,
+	piel_rastreador = function(r) return { vida = 2 * r } end,
 }
 
 function Talentos.aplicar(player)
@@ -48,7 +54,7 @@ function Talentos.aplicar(player)
 		end
 		player:addCondition(c)
 	end
-	local pe = Talentos.rango(player, "piel_escarchada") -- «recibes 1-5 % menos daño»
+	local pe = Talentos.rango(player, "piel_escarchada") + Talentos.rango(player, "piel_centinela") -- «recibes 1-5 % menos daño»
 	if pe > 0 then
 		local d = Condition(CONDITION_ATTRIBUTES, CONDITIONID_DEFAULT)
 		d:setParameter(CONDITION_PARAM_SUBID, SUB_DEFENSA)
@@ -97,7 +103,8 @@ end
 
 local function critico(player)
 	return Talentos.rango(player, "instinto_caza") + Talentos.rango(player, "ojo_del_depredador")
-		+ Talentos.rango(player, "mente_ignea") + Talentos.rango(player, "ojo_del_pozo"), Talentos.rango(player, "ojo_de_la_tormenta") * 2
+		+ Talentos.rango(player, "mente_ignea") + Talentos.rango(player, "ojo_del_pozo") + Talentos.rango(player, "ojo_trampero"),
+		Talentos.rango(player, "ojo_de_la_tormenta") * 2
 end
 
 local MAGIA = { [COMBAT_FIREDAMAGE] = true, [COMBAT_ICEDAMAGE] = true, [COMBAT_ENERGYDAMAGE] = true, [COMBAT_EARTHDAMAGE] = true, [COMBAT_DEATHDAMAGE] = true }
@@ -116,6 +123,9 @@ function Talentos.alGolpear(player, target, primary, ptipo, secondary, stipo, or
 	end
 	if ptipo == COMBAT_ICEDAMAGE and target:hasCondition(CONDITION_PARALYZE) then
 		m = m * Talentos.mult(player, "frio_penetrante", 0.02)
+	end
+	if Control then -- Marca del Cazador, Grilletes (Guardia Inamovible), trampas (Presa Atrapada): clases/control.lua
+		m = m * Control.multMarcas(player, target)
 	end
 	local fisico, magico = critico(player)
 	local prob = MAGIA[ptipo] and (fisico + magico) or fisico

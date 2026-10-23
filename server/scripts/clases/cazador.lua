@@ -66,6 +66,12 @@ do
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
 		if not Lanzamiento.permitir(creature) then return false end
+		if creature:isPlayer() and Maestro and Maestro.mejora(creature, "Disparo Certero") then
+			return Cazador.granDisparo(creature, variant) -- ya sabe Gran Disparo Certero (al final del archivo)
+		end
+		if creature:isPlayer() and not Cazador.enAlcance(creature, Creature(variant:getNumber()), 6) then
+			return false -- alcance 6 (+2 con Ojo de Halcón): el hechizo se registra con 8
+		end
 		local ok = combat:execute(creature, variant)
 		if ok and creature:isPlayer() then -- Puntería Serena: 15/30/45 % menos maná
 			Talentos.devolverMana(creature, 10 * 0.15 * Talentos.rango(creature, "punteria_serena"))
@@ -81,7 +87,7 @@ do
 	spell:groupCooldown(1000)
 	spell:level(1)
 	spell:mana(10)
-	spell:range(6)
+	spell:range(8) -- 6 + Ojo de Halcón (Cazador.enAlcance)
 	spell:needTarget(true)
 	spell:blockWalls(true)
 	spell:needWeapon(false)
@@ -116,6 +122,9 @@ do
 		if not player or not target then
 			return combat:execute(creature, variant)
 		end
+		if not Cazador.enAlcance(player, target, 6) then
+			return false -- alcance 6 (+2 con Ojo de Halcón): el hechizo se registra con 8
+		end
 		local targetId = target:getId()
 		return Lanzamiento.iniciar(player, 124, 30, "Lluvia de Flechas", 1500, function(p)
 			local t = Creature(targetId)
@@ -133,7 +142,7 @@ do
 	spell:groupCooldown(1000)
 	spell:level(1)
 	spell:mana(30)
-	spell:range(6)
+	spell:range(8) -- 6 + Ojo de Halcón (Cazador.enAlcance)
 	spell:needTarget(true)
 	spell:blockWalls(true)
 	spell:register()
@@ -331,4 +340,292 @@ do
 	end
 	repaso:interval(500)
 	repaso:register()
+end
+
+-- Hechizos de clase de nivel 15-100 (tanda del 23-oct; diseño: vault OT-MMO/clases/hechizos-por-nivel.md). Se aprenden
+-- con el maestro de clase (needLearn; precios en maestro_precios.lua). Todo a distancia, marcas y control.
+-- Ids 233-241 (cliente: gamelib/spells.lua). Control.* en clases/control.lua.
+
+-- Ojo de Halcón (239): +2 de alcance a los hechizos de arco del Cazador durante 15 s. Los hechizos se registran con el
+-- alcance + 2 y se comprueba aquí el de verdad (el motor solo sabe un alcance fijo por hechizo).
+local ojo = {} -- [playerId] = hasta (ms)
+function Cazador.alcanceExtra(player)
+	local h = ojo[player:getId()]
+	return h and systemTime() < h and 2 or 0
+end
+
+function Cazador.enAlcance(player, t, base)
+	if not t then
+		return false
+	end
+	if player:getPosition():getDistance(t:getPosition()) > base + Cazador.alcanceExtra(player) then
+		player:sendCancelMessage(RETURNVALUE_TOOFARAWAY)
+		player:getPosition():sendMagicEffect(CONST_ME_POFF)
+		return false
+	end
+	return true
+end
+
+local function regC(spell, d)
+	spell:name(d.nombre)
+	spell:words(d.palabras)
+	spell:group(d.grupo or "attack")
+	spell:vocation("cazador;true")
+	spell:id(d.id)
+	spell:cooldown(d.espera * 1000)
+	spell:groupCooldown(1000)
+	spell:level(d.nivel)
+	spell:mana(d.mana)
+	spell:needLearn(true)
+	if d.alcance then
+		spell:range(d.alcance + 2) -- + Ojo de Halcón; el alcance real lo mira Cazador.enAlcance
+		spell:needTarget(true)
+		spell:blockWalls(true)
+		spell:needWeapon(false)
+	end
+	if d.solo then
+		spell:isSelfTarget(true)
+		spell:isAggressive(false)
+	end
+	spell:register()
+end
+
+local function objetivoC(variant)
+	local n = variant and variant:getNumber()
+	return n and n > 0 and Creature(n) or nil
+end
+
+-- Flecha física del Cazador a t (cuenta como suya para amenaza, talentos y marcas).
+local function flecha(player, t, min, max, anim, efecto)
+	player:getPosition():sendDistanceEffect(t:getPosition(), anim or 101)
+	doTargetCombatHealth(player, t, COMBAT_PHYSICALDAMAGE, -math.floor(min), -math.floor(max), efecto or CONST_ME_HITAREA)
+end
+Cazador.flecha = flecha
+
+-- 233 Salto Atrás (nv 15): retrocedes hasta 3 casillas, lejos de tu objetivo (o de espaldas a donde miras).
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local pos, t = creature:getPosition(), creature:getTarget()
+		local sx, sy
+		if t and t:getPosition().z == pos.z and t:getPosition():getDistance(pos) > 0 then
+			local tp = t:getPosition()
+			sx, sy = (pos.x > tp.x and 1) or (pos.x < tp.x and -1) or 0, (pos.y > tp.y and 1) or (pos.y < tp.y and -1) or 0
+		else
+			local frente = Position(pos.x, pos.y, pos.z)
+			frente:getNextPosition(creature:getDirection())
+			sx, sy = pos.x - frente.x, pos.y - frente.y
+		end
+		local destino
+		for i = 1, 3 do
+			local p = Position(pos.x + sx * i, pos.y + sy * i, pos.z)
+			if not Control.libre(creature, p) then
+				break
+			end
+			destino = p
+		end
+		if not destino then
+			creature:sendCancelMessage("No tienes sitio detr\225s.")
+			pos:sendMagicEffect(CONST_ME_POFF)
+			return false
+		end
+		pos:sendMagicEffect(CONST_ME_POFF)
+		creature:teleportTo(destino, false)
+		destino:sendMagicEffect(CONST_ME_TELEPORT)
+		return true
+	end
+	regC(spell, { nombre = "Salto Atr\225s", palabras = "salto atras", grupo = "support", id = 233, nivel = 15, espera = 12, mana = 15, solo = true })
+end
+
+-- 234 Marca del Cazador (nv 20 ✦): el objetivo recibe un 15 % más de daño de todos durante 10 s.
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local t = objetivoC(variant)
+		if not Cazador.enAlcance(creature, t, 7) then
+			return false
+		end
+		Control.marcar(t, "cazador", 10000, 1.15)
+		creature:getPosition():sendDistanceEffect(t:getPosition(), CONST_ANI_SNIPERARROW)
+		t:getPosition():sendMagicEffect(CONST_ME_YELLOW_RINGS)
+		return true
+	end
+	regC(spell, { nombre = "Marca del Cazador", palabras = "marca del cazador", grupo = "support", id = 234, nivel = 20, espera = 15, mana = 15, alcance = 7 })
+end
+
+-- 235 Disparo Conmocionante (nv 25): daño y ralentiza al objetivo a la mitad 4 s.
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local t = objetivoC(variant)
+		if not Cazador.enAlcance(creature, t, 6) then
+			return false
+		end
+		local l = creature:getLevel()
+		flecha(creature, t, 10 + l * 1.6, 18 + l * 2.4, CONST_ANI_ONYXARROW, CONST_ME_STUN)
+		if t:getHealth() > 0 then
+			Control.lento(t, 4000, 0.5)
+		end
+		return true
+	end
+	regC(spell, { nombre = "Disparo Conmocionante", palabras = "disparo conmocionante", id = 235, nivel = 25, espera = 10, mana = 20, alcance = 6 })
+end
+
+-- 236 Gran Disparo Certero (nv 30): reemplaza a Disparo Certero (más daño, mismo coste y espera). La palabra vieja
+-- lanzada por quien sabe este hace lo mismo (maestro.lua).
+function Cazador.granDisparo(creature, variant)
+	local t = objetivoC(variant)
+	if not Cazador.enAlcance(creature, t, 6) then
+		return false
+	end
+	local l = creature:getLevel()
+	local m = Talentos.mult(creature, "ojo_del_rastreador", 0.03) * Talentos.mult(creature, "puntas_afiladas", 0.04)
+	flecha(creature, t, (20 + l * 2.8) * m, (34 + l * 4) * m, 101, CONST_ME_HITAREA)
+	if creature:isPlayer() then
+		Talentos.devolverMana(creature, 15 * 0.15 * Talentos.rango(creature, "punteria_serena"))
+		Control.espera(creature, 111, 2000)
+		Control.espera(creature, 236, 2000)
+	end
+	return true
+end
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		return Cazador.granDisparo(creature, variant)
+	end
+	regC(spell, { nombre = "Gran Disparo Certero", palabras = "gran disparo certero", id = 236, nivel = 30, espera = 2, mana = 15, alcance = 6 })
+end
+
+-- 237 Disparo Múltiple (nv 40 ✦): una flecha al objetivo y otra a cada uno de los 2 enemigos más cercanos a ti.
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local t = objetivoC(variant)
+		local base = 6 + Cazador.alcanceExtra(creature)
+		if not Cazador.enAlcance(creature, t, 6) then
+			return false
+		end
+		local l, pos = creature:getLevel(), creature:getPosition()
+		local blancos, usados = { t }, { [t:getId()] = true }
+		for _, m in ipairs(Control.enemigos(pos, base, usados)) do
+			if #blancos >= 3 then
+				break
+			end
+			if pos:isSightClear(m:getPosition()) then
+				blancos[#blancos + 1] = m
+			end
+		end
+		for _, b in ipairs(blancos) do
+			flecha(creature, b, 12 + l * 2, 20 + l * 3, CONST_ANI_ARROW)
+		end
+		return true
+	end
+	regC(spell, { nombre = "Disparo M\250ltiple", palabras = "disparo multiple", id = 237, nivel = 40, espera = 8, mana = 30, alcance = 6 })
+end
+
+-- 238 Flecha Envenenada (nv 50): daño y veneno: 5 golpes, uno cada 2 s.
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local t = objetivoC(variant)
+		if not Cazador.enAlcance(creature, t, 6) then
+			return false
+		end
+		local l = creature:getLevel()
+		flecha(creature, t, 8 + l, 14 + l * 1.5, CONST_ANI_POISONARROW, CONST_ME_HITBYPOISON)
+		if t:getHealth() > 0 then
+			local c = Condition(CONDITION_POISON, CONDITIONID_COMBAT)
+			c:setParameter(CONDITION_PARAM_SUBID, 4962)
+			c:setParameter(CONDITION_PARAM_OWNER, creature:getId())
+			c:setParameter(CONDITION_PARAM_DELAYED, true)
+			c:addDamage(5, 2000, -math.floor(3 + l * 0.6))
+			t:addCondition(c)
+		end
+		return true
+	end
+	regC(spell, { nombre = "Flecha Envenenada", palabras = "flecha envenenada", id = 238, nivel = 50, espera = 10, mana = 25, alcance = 6 })
+end
+
+-- 239 Ojo de Halcón (nv 60 ✦): +2 de alcance a tus hechizos de arco durante 15 s.
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		ojo[creature:getId()] = systemTime() + 15000
+		creature:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+		return true
+	end
+	regC(spell, { nombre = "Ojo de Halc\243n", palabras = "ojo de halcon", grupo = "support", id = 239, nivel = 60, espera = 60, mana = 30, solo = true })
+end
+
+-- 240 Andanada (nv 80): 5 flechas seguidas al mismo objetivo (una cada 0,4 s), cada una al 60 % de Disparo Certero.
+-- Si el objetivo muere o se aleja, las que faltan no salen.
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local t = objetivoC(variant)
+		if not Cazador.enAlcance(creature, t, 6) then
+			return false
+		end
+		local pid, tid = creature:getId(), t:getId()
+		for i = 0, 4 do
+			addEvent(function()
+				local p, ob = Player(pid), Creature(tid)
+				if not p or not ob or ob:getHealth() <= 0 then
+					return
+				end
+				local d = p:getPosition():getDistance(ob:getPosition())
+				if d > 6 + Cazador.alcanceExtra(p) or not p:getPosition():isSightClear(ob:getPosition()) then
+					return
+				end
+				local l = p:getLevel()
+				flecha(p, ob, (14 + l * 2) * 0.6, (24 + l * 3) * 0.6, CONST_ANI_ARROW)
+			end, i * 400)
+		end
+		return true
+	end
+	regC(spell, { nombre = "Andanada", palabras = "andanada", id = 240, nivel = 80, espera = 25, mana = 50, alcance = 6 })
+end
+
+-- 241 Flecha del Último Faro (nv 100 ✦): 2 s de carga y una flecha que atraviesa 8 casillas en línea hacia el objetivo:
+-- gran daño a todos los enemigos de la línea.
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local player = creature:getPlayer()
+		local t = objetivoC(variant)
+		if not player or not Cazador.enAlcance(player, t, 7) then
+			return false
+		end
+		local destino = t:getPosition()
+		return Lanzamiento.iniciar(player, 241, 80, "Flecha del \218ltimo Faro", 2000, function(p)
+			local desde = p:getPosition()
+			local linea = Control.linea(desde, destino, 8)
+			if #linea == 0 then
+				return
+			end
+			desde:sendDistanceEffect(linea[#linea], CONST_ANI_BURSTARROW)
+			local l = p:getLevel()
+			for _, c in ipairs(linea) do
+				local tile = Tile(c)
+				if tile then
+					c:sendMagicEffect(CONST_ME_HOLYDAMAGE)
+					for _, m in ipairs(tile:getCreatures() or {}) do
+						if m:isMonster() and not m:getMaster() then
+							doTargetCombatHealth(p, m, COMBAT_PHYSICALDAMAGE, -(60 + l * 6), -(90 + l * 8), CONST_ME_HITAREA)
+						end
+					end
+				end
+			end
+		end)
+	end
+	regC(spell, { nombre = "Flecha del \218ltimo Faro", palabras = "flecha del ultimo faro", id = 241, nivel = 100, espera = 120, mana = 80, alcance = 7 })
 end

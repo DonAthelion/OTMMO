@@ -179,6 +179,9 @@ local function refrescar(player)
 	if Talentos.aplicar then
 		Talentos.aplicar(player)
 	end
+	if Talentos.sincronizarActivas then -- activas del árbol con hechizo (ramas_nuevas.lua): se aprenden con el punto
+		Talentos.sincronizarActivas(player)
+	end
 end
 
 local function elegir(player, id)
