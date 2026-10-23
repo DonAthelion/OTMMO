@@ -3,6 +3,8 @@
 --   «E|{activas, marcas}»  estado: misiones en curso y marcas por NPC («!» tiene misión, «?» puedes entregar)
 --   «V|{…}»                abre la ventana de una misión (modo ofrecer, progreso o entregar) · «M|texto» aviso
 --   El cliente envía «P» (pedir estado), «A|id» (aceptar), «C|id» (completar) y «X|id» (abandonar).
+-- 23-oct: seguimiento más visible, marcas de objetivos en el minimapa (se habían perdido al mover el minimapa al marco
+-- de game_hud) y ruta marcada hacia el objetivo de una misión (línea, flecha de borde y aviso de piso).
 -- Las marcas las pone este cliente sobre los NPC que ve: el estado es de cada jugador, así que no sirven los íconos de
 -- criatura del servidor, que ven todos.
 local OPCODE = 111
@@ -23,6 +25,7 @@ local activas, marcas = {}, {}
 local abierta, elegida = nil, nil
 local premioElegido = nil -- n de la recompensa a elegir marcada en la ventana
 local plegado = false
+local ruta = nil -- id de la misión con la ruta marcada (ver «Ruta marcada», más abajo)
 local ciclo, cicloPos = nil, nil
 
 local function enviar(texto)
@@ -298,6 +301,7 @@ local function pintarDiario()
     pintarObjetivos(det.objetivos, m.objetivos, true)
     det.entrega:setText('Se entrega ' .. m.recibe .. '.')
     det.entrega:setColor(m.completa and ORO or APAGADO)
+    det.ruta:setText(m.id == ruta and 'Quitar ruta' or 'Marcar ruta')
 end
 
 function toggleDiario()
@@ -319,38 +323,357 @@ function abandonar()
     end
 end
 
+-- Ruta marcada (23-oct) -------------------------------------------------------------------------------------------------
+-- Una misión a la vez: línea desde el jugador hasta su objetivo más cercano en el minimapa de la esquina y en el mapa (M),
+-- flecha en el borde si queda fuera y aviso de piso (sube / baja) si está en otro. Se elige con un clic en el
+-- seguimiento, en una marca del mapa o en el diario; se recuerda por personaje y se quita al entregar o abandonar la
+-- misión (mientras falta entregarla, la ruta lleva a quien la recibe).
+local IMG_OBJ = '/modules/game_misiones/images/'
+local cicloRuta = nil
+local capasRuta = {} -- [widget minimapa] = { sombra, linea, flecha, piso }
+local filaRuta = nil -- línea «Ruta...» del bloque marcado en el seguimiento
+local atan2 = math.atan2 or math.atan
+
+local function claveRuta()
+    local yo = g_game.getLocalPlayer()
+    return yo and ('otmmo-ruta-' .. yo:getName()) or nil
+end
+
+function getActivas()
+    return activas
+end
+
+function getRuta()
+    return ruta
+end
+
+-- Objetivo más cercano de una misión: primero el mismo piso, luego la distancia.
+function destinoDe(m)
+    local yo = g_game.getLocalPlayer()
+    if not m or not yo then
+        return nil
+    end
+    local p = yo:getPosition()
+    local mejor, coste = nil, nil
+    for _, d in ipairs(m.donde or {}) do
+        local c = math.abs(d.z - p.z) * 100000 + math.max(math.abs(d.x - p.x), math.abs(d.y - p.y))
+        if not coste or c < coste then
+            mejor, coste = d, c
+        end
+    end
+    return mejor
+end
+
+local function textoPiso(dz)
+    if dz == 0 then
+        return nil
+    end
+    local n = math.abs(dz)
+    return (dz < 0 and 'sube ' or 'baja ') .. n .. (n == 1 and ' piso' or ' pisos')
+end
+
+local function ocultarCapa(c)
+    for _, w in pairs(c) do
+        if not w:isDestroyed() then
+            w:hide()
+        end
+    end
+end
+
+local function capaDe(mm)
+    local c = capasRuta[mm]
+    if c and not c.linea:isDestroyed() then
+        return c
+    end
+    c = {}
+    c.linea = g_ui.createWidget('MiRutaLinea')
+    c.sombra = g_ui.createWidget('MiRutaSombra')
+    mm:insertChild(1, c.linea) -- debajo de las marcas y de la cruz del jugador
+    mm:insertChild(1, c.sombra)
+    c.flecha = g_ui.createWidget('MiRutaFlecha', mm)
+    c.piso = g_ui.createWidget('MiRutaPiso', mm)
+    capasRuta[mm] = c
+    return c
+end
+
+-- Un tramo recto de (x1, y1) a (x2, y2): un widget de ese largo girado alrededor de su centro.
+local function tramo(w, grosor, x1, y1, x2, y2)
+    local dx, dy = x2 - x1, y2 - y1
+    local largo = math.sqrt(dx * dx + dy * dy)
+    if largo < 3 then
+        return w:hide()
+    end
+    w:setSize({ width = math.floor(largo + 0.5), height = grosor })
+    w:setPosition({ x = math.floor((x1 + x2) / 2 - largo / 2 + 0.5), y = math.floor((y1 + y2) / 2 - grosor / 2 + 0.5) })
+    w:setRotation(math.deg(atan2(dy, dx)))
+    w:show()
+end
+
+-- Recorta el segmento a-b a la zona visible: círculo (minimapa de la esquina) o rectángulo (mapa M).
+-- Devuelve t0, t1 en [0, 1] o nil si no se ve nada.
+local function recortar(ax, ay, bx, by, zona)
+    local dx, dy = bx - ax, by - ay
+    if zona.r then
+        local fx, fy = ax - zona.cx, ay - zona.cy
+        local A = dx * dx + dy * dy
+        local B = 2 * (fx * dx + fy * dy)
+        local C = fx * fx + fy * fy - zona.r * zona.r
+        if A == 0 then
+            return (C <= 0) and 0 or nil, 0
+        end
+        local disc = B * B - 4 * A * C
+        if disc < 0 then
+            return nil
+        end
+        local s = math.sqrt(disc)
+        local t0, t1 = math.max(0, (-B - s) / (2 * A)), math.min(1, (-B + s) / (2 * A))
+        if t0 > t1 then
+            return nil
+        end
+        return t0, t1
+    end
+    local t0, t1 = 0, 1
+    for _, lado in ipairs({ { -dx, ax - zona.x0 }, { dx, zona.x1 - ax }, { -dy, ay - zona.y0 }, { dy, zona.y1 - ay } }) do
+        local p, q = lado[1], lado[2]
+        if p == 0 then
+            if q < 0 then
+                return nil
+            end
+        else
+            local t = q / p
+            if p < 0 then
+                t0 = math.max(t0, t)
+            else
+                t1 = math.min(t1, t)
+            end
+        end
+    end
+    if t0 > t1 then
+        return nil
+    end
+    return t0, t1
+end
+
+-- Punto del borde de la zona en la dirección del centro hacia (bx, by).
+local function bordeHacia(bx, by, zona)
+    local cx = zona.cx or (zona.x0 + zona.x1) / 2
+    local cy = zona.cy or (zona.y0 + zona.y1) / 2
+    local dx, dy = bx - cx, by - cy
+    local l = math.sqrt(dx * dx + dy * dy)
+    if l == 0 then
+        return cx, cy
+    end
+    if zona.r then
+        return cx + dx / l * zona.r, cy + dy / l * zona.r
+    end
+    local k = math.min((zona.x1 - cx) / math.max(math.abs(dx), 0.001), (zona.y1 - cy) / math.max(math.abs(dy), 0.001))
+    return cx + dx * k, cy + dy * k
+end
+
+local function centro(r)
+    return r.x + r.width / 2, r.y + r.height / 2
+end
+
+local function dibujarRuta(mm, redondo, d, yo)
+    local c = capaDe(mm)
+    local cam = mm:getCameraPosition()
+    if not d or not cam or not mm:isVisible() then
+        return ocultarCapa(c)
+    end
+    local ax, ay = centro(mm:getTileRect({ x = yo.x, y = yo.y, z = cam.z }))
+    local bx, by = centro(mm:getTileRect({ x = d.x, y = d.y, z = cam.z }))
+    local r = mm:getRect()
+    local zona
+    if redondo then
+        zona = { cx = r.x + r.width / 2, cy = r.y + r.height / 2, r = r.width / 2 - 10 }
+    else
+        zona = { x0 = r.x + 10, y0 = r.y + 10, x1 = r.x + r.width - 10, y1 = r.y + r.height - 10 }
+    end
+    local t0, t1 = recortar(ax, ay, bx, by, zona)
+    local dentro = t1 ~= nil and t1 >= 0.999
+    if t0 then
+        local x1, y1 = ax + (bx - ax) * t0, ay + (by - ay) * t0
+        local x2, y2 = ax + (bx - ax) * t1, ay + (by - ay) * t1
+        tramo(c.sombra, 5, x1, y1, x2, y2)
+        tramo(c.linea, 3, x1, y1, x2, y2)
+    else
+        c.sombra:hide()
+        c.linea:hide()
+    end
+    -- fuera de la vista: flecha en el borde, girada hacia el objetivo
+    local fx, fy = bx, by
+    if dentro then
+        c.flecha:hide()
+    else
+        if t0 then
+            fx, fy = ax + (bx - ax) * t1, ay + (by - ay) * t1
+        else
+            fx, fy = bordeHacia(bx, by, zona)
+        end
+        c.flecha:setPosition({ x = math.floor(fx - 8), y = math.floor(fy - 8) })
+        c.flecha:setRotation(math.deg(atan2(by - ay, bx - ax)))
+        c.flecha:show()
+        c.flecha:raise()
+    end
+    -- otro piso: flecha arriba o abajo junto al final de la ruta
+    if d.z ~= yo.z then
+        c.piso:setImageSource(IMG_OBJ .. (d.z < yo.z and 'piso-arriba' or 'piso-abajo'))
+        c.piso:setPosition({ x = math.floor(fx + 6), y = math.floor(fy - 18) })
+        c.piso:show()
+        c.piso:raise()
+    else
+        c.piso:hide()
+    end
+end
+
+local function pintarRuta()
+    local yo = g_game.getLocalPlayer()
+    local m = ruta and porId(ruta)
+    local d = m and destinoDe(m)
+    local p = yo and yo:getPosition()
+    for k, mm in ipairs(minimapas()) do
+        if d and p then
+            dibujarRuta(mm, mm.esquina == true, d, p)
+        elseif capasRuta[mm] then
+            ocultarCapa(capasRuta[mm])
+        end
+    end
+    if filaRuta and not filaRuta:isDestroyed() then
+        local piso = d and p and textoPiso(d.z - p.z)
+        local texto = not d and 'Ruta marcada: sin lugar conocido' or piso and ('Ruta: ' .. piso) or 'Ruta marcada'
+        if filaRuta:getText() ~= texto then
+            filaRuta:setText(texto)
+        end
+    end
+end
+
+local function quitarCapasRuta()
+    for mm, c in pairs(capasRuta) do
+        for _, w in pairs(c) do
+            if not w:isDestroyed() then
+                w:destroy()
+            end
+        end
+    end
+    capasRuta = {}
+end
+
+local function arrancarCicloRuta()
+    if cicloRuta then
+        removeEvent(cicloRuta)
+        cicloRuta = nil
+    end
+    if ruta then
+        cicloRuta = cycleEvent(pintarRuta, 60) -- sigue al jugador, al zoom y al arrastre del mapa
+    end
+    pintarRuta()
+end
+
+-- Marca (o quita, si ya era esa) la ruta de una misión.
+function setRuta(id, forzar)
+    if id and not forzar and id == ruta then
+        id = nil
+    end
+    ruta = id
+    local clave = claveRuta()
+    if clave then
+        g_settings.set(clave, ruta or '')
+    end
+    pintarSeguimiento()
+    pintarZonas()
+    arrancarCicloRuta()
+    if modules.game_mapa and modules.game_mapa.pintarMisiones then
+        modules.game_mapa.pintarMisiones()
+    end
+end
+
+function rutaDesdeDiario()
+    if elegida then
+        setRuta(elegida)
+        if diario and diario:isVisible() then
+            pintarDiario()
+        end
+    end
+end
+
 -- Seguimiento en pantalla ----------------------------------------------------------------------------------------------
-local function pintarSeguimiento()
+-- La misión con ruta va primera y destacada; las demás, en el orden del servidor (hasta MAX_SEGUIDAS).
+function pintarSeguimiento()
+    if not seguimiento then
+        return
+    end
     for _, c in ipairs(seguimiento:getChildren()) do
         if c:getId() ~= 'titulo' then
             c:destroy()
         end
     end
+    filaRuta = nil
     seguimiento:setVisible(#activas > 0)
-    seguimiento.titulo:setText(plegado and ('Misiones (' .. #activas .. ')') or 'Misiones')
+    local cab = seguimiento.titulo
+    cab.titulo:setText('Misiones')
+    cab.cuenta:setText(tostring(#activas))
+    cab:setTooltip(plegado and 'Clic: mostrar las misiones' or 'Clic: plegar')
     if plegado then
         return
     end
-    for i, m in ipairs(activas) do
+    local orden = {}
+    local conRuta = ruta and porId(ruta)
+    if conRuta then
+        table.insert(orden, conRuta)
+    end
+    for _, m in ipairs(activas) do
+        if m ~= conRuta then
+            table.insert(orden, m)
+        end
+    end
+    for i, m in ipairs(orden) do
         if i > MAX_SEGUIDAS then
             break
         end
-        local n = g_ui.createWidget('MiSegNombre', seguimiento)
+        local b = g_ui.createWidget('MiSegMision', seguimiento)
+        local marcada = m.id == ruta
+        b:setOn(marcada)
+        b:setTooltip(marcada and 'Clic: quitar la ruta' or 'Clic: marcar la ruta en el mapa')
+        b.onClick = function()
+            setRuta(m.id)
+        end
+        local n = g_ui.createWidget('MiSegNombre', b)
         n:setText(m.nombre)
-        n:setColor(m.completa and ORO or T.text)
+        n:setColor(m.completa and ORO or DIFICULTAD[m.color] or T.text)
         if m.completa then
-            local l = g_ui.createWidget('MiSegLinea', seguimiento)
-            l:setText('Entrega ' .. m.recibe)
+            local l = g_ui.createWidget('MiSegObjetivo', b)
+            l:setText('Entrega a ' .. m.recibe)
             l:setColor(ORO)
+            l.casilla:setBackgroundColor(ORO)
+            l.casilla:setBorderColor(ORO)
         else
             for _, o in ipairs(m.objetivos) do
-                if o.actual < o.total then
-                    local l = g_ui.createWidget('MiSegLinea', seguimiento)
-                    l:setText(o.total > 1 and (o.actual .. '/' .. o.total .. '  ' .. o.texto) or o.texto)
+                local hecho = o.actual >= o.total
+                local l = g_ui.createWidget('MiSegObjetivo', b)
+                l:setText(o.texto)
+                l:setColor(hecho and APAGADO or T.text)
+                if o.total > 1 then
+                    local cuenta = math.min(o.actual, o.total) .. '/' .. o.total
+                    l.cuenta:setText(cuenta)
+                    l.cuenta:setColor(hecho and T.ok or T.text)
+                    l:setTextOffset({ x = 14 + #cuenta * 7 + 6, y = 0 }) -- Geist Mono 12: unos 7 px por cifra
+                end
+                if hecho then
+                    l.casilla:setBackgroundColor(T.ok)
+                    l.casilla:setBorderColor(T.ok)
                 end
             end
         end
+        if marcada then
+            filaRuta = g_ui.createWidget('MiSegRuta', b)
+        end
     end
+    if #orden > MAX_SEGUIDAS then
+        local mas = g_ui.createWidget('GameTextSmall', seguimiento)
+        mas:setMarginTop(6)
+        mas:setText('y ' .. (#orden - MAX_SEGUIDAS) .. ' m\225s en el diario (L)')
+    end
+    pintarRuta()
 end
 
 function plegar()
@@ -371,34 +694,44 @@ local function onOpcode(protocol, opcode, buffer)
     end
     if tipo == 'E' then
         activas, marcas = d.activas or {}, d.marcas or {}
+        if ruta and not porId(ruta) then -- entregada o abandonada: la ruta se quita sola
+            ruta = nil
+            local clave = claveRuta()
+            if clave then g_settings.set(clave, '') end
+            arrancarCicloRuta()
+        end
         pintarSeguimiento()
         if diario:isVisible() then
             pintarDiario()
         end
         pintarMarcas()
         pintarZonas()
+        if modules.game_mapa and modules.game_mapa.pintarMisiones then
+            modules.game_mapa.pintarMisiones()
+        end
     elseif tipo == 'V' then
         abrirVentana(d)
     end
 end
 
--- Marcas de objetivos en el minimapa de la esquina y en el mapa (M), como WoW: círculo dorado donde se caza o se
--- recoge y un ícono para hablar, llegar o entregar. El servidor manda «donde» en cada misión activa
--- (server/scripts/misiones/misiones.lua: dondeDe). Íconos: arte/iconos-objetivos/build.py.
-local IMG_OBJ = '/modules/game_misiones/images/'
-local zonas = {} -- { w, mm, z, r, tam }
+-- Marcas de objetivos en el minimapa de la esquina y en el mapa (M), como WoW. El servidor manda «donde» en cada misión
+-- activa (server/scripts/misiones/misiones.lua: dondeDe). Íconos: arte/iconos-objetivos/build.py (disco de acento de
+-- 19 px; la misión con ruta, 23 px con aro claro). Las zonas de caza y recogida, un círculo translúcido a su radio.
+-- 23-oct: el minimapa de la esquina ya no está dentro de «mainmappanel» (game_hud lo mueve al marco pizarra), así que
+-- se pide a game_minimap; antes no se encontraba y no salía ninguna marca. En el mapa (M) se pintan después de los
+-- lugares (game_mapa llama a pintarZonas) para que no queden debajo del ícono del NPC.
+local zonas = {} -- { w, mm, z, r, tam, redondo }
 local cicloZonas = nil
 local TIPO = { caza = 'Cazar', recoger = 'Recoger', llegar = 'Ir a', hablar = 'Hablar', entregar = 'Entregar' }
 
-local function minimapas()
+function minimapas()
     local l = {}
-    local esquina = rootWidget:recursiveGetChildById('mainmappanel')
-    local m1 = esquina and esquina:recursiveGetChildById('minimap')
+    local m1 = modules.game_minimap and modules.game_minimap.getMiniMapUi and modules.game_minimap.getMiniMapUi()
     if m1 then
+        m1.esquina = true
         table.insert(l, m1)
     end
-    local ventanaMapa = rootWidget:recursiveGetChildById('ventanaMapa')
-    local m2 = ventanaMapa and ventanaMapa:getChildById('mapa')
+    local m2 = modules.game_mapa and modules.game_mapa.getMapa and modules.game_mapa.getMapa()
     if m2 then
         table.insert(l, m2)
     end
@@ -412,7 +745,7 @@ local function quitarZonas()
     zonas = {}
 end
 
-local function ajustarZonas()
+function ajustarZonas()
     for _, z in ipairs(zonas) do
         local cam = z.mm:getCameraPosition()
         local ver = cam ~= nil and cam.z == z.z
@@ -436,30 +769,58 @@ end
 
 function pintarZonas()
     quitarZonas()
-    for k, mm in ipairs(minimapas()) do
+    local orden = {}
+    for _, m in ipairs(activas) do
+        if m.id ~= ruta then
+            table.insert(orden, m)
+        end
+    end
+    local conRuta = ruta and porId(ruta)
+    if conRuta then
+        table.insert(orden, conRuta) -- la última: queda encima de las demás
+    end
+    for _, mm in ipairs(minimapas()) do
         mm:setClipping(true) -- lo que se sale del recuadro del minimapa no se dibuja
-        local redondo = k == 1 and mm:getParent():getParent():getId() == 'mainmappanel'
-        for _, m in ipairs(activas) do
+        local redondo = mm.esquina == true
+        for _, m in ipairs(orden) do
+            local marcada = m.id == ruta
             for _, d in ipairs(m.donde or {}) do
                 local pos = { x = d.x, y = d.y, z = d.z }
                 if d.r > 0 then
                     local area = g_ui.createWidget('UIWidget')
                     area:setImageSource(IMG_OBJ .. 'zona')
                     area:setPhantom(true)
+                    area:setOpacity(marcada and 1 or 0.6)
                     mm:insertChild(1, area) -- debajo de cruces, banderas y lugares
                     mm:centerInPosition(area, pos)
                     table.insert(zonas, { w = area, mm = mm, z = d.z, r = d.r, redondo = redondo })
                 end
-                local icono = g_ui.createWidget('UIWidget', mm)
-                icono:setImageSource(IMG_OBJ .. 'obj-' .. d.tipo)
-                icono:setSize({ width = 13, height = 13 })
-                icono:setTooltip((TIPO[d.tipo] or '') .. ': ' .. m.nombre)
+                local icono = g_ui.createWidget('MiMarcaObjetivo', mm)
+                icono:setImageSource(IMG_OBJ .. 'obj-' .. d.tipo .. (marcada and '-sel' or ''))
+                local tam = marcada and 23 or 19
+                icono:setSize({ width = tam, height = tam })
+                icono:setTooltip((TIPO[d.tipo] or '') .. ': ' .. m.nombre .. '\n' ..
+                    (marcada and 'Clic: quitar la ruta' or 'Clic: marcar la ruta'))
+                icono.onMouseRelease = function(self, mousePos, boton)
+                    if boton == MouseLeftButton then
+                        setRuta(m.id)
+                        return true
+                    end
+                    return false
+                end
                 mm:centerInPosition(icono, pos)
                 table.insert(zonas, { w = icono, mm = mm, z = d.z, r = 0, redondo = redondo })
             end
         end
     end
     ajustarZonas()
+    -- la ruta va debajo de las marcas recién creadas
+    for mm, c in pairs(capasRuta) do
+        if not c.linea:isDestroyed() then
+            mm:moveChildToIndex(c.sombra, 1)
+            mm:moveChildToIndex(c.linea, 2)
+        end
+    end
 end
 
 -- Para probar sin servidor: modules.game_misiones.probar('E', '<json>')
@@ -482,11 +843,11 @@ function misionesController:onInit()
     OtmmoVentanas.recordar(diario, 'diario') -- posición entre sesiones (fase 4)
     diario:hide()
     seguimiento = g_ui.loadUI('seguimiento', modules.game_interface.getRootPanel())
-    -- a la izquierda de la columna derecha (minimapa, aljaba, bolsas): encima de ella tapaba esas ventanas (22-oct)
+    -- sitio provisional: game_hud lo pone a la izquierda del marco del minimapa al montar el HUD
     seguimiento:addAnchor(AnchorTop, 'parent', AnchorTop)
-    seguimiento:addAnchor(AnchorRight, 'gameRightExtraPanel', AnchorLeft)
+    seguimiento:addAnchor(AnchorRight, 'parent', AnchorRight)
     seguimiento:setMarginTop(8)
-    seguimiento:setMarginRight(10)
+    seguimiento:setMarginRight(272)
     seguimiento:hide()
     plegado = g_settings.getBoolean('misionesPlegado', false)
     ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
@@ -508,6 +869,10 @@ function misionesController:onGameStart()
         removeEvent(cicloZonas)
     end
     cicloZonas = cycleEvent(ajustarZonas, 400) -- piso y zoom de cada minimapa
+    local clave = claveRuta()
+    local guardada = clave and g_settings.getString(clave) or ''
+    ruta = guardada ~= '' and guardada or nil -- se confirma al llegar el estado (si ya no existe, se quita)
+    arrancarCicloRuta()
     enviar('P')
 end
 
@@ -524,8 +889,13 @@ function misionesController:onGameEnd()
         removeEvent(cicloZonas)
         cicloZonas = nil
     end
+    if cicloRuta then
+        removeEvent(cicloRuta)
+        cicloRuta = nil
+    end
     quitarZonas()
-    activas, marcas = {}, {}
+    quitarCapasRuta()
+    activas, marcas, ruta = {}, {}, nil
     cerrarVentana()
     if diario then diario:hide() end
     if seguimiento then seguimiento:hide() end

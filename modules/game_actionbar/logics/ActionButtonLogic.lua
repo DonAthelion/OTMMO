@@ -628,10 +628,11 @@ function setupButtonTooltip(button, isEmpty)
 
     local cache = getButtonCache(button)
     if isEmpty then
-        local tooltip = "Action Button " .. button:getId()
-        local hotkeyDesc = cache.hotkey ~= nil and cache.hotkey or "None"
-        tooltip = tooltip .. "\n\nAction:  " .. "None"
-        tooltip = tooltip .. "\nHotkeys:  " .. hotkeyDesc
+        -- OT-MMO (23-oct): textos en español; cómo llenarla (arrastrar o clic derecho)
+        local hotkeyDesc = cache.hotkey ~= nil and cache.hotkey or "sin tecla"
+        local tooltip = "Casilla vacía (tecla: " .. hotkeyDesc .. ")"
+        tooltip = tooltip .. "\nArrastra aquí un hechizo del libro (P) o un objeto de las bolsas (B)."
+        tooltip = tooltip .. "\nClic derecho: asignar o cambiar la tecla."
         if button.item then
             button.item:setTooltip(tooltip)
         end
@@ -646,16 +647,16 @@ function setupButtonTooltip(button, isEmpty)
         end
         local cooldown = ((data.exhaustion or 0) / 1000)
         local mana = data.mana or 0
-        return " Cooldown:  " .. cooldown .. "s\n" .. "         Mana:  " .. mana
+        return "Recarga:  " .. cooldown .. " s\n" .. "Maná:  " .. mana
     end
 
     if cache.actionType == UseTypes["chatText"] then
         if not cache.isSpell then
-            actionDesc = 'Say: "' .. lineBreaks(cache.param, 44, 36) .. '"\n'
-            actionDesc = actionDesc .. "Auto sent:  " .. (cache.sendAutomatic and "Yes" or "No")
+            actionDesc = 'Decir: "' .. lineBreaks(cache.param, 44, 36) .. '"\n'
+            actionDesc = actionDesc .. "Se envía solo:  " .. (cache.sendAutomatic and "sí" or "no")
         else
-            actionDesc = "Cast " .. Spells.getSpellNameByWords(spellData.words) .. "\n"
-            actionDesc = actionDesc .. "   Formula:  " .. cache.param .. "\n"
+            actionDesc = Spells.getSpellNameByWords(spellData.words) .. "\n"
+            actionDesc = actionDesc .. "Palabras:  " .. cache.param .. "\n"
             actionDesc = actionDesc .. spellStatsTooltip(spellData)
         end
     elseif cache.actionType == UseTypes["specialAction"] then
@@ -673,27 +674,26 @@ function setupButtonTooltip(button, isEmpty)
             local itemName = getItemNameById(button.item:getItem():getId()) ..
                                  ((cache.upgradeTier and cache.upgradeTier > 0) and " (Tier " .. cache.upgradeTier ..
                                      ")" or "")
-            actionDesc = tr(actionDesc, (button.item:isChecked() and "Unequip" or "Equip"), itemName)
+            actionDesc = tr(actionDesc, (button.item:isChecked() and "Quitarte" or "Equipar"), itemName)
         elseif button.item and button.item:getItem() then
             actionDesc = tr(actionDesc, getItemNameById(button.item:getItem():getId()))
         end
 
         local itemCount = player:getInventoryCount(button.cache.itemId, button.cache.upgradeTier)
-        actionDesc = actionDesc .. "\n    Amount:  " .. itemCount
+        actionDesc = actionDesc .. "\nCantidad:  " .. itemCount
         if cache.isRuneSpell and spellData then
             actionDesc = actionDesc .. "\n" .. spellStatsTooltip(spellData)
         end
     end
 
-    local hotkeyDesc = cache.hotkey ~= nil and cache.hotkey or "None"
-    local tooltip = "Action Button " .. button:getId()
+    local hotkeyDesc = cache.hotkey ~= nil and cache.hotkey or "sin tecla"
+    local tooltip = ""
 
     if cache.actionType == UseTypes["passiveAbility"] then
         tooltip = tooltip .. "\n\n Passive Ability:  " .. actionDesc
         tooltip = tooltip .. "\n            Hotkeys:  " .. hotkeyDesc
     else
-        tooltip = tooltip .. "\n\n       Action:  " .. actionDesc
-        tooltip = tooltip .. "\n   Hotkeys:  " .. hotkeyDesc
+        tooltip = actionDesc .. "\nTecla:  " .. hotkeyDesc
     end
 
     if button.item then
@@ -806,15 +806,15 @@ function configureButtonMouseRelease(button)
         if mouseButton == MouseRightButton then
             local menu = g_ui.createWidget('PopupMenu')
             menu:setGameMenu(true)
-            menu:addOption(button.cache.isSpell and tr('Edit Spell') or tr('Assign Spell'), function()
+            menu:addOption(button.cache.isSpell and 'Cambiar hechizo' or 'Asignar hechizo', function()
                 assignSpell(button)
             end)
             if button.item and button.item:getItemId() > 100 then
-                menu:addOption(tr('Edit Object'), function()
+                menu:addOption('Cambiar objeto', function()
                     assignItem(button, button.item:getItemId())
                 end)
             else
-                menu:addOption(tr('Assign Object'), function()
+                menu:addOption('Asignar objeto', function()
                     assignItemEvent(button)
                 end)
             end
@@ -824,17 +824,17 @@ function configureButtonMouseRelease(button)
                 buttonText = button.item.text:getText()
             end
 
-            menu:addOption(buttonText:len() > 0 and tr('Edit Text') or tr('Assign Text'), function()
+            menu:addOption(buttonText:len() > 0 and 'Cambiar texto' or 'Asignar texto', function()
                 assignText(button)
             end)
-            menu:addOption(button.cache.isPassive and tr('Edit Passive Ability') or tr('Assign Passive Ability'),
+            menu:addOption(button.cache.isPassive and 'Cambiar pasiva' or 'Asignar pasiva',
                 function()
                     assignPassive(button)
                 end)
-            menu:addOption(button.cache.specialAction and tr('Edit Action') or tr('Assign Action'), function()
+            menu:addOption(button.cache.specialAction and 'Cambiar acción' or 'Asignar acción', function()
                 assignSpecialAction(button, mousePos)
             end)
-            menu:addOption(button.cache.hotkey and tr('Edit Hotkey') or tr('Assign Hotkey'), function()
+            menu:addOption(button.cache.hotkey and 'Cambiar tecla' or 'Asignar tecla', function()
                 assignHotkey(button)
             end)
 
@@ -844,11 +844,11 @@ function configureButtonMouseRelease(button)
             if assignMultiAction then
                 local panelOpen = multiPanel and not multiPanel:isDestroyed() and multiPanel.button == button
                 if panelOpen then
-                    menu:addOption(tr('Close Multi-Action'), function()
+                    menu:addOption('Cerrar multiacción', function()
                         closeCurrentMultiActionPanel()
                     end)
                 else
-                    menu:addOption((hasMultiActions or hasMultiIcon) and tr('Edit Multi-Action') or tr('Assign Multi-Action'),
+                    menu:addOption((hasMultiActions or hasMultiIcon) and 'Cambiar multiacción' or 'Asignar multiacción',
                         function()
                             assignMultiAction(button)
                         end)
@@ -857,7 +857,7 @@ function configureButtonMouseRelease(button)
 
             if button.cache.actionType > 0 or hasMultiActions then
                 menu:addSeparator()
-                menu:addOption(tr('Clear Action'), function()
+                menu:addOption('Quitar de la barra', function()
                     if closeCurrentMultiActionPanel and multiPanel and multiPanel.button == button then
                         closeCurrentMultiActionPanel()
                     end

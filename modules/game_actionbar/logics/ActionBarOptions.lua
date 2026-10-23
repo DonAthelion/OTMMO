@@ -28,6 +28,16 @@ local function createActionBars()
         actionBars[i].isVertical = isVertical
         parent:moveChildToIndex(actionBars[i], index)
     end
+    -- OT-MMO (23-oct): dos barras abajo, como WoW: la principal (1-0) queda abajo del todo y la segunda (Shift+1-0)
+    -- encima, con 4 px de aire. Orden en el panel vertical: 3, 2, 1. (Este archivo se carga después de
+    -- ActionBarLayout.lua y su createActionBars es el que vale.)
+    bottomPanel:moveChildToIndex(actionBars[3], 1)
+    bottomPanel:moveChildToIndex(actionBars[2], 2)
+    bottomPanel:moveChildToIndex(actionBars[1], 3)
+    local caja = bottomPanel:getLayout()
+    if caja and caja.setSpacing then
+        caja:setSpacing(4)
+    end
 end
 
 function onCreateActionBars()

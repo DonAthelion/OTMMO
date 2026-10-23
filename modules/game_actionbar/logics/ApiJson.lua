@@ -959,6 +959,11 @@ function ApiJson.setCurrentHotkeySetName(name)
     return true
 end
 
+function ApiJson.getCurrentHotkeySetName()
+    ApiJson.bootstrap()
+    return ensureState().currentHotkeySetName
+end
+
 function ApiJson.createHotkeySet(name, sourceName)
     if not name or name == "" then
         return false
@@ -1148,6 +1153,31 @@ function ApiJson.getHotkeyEntries(chatMode)
     end
 
     return entries
+end
+
+-- OT-MMO (23-oct): cada cambio de la barra se guarda al momento (medio segundo después, agrupado). Antes solo se
+-- escribía al salir del juego: si se cerraba la pestaña, lo arrastrado a la barra se perdía.
+do
+    local pendiente = nil
+    local function guardarPronto()
+        if pendiente then return end
+        pendiente = scheduleEvent(function()
+            pendiente = nil
+            ApiJson.saveData()
+        end, 500)
+    end
+    for _, nombre in ipairs({ 'createOrUpdateText', 'createOrUpdateAction', 'createOrUpdatePassive',
+        'createOrUpdateSpecialAction', 'removeAction', 'createOrUpdateMultiAction', 'createOrUpdateMultiText',
+        'removeMultiAction', 'removeHotkey', 'clearHotkey', 'updateActionBarHotkey', 'setBarVisibility' }) do
+        local original = ApiJson[nombre]
+        if original then
+            ApiJson[nombre] = function(...)
+                local r = { original(...) }
+                guardarPronto()
+                return (unpack or table.unpack)(r)
+            end
+        end
+    end
 end
 
 return ApiJson

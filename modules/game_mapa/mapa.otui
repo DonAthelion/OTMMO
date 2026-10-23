@@ -6,6 +6,8 @@ MapaFila < UIWidget
   focusable: false
   $hover:
     background-color: $otmmo-surface-hover
+  $on:
+    background-color: $otmmo-surface
 
   UIWidget
     id: icono
@@ -59,6 +61,27 @@ MainWindow
     clipping: true
     border-width: 1
     border-color: $otmmo-border
+
+  // zoom: abajo a la izquierda, dentro del mapa (game_mapa.lua los apaga en el límite)
+  GameIconButton
+    id: zoomMas
+    anchors.left: mapa.left
+    anchors.bottom: zoomMenos.top
+    margin-left: 8
+    margin-bottom: 4
+    icon-source: /images/game/hud/iconos/zoom-mas
+    tooltip: Acercar
+    @onClick: modules.game_mapa.zoomMas()
+
+  GameIconButton
+    id: zoomMenos
+    anchors.left: mapa.left
+    anchors.bottom: mapa.bottom
+    margin-left: 8
+    margin-bottom: 8
+    icon-source: /images/game/hud/iconos/zoom-menos
+    tooltip: Alejar
+    @onClick: modules.game_mapa.zoomMenos()
 
   Label
     id: zona
@@ -116,7 +139,7 @@ MainWindow
     ttf-font: geist
     ttf-font-size: 11
     color: $otmmo-text-2
-    text: Rueda: acercar o alejar. Arrastra para mover. Clic: caminar hasta ahí.
+    text: Rueda o + y -: acercar o alejar. Arrastra para mover. Clic: caminar hasta ahí. Clic en una misión: marcar la ruta.
 
   Button
     id: centrar

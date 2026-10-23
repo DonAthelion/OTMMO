@@ -2,6 +2,9 @@
 -- (data/mapa-mundo.otmm, tools/map-editor/scripts/generar_minimapa.mts); encima van los lugares que manda el servidor
 -- (server/scripts/mapa.lua, opcode 113 «L|[…]»), los rótulos de cada zona, las marcas de misión de game_misiones
 -- («!» / «?» sobre el lugar del NPC) y tu posición.
+-- 23-oct: objetivos de misión encima de los lugares (antes quedaban debajo del ícono del NPC), grupo «Misiones» en la
+-- lista (clic = marcar la ruta y centrar), zoom de -2 a 3 con botones + y - que se apagan en el límite, rueda a un paso
+-- por gesto (game_minimap.ruedaConPausa) y el zoom se recuerda entre sesiones.
 local OPCODE = 113
 local IMG = '/modules/game_mapa/images/'
 local MARCA = { ['!'] = '/modules/game_misiones/images/marca-mision', ['?'] = '/modules/game_misiones/images/marca-entrega' }
@@ -30,6 +33,12 @@ local ventana, mapa = nil, nil
 local lugares = {}      -- lo que mandó el servidor
 local encima = {}       -- widgets sobre el mapa (lugares, rótulos, marcas)
 local marcasW = {}
+local ZOOM_MIN, ZOOM_MAX, ZOOM_INICIAL = -2, 3, 1
+local filasMision = {}  -- filas del grupo «Misiones» de la lista
+
+function getMapa()
+    return mapa
+end
 
 local function zonaDe(pos)
     for _, z in ipairs(ZONAS) do
@@ -115,8 +124,13 @@ local function pintar()
         poner(w, { x = l.x, y = l.y, z = l.z })
     end
     pintarMarcas()
+    -- objetivos de misión: encima de los lugares
+    if modules.game_misiones and modules.game_misiones.pintarZonas then
+        modules.game_misiones.pintarZonas()
+    end
     -- lista de la derecha, por zona
     ventana.lista:destroyChildren()
+    filasMision = {}
     for _, g in ipairs(GRUPOS) do
         local titulo = g_ui.createWidget('MapaZona', ventana.lista)
         titulo:setText(g)
@@ -132,7 +146,76 @@ local function pintar()
             end
         end
     end
+    pintarMisiones()
     verPiso()
+end
+
+-- Grupo «Misiones» al principio de la lista: una fila por misión activa con el ícono de su objetivo más cercano.
+-- Clic: marca (o quita) la ruta y centra el mapa en el objetivo.
+function pintarMisiones()
+    if not ventana then
+        return
+    end
+    for _, w in ipairs(filasMision) do
+        if not w:isDestroyed() then
+            w:destroy()
+        end
+    end
+    filasMision = {}
+    local gm = modules.game_misiones
+    local activas = gm and gm.getActivas and gm.getActivas() or {}
+    if #activas == 0 then
+        return
+    end
+    local ruta = gm.getRuta()
+    local titulo = g_ui.createWidget('MapaZona')
+    titulo:setText('Misiones')
+    titulo:setMarginTop(0)
+    ventana.lista:insertChild(1, titulo)
+    table.insert(filasMision, titulo)
+    for i, m in ipairs(activas) do
+        local d = gm.destinoDe(m)
+        local fila = g_ui.createWidget('MapaFila')
+        ventana.lista:insertChild(i + 1, fila)
+        fila.icono:setImageSource('/modules/game_misiones/images/obj-' .. (d and d.tipo or 'llegar'))
+        fila.nombre:setText(m.nombre)
+        fila:setOn(m.id == ruta)
+        fila.nombre:setColor(m.id == ruta and OtmmoTheme.color.accent or OtmmoTheme.color.text)
+        fila:setTooltip(m.id == ruta and 'Clic: quitar la ruta' or 'Clic: marcar la ruta y centrar el mapa')
+        fila.onClick = function()
+            gm.setRuta(m.id)
+            local destino = gm.destinoDe(m)
+            if destino then
+                mapa:setCameraPosition({ x = destino.x, y = destino.y, z = destino.z })
+            end
+        end
+        table.insert(filasMision, fila)
+    end
+    local primeraZona = ventana.lista:getChildByIndex(#activas + 2)
+    if primeraZona then
+        primeraZona:setMarginTop(12)
+    end
+end
+
+-- Zoom: botones + y - sobre el mapa, apagados en el límite; se guarda entre sesiones.
+local function refrescarZoom()
+    if not mapa then
+        return
+    end
+    local z = mapa:getZoom()
+    ventana.zoomMas:setEnabled(z < mapa:getMaxZoom())
+    ventana.zoomMenos:setEnabled(z > mapa:getMinZoom())
+    g_settings.set('mapaZoom', z)
+end
+
+function zoomMas()
+    mapa:zoomIn()
+    refrescarZoom()
+end
+
+function zoomMenos()
+    mapa:zoomOut()
+    refrescarZoom()
 end
 
 -- Solo con la ventana abierta: cerrada, la cámara no está puesta y setCrossPosition fallaría. Un error aquí corta la
@@ -166,6 +249,8 @@ function toggle()
     ventana:raise()
     ventana:focus()
     pintarMarcas()
+    pintarMisiones()
+    refrescarZoom()
     verPiso()
     centrar()
 end
@@ -190,7 +275,17 @@ function mapaController:onInit()
         local b = mapa:getChildById(id)
         if b then b:hide() end
     end
-    mapa:setZoom(1)
+    local fijarMin = mapa.setMinZoom or mapa.setMixZoom -- en C++ se enlazó con errata («setMixZoom»)
+    fijarMin(mapa, ZOOM_MIN)
+    mapa:setMaxZoom(ZOOM_MAX)
+    local guardado = g_settings.getNumber('mapaZoom', ZOOM_INICIAL)
+    if modules.game_minimap and modules.game_minimap.encajarZoom then
+        modules.game_minimap.encajarZoom(mapa, guardado)
+        modules.game_minimap.ruedaConPausa(mapa, refrescarZoom)
+    else
+        mapa:setZoom(ZOOM_INICIAL)
+    end
+    refrescarZoom()
     -- el ancla de los widgets no sigue al piso: al cambiar de piso (Ctrl + rueda) se esconden los de otro piso
     mapa.onCameraPositionChange = function(self, pos)
         UIMinimap.onCameraPositionChange(self, pos)

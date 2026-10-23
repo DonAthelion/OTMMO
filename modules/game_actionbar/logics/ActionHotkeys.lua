@@ -168,18 +168,16 @@ function assignHotkey(button)
         end
     end
 
+    -- OT-MMO (23-oct): textos en español
     local barN = button:getParent():getParent().n
+    local casilla = tonumber(button:getId():match('%.(%d+)$')) or 0
     local barDesc
     if barN < 4 then
-        barDesc = "Bottom"
-    elseif barN < 7 then
-        barDesc = "Left"
+        barDesc = (barN == 1 and 'Barra principal' or ('Barra ' .. barN)) .. ', casilla ' .. casilla
     else
-        barDesc = "Right"
+        barDesc = 'Barra lateral ' .. barN .. ', casilla ' .. casilla
     end
-
-    barDesc = barDesc .. " Action Bar: Action Button " .. button:getId()
-    ui:setTitle('Edit Hotkey for "' .. barDesc .. '"')
+    ui:setTitle('Tecla: ' .. barDesc)
 
     local chatMode = ActionBarController:findWidget("#chatMode")
     local display = ActionBarController:findWidget("#display")
@@ -189,7 +187,7 @@ function assignHotkey(button)
     local buttonClear = ActionBarController:findWidget("#buttonClear")
     local buttonClose = ActionBarController:findWidget("#buttonClose")
 
-    desc:setText('Click "Ok" to assign the hotkey. Click "Clear" to remove the hotkey from "' .. barDesc .. '".')
+    desc:setText('Pulsa la tecla o la combinación (por ejemplo Shift+1). Aceptar la asigna; Quitar deja la casilla sin tecla.')
 
     local currentHotkey = (button.cache and button.cache.hotkey) or ""
     if currentHotkey ~= "" then
@@ -201,9 +199,9 @@ function assignHotkey(button)
 
     local chatOn = modules.game_console.isChatEnabled()
     if chatOn then
-        chatMode:setText('Mode: "Chat On"')
+        chatMode:setText('Modo: con el chat activo')
     else
-        chatMode:setText('Mode: "Chat Off"')
+        chatMode:setText('Modo: sin chat')
     end
 
     ui:grabKeyboard()
@@ -229,25 +227,25 @@ function assignHotkey(button)
         buttonOk:setEnabled(true)
         if isHotkeyUsed(keyCombo) then
             warning:setVisible(true)
-            warning:setText("This hotkey is already in use in Action Bar and will be overwritten.")
+            warning:setText("Esa tecla ya está en otra casilla: pasará a esta.")
         end
 
         -- check game_hotkeys
         if isHotkeyUsedByGameHotkeys(keyCombo) then
             warning:setVisible(true)
-            warning:setText("This hotkey is already in use in Hotkeys Manager and will be overwritten.")
+            warning:setText("Esa tecla ya tiene un atajo: se sustituirá.")
         end
 
         -- check keybinds
         if isHotkeyUsedByKeybinds(keyCombo) then
             warning:setVisible(true)
-            warning:setText("This hotkey is already in use in Keybinds and will be overwritten.")
+            warning:setText("Esa tecla la usa el juego (moverse, ventanas...): elige otra.")
             buttonOk:disable()
             return true
         end
         if table.contains(blockedKeys, keyCombo) then
             warning:setVisible(true)
-            warning:setText("This hotkey is already in use and cannot be overwritten.")
+            warning:setText("Esa tecla no se puede usar.")
             buttonOk:setEnabled(false)
         end
         return true

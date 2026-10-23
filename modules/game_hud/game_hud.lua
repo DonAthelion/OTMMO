@@ -8,8 +8,12 @@
 --   que lleva dentro. Es solo presentación sobre los contenedores abiertos del protocolo de Tibia (cada
 --   casilla tiene su posición real, así arrastrar, usar y equipar van al servidor como siempre); las
 --   ventanas normales de esas mochilas se ocultan.
--- · Micromenú: grupo aparte a la derecha de la barra de acción, 6 botones con íconos de línea propios y contadores;
+-- · Micromenú: grupo aparte abajo a la derecha, 6 botones con íconos de línea propios y contadores;
 --   lo que no cabe va en el menú «Más» o en la columna derecha del minimapa (y todo sigue con su tecla).
+-- · 23-oct (pedido del usuario): todo lo de la derecha va pegado al borde derecho de la pantalla, sin hueco: el marco del
+--   minimapa, el micromenú, Personaje, Bolsas y la columna de Tibia (Enemigos, Amigos). acomodarDerecha() los apila sin
+--   encimarlos: Personaje bajo el minimapa (a la izquierda de Enemigos si esa columna tiene algo abierto), Bolsas sobre
+--   el micromenú (a la izquierda de Enemigos si chocarían). Lo que el jugador arrastra a mano se queda donde lo dejó.
 hudController = Controller:new()
 
 local CLASES = { [1] = 'Guardián', [2] = 'Cazador', [3] = 'Hechicero', [4] = 'Druida', [6] = 'Brujo' } -- vocación del cliente
@@ -50,8 +54,8 @@ local BOTONES = {
 
 -- Columnas del minimapa: izquierda = el mapa; derecha = accesos.
 local BOTONES_MAPA_IZQ = {
-    { 'zoomMas', 'Acercar', 'zoom-mas', function() modules.game_minimap.zoomIn() end },
-    { 'zoomMenos', 'Alejar', 'zoom-menos', function() modules.game_minimap.zoomOut() end },
+    { 'zoomMas', 'Acercar', 'zoom-mas', function() modules.game_minimap.zoomIn() refrescarZoom() end },
+    { 'zoomMenos', 'Alejar', 'zoom-menos', function() modules.game_minimap.zoomOut() refrescarZoom() end },
     { 'centrar', 'Centrar en mí', 'centrar', function() modules.game_minimap.resetMap() end },
     { 'mapa', 'Mapa (M)', 'mapa', function() modules.game_mapa.toggle() end },
 }
@@ -83,7 +87,12 @@ function abrirMas(boton)
     menu:addOption('Oficios', function() g_game.talk('!oficios') end)
     menu:addOption('Contratos', contrato)
     menu:addSeparator()
-    menu:addOption(barraBloqueada() and 'Desbloquear la barra' or 'Bloquear la barra', alternarBloqueo)
+    menu:addOption(barraBloqueada() and 'Desbloquear las barras' or 'Bloquear las barras', alternarBloqueo)
+    local ab = modules.game_actionbar
+    if ab and ab.segundaBarraVisible then
+        menu:addOption(ab.segundaBarraVisible() and 'Ocultar la segunda barra' or 'Mostrar la segunda barra',
+            function() ab.alternarSegundaBarra() end)
+    end
     menu:addOption('Opciones', function() modules.client_options.toggle() end)
     menu:addSeparator()
     menu:addOption('Salir', function() modules.game_interface.tryLogout(true) end)
@@ -104,11 +113,82 @@ local function contador(boton, n)
     boton.contador:setText(n and n > 9 and '9+' or tostring(n or ''))
 end
 
+-- + y - del minimapa: apagados en el límite del zoom (game_minimap).
+function refrescarZoom()
+    local mm = modules.game_minimap
+    if not mm or not mm.getZoomEstado then return end
+    local z, zmin, zmax = mm.getZoomEstado()
+    if botones.zoomMas then botones.zoomMas:setEnabled(z < zmax) end
+    if botones.zoomMenos then botones.zoomMenos:setEnabled(z > zmin) end
+end
+
+-- Columna derecha ------------------------------------------------------------------------------------------------------
+-- Borde inferior de lo que hay abierto en la columna de Tibia (Enemigos, Amigos...) y su ancho; nil si está vacía.
+local function columnaTibia()
+    local panel = modules.game_interface.getRightPanel()
+    if not panel or not panel:isVisible() then return nil end
+    local principal = modules.game_interface.getMainRightPanel()
+    local abajo = nil
+    for _, w in ipairs(panel:getChildren()) do
+        if w ~= principal and w:isVisible() and w:getHeight() > 0 then
+            local b = w:getY() + w:getHeight()
+            if not abajo or b > abajo then abajo = b end
+        end
+    end
+    return abajo, panel:getWidth()
+end
+
+local ultimoAcomodo = nil
+function acomodarDerecha()
+    if not marcoMapa or not micromenu then return end
+    local abajoTibia, anchoTibia = columnaTibia()
+    local bajoMapa = marcoMapa:getMarginTop() + marcoMapa:getHeight() + 8
+    local arriba = micromenu:getY() - 8 - (bolsas and bolsas:getHeight() or 0)
+    local choca = abajoTibia ~= nil and abajoTibia > arriba
+    local seg = modules.game_interface.getRootPanel():getChildById('seguimientoMisiones')
+    local personajeVisible = personaje and personaje:isVisible() and not personaje.movida
+    local clave = table.concat({ tostring(abajoTibia ~= nil), tostring(anchoTibia), tostring(choca), bajoMapa,
+        tostring(personaje and personaje.movida), tostring(bolsas and bolsas.movida), tostring(personajeVisible),
+        tostring(seg and seg:isVisible()) }, '|')
+    if clave == ultimoAcomodo then return end -- cada segundo: solo se reancla si algo cambió
+    ultimoAcomodo = clave
+    if personaje and not personaje.movida then
+        personaje:breakAnchors()
+        personaje:addAnchor(AnchorTop, 'parent', AnchorTop)
+        personaje:addAnchor(AnchorRight, 'parent', AnchorRight)
+        personaje:setMarginTop(bajoMapa)
+        personaje:setMarginRight(abajoTibia and anchoTibia or 0)
+    end
+    -- el seguimiento de misiones va a la izquierda del minimapa; si Personaje está abierto a la izquierda de la columna
+    -- de Tibia (le taparía), el seguimiento se corre a la izquierda de Personaje
+    if seg then
+        seg:breakAnchors()
+        seg:addAnchor(AnchorTop, 'marcoMinimapa', AnchorTop)
+        if personajeVisible and abajoTibia then
+            seg:addAnchor(AnchorRight, 'parent', AnchorRight)
+            seg:setMarginRight(anchoTibia + personaje:getWidth() + 8)
+        else
+            seg:addAnchor(AnchorRight, 'marcoMinimapa', AnchorLeft)
+            seg:setMarginRight(8)
+        end
+        seg:setMarginTop(0)
+    end
+    if bolsas and not bolsas.movida then
+        bolsas:breakAnchors()
+        bolsas:addAnchor(AnchorBottom, 'micromenu', AnchorTop)
+        bolsas:addAnchor(AnchorRight, 'parent', AnchorRight)
+        bolsas:setMarginBottom(8)
+        bolsas:setMarginRight(choca and anchoTibia or 0)
+    end
+end
+
 local function refrescarContadores()
     local m = modules.game_misiones
     contador(botones.misiones, m and m.getListas and m.getListas() or nil)
     local t = modules.game_talentos
     contador(botones.talentos, t and t.getLibres and t.getLibres() or nil)
+    refrescarZoom()
+    acomodarDerecha()
 end
 
 local function ventanaEnemigos()
@@ -205,10 +285,12 @@ function togglePersonaje()
     if not personaje then return end
     if personaje:isVisible() then
         personaje:hide()
+        acomodarDerecha()
     else
         montarEquipo()
         personaje:show()
         personaje:raise()
+        acomodarDerecha()
         refrescarPersonaje()
     end
     marcar('personaje', personaje:isVisible())
@@ -287,13 +369,7 @@ local function pintarBolsas()
     bolsas.oro:setText(tostring(oro))
     bolsas.cuenta:setText(string.format('%d / %d', usadas, total))
     bolsas:setHeight(36 + (#lista == 0 and 44 or filas * 36) + 8 + 18 + 12)
-    if not bolsas.movida then -- pegada encima del micromenú mientras el jugador no la arrastre
-        bolsas:breakAnchors()
-        bolsas:addAnchor(AnchorBottom, 'micromenu', AnchorTop)
-        bolsas:addAnchor(AnchorRight, 'parent', AnchorRight)
-        bolsas:setMarginBottom(6)
-        bolsas:setMarginRight(10)
-    end
+    acomodarDerecha() -- pegada encima del micromenú mientras el jugador no la arrastre
 end
 
 local function programarPintado()
@@ -436,6 +512,11 @@ local function montarMinimapa()
     if panel then
         panel:setMarginTop(marcoMapa:getMarginTop() + marcoMapa:getHeight() + 8)
     end
+    -- la columna de Tibia, pegada al borde derecho (sin hueco)
+    local columna = modules.game_interface.getRightPanel()
+    if columna then
+        columna:setMarginRight(0)
+    end
 end
 
 -- Arranque --------------------------------------------------------------------------------------
@@ -511,7 +592,7 @@ local function montar()
         seg:addAnchor(AnchorTop, 'marcoMinimapa', AnchorTop)
         seg:addAnchor(AnchorRight, 'marcoMinimapa', AnchorLeft)
         seg:setMarginTop(0)
-        seg:setMarginRight(12)
+        seg:setMarginRight(8)
     end
     -- Enemigos y Amigos ya no están fijas en el panel derecho: solo se abren desde el micromenú
     local guardado = g_settings.getNode('game_hud') or {}
@@ -520,6 +601,9 @@ local function montar()
     local vip = modules.game_viplist and modules.game_viplist.vipWindow
     if vip and vip:isVisible() ~= (guardado.amigos == true) then modules.game_viplist.toggle() end
     refrescarEstados()
+    refrescarZoom()
+    ultimoAcomodo = nil
+    acomodarDerecha()
 end
 
 function hudController:onInit()
@@ -563,18 +647,19 @@ function hudController:onGameStart()
         OtmmoVentanas.recordar(personaje, 'personaje')
         OtmmoVentanas.recordar(bolsas, 'bolsas')
         micromenu = g_ui.createWidget('Micromenu', raiz)
-        -- grupo aparte a la derecha de la barra de acción, centrado con ella (A.6b)
-        micromenu:addAnchor(AnchorLeft, 'gameBottomActionPanel', AnchorRight)
-        micromenu:addAnchor(AnchorVerticalCenter, 'gameBottomActionPanel', AnchorVerticalCenter)
-        micromenu:setMarginLeft(12)
+        -- grupo aparte abajo a la derecha, pegado al borde (23-oct) y a la altura de la barra principal
+        micromenu:addAnchor(AnchorRight, 'parent', AnchorRight)
+        micromenu:addAnchor(AnchorBottom, 'gameBottomActionPanel', AnchorBottom)
+        micromenu:setMarginRight(0)
+        micromenu:setMarginBottom(2)
         for _, b in ipairs(BOTONES) do
             crearBoton('BotonMicro', micromenu, b)
         end
         marcoMapa = g_ui.createWidget('MarcoMinimapa', raiz)
         marcoMapa:addAnchor(AnchorTop, 'parent', AnchorTop)
         marcoMapa:addAnchor(AnchorRight, 'parent', AnchorRight)
-        marcoMapa:setMarginTop(12)
-        marcoMapa:setMarginRight(12)
+        marcoMapa:setMarginTop(8)
+        marcoMapa:setMarginRight(0) -- pegado al borde derecho, como el resto de la columna (23-oct)
         for _, b in ipairs(BOTONES_MAPA_IZQ) do
             crearBoton('BotonMapa', marcoMapa.columnaIzq, b)
         end
@@ -584,12 +669,16 @@ function hudController:onGameStart()
     end
     removeEvent(contadoresEvento)
     contadoresEvento = cycleEvent(refrescarContadores, 1000)
-    -- colocar las ventanas: personaje a la derecha bajo el minimapa, bolsas sobre el micromenú
-    personaje:breakAnchors()
-    personaje:addAnchor(AnchorTop, 'parent', AnchorTop)
-    personaje:addAnchor(AnchorRight, 'parent', AnchorRight)
-    personaje:setMarginTop(216)
-    personaje:setMarginRight(184) -- a la izquierda del panel derecho (Enemigos, Amigos), bajo el marco del minimapa
+    -- 23-oct: una vez, las posiciones guardadas de Personaje y Bolsas se olvidan para que entren en la columna nueva
+    if not g_settings.getBoolean('otmmoColumnaDerecha', false) then
+        OtmmoVentanas.olvidar('personaje')
+        OtmmoVentanas.olvidar('bolsas')
+        personaje.movida, bolsas.movida = nil, nil
+        g_settings.set('otmmoColumnaDerecha', true)
+    end
+    -- colocar las ventanas: personaje bajo el minimapa, bolsas sobre el micromenú, pegadas al borde derecho
+    ultimoAcomodo = nil
+    acomodarDerecha()
     -- (no se vacía «todos»: la mochila puede abrirse antes de onGameStart)
     scheduleEvent(montar, 300)
     scheduleEvent(montar, 1500) -- algunos módulos rehacen su panel al arrancar

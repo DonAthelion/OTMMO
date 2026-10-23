@@ -95,7 +95,54 @@ Canary: void ProtocolGame::sendTibiaTime(int32_t time)
     end
 end
 
+-- OT-MMO (23-oct): zoom con límites útiles y rueda a un paso por gesto. Antes iba de -5 a 5 (de 1/32 a 32 píxeles por
+-- casilla) y un gesto de panel táctil o rueda fina daba varios pasos seguidos: el mapa saltaba al extremo y parecía que
+-- ya no dejaba acercar. Lo comparte el mapa (M), game_mapa: ruedaConPausa.
+ZOOM_MIN, ZOOM_MAX = -1, 3
+local PAUSA_RUEDA = 140 -- ms entre dos pasos de zoom con la rueda
+
+function ruedaConPausa(widget, alCambiar)
+    widget.onMouseWheel = function(self, mousePos, direction)
+        local mods = g_keyboard.getModifiers()
+        if mods ~= KeyboardNoModifier then
+            return UIMinimap.onMouseWheel(self, mousePos, direction) -- Ctrl + rueda: piso
+        end
+        local ahora = g_clock.millis()
+        if self.ultimaRueda and ahora - self.ultimaRueda < PAUSA_RUEDA then
+            return true
+        end
+        self.ultimaRueda = ahora
+        if direction == MouseWheelUp then
+            self:zoomIn()
+        else
+            self:zoomOut()
+        end
+        if alCambiar then alCambiar(self) end
+        return true
+    end
+end
+
+-- Encaja un zoom guardado (perfiles viejos: hasta -5 o 5) en los límites del widget.
+function encajarZoom(widget, zoom)
+    zoom = tonumber(zoom) or 0
+    zoom = math.max(widget:getMinZoom(), math.min(widget:getMaxZoom(), zoom))
+    widget:setZoom(zoom)
+    return zoom
+end
+
+function getZoomEstado()
+    local m = mapController.ui.minimapBorder.minimap
+    return m:getZoom(), m:getMinZoom(), m:getMaxZoom()
+end
+
 function mapController:onInit()
+    local m = self.ui.minimapBorder.minimap
+    local fijarMin = m.setMinZoom or m.setMixZoom -- en C++ se enlazó con errata («setMixZoom»)
+    fijarMin(m, ZOOM_MIN)
+    m:setMaxZoom(ZOOM_MAX)
+    ruedaConPausa(m, function()
+        if modules.game_hud and modules.game_hud.refrescarZoom then modules.game_hud.refrescarZoom() end
+    end)
     self.ui.minimapBorder.minimap:getChildById('floorUpButton'):hide()
     self.ui.minimapBorder.minimap:getChildById('floorDownButton'):hide()
     self.ui.minimapBorder.minimap:getChildById('zoomInButton'):hide()
@@ -136,6 +183,8 @@ function mapController:onGameStart()
     end
 
     self.ui.minimapBorder.minimap:load()
+    local m = self.ui.minimapBorder.minimap
+    m.zoomMinimap = encajarZoom(m, m.zoomMinimap)
 end
 
 function mapController:onGameEnd()
@@ -157,11 +206,11 @@ function mapController:onTerminate()
 end
 
 function zoomIn()
-    mapController.ui.minimapBorder.minimap:zoomIn()
+    return mapController.ui.minimapBorder.minimap:zoomIn()
 end
 
 function zoomOut()
-    mapController.ui.minimapBorder.minimap:zoomOut()
+    return mapController.ui.minimapBorder.minimap:zoomOut()
 end
 
 function openCyclopediaMap()

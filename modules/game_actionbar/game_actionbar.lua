@@ -143,7 +143,9 @@ function setupActionBar(n)
            if not widget then
                local hasMapping = ApiJson.getMapping(n, i)
            
-           if hasMapping then
+           -- OT-MMO (23-oct): las 10 casillas de las barras de abajo son botones de verdad aunque estén vacías (tecla
+           -- visible, destino de arrastre y menú). El hueco de Tibia era una imagen de 34 px que no casaba con el HUD.
+           if hasMapping or (n <= 3 and i <= 10) then
                widget = g_ui.createWidget(layout, actionbar.tabBar)
                widget:setId(n .. "." .. i)
            else
@@ -395,12 +397,27 @@ function ActionBarController:onGameStart()
     local perfil = player and perfilPorVocacion[player:getVocation()]
     if perfil and ApiJson and ApiJson.setCurrentHotkeySetName then
         ApiJson.setCurrentHotkeySetName(perfil)
+        -- OT-MMO (23-oct): cada personaje guarda sus barras («Brujo:Kitbrujo»). La primera vez se copian del perfil de su
+        -- clase (lo que ya tenía: nadie pierde su barra) y desde ahí son suyas.
+        local propio = perfil .. ':' .. player:getName()
+        if not ApiJson.setCurrentHotkeySetName(propio) and ApiJson.createHotkeySet(propio, perfil) then
+            ApiJson.setCurrentHotkeySetName(propio)
+        end
+        teclasSegundaBarra()
+        ApiJson.saveData()
     end
     hotkeyItemList = {}
     spellGroupPressed = {}
     spellGroupCooldownCache = {}
     for i = 1, #actionBars do
         setupActionBar(i)
+    end
+    -- OT-MMO (23-oct): la segunda barra sale para todos una vez; luego se oculta o muestra desde «Más» y se respeta.
+    if not g_settings.getBoolean('otmmoDosBarras', false) then
+        g_settings.set('otmmoDosBarras', true)
+        if not segundaBarraVisible() then
+            configureActionBar('actionBarShowBottom2', true)
+        end
     end
     ActionBarController:scheduleEvent(function()
         onMultiUseCooldown()
@@ -697,6 +714,51 @@ function updateInventoryItems(_)
             updateButtonState(widget)
         end
     end
+end
+
+-- OT-MMO (23-oct): teclas de la segunda barra. Sin chat: Shift+1 ... Shift+0; con el chat activo: Shift+F1 ... Shift+F10
+-- (como la principal, que usa 1-0 y F1-F10). Solo se ponen una vez por perfil y si la tecla está libre: si el
+-- jugador luego cambia o quita una (clic derecho > Cambiar tecla), se respeta.
+function teclasSegundaBarra()
+    local nombre = ApiJson.getCurrentHotkeySetName and ApiJson.getCurrentHotkeySetName()
+    local marca = 'otmmoTeclasBarra2_' .. tostring(nombre)
+    if not nombre or g_settings.getBoolean(marca, false) then
+        return
+    end
+    for _, modo in ipairs({ 'chatOff', 'chatOn' }) do
+        local entradas = ApiJson.getHotkeyEntries(modo)
+        local acciones, teclas = {}, {}
+        for _, e in ipairs(entradas) do
+            if e.actionsetting and e.actionsetting.action then
+                acciones[e.actionsetting.action] = true
+            end
+            if e.keysequence and e.keysequence ~= '' then
+                teclas[e.keysequence:lower()] = true
+            end
+        end
+        for i = 1, 10 do
+            local accion = 'TriggerActionButton_2.' .. i
+            local tecla = modo == 'chatOff' and ('Shift+' .. (i % 10)) or ('Shift+F' .. i)
+            if not acciones[accion] and not teclas[tecla:lower()] then
+                entradas[#entradas + 1] = { actionsetting = { action = accion }, keysequence = tecla }
+            end
+        end
+    end
+    if clearHotkeyCache then
+        clearHotkeyCache()
+    end
+    g_settings.set(marca, true)
+end
+
+function segundaBarraVisible()
+    local estado = ApiJson.getActionBar(2)
+    return estado and estado.isVisible and true or false
+end
+
+function alternarSegundaBarra()
+    configureActionBar('actionBarShowBottom2', not segundaBarraVisible())
+    ApiJson.saveData()
+    updateVisibleWidgets()
 end
 
 --- Updates visible widgets externally

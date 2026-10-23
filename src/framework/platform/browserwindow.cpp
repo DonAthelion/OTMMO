@@ -25,6 +25,7 @@
 
 #include <framework/core/application.h>
 #include "browserwindow.h"
+#include <cmath>
 #include <framework/core/eventdispatcher.h>
 #include <framework/core/resourcemanager.h>
 #include <framework/util/crypt.h>
@@ -349,14 +350,31 @@ void BrowserWindow::handleMouseCallback(int eventType, const EmscriptenMouseEven
 }
 
 void BrowserWindow::handleMouseWheelCallback(const EmscriptenWheelEvent* event) {
+    // OT-MMO (23-oct): antes la lambda capturaba el puntero «event», que solo vale durante esta llamada, y leía deltaY
+    // más tarde. Además cada evento del navegador era un paso: un ratón de alta resolución o un panel táctil mandan
+    // muchos eventos pequeños por gesto y el mapa saltaba de golpe al zoom máximo o mínimo. Ahora se acumula el
+    // desplazamiento y se emite un paso por cada PASO_RUEDA píxeles (una muesca normal de ratón = 100).
     if (event->mouse.screenX != 0 && event->mouse.screenY != 0 && event->mouse.clientX != 0 && event->mouse.clientY != 0 && event->mouse.targetX != 0 && event->mouse.targetY != 0) {
-        g_dispatcher.addEvent([this, event] {
+        constexpr double PASO_RUEDA = 50.0;
+        double delta = event->deltaY;
+        if (event->deltaMode == DOM_DELTA_LINE)
+            delta *= 40.0;
+        else if (event->deltaMode == DOM_DELTA_PAGE)
+            delta *= 800.0;
+        static double acumulado = 0.0;
+        if ((acumulado > 0 && delta < 0) || (acumulado < 0 && delta > 0))
+            acumulado = 0.0; // cambio de sentido: empieza de cero
+        acumulado += delta;
+        if (std::abs(acumulado) < PASO_RUEDA)
+            return;
+        const bool abajo = acumulado > 0;
+        acumulado = 0.0;
+        g_dispatcher.addEvent([this, abajo] {
             m_inputEvent.reset();
-            m_inputEvent.type = Fw::MouseReleaseInputEvent;
-            event->deltaY > 0 ? m_inputEvent.wheelDirection = Fw::MouseWheelDown : m_inputEvent.wheelDirection = Fw::MouseWheelUp;
+            m_inputEvent.wheelDirection = abajo ? Fw::MouseWheelDown : Fw::MouseWheelUp;
             m_inputEvent.type = Fw::MouseWheelInputEvent;
             m_inputEvent.mouseButton = Fw::MouseMidButton;
-            if (m_inputEvent.type != Fw::NoInputEvent && m_onInputEvent)
+            if (m_onInputEvent)
                 m_onInputEvent(m_inputEvent);
         });
     }

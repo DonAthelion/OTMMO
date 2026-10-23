@@ -28,6 +28,13 @@ HotkeyShortcuts = {
     ["Ctrl+F10"] = "CF10",
     ["Ctrl+F11"] = "CF11",
     ["Ctrl+F12"] = "CF12",
+    -- OT-MMO: segunda barra (Shift+1-0) y combinaciones con Ctrl/Alt, cortas para la esquina de la casilla
+    ["Shift+1"] = "S1", ["Shift+2"] = "S2", ["Shift+3"] = "S3", ["Shift+4"] = "S4", ["Shift+5"] = "S5",
+    ["Shift+6"] = "S6", ["Shift+7"] = "S7", ["Shift+8"] = "S8", ["Shift+9"] = "S9", ["Shift+0"] = "S0",
+    ["Ctrl+1"] = "C1", ["Ctrl+2"] = "C2", ["Ctrl+3"] = "C3", ["Ctrl+4"] = "C4", ["Ctrl+5"] = "C5",
+    ["Ctrl+6"] = "C6", ["Ctrl+7"] = "C7", ["Ctrl+8"] = "C8", ["Ctrl+9"] = "C9", ["Ctrl+0"] = "C0",
+    ["Alt+1"] = "A1", ["Alt+2"] = "A2", ["Alt+3"] = "A3", ["Alt+4"] = "A4", ["Alt+5"] = "A5",
+    ["Alt+6"] = "A6", ["Alt+7"] = "A7", ["Alt+8"] = "A8", ["Alt+9"] = "A9", ["Alt+0"] = "A0",
     ["Shift+F1"] = "SF1",
     ["Shift+F2"] = "SF2",
     ["Shift+F3"] = "SF3",
@@ -100,12 +107,13 @@ UseTypes = {
 }
 
 UseTypesTip = {
-    [UseTypeUseOnYourself] = "Use %s on Yourself",
-    [UseTypeUseOnTarget] = "Use %s on Attack Target",
-    [UseTypeSelectUseTarget] = "Use %s with Crosshair",
-    [UseTypeUseAtCursorPosition] = "Use %s at Cursor Position",
+    -- OT-MMO (23-oct): en español
+    [UseTypeUseOnYourself] = "Usar %s en ti",
+    [UseTypeUseOnTarget] = "Usar %s en el objetivo",
+    [UseTypeSelectUseTarget] = "Usar %s con la mira",
+    [UseTypeUseAtCursorPosition] = "Usar %s donde apunta el ratón",
     [UseTypeEquip] = "%s %s",
-    [UseTypeUse] = "Use %s"
+    [UseTypeUse] = "Usar %s"
 }
 
 PassiveAbilities = {

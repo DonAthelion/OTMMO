@@ -84,6 +84,16 @@ MainWindow
       text: Abandonar
       @onClick: modules.game_misiones.abandonar()
 
+    // 23-oct: la ruta en el minimapa y el mapa (M), como el clic en el seguimiento
+    Button
+      id: ruta
+      anchors.bottom: parent.bottom
+      anchors.right: abandonar.left
+      margin-right: 8
+      size: 120 24
+      text: Marcar ruta
+      @onClick: modules.game_misiones.rutaDesdeDiario()
+
   GameParagraph
     id: vacio
     anchors.centerIn: parent

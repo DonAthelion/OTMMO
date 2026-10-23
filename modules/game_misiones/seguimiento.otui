@@ -1,21 +1,17 @@
-// OT-MMO: seguimiento de misiones en pantalla, bajo el minimapa. Plegable con un clic en el título.
+// OT-MMO: seguimiento de misiones en pantalla, arriba a la derecha junto al minimapa (lo coloca game_hud).
+// 23-oct: más ancho y opaco, cabecera con la cuenta; plegable con un clic en la cabecera. Lo rellena game_misiones.lua.
 Panel
   id: seguimientoMisiones
-  width: 200
-  padding: 8 12 8 12
-  background-color: #192127E6
+  width: 248
+  padding: 8 10 10 10
+  background-color: #192127F5
   border-width: 1
   border-color: $otmmo-border
   phantom: false
+  focusable: false
   layout:
     type: verticalBox
     fit-children: true
-    spacing: 2
 
-  GameSection
+  MiSegCabecera
     id: titulo
-    height: 16
-    text-auto-resize: false
-    text: Misiones
-    phantom: false
-    @onClick: modules.game_misiones.plegar()
