@@ -13,7 +13,7 @@ local RECARGA = 15 * 60
 local ST_HOGAR, ST_USO, ST_DADA = 47200, 47201, 47202
 -- ponytail: caja de la isla (rehacer_vigilia.mts); Cripta, Fortaleza, sala y Tierras Grises quedan fuera.
 -- Si se abren áreas nuevas fuera de la caja, añadir su caja aquí.
-local ISLA = { { 1100, 1260, 1640, 1520 }, { 1330, 1040, 1700, 1262 }, { 1222, 1480, 1580, 1760 } } -- isla · Tierras Altas y su mina · Marismas de Cenagal y su cueva (construir_cenagal.mts)
+local ISLA = { { 1100, 1260, 1640, 1520 }, { 1330, 1040, 1700, 1262 }, { 1222, 1480, 1580, 2210 } } -- isla · Tierras Altas y su mina · Marismas de Cenagal con su tramo de tránsito y su cueva (construir_cenagal.mts + mover_cenagal.mts, dy 450)
 
 -- 1 = templo del pueblo del jugador; el resto, posadas (posadero = nombre del NPC que la ofrece)
 Hogar.LUGARES = {
@@ -21,7 +21,7 @@ Hogar.LUGARES = {
 	{ nombre = "la taberna del Faro", pos = Position(1567, 1420, 7), posadero = "Brann" },
 	{ nombre = "la posada del Molino", pos = Position(1387, 1383, 7), posadero = "Aldo" },
 	{ nombre = "la posada de Fuerte Brasa", pos = Position(1485, 1219, 7), posadero = "Hilde" }, -- Tierras Altas
-	{ nombre = "La Garza Tersa, en Juncobruma", pos = Position(1381, 1538, 7), posadero = "Sabela" }, -- Marismas de Cenagal (CenagalPlano.hogar)
+	{ nombre = "La Garza Tersa, en Juncobruma", pos = Position(1381, 1988, 7), posadero = "Sabela" }, -- Marismas de Cenagal (CenagalPlano.hogar)
 }
 
 local function enIsla(p)

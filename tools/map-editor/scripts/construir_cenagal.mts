@@ -1,5 +1,8 @@
 // MARISMAS DE CENAGAL: región 3 (nivel 20-30), ampliación al sur de la isla. Plano v1 APROBADO el 23-oct (vault
 // OT-MMO/mapas/marismas-cenagal/plano.md, con las decisiones del usuario al final). Modelo: construir_tierras_altas.mts.
+// ⚠ 24-oct: la región se SEPARÓ 450 casillas al sur de las regiones 1-2 con mover_cenagal.mts (dy = 450, tramo de tránsito
+// nuevo). Este script sigue escribiendo las coordenadas ORIGINALES (y 1487-1756): para reconstruir desde cero, correrlo y
+// DESPUÉS mover_cenagal.mts. Las coordenadas de abajo y las del plano.lua que genera son las de antes del desplazamiento.
 // Se aplica UNA vez sobre el mapa con [TIERRASALTAS] (marca «[CENAGAL]»), con respaldo y BFS antes de escribir.
 //
 //   cd tools/map-editor/yatme && npx tsx ../scripts/construir_cenagal.mts [--mapa RUTA.otbm] [--salida CARPETA] [--seco]

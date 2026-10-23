@@ -46,6 +46,7 @@ AGUA_SEA = [4597, 4597, 4597, 4598, 4599, 4600, 4601, 4602, 4609, 4610, 4611, 46
 def agua(x, y):
     return AGUA_SEA[(x * 7349 + y * 1543 + (x * y) % 97) % len(AGUA_SEA)]
 MARGEN_MAR = 14
+TAM = 2304   # lado del mapa: la región 3 separada llega a y 2206 (+ margen de mar); antes 2048
 
 # Reservas nuevas (zonas) para los portales que creará el servidor
 RESERVAS = [
@@ -127,7 +128,7 @@ def escribir_otbm(ruta: Path, casillas: dict, pueblos, descripcion: str):
     ) + bytes([NODE_END])
     waypoints = bytes([NODE_START, 15, NODE_END])
     map_data = bytes([NODE_START, 2]) + esc(attrs) + b"".join(nodos) + towns + waypoints + bytes([NODE_END])
-    raiz = bytes([NODE_START, 0]) + esc(struct.pack("<IHHII", 2, 2048, 2048, 4, 4)) + map_data + bytes([NODE_END])
+    raiz = bytes([NODE_START, 0]) + esc(struct.pack("<IHHII", 2, TAM, TAM, 4, 4)) + map_data + bytes([NODE_END])
     ruta.write_bytes(b"\x00\x00\x00\x00" + raiz)
 
 
@@ -169,15 +170,15 @@ def main():
     def pisable(val):
         suelos = [i for i, _, _ in val[2] if objetos.get(i)]
         return bool(suelos) and suelos[-1] not in impasables
-    tierra = np.zeros((2048, 2048), dtype=np.int32)
+    tierra = np.zeros((TAM, TAM), dtype=np.int32)
     for (x, y, z), val in casillas.items():
         if z == 7 and pisable(val):
             tierra[y, x] = 1
     m = MARGEN_MAR
     s = np.pad(tierra, ((1, 0), (1, 0))).cumsum(0).cumsum(1)
-    ys, xs = np.indices((2048, 2048))
-    y0, y1 = np.clip(ys - m, 0, 2047), np.clip(ys + m, 0, 2047) + 1
-    x0, x1 = np.clip(xs - m, 0, 2047), np.clip(xs + m, 0, 2047) + 1
+    ys, xs = np.indices((TAM, TAM))
+    y0, y1 = np.clip(ys - m, 0, TAM - 1), np.clip(ys + m, 0, TAM - 1) + 1
+    x0, x1 = np.clip(xs - m, 0, TAM - 1), np.clip(xs + m, 0, TAM - 1) + 1
     cerca = (s[y1, x1] - s[y0, x1] - s[y1, x0] + s[y0, x0]) > 0
     mar = 0
     for y, x in zip(*np.nonzero(cerca)):

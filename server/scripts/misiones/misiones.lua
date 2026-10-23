@@ -29,7 +29,7 @@ Misiones.TABLONES = {
 	-- 24-oct: atril (28268 «writing desk», escritorio con vela y pergaminos) para no repetir el tablón del mercado
 	-- (23548) en la misma plaza; decorar_interiores.mts §11 lo pone en el mapa.
 	-- Marismas de Cenagal: en la plaza de Juncobruma (construir_cenagal.mts); sin el mapa publicado no hay casilla y no se crea
-	juncobruma = { nombre = "Tablón de Juncobruma", pos = Position(1403, 1542, 7), item = 19236, aid = 46404 },
+	juncobruma = { nombre = "Tablón de Juncobruma", pos = Position(1403, 1992, 7), item = 19236, aid = 46404 },
 	vigilia = { nombre = "Tablón de Vigilia", pos = Position(1510, 1417, 7), item = 28268, aid = 46403 },
 }
 
