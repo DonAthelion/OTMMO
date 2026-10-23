@@ -1,0 +1,17 @@
+-- MODO PRUEBAS: UNA sola bandera para todos los comandos y herramientas de prueba del servidor (apertura, 23-oct-2026).
+--   false = apertura: NADIE los usa (ni Prueba Uno/Dos, ni los Kit*, ni el staff); lo que se escriba («!trono»...)
+--           sale como chat normal, igual que si el comando no existiera. El portal a la sala de prueba no lleva a ningún lado.
+--   true  = pruebas: cada comando vuelve a su lista de probadores de siempre (Prueba Uno/Dos y, en algunos, Kit*).
+-- Los comandos NO se borran: cada uno mira MODO_PRUEBAS al usarse (no al cargar, así da igual el orden de carga; si este
+-- archivo faltara, la variable sería nil y quedarían cerrados).
+-- Se aplica al reiniciar el servidor (o con /reload scripts). Lista completa y cómo reactivarlos: vault OT-MMO/apertura.md.
+-- El cliente tiene su espejo: MODO_PRUEBAS en client/otclient/init.lua (terminal, estadísticas y editor OTUI).
+--
+-- Comandos que dependen de esta bandera:
+--   !fortaleza (fortaleza/fortaleza.lua)   !gorruk (gorruk/gorruk.lua)       !trono, !vidarey (cripta/cripta.lua)
+--   !logro (logros/logros.lua)             !montura (monturas/monturas.lua)  !equipo (equipo/equipo.lua)
+--   !carga (lanzamiento.lua)               !materiales (crafteo/crafteo.lua) !evento (expedicion/expedicion.lua)
+--   !sala y el portal del malecón a la sala de prueba (combate/sala_prueba.lua)
+--   !amenaza (amenaza.lua)                 !clase (talkactions/clase.lua)
+-- Siguen para todos (son del juego): !salir, !bolsa, !volver, !expedicion, !oficios.
+MODO_PRUEBAS = false

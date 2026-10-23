@@ -1,0 +1,431 @@
+{
+ "version": 1,
+ "nota": "Interiores de negocios de Vigilia (reglas I1-I18: vault OT-MMO/mapas/reglas-interiores.md). Una semilla por planta; NPC y estaciones como en server/scripts (npcs/vigilia.lua, npcs/maren.lua, crafteo/crafteo.lua, hogar.lua). Lo lee validar_interiores.mts y el modo diagnóstico del editor.",
+ "interiores": [
+  {
+   "id": "depot",
+   "nombre": "Depósito de Vigilia",
+   "tipo": "depot",
+   "depotId": 1,
+   "semillas": [
+    {
+     "x": 1530,
+     "y": 1413,
+     "z": 7
+    },
+    {
+     "x": 1533,
+     "y": 1414,
+     "z": 8
+    }
+   ]
+  },
+  {
+   "id": "banco",
+   "nombre": "Banco de Oren",
+   "tipo": "banco",
+   "semillas": [
+    {
+     "x": 1530,
+     "y": 1406,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Oren",
+     "pos": {
+      "x": 1534,
+      "y": 1406,
+      "z": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "taberna",
+   "nombre": "Taberna del Faro (Brann)",
+   "tipo": "taberna",
+   "semillas": [
+    {
+     "x": 1566,
+     "y": 1421,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Brann",
+     "pos": {
+      "x": 1570,
+      "y": 1416,
+      "z": 7
+     }
+    }
+   ],
+   "libres": [
+    {
+     "nombre": "hogar de la taberna",
+     "pos": {
+      "x": 1567,
+      "y": 1420,
+      "z": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "taberna-salon",
+   "nombre": "Taberna del Faro, planta alta (salón)",
+   "tipo": "cuartos",
+   "semillas": [
+    {
+     "x": 1564,
+     "y": 1418,
+     "z": 6
+    }
+   ]
+  },
+  {
+   "id": "taberna-cuartos",
+   "nombre": "Taberna del Faro, planta alta (cuartos)",
+   "tipo": "cuartos",
+   "semillas": [
+    {
+     "x": 1568,
+     "y": 1418,
+     "z": 6
+    }
+   ]
+  },
+  {
+   "id": "maren",
+   "nombre": "Tienda de Maren",
+   "tipo": "tienda",
+   "semillas": [
+    {
+     "x": 1577,
+     "y": 1421,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Maren",
+     "pos": {
+      "x": 1578,
+      "y": 1416,
+      "z": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "almacen",
+   "nombre": "Almacén del puerto",
+   "tipo": "almacen",
+   "semillas": [
+    {
+     "x": 1589,
+     "y": 1422,
+     "z": 7
+    }
+   ]
+  },
+  {
+   "id": "herreria",
+   "nombre": "Talleres: Herrería",
+   "tipo": "taller",
+   "semillas": [
+    {
+     "x": 1469,
+     "y": 1350,
+     "z": 7
+    }
+   ],
+   "estaciones": [
+    {
+     "nombre": "yunque (herrería, aid 46101)",
+     "pos": {
+      "x": 1468,
+      "y": 1347,
+      "z": 7
+     },
+     "item": 3458
+    }
+   ]
+  },
+  {
+   "id": "carpinteria",
+   "nombre": "Talleres: Carpintería",
+   "tipo": "taller",
+   "semillas": [
+    {
+     "x": 1475,
+     "y": 1350,
+     "z": 7
+    }
+   ],
+   "estaciones": [
+    {
+     "nombre": "tajo (carpintería, aid 46103)",
+     "pos": {
+      "x": 1474,
+      "y": 1347,
+      "z": 7
+     },
+     "item": 2743
+    }
+   ]
+  },
+  {
+   "id": "sastreria",
+   "nombre": "Talleres: Sastrería",
+   "tipo": "taller",
+   "semillas": [
+    {
+     "x": 1481,
+     "y": 1350,
+     "z": 7
+    }
+   ],
+   "estaciones": [
+    {
+     "nombre": "mesa de costura (sastrería, aid 46104)",
+     "pos": {
+      "x": 1480,
+      "y": 1347,
+      "z": 7
+     },
+     "item": 24414
+    }
+   ]
+  },
+  {
+   "id": "alquimia",
+   "nombre": "Talleres: Alquimia",
+   "tipo": "taller",
+   "semillas": [
+    {
+     "x": 1471,
+     "y": 1356,
+     "z": 7
+    }
+   ],
+   "estaciones": [
+    {
+     "nombre": "aparato alquímico (alquimia, aid 46102)",
+     "pos": {
+      "x": 1470,
+      "y": 1358,
+      "z": 7
+     },
+     "item": 8995
+    }
+   ]
+  },
+  {
+   "id": "cocina",
+   "nombre": "Talleres: Cocina",
+   "tipo": "taller",
+   "semillas": [
+    {
+     "x": 1479,
+     "y": 1356,
+     "z": 7
+    }
+   ],
+   "estaciones": [
+    {
+     "nombre": "horno (cocina, aid 46105)",
+     "pos": {
+      "x": 1480,
+      "y": 1358,
+      "z": 7
+     },
+     "item": 2535
+    }
+   ]
+  },
+  {
+   "id": "templo",
+   "nombre": "Templo del Último Faro",
+   "tipo": "templo",
+   "semillas": [
+    {
+     "x": 1512,
+     "y": 1400,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Hermana Lys",
+     "pos": {
+      "x": 1512,
+      "y": 1389,
+      "z": 7
+     }
+    },
+    {
+     "nombre": "Corvo",
+     "pos": {
+      "x": 1506,
+      "y": 1390,
+      "z": 7
+     }
+    }
+   ],
+   "libres": [
+    {
+     "nombre": "punto del pueblo (templo)",
+     "pos": {
+      "x": 1512,
+      "y": 1397,
+      "z": 7
+     }
+    }
+   ],
+   "caja": {
+    "x0": 1504,
+    "y0": 1389,
+    "x1": 1520,
+    "y1": 1403
+   }
+  },
+  {
+   "id": "posada",
+   "nombre": "Posada del Molino (Aldo)",
+   "tipo": "posada",
+   "semillas": [
+    {
+     "x": 1390,
+     "y": 1384,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Aldo",
+     "pos": {
+      "x": 1386,
+      "y": 1379,
+      "z": 7
+     }
+    }
+   ],
+   "libres": [
+    {
+     "nombre": "hogar de la posada",
+     "pos": {
+      "x": 1387,
+      "y": 1383,
+      "z": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "posada-salon",
+   "nombre": "Posada del Molino, planta alta (salón)",
+   "tipo": "cuartos",
+   "semillas": [
+    {
+     "x": 1387,
+     "y": 1381,
+     "z": 6
+    }
+   ]
+  },
+  {
+   "id": "posada-cuartos",
+   "nombre": "Posada del Molino, planta alta (cuartos)",
+   "tipo": "cuartos",
+   "semillas": [
+    {
+     "x": 1392,
+     "y": 1381,
+     "z": 6
+    }
+   ]
+  },
+  {
+   "id": "fb-posada",
+   "nombre": "Fuerte Brasa: posada de Hilde",
+   "tipo": "posada",
+   "semillas": [
+    {
+     "x": 1485,
+     "y": 1219,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Hilde",
+     "pos": {
+      "x": 1485,
+      "y": 1216,
+      "z": 7
+     }
+    }
+   ],
+   "libres": [
+    {
+     "nombre": "hogar del fuerte",
+     "pos": {
+      "x": 1485,
+      "y": 1219,
+      "z": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "fb-herreria",
+   "nombre": "Fuerte Brasa: herrería de Torvald",
+   "tipo": "tienda",
+   "semillas": [
+    {
+     "x": 1484,
+     "y": 1232,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Torvald",
+     "pos": {
+      "x": 1484,
+      "y": 1234,
+      "z": 7
+     }
+    }
+   ],
+   "sinMostrador": true
+  },
+  {
+   "id": "fb-provisiones",
+   "nombre": "Fuerte Brasa: provisiones de Greta",
+   "tipo": "tienda",
+   "semillas": [
+    {
+     "x": 1506,
+     "y": 1232,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Greta",
+     "pos": {
+      "x": 1506,
+      "y": 1234,
+      "z": 7
+     }
+    }
+   ],
+   "sinMostrador": true
+  }
+ ]
+}

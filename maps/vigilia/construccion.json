@@ -901,6 +901,50 @@
     1342,
     6
    ]
+  },
+  {
+   "sube": [
+    1221,
+    1350,
+    9
+   ],
+   "llega": [
+    1221,
+    1351,
+    8
+   ],
+   "baja": [
+    1221,
+    1350,
+    8
+   ],
+   "vuelve": [
+    1221,
+    1349,
+    9
+   ]
+  },
+  {
+   "sube": [
+    1254,
+    1321,
+    9
+   ],
+   "llega": [
+    1254,
+    1322,
+    8
+   ],
+   "baja": [
+    1254,
+    1321,
+    8
+   ],
+   "vuelve": [
+    1254,
+    1320,
+    9
+   ]
   }
  ],
  "bosque": {
@@ -6905,6 +6949,582 @@
    "monstruos_mina_z10": 54,
    "spawns": 196,
    "monstruos": 425
+  }
+ },
+ "etapa_b_cierre": {
+  "escaleras_cueva": [
+   [
+    1221,
+    1350,
+    8
+   ],
+   [
+    1254,
+    1321,
+    8
+   ]
+  ],
+  "salas_cueva_z9": [
+   {
+    "nombre": "bajada oeste",
+    "c": [
+     1221,
+     1346
+    ],
+    "r": 4
+   },
+   {
+    "nombre": "el depósito",
+    "c": [
+     1239,
+     1336
+    ],
+    "r": 8
+   },
+   {
+    "nombre": "bajada norte",
+    "c": [
+     1255,
+     1317
+    ],
+    "r": 4
+   },
+   {
+    "nombre": "galería de las cajas",
+    "c": [
+     1264,
+     1330
+    ],
+    "r": 5
+   },
+   {
+    "nombre": "cuarto del capataz",
+    "c": [
+     1276,
+     1345
+    ],
+    "r": 4
+   },
+   {
+    "nombre": "aljibe",
+    "c": [
+     1231,
+     1356
+    ],
+    "r": 4
+   }
+  ],
+  "tuneles_cueva_z9": [
+   [
+    [
+     1221,
+     1346
+    ],
+    [
+     1229,
+     1340
+    ],
+    [
+     1239,
+     1336
+    ]
+   ],
+   [
+    [
+     1239,
+     1336
+    ],
+    [
+     1248,
+     1326
+    ],
+    [
+     1255,
+     1317
+    ]
+   ],
+   [
+    [
+     1255,
+     1317
+    ],
+    [
+     1262,
+     1322
+    ],
+    [
+     1264,
+     1330
+    ]
+   ],
+   [
+    [
+     1264,
+     1330
+    ],
+    [
+     1252,
+     1334
+    ],
+    [
+     1239,
+     1336
+    ]
+   ],
+   [
+    [
+     1264,
+     1330
+    ],
+    [
+     1272,
+     1337
+    ],
+    [
+     1276,
+     1345
+    ]
+   ],
+   [
+    [
+     1239,
+     1336
+    ],
+    [
+     1235,
+     1347
+    ],
+    [
+     1231,
+     1356
+    ]
+   ]
+  ],
+  "escondite_ugra": {
+   "nombre": "escondite de Ugra",
+   "c": [
+    1586,
+    1218
+   ],
+   "r": 2.6
+  },
+  "npc": {
+   "Ugra": [
+    1586,
+    1218,
+    8
+   ],
+   "Pía": [
+    1398,
+    1394,
+    7
+   ]
+  },
+  "nodos": {
+   "huellas": [
+    [
+     1231,
+     1405,
+     7
+    ],
+    [
+     1230,
+     1410,
+     7
+    ],
+    [
+     1229,
+     1416,
+     7
+    ],
+    [
+     1226,
+     1422,
+     7
+    ]
+   ],
+   "jaula": [
+    [
+     1217,
+     1438,
+     7
+    ]
+   ],
+   "tiza": [
+    [
+     1606,
+     1194,
+     8
+    ],
+    [
+     1605,
+     1199,
+     8
+    ],
+    [
+     1603,
+     1205,
+     8
+    ],
+    [
+     1603,
+     1210,
+     8
+    ],
+    [
+     1599,
+     1214,
+     8
+    ]
+   ],
+   "grilletes": [
+    [
+     1601,
+     1124,
+     10
+    ],
+    [
+     1606,
+     1123,
+     10
+    ],
+    [
+     1603,
+     1129,
+     10
+    ]
+   ]
+  },
+  "carteles": [
+   {
+    "nombre": "Vigilia, Puerta Oeste",
+    "cerca": [
+     1456,
+     1402,
+     7
+    ],
+    "texto": "Vigilia, Puerta Oeste. Oeste: Camino del Molino, Aldea del Molino y Bosque del Tuerto (niveles 1 a 10). Norte, por los Talleres: Paso del Norte y Tierras Altas.",
+    "pos": [
+     1456,
+     1402,
+     7
+    ]
+   },
+   {
+    "nombre": "Aldea del Molino, este",
+    "cerca": [
+     1412,
+     1394,
+     7
+    ],
+    "texto": "Aldea del Molino: posada de Aldo, puesto de Mirta y tablon de encargos. Este: Vigilia. Oeste: Torre del Linde y Bosque del Tuerto.",
+    "pos": [
+     1411,
+     1395,
+     7
+    ]
+   },
+   {
+    "nombre": "Aldea del Molino, oeste",
+    "cerca": [
+     1370,
+     1392,
+     7
+    ],
+    "texto": "Oeste: Torre del Linde (Edda) y Bosque del Tuerto. Este: Aldea del Molino y Vigilia.",
+    "pos": [
+     1370,
+     1392,
+     7
+    ]
+   },
+   {
+    "nombre": "Cruce de la Senda del Campamento",
+    "cerca": [
+     1233,
+     1402,
+     7
+    ],
+    "texto": "Sur: Campamento furtivo (niveles 4 a 7). Oeste: Fortaleza de los Bandidos. Este: Torre del Linde.",
+    "pos": [
+     1233,
+     1402,
+     7
+    ]
+   },
+   {
+    "nombre": "Cruce de la Senda de la Cueva",
+    "cerca": [
+     1249,
+     1402,
+     7
+    ],
+    "texto": "Norte: Cueva de los Contrabandistas, dos pisos (niveles 7 a 10). Oeste: Fortaleza de los Bandidos. Este: Torre del Linde y Aldea del Molino.",
+    "pos": [
+     1248,
+     1401,
+     7
+    ]
+   },
+   {
+    "nombre": "Boca de la Cueva",
+    "cerca": [
+     1246,
+     1364,
+     7
+    ],
+    "texto": "Cueva de los Contrabandistas. Cuidado: el segundo piso es suyo.",
+    "pos": [
+     1246,
+     1364,
+     7
+    ]
+   },
+   {
+    "nombre": "Subida al Paso del Norte",
+    "cerca": [
+     1489,
+     1340,
+     7
+    ],
+    "texto": "Paso del Norte. Tras el derrumbe: la Cornisa, la Lengua de Roca y Fuerte Brasa (Tierras Altas, niveles 10 a 20). Sur: Vigilia.",
+    "pos": [
+     1491,
+     1340,
+     7
+    ]
+   },
+   {
+    "nombre": "Lengua de Roca, norte",
+    "cerca": [
+     1494,
+     1261,
+     7
+    ],
+    "texto": "Tierras Altas. Norte: Fuerte Brasa. Sur: Lengua de Roca, Paso del Norte y Vigilia.",
+    "pos": [
+     1494,
+     1261,
+     7
+    ]
+   },
+   {
+    "nombre": "Fuerte Brasa, puerta sur",
+    "cerca": [
+     1498,
+     1241,
+     7
+    ],
+    "texto": "Fuerte Brasa: posada de Hilde, herreria de Torvald, provisiones de Greta y tablon. Sur: Paso del Norte y Vigilia.",
+    "pos": [
+     1497,
+     1242,
+     7
+    ]
+   },
+   {
+    "nombre": "Fuerte Brasa, puerta este",
+    "cerca": [
+     1514,
+     1224,
+     7
+    ],
+    "texto": "Senda de la Mina. Este: Campamento minero de Dunmar y Mina de Hondahierro (niveles 14 a 20).",
+    "pos": [
+     1514,
+     1224,
+     7
+    ]
+   },
+   {
+    "nombre": "Fuerte Brasa, puerta norte",
+    "cerca": [
+     1498,
+     1211,
+     7
+    ],
+    "texto": "Norte: Desfiladero de los Colmillos (orcos, niveles 12 a 17).",
+    "pos": [
+     1498,
+     1210,
+     7
+    ]
+   },
+   {
+    "nombre": "Fuerte Brasa, puerta oeste",
+    "cerca": [
+     1476,
+     1224,
+     7
+    ],
+    "texto": "Senda del Trampero. Oeste: Pinar Blanco y la cabana de Osk. Noroeste: Cumbres de Escarcha.",
+    "pos": [
+     1476,
+     1224,
+     7
+    ]
+   },
+   {
+    "nombre": "Boca de la Mina",
+    "cerca": [
+     1608,
+     1197,
+     7
+    ],
+    "texto": "Mina de Hondahierro. Tres pisos; Gorruk Rompehielos en el fondo.",
+    "pos": [
+     1608,
+     1198,
+     7
+    ]
+   }
+  ],
+  "tablon_vigilia": [
+   1508,
+   1416,
+   7
+  ],
+  "spawns": [
+   {
+    "nombre": "Saqueador",
+    "c": [
+     1221,
+     1344,
+     9
+    ],
+    "radio": 2,
+    "n": 2
+   },
+   {
+    "nombre": "Contrabandista",
+    "c": [
+     1235,
+     1336,
+     9
+    ],
+    "radio": 3,
+    "n": 3
+   },
+   {
+    "nombre": "Contrabandista",
+    "c": [
+     1243,
+     1335,
+     9
+    ],
+    "radio": 3,
+    "n": 3
+   },
+   {
+    "nombre": "Saqueador",
+    "c": [
+     1239,
+     1332,
+     9
+    ],
+    "radio": 3,
+    "n": 3
+   },
+   {
+    "nombre": "Contrabandista",
+    "c": [
+     1240,
+     1340,
+     9
+    ],
+    "radio": 3,
+    "n": 3
+   },
+   {
+    "nombre": "Rata Cavernaria",
+    "c": [
+     1255,
+     1315,
+     9
+    ],
+    "radio": 2,
+    "n": 2
+   },
+   {
+    "nombre": "Saqueador",
+    "c": [
+     1264,
+     1328,
+     9
+    ],
+    "radio": 3,
+    "n": 3
+   },
+   {
+    "nombre": "Saqueador",
+    "c": [
+     1265,
+     1332,
+     9
+    ],
+    "radio": 3,
+    "n": 3
+   },
+   {
+    "nombre": "Capataz del Muelle",
+    "c": [
+     1276,
+     1345,
+     9
+    ],
+    "radio": 2,
+    "n": 1
+   },
+   {
+    "nombre": "Contrabandista",
+    "c": [
+     1275,
+     1343,
+     9
+    ],
+    "radio": 2,
+    "n": 2
+   },
+   {
+    "nombre": "Rata Cavernaria",
+    "c": [
+     1231,
+     1356,
+     9
+    ],
+    "radio": 3,
+    "n": 3
+   },
+   {
+    "nombre": "Saqueador",
+    "c": [
+     1232,
+     1354,
+     9
+    ],
+    "radio": 2,
+    "n": 2
+   }
+  ],
+  "medidas": {
+   "templo_a_boca_cueva": 320,
+   "templo_a_cueva_z9_deposito": 399,
+   "templo_a_capataz": 427,
+   "fuerte_a_ugra": 186,
+   "templo_a_tablon_vigilia": 22
+  },
+  "cifras": {
+   "cueva_z9": 655,
+   "cueva_z8": 699,
+   "escondite_z8": 47,
+   "deco_deposito": 12,
+   "braseros_z9": 9,
+   "huesos_z9": 3,
+   "piedras_z9": 16,
+   "escombros_z9": 5,
+   "carteles": 13,
+   "spawns_z9": 12,
+   "monstruos_z9": 30
   }
  }
 }

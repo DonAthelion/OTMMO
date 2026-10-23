@@ -197,6 +197,9 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
       # Enlace de «Jugar en el navegador» (por defecto la raíz del dominio público, ver web/portada/config.portada.php).
       PORTADA_URL_CLIENTE: ${PORTADA_URL_CLIENTE:-}
+      # URL pública de la portada (site_url de MyAAC): https://cacas.duckhosting.com.mx (opción A) o .../web (opción B).
+      # Vacía = la deduce MyAAC de la petición (vale para 127.0.0.1:8096). Ver deploy/web/caddy-compartido-portada.txt.
+      PORTADA_URL: ${PORTADA_URL:-}
     ports:
       - "127.0.0.1:8096:80"
     volumes:

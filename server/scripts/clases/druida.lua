@@ -100,8 +100,8 @@ end
 do
 	local combat = Combat()
 	combat:setParameter(COMBAT_PARAM_TYPE, COMBAT_EARTHDAMAGE)
-	combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_PLANTATTACK)
-	combat:setParameter(COMBAT_PARAM_DISTANCEEFFECT, CONST_ANI_EARTH)
+	combat:setParameter(COMBAT_PARAM_EFFECT, 402) -- OTSP «Tierra que brota» (arte/otsp/seleccion.json; antes CONST_ME_PLANTATTACK)
+	combat:setParameter(COMBAT_PARAM_DISTANCEEFFECT, 100) -- OTSP «Zarcillo» (arte/otsp/seleccion.json; antes CONST_ANI_EARTH)
 
 	-- La inmovilidad se pone en onCastSpell: Raíces Punzantes la alarga 0,5 s por rango.
 	local raices = Condition(CONDITION_PARALYZE)

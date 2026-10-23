@@ -54,7 +54,7 @@ do
 	local combat = Combat()
 	combat:setParameter(COMBAT_PARAM_TYPE, COMBAT_PHYSICALDAMAGE)
 	combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_HITAREA)
-	combat:setParameter(COMBAT_PARAM_DISTANCEEFFECT, CONST_ANI_SIMPLEARROW)
+	combat:setParameter(COMBAT_PARAM_DISTANCEEFFECT, 101) -- OTSP «Flecha de plumas rojas» (arte/otsp/seleccion.json; antes CONST_ANI_SIMPLEARROW)
 
 	function onGetFormulaValuesDisparo(player, level, maglevel) -- talentos: Ojo del Rastreador, Puntas Afiladas
 		local m = Talentos.mult(player, "ojo_del_rastreador", 0.03) * Talentos.mult(player, "puntas_afiladas", 0.04)

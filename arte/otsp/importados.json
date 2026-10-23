@@ -1,0 +1,402 @@
+{
+ "_doc": "GENERADO por scripts/importar-otsp.py desde arte/otsp/seleccion.json: no editar a mano. Sprites del OpenTibia Sprite Pack en el juego. autores = deducidos por coincidencia exacta de píxeles con sprites_by_author (cobertura_autor = parte de los sprites de la cosa con autor encontrado); lista vacía = la comunidad OpenTibia (ver AUTHORS.md del pack).",
+ "pack": {
+  "nombre": "OpenTibia Sprite Pack",
+  "fuente": "https://github.com/peonso/opentibia_sprite_pack",
+  "commit": "ae88e1828671b349e729dd21177dde15ea41e123",
+  "licencia": "CC BY 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "importados": [
+  {
+   "tipo": "objeto",
+   "id": 60000,
+   "otsp": 1703,
+   "nombre": "espada de vigia",
+   "uso": "items.xml; todavía no aparece en el mundo",
+   "autores": [
+    "Hunter Killer"
+   ],
+   "cobertura_autor": 1.0,
+   "modificado": null,
+   "casillas": [
+    1,
+    1
+   ],
+   "cuadros": 1,
+   "flags_dat": [
+    "multiuso",
+    "se recoge",
+    "ropa",
+    "usable"
+   ]
+  },
+  {
+   "tipo": "objeto",
+   "id": 60001,
+   "otsp": 1915,
+   "nombre": "escudo de roble",
+   "uso": "items.xml; todavía no aparece en el mundo",
+   "autores": [
+    "Galiant"
+   ],
+   "cobertura_autor": 1.0,
+   "modificado": null,
+   "casillas": [
+    1,
+    1
+   ],
+   "cuadros": 1,
+   "flags_dat": [
+    "se recoge",
+    "ropa"
+   ]
+  },
+  {
+   "tipo": "objeto",
+   "id": 60002,
+   "otsp": 1873,
+   "nombre": "arco de fresno",
+   "uso": "items.xml; todavía no aparece en el mundo",
+   "autores": [
+    "Erick Etchebeur"
+   ],
+   "cobertura_autor": 1.0,
+   "modificado": null,
+   "casillas": [
+    1,
+    1
+   ],
+   "cuadros": 1,
+   "flags_dat": [
+    "se recoge",
+    "ropa"
+   ]
+  },
+  {
+   "tipo": "objeto",
+   "id": 60003,
+   "otsp": 1901,
+   "nombre": "vara de musgo",
+   "uso": "items.xml; todavía no aparece en el mundo",
+   "autores": [
+    "Somni"
+   ],
+   "cobertura_autor": 1.0,
+   "modificado": null,
+   "casillas": [
+    1,
+    1
+   ],
+   "cuadros": 4,
+   "flags_dat": [
+    "se recoge",
+    "luz",
+    "ropa"
+   ]
+  },
+  {
+   "tipo": "objeto",
+   "id": 60004,
+   "otsp": 1900,
+   "nombre": "vara de escarcha",
+   "uso": "items.xml; todavía no aparece en el mundo",
+   "autores": [
+    "Somni"
+   ],
+   "cobertura_autor": 1.0,
+   "modificado": null,
+   "casillas": [
+    1,
+    1
+   ],
+   "cuadros": 2,
+   "flags_dat": [
+    "se recoge",
+    "luz",
+    "ropa"
+   ]
+  },
+  {
+   "tipo": "objeto",
+   "id": 60005,
+   "otsp": 1808,
+   "nombre": "cetro del Pozo",
+   "uso": "items.xml; todavía no aparece en el mundo",
+   "autores": [
+    "Shiva Shadowsong"
+   ],
+   "cobertura_autor": 1.0,
+   "modificado": null,
+   "casillas": [
+    1,
+    1
+   ],
+   "cuadros": 1,
+   "flags_dat": [
+    "multiuso",
+    "se recoge",
+    "ropa",
+    "usable"
+   ]
+  },
+  {
+   "tipo": "objeto",
+   "id": 60006,
+   "otsp": 2049,
+   "nombre": "tunica de ceniza",
+   "uso": "items.xml; todavía no aparece en el mundo",
+   "autores": [
+    "Madarada"
+   ],
+   "cobertura_autor": 1.0,
+   "modificado": null,
+   "casillas": [
+    1,
+    1
+   ],
+   "cuadros": 1,
+   "flags_dat": [
+    "se recoge",
+    "ropa"
+   ]
+  },
+  {
+   "tipo": "objeto",
+   "id": 60007,
+   "otsp": 1956,
+   "nombre": "yelmo de bronce",
+   "uso": "items.xml; todavía no aparece en el mundo",
+   "autores": [
+    "Nu77"
+   ],
+   "cobertura_autor": 1.0,
+   "modificado": null,
+   "casillas": [
+    1,
+    1
+   ],
+   "cuadros": 1,
+   "flags_dat": [
+    "se recoge",
+    "ropa"
+   ]
+  },
+  {
+   "tipo": "objeto",
+   "id": 60008,
+   "otsp": 1110,
+   "nombre": "barril",
+   "uso": "items.xml; todavía no aparece en el mundo",
+   "autores": [
+    "Madarada"
+   ],
+   "cobertura_autor": 1.0,
+   "modificado": null,
+   "casillas": [
+    1,
+    1
+   ],
+   "cuadros": 1,
+   "flags_dat": [
+    "contenedor",
+    "no caminable",
+    "elevación",
+    "usable"
+   ]
+  },
+  {
+   "tipo": "objeto",
+   "id": 60009,
+   "otsp": 1140,
+   "nombre": "pila de troncos",
+   "uso": "items.xml; todavía no aparece en el mundo",
+   "autores": [
+    "wesleyt10"
+   ],
+   "cobertura_autor": 1.0,
+   "modificado": null,
+   "casillas": [
+    2,
+    2
+   ],
+   "cuadros": 1,
+   "flags_dat": [
+    "abajo",
+    "no caminable",
+    "no movible",
+    "color en el minimapa"
+   ]
+  },
+  {
+   "tipo": "efecto",
+   "id": 400,
+   "otsp": 13,
+   "nombre": "Brasa que se hace ceniza",
+   "uso": "Brujo · Saeta de Ceniza (impacto; antes CONST_ME_MORTAREA)",
+   "autores": [
+    "Galiant"
+   ],
+   "cobertura_autor": 1.0,
+   "modificado": null,
+   "casillas": [
+    2,
+    2
+   ],
+   "cuadros": 14,
+   "flags_dat": [
+    "luz"
+   ]
+  },
+  {
+   "tipo": "efecto",
+   "id": 401,
+   "otsp": 11,
+   "nombre": "Llamarada",
+   "uso": "Brujo · Erupción del Pozo (cada casilla del 3×3; antes CONST_ME_FIREAREA)",
+   "autores": [
+    "Madarada"
+   ],
+   "cobertura_autor": 1.0,
+   "modificado": null,
+   "casillas": [
+    1,
+    1
+   ],
+   "cuadros": 9,
+   "flags_dat": [
+    "luz"
+   ]
+  },
+  {
+   "tipo": "efecto",
+   "id": 402,
+   "otsp": 14,
+   "nombre": "Tierra que brota",
+   "uso": "Druida · Raíces (impacto; antes CONST_ME_PLANTATTACK)",
+   "autores": [
+    "Madarada"
+   ],
+   "cobertura_autor": 0.93,
+   "modificado": null,
+   "casillas": [
+    2,
+    2
+   ],
+   "cuadros": 6,
+   "flags_dat": []
+  },
+  {
+   "tipo": "efecto",
+   "id": 403,
+   "otsp": 15,
+   "nombre": "Remolino de escarcha",
+   "uso": "Hechicero · Nova de Hielo (área; antes CONST_ME_ICEAREA)",
+   "autores": [
+    "Madarada"
+   ],
+   "cobertura_autor": 1.0,
+   "modificado": null,
+   "casillas": [
+    2,
+    2
+   ],
+   "cuadros": 7,
+   "flags_dat": []
+  },
+  {
+   "tipo": "efecto",
+   "id": 404,
+   "otsp": 2,
+   "nombre": "Estallido arcano",
+   "uso": "Hechicero · Proyectil Arcano (impacto; antes CONST_ME_ENERGYAREA)",
+   "autores": [
+    "Madarada"
+   ],
+   "cobertura_autor": 1.0,
+   "modificado": null,
+   "casillas": [
+    1,
+    1
+   ],
+   "cuadros": 9,
+   "flags_dat": [
+    "luz"
+   ]
+  },
+  {
+   "tipo": "efecto",
+   "id": 405,
+   "otsp": 4,
+   "nombre": "Chispas de aturdimiento",
+   "uso": "Guardián · Golpe Aturdidor (antes CONST_ME_STUN)",
+   "autores": [
+    "Peonso"
+   ],
+   "cobertura_autor": 1.0,
+   "modificado": null,
+   "casillas": [
+    1,
+    1
+   ],
+   "cuadros": 3,
+   "flags_dat": []
+  },
+  {
+   "tipo": "misil",
+   "id": 100,
+   "otsp": 5,
+   "nombre": "Zarcillo",
+   "uso": "Druida · Raíces (antes CONST_ANI_EARTH)",
+   "autores": [
+    "Erick Etchebeur"
+   ],
+   "cobertura_autor": 1.0,
+   "modificado": null,
+   "casillas": [
+    1,
+    1
+   ],
+   "cuadros": 1,
+   "flags_dat": [
+    "luz"
+   ]
+  },
+  {
+   "tipo": "misil",
+   "id": 101,
+   "otsp": 3,
+   "nombre": "Flecha de plumas rojas",
+   "uso": "Cazador · Disparo Certero (antes CONST_ANI_SIMPLEARROW)",
+   "autores": [
+    "Worr"
+   ],
+   "cobertura_autor": 1.0,
+   "modificado": null,
+   "casillas": [
+    1,
+    1
+   ],
+   "cuadros": 1,
+   "flags_dat": []
+  },
+  {
+   "tipo": "misil",
+   "id": 102,
+   "otsp": 11,
+   "nombre": "Saeta de fuego",
+   "uso": "Brujo · Saeta de Ceniza (antes CONST_ANI_DEATH)",
+   "autores": [],
+   "cobertura_autor": 0.0,
+   "modificado": null,
+   "casillas": [
+    1,
+    1
+   ],
+   "cuadros": 1,
+   "flags_dat": [
+    "luz"
+   ]
+  }
+ ]
+}

@@ -73,7 +73,7 @@ end
 do
 	local combat = Combat()
 	combat:setParameter(COMBAT_PARAM_TYPE, COMBAT_PHYSICALDAMAGE)
-	combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_STUN)
+	combat:setParameter(COMBAT_PARAM_EFFECT, 405) -- OTSP «Chispas de aturdimiento» (arte/otsp/seleccion.json; antes CONST_ME_STUN)
 	combat:setParameter(COMBAT_PARAM_BLOCKARMOR, 1)
 
 	local aturdido = Condition(CONDITION_PARALYZE)

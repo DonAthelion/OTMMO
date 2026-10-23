@@ -4,7 +4,7 @@
 do
 	local combat = Combat()
 	combat:setParameter(COMBAT_PARAM_TYPE, COMBAT_ENERGYDAMAGE)
-	combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_ENERGYAREA)
+	combat:setParameter(COMBAT_PARAM_EFFECT, 404) -- OTSP «Estallido arcano» (arte/otsp/seleccion.json; antes CONST_ME_ENERGYAREA)
 	combat:setParameter(COMBAT_PARAM_DISTANCEEFFECT, CONST_ANI_ENERGY)
 
 	function onGetFormulaValuesProyectil(player, level, maglevel)
@@ -40,7 +40,7 @@ end
 do
 	local combat = Combat()
 	combat:setParameter(COMBAT_PARAM_TYPE, COMBAT_ICEDAMAGE)
-	combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_ICEAREA)
+	combat:setParameter(COMBAT_PARAM_EFFECT, 403) -- OTSP «Remolino de escarcha» (arte/otsp/seleccion.json; antes CONST_ME_ICEAREA)
 	combat:setArea(createCombatArea(AREA_CIRCLE3X3))
 
 	local lento = Condition(CONDITION_PARALYZE)

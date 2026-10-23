@@ -374,6 +374,9 @@ arranque:register()
 -- !sala: SOLO PRUEBAS, quitar antes de abrir (como !evento y !materiales).
 local cmd = TalkAction("!sala")
 function cmd.onSay(player)
+	if not MODO_PRUEBAS then -- modo_pruebas.lua: cerrado en la apertura
+		return false
+	end
 	if not CFG.PROBADORES[player:getName()] then
 		return false
 	end
@@ -395,7 +398,11 @@ function portales.onStepIn(creature, item, position, fromPosition)
 	if not player then
 		return true
 	end
-	if item:getActionId() == CFG.AID_IDA then
+	if item:getActionId() == CFG.AID_IDA and not MODO_PRUEBAS then -- modo_pruebas.lua: en la apertura no lleva a la sala
+		player:teleportTo(fromPosition, true)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "El portal no responde.")
+		return true
+	elseif item:getActionId() == CFG.AID_IDA then
 		player:teleportTo(CFG.ENTRADA)
 	else
 		player:teleportTo(player:getTown():getTemplePosition())

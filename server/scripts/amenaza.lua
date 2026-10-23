@@ -191,6 +191,9 @@ alEntrar:register()
 -- !amenaza: muestra la tabla del monstruo que estás atacando (para probar y balancear).
 local verAmenaza = TalkAction("!amenaza")
 function verAmenaza.onSay(player, words, param)
+	if not MODO_PRUEBAS then -- modo_pruebas.lua: cerrado en la apertura
+		return false
+	end
 	local objetivo = player:getTarget()
 	if not objetivo or not objetivo:isMonster() then
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Ataca a un monstruo y vuelve a escribir !amenaza.")

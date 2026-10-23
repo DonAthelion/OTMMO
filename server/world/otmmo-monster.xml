@@ -1020,4 +1020,58 @@
 	<monster centerx="1682" centery="1138" centerz="10" radius="3">
 		<monster name="Golem de Piedra" x="-1" y="0" z="10" spawntime="75" />
 	</monster>
+	<monster centerx="1221" centery="1344" centerz="9" radius="2">
+		<monster name="Saqueador" x="-1" y="-1" z="9" spawntime="75" />
+		<monster name="Saqueador" x="1" y="-1" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1235" centery="1336" centerz="9" radius="3">
+		<monster name="Contrabandista" x="0" y="0" z="9" spawntime="75" />
+		<monster name="Contrabandista" x="0" y="3" z="9" spawntime="75" />
+		<monster name="Contrabandista" x="-1" y="2" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1243" centery="1335" centerz="9" radius="3">
+		<monster name="Contrabandista" x="-1" y="2" z="9" spawntime="75" />
+		<monster name="Contrabandista" x="2" y="0" z="9" spawntime="75" />
+		<monster name="Contrabandista" x="0" y="3" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1239" centery="1332" centerz="9" radius="3">
+		<monster name="Saqueador" x="1" y="-3" z="9" spawntime="75" />
+		<monster name="Saqueador" x="2" y="1" z="9" spawntime="75" />
+		<monster name="Saqueador" x="1" y="2" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1240" centery="1340" centerz="9" radius="3">
+		<monster name="Contrabandista" x="-3" y="1" z="9" spawntime="75" />
+		<monster name="Contrabandista" x="2" y="-3" z="9" spawntime="75" />
+		<monster name="Contrabandista" x="1" y="1" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1255" centery="1315" centerz="9" radius="2">
+		<monster name="Rata Cavernaria" x="-2" y="0" z="9" spawntime="75" />
+		<monster name="Rata Cavernaria" x="-1" y="-1" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1264" centery="1328" centerz="9" radius="3">
+		<monster name="Saqueador" x="-3" y="-2" z="9" spawntime="75" />
+		<monster name="Saqueador" x="2" y="1" z="9" spawntime="75" />
+		<monster name="Saqueador" x="-3" y="3" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1265" centery="1332" centerz="9" radius="3">
+		<monster name="Saqueador" x="1" y="-3" z="9" spawntime="75" />
+		<monster name="Saqueador" x="0" y="-2" z="9" spawntime="75" />
+		<monster name="Saqueador" x="1" y="-1" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1276" centery="1345" centerz="9" radius="2">
+		<monster name="Capataz del Muelle" x="1" y="2" z="9" spawntime="300" />
+	</monster>
+	<monster centerx="1275" centery="1343" centerz="9" radius="2">
+		<monster name="Contrabandista" x="2" y="2" z="9" spawntime="75" />
+		<monster name="Contrabandista" x="-2" y="-2" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1231" centery="1356" centerz="9" radius="3">
+		<monster name="Rata Cavernaria" x="-2" y="3" z="9" spawntime="75" />
+		<monster name="Rata Cavernaria" x="1" y="-3" z="9" spawntime="75" />
+		<monster name="Rata Cavernaria" x="2" y="0" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1232" centery="1354" centerz="9" radius="2">
+		<monster name="Saqueador" x="-1" y="-1" z="9" spawntime="75" />
+		<monster name="Saqueador" x="0" y="1" z="9" spawntime="75" />
+	</monster>
 </monsters>

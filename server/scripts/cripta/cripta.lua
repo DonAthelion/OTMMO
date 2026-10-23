@@ -781,9 +781,23 @@ reyDanio:register()
 
 local BOTIN = {
 	material = { id = 3115, min = 2, max = 5 }, -- «bone»: material de fabricación (fase 4)
-	-- equipo del Rey Hueco para los dados; quién puede pedirlo por Necesidad lo dice Equipo (hoy los tres son de Guardián)
-	equipo = { [4] = { { 3441, "escudo de hueso" }, { 3337, "garrote de hueso" }, { 3324, "bastón de calavera" } } },
+	-- equipo del Rey Hueco para los dados (Etapa B, cierre 23-oct: nivel 20 para las cinco clases; el Brujo viste tela y
+	-- usa varita como el Hechicero). Quién puede pedirlo por Necesidad lo dice Equipo (tipo de armadura y armas por clase);
+	-- niveles y bonus en scripts/generar-items.py (AJUSTES_ETAPA_B). El garrote de hueso (ataque 12) salió de la lista.
+	equipo = {
+		[4] = { { 5741, "yelmo de calavera" }, { 3381, "armadura de la corona" }, { 3382, "grebas de la corona" }, { 3441, "escudo de hueso" }, { 3324, "bastón de calavera" } },
+		[1] = { { 8093, "varita del eco" }, { 22757, "sudario del osario" }, { 8037, "manto de la corte caída" }, { 32618, "calzas del juramento" } },
+		[2] = { { 8083, "vara del viento norte" }, { 22757, "sudario del osario" }, { 8037, "manto de la corte caída" }, { 32618, "calzas del juramento" } },
+		[3] = { { 7378, "lanza real" }, { 51260, "máscara de calavera" }, { 17846, "arnés del osario" }, { 10387, "pantalones de la guardia hueca" } },
+	},
 }
+BOTIN.equipo[11] = BOTIN.equipo[1]
+EquipoFuentes = EquipoFuentes or {}
+for _, lista in pairs(BOTIN.equipo) do
+	for _, pieza in ipairs(lista) do
+		table.insert(EquipoFuentes, { "La Cripta del Rey Hueco", { pieza[1] } })
+	end
+end
 
 local function bloqueado(guid)
 	local q = db.storeQuery(("SELECT 1 FROM `otmmo_recompensas` WHERE `player_id` = %d AND `jefe` = 'Rey Hueco' AND `fecha` > %d LIMIT 1")
@@ -1023,17 +1037,18 @@ local FICHA = {
 	enemigos = { { "Esqueleto Errante", { lookType = 33 } }, { "Capitán Osario", { lookType = 298 } }, { "Campeón Caído", { lookType = 306 } } },
 	jefe = { "Rey Hueco", { lookType = REY_LOOK }, "Tajo · siervos · Marca de la Muerte" },
 	encuentros = { "La Guardia de Huesos", "El Osario", "El trono del Rey Hueco" },
-	botin = { -- [vocación] = { { objeto, rareza 0 común … 3 épica } }: lo que cada clase puede pedir por Necesidad (Equipo)
-		[4] = { { 3441, 1 }, { 3337, 1 }, { 3324, 1 }, { BOTIN.material.id, 0 } },
-		[2] = { { BOTIN.material.id, 0 } },
-		[1] = { { BOTIN.material.id, 0 } },
-		[3] = { { BOTIN.material.id, 0 } },
-		[11] = { { BOTIN.material.id, 0 } },
-	},
+	botin = {}, -- [vocación] = { { objeto, rareza 0 común … 3 épica } }: lo que cada clase puede pedir por Necesidad (Equipo); se llena abajo
 	entrar = function(grupo)
 		Cripta.entrar(grupo)
 	end,
 }
+for voc, lista in pairs(BOTIN.equipo) do
+	FICHA.botin[voc] = {}
+	for _, pieza in ipairs(lista) do
+		FICHA.botin[voc][#FICHA.botin[voc] + 1] = { pieza[1], 1 }
+	end
+	FICHA.botin[voc][#FICHA.botin[voc] + 1] = { BOTIN.material.id, 0 }
+end
 Cripta.FICHA, Cripta.bloqueado = FICHA, bloqueado -- el buscador de grupo (buscador.lua): entrada y bloqueo diario
 
 local function tickInstancia(copia, inst)
@@ -1176,6 +1191,9 @@ login:register()
 local PROBADORES = { ["Prueba Uno"] = true, ["Prueba Dos"] = true }
 local trono = TalkAction("!trono")
 function trono.onSay(player)
+	if not MODO_PRUEBAS then -- modo_pruebas.lua: cerrado en la apertura
+		return false
+	end
 	if not PROBADORES[player:getName()] then
 		return false
 	end
@@ -1196,6 +1214,9 @@ trono:register()
 -- sin un grupo real. Quitar antes de abrir junto con !trono.
 local vidarey = TalkAction("!vidarey")
 function vidarey.onSay(player, words, param)
+	if not MODO_PRUEBAS then -- modo_pruebas.lua: cerrado en la apertura
+		return false
+	end
 	if not PROBADORES[player:getName()] then
 		return false
 	end

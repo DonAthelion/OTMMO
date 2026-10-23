@@ -13,6 +13,9 @@ local CLASES = {
 local elegirClase = TalkAction("!clase")
 
 function elegirClase.onSay(player, words, param)
+	if not MODO_PRUEBAS then -- modo_pruebas.lua: cerrado en la apertura
+		return false
+	end
 	if player:getVocation():getId() ~= 0 then
 		-- Ya tiene clase: solo le devolvemos el arma si no lleva ninguna (personajes de antes del kit).
 		for _, c in pairs(CLASES) do

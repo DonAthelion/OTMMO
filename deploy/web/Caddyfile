@@ -40,6 +40,11 @@
 		header Cross-Origin-Opener-Policy same-origin
 		header Cross-Origin-Embedder-Policy require-corp
 		header Cross-Origin-Resource-Policy same-origin
+		# Apertura (23-oct): cabeceras básicas que no cambian nada del cliente (sin X-Frame-Options ni CSP a propósito:
+		# el wasm usa eval/blob y nadie ha probado el cliente con ellas).
+		header X-Content-Type-Options nosniff
+		header Referrer-Policy strict-origin-when-cross-origin
+		header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
 		try_files {path} /otclient.html
 		file_server
 	}
@@ -54,4 +59,45 @@ https://localhost:{$LOCAL_PORT} {
 # Público: lo usa el Caddy compartido (canary-caddy) por la red canary_canary_net. El TLS lo pone él.
 http://:8080 {
 	import juego
+}
+
+# --- Portada web (MyAAC, servicio «portada») ---------------------------------------------------------------------------
+# Preparada para la apertura, SIN exponer: este puerto solo lo alcanza la red interna (el Caddy compartido por
+# canary_canary_net). Nada llega aquí hasta que el Caddy compartido (/opt/canary/Caddyfile) enrute a otmmo-web:8081,
+# con la opción A (portada en la raíz, cliente en /jugar) o la B (portada en /web): deploy/web/caddy-compartido-portada.txt
+# y vault OT-MMO/apertura.md. Las dos usan ESTE mismo bloque; la B llega con /web ya quitado (handle_path).
+http://:8081 {
+	log {
+		output stdout
+		format console
+	}
+	# Cerrado al público. Se hace aquí y no en Apache: detrás de dos proxies Apache solo ve IPs privadas.
+	#  /admin: panel de MyAAC (se usa por túnel SSH a 127.0.0.1:8096, que no pasa por aquí).
+	#  /login.php: login JSON de MyAAC para clientes de Tibia (otra puerta para probar contraseñas; el juego usa /ot/login.php).
+	#  /tools/*.php: validate.php dice si un nombre o email existe; status.php, signature...
+	#  /aac (CLI de MyAAC servido como texto), config*, ejemplos y manifiestos.
+	@cerrado path /admin /admin/* /install /install/* /tools/*.php /tools/signature* /login.php /aac /config*.php /nginx-sample.conf /*.md /*.json /*.lock /*.neon /phpstan* /npm-post-install.js /CREDITS /LICENSE
+	handle @cerrado {
+		respond 404
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+		# El tema tiene un <script> en línea y las fuentes vienen de Google Fonts (web-portada.md, pendiente 4).
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'"
+		-Server
+		-X-Powered-By
+	}
+	handle {
+		# X-Forwarded-For: el Caddy compartido no confía en nadie (pone la IP real del jugador), este Caddy confía en los
+		# proxies privados (trusted_proxies de arriba) y añade la del compartido. Apache ve «jugador, ip-del-compartido»
+		# y otmmo_ip_cliente() (plugin/otmmo/lib.php) lo lee de derecha a izquierda saltando las privadas.
+		reverse_proxy portada:80 {
+			header_up X-Forwarded-Proto https
+			header_down -Server
+		}
+	}
 }

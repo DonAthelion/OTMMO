@@ -1,0 +1,81 @@
+<?php
+/**
+ * Créditos (ruta creditos): arte de terceros que usa el juego. Los sprites del OpenTibia Sprite Pack (CC-BY 4.0) salen
+ * de creditos.json, que genera scripts/importar-otsp.py junto con CREDITOS.md: no editar la lista a mano.
+ */
+defined('MYAAC') or die('Direct access not allowed!');
+require_once __DIR__ . '/lib.php';
+
+$title = 'Créditos';
+$datos = json_decode((string)@file_get_contents(__DIR__ . '/creditos.json'), true) ?: ['sprites' => [], 'pack' => []];
+$pack = $datos['pack'] + ['fuente' => 'https://github.com/peonso/opentibia_sprite_pack', 'licencia' => 'CC BY 4.0',
+	'licencia_url' => 'https://creativecommons.org/licenses/by/4.0/'];
+$comunidad = $datos['comunidad'] ?? 'la comunidad OpenTibia';
+$porAutor = [];
+foreach ($datos['sprites'] as $s) {
+	foreach ($s['autores'] ?: [$comunidad] as $a) {
+		$porAutor[$a][] = $s;
+	}
+}
+uksort($porAutor, 'strcasecmp');
+?>
+<header class="cab-pagina">
+	<h1>Créditos</h1>
+	<p class="bajada">Arte de terceros con licencia libre que usa <?= oe(config('otmmo_nombre') ?: 'VALDREN') ?>, con su autor y su licencia.</p>
+</header>
+
+<section class="bloque" aria-labelledby="t-otsp">
+	<header class="bloque-cab"><h2 id="t-otsp">OpenTibia Sprite Pack</h2><span class="bloque-nota"><?= oe($pack['licencia']) ?></span></header>
+	<div class="prosa" style="margin-top: 12px">
+		<p>Parte de los objetos, efectos de hechizo y proyectiles del juego son sprites del
+			<a href="<?= oe($pack['fuente']) ?>" rel="noopener">OpenTibia Sprite Pack</a>, hecho por la comunidad OpenTibia y
+			publicado con licencia <a href="<?= oe($pack['licencia_url']) ?>" rel="noopener license"><?= oe($pack['licencia']) ?></a>.
+			Sus autores no respaldan este juego.</p>
+		<p>El autor de cada sprite se dedujo comparando sus píxeles con las láminas por autor del propio pack. Cuando no se
+			encontró, el crédito es para <?= oe($comunidad) ?>.</p>
+	</div>
+</section>
+
+<?php if (!$datos['sprites']): ?>
+<p class="vacio">Todavía no se usa ningún sprite del pack.</p>
+<?php else: ?>
+<section class="bloque" aria-labelledby="t-autores">
+	<header class="bloque-cab"><h2 id="t-autores">Autores</h2><span class="bloque-nota"><span class="cifra"><?= count($porAutor) ?></span></span></header>
+	<ul class="prosa" style="margin-top: 12px">
+		<?php foreach ($porAutor as $autor => $lista): ?>
+		<li><span class="fuerte"><?= oe($autor) ?></span>: <?= oe(implode(', ', array_map(fn($s) => $s['nombre'], $lista))) ?></li>
+		<?php endforeach; ?>
+	</ul>
+</section>
+
+<section class="bloque" aria-labelledby="t-sprites">
+	<header class="bloque-cab"><h2 id="t-sprites">Sprites usados</h2><span class="bloque-nota"><span class="cifra"><?= count($datos['sprites']) ?></span></span></header>
+	<div style="overflow-x: auto">
+	<table class="tabla">
+		<thead><tr><th scope="col"><span class="tenue">Sprite</span></th><th scope="col">Nombre</th><th scope="col">Tipo</th><th scope="col">Autor</th><th scope="col">Modificado</th><th scope="col" class="num">Id en el pack</th></tr></thead>
+		<tbody>
+		<?php foreach ($datos['sprites'] as $s): ?>
+			<tr>
+				<td><img src="data:image/png;base64,<?= oe($s['png']) ?>" alt="" loading="lazy" style="image-rendering: pixelated; max-height: 64px; vertical-align: middle"></td>
+				<td class="fuerte"><?= oe($s['nombre']) ?></td>
+				<td class="tenue"><?= oe($s['tipo']) ?></td>
+				<td><?= oe(implode(', ', $s['autores']) ?: $comunidad) ?></td>
+				<td class="tenue"><?= oe($s['modificado'] ?: 'No') ?></td>
+				<td class="num cifra"><?= (int)$s['otsp'] ?></td>
+			</tr>
+		<?php endforeach; ?>
+		</tbody>
+	</table>
+	</div>
+	<p class="tenue" style="margin-top: 12px">Conversión técnica sin cambios en el dibujo: los cuadros pasan del formato del pack
+		al del cliente, con duraciones de cuadro fijas.</p>
+</section>
+<?php endif; ?>
+
+<section class="bloque" aria-labelledby="t-otros">
+	<header class="bloque-cab"><h2 id="t-otros">Otros</h2></header>
+	<ul class="prosa" style="margin-top: 12px">
+		<li>Tipografía <span class="fuerte">Geist</span> y <span class="fuerte">Geist Mono</span> (Vercel), licencia
+			<a href="https://openfontlicense.org/" rel="noopener license">SIL Open Font License 1.1</a>.</li>
+	</ul>
+</section>

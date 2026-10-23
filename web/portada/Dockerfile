@@ -29,7 +29,8 @@ RUN set -eux; \
     rm -f plugins/example.json; \
     rm -rf plugins/account-create-hint* plugins/email-confirmed-reward* templates/tibiacom
 
-COPY apache-portada.conf /etc/apache2/conf-enabled/portada.conf
+# zz-: se carga DESPUÉS de security.conf de Debian, que si no deja «ServerTokens OS» (Server: Apache/2.4.x (Debian)).
+COPY apache-portada.conf /etc/apache2/conf-enabled/zz-portada.conf
 COPY php-portada.ini "$PHP_INI_DIR/conf.d/portada.ini"
 COPY config.portada.php instalar.php /opt/portada/
 COPY --chmod=755 entrypoint.sh /usr/local/bin/portada-entrypoint

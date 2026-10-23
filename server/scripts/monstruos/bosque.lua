@@ -132,3 +132,34 @@ base({
 	ataques = { melee(70) },
 	botin = { { id = ORO, chance = 95000, maxCount = 35 }, { id = HUESO, chance = 25000 }, { id = MINERAL, chance = 15000, maxCount = 2 } },
 })
+
+-- Segundo piso de la Cueva de los Contrabandistas (piso 9, niveles 8-10; Etapa B, cierre 23-oct): el capataz guarda
+-- el cuarto del fondo (callejón con cofre, regla K5). Sale cada 5 min (spawntime 300 en vigilia-monster.xml).
+base({
+	nombre = "Capataz del Muelle", descripcion = "el capataz del muelle", experiencia = 160, vida = 420, velocidad = 92,
+	outfit = { lookType = 129, lookHead = 0, lookBody = 95, lookLegs = 114, lookFeet = 114, lookAddons = 1 }, cadaver = 18050,
+	armadura = 6, defensa = 6,
+	voces = { interval = 6000, chance = 12, { text = "La carga sale esta noche, con o sin ti.", yell = false }, { text = "Nadie toca las cajas marcadas.", yell = false } },
+	ataques = { melee(85), { name = "combat", interval = 3000, chance = 20, type = COMBAT_PHYSICALDAMAGE, minDamage = -20, maxDamage = -55, range = 6, shootEffect = CONST_ANI_THROWINGKNIFE, target = true } },
+	botin = { { id = ORO, chance = 100000, maxCount = 60 }, { id = TELA, chance = 40000, maxCount = 2 }, { id = MINERAL, chance = 30000, maxCount = 3 } },
+})
+
+-- Bruma, la perra de Nela (misiones/datos_secundarias.lua, «La estaca del campamento»): sigue a quien la suelta, no
+-- ataca y no da experiencia. Si muere, huye de vuelta al campamento (no deja cadáver).
+do
+	local mType = Game.createMonsterType("Bruma")
+	mType:register({
+		description = "Bruma, la perra de Nela", experience = 0, outfit = { lookType = 32 }, health = 180, maxHealth = 180,
+		race = "blood", corpse = 0, speed = 120, manaCost = 0,
+		changeTarget = { interval = 4000, chance = 0 },
+		strategiesTarget = { nearest = 100 },
+		flags = {
+			summonable = true, attackable = true, hostile = true, convinceable = false, pushable = false,
+			rewardBoss = false, illusionable = false, canPushItems = false, canPushCreatures = false,
+			staticAttackChance = 90, targetDistance = 1, runHealth = 0, healthHidden = false, isBlockable = false,
+			canWalkOnEnergy = false, canWalkOnFire = false, canWalkOnPoison = false,
+		},
+		light = { level = 0, color = 0 }, voices = { interval = 9000, chance = 10, { text = "*gime bajito*", yell = false } },
+		loot = {}, attacks = {}, defenses = { defense = 4, armor = 4 }, elements = {}, immunities = {}, events = {},
+	})
+end

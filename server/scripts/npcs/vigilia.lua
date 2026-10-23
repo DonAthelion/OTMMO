@@ -108,9 +108,27 @@ local RUMORES = {
 	"En las Tierras Grises un coloso de ceniza camina de noche. Los que vuelven de allí no hablan mucho.",
 	"Anselmo, el farero, no baja del cabo ni para comer. Dice que la linterna pide más de lo que le dan.",
 }
-local function rumorDelDia()
-	return RUMORES[(tonumber(os.date("%j")) or 1) % #RUMORES + 1]
+local function rumorDelDia(lista, desfase)
+	lista = lista or RUMORES
+	return lista[((tonumber(os.date("%j")) or 1) + (desfase or 0)) % #lista + 1]
 end
+
+-- Rumores de las otras posadas (Etapa B, cierre 23-oct): también rotan por día, cada posada con lo suyo. Solo cosas que
+-- se oyen en el tramo 1-20 (§5): marcas raras, hierro que desaparece, faros apagados como cuento de viejos.
+local RUMORES_ALDO = {
+	"Los carreteros dicen que el Tuerto no compra armas: se las regalan. Alguien quiere que el camino del oeste siga cortado.",
+	"Nela, la hija del molinero, anda preguntando por su perra a todo el que pasa. Si vas al bosque, mira bien.",
+	"Por las noches se ve una luz en el cabo, la del faro, y algunas noches tiembla. Mi madre decía que cuando tiembla, alguien se olvida de algo.",
+	"Los furtivos del sur venden perros rastreadores en el puerto. ¿Rastreadores de qué, si en el puerto no hay caza?",
+	"Hace años el Paso del Norte se vino abajo. Brunna jura que no fue la montaña: que alguien lo voló para que no subiera nadie.",
+}
+local RUMORES_HILDE = {
+	"Dunmar habla solo, ¿sabes? Le habla a un tal Bertel. Dice que en la mina hay marcas de tiza nuevas, y que él no las pinta.",
+	"Los orcos no tienen fraguas para fundir tanto hierro, pero salen lingotes de esa mina. Alguien les enseñó, o les paga.",
+	"Garra Blanca baja de las cumbres cada media hora, como si alguien la llamara. Osk dice que solo tiene hambre.",
+	"Un mercader del puerto subió el otoño pasado a comprar todo el hierro de Torvald. Pagaba en plata y no quería recibo.",
+	"Mi abuelo contaba que antes había fuegos en el horizonte, al norte, sobre el mar. Ocho. Yo nunca los vi.",
+}
 
 local pendientes = {} -- [playerId] = true: Corvo espera un «sí» para reiniciar los talentos
 local establo = {} -- [playerId] = clave de Monturas.BASICAS que Gaspar espera confirmar con «sí»
@@ -292,7 +310,7 @@ local NPCS = {
 		nombre = "Aldo", descripcion = "Aldo, el posadero del Molino", pos = Position(1386, 1379, 7),
 		outfit = { lookType = 128, lookHead = 58, lookBody = 77, lookLegs = 76, lookFeet = 115 },
 		voz = "Sopa caliente para quien vuelve del bosque.",
-		saludo = "Bienvenido a la posada, |PLAYERNAME|. ¿Quieres {comerciar} algo de comer, saber del {bosque} o hacer de la posada tu {hogar}?",
+		saludo = "Bienvenido a la posada, |PLAYERNAME|. ¿Quieres {comerciar} algo de comer, saber del {bosque}, oír un {rumor} o hacer de la posada tu {hogar}?",
 		adios = "Cuídate de los lobos.",
 		tienda = {
 			{ itemName = "pan", clientId = 3600, buy = 4 },
@@ -301,7 +319,9 @@ local NPCS = {
 		},
 		responder = function(npc, player, msg, h)
 			if msg:find("bosque") then
-				return decir(npc, player, h, "Al oeste, pasando la Torre del Linde. Lobos en la entrada, bandidos más adentro y, al fondo, la Fortaleza del Tuerto. No vayas solo a la fortaleza.")
+				return decir(npc, player, h, "Al oeste, pasando la Torre del Linde. Lobos en la entrada, bandidos más adentro y, al fondo, la Fortaleza de los Bandidos. No vayas solo a la fortaleza.")
+			elseif msg:find("rumor") then
+				return decir(npc, player, h, rumorDelDia(RUMORES_ALDO, 2))
 			end
 			return posadero(npc, player, msg, h)
 		end,
@@ -359,7 +379,7 @@ local NPCS = {
 		nombre = "Hilde", descripcion = "Hilde, la posadera de Fuerte Brasa", pos = Position(1485, 1216, 7), tierrasAltas = true,
 		outfit = { lookType = 136, lookHead = 97, lookBody = 94, lookLegs = 114, lookFeet = 115 },
 		voz = "Sopa caliente y una manta: lo único que no falta en el fuerte.",
-		saludo = "Bienvenido a Fuerte Brasa, |PLAYERNAME|. ¿Quieres {comerciar}, saber del {fuerte} o hacer de la posada tu {hogar}?",
+		saludo = "Bienvenido a Fuerte Brasa, |PLAYERNAME|. ¿Quieres {comerciar}, saber del {fuerte}, oír un {rumor} o hacer de la posada tu {hogar}?",
 		adios = "Que no te pille la ventisca.",
 		tienda = {
 			{ itemName = "pan", clientId = 3600, buy = 4 },
@@ -370,6 +390,8 @@ local NPCS = {
 		responder = function(npc, player, msg, h)
 			if msg:find("fuerte") then
 				return decir(npc, player, h, "La capitana Ilse levantó la empalizada cuando los orcos bajaron del desfiladero. Desde entonces, aquí nadie duerme del todo.")
+			elseif msg:find("rumor") then
+				return decir(npc, player, h, rumorDelDia(RUMORES_HILDE, 4))
 			end
 			return posadero(npc, player, msg, h)
 		end,
@@ -447,6 +469,65 @@ local NPCS = {
 				return decir(npc, player, h, "Tres pisos de galerías. Arriba, orcos mineros y escarabajos; más abajo, gólems que despertaron con tanto golpe.")
 			elseif msg:find("gorruk") then
 				return decir(npc, player, h, "Gorruk Rompehielos se sentó en el salón del fondo como si fuera un rey. Para llegar a él hace falta un grupo entero.")
+			end
+			return false
+		end,
+	}),
+
+	-- Etapa B (cierre, 23-oct): las dos misiones memorables (misiones/datos_secundarias.lua) y el Guía de las Tierras
+	-- Grises (B7). Casillas elegidas por cerrar_etapa_b.mts (construccion.json → etapa_b_cierre.npc).
+	crear({
+		nombre = "Nela", descripcion = "Nela, la hija del molinero", pos = Position(1398, 1394, 7),
+		outfit = { lookType = 136, lookHead = 78, lookBody = 86, lookLegs = 96, lookFeet = 115 },
+		voz = "¡Bruma! ¡Brumaaa! ...¿Alguien ha visto a mi perra?",
+		saludo = "Hola, |PLAYERNAME|. ¿Vienes del {bosque}? ¿Has visto a {Bruma}?",
+		adios = "Si la ves, dile que la estoy esperando.",
+		responder = function(npc, player, msg, h)
+			if msg:find("bruma") or msg:find("perr") then
+				return decir(npc, player, h, "Es negra, con una mancha blanca en el ojo izquierdo. Si le silbas dos veces, viene. Bueno... venía.")
+			elseif msg:find("bosque") then
+				return decir(npc, player, h, "Mi padre no me deja pasar de la Torre del Linde. Dice que en el bosque hay gente peor que los lobos.")
+			end
+			return false
+		end,
+	}),
+	-- Escondite del primer piso de la mina (zona protegida): solo existe con el mapa de la Etapa B publicado
+	crear({
+		nombre = "Ugra", descripcion = "Ugra, la orca de la tiza", pos = Position(1586, 1218, 8), tierrasAltas = true,
+		outfit = { lookType = 5 },
+		voz = "Flecha es camino. Cruz es orco. Flecha es camino...",
+		saludo = "Shh. Habla bajo, |PLAYERNAME|. Aquí no llegan, pero oyen. ¿Vienes por las {marcas} o por {Bertel}?",
+		adios = "Sigue las flechas. Nunca las cruces.",
+		responder = function(npc, player, msg, h)
+			if msg:find("marca") or msg:find("tiza") then
+				return decir(npc, player, h, "Flecha es camino seguro. Cruz es orco. Círculo es agua. Lo pinto para los que se escapan. Pocos se escapan.")
+			elseif msg:find("bertel") then
+				return decir(npc, player, h, "Viejo, flaco, terco. Cantaba mientras picaba, aunque le pegaran. Me enseñó a marcar caminos con un trozo de yeso. Decía que la mina era suya y del viejo de la boca. Nunca de Gorruk.")
+			elseif msg:find("gorruk") or msg:find("colmillo") then
+				return decir(npc, player, h, "Gorruk no es mi jefe. Gorruk vende hierro a hombres de fuera, que pagan con armas. Los Colmillos pican, Gorruk cobra. Los que no pican, a las celdas.")
+			end
+			return false
+		end,
+	}),
+	-- Guía del Campamento de las Tierras Grises (B7; diseño de la fase 3): explica por qué se vuelve a la ceniza. Canon
+	-- §3/§5: la Noche de las Cenizas y los ocho fuegos son cuento de viejos para ella; la ceniza no es hollín. Nada del Pozo.
+	crear({
+		nombre = "Marga", descripcion = "Marga, la guía del Campamento", pos = Position(1046, 1002, 7),
+		outfit = { lookType = 137, lookHead = 0, lookBody = 114, lookLegs = 114, lookFeet = 95 },
+		voz = "Nadie entra en lo gris sin mirar atrás dos veces.",
+		saludo = "Bienvenido al Campamento, |PLAYERNAME|. Soy la guía. Pregunta por las {tierras} grises, la {ceniza}, la {noche} en que todo cambió, el {coloso} o los {contratos}.",
+		adios = "Vuelve antes de que se te olvide el camino.",
+		responder = function(npc, player, msg, h)
+			if msg:find("tierra") or msg:find("gris") then
+				return decir(npc, player, h, "Antes eran campos de labor, aldeas y molinos del viejo reino. Hoy no crece nada y nadie vive ahí. Pero lo que quedó no se pudre: madera, hueso y mineral siguen ahí como el primer día. Por eso venimos.")
+			elseif msg:find("ceniza") then
+				return decir(npc, player, h, "No es hollín: no mancha, no arde y no huele a nada. A veces repite cosas. Pasos. Una voz que llama a alguien. Los esqueletos que la cruzan eran gente, y caminan como si buscaran algo que ya no recuerdan.")
+			elseif msg:find("noche") then
+				return decir(npc, player, h, "La Noche de las Cenizas, la llaman los viejos. Dicen que esa noche se apagaron ocho fuegos más allá del mar y que al amanecer esto ya era gris. Yo solo sé que el faro de Vigilia es lo único que se ve encendido desde aquí.")
+			elseif msg:find("coloso") then
+				return decir(npc, player, h, "El Coloso de Ceniza camina cuando le da la gana. No es un monstruo como los demás: es como si la ceniza se juntara y se acordara de tener forma. No lo enfrentes sin grupo.")
+			elseif msg:find("contrato") or msg:find("tablon") then
+				return decir(npc, player, h, "El tablón de al lado: huesos, leña, mineral, bandidos grises. Lo que traigas allá dentro lo pierdes si caes antes de volver a una zona segura. Elige la dificultad antes de salir.")
 			end
 			return false
 		end,

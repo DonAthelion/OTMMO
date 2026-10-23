@@ -180,6 +180,7 @@ $otmmoReglas = (bool)$db->query("SELECT 1 FROM `myaac_pages` WHERE `name` = 'rul
 		<div class="pie-fila">
 			<span><?= oe($otmmoNombre) ?> está en desarrollo. Sin pagos ni ventajas de pago.</span>
 			<span>Descarga para Windows: próximamente</span>
+			<a href="<?= oe(getLink('creditos')) ?>">Créditos</a>
 		</div>
 	</footer>
 	<script>

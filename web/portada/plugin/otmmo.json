@@ -20,6 +20,8 @@
 		"Clasificación (MyAAC)": { "redirect_from": "/highscores", "redirect_to": "clasificacion" },
 		"Clasificación (MyAAC, con filtros)": { "pattern": "/highscores/{resto:.+}", "file": "plugins/otmmo/clasificacion.php", "method": "GET" },
 
+		"Créditos": { "pattern": "/creditos", "file": "plugins/otmmo/creditos.php", "method": "GET" },
+
 		"En línea": { "pattern": "/en-linea", "file": "plugins/otmmo/en-linea.php", "method": "GET" },
 		"En línea (MyAAC)": { "redirect_from": "/online", "redirect_to": "en-linea" },
 

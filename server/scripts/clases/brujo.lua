@@ -220,8 +220,8 @@ end
 do
 	local combat = Combat()
 	combat:setParameter(COMBAT_PARAM_TYPE, COMBAT_DEATHDAMAGE)
-	combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_MORTAREA)
-	combat:setParameter(COMBAT_PARAM_DISTANCEEFFECT, CONST_ANI_DEATH)
+	combat:setParameter(COMBAT_PARAM_EFFECT, 400) -- OTSP «Brasa que se hace ceniza» (arte/otsp/seleccion.json; antes CONST_ME_MORTAREA)
+	combat:setParameter(COMBAT_PARAM_DISTANCEEFFECT, 102) -- OTSP «Saeta de fuego» (arte/otsp/seleccion.json; antes CONST_ANI_DEATH)
 	function onGetFormulaValuesSaeta(player, level, maglevel) -- talento: Saeta Ardiente
 		local m = Talentos.mult(player, "saeta_ardiente", 0.03)
 		return -(18 + level * 3) * m, -(28 + level * 4) * m
@@ -480,7 +480,7 @@ end
 do
 	local combat = Combat()
 	combat:setParameter(COMBAT_PARAM_TYPE, COMBAT_FIREDAMAGE)
-	combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_FIREAREA)
+	combat:setParameter(COMBAT_PARAM_EFFECT, 401) -- OTSP «Llamarada» (arte/otsp/seleccion.json; antes CONST_ME_FIREAREA)
 	combat:setArea(createCombatArea(AREA_SQUARE1X1))
 	local extra = {} -- [playerId] = reserva gastada en este lanzamiento
 	function onGetFormulaValuesErupcion(player, level, maglevel)

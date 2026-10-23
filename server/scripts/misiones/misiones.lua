@@ -24,6 +24,9 @@ Misiones.TABLONES = {
 	aldea = { nombre = "Tablón de la Aldea", pos = Position(1395, 1389, 7), item = 19236, aid = 46401 },
 	-- junto a la hoguera de Fuerte Brasa (construir_tierras_altas.mts); sin el mapa publicado no se crea
 	fuerte = { nombre = "Tablón de Fuerte Brasa", pos = Position(1499, 1229, 7), item = 19236, aid = 46402 },
+	-- Etapa B (cierre, 23-oct): en la plaza del mercado, junto al tablón del mercado (cerrar_etapa_b.mts lo pone en el
+	-- mapa; si el mapa aún no lo trae, se crea al arrancar como los demás). Encargos: misiones/datos_secundarias.lua.
+	vigilia = { nombre = "Tablón de Vigilia", pos = Position(1508, 1416, 7), item = 19236, aid = 46403 },
 }
 
 local estado = {} -- [guid] = { [id] = { estado, prog = { [i] = n }, fecha } }
@@ -439,6 +442,29 @@ function Misiones.alSaludar(player, clave)
 	end
 end
 
+-- Para los scripts de misiones con efectos propios (datos_secundarias.lua): estado y progreso de un objetivo.
+function Misiones.enCurso(player, id)
+	local m = POR_ID[id]
+	return m ~= nil and estado[player:getGuid()] ~= nil and enCurso(player, m)
+end
+
+function Misiones.progreso(player, id, i)
+	local s = de(player, id)
+	return s and s.prog[i] or 0
+end
+
+-- Devuelve un objetivo a 0 (p. ej. si la perra rescatada se escapa, hay que volver a soltarla).
+function Misiones.reiniciarObjetivo(player, id, i)
+	local s = de(player, id)
+	if not s or s.estado ~= 1 or (s.prog[i] or 0) == 0 then
+		return false
+	end
+	s.prog[i] = 0
+	guardar(player, id)
+	Misiones.enviarEstado(player)
+	return true
+end
+
 -- Acciones del cliente -------------------------------------------------------------------------------------------------
 local function aceptar(player, m)
 	if not disponible(player, m) then
@@ -549,6 +575,12 @@ local function sumar(player, m, i, n)
 	end
 	s.prog[i] = math.min(o.n or 1, antes + n)
 	guardar(player, m.id)
+	if o.alCumplir and s.prog[i] >= (o.n or 1) then -- efecto propio al cumplir un objetivo (p. ej. soltar a Bruma)
+		local ok, err = pcall(o.alCumplir, player, m)
+		if not ok then
+			logger.error("[Misiones] alCumplir de {}: {}", m.id, err)
+		end
+	end
 	if o.tipo == "matar" or o.tipo == "botin" or o.tipo == "recoger" then
 		player:sendTextMessage(MESSAGE_STATUS, cp(("%s: %d/%d"):format(o.texto, s.prog[i], o.n)))
 	else
@@ -622,7 +654,7 @@ function lugares.onThink(interval)
 			for _, m in ipairs(Misiones.LISTA) do
 				if enCurso(player, m) then
 					for i, o in ipairs(m.objetivos) do
-						if o.tipo == "llegar" and actual(player, m, i) < 1 and dentro(pos, o.area) then
+						if o.tipo == "llegar" and actual(player, m, i) < 1 and dentro(pos, o.area) and (not o.si or o.si(player)) then
 							sumar(player, m, i, 1)
 						end
 					end
@@ -666,7 +698,7 @@ function nodo.onUse(player, item)
 	end
 	local u = usados[player:getGuid()] or {}
 	usados[player:getGuid()] = u
-	if u[clave] and os.time() - u[clave] < ESPERA_NODO then
+	if u[clave] and os.time() - u[clave] < (n.espera or ESPERA_NODO) then
 		player:sendCancelMessage(cp("Aquí ya no queda nada. Prueba en otro sitio."))
 		return true
 	end
@@ -753,6 +785,12 @@ function arranque.onStartup()
 		local it = tile and tile:getGround() and (tile:getItemById(n.item) or Game.createItem(n.item, 1, n.pos))
 		if it then
 			it:setActionId(AID_NODO)
+			if n.nombre then -- nombre propio al mirarlo (si no, el de Tibia del objeto)
+				it:setAttribute(ITEM_ATTRIBUTE_NAME, cp(n.nombre))
+				if n.descripcion then
+					it:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, cp(n.descripcion))
+				end
+			end
 			NODO_POR_POS[("%d,%d,%d"):format(n.pos.x, n.pos.y, n.pos.z)] = n
 		elseif tile and tile:getGround() then
 			logger.warn("[Misiones] no se pudo poner el objeto «{}» en {}", n.clave, n.pos:toString())

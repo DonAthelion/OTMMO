@@ -390,11 +390,13 @@ danio:register()
 
 -- Botín --------------------------------------------------------------------------------------------------------------
 -- [vocación] = { { objeto, nombre en español } }, respetando el tipo de armadura de cada clase (equipo/equipo.lua).
+-- Etapa B (cierre, 23-oct): las armaduras son las de nivel 17 (antes, las de nivel 8 de la Fortaleza); las armas de
+-- nivel 19-20 se quedan. Niveles y bonus: scripts/generar-items.py (AJUSTES_ETAPA_B) → otmmo_equipo.
 local BOTIN = {
-	[4] = { { 3323, "hacha enana" }, { 3317, "hacha bárbara" }, { 17812, "ratana" }, { 3359, "armadura de latón" }, { 3372, "grebas de latón" }, { 3409, "escudo de acero" } },
-	[2] = { { 3069, "vara necrótica" }, { 7991, "túnica de mago" }, { 7992, "sombrero de mago" }, { 3401, "calzas élficas" } },
-	[1] = { { 3072, "varita de la decadencia" }, { 7991, "túnica de mago" }, { 7992, "sombrero de mago" }, { 3401, "calzas élficas" } },
-	[3] = { { 3347, "lanza de caza" }, { 3571, "capa de explorador" }, { 3575, "capucha de guardabosques" }, { 8095, "pantalones de explorador" } },
+	[4] = { { 3323, "hacha enana" }, { 3317, "hacha bárbara" }, { 7462, "yelmo del norte" }, { 3357, "armadura de placas" }, { 3371, "grebas de caballero" }, { 7460, "escudo del norte" } },
+	[2] = { { 3069, "vara necrótica" }, { 829, "máscara glaciar" }, { 8043, "manto del chamán" }, { 823, "faldón glaciar" } },
+	[1] = { { 3072, "varita de la decadencia" }, { 829, "máscara glaciar" }, { 8043, "manto del chamán" }, { 823, "faldón glaciar" } },
+	[3] = { { 3347, "lanza de caza" }, { 22129, "capucha de lobo" }, { 7463, "capa de mamut" }, { 7464, "calzones de mamut" }, { 7457, "botas de piel" } },
 }
 BOTIN[11] = BOTIN[1] -- Brujo: viste tela y usa varita, como el Hechicero
 EquipoFuentes = EquipoFuentes or {}
@@ -782,6 +784,9 @@ login:register()
 local PROBADORES = { ["Prueba Uno"] = true, ["Prueba Dos"] = true }
 local prueba = TalkAction("!gorruk")
 function prueba.onSay(player, words, param)
+	if not MODO_PRUEBAS then -- modo_pruebas.lua: cerrado en la apertura
+		return false
+	end
 	if not PROBADORES[player:getName()] then
 		return false
 	end

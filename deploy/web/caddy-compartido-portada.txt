@@ -1,0 +1,43 @@
+# Portada de VALDREN en el Caddy COMPARTIDO (canary-caddy, /opt/canary/Caddyfile). Preparado el 23-oct-2026; SIN aplicar.
+# Elegir UNA opción y pegar sus bloques dentro de «cacas.duckhosting.com.mx { ... }». Los dos llevan a otmmo-web:8081
+# (deploy/web/Caddyfile), que cierra /admin y compañía, pone las cabeceras y reenvía a la portada (MyAAC).
+#
+# Antes (los dos casos):
+#   1. deploy/.env: PORTADA_URL y PORTADA_URL_CLIENTE (abajo) y recrear SOLO la portada:
+#        docker compose -p otmmo -f deploy/docker-compose.yml --env-file deploy/.env up -d --no-deps --build portada
+#   2. Recargar el Caddy del proyecto (otmmo-web) para que escuche en :8081 (no toca el juego):
+#        docker exec otmmo-web-1 caddy reload --config /etc/caddy/Caddyfile
+#      Comprobar desde el compartido: docker exec canary-caddy wget -qO- --header 'Host: cacas.duckhosting.com.mx' http://otmmo-web:8081/ | head
+#   3. Editar /opt/canary/Caddyfile SIN cambiar su inodo (está montado como archivo: vim/sed -i crean otro y el contenedor
+#      sigue viendo el viejo). P. ej. editar una copia y luego:  cat copia > /opt/canary/Caddyfile
+#   4. docker exec canary-caddy caddy validate --config /etc/caddy/Caddyfile && docker exec canary-caddy caddy reload --config /etc/caddy/Caddyfile
+#      (el compartido sirve también skymp/eldervale, habbo, deep...: validar SIEMPRE antes de recargar)
+
+# ===== Opción A: portada en la raíz del dominio, cliente en /jugar =====================================================
+# deploy/.env:  PORTADA_URL=https://cacas.duckhosting.com.mx   PORTADA_URL_CLIENTE=https://cacas.duckhosting.com.mx/jugar/
+#
+# (a1) Junto al bloque «/ot/*» (antes del «handle» final). /ot/ se queda: el cliente publicado habla con /ot/login.php y
+#      /ot/crear-cuenta, y quien lo tenga guardado sigue entrando.
+    redir /jugar /jugar/
+    handle_path /jugar/* {
+        reverse_proxy otmmo-web:8080
+    }
+#
+# (a2) Sustituir el «handle» final (hoy «reverse_proxy canary-myaac:80», un contenedor que ya no existe: la raíz da 502):
+    handle {
+        reverse_proxy otmmo-web:8081
+    }
+
+# ===== Opción B: portada en /web, el cliente donde está (/ot/otclient.html) ============================================
+# deploy/.env:  PORTADA_URL=https://cacas.duckhosting.com.mx/web   PORTADA_URL_CLIENTE=https://cacas.duckhosting.com.mx/ot/otclient.html
+#
+# (b1) Junto al bloque «/ot/*»:
+    redir /web /web/
+    handle_path /web/* {
+        reverse_proxy otmmo-web:8081
+    }
+# (el «handle» final no se toca)
+
+# ===== Volver atrás ====================================================================================================
+# Quitar los bloques pegados (A: devolver el handle final a lo que había) y repetir el paso 4. La portada vuelve a estar
+# solo en 127.0.0.1:8096.

@@ -6,8 +6,10 @@
 -- Formato de cada misión: misiones/datos.lua. Se AÑADE a Misiones.LISTA y Misiones.NODOS (orden de carga libre).
 -- Mapa: tools/map-editor/scripts/construir_tierras_altas.mts. Las posiciones de los nodos salen de su sección
 -- «tierras_altas.nodos» en maps/vigilia/construccion.json (el script es determinista: si se cambia, copiar de ahí).
--- Equipo a elegir: otmmo_equipo no tiene armaduras de nivel 12-18; van las armas de nivel 15-20 que hay y el equipo de
--- nivel 8 con calidad 2 (rara) o 3 (épica, solo Gorruk).
+-- Equipo a elegir (Etapa B, cierre 23-oct): armaduras de nivel 13 (Torvald, Ilse) y 17 (Osk, Dunmar) en tela, cuero y
+-- placas, con calidad 2 (rara) o 3 (épica, solo Gorruk). Antes iban las de nivel 8 de la Fortaleza y armas de nivel
+-- 15-20; solo «Gorruk Rompehielos» conserva un arma (la de nivel 19-20, para cerrar el tramo). Niveles y bonus:
+-- scripts/generar-items.py (AJUSTES_ETAPA_B) → otmmo_equipo.
 
 Misiones = Misiones or {}
 Misiones.LISTA = Misiones.LISTA or {}
@@ -17,10 +19,17 @@ local FUERTE = { 1479, 1213, 1511, 1239, 7 }
 local FIN_DESFILADERO = { 1529, 1102, 1543, 1118, 7 }
 local SALON_MINA = { 1631, 1119, 1649, 1137, 10 }
 
--- Equipo para elegir (ids de otmmo_equipo)
-local TUNICA, SOMBRERO, CALZAS = { 7991, "túnica de mago" }, { 7992, "sombrero de mago" }, { 3401, "calzas élficas" }
-local CAPA, CAPUCHA, PANTALONES = { 3571, "capa de explorador" }, { 3575, "capucha de guardabosques" }, { 8095, "pantalones de explorador" }
-local ARMADURA, GREBAS, YELMO, ESCUDO = { 3359, "armadura de latón" }, { 3372, "grebas de latón" }, { 3351, "yelmo de acero" }, { 3409, "escudo de acero" }
+-- Equipo para elegir (ids de otmmo_equipo). Tela: Hechicero, Druida y Brujo; cuero: Cazador; placas: Guardián.
+local E13 = { -- nivel 13
+	tela = { cabeza = { 7458, "gorro de piel" }, cuerpo = { 8042, "manto de los pinos" }, piernas = { 19366, "calzas de escarcha" } },
+	cuero = { cabeza = { 3376, "casco tachonado" }, cuerpo = { 3402, "coraza de trampero" }, piernas = { 3362, "pantalones tachonados" } },
+	placas = { cabeza = { 3396, "yelmo enano" }, cuerpo = { 3377, "armadura de escamas" }, piernas = { 3398, "grebas enanas" } },
+}
+local E17 = { -- nivel 17 (las mismas que suelta Gorruk)
+	tela = { cabeza = { 829, "máscara glaciar" }, cuerpo = { 8043, "manto del chamán" }, piernas = { 823, "faldón glaciar" } },
+	cuero = { cabeza = { 22129, "capucha de lobo" }, cuerpo = { 7463, "capa de mamut" }, piernas = { 7464, "calzones de mamut" }, pies = { 7457, "botas de piel" } },
+	placas = { cabeza = { 7462, "yelmo del norte" }, cuerpo = { 3357, "armadura de placas" }, piernas = { 3371, "grebas de caballero" }, escudo = { 7460, "escudo del norte" } },
+}
 local function con(pieza, calidad)
 	return { pieza[1], pieza[2], calidad }
 end
@@ -142,8 +151,8 @@ local LISTA = {
 		recompensa = {
 			exp = 2400, oro = 60,
 			elegir = {
-				[1] = { con(TUNICA, 2), con(CALZAS, 2) }, [2] = { con(TUNICA, 2), con(CALZAS, 2) },
-				[3] = { con(CAPA, 2), con(PANTALONES, 2) }, [4] = { con(ARMADURA, 2), con(GREBAS, 2) },
+				[1] = { con(E13.tela.cuerpo, 2), con(E13.tela.piernas, 2) }, [2] = { con(E13.tela.cuerpo, 2), con(E13.tela.piernas, 2) },
+				[3] = { con(E13.cuero.cuerpo, 2), con(E13.cuero.piernas, 2) }, [4] = { con(E13.placas.cuerpo, 2), con(E13.placas.piernas, 2) },
 			},
 		},
 		intro = "No me queda hierro y los guerreros orcos llevan hachas de sobra. Hierro malo, pero hierro. Tráeme seis y te forjo algo que valga la pena.",
@@ -190,8 +199,8 @@ local LISTA = {
 		recompensa = {
 			exp = 3500, oro = 100,
 			elegir = {
-				[1] = { con(SOMBRERO, 2), con(CALZAS, 2) }, [2] = { con(SOMBRERO, 2), con(CALZAS, 2) },
-				[3] = { con(CAPUCHA, 2), con(PANTALONES, 2) }, [4] = { { 17812, "ratana", 2 }, con(ESCUDO, 2) },
+				[1] = { con(E13.tela.cabeza, 2), con(E13.tela.piernas, 2) }, [2] = { con(E13.tela.cabeza, 2), con(E13.tela.piernas, 2) },
+				[3] = { con(E13.cuero.cabeza, 2), con(E13.cuero.piernas, 2) }, [4] = { con(E13.placas.cabeza, 2), con(E13.placas.piernas, 2) },
 			},
 		},
 		intro = "En el último campamento, al pie de la cordillera, los berserkers guardan el camino. Sube hasta allí y acaba con seis. Sin ellos, los Colmillos no se atreverán a bajar.",
@@ -255,8 +264,8 @@ local LISTA = {
 		recompensa = {
 			exp = 4000, oro = 150,
 			elegir = {
-				[1] = { { 3072, "varita de la decadencia", 2 }, con(TUNICA, 2) }, [2] = { { 3069, "vara necrótica", 2 }, con(TUNICA, 2) },
-				[3] = { { 3347, "lanza de caza", 2 }, con(CAPA, 2) }, [4] = { { 3323, "hacha enana", 2 }, { 3317, "hacha bárbara", 2 } },
+				[1] = { con(E17.tela.piernas, 2), con(E17.tela.cabeza, 2) }, [2] = { con(E17.tela.piernas, 2), con(E17.tela.cabeza, 2) },
+				[3] = { con(E17.cuero.piernas, 2), con(E17.cuero.pies, 2) }, [4] = { con(E17.placas.piernas, 2), con(E17.placas.escudo, 2) },
 			},
 		},
 		intro = "En una hondonada de las cumbres vive Garra Blanca, un oso blanco del tamaño de una casa. Sale cada tanto, cuando tiene hambre. No vayas solo: lleva amigos y paciencia.",
@@ -317,8 +326,8 @@ local LISTA = {
 		recompensa = {
 			exp = 3600, oro = 100,
 			elegir = {
-				[1] = { con(SOMBRERO, 2), con(TUNICA, 2) }, [2] = { con(SOMBRERO, 2), con(TUNICA, 2) },
-				[3] = { con(CAPUCHA, 2), con(CAPA, 2) }, [4] = { con(YELMO, 2), con(ARMADURA, 2) },
+				[1] = { con(E17.tela.cabeza, 2), con(E17.tela.cuerpo, 2) }, [2] = { con(E17.tela.cabeza, 2), con(E17.tela.cuerpo, 2) },
+				[3] = { con(E17.cuero.cabeza, 2), con(E17.cuero.cuerpo, 2) }, [4] = { con(E17.placas.cabeza, 2), con(E17.placas.cuerpo, 2) },
 			},
 		},
 		intro = "En el fondo de la mina, en el tercer piso, hay un salón que los orcos llaman del Rompehielos. Gorruk tiene su trono detrás. Baja, mira bien y limpia el paso: ocho berserkers.",
@@ -332,8 +341,8 @@ local LISTA = {
 		recompensa = {
 			exp = 4500, oro = 200,
 			elegir = {
-				[1] = { { 3072, "varita de la decadencia", 3 }, con(TUNICA, 3) }, [2] = { { 3069, "vara necrótica", 3 }, con(TUNICA, 3) },
-				[3] = { { 3347, "lanza de caza", 3 }, con(CAPA, 3) }, [4] = { { 3323, "hacha enana", 3 }, con(ARMADURA, 3) },
+				[1] = { { 3072, "varita de la decadencia", 3 }, con(E17.tela.cuerpo, 3) }, [2] = { { 3069, "vara necrótica", 3 }, con(E17.tela.cuerpo, 3) },
+				[3] = { { 3347, "lanza de caza", 3 }, con(E17.cuero.cuerpo, 3) }, [4] = { { 3323, "hacha enana", 3 }, con(E17.placas.cuerpo, 3) },
 			},
 		},
 		intro = "Reúne un grupo, cruza el portal del salón y acaba con Gorruk Rompehielos. Luego ve a contárselo a la capitana: ella querrá oírlo de tu boca.",
@@ -363,6 +372,15 @@ local LISTA = {
 }
 for _, m in ipairs(LISTA) do
 	table.insert(Misiones.LISTA, m)
+end
+-- Columna «fuente» del panel de equipo (equipo.lua)
+EquipoFuentes = EquipoFuentes or {}
+for _, t in ipairs({ { E13, "Misiones: Tierras Altas (nivel 13)" }, { E17, "Misiones: Tierras Altas (nivel 17)" } }) do
+	for _, tipo in pairs(t[1]) do
+		for _, pieza in pairs(tipo) do
+			table.insert(EquipoFuentes, { t[2], { pieza[1] } })
+		end
+	end
 end
 
 -- Objetos para «recoger» (construccion.json → tierras_altas.nodos). Sin el mapa publicado no se crean.

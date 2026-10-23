@@ -84,6 +84,9 @@ end
 local PROBADORES = { ["Prueba Uno"] = true, ["Prueba Dos"] = true }
 local cmdCarga = TalkAction("!carga")
 function cmdCarga.onSay(player)
+	if not MODO_PRUEBAS then -- modo_pruebas.lua: cerrado en la apertura
+		return false
+	end
 	if not PROBADORES[player:getName()] then
 		return false
 	end

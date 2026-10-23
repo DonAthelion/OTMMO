@@ -173,6 +173,37 @@ local function sembrar()
 	enviar()
 end
 
+-- Valores decididos después de sembrar la tabla (EquipoMigracion en semilla.lua, generada por scripts/generar-items.py):
+-- se aplican UNA vez, solo a las filas que nadie ha editado en el panel (actualizado_por vacío). Después manda el panel.
+local function migrar()
+	local m = EquipoMigracion
+	if not m or not m.filas then
+		return
+	end
+	db.query([[CREATE TABLE IF NOT EXISTS `otmmo_equipo_migraciones` (
+		`nombre` VARCHAR(64) NOT NULL PRIMARY KEY,
+		`filas` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+		`fecha` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP)]])
+	local q = db.storeQuery(("SELECT 1 FROM `otmmo_equipo_migraciones` WHERE `nombre` = %s"):format(db.escapeString(m.nombre)))
+	if q then
+		Result.free(q)
+		return
+	end
+	local cols = { "tipo", "clases", "nivel", "nivel_magico", "distancia", "cuerpo", "escudo", "vida", "mana", "velocidad",
+		"armadura", "defensa", "ataque" }
+	for _, f in ipairs(m.filas) do
+		local set = {}
+		for i, c in ipairs(cols) do
+			local v = f[i + 1]
+			set[#set + 1] = ("`%s` = %s"):format(c, type(v) == "string" and db.escapeString(v) or tostring(v))
+		end
+		db.query(("UPDATE `otmmo_equipo` SET %s, `actualizado_por` = %s WHERE `item_id` = %d AND `actualizado_por` IS NULL")
+			:format(table.concat(set, ", "), db.escapeString("migración " .. m.nombre), f[1]))
+	end
+	db.query(("INSERT INTO `otmmo_equipo_migraciones` (`nombre`, `filas`) VALUES (%s, %d)"):format(db.escapeString(m.nombre), #m.filas))
+	logger.info("[Equipo] migración {}: {} piezas", m.nombre, #m.filas)
+end
+
 local function escribirFuentes()
 	local porId = {}
 	for _, f in ipairs(EquipoFuentes) do
@@ -498,6 +529,7 @@ local arranque = GlobalEvent("EquipoArranque")
 function arranque.onStartup()
 	crearTablas()
 	sembrar()
+	migrar()
 	escribirFuentes()
 	cargar()
 	version = leerVersion()
@@ -537,6 +569,9 @@ revision:register()
 -- | !equipo dar <id> [calidad 1-3]. Solo Prueba Uno/Dos y los personajes de las cuentas kit-*.
 local cmd = TalkAction("!equipo")
 function cmd.onSay(player, words, param)
+	if not MODO_PRUEBAS then -- modo_pruebas.lua: cerrado en la apertura
+		return false
+	end
 	local nombre = player:getName()
 	if not player:getGroup():getAccess() and nombre ~= "Prueba Uno" and nombre ~= "Prueba Dos" and not nombre:find("^Kit") then
 		return true

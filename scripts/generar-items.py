@@ -10,14 +10,17 @@
 
 Volver a correrlo cada vez que se actualice el submódulo de Canary.
 """
+import json
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from xml.sax.saxutils import quoteattr
 
 RAIZ = Path(__file__).resolve().parent.parent
 ORIGEN = RAIZ / "server/canary/data/items/items.xml"
 DESTINO = RAIZ / "server/xml/items.xml"
 SEMILLA = RAIZ / "server/scripts/equipo/semilla.lua"
+OTSP = RAIZ / "arte/otsp/seleccion.json"  # objetos nuevos con arte del OpenTibia Sprite Pack (scripts/importar-otsp.py)
 
 ESTACIONES = [3458, 27665, 2319, 8995, 2743, 24414, 2535]  # Refugio (yunque, alquimia, carpintero) y talleres de Vigilia
 
@@ -86,6 +89,53 @@ AJUSTES = {
     7438: {"nivel": 8, "distancia": 1}, 3571: {"tipo": "cuero", "nivel": 8, "vida": 15},
     3575: {"tipo": "cuero", "nivel": 8}, 8095: {"tipo": "cuero", "nivel": 8, "vida": 10},
 }
+
+# Etapa B, cierre de las regiones 1-2 (23-oct; vault OT-MMO/lore/etapa-b-cierre.md): equipo de nivel 13 (misiones de las
+# Tierras Altas), 17 (Gorruk y misiones del final del tramo) y 20 (Cripta del Rey Hueco) en tela, cuero y placas.
+# «armadura» corrige la de Tibia para que suba en escalera: tela 3-4-5 / 6-8-9 / 5-6-7, cuero 3-4-5 / 8-9-10 / 5-6-7,
+# placas 7-8-9 / 10-11-12 / 7-8-9 (cabeza / cuerpo / piernas, niveles 13-17-20). Como la tabla ya existe en la base,
+# equipo.lua aplica estos valores UNA vez a las filas que el panel no ha tocado (migración «etapa-b-cierre»).
+AJUSTES_ETAPA_B = {
+    # nivel 13 · Tierras Altas (misiones de Torvald e Ilse)
+    7458: {"tipo": "tela", "nivel": 13, "nivel_magico": 1},                        # fur cap → gorro de piel
+    8042: {"tipo": "tela", "nivel": 13, "mana": 40, "armadura": -2},               # spirit cloak → manto de los pinos
+    19366: {"tipo": "tela", "nivel": 13, "mana": 25, "armadura": -3},              # icy culottes → calzas de escarcha
+    3376: {"tipo": "cuero", "nivel": 13, "distancia": 1, "armadura": 1},           # studded helmet → casco tachonado
+    3402: {"tipo": "cuero", "nivel": 13, "vida": 30, "armadura": 1},               # native armor → coraza de trampero
+    3362: {"tipo": "cuero", "nivel": 13, "vida": 20, "armadura": 3},               # studded legs → pantalones tachonados
+    3396: {"tipo": "placas", "nivel": 13, "vida": 20, "armadura": 1},              # dwarven helmet → yelmo enano
+    3377: {"tipo": "placas", "nivel": 13, "vida": 40, "armadura": 1},              # scale armor → armadura de escamas
+    3398: {"tipo": "placas", "nivel": 13, "vida": 25},                             # dwarven legs → grebas enanas
+    # nivel 17 · El salón de Gorruk y el final de las Tierras Altas
+    829: {"tipo": "tela", "nivel": 17, "nivel_magico": 1, "mana": 20, "armadura": -1},   # glacier mask → máscara glaciar
+    8043: {"tipo": "tela", "nivel": 17, "nivel_magico": 1, "mana": 60, "armadura": -1},  # focus cape → manto del chamán
+    823: {"tipo": "tela", "nivel": 17, "mana": 40, "armadura": -2},                # glacier kilt → faldón glaciar
+    22129: {"tipo": "cuero", "nivel": 17, "distancia": 1, "vida": 10, "armadura": -5},   # enchanted werewolf helmet → capucha de lobo
+    7463: {"tipo": "cuero", "nivel": 17, "vida": 45, "armadura": -1},              # mammoth fur cape → capa de mamut
+    7464: {"tipo": "cuero", "nivel": 17, "vida": 30, "armadura": 6},               # mammoth fur shorts → calzones de mamut
+    7457: {"tipo": "cuero", "nivel": 17, "velocidad": 10, "armadura": 1},          # fur boots → botas de piel
+    7462: {"tipo": "placas", "nivel": 17, "vida": 30, "armadura": 2},              # ragnir helmet → yelmo del norte
+    3357: {"tipo": "placas", "nivel": 17, "vida": 60, "escudo": 1, "armadura": 1}, # plate armor → armadura de placas
+    3371: {"tipo": "placas", "nivel": 17, "vida": 40},                             # knight legs → grebas de caballero
+    7460: {"nivel": 17, "escudo": 1, "defensa": -4},                               # norse shield → escudo del norte
+    # nivel 20 · La Cripta del Rey Hueco (las cinco clases)
+    22757: {"tipo": "tela", "nivel": 20, "nivel_magico": 2, "armadura": -2},       # shroud of despair → sudario del osario
+    8037: {"tipo": "tela", "nivel": 20, "mana": 80, "vida": 20, "armadura": -2},   # dark lord's cape → manto de la corte caída
+    32618: {"tipo": "tela", "nivel": 20, "nivel_magico": 1, "mana": 50, "armadura": -1},  # soulful legs → calzas del juramento
+    8093: {"nivel": 20, "nivel_magico": 1},                                        # wand of draconia → varita del eco
+    8083: {"nivel": 20, "nivel_magico": 1},                                        # northwind rod → vara del viento norte
+    51260: {"tipo": "cuero", "nivel": 20, "distancia": 2, "armadura": -4},         # norcferatu skullguard → máscara de calavera
+    17846: {"tipo": "cuero", "nivel": 20, "vida": 60, "distancia": 1, "armadura": 1},    # leather harness → arnés del osario
+    10387: {"tipo": "cuero", "nivel": 20, "vida": 40, "armadura": -1},             # Zaoan legs → pantalones de la guardia hueca
+    7378: {"nivel": 20, "distancia": 1},                                           # royal spear → lanza real
+    5741: {"tipo": "placas", "nivel": 20, "vida": 40},                             # skull helmet → yelmo de calavera
+    3381: {"tipo": "placas", "nivel": 20, "vida": 80, "escudo": 1, "armadura": -1},  # crown armor → armadura de la corona
+    3382: {"tipo": "placas", "nivel": 20, "vida": 50, "armadura": 1},              # crown legs → grebas de la corona
+    3441: {"nivel": 20, "escudo": 2, "defensa": 8},                                # bone shield → escudo de hueso
+    3324: {"nivel": 20, "cuerpo": 2},                                              # skull staff → bastón de calavera
+}
+AJUSTES.update(AJUSTES_ETAPA_B)
+MIGRACION = "etapa-b-cierre"
 
 
 def clases_de(voc):
@@ -167,8 +217,43 @@ def escribir_semilla(filas):
     for f in filas:
         lineas.append("\t{ " + ", ".join(f'"{f[c]}"' if isinstance(f[c], str) else str(f[c]) for c in orden) + " },")
     lineas.append("}")
+    # Filas que ya existían en la base cuando se decidieron: equipo.lua las aplica una vez (EquipoMigracion).
+    cols = ["tipo", "clases", "nivel", *COLUMNAS]
+    lineas.append(f'EquipoMigracion = {{ nombre = "{MIGRACION}", filas = {{')
+    por_id = {f["id"]: f for f in filas}
+    for item_id in sorted(AJUSTES_ETAPA_B):
+        f = por_id[item_id]
+        lineas.append("\t{ " + ", ".join([str(item_id)] + [f'"{f[c]}"' if isinstance(f[c], str) else str(f[c]) for c in cols]) + " },")
+    lineas.append("} }")
+    lineas.append("-- Orden de EquipoMigracion.filas: id, " + ", ".join(cols))
     SEMILLA.parent.mkdir(parents=True, exist_ok=True)
     SEMILLA.write_text("\n".join(lineas) + "\n", encoding="utf-8")
+
+
+def otsp():
+    """Objetos propios con arte del OpenTibia Sprite Pack (ids 60000+, sus appearances los escribe importar-otsp.py):
+    el <item> de cada uno y, si se equipa, su fila de otmmo_equipo. Datos en arte/otsp/seleccion.json, campo «item»."""
+    if not OTSP.exists():
+        return "", []
+    xml, filas = [], []
+    for o in json.loads(OTSP.read_text(encoding="utf-8")).get("objetos", []):
+        it = o["item"]
+        xml.append(f'\t<item id="{o["id"]}" article={quoteattr(it["articulo"])} name={quoteattr(it["nombre"])} plural={quoteattr(it["plural"])}>')
+        for k, v in it.get("atributos", {}).items():
+            xml.append(f'\t\t<attribute key="{k}" value={quoteattr(str(v))}/>')
+        if "script" in it:
+            valor, sub = it["script"]
+            xml.append(f'\t\t<attribute key="script" value={quoteattr(valor)}>')
+            xml += [f'\t\t\t<attribute key="{k}" value={quoteattr(str(v))}/>' for k, v in sub.items()]
+            xml.append("\t\t</attribute>")
+        xml.append("\t</item>")
+        if it.get("ranura"):
+            at = it.get("atributos", {})
+            filas.append({"id": o["id"], "nombre": it["nombre"], "ranura": it["ranura"], "tipo": it.get("tipo", ""),
+                          "clases": it.get("clases", ""), "nivel": it.get("nivel", 0), **dict.fromkeys(COLUMNAS, 0),
+                          "base_armadura": int(at.get("armor", 0)), "base_ataque": int(at.get("attack", 0)),
+                          "base_defensa": int(at.get("defense", 0))})
+    return "\t<!-- OT-MMO: arte del OpenTibia Sprite Pack (CC-BY 4.0), ver CREDITOS.md -->\n" + "\n".join(xml) + "\n", filas
 
 
 QUITAR_EQUIPO = re.compile(r'\s*<attribute key="(vocation|level|' + "|".join(BONUS_TIBIA) + r')" value="[^"]*"\s*/>')
@@ -205,12 +290,18 @@ def main():
     for item_id, nuevo in PROPIOS.items():
         xml, n = re.subn(rf'<item id="{item_id}"[^>]*(?<!/)>.*?</item>', lambda m: nuevo, xml, count=1, flags=re.S)
         assert n == 1, item_id
+    xml_otsp, filas_otsp = otsp()
+    if xml_otsp:
+        corte = xml.rindex("</items>")
+        xml = xml[:corte] + xml_otsp + xml[corte:]
+        filas += filas_otsp
     DESTINO.write_text(xml, encoding="utf-8")
     escribir_semilla(filas)
     tipos = {}
     for f in filas:
         tipos[f["tipo"] or "sin tipo"] = tipos.get(f["tipo"] or "sin tipo", 0) + 1
     print(f"{DESTINO}: {n_equipo} piezas de equipo sin vocación/nivel/bonus de Tibia, {n_est} estaciones fijas, {n_peso} pesos")
+    print(f"OTSP: {len(filas_otsp)} piezas de equipo, {xml_otsp.count('<item ')} objetos en total")
     print(f"{SEMILLA}: {len(filas)} piezas — " + ", ".join(f"{k} {v}" for k, v in sorted(tipos.items())))
 
 

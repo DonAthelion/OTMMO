@@ -83518,4 +83518,114 @@ Granted by TibiaGoals.com"/>
 		<attribute key="primarytype" value="extra slot"/>
 		<attribute key="weight" value="75"/>
 	</item>
+	<!-- OT-MMO: arte del OpenTibia Sprite Pack (CC-BY 4.0), ver CREDITOS.md -->
+	<item id="60000" article="una" name="espada de vigia" plural="espadas de vigia">
+		<attribute key="primarytype" value="sword weapons"/>
+		<attribute key="description" value="Hoja corta y recta de la guardia de Vigilia."/>
+		<attribute key="weaponType" value="sword"/>
+		<attribute key="attack" value="15"/>
+		<attribute key="defense" value="12"/>
+		<attribute key="extradef" value="1"/>
+		<attribute key="weight" value="3500"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="weaponType" value="sword"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60001" article="un" name="escudo de roble" plural="escudos de roble">
+		<attribute key="primarytype" value="shields"/>
+		<attribute key="description" value="Tablas de roble con borde de hierro."/>
+		<attribute key="weaponType" value="shield"/>
+		<attribute key="defense" value="16"/>
+		<attribute key="weight" value="4000"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="slot" value="shield"/>
+		</attribute>
+	</item>
+	<item id="60002" article="un" name="arco de fresno" plural="arcos de fresno">
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="description" value="Arco de caza de una sola pieza."/>
+		<attribute key="weaponType" value="distance"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="ammotype" value="arrow"/>
+		<attribute key="range" value="6"/>
+		<attribute key="attack" value="2"/>
+		<attribute key="weight" value="3100"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="weaponType" value="distance"/>
+		</attribute>
+	</item>
+	<item id="60003" article="una" name="vara de musgo" plural="varas de musgo">
+		<attribute key="primarytype" value="rods"/>
+		<attribute key="description" value="Una rama viva que todavia echa brotes."/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="smallearth"/>
+		<attribute key="range" value="3"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="2"/>
+			<attribute key="fromDamage" value="10"/>
+			<attribute key="toDamage" value="20"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="earth"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60004" article="una" name="vara de escarcha" plural="varas de escarcha">
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="description" value="La punta se cubre de hielo aunque haga calor."/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="smallice"/>
+		<attribute key="range" value="3"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="2"/>
+			<attribute key="fromDamage" value="10"/>
+			<attribute key="toDamage" value="20"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="ice"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60005" article="un" name="cetro del Pozo" plural="cetros del Pozo">
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="description" value="Huele a ceniza fria."/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="death"/>
+		<attribute key="range" value="3"/>
+		<attribute key="weight" value="2100"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="3"/>
+			<attribute key="fromDamage" value="13"/>
+			<attribute key="toDamage" value="25"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="death"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60006" article="una" name="tunica de ceniza" plural="tunicas de ceniza">
+		<attribute key="primarytype" value="armors"/>
+		<attribute key="description" value="Lana negra manchada de hollin."/>
+		<attribute key="armor" value="7"/>
+		<attribute key="weight" value="2200"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="slot" value="armor"/>
+		</attribute>
+	</item>
+	<item id="60007" article="un" name="yelmo de bronce" plural="yelmos de bronce">
+		<attribute key="primarytype" value="helmets"/>
+		<attribute key="armor" value="4"/>
+		<attribute key="weight" value="2800"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="slot" value="head"/>
+		</attribute>
+	</item>
+	<item id="60008" article="un" name="barril" plural="barriles">
+		<attribute key="primarytype" value="containers"/>
+		<attribute key="containersize" value="8"/>
+		<attribute key="weight" value="9000"/>
+	</item>
+	<item id="60009" article="una" name="pila de troncos" plural="pilas de troncos">
+		<attribute key="description" value="Madera seca para el faro."/>
+	</item>
 </items>

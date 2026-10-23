@@ -169,12 +169,48 @@ def gota(c):
     d.polygon([(6 * k, 0.6 * k), (2.6 * k, 6.4 * k), (9.4 * k, 6.4 * k)], fill=MANA)
 
 
+# Chat (apertura, 23-oct): cabecera y entrada del chat con la misma familia (sustituyen a los botones de Tibia).
+def chat_decir(c):  # globo de diálogo
+    c.rect(2.5, 3, 15.5, 12, radio=3)
+    c.linea((6, 12), (5, 15.5), (9, 12))
+
+
+def chat_susurrar(c):  # globo con puntos suspensivos
+    chat_decir(c)
+    for x in (6, 9, 12):
+        c.circulo(x, 7.5, 0.9, relleno=True)
+
+
+def chat_gritar(c):  # globo con exclamación
+    chat_decir(c)
+    c.linea((9, 6), (9, 7.8), w=1.6)
+    c.circulo(9, 10.1, 0.85, relleno=True)
+
+
+def chat_cerrar(c):
+    c.linea((4.5, 4.5), (13.5, 13.5))
+    c.linea((13.5, 4.5), (4.5, 13.5))
+
+
+def chat_ignorar(c):  # prohibido
+    c.circulo(9, 9, 6)
+    c.linea((4.8, 13.2), (13.2, 4.8))
+
+
+def chat_leer(c):  # ojo: canal de solo lectura al lado
+    c.arco(2, 3.5, 16, 14.5, 180, 360)
+    c.arco(2, 3.5, 16, 14.5, 0, 180)
+    c.circulo(9, 9, 2.2)
+
+
 def main():
     SALIDA.mkdir(parents=True, exist_ok=True)
     for nombre, fn in [("personaje", personaje), ("bolsas", bolsas), ("hechizos", hechizos), ("talentos", talentos),
                        ("enemigos", enemigos), ("mas", mas), ("zoom-mas", mas_zoom), ("zoom-menos", menos_zoom),
                        ("centrar", centrar), ("mapa", mapa), ("grupo", grupo), ("logros", logros),
-                       ("misiones", misiones), ("ajustes", ajustes)]:
+                       ("misiones", misiones), ("ajustes", ajustes), ("chat-decir", chat_decir),
+                       ("chat-susurrar", chat_susurrar), ("chat-gritar", chat_gritar), ("chat-cerrar", chat_cerrar),
+                       ("chat-ignorar", chat_ignorar), ("chat-leer", chat_leer)]:
         c = Lienzo()
         fn(c)
         c.guardar(nombre)

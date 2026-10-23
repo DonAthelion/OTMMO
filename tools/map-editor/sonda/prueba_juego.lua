@@ -1,0 +1,263 @@
+-- Sonda de JUEGO para el Canary aislado de tools/map-editor/probar-juego.sh. NUNCA va al servidor real: el script la
+-- copia junto a server/scripts solo en la carpeta temporal de la prueba.
+-- 1. Registra en el log («[QA] …») todo lo que el servidor manda a los jugadores: mensajes de texto, avisos y los
+--    opcodes extendidos de misiones (111) y botín a dados (122). Así la prueba se lee en el log, sin cliente gráfico.
+-- 2. «!qa …» (solo personajes «Qa …»): atajos para la prueba. Lo de verdad (aceptar y entregar misiones, hablar con
+--    los NPC, usar objetos, pedir botín) lo hace el cliente de prueba por el protocolo, igual que el cliente web.
+--      !qa ir x y z             teletransporte
+--      !qa nivel n              sube al nivel n
+--      !qa matar Nombre [n]     crea n monstruos al lado y los mata con este jugador como autor (cuenta para misiones)
+--      !qa cazar Nombre [n] [r] mata los n más cercanos que ya existan (spawns del mapa) a r casillas
+--      !qa limpiar [r]          mata todo monstruo a r casillas (dungeons)
+--      !qa estado id            progreso de una misión
+--      !qa inventario           lista lo que lleva (con calidad y nivel)
+--      !qa dungeon fortaleza|gorruk|cripta   mete a todos los «Qa …» en línea en una copia del dungeon
+--      !qa contar Nombre [r]    cuántos monstruos de ese nombre hay a r casillas (por piso)
+--      !qa donde                posición actual
+--      !qa npc Nombre           posición del NPC
+
+local function log(fmt, ...)
+	logger.info("[QA] " .. fmt, ...)
+end
+
+do
+	local txt, op, cancel = Player.sendTextMessage, Player.sendExtendedOpcode, Player.sendCancelMessage
+	function Player.sendTextMessage(self, tipo, texto, ...)
+		log("{} TXT {}", self:getName(), tostring(texto))
+		return txt(self, tipo, texto, ...)
+	end
+	function Player.sendCancelMessage(self, texto, ...)
+		log("{} CANCEL {}", self:getName(), tostring(texto))
+		return cancel(self, texto, ...)
+	end
+	function Player.sendExtendedOpcode(self, opcode, buffer, ...)
+		if opcode == 111 or opcode == 122 then
+			log("{} OP{} {}", self:getName(), opcode, tostring(buffer):sub(1, 900))
+		end
+		return op(self, opcode, buffer, ...)
+	end
+end
+
+local function matarCon(player, m)
+	local vida = m:getHealth()
+	local ok = doTargetCombatHealth(player:getId(), m, COMBAT_PHYSICALDAMAGE, -(vida + 100000), -(vida + 100000), CONST_ME_NONE)
+	local c = Creature(m:getId())
+	local muerto = not c or c:getHealth() <= 0
+	if not muerto then
+		local t = Tile(player:getPosition())
+		log("{} no pudo matar a {} (ok={}, vida {} -> {}, pz={}, pos {})", player:getName(), m:getName(), tostring(ok), vida, c:getHealth(),
+			tostring(t and t:hasFlag(TILESTATE_PROTECTIONZONE)), player:getPosition():toString())
+	end
+	return muerto
+end
+
+local function cerca(player, r, filtro)
+	local l = {}
+	for _, c in ipairs(Game.getSpectators(player:getPosition(), false, false, r, r, r, r)) do
+		if c:isMonster() and (filtro or not c:getMaster()) and (not filtro or filtro(c)) then
+			l[#l + 1] = c
+		end
+	end
+	table.sort(l, function(a, b) return a:getPosition():getDistance(player:getPosition()) < b:getPosition():getDistance(player:getPosition()) end)
+	return l
+end
+
+local MATADERO = Position(1300, 1405, 7) -- linde del bosque, sin zona protegida
+local DUNGEONS = { fortaleza = function() return Fortaleza end, gorruk = function() return Gorruk end, cripta = function() return Cripta end }
+
+local qa = TalkAction("!qa")
+function qa.onSay(player, words, param)
+	if not player:getName():find("^Qa ") then
+		return true
+	end
+	local a = {}
+	for w in param:gmatch("%S+") do
+		a[#a + 1] = w
+	end
+	local c = a[1]
+	if c == "ir" then
+		local p = Position(tonumber(a[2]), tonumber(a[3]), tonumber(a[4]))
+		local ok = player:teleportTo(p, false)
+		log("{} ir {} -> {}", player:getName(), p:toString(), tostring(ok ~= false) .. " " .. player:getPosition():toString())
+	elseif c == "nivel" then
+		local n = tonumber(a[2])
+		local falta = Game.getExperienceForLevel(n) - player:getExperience()
+		if falta > 0 then
+			player:addExperience(falta, false)
+		end
+		player:addHealth(player:getMaxHealth())
+		player:addMana(player:getMaxMana())
+		log("{} nivel {} (vida {}/{})", player:getName(), player:getLevel(), player:getHealth(), player:getMaxHealth())
+	elseif c == "matar" or c == "cazar" then
+		local nombre = (a[2] or ""):gsub("_", " ")
+		local n, hechos = tonumber(a[3]) or 1, 0
+		if c == "matar" then
+			-- fuera de toda zona protegida (desde una PZ no se puede atacar) y lejos de los NPC; después, de vuelta
+			local antes = player:getPosition()
+			player:teleportTo(MATADERO, false)
+			for _ = 1, n do
+				local m = Game.createMonster(nombre, MATADERO, true, true)
+				if m and matarCon(player, m) then
+					hechos = hechos + 1
+				elseif m then
+					m:remove()
+				end
+			end
+			-- la muerte se procesa al siguiente ciclo: si se vuelve ya, la misión no la cuenta (pide estar a 30 casillas)
+			local pid = player:getId()
+			addEvent(function()
+				local p = Player(pid)
+				if p then
+					p:teleportTo(antes, false)
+				end
+			end, 600)
+		else
+			for _, m in ipairs(cerca(player, tonumber(a[4]) or 12, function(x) return x:getName() == nombre end)) do
+				if hechos >= n then
+					break
+				end
+				if matarCon(player, m) then
+					hechos = hechos + 1
+				end
+			end
+		end
+		log("{} {} {} x{}: {}", player:getName(), c, nombre, n, hechos)
+	elseif c == "limpiar" then
+		-- al lado de cada uno antes de matarlo: las misiones solo cuentan muertes a 30 casillas o menos
+		local n = 0
+		for _, m in ipairs(cerca(player, tonumber(a[2]) or 20)) do
+			if Creature(m:getId()) and m:getHealth() > 0 then
+				player:teleportTo(m:getPosition(), true)
+				if matarCon(player, m) then
+					n = n + 1
+				end
+			end
+		end
+		log("{} limpiar: {}", player:getName(), n)
+	elseif c == "herir" then -- !qa herir Nombre: daño sin autor (como un golpe de área) al más cercano, invocaciones incluidas
+		local nombre = (a[2] or ""):gsub("_", " ")
+		local m = cerca(player, 10, function(x) return x:getName() == nombre end)[1]
+		if m then
+			doTargetCombatHealth(0, m, COMBAT_PHYSICALDAMAGE, -100000, -100000, CONST_ME_DRAWBLOOD)
+		end
+		log("{} herir {}: {}", player:getName(), nombre, m and "hecho" or "no está")
+	elseif c == "contar" then
+		local nombre = (a[2] or ""):gsub("_", " ")
+		log("{} contar {}: {}", player:getName(), nombre, #cerca(player, tonumber(a[3]) or 20, function(x) return x:getName() == nombre end))
+	elseif c == "estado" then
+		local id = a[2]
+		log("{} estado {}: en curso {} · obj1 {} obj2 {} obj3 {}", player:getName(), id, tostring(Misiones.enCurso(player, id)),
+			Misiones.progreso(player, id, 1), Misiones.progreso(player, id, 2), Misiones.progreso(player, id, 3))
+	elseif c == "inventario" then
+		local l = {}
+		local function recorrer(cont)
+			for i = 0, cont:getSize() - 1 do
+				local it = cont:getItem(i)
+				if it then
+					local n = it:getAttribute(ITEM_ATTRIBUTE_NAME)
+					l[#l + 1] = ("%d:%s%s"):format(it:getId(), (n and n ~= "") and n or it:getName(), it:getCount() > 1 and (" x" .. it:getCount()) or "")
+					if it:isContainer() then
+						recorrer(it)
+					end
+				end
+			end
+		end
+		for s = CONST_SLOT_HEAD, CONST_SLOT_AMMO do
+			local it = player:getSlotItem(s)
+			if it then
+				if it:isContainer() then
+					recorrer(it)
+				else
+					l[#l + 1] = ("[%d]%d:%s"):format(s, it:getId(), it:getName())
+				end
+			end
+		end
+		local buzon = player:getInbox()
+		if buzon then
+			for i = 0, buzon:getSize() - 1 do
+				local it = buzon:getItem(i)
+				if it then
+					local n = it:getAttribute(ITEM_ATTRIBUTE_NAME)
+					l[#l + 1] = ("buzon %d:%s"):format(it:getId(), (n and n ~= "") and n or it:getName())
+				end
+			end
+		end
+		log("{} inventario: {}", player:getName(), table.concat(l, " | "))
+	elseif c == "dungeon" then
+		local d = DUNGEONS[a[2] or ""] and DUNGEONS[a[2]]()
+		local grupo = {}
+		for _, p in ipairs(Game.getPlayers()) do
+			if p:getName():find("^Qa ") then
+				grupo[#grupo + 1] = p
+			end
+		end
+		table.sort(grupo, function(x, y) return x:getId() == player:getId() end)
+		log("{} dungeon {} con {} jugadores", player:getName(), a[2], #grupo)
+		if d then
+			d.entrar(grupo)
+		end
+	elseif c == "junto" then -- !qa junto Nombre_NPC | !qa junto x y z : a una casilla libre al lado (como quien llega andando)
+		local destino
+		if tonumber(a[2]) then
+			destino = Position(tonumber(a[2]), tonumber(a[3]), tonumber(a[4]))
+		else
+			local n = Npc((a[2] or ""):gsub("_", " "))
+			destino = n and n:getPosition()
+		end
+		local hecho = false
+		if destino then
+			for r = 1, 3 do
+				for dy = -r, r do
+					for dx = -r, r do
+						if not hecho and math.max(math.abs(dx), math.abs(dy)) == r then
+							local p = Position(destino.x + dx, destino.y + dy, destino.z)
+							local t = Tile(p)
+							if t and t:getGround() and not t:hasFlag(TILESTATE_BLOCKSOLID) and not t:getTopCreature() and not t:hasFlag(TILESTATE_FLOORCHANGE) then
+								player:teleportTo(p, false)
+								hecho = player:getPosition() == p
+							end
+						end
+					end
+				end
+			end
+		end
+		log("{} junto {}: {} {}", player:getName(), a[2], tostring(hecho), player:getPosition():toString())
+	elseif c == "donde" then
+		log("{} donde {}", player:getName(), player:getPosition():toString())
+	elseif c == "npc" then
+		local n = Npc((a[2] or ""):gsub("_", " "))
+		log("{} npc {}: {}", player:getName(), a[2], n and n:getPosition():toString() or "NO EXISTE")
+	elseif c == "vocacion" then
+		player:setVocation(Vocation(tonumber(a[2])))
+		log("{} vocacion {}", player:getName(), player:getVocation():getName())
+	end
+	return false
+end
+qa:separator(" ")
+qa:groupType("normal")
+qa:register()
+
+local arranque = GlobalEvent("QaArranque")
+function arranque.onStartup()
+	log("sonda de juego cargada")
+	return true
+end
+arranque:register()
+
+-- Los «Qa …» no reciben daño (los teletransportes los dejan entre monstruos; morir cortaría el escenario).
+local inmortal = CreatureEvent("QaInmortal")
+function inmortal.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	if primaryType ~= COMBAT_HEALING then
+		return 0, primaryType, 0, secondaryType
+	end
+	return primaryDamage, primaryType, secondaryDamage, secondaryType
+end
+inmortal:register()
+local qaLogin = CreatureEvent("QaLogin")
+function qaLogin.onLogin(player)
+	if player:getName():find("^Qa ") then
+		player:registerEvent("QaInmortal")
+	end
+	return true
+end
+qaLogin:register()

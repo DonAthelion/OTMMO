@@ -499,13 +499,17 @@ end
 cmdBolsa:groupType("normal")
 cmdBolsa:register()
 
+local function coma(x) -- decimales con coma en los avisos («x1,5»)
+	return (("%.1f"):format(x):gsub("%.", ","))
+end
+
 local cmdDificultad = TalkAction("!expedicion")
 function cmdDificultad.onSay(player, words, param)
 	local n = POR_NOMBRE[(param or ""):lower():gsub("%s", "")]
 	if not n then
 		local d = DIFICULTAD[dificultad(player)]
-		aviso(player, ("Dificultad actual: %s (enemigos x%.1f, rendimiento x%.1f, pierdes %d%% al morir). Usa !expedicion normal, peligrosa o mortal.")
-			:format(d.nombre, d.danio, d.rend, math.floor(d.perdida * 100)))
+		aviso(player, ("Dificultad actual: %s (enemigos x%s, rendimiento x%s, pierdes %d%% al morir). Usa !expedicion normal, peligrosa o mortal.")
+			:format(d.nombre, coma(d.danio), coma(d.rend), math.floor(d.perdida * 100)))
 		return true
 	end
 	if not enZonaSegura(player) then
@@ -518,8 +522,8 @@ function cmdDificultad.onSay(player, words, param)
 	end
 	player:setStorageValue(CFG.STORAGE_DIFICULTAD, n)
 	local d = DIFICULTAD[n]
-	aviso(player, ("Dificultad de expedicion: %s. Enemigos x%.1f, rendimiento x%.1f, pierdes %d%% de la bolsa al morir.")
-		:format(d.nombre, d.danio, d.rend, math.floor(d.perdida * 100)))
+	aviso(player, ("Dificultad de expedicion: %s. Enemigos x%s, rendimiento x%s, pierdes %d%% de la bolsa al morir.")
+		:format(d.nombre, coma(d.danio), coma(d.rend), math.floor(d.perdida * 100)))
 	return true
 end
 cmdDificultad:separator(" ")
@@ -543,6 +547,9 @@ cmdVolver:register()
 
 local cmdEvento = TalkAction("!evento")
 function cmdEvento.onSay(player, words, param)
+	if not MODO_PRUEBAS then -- modo_pruebas.lua: cerrado en la apertura
+		return false
+	end
 	if not CFG.PROBADORES[player:getName()] then
 		return false
 	end

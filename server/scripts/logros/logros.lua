@@ -413,6 +413,9 @@ arranque:register()
 -- !logro id: SOLO PRUEBAS (Prueba Uno/Dos), quitar antes de abrir como !fortaleza y !montura.
 local prueba = TalkAction("!logro")
 function prueba.onSay(player, words, param)
+	if not MODO_PRUEBAS then -- modo_pruebas.lua: cerrado en la apertura
+		return false
+	end
 	if player:getName() ~= "Prueba Uno" and player:getName() ~= "Prueba Dos" then
 		return false
 	end

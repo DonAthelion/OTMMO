@@ -229,6 +229,9 @@ end
 do
 	local cmd = TalkAction("!montura")
 	function cmd.onSay(player, words, param)
+		if not MODO_PRUEBAS then -- modo_pruebas.lua: cerrado en la apertura
+			return false
+		end
 		local nombre = player:getName()
 		if not (nombre == "Prueba Uno" or nombre == "Prueba Dos" or nombre:find("^Kit")) then
 			return false

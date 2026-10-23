@@ -21,6 +21,8 @@ Qué escribe:
     en parchear-apariencias.py). El resto del archivo queda byte a byte.
 Siempre parte del respaldo que guarda la primera vez (tools/map-editor/data/respaldos/criaturas/), así que se puede
 correr las veces que haga falta. Después: reiniciar el servidor y recompilar el cliente web (build-web.sh).
+También añade, detrás de las criaturas, los objetos/efectos/misiles del OpenTibia Sprite Pack de arte/otsp/seleccion.json
+(scripts/importar-otsp.py): es el único camino que escribe los appearances, para que ninguno borre lo del otro.
 """
 import hashlib
 import io
@@ -42,6 +44,8 @@ ARTE = RAIZ / "arte/criaturas"
 RESPALDO = RAIZ / "tools/map-editor/data/respaldos/criaturas"
 SPRITES_PNG = RAIZ / "tools/map-editor/data/sprites-png"  # hojas de Tibia ya decodificadas (para --exportar)
 MARCA = "otmmo-criatura"  # en el catálogo: así se reconocen (y se quitan) las hojas propias al reconstruir
+MARCA_OTSP = "otmmo-otsp"  # hojas de importar-otsp.py
+SELECCION_OTSP = RAIZ / "arte/otsp/seleccion.json"
 N, TAM = 36, 64
 
 
@@ -261,7 +265,7 @@ def main():
         print(f"instaladas: {[e[MARCA] for e in actual if e.get(MARCA)]}; en arte/criaturas: {[c.name for c in criaturas]}")
         return
     extra = b""
-    viejas = {e["file"] for e in json.load(open(CATALOGO)) if e.get(MARCA)}
+    viejas = {e["file"] for e in json.load(open(CATALOGO)) if e.get(MARCA) or e.get(MARCA_OTSP)}
     for fich in viejas:
         (THINGS / fich).unlink(missing_ok=True)
     for carpeta in criaturas:
@@ -286,12 +290,20 @@ def main():
         # comprobación: la hoja escrita se lee igual que la tira
         im = leer_cip(THINGS / fichero)
         assert im.crop((64, 0, 128, 64)).getchannel("A").getbbox() == imagenes[1].getchannel("A").point(lambda a: 255 if a >= 128 else 0).getbbox()
+    if SELECCION_OTSP.exists():  # sprites del OpenTibia Sprite Pack (scripts/importar-otsp.py)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("importar_otsp", RAIZ / "scripts/importar-otsp.py")
+        otsp = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(otsp)
+        extra_otsp, hojas_otsp, siguiente = otsp.construir(data_srv, siguiente, THINGS)
+        extra += extra_otsp
+        cat += hojas_otsp
     nuevo = data_srv + extra
     SERVIDOR.write_bytes(nuevo)
     CLIENTE.write_bytes(nuevo)
     # el catálogo se escribe con el mismo formato que el de CipSoft: sin criaturas queda idéntico al respaldo
     texto = (RESPALDO / "catalog-content.json").read_text()
-    nuevas = [e for e in cat if e.get(MARCA)]
+    nuevas = [e for e in cat if e.get(MARCA) or e.get(MARCA_OTSP)]
     if nuevas:
         cuerpo = ", \n".join("{\n" + ",\n".join(f'  "{k}":{json.dumps(v)}' for k, v in e.items()) + "\n}" for e in nuevas)
         texto = texto.rstrip()[:-1].rstrip() + ", \n" + cuerpo + "\n]\n"
