@@ -9067,5 +9067,23 @@
    "spawns": 270,
    "monstruos": 577
   }
+ },
+ "sin_copias_fortaleza": {
+  "fecha": "2026-10-23T10-17-58-696Z",
+  "rectangulos": [
+   {
+    "nombre": "Fortaleza",
+    "x0": 1796,
+    "y0": 1166,
+    "x1": 1883,
+    "y1": 1415,
+    "z": 7,
+    "zona": 35
+   }
+  ],
+  "quitadas": {
+   "Fortaleza": 20416
+  },
+  "nota": "solo Fortaleza"
  }
 }
