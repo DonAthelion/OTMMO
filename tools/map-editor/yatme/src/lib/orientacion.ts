@@ -15,7 +15,7 @@ import type { OtbmMap } from './otbm'
 import type { BrushRegistry } from './brushes/BrushRegistry'
 import type { WallBrush } from './brushes/WallTypes'
 import { getWallAlignment } from './brushes/WallSystem'
-import { WALL_HORIZONTAL, WALL_VERTICAL, WALL_POLE, WALL_NORTHWEST_DIAGONAL } from './brushes/WallTypes'
+import { WALL_HORIZONTAL, WALL_VERTICAL, WALL_POLE, WALL_NORTHWEST_DIAGONAL, DOOR_WINDOW, DOOR_HATCH_WINDOW } from './brushes/WallTypes'
 
 type Clase = 'H' | 'V' | 'P' | 'C'
 type Dir = 'N' | 'S' | 'E' | 'O'
@@ -37,6 +37,18 @@ export const APOYADOS: Record<number, 'H' | 'V'> = { 6109: 'H', 6110: 'V', 6111:
 export function claseDeMuro(brush: WallBrush, id: number): Clase | null {
   const a = getWallAlignment(brush, id)
   return a === WALL_HORIZONTAL ? 'H' : a === WALL_VERTICAL ? 'V' : a === WALL_POLE ? 'P' : a === WALL_NORTHWEST_DIAGONAL ? 'C' : null
+}
+
+// Mamparas con el remate inclinado (2164): en una fila de cubículos (banco de Vigilia) el «pole» de la pared de al lado es
+// el mismo dibujo; ahí el extremo «pole» es a propósito y no se endereza.
+export const MAMPARAS = new Set([2164])
+const enFilaDeMamparas = (map: OtbmMap, x: number, y: number, z: number) =>
+  [-2, 2].some(dx => map.tiles.get(`${x + dx},${y},${z}`)?.items.some(i => MAMPARAS.has(i.id)))
+
+const ALINEACION: Record<Clase, number> = { H: WALL_HORIZONTAL, V: WALL_VERTICAL, P: WALL_POLE, C: WALL_NORTHWEST_DIAGONAL }
+/** La misma pieza sirve para varias alineaciones (p. ej. el mostrador 2323 es «pole» y «horizontal»): vale si está en la esperada. */
+export function sirveComo(brush: WallBrush, id: number, e: Clase): boolean {
+  return brush.wallItems[ALINEACION[e]]?.items.some(w => w.id === id) ?? false
 }
 
 /** Pieza que pide Tibia para una máscara de vecinos; null = cruce o T (no se juzga). */
@@ -96,8 +108,9 @@ export function revisarOrientacion(map: OtbmMap, reg: BrushRegistry, o: Opciones
           const ejeH = v.has('E') || v.has('O'), ejeV = v.has('N') || v.has('S')
           if ((c === 'H' && ejeV && !ejeH) || (c === 'V' && ejeH && !ejeV)) err.push(`muro: puerta ${it.id} ${at} ${c === 'H' ? 'horizontal' : 'vertical'} en un muro ${c === 'H' ? 'vertical' : 'horizontal'}`)
           const [a1, a2] = c === 'H' ? ['N', 'S'] : ['E', 'O']
-          if (!pisable(x + D[a1 as Dir][0], y + D[a1 as Dir][1], z) && !pisable(x + D[a2 as Dir][0], y + D[a2 as Dir][1], z)) err.push(`muro: puerta ${it.id} ${at} no da paso (${a1}/${a2} no se pisan)`)
-        } else if (c && e && c !== e) err.push(`muro: «${b.name}» ${at} pieza ${c} con vecinos ${[...v].join('') || 'ninguno'} (Tibia: ${e})`)
+          const ventana = [DOOR_WINDOW, DOOR_HATCH_WINDOW].includes(reg.getDoorInfo(it.id)?.type ?? -1)   // una ventana no tiene que dar paso
+          if (!ventana && !pisable(x + D[a1 as Dir][0], y + D[a1 as Dir][1], z) && !pisable(x + D[a2 as Dir][0], y + D[a2 as Dir][1], z)) err.push(`muro: puerta ${it.id} ${at} no da paso (${a1}/${a2} no se pisan)`)
+        } else if (c && e && c !== e && !sirveComo(b, it.id, e) && !(c === 'P' && enFilaDeMamparas(map, x, y, z))) err.push(`muro: «${b.name}» ${at} pieza ${c} con vecinos ${[...v].join('') || 'ninguno'} (Tibia: ${e})`)
         continue
       }
       const cg = COLGADOS[it.id]
@@ -159,7 +172,7 @@ export function enderezarExtremos(map: OtbmMap, reg: BrushRegistry, flags: (id: 
     const b = reg.getWallBrushForItem(t.items[i].id)
     if (!b || flags(t.items[i].id).bank || reg.isDoorItem(t.items[i].id) || claseDeMuro(b, t.items[i].id) !== 'P') continue
     const e = piezaEsperada(vecinos(b, t.x, t.y, t.z))
-    if (e !== 'H' && e !== 'V') continue
+    if ((e !== 'H' && e !== 'V') || sirveComo(b, t.items[i].id, e) || enFilaDeMamparas(map, t.x, t.y, t.z)) continue
     const nodo = b.wallItems[e === 'H' ? WALL_HORIZONTAL : WALL_VERTICAL]
     const id = nodo.items.find(w => w.chance > 0)?.id ?? nodo.items[0]?.id
     if (!id) continue
