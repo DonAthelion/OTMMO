@@ -15,6 +15,7 @@ do
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local ok = combat:execute(creature, variant)
 		if ok and creature:isPlayer() then -- Economía Arcana: 3-15 % menos maná
 			Talentos.devolverMana(creature, 10 * 0.03 * Talentos.rango(creature, "economia_arcana"))
@@ -71,6 +72,7 @@ do
 	-- Con carga de 1,5 s (server/scripts/lanzamiento.lua): moverse la interrumpe.
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local player = creature:getPlayer()
 		if not player then
 			return combat:execute(creature, variant)
@@ -100,6 +102,7 @@ do
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local player = creature:getPlayer()
 		if not player then
 			return false

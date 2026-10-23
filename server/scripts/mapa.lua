@@ -41,6 +41,21 @@ local LUGARES = {
 	{ 1400, 1100, 7, "mazmorra", "Guarida de Garra Blanca", "Jefe raro de las Cumbres de Escarcha" },
 	{ 1606, 1195, 7, "cueva", "Mina de Hondahierro", "Tres pisos, niveles 15 a 20" },
 	{ 1640, 1121, 10, "mazmorra", "El salón de Gorruk", "Dungeon de grupo al fondo de la mina: Gorruk Rompehielos" },
+	-- Marismas de Cenagal (construir_cenagal.mts; cenagal/plano.lua): solo se mandan con el mapa publicado
+	{ 1400, 1486, 7, "portal", "Calzada Vieja", "Camino a Juncobruma y las Marismas de Cenagal (niveles 20 a 30)" },
+	{ 1395, 1503, 7, "vigia", "Torre del Peaje", "Ruy, el peajero, da la cadena de la turba gris", "Ruy" },
+	{ 1381, 1538, 7, "posada", "La Garza Tersa", "Sabela: comida, cama y hogar para la Piedra de Hogar", "Sabela" },
+	{ 1409, 1536, 7, "tienda", "Hierbas de Mirela", "Antídoto y pociones; compra sanguijuelas y flores", "Mirela" },
+	{ 1411, 1554, 7, "taller", "Curtiduría de Bastián", "Repara; compra pieles de caimán", "Bastian" },
+	{ 1403, 1542, 7, "tablon", "Tablón de Juncobruma", "Encargos diarios", "tablon:juncobruma" },
+	{ 1425, 1521, 7, "portal", "Muelle de Ulme", "Barca a Vigilia (tras la mision La Calzada Vieja)", "Ulme" },
+	{ 1391, 1555, 7, "vigia", "Casa de la hermana Aldonza", "La última monja de la abadía", "Aldonza" },
+	{ 1377, 1553, 7, "vigia", "Tienda de Fenna", "Cartógrafa de la Última Ruta", "Fenna" },
+	{ 1313, 1596, 7, "vigia", "Campamento de los Turberos", "Ivo Juncal y los cortes de turba", "Ivo" },
+	{ 1404, 1641, 7, "cueva", "Ojos del Fango", "Cueva de tres pisos, niveles 24 a 30. A oscuras" },
+	{ 1527, 1630, 7, "mazmorra", "Palafito de Cosme", "Cosme Tres Dedos, jefe de los anguileros" },
+	{ 1515, 1702, 7, "mazmorra", "Islote de Tragajuncos", "Jefe raro del Bosque Ahogado" },
+	{ 1402, 1724, 7, "mazmorra", "Campanario de la Abadía", "Dungeon de grupo: la Abadía Sumergida y la Madre Sorda" },
 }
 
 local function esc(s)

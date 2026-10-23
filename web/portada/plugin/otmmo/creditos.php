@@ -27,7 +27,7 @@ uksort($porAutor, 'strcasecmp');
 <section class="bloque" aria-labelledby="t-otsp">
 	<header class="bloque-cab"><h2 id="t-otsp">OpenTibia Sprite Pack</h2><span class="bloque-nota"><?= oe($pack['licencia']) ?></span></header>
 	<div class="prosa" style="margin-top: 12px">
-		<p>Parte de los objetos, efectos de hechizo y proyectiles del juego son sprites del
+		<p>Parte de los objetos, criaturas, efectos de hechizo y proyectiles del juego son sprites del
 			<a href="<?= oe($pack['fuente']) ?>" rel="noopener">OpenTibia Sprite Pack</a>, hecho por la comunidad OpenTibia y
 			publicado con licencia <a href="<?= oe($pack['licencia_url']) ?>" rel="noopener license"><?= oe($pack['licencia']) ?></a>.
 			Sus autores no respaldan este juego.</p>
@@ -68,7 +68,8 @@ uksort($porAutor, 'strcasecmp');
 	</table>
 	</div>
 	<p class="tenue" style="margin-top: 12px">Conversión técnica sin cambios en el dibujo: los cuadros pasan del formato del pack
-		al del cliente, con duraciones de cuadro fijas.</p>
+		al del cliente, con duraciones de cuadro fijas. Los cambios en el arte (recoloreado, cuadros de caminar repartidos
+		para el cliente moderno) se indican en la columna «Modificado».</p>
 </section>
 <?php endif; ?>
 

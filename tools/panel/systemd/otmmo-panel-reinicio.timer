@@ -1,0 +1,10 @@
+[Unit]
+Description=OT-MMO panel: comprobar cada minuto si toca avisar o reiniciar
+
+[Timer]
+OnCalendar=*-*-* *:*:00
+AccuracySec=1s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

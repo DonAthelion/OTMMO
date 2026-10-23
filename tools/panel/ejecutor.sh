@@ -4,6 +4,7 @@
 #   en-seco   -> tools/panel/publicar-en-seco.sh trabajos/<id>
 #   publicar  -> tools/panel/publicar.sh --go trabajos/<candidato>   (candidato = ensayo en seco terminado en 0)
 #   reiniciar -> docker compose ... restart server  (+ espera «server online»)
+#   reiniciar-aviso -> reinicio-programado.py --ahora N (N = 0-10 min, validado): avisos en el juego + restart
 # Escribe trabajos/<id>.log y trabajos/<id>.fin (código de salida) y lo apunta en otmmo_panel_log.
 # Nada de la petición llega a una shell sin validar: accion, id, usuario y candidato pasan por expresiones fijas.
 set -uo pipefail
@@ -41,16 +42,17 @@ for f in "$P"/*.json; do
   base="$(basename "$f" .json)"
   if ! [[ "$base" =~ $ID_RE ]]; then mv -f "$f" "$H/rechazada-$(date +%s%N).json"; continue; fi
   mv -f "$f" "$H/$base.json"
-  read -r accion usuario candidato < <(python3 -I - "$H/$base.json" <<'PY'
+  read -r accion usuario candidato minutos < <(python3 -I - "$H/$base.json" <<'PY'
 import json, re, sys
 try:
     d = json.load(open(sys.argv[1]))
 except Exception:
-    print("invalida - -"); sys.exit()
+    print("invalida - - -"); sys.exit()
 a, u, c = str(d.get("accion", "")), str(d.get("usuario", "")), str(d.get("candidato", "") or "-")
+m = str(d.get("minutos", "0"))
 ok = (re.fullmatch(r"[a-z-]{1,16}", a) and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", u)
-      and (c == "-" or re.fullmatch(r"[0-9]{8}T[0-9]{6}-[0-9a-f]{6}", c)))
-print(f"{a} {u} {c}" if ok else "invalida - -")
+      and (c == "-" or re.fullmatch(r"[0-9]{8}T[0-9]{6}-[0-9a-f]{6}", c)) and re.fullmatch(r"[0-9]{1,2}", m) and int(m) <= 10)
+print(f"{a} {u} {c} {m}" if ok else "invalida - - 0")
 PY
 )
   LOG="$T/$base.log"
@@ -63,6 +65,8 @@ PY
       else echo "Candidato no válido: hace falta un ensayo en seco terminado en OK" >"$LOG"; c=2; fi ;;
     reiniciar)
       reiniciar >"$LOG" 2>&1; c=$? ;;
+    reiniciar-aviso)
+      python3 -I "$RAIZ/tools/panel/reinicio-programado.py" --ahora "$minutos" >"$LOG" 2>&1; c=$? ;;
     *)
       echo "Acción no permitida: $accion" >"$LOG"; c=3 ;;
   esac

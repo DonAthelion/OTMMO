@@ -888,6 +888,7 @@ function reyMuerte.onDeath(creature)
 		salida:setActionId(CFG.AID_SALIDA)
 	end
 	inst.terminadaEn = ahora()
+	if DungeonAdmin then DungeonAdmin.completada("cripta", inst) end
 	avisarGrupo(inst, "El Rey Hueco ha caido. El portal de salida esta abierto (la cripta se cierra en 1 minuto).")
 	return true
 end
@@ -1010,7 +1011,16 @@ end
 
 -- Mete al grupo en una copia libre. Lo llama la sala de entrada (sala_dungeon.lua) cuando todos están listos;
 -- el primero de la lista es el líder.
+function Cripta.copiasActivas()
+	local n = 0
+	for _ in pairs(instancias) do
+		n = n + 1
+	end
+	return n
+end
+
 function Cripta.entrar(grupo)
+	if DungeonAdmin then DungeonAdmin.entrada("cripta") end
 	for copia = 1, CFG.COPIAS do
 		if not instancias[copia] then
 			local inst = abrir(copia, grupo[1])

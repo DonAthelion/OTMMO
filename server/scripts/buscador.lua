@@ -33,6 +33,7 @@ local ACTIVIDADES = {
 	{ id = "gorruk", tipo = "Mazmorra", ficha = function() return Gorruk and Gorruk.disponible() and Gorruk.FICHA or nil end }, -- Tierras Altas (gorruk/gorruk.lua)
 	{ id = "cripta", tipo = "Mazmorra", ficha = function() return Cripta and Cripta.FICHA end,
 		bloqueo = function(p) return Cripta.bloqueado and Cripta.bloqueado(p:getGuid()) and "Ya recibiste su botín hoy" end },
+	{ id = "abadia", tipo = "Mazmorra", ficha = function() return Abadia and Abadia.disponible() and Abadia.FICHA or nil end }, -- Marismas de Cenagal (abadia/abadia.lua)
 }
 local POR_ID = {}
 for _, a in ipairs(ACTIVIDADES) do
@@ -90,6 +91,12 @@ local function motivo(player, act)
 	local f = act.ficha()
 	if not f then
 		return "No disponible"
+	end
+	if DungeonAdmin then
+		local abierta, porque = DungeonAdmin.abierta(act.id)
+		if not abierta then
+			return porque
+		end
 	end
 	if player:getLevel() < f.nivel[1] then
 		return ("Hace falta nivel %d"):format(f.nivel[1])

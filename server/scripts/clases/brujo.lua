@@ -230,6 +230,7 @@ do
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local player = creature:getPlayer()
 		if not player then
 			return combat:execute(creature, variant)
@@ -249,6 +250,7 @@ end
 do
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local player = creature:getPlayer()
 		local ob = player and Creature(variant:getNumber())
 		if not ob then
@@ -283,6 +285,7 @@ do
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local player = creature:getPlayer()
 		local id = variant:getNumber()
 		if not player or not Creature(id) then
@@ -311,6 +314,7 @@ end
 do
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local p = creature:getPlayer()
 		if not p then
 			return false
@@ -376,6 +380,7 @@ Brujo.invocar = invocar
 do
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local p = creature:getPlayer()
 		return p and invocar(p, TIZON) or false
 	end
@@ -386,6 +391,7 @@ end
 do
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local p = creature:getPlayer()
 		local ob = p and Creature(variant:getNumber())
 		if not ob or not ob:isMonster() then
@@ -446,6 +452,7 @@ end
 do
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local p = creature:getPlayer()
 		local ob = p and Creature(variant:getNumber())
 		if not ob or not deRama(p, "marchitez") then
@@ -464,6 +471,7 @@ end
 do
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local p = creature:getPlayer()
 		if not p or not deRama(p, "vinculo") then
 			return false
@@ -492,6 +500,7 @@ do
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local p = creature:getPlayer()
 		local id = variant:getNumber()
 		if not p or not Creature(id) or not deRama(p, "brasa") then

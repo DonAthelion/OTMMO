@@ -497,7 +497,7 @@ minDelayBetweenConditions = 0
 -- configure maximum value of critical imbuement
 criticalChance = 10
 inventoryGlowOnFiveBless = false
-adventurersBlessingLevel = 21
+adventurersBlessingLevel = 0
 skulledDeathLoseStoreItem = false
 experienceDisplayRates = true
 disableLegacyRaids = false
@@ -570,7 +570,7 @@ sortLootByChance = false
 -- To configure rates see file data/stages.lua
 -- lowLevelBonusExp works up to level 50
 rateUseStages = false
-lowLevelBonusExp = 50
+lowLevelBonusExp = 0
 rateExp = 1
 rateSkill = 1
 rateLoot = 1

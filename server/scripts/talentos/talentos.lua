@@ -318,6 +318,15 @@ avance:register()
 local entrar = CreatureEvent("TalentosLogin")
 function entrar.onLogin(player)
 	cargar(player)
+	-- La firma de la rama se aprende al elegirla (elegir) y se guarda en player_spells por NOMBRE. Si ese guardado
+	-- se perdió (23-10: «Floración»/«Erupción del Pozo» llevan un byte cp1252 que la columna UTF-8 rechazaba y se
+	-- revertía todo el guardado), el personaje quedaba con rama pero sin la habilidad: needLearn la bloquea y no sale
+	-- en su lista de hechizos ni en la barra. Se repone al entrar; learnSpell no duplica.
+	local e = est(player)
+	local r = e and e.espec and rama(player, e.espec)
+	if r and not player:hasLearnedSpell(r.firma.nombre) then
+		player:learnSpell(r.firma.nombre)
+	end
 	player:registerEvent("TalentosOpcode")
 	player:registerEvent("TalentosAvance")
 	refrescar(player)

@@ -149,14 +149,17 @@ def main():
 
     vig = v.leer_mapa(VIGILIA / "vigilia.otbm")
     mundo = v.leer_mapa(MUNDO / f"{NOMBRE}.otbm")
+    # quitar_copias_dungeons.mts: con la marca [SIN-COPIAS-DUNGEONS] en vigilia.otbm la Cripta ya es instancia
+    # (server/world/instancias/cripta.otbm) y sus 4 copias viejas del piso 8 dejan de copiarse al combinado.
+    sin_copias = any("[SIN-COPIAS-DUNGEONS]" in d for d in vig["atributos"].get(1, []))
     casillas = dict(vig["casillas"])
     copiadas = {"tierras_grises": 0, "campamento": 0, "cripta": 0, "sala": 0}
     for pos, val in mundo["casillas"].items():
         x, y, z = pos
         clave = ("cripta" if z == CRIPTA_Z and dentro(CRIPTA, x, y) else "tierras_grises" if z == 7 and dentro(REGION, x, y)
                  else "campamento" if z == 7 and dentro(CAMPAMENTO, x, y) else "sala" if z == 7 and dentro(SALA_PRUEBA, x, y) else None)
-        if clave is None:
-            continue   # Refugio, puente y mar viejo
+        if clave is None or (clave == "cripta" and sin_copias):
+            continue   # Refugio, puente, mar viejo (y la Cripta vieja si ya es instancia)
         if pos in casillas:
             raise SystemExit(f"choque de casillas en {pos}")
         casillas[pos] = val
@@ -194,7 +197,7 @@ def main():
 
     SALIDA.mkdir(parents=True, exist_ok=True)
     escribir_otbm(SALIDA / f"{NOMBRE}.otbm", casillas, vig["pueblos"],
-                  "OT-MMO: Vigilia + Tierras Grises + Cripta + sala (tools/map-editor/scripts/combinar_mundo.py)")
+                  "OT-MMO: Vigilia + Tierras Grises + " + ("" if sin_copias else "Cripta + ") + "sala (tools/map-editor/scripts/combinar_mundo.py)")
 
     # XML laterales
     (SALIDA / f"{NOMBRE}-house.xml").write_bytes((VIGILIA / "vigilia-house.xml").read_bytes())

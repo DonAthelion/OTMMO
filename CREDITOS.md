@@ -9,11 +9,14 @@ El autor de cada sprite se dedujo comparando sus píxeles con las láminas por a
 
 ### Por autor
 
+- **BrenoNeto**: Carcelero del Pozo (criatura 2011)
+- **DawTorr**: Eco de Ceniza (criatura 2014)
 - **Erick Etchebeur**: arco de fresno (objeto 60002), Zarcillo (proyectil 100)
 - **Galiant**: escudo de roble (objeto 60001), Brasa que se hace ceniza (efecto 400)
 - **Hunter Killer**: espada de vigia (objeto 60000)
 - **la comunidad OpenTibia (ver AUTHORS.md del pack)**: Saeta de fuego (proyectil 102)
-- **Madarada**: tunica de ceniza (objeto 60006), barril (objeto 60008), Llamarada (efecto 401), Tierra que brota (efecto 402), Remolino de escarcha (efecto 403), Estallido arcano (efecto 404)
+- **Landera**: Sanguijuela Gigante (criatura 2015)
+- **Madarada**: tunica de ceniza (objeto 60006), barril (objeto 60008), Llamarada (efecto 401), Tierra que brota (efecto 402), Remolino de escarcha (efecto 403), Estallido arcano (efecto 404), Escarabajo del Fango (criatura 2017)
 - **Nu77**: yelmo de bronce (objeto 60007)
 - **Peonso**: Chispas de aturdimiento (efecto 405)
 - **Shiva Shadowsong**: cetro del Pozo (objeto 60005)
@@ -44,8 +47,12 @@ El autor de cada sprite se dedujo comparando sus píxeles con las láminas por a
 | Proyectil | 100 | 5 | Zarcillo | Erick Etchebeur | no |
 | Proyectil | 101 | 3 | Flecha de plumas rojas | Worr | no |
 | Proyectil | 102 | 11 | Saeta de fuego | la comunidad OpenTibia (ver AUTHORS.md del pack) | no |
+| Criatura | 2011 | 3 | Carcelero del Pozo | BrenoNeto | 3 cuadros de caminar llevados a 8 |
+| Criatura | 2014 | 5 | Eco de Ceniza | DawTorr | recoloreado a gris ceniza; 3 cuadros de caminar llevados a 8 |
+| Criatura | 2017 | 8 | Escarabajo del Fango | Madarada | tinte suave de barro; 3 cuadros de caminar llevados a 8 |
+| Criatura | 2015 | 24 | Sanguijuela Gigante | Landera | recoloreada a pardo de barro; 3 cuadros de caminar llevados a 8 |
 
-Conversión técnica (no cambia el arte): los cuadros del formato 10.41 se recomponen en hojas de sprites del formato 15.x, con duraciones de cuadro fijas (100 ms los efectos, 500 ms los objetos).
+Conversión técnica (no cambia el arte): los cuadros del formato 10.41 se recomponen en hojas de sprites del formato 15.x, con duraciones de cuadro fijas (100 ms los efectos, 500 ms los objetos). Las criaturas del pack traen 3 cuadros de caminar y el cliente usa 8: se reparten como 1, 1, 0, 0, 2, 2, 0, 0 (eso sí cuenta como modificación y se indica en su fila, junto con el recoloreado si lo hay).
 
 ## Otros
 

@@ -1,5 +1,5 @@
 {
- "_doc": "GENERADO por scripts/importar-otsp.py desde arte/otsp/seleccion.json: no editar a mano. Sprites del OpenTibia Sprite Pack en el juego. autores = deducidos por coincidencia exacta de píxeles con sprites_by_author (cobertura_autor = parte de los sprites de la cosa con autor encontrado); lista vacía = la comunidad OpenTibia (ver AUTHORS.md del pack).",
+ "_doc": "GENERADO por scripts/importar-otsp.py desde arte/otsp/seleccion.json (y las criaturas de arte/criaturas/*/criatura.json con «otsp»): no editar a mano. Sprites del OpenTibia Sprite Pack en el juego. autores = deducidos por coincidencia exacta de píxeles con sprites_by_author (cobertura_autor = parte de los sprites de la cosa con autor encontrado); lista vacía = la comunidad OpenTibia (ver AUTHORS.md del pack).",
  "pack": {
   "nombre": "OpenTibia Sprite Pack",
   "fuente": "https://github.com/peonso/opentibia_sprite_pack",
@@ -397,6 +397,86 @@
    "flags_dat": [
     "luz"
    ]
+  },
+  {
+   "tipo": "criatura",
+   "id": 2011,
+   "otsp": 3,
+   "nombre": "Carcelero del Pozo",
+   "uso": "invocación del Brujo (Llamar al Carcelero)",
+   "autores": [
+    "BrenoNeto"
+   ],
+   "cobertura_autor": 1.0,
+   "modificado": "3 cuadros de caminar llevados a 8",
+   "casillas": [
+    1,
+    1
+   ],
+   "cuadros": 3,
+   "flags_dat": [
+    "desplazado"
+   ],
+   "carpeta": "carcelero"
+  },
+  {
+   "tipo": "criatura",
+   "id": 2014,
+   "otsp": 5,
+   "nombre": "Eco de Ceniza",
+   "uso": "monstruo común (fantasma)",
+   "autores": [
+    "DawTorr"
+   ],
+   "cobertura_autor": 1.0,
+   "modificado": "recoloreado a gris ceniza; 3 cuadros de caminar llevados a 8",
+   "casillas": [
+    1,
+    1
+   ],
+   "cuadros": 3,
+   "flags_dat": [
+    "desplazado"
+   ],
+   "carpeta": "eco_ceniza"
+  },
+  {
+   "tipo": "criatura",
+   "id": 2017,
+   "otsp": 8,
+   "nombre": "Escarabajo del Fango",
+   "uso": "monstruo de región",
+   "autores": [
+    "Madarada"
+   ],
+   "cobertura_autor": 1.0,
+   "modificado": "tinte suave de barro; 3 cuadros de caminar llevados a 8",
+   "casillas": [
+    1,
+    1
+   ],
+   "cuadros": 3,
+   "flags_dat": [],
+   "carpeta": "escarabajo"
+  },
+  {
+   "tipo": "criatura",
+   "id": 2015,
+   "otsp": 24,
+   "nombre": "Sanguijuela Gigante",
+   "uso": "monstruo de región",
+   "autores": [
+    "Landera"
+   ],
+   "cobertura_autor": 1.0,
+   "modificado": "recoloreada a pardo de barro; 3 cuadros de caminar llevados a 8",
+   "casillas": [
+    1,
+    1
+   ],
+   "cuadros": 3,
+   "flags_dat": [],
+   "carpeta": "sanguijuela"
   }
  ]
 }

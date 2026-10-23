@@ -69,6 +69,7 @@ do
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local player = creature:getPlayer()
 		if not player or not deRama(player, "protector") then
 			return false
@@ -103,6 +104,7 @@ do
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local player = creature:getPlayer()
 		if not player or not deRama(player, "verdugo") then
 			return false
@@ -129,6 +131,7 @@ end
 do
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local player = creature:getPlayer()
 		if not player or not deRama(player, "bestias") then
 			return false
@@ -180,6 +183,7 @@ do
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local player = creature:getPlayer()
 		if not player or not deRama(player, "punteria") then
 			return false
@@ -212,6 +216,7 @@ end
 do
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local player = creature:getPlayer()
 		if not player or not deRama(player, "sanacion") then
 			return false
@@ -241,6 +246,7 @@ end
 do
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local player = creature:getPlayer()
 		if not player or not deRama(player, "amparo") then
 			return false
@@ -281,6 +287,7 @@ do
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local player = creature:getPlayer()
 		if not player or not deRama(player, "tormenta") then
 			return false
@@ -311,6 +318,7 @@ do
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local player = creature:getPlayer()
 		if not player or not deRama(player, "fuego") then
 			return false
@@ -342,6 +350,7 @@ do
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local player = creature:getPlayer()
 		if not player or not deRama(player, "hielo") then
 			return false
@@ -390,6 +399,7 @@ do
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local player = creature:getPlayer()
 		if not player or not deRama(player, "arcano") then
 			return false

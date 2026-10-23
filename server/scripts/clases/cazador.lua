@@ -65,6 +65,7 @@ do
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local ok = combat:execute(creature, variant)
 		if ok and creature:isPlayer() then -- Puntería Serena: 15/30/45 % menos maná
 			Talentos.devolverMana(creature, 10 * 0.15 * Talentos.rango(creature, "punteria_serena"))
@@ -109,6 +110,7 @@ do
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local player = creature:getPlayer()
 		local target = creature:getTarget()
 		if not player or not target then
@@ -156,6 +158,7 @@ end
 do
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local player = creature:getPlayer()
 		if not player then
 			return false
@@ -208,6 +211,7 @@ do
 	local FLECHA, N = 3447, 30
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local player = creature:getPlayer()
 		if not player then
 			return false

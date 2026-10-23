@@ -17,6 +17,7 @@ do
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local ok = combat:execute(creature, variant)
 		if ok and creature:isPlayer() then -- Paso Sereno: 2-10 % menos maná en las curas
 			Talentos.devolverMana(creature, 15 * 0.02 * Talentos.rango(creature, "paso_sereno"))
@@ -74,6 +75,7 @@ do
 	-- Con carga de 2 s (server/scripts/lanzamiento.lua): moverse la interrumpe.
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local player = creature:getPlayer()
 		if not player then
 			return combat:execute(creature, variant)
@@ -117,6 +119,7 @@ do
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local target = Creature(variant:getNumber())
 		if not combat:execute(creature, variant) then
 			return false

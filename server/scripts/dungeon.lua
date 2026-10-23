@@ -516,6 +516,12 @@ local function tick()
 			logger.error("[Dungeon] {} copia {}: {}", inst.tipo, id, tostring(err))
 		end
 	end
+	if D.planoTick then -- plano sin niebla (opcode 123, más abajo)
+		local ok, err = pcall(D.planoTick)
+		if not ok then
+			logger.error("[Dungeon] plano: {}", tostring(err))
+		end
+	end
 	addEvent(tick, D.TICK)
 end
 
@@ -544,10 +550,11 @@ function muerte.onPrepareDeath(creature, killer)
 	if not inst or not inst.miembros[player:getGuid()] then
 		return true
 	end
-	if not inst:caido(player) then
-		inst:caer(player)
-	end
-	return false -- no hay muerte: ni pérdida de experiencia ni de objetos, ni cadáver
+    -- Muerte nativa: el motor aplica experiencia, equipo, cadaver y templo.
+    if Lanzamiento then Lanzamiento.cancelar(player) end
+    inst.caidos[player:getGuid()] = nil
+    inst.muertes = (inst.muertes or 0) + 1
+    return true
 end
 muerte:register()
 
@@ -556,6 +563,11 @@ muerte:register()
 local login = CreatureEvent("DungeonLogin")
 function login.onLogin(player)
 	player:registerEvent("DungeonCaer")
+	player:registerEvent("DungeonPlanoOpcode")
+	if D.plano then -- el cliente se vuelve a anunciar en esta sesión (opcode 123 «V»)
+		D.plano.anunciados[player:getGuid()] = nil
+		D.plano.enviado[player:getGuid()] = nil
+	end
 	local pos = player:getPosition()
 	if not Instancias.enRegion(pos) then
 		return true
@@ -581,3 +593,118 @@ function login.onLogin(player)
 	return true
 end
 login:register()
+
+-- ── Plano de la dungeon sin niebla (opcode 123; vault OT-MMO/dungeons/fortaleza-v2.md §6, D31) ────────────────────
+-- El cliente (modules/game_plano) trae cada plantilla pintada desde (0,0) en data/planos/<tipo>.otmm
+-- (tools/map-editor/scripts/generar_planos.mts) y la carga en el origen del hueco: el minimapa y el mapa M enseñan la
+-- copia entera sin niebla. El servidor solo dice dónde está la copia y las marcas. Solo a clientes que se anuncian
+-- (cliente → servidor «V|1» al empezar la partida): un cliente viejo no recibe nada.
+--   servidor → cliente  E|tipo|ox|oy|lado|zmin|zmax|titulo|marcas    al entrar, al reconectar dentro y en cada cambio
+--                       marcas = tipo,x,y,z,estado,nombre;…  (relativas a la copia)
+--                       tipo: E entrada · H1..Hn hogueras (estado 1 = encendida) · J1..Jn jefes (1 = muerto) ·
+--                             X salida (1 = portal abierto)
+--                       S                                         al salir de la copia (vuelve el mapa del mundo)
+-- La dungeon no tiene que hacer nada más: entrada = def.llegada, hogueras = def.hogueras (orden: def.ordenHogueras o
+-- la primera def.hoguera y luego por nombre), salida = def.salidaRel (relativa) y jefes = def.jefes opcional
+-- { clave = { x, y, z, nombre = "…" } } en el orden de def.ordenJefes. Un jefe sale tachado si se llamó a
+-- Dungeon.jefeMuerto(inst, clave) o si inst.hecho[clave] es verdadero.
+D.OP_PLANO = 123
+D.plano = D.plano or { anunciados = {}, enviado = {} } -- [guid] = nombre · [guid] = último E mandado
+
+--- La dungeon lo llama al matar a un jefe (la marca J del plano sale tachada).
+function D.jefeMuerto(inst, clave)
+	inst.planoJefes = inst.planoJefes or {}
+	inst.planoJefes[clave] = true
+end
+
+local function sinSep(s)
+	return (Cine.limpio(s or ""):gsub("[,;]", ""))
+end
+
+local function ordenHogueras(def)
+	if def.ordenHogueras then
+		return def.ordenHogueras
+	end
+	local l = {}
+	for n in pairs(def.hogueras or {}) do
+		if n ~= def.hoguera then
+			l[#l + 1] = n
+		end
+	end
+	table.sort(l)
+	if def.hoguera and (def.hogueras or {})[def.hoguera] then
+		table.insert(l, 1, def.hoguera)
+	end
+	return l
+end
+
+local function planoMensaje(inst)
+	local def, m = inst.def, {}
+	local function marca(t, r, estado, nombre)
+		local x, y, z = rel3(r)
+		m[#m + 1] = ("%s,%d,%d,%d,%d,%s"):format(t, x, y, z, estado and 1 or 0, sinSep(nombre))
+	end
+	marca("E", def.llegada, true, "Entrada")
+	for i, n in ipairs(ordenHogueras(def)) do
+		local it = hogueraItem(inst, n)
+		marca("H" .. i, def.hogueras[n], (it and it:getId() == D.HOGUERA.encendida) or inst.punto == n, "Hoguera")
+	end
+	if def.jefes then
+		local orden = def.ordenJefes
+		if not orden then
+			orden = {}
+			for k in pairs(def.jefes) do
+				orden[#orden + 1] = k
+			end
+			table.sort(orden)
+		end
+		for i, k in ipairs(orden) do
+			local j = def.jefes[k]
+			if j then
+				marca("J" .. i, j, (inst.planoJefes and inst.planoJefes[k]) or inst.hecho[k], j.nombre or k)
+			end
+		end
+	end
+	if def.salidaRel then
+		marca("X", def.salidaRel, inst.terminadaEn ~= nil, "Salida")
+	end
+	local o = inst.copia.origen
+	local pisos = def.pisos or { def.llegada.z or def.llegada[3], def.llegada.z or def.llegada[3] }
+	return ("E|%s|%d|%d|%d|%d|%d|%s|%s"):format(inst.tipo, o.x, o.y, def.lado or Instancias.HUECO, pisos[1], pisos[2],
+		sinSep(def.titulo or inst.tipo), table.concat(m, ";"))
+end
+D.planoMensaje = planoMensaje
+
+function D.planoTick()
+	local P, cache = D.plano, {}
+	for guid, nombre in pairs(P.anunciados) do
+		local p = Player(nombre)
+		if not p then
+			P.anunciados[guid], P.enviado[guid] = nil, nil
+		else
+			local inst = D.instEn(p:getPosition())
+			if inst and not inst.miembros[guid] then
+				inst = nil
+			end
+			if inst then
+				cache[inst.id] = cache[inst.id] or planoMensaje(inst)
+				if P.enviado[guid] ~= cache[inst.id] then
+					P.enviado[guid] = cache[inst.id]
+					p:sendExtendedOpcode(D.OP_PLANO, cache[inst.id])
+				end
+			elseif P.enviado[guid] then
+				P.enviado[guid] = nil
+				p:sendExtendedOpcode(D.OP_PLANO, "S")
+			end
+		end
+	end
+end
+
+local planoOp = CreatureEvent("DungeonPlanoOpcode")
+function planoOp.onExtendedOpcode(player, op, buffer)
+	if op == D.OP_PLANO and buffer:sub(1, 1) == "V" then
+		D.plano.anunciados[player:getGuid()] = player:getName()
+		D.plano.enviado[player:getGuid()] = nil -- se manda (o se vuelve a mandar) en el siguiente tick
+	end
+end
+planoOp:register()

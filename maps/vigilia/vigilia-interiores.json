@@ -426,6 +426,82 @@
     }
    ],
    "sinMostrador": true
+  },
+  {
+   "id": "jb-posada",
+   "nombre": "Juncobruma: posada La Garza Tersa (Sabela)",
+   "tipo": "posada",
+   "semillas": [
+    {
+     "x": 1380,
+     "y": 1536,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Sabela",
+     "pos": {
+      "x": 1377,
+      "y": 1531,
+      "z": 7
+     }
+    }
+   ],
+   "libres": [
+    {
+     "nombre": "hogar de Juncobruma",
+     "pos": {
+      "x": 1381,
+      "y": 1538,
+      "z": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "jb-herbolaria",
+   "nombre": "Juncobruma: hierbas de Mirela",
+   "tipo": "tienda",
+   "semillas": [
+    {
+     "x": 1409,
+     "y": 1539,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Mirela",
+     "pos": {
+      "x": 1409,
+      "y": 1536,
+      "z": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "jb-curtiduria",
+   "nombre": "Juncobruma: curtiduría de Bastián",
+   "tipo": "tienda",
+   "semillas": [
+    {
+     "x": 1411,
+     "y": 1557,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Bastian",
+     "pos": {
+      "x": 1411,
+      "y": 1554,
+      "z": 7
+     }
+    }
+   ]
   }
  ]
 }

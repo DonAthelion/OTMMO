@@ -42,8 +42,9 @@ const MAT = path.join(RAIZ, 'tools/map-editor/yatme/data/materials')
 const arg = (n: string) => process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : null
 const SECO = process.argv.includes('--seco')
 const SALIDA = path.resolve(arg('--salida') ?? path.join(RAIZ, 'server/world/instancias/fortaleza.otbm'))
-const SALIDA_LUA = path.join(RAIZ, 'server/scripts/fortaleza/plano.lua')
-const SALIDA_JSON = path.join(RAIZ, 'tools/map-editor/data/instancias/fortaleza.json')
+// --salida-lua / --salida-json: para probar una plantilla nueva sin pisar el plano.lua y el json en uso
+const SALIDA_LUA = path.resolve(arg('--salida-lua') ?? path.join(RAIZ, 'server/scripts/fortaleza/plano.lua'))
+const SALIDA_JSON = path.resolve(arg('--salida-json') ?? path.join(RAIZ, 'tools/map-editor/data/instancias/fortaleza.json'))
 
 let semilla = 20261023
 Math.random = () => { semilla = (semilla * 1664525 + 1013904223) >>> 0; return semilla / 4294967296 }
@@ -244,15 +245,42 @@ for (const [z, , cas] of MUROS) for (const [x, y] of cas) if (!T(x, y, z)) {
 }
 // z7: el resto de la plantilla es roca (la garganta) y el barranco con el río; z8: la roca alrededor de la cueva la
 // dibuja el borde de la brocha «cave» (lo que no tiene casilla no se pisa ni se ve, D39)
+// El río serpentea fuera del recorrido (x 11-14 en el puente, y 18-24); nunca a menos de 2 casillas de lo pisable.
+const cercaDePisable = (x: number, y: number, r: number) => { for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if (pisable.has(k3(x + dx, y + dy, 7))) return true; return false }
+const RIO = new Map<number, [number, number]>()   // y -> [x0, x1]
+const rioCabe = (x0: number, x1: number, y: number) => { for (let x = x0; x <= x1; x++) if (x < 0 || x >= LADO || cercaDePisable(x, y, 1) || T(x, y, 7)) return false; return true }
+// del puente hacia fuera, una fila cada vez: el desvío cambia como mucho 1 casilla por fila (orilla en escalera suave)
+for (const paso of [1, -1]) {
+  let prev = 0
+  for (let y = 21; y >= 0 && y < LADO; y += paso) {
+    const lejos = Math.min(1, Math.max(0, (Math.abs(y - 21) - 4) / 6))         // 0 en el puente, 1 lejos de él
+    const quiere = Math.round(lejos * (2.4 * Math.sin(y * 0.19 + 0.8) + 0.9 * Math.sin(y * 0.47)))
+    let d = Math.max(prev - 1, Math.min(prev + 1, quiere))
+    while (d !== 0 && !rioCabe(11 + d, 14 + d, y)) d -= Math.sign(d)
+    const ancho = lejos > 0.9 && Math.sin(y * 0.37) > 0.4 && rioCabe(11 + d, 15 + d, y) ? 5 : 4   // remansos de 5
+    RIO.set(y, [11 + d, 10 + d + ancho]); prev = d
+  }
+}
+const enRio = (x: number, y: number) => { const r = RIO.get(y); return !!r && x >= r[0] && x <= r[1] }
+// Matorrales de hierba seca en la roca, lejos del camino y del agua: cada casilla lleva una mata, un árbol seco o
+// hierba alta que bloquea (se ven pero no se pisan: D39 no cambia; lo comprueba el paso 1 del exterior)
+const cercaDeRio = (x: number, y: number, r: number) => { for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if (enRio(x + dx, y + dy)) return true; return false }
+const matorral = (x: number, y: number) => x > 0 && y > 0 && x < LADO - 1 && y < LADO - 1 && !cercaDePisable(x, y, 2) && !cercaDeRio(x, y, 1) &&
+  Math.sin(x * 0.27 + y * 0.13) + Math.cos(y * 0.31 - x * 0.19 + 1.7) + 0.7 * Math.sin((x - y) * 0.21) + 0.35 * Math.sin(x * 0.9) * Math.cos(y * 0.8) > 1.15
+const MATORRAL: Pt[] = []
 for (let y = 0; y < LADO; y++) for (let x = 0; x < LADO; x++) {
   if (T(x, y, 7)) continue
-  const rio = x >= 11 && x <= 14
-  suelo(x, y, 7, rio ? 'sea' : 'mountain')
+  suelo(x, y, 7, enRio(x, y) ? 'sea' : matorral(x, y) ? 'grass (dried)' : 'mountain')
+  if (matorral(x, y) && !enRio(x, y)) MATORRAL.push([x, y, 7])
 }
 // Puente de cuerda (2253, tramo horizontal) sobre el río
 for (let y = 20; y <= 22; y++) for (let x = 11; x <= 14; x++) { mut.setTileItems(x, y, 7, [{ id: 2253 }]); brocha.set(k3(x, y, 7), 'puente'); pisable.add(k3(x, y, 7)) }
 mut.borderizeSelection(tocadas)
 for (const [z, b, cas] of MUROS) for (const [x, y] of cas) { mut.paintWall(x, y, z, wb(b)); pisable.delete(k3(x, y, z)) }
+
+// La arena forceuse oculta la escala dinámica al usar la casilla (OTClient recorre suelo primero).
+const tileEscalaFoso = T(...P.escalaFoso)!
+mut.setTileItems(...P.escalaFoso, tileEscalaFoso.items.map((i, n) => n === 0 ? { ...i, id: 7756 } : i))
 
 // 2. Cambios de piso (los objetos de verdad; la comprobación de abajo exige que el motor los entienda así)
 sueloUnico(...P.trampilla, 432)
@@ -394,6 +422,59 @@ for (let y = 19; y <= 21; y++) for (let x = 40; x <= 52; x++) mut.paintCarpet(x,
 doodad(53, 16, 6, 'stack of scrolls'); deco(P.cofreVarg[0], P.cofreVarg[1], 6, 2472, 'set-piece')
 doodad(42, 15, 6, 'barbarian banner'); doodad(51, 25, 6, 'barbarian banner')
 for (const [x, y] of [[47, 12], [47, 28]] as [number, number][]) doodad(x, y, 6, 'bones')
+
+// ── 3b. Exterior (fuera del recorrido): la garganta deja de ser roca gris lisa ──────────────────────────────────
+// Solo casillas que no se pisan (roca 'mountain' y agua) o, en la cueva, objetos que no bloquean: el recorrido, las
+// casillas pisables, los puntos, packs, barreras y arenas no cambian (las comprobaciones de abajo lo exigen).
+const esRoca = (x: number, y: number) => ['mountain', 'earth mountain'].includes(brocha.get(k3(x, y, 7)) ?? '')
+const rocaPura = (x: number, y: number) => esRoca(x, y) && T(x, y, 7)?.items.length === 1
+const ruido = (x: number, y: number, a: number, b: number, c: number) => Math.sin(x * a + y * b) + Math.cos(y * a * 0.9 - x * b * 1.3 + c) + 0.6 * Math.sin((x + y) * c)
+// 1. Matorrales: hierba seca (ya pintada con su borde) cubierta casilla a casilla por algo que bloquea
+for (const [x, y] of MATORRAL) {
+  const r = Math.random()
+  const id = r < 0.28 ? elegir([9997, 9998, 9999]) : r < 0.55 ? elegir([3684, 12653, 3681]) : r < 0.88 ? elegir([3623, 3624]) : elegir([3682, 7024])
+  if (!flags(id).unpass) throw new Error(`matorral: ${id} no bloquea`)
+  poner(x, y, 7, id); suma('ext:matorral')
+}
+const sinAlfombra = (x: number, y: number) => rocaPura(x, y)
+// 2. Orillas del río: piedras mojadas, cantos y raíces en la roca que toca el agua
+const tocaRio = (x: number, y: number) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => enRio(x + dx, y + dy))
+for (let y = 0; y < LADO; y++) for (let x = 0; x < LADO; x++) {
+  if (!tocaRio(x, y) || !esRoca(x, y) || cercaDePisable(x, y, 1)) continue
+  const r = Math.random()
+  if (r < 0.16) { poner(x, y, 7, elegir([13157, 13158, 13159, 13160, 13165])); suma('ext:orilla') }
+  else if (r < 0.34) { poner(x, y, 7, elegir([13161, 13162, 13163, 13164, 1855, 1857])); suma('ext:orilla') }
+  else if (r < 0.40) { poner(x, y, 7, elegir([3623, 7024, 12653])); suma('ext:orilla') }
+}
+// 3. Bordes del barranco: la roca que toca el camino lleva cantos y matas secas (marca el borde del paso)
+for (let y = 0; y < LADO; y++) for (let x = 0; x < LADO; x++) {
+  if (!sinAlfombra(x, y) || !cercaDePisable(x, y, 1) || tocaRio(x, y)) continue
+  const r = Math.random()
+  if (r < 0.10) { poner(x, y, 7, elegir([1855, 1856, 1857, 1858, 4579, 13161, 13163])); suma('ext:borde') }
+  else if (r < 0.15) { poner(x, y, 7, elegir([3614, 3633, 7024, 12653])); suma('ext:borde') }
+}
+// 4. Lejos del camino: grupos de rocas grandes, cantos, árboles secos y troncos (la garganta, en racimos)
+for (let y = 1; y < LADO - 2; y++) for (let x = 1; x < LADO - 2; x++) {
+  if (!sinAlfombra(x, y) || cercaDePisable(x, y, 2) || tocaRio(x, y)) continue
+  const racimo = ruido(x + 7, y + 31, 0.41, 0.33, 0.9) > 0.7                    // densidad a manchas, no uniforme
+  const r = Math.random()
+  if (racimo && r < 0.09 && [[1, 0], [0, 1], [1, 1]].every(([dx, dy]) => sinAlfombra(x + dx, y + dy) && !tocaRio(x + dx, y + dy))) {
+    const [a, b, c, d] = elegir([[1783, 1784, 1785, 1786], [1787, 1788, 1789, 1790]])
+    poner(x, y, 7, a); poner(x + 1, y, 7, b); poner(x, y + 1, 7, c); poner(x + 1, y + 1, 7, d); suma('ext:rocas')
+  } else if (r < (racimo ? 0.30 : 0.12)) { poner(x, y, 7, elegir([1855, 1856, 1857, 1858, 4579, 13161, 13162, 13163, 13164, 13166, 13167])); suma('ext:cantos') }
+  else if (r < (racimo ? 0.38 : 0.16)) { poner(x, y, 7, elegir([3623, 3624, 3633, 3614, 7024, 12653])); suma('ext:árboles') }
+  else if (r < (racimo ? 0.42 : 0.18)) { poner(x, y, 7, elegir([13157, 13159, 13165, 13647])); suma('ext:peñas') }
+}
+// 5. Cueva (z8 túnel, z9 foso): setas, raíces y piedras húmedas que NO bloquean, pegadas a la pared; nada en las
+//    casillas reservadas ni a menos de 3 de un jefe (D13)
+const pared = (x: number, y: number, z: number) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => !pisable.has(k3(x + dx, y + dy, z)))
+const CUEVA_DECO = [3906, 3907, 3914, 3915, 3916, 3917, 3918, 3919, 19375, 19376, 19377, 19378, 13161, 13162, 13163, 13164, 13166, 13167]
+for (const z of [8, 9]) for (let y = 0; y < LADO; y++) for (let x = 0; x < LADO; x++) {
+  if (brocha.get(k3(x, y, z)) !== 'cave' || !libre(x, y, z) || reservado.has(k3(x, y, z))) continue
+  const borde = pared(x, y, z)
+  if (z === 9 && (x - FOSO.c[0]) ** 2 + (y - FOSO.c[1]) ** 2 < (FOSO.r - 1) ** 2) continue   // el foso: solo el anillo exterior
+  if (Math.random() < (borde ? 0.22 : 0.03)) { poner(x, y, z, elegir(CUEVA_DECO)); suma('ext:cueva') }
+}
 mut.commitBatch()
 
 // ── Comprobaciones ───────────────────────────────────────────────────────────────────────────────────────────
@@ -410,6 +491,7 @@ for (const t of map.tiles.values()) {
   for (const i of t.items) if (!objetos.has(i.id)) fallos.push(`id ${i.id} inexistente en (${t.x},${t.y},${t.z})`)
   if (t.x >= LADO || t.y >= LADO) fallos.push(`(${t.x},${t.y}) fuera de 56 × 56`)
 }
+if (flags(T(...P.escalaFoso)!.items[0].id).forceuse) fallos.push('suelo usable oculta la escala del foso')
 // Enlaces entre pisos como los resuelve Canary (Tile::queryDestination): bajar por un objeto «down» lleva a (x,y,z+1)
 // desplazado según la subida de abajo; subir por «north» lleva a (x,y-1,z-1), por «south» a (x,y+1,z-1). La escala
 // (1948) la resuelve ladder_up.lua (al sur o la primera libre). La escala del foso es de Lua (actionid).

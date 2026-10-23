@@ -1,0 +1,18 @@
+-- GENERADO por tools/map-editor/scripts/construir_cenagal.mts: no editar a mano (se sobrescribe).
+-- Puntos de las Marismas de Cenagal (maps/vigilia/construccion.json, sección «cenagal») para los scripts del servidor.
+CenagalPlano = {
+	npc = { Ruy = { 1395, 1503, 7 }, Sabela = { 1377, 1531, 7 }, Mirela = { 1409, 1536, 7 }, Bastian = { 1411, 1554, 7 }, Ulme = { 1425, 1521, 7 }, Aldonza = { 1391, 1555, 7 }, Fenna = { 1377, 1553, 7 }, Ivo = { 1313, 1596, 7 } },
+	hogar = { 1381, 1538, 7 }, tablon = { 1403, 1542, 7 }, portal_abadia = { 1402, 1724, 7 },
+	salida_abadia = { 1402, 1722, 7 }, tragajuncos = { 1515, 1702, 7 }, cosme = { 1527, 1630, 7 },
+	cuerda = { 1376, 1691, 10 }, salida_cuerda = { 1378, 1690, 7 }, muelle = { 1424, 1521, 7 }, poste_vigilia = { 1522, 1478, 7 }, llegada_vigilia = { 1522, 1479, 7 },
+	areas = { torre = { 1392, 1499, 1398, 1505, 7 }, campamento = { 1305, 1592, 1319, 1605, 7 }, campanario = { 1397, 1717, 1407, 1727, 7 }, el_ojo = { 1394, 1646, 1406, 1658, 10 }, marca_torre = { 1392, 1497, 1402, 1507, 7 }, marca_turberas = { 1265, 1630, 1300, 1665, 7 }, marca_ojos = { 1398, 1634, 1410, 1646, 7 }, marca_canales = { 1490, 1615, 1515, 1640, 7 }, plumas1 = { 1440, 1556, 1452, 1566, 7 }, plumas2 = { 1470, 1592, 1482, 1604, 7 }, plumas3 = { 1495, 1630, 1506, 1640, 7 } },
+	nodos = { turba_gris = { item = 16665, verbo = "Cortando turba gris", pos = { { 1268, 1668, 7 }, { 1280, 1664, 7 }, { 1272, 1667, 7 }, { 1314, 1683, 7 }, { 1267, 1665, 7 }, { 1312, 1673, 7 }, { 1318, 1686, 7 }, { 1268, 1657, 7 } } }, pan_turba = { item = 16667, verbo = "Cargando panes de turba", pos = { { 1329, 1684, 7 }, { 1263, 1623, 7 }, { 1285, 1595, 7 }, { 1275, 1594, 7 }, { 1294, 1608, 7 }, { 1310, 1673, 7 }, { 1258, 1670, 7 }, { 1280, 1592, 7 } } }, nasa = { item = 2745, verbo = "Revisando la nasa", pos = { { 1468, 1570, 7 }, { 1295, 1525, 7 }, { 1347, 1553, 7 }, { 1367, 1552, 7 }, { 1449, 1523, 7 }, { 1327, 1543, 7 }, { 1318, 1533, 7 }, { 1310, 1533, 7 } } }, junco = { item = 3688, verbo = "Cortando juncos", pos = { { 1543, 1591, 7 }, { 1299, 1562, 7 }, { 1503, 1573, 7 }, { 1493, 1597, 7 }, { 1256, 1547, 7 }, { 1278, 1561, 7 }, { 1346, 1619, 7 }, { 1555, 1601, 7 }, { 1510, 1543, 7 }, { 1442, 1559, 7 } } }, cirio = { item = 17416, verbo = "Recogiendo el cirio", pos = { { 1425, 1709, 7 }, { 1401, 1745, 7 }, { 1441, 1694, 7 }, { 1390, 1704, 7 }, { 1367, 1703, 7 }, { 1427, 1702, 7 } } }, mangle = { item = 5397, verbo = "Cortando madera de mangle", pos = { { 1494, 1733, 7 }, { 1312, 1694, 7 }, { 1408, 1696, 7 }, { 1481, 1734, 7 }, { 1405, 1745, 7 }, { 1392, 1708, 7 }, { 1437, 1746, 7 }, { 1351, 1736, 7 } } }, flor = { item = 3692, verbo = "Recogiendo la flor", pos = { { 1438, 1614, 7 }, { 1504, 1663, 7 }, { 1509, 1614, 7 }, { 1356, 1623, 7 }, { 1431, 1619, 7 }, { 1503, 1654, 7 }, { 1527, 1681, 7 }, { 1521, 1662, 7 } } }, jaula_garza = { item = 27948, verbo = "Abriendo la jaula", pos = { { 1511, 1652, 7 } } }, medicion = { item = 8739, verbo = "Tomando la medida", pos = { { 1409, 1628, 9 }, { 1367, 1652, 9 }, { 1428, 1663, 9 }, { 1431, 1652, 9 }, { 1401, 1634, 9 } } }, agua_ojo = { item = 2185, verbo = "Llenando el frasco", pos = { { 1373, 1647, 8 }, { 1382, 1631, 8 }, { 1430, 1654, 8 }, { 1426, 1628, 8 } } } },
+}
+-- Nodos de «recoger» para el motor de misiones (misiones.lua los crea al arrancar si su casilla existe)
+Misiones = Misiones or {}
+Misiones.NODOS = Misiones.NODOS or {}
+for clave, n in pairs(CenagalPlano.nodos) do
+	for _, p in ipairs(n.pos) do
+		Misiones.NODOS[#Misiones.NODOS + 1] = { clave = clave, item = n.item, verbo = n.verbo, pos = Position(p[1], p[2], p[3]) }
+	end
+end

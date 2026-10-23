@@ -21,6 +21,7 @@ local function lineaDe(m, lider, quien)
 	return table.concat({
 		m:getId(), m:getName(), m:getVocation():getId(), pct(m:getHealth(), m:getMaxHealth()),
 		pct(m:getMana(), m:getMaxMana()), m == lider and 1 or 0, cerca and 1 or 0,
+        m:getLevel(), m:getHealth(), m:getMaxHealth(), mp.x, mp.y, mp.z,
 	}, "^")
 end
 
@@ -37,8 +38,12 @@ local function tick()
 		if party then
 			local lider = party:getLeader()
 			local miembros = { lider }
+            local vistos = { [lider:getGuid()] = true }
 			for _, m in ipairs(party:getMembers()) do
-				miembros[#miembros + 1] = m
+				if not vistos[m:getGuid()] and m:getParty() == party then
+                    vistos[m:getGuid()] = true
+                    miembros[#miembros + 1] = m
+                end
 			end
 			local lineas = {}
 			for _, m in ipairs(miembros) do

@@ -28,6 +28,8 @@ Misiones.TABLONES = {
 	-- mapa; si el mapa aún no lo trae, se crea al arrancar como los demás). Encargos: misiones/datos_secundarias.lua.
 	-- 24-oct: atril (28268 «writing desk», escritorio con vela y pergaminos) para no repetir el tablón del mercado
 	-- (23548) en la misma plaza; decorar_interiores.mts §11 lo pone en el mapa.
+	-- Marismas de Cenagal: en la plaza de Juncobruma (construir_cenagal.mts); sin el mapa publicado no hay casilla y no se crea
+	juncobruma = { nombre = "Tablón de Juncobruma", pos = Position(1403, 1542, 7), item = 19236, aid = 46404 },
 	vigilia = { nombre = "Tablón de Vigilia", pos = Position(1510, 1417, 7), item = 28268, aid = 46403 },
 }
 
@@ -421,24 +423,22 @@ function Misiones.alSaludar(player, clave)
 	if cambio then
 		Misiones.enviarEstado(player)
 	end
-	local ofrecer, progreso
+	local opciones = {}
 	for _, m in ipairs(Misiones.LISTA) do
 		if m.recibe == clave and enCurso(player, m) then
-			if completa(player, m) then
-				return ventana(player, m, "entregar")
-			end
-			progreso = progreso or m
+            opciones[#opciones + 1] = { id = m.id, nombre = m.nombre,
+                modo = completa(player, m) and "entregar" or "progreso" }
 		end
-		if m.da == clave and not ofrecer and disponible(player, m) then
-			ofrecer = m
-		end
+        if m.da == clave and disponible(player, m) then
+            opciones[#opciones + 1] = { id = m.id, nombre = m.nombre, modo = "ofrecer" }
+        end
 	end
-	if ofrecer then
-		return ventana(player, ofrecer, "ofrecer")
-	end
-	if progreso then
-		return ventana(player, progreso, "progreso")
-	end
+    if #opciones == 1 then
+        return ventana(player, POR_ID[opciones[1].id], opciones[1].modo)
+    elseif #opciones > 1 then
+        return enviar(player, "L", { npc = quien(clave), misiones = opciones })
+    end
+	enviar(player, "L", { npc = quien(clave), misiones = lista() })
 	if clave:find("^tablon:") then
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp("No hay encargos nuevos para ti. Vuelve mañana."))
 	end
@@ -481,6 +481,7 @@ local function aceptar(player, m)
 	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp("Misión aceptada: " .. m.nombre .. "."))
 	Misiones.enviarEstado(player)
+    Misiones.alSaludar(player, m.da)
 end
 
 local function darObjeto(player, id, n)
@@ -547,12 +548,7 @@ local function completar(player, m, eleccion)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp(("Misión completada: %s. +%d de experiencia%s.")
 		:format(m.nombre, exp, (r.oro or 0) > 0 and (", +" .. r.oro .. " de oro") or "")))
 	Misiones.enviarEstado(player)
-	-- en una cadena, quien recibe suele dar la siguiente: se ofrece en el acto
-	for _, sig in ipairs(Misiones.LISTA) do
-		if sig.da == m.recibe and disponible(player, sig) then
-			return ventana(player, sig, "ofrecer")
-		end
-	end
+	Misiones.alSaludar(player, m.recibe)
 end
 
 local function abandonar(player, m)
@@ -726,7 +722,18 @@ function opcode.onExtendedOpcode(player, op, buffer)
 	local m = POR_ID[id]
 	if tipo == "P" then
 		Misiones.enviarEstado(player)
-	elseif m and tipo == "A" then
+	elseif tipo == "N" then
+        local npc = Creature(tonumber(id) or 0)
+        if npc and npc:isNpc() and junto(player, npc:getName()) then
+            Misiones.alSaludar(player, npc:getName())
+        end
+	elseif m and tipo == "V" then
+        if enCurso(player, m) and junto(player, m.recibe) then
+            ventana(player, m, completa(player, m) and "entregar" or "progreso")
+        elseif disponible(player, m) and junto(player, m.da) then
+            ventana(player, m, "ofrecer")
+        end
+    elseif m and tipo == "A" then
 		aceptar(player, m)
 	elseif m and tipo == "C" then
 		completar(player, m, extra)

@@ -150,6 +150,13 @@ local function mismoGrupo(s)
 end
 
 function Sala.pedir(player, ficha)
+	if DungeonAdmin then
+		local abierta, porque = DungeonAdmin.abiertaFicha(ficha)
+		if not abierta then
+			aviso(player, ("%s: %s. Vuelve más tarde."):format(ficha.nombre, porque))
+			return
+		end
+	end
 	local grupo, lider = grupoDe(player)
 	if not grupo then
 		aviso(player, ("Necesitas un grupo de %d a %d jugadores para entrar."):format(ficha.jugadores[1], ficha.jugadores[2]))

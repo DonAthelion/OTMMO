@@ -18,6 +18,7 @@ do
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		return combat:execute(creature, variant)
 	end
 	spell:name("Provocacion")
@@ -47,6 +48,7 @@ do
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		if not combat:execute(creature, variant) then
 			return false
 		end
@@ -89,6 +91,7 @@ do
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
 		local objetivo = creature:getTarget()
 		local ok = combat:execute(creature, variant)
 		if ok and objetivo and objetivo:isMonster() and Amenaza then -- amenaza extra, como Hender Armadura en WoW

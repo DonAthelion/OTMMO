@@ -477,6 +477,7 @@ function muerte.onDeath(creature)
 		salida:setActionId(CFG.AID_SALIDA)
 	end
 	inst.terminadaEn = ahora()
+	if DungeonAdmin then DungeonAdmin.completada("gorruk", inst) end
 	avisarGrupo(inst, "Gorruk Rompehielos ha caído. El portal de salida está abierto (el salón se cierra en 1 minuto).")
 	return true
 end
@@ -612,7 +613,16 @@ function Gorruk.disponible()
 	return mapaListo()
 end
 
+function Gorruk.copiasActivas()
+	local n = 0
+	for _ in pairs(instancias) do
+		n = n + 1
+	end
+	return n
+end
+
 function Gorruk.entrar(grupo)
+	if DungeonAdmin then DungeonAdmin.entrada("gorruk") end
 	if not mapaListo() then
 		for _, m in ipairs(grupo) do
 			aviso(m, "El salón de Gorruk todavía no está abierto.")

@@ -96,3 +96,35 @@ end
 cmdCarga:separator(" ")
 cmdCarga:groupType("normal")
 cmdCarga:register()
+
+-- Shared spell gate: never charge mana or start a second cooldown while channeling.
+function Lanzamiento.permitir(creature)
+    if creature and creature:isPlayer() and Lanzamiento.cargando(creature) then
+        creature:sendCancelMessage("Ya estas canalizando. Muevete para cancelar antes de lanzar otra magia.")
+        return false
+    end
+    return true
+end
+
+function Lanzamiento.cancelar(player)
+    if activos[player:getId()] then terminar(player, false) end
+end
+local salida = CreatureEvent("LanzamientoLogout")
+function salida.onLogout(player)
+    Lanzamiento.cancelar(player)
+    return true
+end
+salida:register()
+
+local muerte = CreatureEvent("LanzamientoMuerte")
+function muerte.onDeath(player)
+    Lanzamiento.cancelar(player)
+    return true
+end
+muerte:register()
+local loginCarga = CreatureEvent("LanzamientoLogin")
+function loginCarga.onLogin(player)
+    player:registerEvent("LanzamientoMuerte")
+    return true
+end
+loginCarga:register()

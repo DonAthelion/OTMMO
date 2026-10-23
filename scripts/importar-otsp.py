@@ -24,6 +24,8 @@ Cómo funciona:
   - Escribe arte/otsp/importados.json (tabla versionada: id OTSP → id nuestro, tipo, autores, modificado), CREDITOS.md
     y web/portada/plugin/otmmo/creditos.json (la página /creditos de la portada).
   - items.xml: los objetos se dan de alta en scripts/generar-items.py (lee el campo «item» de seleccion.json).
+  - Criaturas: no van en seleccion.json sino como criaturas propias (arte/criaturas/<carpeta>/criatura.json con «otsp»,
+    convertidas por scripts/criaturas-otsp.py e instaladas por anadir-criaturas.py); aquí solo se acreditan.
 Después: generar-items.py, recompilar el cliente web (build-web.sh) y reiniciar el servidor — en ese orden: si el
 servidor manda un efecto que el cliente no conoce, el cliente descarta el resto del paquete.
 """
@@ -329,6 +331,30 @@ def commit_pack():
         return None
 
 
+def criaturas_otsp():
+    """Criaturas del pack convertidas en propias: arte/criaturas/<carpeta>/criatura.json con «otsp»."""
+    lista = []
+    for f in sorted((RAIZ / "arte/criaturas").glob("*/criatura.json")):
+        cfg = json.loads(f.read_text(encoding="utf-8"))
+        if cfg.get("otsp"):
+            o = cfg["otsp"]
+            lista.append({"id": cfg["id"], "nombre": cfg["nombre"], "otsp": o["id"], "uso": o.get("uso"),
+                          "modificado": o.get("modificado"), "carpeta": f.parent.name})
+    return lista
+
+
+def miniatura_criatura(f):
+    """PNG (base64) de la criatura tal como entra en el juego (ya retocada): reposo mirando al sur, recortado a su
+    tamaño de casillas y a ×2, como las demás miniaturas."""
+    tira = Image.open(RAIZ / "arte/criaturas" / f["carpeta"] / "sprites.png").convert("RGBA")
+    w, h = f["casillas"][0] * T, f["casillas"][1] * T
+    im = tira.crop((2 * 64 + 64 - w, 64 - h, 3 * 64, 64))
+    im = im.resize((w * 2, h * 2), Image.NEAREST)
+    b = io.BytesIO()
+    im.save(b, "PNG", optimize=True)
+    return base64.b64encode(b.getvalue()).decode()
+
+
 def escribir_creditos():
     cosas, _, _ = pack()
     filas = []
@@ -341,7 +367,16 @@ def escribir_creditos():
                       "autores": aut, "cobertura_autor": cob, "modificado": e.get("modificado"),
                       "casillas": [g["w"], g["h"]], "cuadros": g["frames"],
                       "flags_dat": [nombre_flag(f) for f in sorted(c["flags"])]})
-    tabla = {"_doc": "GENERADO por scripts/importar-otsp.py desde arte/otsp/seleccion.json: no editar a mano. Sprites del "
+    for e in criaturas_otsp():  # criaturas del pack convertidas en propias (scripts/criaturas-otsp.py)
+        c = cosas[("criatura", e["otsp"])]
+        g = c["g"]
+        aut, cob = autores([s for s in g["ids"]])
+        filas.append({"tipo": "criatura", "id": e["id"], "otsp": e["otsp"], "nombre": e["nombre"], "uso": e.get("uso"),
+                      "autores": aut, "cobertura_autor": cob, "modificado": e.get("modificado"),
+                      "casillas": [g["w"], g["h"]], "cuadros": g["frames"],
+                      "flags_dat": [nombre_flag(f) for f in sorted(c["flags"])], "carpeta": e["carpeta"]})
+    tabla = {"_doc": "GENERADO por scripts/importar-otsp.py desde arte/otsp/seleccion.json (y las criaturas de "
+                     "arte/criaturas/*/criatura.json con «otsp»): no editar a mano. Sprites del "
                      "OpenTibia Sprite Pack en el juego. autores = deducidos por coincidencia exacta de píxeles con "
                      "sprites_by_author (cobertura_autor = parte de los sprites de la cosa con autor encontrado); "
                      "lista vacía = " + COMUNIDAD + ".",
@@ -351,7 +386,7 @@ def escribir_creditos():
     IMPORTADOS.write_text(json.dumps(tabla, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     # CREDITOS.md
-    tipo_es = {"objeto": "Objeto", "efecto": "Efecto", "misil": "Proyectil"}
+    tipo_es = {"objeto": "Objeto", "efecto": "Efecto", "misil": "Proyectil", "criatura": "Criatura"}
     por_autor = {}
     for f in filas:
         for a in f["autores"] or [COMUNIDAD]:
@@ -373,7 +408,9 @@ def escribir_creditos():
         md.append(f"| {tipo_es[f['tipo']]} | {f['id']} | {f['otsp']} | {f['nombre']} | {', '.join(f['autores']) or COMUNIDAD} | "
                   f"{f['modificado'] or 'no'} |")
     md += ["", "Conversión técnica (no cambia el arte): los cuadros del formato 10.41 se recomponen en hojas de sprites del "
-               "formato 15.x, con duraciones de cuadro fijas (100 ms los efectos, 500 ms los objetos).", "",
+               "formato 15.x, con duraciones de cuadro fijas (100 ms los efectos, 500 ms los objetos). Las criaturas del pack "
+               "traen 3 cuadros de caminar y el cliente usa 8: se reparten como 1, 1, 0, 0, 2, 2, 0, 0 (eso sí cuenta como "
+               "modificación y se indica en su fila, junto con el recoloreado si lo hay).", "",
            "## Otros", "",
            "- Tipografía Geist (Vercel), licencia SIL Open Font License 1.1 (`client/otclient/data/fonts/ttf/OFL-Geist.txt`).", ""]
     CREDITOS.write_text("\n".join(md), encoding="utf-8")
@@ -383,7 +420,8 @@ def escribir_creditos():
            "pack": tabla["pack"], "comunidad": COMUNIDAD,
            "sprites": [{"tipo": tipo_es[f["tipo"]], "id": f["id"], "otsp": f["otsp"], "nombre": f["nombre"],
                         "autores": f["autores"], "modificado": f["modificado"],
-                        "png": miniatura(cosas[(TIPO_DAT[f["tipo"]], f["otsp"])])} for f in filas]}
+                        "png": miniatura_criatura(f) if f["tipo"] == "criatura" else
+                        miniatura(cosas[(TIPO_DAT[f["tipo"]], f["otsp"])])} for f in filas]}
     WEB.write_text(json.dumps(web, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"créditos: {IMPORTADOS.relative_to(RAIZ)}, {CREDITOS.relative_to(RAIZ)}, {WEB.relative_to(RAIZ)} ({len(filas)} sprites, {len(por_autor)} autores)")
 

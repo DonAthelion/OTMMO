@@ -135,7 +135,37 @@ AJUSTES_ETAPA_B = {
     3324: {"nivel": 20, "cuerpo": 2},                                              # skull staff → bastón de calavera
 }
 AJUSTES.update(AJUSTES_ETAPA_B)
-MIGRACION = "etapa-b-cierre"
+
+# Marismas de Cenagal, región 3 (24-oct; vault OT-MMO/mapas/marismas-cenagal): faltaban piezas de nivel 22-30. Nivel 24
+# (misiones de Juncobruma, calidad rara) y 28 (Abadía Sumergida y «La Madre Sorda», calidad épica). Armadura en escalera
+# sobre las de nivel 20 (tela 4-6 / cuero 5-9 / placas 8-13 aprox.). Migración propia: «cenagal-20-30».
+AJUSTES_CENAGAL = {
+    # nivel 24
+    830: {"tipo": "tela", "nivel": 24, "nivel_magico": 2},                                  # terra hood → capucha del junco
+    8064: {"tipo": "tela", "nivel": 24, "mana": 90, "vida": 30, "armadura": -1},            # ethno coat → abrigo de juncos
+    10385: {"tipo": "cuero", "nivel": 24, "distancia": 2, "armadura": -2},                  # Zaoan helmet → casco de la turbera
+    8044: {"tipo": "cuero", "nivel": 24, "vida": 70, "distancia": 1, "armadura": -1},       # belted cape → capa del anguilero
+    32097: {"tipo": "cuero", "nivel": 24, "vida": 50, "armadura": 7},                       # lederhosen → calzas de piel de caimán
+    3390: {"tipo": "placas", "nivel": 24, "vida": 50},                                      # horned helmet → yelmo del peaje
+    3370: {"tipo": "placas", "nivel": 24, "vida": 90, "escudo": 1},                         # knight armor → coraza del peaje
+    3557: {"tipo": "placas", "nivel": 24, "vida": 60, "armadura": 1},                       # plate legs → grebas de la calzada
+    7449: {"nivel": 24, "cuerpo": 2},                                                       # crystal sword → espada de vidrio de turba
+    9378: {"nivel": 24, "distancia": 2},                                                    # musician's bow → arco de mangle
+    3065: {"nivel": 24, "nivel_magico": 2},                                                 # terra rod → vara del lodazal
+    3073: {"nivel": 24, "nivel_magico": 2},                                                 # wand of cosmic energy → varita del eco
+    # nivel 28
+    828: {"tipo": "tela", "nivel": 28, "nivel_magico": 3, "armadura": -1},                  # lightning headband → toca de la abadía
+    3567: {"tipo": "tela", "nivel": 28, "mana": 140, "vida": 40, "armadura": -5},           # blue robe → hábito de completas
+    5917: {"tipo": "cuero", "nivel": 28, "distancia": 3, "armadura": 4},                    # bandana → capucha del campanero
+    8063: {"tipo": "cuero", "nivel": 28, "vida": 100, "distancia": 2, "armadura": -3},      # paladin armor → coraza del campanero
+    3368: {"tipo": "placas", "nivel": 28, "vida": 70, "armadura": 1},                       # winged helmet → yelmo de la Vigilia del Junco
+    21166: {"tipo": "placas", "nivel": 28, "vida": 130, "escudo": 2},                       # mooh'tah plate → peto del claustro
+    3364: {"tipo": "placas", "nivel": 28, "vida": 80, "armadura": 1},                       # golden legs → grebas del claustro
+    7387: {"nivel": 28, "cuerpo": 3},                                                       # diamond sceptre → cetro de la abadesa
+    19362: {"nivel": 28, "distancia": 3},                                                   # icicle bow → arco de la cera
+}
+AJUSTES.update(AJUSTES_CENAGAL)
+MIGRACION = "cenagal-20-30"
 
 
 def clases_de(voc):
@@ -221,7 +251,7 @@ def escribir_semilla(filas):
     cols = ["tipo", "clases", "nivel", *COLUMNAS]
     lineas.append(f'EquipoMigracion = {{ nombre = "{MIGRACION}", filas = {{')
     por_id = {f["id"]: f for f in filas}
-    for item_id in sorted(AJUSTES_ETAPA_B):
+    for item_id in sorted(AJUSTES_CENAGAL):   # las de la Etapa B ya se aplicaron (migración «etapa-b-cierre»)
         f = por_id[item_id]
         lineas.append("\t{ " + ", ".join([str(item_id)] + [f'"{f[c]}"' if isinstance(f[c], str) else str(f[c]) for c in cols]) + " },")
     lineas.append("} }")

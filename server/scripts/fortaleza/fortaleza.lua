@@ -392,6 +392,10 @@ local function domadorMuere(inst)
 	Avisos.limpiarEncuentro(inst:encuentro())
 	quitar(inst, j.perros)
 	inst.hecho.domador = true
+	-- La arena 8770 tiene forceuse: intercepta el clic de la escalera en clientes antiguos.
+	local tileEscala = Tile(inst:pos(PL().P.escalaFoso))
+	local sueloEscala = tileEscala and tileEscala:getGround()
+	if sueloEscala and sueloEscala:getId() == 8770 then sueloEscala:transform(7756) end
 	local escala = Game.createItem(CFG.ESCALA, 1, inst:pos(PL().P.escalaFoso))
 	if escala then
 		escala:setActionId(CFG.AID_ESCALA)
@@ -479,6 +483,7 @@ local function vargMuere(inst)
 		salida:setActionId(CFG.AID_SALIDA)
 	end
 	inst.terminadaEn = ahora()
+	if DungeonAdmin then DungeonAdmin.completada("fortaleza", inst) end
 	local min = math.floor((ahora() - inst.inicio) / 60000)
 	inst:avisar(("Varg el Tuerto ha caído (%d min, %d caídas). El portal de salida está abierto: la fortaleza se cierra en 1 minuto."):format(min, inst.muertes), true)
 	inst:objetivos()
@@ -743,6 +748,7 @@ end
 Fortaleza.FICHA = FICHA -- el buscador de grupo (buscador.lua) entra con FICHA.entrar
 
 function Fortaleza.entrar(grupo)
+	if DungeonAdmin then DungeonAdmin.entrada("fortaleza") end
 	for _, m in ipairs(grupo) do
 		aviso(m, "Entras en la Fortaleza de los Bandidos. Escribe !salir para volver; el portal te devuelve a la última hoguera.")
 	end
@@ -771,6 +777,11 @@ function arranque.onStartup()
 		precargar = 2, salida = salida and salida:getGround() and CFG.SALIDA or nil,
 		duracion = CFG.DURACION, vaciaMax = CFG.VACIA_MAX, esperaFin = CFG.ESPERA_FIN,
 		hogueras = { entrada = PL().P.hoguera1, patio = PL().P.hoguera2, bodega = PL().P.hoguera3 }, hoguera = "entrada",
+		-- plano sin niebla (dungeon.lua, opcode 123): orden de las marcas, jefes (tachados con inst.hecho) y salida
+		ordenHogueras = { "entrada", "patio", "bodega" }, salidaRel = PL().P.salida, ordenJefes = { "garra", "domador", "varg" },
+		jefes = { garra = { x = PL().P.garra.x, y = PL().P.garra.y, z = PL().P.garra.z, nombre = "Sargento Garra" },
+			domador = { x = PL().P.domador.x, y = PL().P.domador.y, z = PL().P.domador.z, nombre = "El Domador" },
+			varg = { x = PL().P.varg.x, y = PL().P.varg.y, z = PL().P.varg.z, nombre = "Varg el Tuerto" } },
 		bono = { storage = CFG.BONO_STORAGE, xp = bonoXp },
 		titulo = NOMBRE, subtitulo = "Mazmorra · de 2 a 4 aventureros",
 		poblar = poblar, tick = tick, objetivos = objetivos,
