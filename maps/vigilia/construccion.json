@@ -9419,6 +9419,65 @@
     "Juncobruma_despues": 738,
     "casillas_nuevas_alcanzables": 0
    }
+  },
+  "sur-y-cierres": {
+   "rect": [
+    590,
+    1060,
+    1790,
+    3040
+   ],
+   "semilla": 20261026,
+   "casillas": 708244,
+   "cifras": {
+    "clase_mar": 85992,
+    "clase_tierra": 471543,
+    "bioma_monte": 132325,
+    "bioma_pinar": 12452,
+    "bioma_cumbres": 5,
+    "bioma_pinar_mixto": 17692,
+    "bioma_bosque": 1097,
+    "bioma_carrizal": 75,
+    "bioma_salinas": 346,
+    "bioma_marisma": 11956,
+    "clase_montana": 63619,
+    "clase_agua": 922,
+    "bioma_cienaga": 4886,
+    "bioma_costa": 3040,
+    "bioma_ceniza": 162514,
+    "clase_cienaga": 86168,
+    "bioma_paramo": 125236,
+    "flores": 3703,
+    "matas": 25571,
+    "arbustos": 4363,
+    "arboles": 12212,
+    "setas": 1352,
+    "abetos_nevados": 585,
+    "piedras": 23610,
+    "piedras_monte": 2439,
+    "musgo_monte": 945,
+    "piedras_pie": 484,
+    "rocas_2x2": 678,
+    "abetos_pie": 241,
+    "plantas_pantano": 279,
+    "nenufares": 4538,
+    "canas": 216,
+    "raices": 42,
+    "abetos_brezal": 48,
+    "arboles_muertos": 4691,
+    "raices_cienaga": 682,
+    "espolones": 907,
+    "relieve_arboles_muertos": 70,
+    "relieve_piedras_pie": 359,
+    "relieve_piedras": 2273,
+    "relieve_musgo": 753,
+    "relieve_rocas_2x2": 1170
+   },
+   "medidas": {
+    "Juncobruma_antes": 738,
+    "Juncobruma_despues": 738,
+    "casillas_nuevas_alcanzables": 441618
+   }
   }
  }
 }

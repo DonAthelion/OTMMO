@@ -10,6 +10,9 @@
 //                     orilla, Río Turbio y Arroyo del Espinazo, y El Espinazo (montaña infranqueable) hasta el mar este.
 //   brezal-bahia      Brezal del oeste y Bosque templado desde el Bosque del Tuerto, la Muralla al norte del Bosque, la Bahía
 //                     de las Campanas, costa acantilada y salinas alrededor de la caja VACÍA de la región 4.
+//   sur-y-cierres     ceniza, Costa Caída, páramo y costa sur, Camino del Faro Caído, Ciénaga Honda (cierra Marismas → sur),
+//                     tierra entre Marismas y Espinazo, fin del Espinazo y pinar del noroeste; cajas de las regiones 4 y 5 VACÍAS.
+//                     Necesita NODE_OPTIONS=--max-old-space-size=12000 (unos 2-3 min).
 //   relieve-espinazo  solo relieve (espolones, rocas, piedras) sobre El Espinazo ya pintado en vigilia-marismas.
 // (vigilia-marismas se publicó con la versión del commit 73675b63b; repetirlo hoy daría variaciones menores.)
 //
@@ -63,6 +66,11 @@ const TRAMOS: Record<string, {
   acantilados?: string[]                     // biomas cuya orilla de mar es acantilado (montaña) salvo calas
   relieve?: R4                               // pasada de relieve sobre la montaña (rocas, espolones en el borde)
   soloRelieve?: boolean                      // el tramo solo aplica el relieve (no pinta terreno)
+  zona?: (x: number, y: number) => boolean   // dónde trabaja el tramo dentro de la caja (si no, toda la caja)
+  espinazoFin?: number                       // fila donde muere El Espinazo (se estrecha en las últimas 140)
+  cienaga?: { x0: number; y0: number; y1: number }   // Ciénaga Honda: agua profunda infranqueable
+  caminos?: P2[][]                           // caminos de tierra (3 de ancho) que se trazan dentro del tramo
+  sinAtajo?: { desde: [number, number]; xMin: number; yMeta: number; nombre: string }[]   // BFS limitado a x ≥ xMin no llega a y ≥ yMeta
   controles?: { nombre: string; p: [number, number]; regla: 'igual' | 'inalcanzable' | 'despues_de_destino' }[]
 }> = {
   'vigilia-marismas': {
@@ -101,6 +109,36 @@ const TRAMOS: Record<string, {
       { nombre: 'Tierras Grises (solo por portal)', p: [1080, 1000], regla: 'inalcanzable' },
       { nombre: 'salinas (solo por las Marismas)', p: [1120, 2000], regla: 'despues_de_destino' },
     ],
+  },
+  // Tramo 3 (el sur y los cierres): tierra de ceniza, Costa Caída (acantilado), páramo mineral y costa sur, Camino del Faro
+  // Caído (región 4 → región 5), la Ciénaga Honda (corta el paso directo Marismas → Cicatriz), la tierra entre las Marismas
+  // y El Espinazo, El Espinazo hasta morir junto a la Cicatriz y, al noroeste, el pinar al oeste de la Muralla hasta la
+  // costa norte. Las cajas de las regiones 4 y 5 quedan VACÍAS.
+  'sur-y-cierres': {
+    rect: [590, 1060, 1790, 3040], semilla: 20261026, yNorte: 1060, ySur: 3040, xOeste: () => 590, arenas: [],
+    // noroeste: x < 1140 (≈) y por encima de la costa provisional del tramo 2; sur: todo lo que queda por debajo de y 1958
+    zona: (x: number, y: number) => (y < 1330 && x < 1140 + nz(x, y, 14, 170) * 12 && !dentroR([1010, 920, 1230, 1085], x, y)) || y >= 1958
+      || dentroR([1120, 1086, 1352, 1257], x, y),
+    // entre el pinar del noroeste y las Tierras Altas queda un brazo de mar (el atlas pone pinar): si fuera tierra, el
+    // Brezal llegaría a las Tierras Altas por el oeste sin pasar por el Paso del Norte
+    marForzado: [[1158, 1086, 1352, 1257]], marLleno: [1120, 1086, 1360, 1260],
+    rios: ['turbio'],
+    // el Turbio sigue por la orilla este de las Marismas (ya construidas) hasta la Ciénaga Honda
+    rioExtra: { turbio: [[1550, 1988], [1562, 2060], [1566, 2150], [1558, 2250]] },
+    espinazo: true, espinazoFin: 2790,
+    cienaga: { x0: 1228, y0: 2244, y1: 2468 },
+    caminos: [[[930, 2201], [890, 2330], [930, 2450], [990, 2560], [1030, 2649]]],   // Camino del Faro Caído (de caja a caja)
+    cajasVacias: [[830, 1936, 1024, 2200], [1000, 2650, 1400, 2930]],
+    acantilados: ['costa', 'ceniza'],
+    relieve: [590, 1060, 1790, 3040],
+    templo: [1512, 1397, 7], destino: [1400, 1971, 7], nombreDestino: 'Juncobruma',
+    controles: [
+      { nombre: 'istmo (esquina NO)', p: [1305, 1532], regla: 'igual' },
+      { nombre: 'Tierras Grises (solo por portal)', p: [1080, 1000], regla: 'inalcanzable' },
+      { nombre: 'salinas (solo por las Marismas)', p: [1120, 2000], regla: 'despues_de_destino' },
+      { nombre: 'Camino del Faro Caído, llegada a la Cicatriz', p: [1030, 2648], regla: 'despues_de_destino' },
+    ],
+    sinAtajo: [{ desde: [1400, 1971], xMin: 1236, yMeta: 2480, nombre: 'Marismas → sur sin pasar por la Costa (x ≥ 1236)' }],
   },
   // Relieve de El Espinazo ya pintado en el tramo 1 (publicado): más rocas y espolones en su borde oeste
   'relieve-espinazo': {
@@ -172,12 +210,23 @@ function clase(x: number, y: number): string {
   for (const r of C.marForzado ?? []) if (dentroR(r, x + nz(x, y, 12, S0 + 19) * 9, y + nz(x, y, 12, S0 + 22) * 6)) return 'mar'   // borde quebrado
   if (C.muralla && x >= C.muralla[0] + nz(x, y, 10, S0 + 13) * 16 && x <= C.muralla[1]
       && dLinea(MUR, x, y) <= MUR_MEDIO + nz(x, y, 40, S0 + 14) * 10 + nz(x, y, 7, S0 + 15) * 3) return 'montana'
-  if (!C.lago && !C.espinazo) return 'tierra'
-  const [lx, ly] = warp(x, y, 24, 14, S0 + 3)   // ensenadas grandes (60) + orilla quebrada (24)
-  if (enPoligono(LAGO, lx + nz(x, y, 60, S0 + 11) * 22, ly + nz(x, y, 60, S0 + 12) * 12)) return 'agua'
-  const borde = ejeX(y) - ESP_MEDIO + nz(x, y, 55, S0 + 9) * 14 + nz(x, y, 20, S0 + 4) * 10 + nz(x, y, 6, S0 + 8) * 3
-  if (x >= borde) return 'montana'
-  if (x >= borde - 12 && ruido(x, y, 5, S0 + 5) > 0.8) return 'montana'   // peñascos sueltos al pie
+  if (C.lago) {
+    const [lx, ly] = warp(x, y, 24, 14, S0 + 3)   // ensenadas grandes (60) + orilla quebrada (24)
+    if (enPoligono(LAGO, lx + nz(x, y, 60, S0 + 11) * 22, ly + nz(x, y, 60, S0 + 12) * 12)) return 'agua'
+  }
+  if (C.espinazo && (!C.espinazoFin || y <= C.espinazoFin)) {
+    const ruidoBorde = nz(x, y, 55, S0 + 9) * 14 + nz(x, y, 20, S0 + 4) * 10 + nz(x, y, 6, S0 + 8) * 3
+    // donde muere (espinazoFin) la cordillera se estrecha: banda alrededor del eje en vez de «todo hasta la costa»
+    const fin = C.espinazoFin ? Math.max(0, Math.min(1, (C.espinazoFin - y) / 140)) : 1
+    if (fin >= 1) {
+      const borde = ejeX(y) - ESP_MEDIO + ruidoBorde
+      if (x >= borde) return 'montana'
+      if (x >= borde - 12 && ruido(x, y, 5, S0 + 5) > 0.8) return 'montana'   // peñascos sueltos al pie
+    } else if (Math.abs(x - ejeX(y)) <= ESP_MEDIO * fin + ruidoBorde * fin) return 'montana'
+  }
+  // Ciénaga Honda: banda de agua profunda de oeste (x0) a la montaña; corta el paso directo Marismas → sur
+  if (C.cienaga && y >= C.cienaga.y0 + nz(x, y, 30, S0 + 30) * 8 && y <= C.cienaga.y1 + nz(x, y, 40, S0 + 31) * 14
+      && x >= Math.min(C.cienaga.x0, C.cienaga.x0 - 26 + nz(x, y, 30, S0 + 32) * 30 + nz(x, y, 8, S0 + 36) * 5)) return 'cienaga'   // borde oeste quebrado, nunca al este de x0
   return 'tierra'
 }
 function bioma(x: number, y: number): string {
@@ -247,7 +296,7 @@ if (antes === undefined) throw new Error(`${C.nombreDestino} ya era inalcanzable
 const yN = (x: number) => C.yNorteF ? C.yNorteF(x) : C.yNorte + Math.floor((nz(x, 0, 14, S0 + 60) + 1) * 4)
 const yS = (x: number) => C.ySur + Math.floor(nz(x, 0, 16, S0 + 61) * 12)
 const dentroTramo = (x: number, y: number) => x >= C.xOeste(y) && x <= (C.xEste ?? 1e9) && y >= yN(x) && y <= yS(x)
-  && !(C.cajasVacias ?? []).some(r => dentroR(r, x, y))
+  && !(C.cajasVacias ?? []).some(r => dentroR(r, x, y)) && (!C.zona || C.zona(x, y))
 const plano = new Map<string, { c: string; b?: string }>()
 for (let y = RY0; y <= RY1; y++) for (let x = RX0; x <= RX1; x++) {
   if (C.soloRelieve) break
@@ -320,7 +369,7 @@ const dist = (pred: (x: number, y: number) => boolean, r: number) => {   // casi
   }
   return m
 }
-const esAgua = (x: number, y: number) => { const c = claseEn(x, y); if (c) return c === 'agua' || c === 'mar'; const b = brochaDe(T(x, y)); return b === 'sea' || b === 'swamp' || b === 'dark swamp' }
+const esAgua = (x: number, y: number) => { const c = claseEn(x, y); if (c) return c === 'agua' || c === 'mar' || c === 'cienaga'; const b = brochaDe(T(x, y)); return b === 'sea' || b === 'swamp' || b === 'dark swamp' }
 const dAgua = dist(esAgua, 3)
 const dMonte = dist((x, y) => claseEn(x, y) === 'montana', 3)
 const calzada = (x: number, y: number) => { const b = construido.has(`${x},${y}`) ? brochaDe(T(x, y)) : undefined; return b === 'cobblestone' || b === 'wooden floor' }
@@ -364,17 +413,27 @@ function sueloTierra(x: number, y: number, b: string): string {
     case 'salinas':   // eras de sal: arena con charcas de agua salada y barro
       if (pozos && pozo > 0.76) return 'sea'
       return n > 0.62 ? 'muddy sand' : 'sand'
-    case 'ceniza':
-      return n > 0.45 || m > 0.6 ? 'dirt' : 'grass'   // («rocky ground» traería bordes que el mapa no usa)
+    case 'paramo': {   // páramo mineral: roca suelta y tierra, casi sin hierba (manchas grandes)
+      const g = fbm(x, y, 24, S0 + 73)
+      return g > 0.47 ? 'dirt mountain ground' : g > 0.36 || m > 0.7 ? 'dirt' : 'grass'
+    }
+    case 'pinar':   // pinar con nieve a manchas
+      return n > 0.56 ? 'snow' : 'grass'
+    case 'ceniza': {   // manchas grandes de tierra quemada con hierba rala
+      const g = fbm(x, y, 22, S0 + 74)
+      return g > 0.5 || (g > 0.42 && m > 0.5) ? 'dirt' : 'grass'
+    }   // («rocky ground» traería bordes que el mapa no usa)
     default:   // bosque, pinar_mixto, monte
       return n > 0.74 ? 'dirt' : 'grass'
   }
 }
+const enCamino = (x: number, y: number) => (C.caminos ?? []).some(c => dLinea(c, x + nz(x, y, 9, S0 + 34) * 2, y + nz(x, y, 9, S0 + 35) * 2) <= 1.5)
 const tocadas: { x: number; y: number; z: number }[] = []
 const claves = [...plano.keys()].sort((a, b) => { const [ax, ay] = a.split(',').map(Number), [bx, by] = b.split(',').map(Number); return ay - by || ax - bx })
 for (const k of claves) {
   const v = plano.get(k)!, [x, y] = k.split(',').map(Number)
-  const s = v.c === 'mar' || v.c === 'agua' ? 'sea' : v.c === 'montana' ? 'mountain' : sueloTierra(x, y, v.b!)
+  const s = v.c === 'mar' || v.c === 'agua' ? 'sea' : v.c === 'montana' ? 'mountain'
+    : v.c === 'cienaga' ? (nz(x, y, 11, S0 + 33) + nz(x, y, 4, S0 + 37) * 0.4 > 0.05 ? 'dark swamp' : 'swamp') : enCamino(x, y) ? 'dirt' : sueloTierra(x, y, v.b!)
   sueloDe.set(k, s)
   mut.setTileItems(x, y, 7, [{ id: reg.pickRandomItem(gb(s)) }]); tocadas.push({ x, y, z: 7 })
   suma(`clase_${v.c}`); if (v.b) suma(`bioma_${v.b}`)
@@ -388,7 +447,7 @@ const V = {
   alisos: usar([5391, 5392, 5394, 5396, 5398]), secos: usar([5393, 5395, 5397]),
   arbustos: usar([3681]), bayas: usar([3699]), flores: usar([3656, 3654, 3655]), setas: usar([3725, 3726, 3723]),
   matas: usar([21935, 6217, 6218, 6215]), musgo: usar([4579]), piedras: usar([1855, 1857, 1858, 1856]),
-  pinos: usar([3614, 7024, 3682]), muertos: usar([3627, 3628, 3634]),
+  pinos: usar([3614, 7024, 3682]), nevados: usar([3609]), muertos: usar([3627, 3628, 3634]),
   musgoPiedra: usar([1847, 4579]),
   canas: usar([3688]), nenufares: usar([3689, 3693]), pantano: usar([3690, 3687, 3685]), raices: usar([3635, 16384]),
 }
@@ -400,6 +459,8 @@ for (const k of claves) {
   const v = plano.get(k)!, [x, y] = k.split(',').map(Number), s = sueloDe.get(k)!
   if (ocupado.has(k) || !soloSuelo(x, y)) continue
   const r = Math.random(), libre = (dCalzada.get(k) ?? 99) > 3 && !dConstruido.has(k)
+    && !(C.caminos && C.caminos.some(c => dLinea(c, x, y) <= 4))   // el camino y sus orillas, sin árboles
+  if (v.c === 'tierra' && C.caminos && enCamino(x, y)) continue
   const mancha = fbm(x, y, 13, S0 + 80 + (v.b?.length ?? 0)), claro = ruido(x, y, 5, S0 + 81)
   const agua = dAgua.get(k) ?? 99
   if (v.c === 'montana') {
@@ -414,6 +475,7 @@ for (const k of claves) {
     continue
   }
   if (v.c === 'mar' || v.c === 'agua') continue
+  if (v.c === 'cienaga') { if (r < 0.05) poner(x, y, elegir(V.nenufares), 'nenufares'); else if (r < 0.058) poner(x, y, elegir(V.raices), 'raices_cienaga'); continue }
   if (s === 'sea') continue   // charca de las salinas
   if (s === 'swamp' || s === 'dark swamp') {   // charcas: nenúfares y hojas sobre el agua
     if (r < 0.14) poner(x, y, elegir(V.nenufares), 'nenufares')
@@ -433,6 +495,15 @@ for (const k of claves) {
     if (libre && agua <= 1 && r < 0.12) poner(x, y, elegir(V.canas), 'canas')
     else if (r < 0.03) poner(x, y, elegir(V.piedras), 'piedras')
     else if (r < 0.07) poner(x, y, elegir(V.matas), 'matas')
+    continue
+  }
+  if (b === 'paramo') {
+    if (libre && r < 0.012) poner(x, y, elegir(V.muertos), 'arboles_muertos')
+    else if (r < 0.12) poner(x, y, elegir(V.piedras), 'piedras')
+    continue
+  }
+  if (b === 'pinar' && s === 'snow') {
+    if (libre && r < (enMancha ? 0.3 : 0.03)) poner(x, y, elegir(V.nevados), 'abetos_nevados')
     continue
   }
   if (b === 'ceniza') {
@@ -541,7 +612,7 @@ const LAGO_ADENTRO = (x: number, y: number) => enPoligono(LAGO, x, y) && dLinea(
 for (const k of pasos.keys()) {
   const [x, y] = k.split(',').map(Number)
   if (plano.has(k)) alcanzablesNuevas++
-  if ((C.espinazo || C.soloRelieve) && y >= C.yNorte && y <= C.ySur + 6 && x > ejeX(y)) alEste++
+  if ((C.espinazo || C.soloRelieve) && y >= C.yNorte && y <= (C.espinazoFin ? C.espinazoFin - 140 : C.ySur + 6) && x > ejeX(y)) alEste++
   if (LAGO_ADENTRO(x, y)) enLago++
 }
 if (alEste) fallos.push(`${alEste} casillas alcanzables al este de la cresta del Espinazo`)
@@ -560,10 +631,24 @@ for (const c of C.controles ?? []) {
 }
 // Tierras Altas (y < 1262) solo por el Paso del Norte, que cambia de piso: a pie por el piso 7 no debe llegarse a nada nuevo
 {
-  const norte = (m: Map<string, number>) => [...m.keys()].filter(k => +k.split(',')[1] < 1262).length
+  const norte = (m: Map<string, number>) => [...m.keys()].filter(k => { const [x, y] = k.split(',').map(Number); return y < 1262 && x >= 1300 }).length
   const a = norte(pasosAntes), d = norte(pasos)
-  controles['casillas alcanzables al norte de la Muralla (y<1262)'] = `${a} → ${d}`
+  controles['casillas alcanzables en Tierras Altas por el piso 7 (y<1262, x≥1300)'] = `${a} → ${d}`
   if (d > a) fallos.push(`atajo: ${d - a} casillas nuevas alcanzables al norte de la Muralla`)
+}
+for (const a of C.sinAtajo ?? []) {
+  const vistos = new Set<string>([`${a.desde[0]},${a.desde[1]}`]), cola: P2[] = [a.desde]
+  let llega: P2 | null = null
+  for (let i = 0; i < cola.length && !llega; i++) {
+    const [x, y] = cola[i]
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx, ny = y + dy, k = `${nx},${ny}`
+      if (nx < a.xMin || vistos.has(k) || !transitable(nx, ny)) continue
+      vistos.add(k); cola.push([nx, ny]); if (ny >= a.yMeta) { llega = [nx, ny]; break }
+    }
+  }
+  controles[a.nombre] = llega ? `ATAJO hasta ${llega}` : `cerrado (${vistos.size} casillas exploradas)`
+  if (llega) fallos.push(`atajo: ${a.nombre} llega a ${llega}`)
 }
 console.log(`controles BFS (antes → después): ${JSON.stringify(controles)}`)
 const medidas = { [`${C.nombreDestino}_antes`]: antes, [`${C.nombreDestino}_despues`]: despues, casillas_nuevas_alcanzables: alcanzablesNuevas }
