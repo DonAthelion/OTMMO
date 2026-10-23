@@ -629,3 +629,55 @@ do
 	end
 	regC(spell, { nombre = "Flecha del \218ltimo Faro", palabras = "flecha del ultimo faro", id = 241, nivel = 100, espera = 120, mana = 80, alcance = 7 })
 end
+
+-- Puntería · 327 Salva Implacable (activa de la fila 7; antes se llamaba «Andanada», igual que el hechizo de clase 240):
+-- canalizada 6 s, quieto: una flecha por segundo a tu objetivo, cada una como un Disparo Certero al 70 %. Cada una gasta
+-- una flecha (de la aljaba o de la mochila). Moverte, perder el objetivo o quedarte sin flechas la corta (lo disparado se queda).
+Talentos = Talentos or {}
+Talentos.ACTIVAS = Talentos.ACTIVAS or {}
+Talentos.ACTIVAS.salva_implacable = "Salva Implacable"
+do
+	local FLECHA = 3447
+	-- de la aljaba o, si no, de la mochila (como el arco: Crear Flechas las deja en la mochila si la aljaba está vacía)
+	local function gastarFlecha(p)
+		return p:getItemCount(FLECHA) > 0 and p:removeItem(FLECHA, 1)
+	end
+
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local t = objetivoC(variant)
+		if not Cazador.enAlcance(creature, t, 7) then
+			return false
+		end
+		if creature:getItemCount(FLECHA) == 0 then
+			creature:sendCancelMessage("No te quedan flechas.")
+			return false
+		end
+		local pid, tid, pos = creature:getId(), t:getId(), creature:getPosition()
+		local disparadas = 0
+		for i = 0, 5 do
+			addEvent(function()
+				local p, ob = Player(pid), Creature(tid)
+				if not p or not ob or ob:getHealth() <= 0 or disparadas < i then
+					return
+				end
+				local ahora = p:getPosition()
+				if ahora.x ~= pos.x or ahora.y ~= pos.y or ahora.z ~= pos.z then
+					p:sendCancelMessage("Salva interrumpida.")
+					return
+				end
+				local d = ahora:getDistance(ob:getPosition())
+				if d > 7 + Cazador.alcanceExtra(p) or not ahora:isSightClear(ob:getPosition()) or not gastarFlecha(p) then
+					return
+				end
+				disparadas = disparadas + 1
+				local l = p:getLevel()
+				local m = Talentos.mult(p, "ojo_implacable", 0.05)
+				flecha(p, ob, (14 + l * 2) * 0.7 * m, (24 + l * 3) * 0.7 * m, CONST_ANI_ARROW)
+			end, i * 1000)
+		end
+		return true
+	end
+	regC(spell, { nombre = "Salva Implacable", palabras = "salva implacable", id = 327, nivel = 10, espera = 60, mana = 50, alcance = 7 })
+end

@@ -27,12 +27,24 @@
 --      !qa empujar Nombre dx dy lleva al más cercano de ese nombre a (dx, dy) del jugador
 --      !qa golpe Nombre n       el más cercano de ese nombre le pega n al jugador (con !qa mortal se nota)
 --      !qa mortal               el jugador deja de ser inmortal (para Interponerse / Último Bastión)
+--      !qa inmortal             vuelve a serlo
 --      !qa sinespera            quita las esperas de todos los hechizos del jugador y le llena el maná
 --      !qa quitar [r]           borra los monstruos a r casillas (sin matarlos)
 --      !qa paso dx dy           teletransporte relativo
 --      !qa esperas id id …      ms que le quedan a la espera de esos hechizos
 --      !qa casilla dx dy        objetos de esa casilla y si bloquea el paso
 --      !qa marcas Nombre        multiplicador de daño de las marcas (Control.multMarcas) del más cercano de ese nombre
+--   Tanda 2 (23-oct, Druida/Brujo/Hechicero/Prisa):
+--      !qa bajar n              quita n de vida al jugador sin combate (para probar curas)
+--      !qa veneno n             envenena al jugador como un monstruo (CONDITION_POISON, 5 golpes de n)
+--      !qa estados              venenos, fuego, parálisis, prisa, escudo de maná, luz, velocidad del jugador
+--      !qa siervos              invocaciones del jugador: nombre, vida, posición
+--      !qa bono                 multiplicador de daño del jugador (Magia.multAtacante)
+--      !qa aljaba n             n flechas en la aljaba
+--      !qa reiniciar            olvida la rama (Talentos.reiniciar)
+--      !qa quieto Nombre [s]    los de ese nombre, inmóviles s segundos (para medir áreas en el suelo)
+--      !qa soltar               el jugador deja de atacar
+--      !qa mana n               deja el maná en n
 
 local function log(fmt, ...)
 	logger.info("[QA] " .. fmt, ...)
@@ -294,7 +306,10 @@ function qa.onSay(player, words, param)
 		local l = {}
 		for _, m in ipairs(cerca(player, tonumber(a[2]) or 8, function() return true end)) do
 			local t = m:getTarget()
-			l[#l + 1] = ("%s#%d %d/%d %d,%d vel %d%s%s%s -> %s"):format(m:getName(), m:getId(), m:getHealth(), m:getMaxHealth(),
+			local fuego = m:hasCondition(CONDITION_FIRE) or m:hasCondition(CONDITION_FIRE, 4910) or m:hasCondition(CONDITION_FIRE, 4975)
+			local extra = (fuego and " FUEGO" or "") .. (m:getOutfit().lookType == 14 and " OVEJA" or "")
+				.. (Magia and Magia.silenciado(m) and " MUDO" or "") .. (Magia and Magia.factorAtaque(m) ~= 1 and (" ATK" .. Magia.factorAtaque(m)) or "")
+			l[#l + 1] = ("%s#%d %d/%d %d,%d vel %d%s%s%s" .. extra .. " -> %s"):format(m:getName(), m:getId(), m:getHealth(), m:getMaxHealth(),
 				m:getPosition().x - player:getPosition().x, m:getPosition().y - player:getPosition().y, m:getSpeed(),
 				((m:hasCondition(CONDITION_PARALYZE) or m:hasCondition(CONDITION_PARALYZE, 4960) or m:hasCondition(CONDITION_PARALYZE, 4961)) and " PARAL" or "")
 					.. ((m:hasCondition(CONDITION_ROOTED) or m:hasCondition(CONDITION_ROOTED, 4960)) and " RAIZ" or ""), (m:hasCondition(CONDITION_POISON) or m:hasCondition(CONDITION_POISON, 4962)) and " VENENO" or "",
@@ -309,8 +324,8 @@ function qa.onSay(player, words, param)
 				sabe[#sabe + 1] = nn .. "=" .. tostring(player:hasLearnedSpell(nn))
 			end
 		end
-		log("{} yo: nv {} vida {}/{} mana {}/{} pos {} banco {} {}", player:getName(), player:getLevel(), player:getHealth(), player:getMaxHealth(),
-			player:getMana(), player:getMaxMana(), player:getPosition():toString(), player:getBankBalance(), table.concat(sabe, " "))
+		log("{} yo: nv {} vida {}/{} mana {}/{} vel {} pos {} banco {} exp {} {}", player:getName(), player:getLevel(), player:getHealth(), player:getMaxHealth(),
+			player:getMana(), player:getMaxMana(), player:getSpeed(), player:getPosition():toString(), player:getBankBalance(), player:getExperience(), table.concat(sabe, " "))
 	elseif c == "mirar" then
 		local d = ({ n = DIRECTION_NORTH, s = DIRECTION_SOUTH, e = DIRECTION_EAST, o = DIRECTION_WEST })[a[2] or "n"]
 		player:setDirection(d)
@@ -327,15 +342,19 @@ function qa.onSay(player, words, param)
 		local nombre = (a[2] or ""):gsub("_", " ")
 		local m = cerca(player, 10, function(x) return x:getName() == nombre end)[1]
 		local antes = player:getHealth()
-		if m then
-			doTargetCombatHealth(m, player, COMBAT_PHYSICALDAMAGE, -tonumber(a[3]), -tonumber(a[3]), CONST_ME_DRAWBLOOD)
+		local n = tonumber(a[3]) or math.floor(player:getMaxHealth() * (tonumber((a[3] or ""):match("^p(%d+)$")) or 0) / 100) -- «p70» = 70 % de la vida máxima
+		if m then -- «melee» como 4.º: el golpe cuenta como cuerpo a cuerpo (Espinas, Represalia)
+			doTargetCombatHealth(m, player, COMBAT_PHYSICALDAMAGE, -n, -n, CONST_ME_DRAWBLOOD, a[4] == "melee" and ORIGIN_MELEE or ORIGIN_SPELL)
 		end
 		log("{} golpe {} {}: vida {} -> {}", player:getName(), nombre, a[3], antes, player:getHealth())
 	elseif c == "mortal" then
 		player:unregisterEvent("QaInmortal")
 		log("{} mortal", player:getName())
+	elseif c == "inmortal" then
+		player:registerEvent("QaInmortal")
+		log("{} inmortal", player:getName())
 	elseif c == "sinespera" then
-		for id = 1, 260 do
+		for id = 1, 400 do
 			player:removeCondition(CONDITION_SPELLCOOLDOWN, CONDITIONID_DEFAULT, id)
 		end
 		for g = 1, 4 do
@@ -374,6 +393,65 @@ function qa.onSay(player, words, param)
 		local nombre = (a[2] or ""):gsub("_", " ")
 		local m = cerca(player, 10, function(x) return x:getName() == nombre end)[1]
 		log("{} marcas {}: {}", player:getName(), nombre, m and Control and Control.multMarcas(player, m) or "no está")
+	elseif c == "reiniciar" then -- olvida la rama (Talentos.reiniciar, con el oro del banco)
+		local ok, r = Talentos.reiniciar(player)
+		log("{} reiniciar: {} {}", player:getName(), tostring(ok), tostring(r))
+	elseif c == "bono" then -- multiplicador de daño del jugador (Magia.multAtacante: Pacto de Sangre, Despertar del Pozo)
+		log("{} bono: {}", player:getName(), Magia and Magia.multAtacante(player) or "sin Magia")
+	elseif c == "aljaba" then -- n flechas (3447) en la aljaba
+		local q0 = player:getSlotItem(CONST_SLOT_AMMO)
+		if q0 then
+			q0:remove()
+		end
+		local r = "-"
+		if (tonumber(a[2]) or 50) > 0 then
+			r = player:addItemEx(Game.createItem(3447, tonumber(a[2]) or 50), false, CONST_SLOT_AMMO)
+		end
+		log("{} aljaba addItemEx -> {}", player:getName(), tostring(r))
+		local q = player:getSlotItem(CONST_SLOT_AMMO)
+		log("{} aljaba: {}", player:getName(), q and (q:getId() .. "x" .. q:getCount()) or "vacia")
+	elseif c == "quieto" then -- los de ese nombre a 10 casillas, inmóviles n s (Control.inmovil), para medir áreas en el suelo
+		local nombre = (a[2] or ""):gsub("_", " ")
+		local k = 0
+		for _, m in ipairs(cerca(player, 10, function(x) return x:getName() == nombre end)) do
+			Control.inmovil(m, (tonumber(a[3]) or 10) * 1000)
+			k = k + 1
+		end
+		log("{} quieto {}: {}", player:getName(), nombre, k)
+	elseif c == "soltar" then
+		player:setTarget(nil)
+		log("{} soltar", player:getName())
+	elseif c == "mana" then
+		player:addMana((tonumber(a[2]) or 0) - player:getMana())
+		log("{} mana: {}/{}", player:getName(), player:getMana(), player:getMaxMana())
+	elseif c == "bajar" then
+		player:addHealth(-math.min(tonumber(a[2]) or 0, player:getHealth() - 1))
+		log("{} bajar: vida {}/{}", player:getName(), player:getHealth(), player:getMaxHealth())
+	elseif c == "veneno" then
+		local v = Condition(CONDITION_POISON, CONDITIONID_COMBAT)
+		v:setParameter(CONDITION_PARAM_DELAYED, true)
+		v:addDamage(5, 2000, -(tonumber(a[2]) or 5))
+		player:addCondition(v)
+		log("{} veneno: {}", player:getName(), tostring(player:hasCondition(CONDITION_POISON)))
+	elseif c == "estados" then
+		local function h(t, ...)
+			for _, sub in ipairs({ 0, ... }) do
+				if player:getCondition(t, CONDITIONID_COMBAT, sub) or player:getCondition(t, CONDITIONID_DEFAULT, sub) then
+					return true
+				end
+			end
+			return false
+		end
+		log("{} estados: veneno {} fuego {} paral {} prisa {} escudoMana {} luz {} atributos {} vel {} base {}", player:getName(),
+			tostring(h(CONDITION_POISON, 4962)), tostring(h(CONDITION_FIRE)), tostring(h(CONDITION_PARALYZE, 4960, 4961)), tostring(h(CONDITION_HASTE, 4977)),
+			tostring(h(CONDITION_MANASHIELD)), tostring(h(CONDITION_LIGHT)), tostring(h(CONDITION_ATTRIBUTES, 4971, 4972, 4973, 4976)),
+			player:getSpeed(), player:getBaseSpeed())
+	elseif c == "siervos" then
+		local l = {}
+		for _, s in ipairs(player:getSummons()) do
+			l[#l + 1] = ("%s %d/%d %s"):format(s:getName(), s:getHealth(), s:getMaxHealth(), s:getPosition():toString())
+		end
+		log("{} siervos: {}", player:getName(), table.concat(l, " | "))
 	elseif c == "vocacion" then
 		player:setVocation(Vocation(tonumber(a[2])))
 		log("{} vocacion {}", player:getName(), player:getVocation():getName())

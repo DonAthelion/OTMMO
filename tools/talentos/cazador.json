@@ -441,15 +441,15 @@
       "alcance": 7,
       "efecto": "Canalizada 6 s: 6 flechas, cada una como un Disparo Certero al 70 % de daño. Moverte la corta (se queda lo ya disparado)."
      },
-     "id": "andanada",
-     "nombre": "Andanada",
+     "id": "salva_implacable",
+     "nombre": "Salva Implacable",
      "fila": 7,
      "col": 2,
      "rangos": 1,
      "tipo": "activa",
      "icono": 168,
      "efecto": "Durante 6 s, quieto, disparas una flecha por segundo a tu objetivo. Cada una gasta una flecha.",
-     "implementacion": "Lanzamiento.iniciar para la barra de 6 s y un addEvent cada 1 s que dispara mientras siga cargando (Lanzamiento.cargando); quitar 1 flecha por disparo y parar si no hay."
+     "implementacion": "clases/cazador.lua: 327 Salva Implacable (antes «Andanada»: se llamaba igual que el hechizo de clase de nivel 80)."
     }
    ]
   },

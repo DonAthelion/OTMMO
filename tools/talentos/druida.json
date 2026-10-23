@@ -114,32 +114,32 @@
           "nombre": "Presencia Serena",
           "fila": 4,
           "col": 1,
-          "rangos": 3,
+          "rangos": 5,
           "tipo": "amenaza",
           "icono": 93,
           "requiere": null,
-          "efecto": "Tus curas generan {10/20/30} % menos amenaza.",
+          "efecto": "Tus curas generan {6/12/18/24/30} % menos amenaza.",
           "activa": null,
           "implementacion": "amenaza.lua: donde se suma la amenaza por curación, multiplicar por 1 − 0,1 × rango del sanador."
         },
         {
-          "id": "circulo_de_savia",
-          "nombre": "Círculo de Savia",
+          "id": "rocio",
+          "nombre": "Rocío",
           "fila": 4,
           "col": 2,
           "rangos": 1,
           "tipo": "activa",
           "icono": 8,
           "requiere": null,
-          "efecto": "Cura a los aliados que te rodean y les quita el veneno.",
+          "efecto": "Los aliados a 3 casillas recuperan vida cada segundo durante 6 s.",
           "activa": {
-            "mana": 45,
+            "mana": 40,
             "espera_s": 15,
-            "carga_ms": 1500,
+            "carga_ms": 0,
             "alcance": 0,
-            "efecto": "Cura 20 + 3 por nivel a los aliados en un área de 5×5 a tu alrededor y les quita el veneno."
+            "efecto": "Los aliados a 3 casillas (tú incluido) recuperan 4 + 1 por nivel de vida cada segundo durante 6 s."
           },
-          "implementacion": "Hechizo nuevo en clases/druida.lua: Lanzamiento.iniciar (1,5 s), área AREA_SQUARE2X2 (5×5), solo jugadores, COMBAT_HEALING + COMBAT_PARAM_DISPEL CONDITION_POISON."
+          "implementacion": "clases/druida.lua: 300 Rocío."
         },
         {
           "id": "espinas_del_retono",
@@ -155,17 +155,23 @@
           "implementacion": "CreatureEvent healthchange en jugadores: si tiene la condición de Floración (subId 2) y el origen es cuerpo a cuerpo, doTargetCombatHealth al atacante con COMBAT_EARTHDAMAGE."
         },
         {
-          "id": "savia_desbordante",
-          "nombre": "Savia Desbordante",
+          "id": "sauce_lloron",
+          "nombre": "Sauce Llorón",
           "fila": 5,
           "col": 2,
-          "rangos": 3,
-          "tipo": "mejora",
+          "rangos": 1,
+          "tipo": "activa",
           "icono": 165,
-          "requiere": "circulo_de_savia",
-          "efecto": "Círculo de Savia cura {5/10/15} % más y su espera baja {1/2/3} s.",
-          "activa": null,
-          "implementacion": "Fórmula de Círculo de Savia × (1 + 0,05 × rango); tras lanzar, reducir CONDITION_SPELLCOOLDOWN del hechizo (como Lanzamiento al interrumpir)."
+          "requiere": "rocio",
+          "efecto": "Un sauce cubre a un aliado: lo cura cada 2 s y recibe 15 % menos daño.",
+          "activa": {
+            "mana": 45,
+            "espera_s": 25,
+            "carga_ms": 0,
+            "alcance": 5,
+            "efecto": "Aliado (o tú) 8 s: 10 + 2 por nivel de vida cada 2 s y recibe un 15 % menos de daño."
+          },
+          "implementacion": "clases/druida.lua: 301 Sauce Llorón."
         },
         {
           "id": "brotes_tenaces",
@@ -207,23 +213,23 @@
           "implementacion": "healthchange en jugadores del grupo: buscar druidas con el talento en Game.getSpectators radio 5; marca de tiempo por aliado en una tabla Lua."
         },
         {
-          "id": "corazon_del_bosque",
-          "nombre": "Corazón del Bosque",
+          "id": "primavera",
+          "nombre": "Primavera",
           "fila": 7,
           "col": 2,
           "rangos": 1,
           "tipo": "activa",
           "icono": 149,
           "requiere": "floracion_perenne",
-          "efecto": "Te vuelves un árbol antiguo: tus curas cuestan la mitad, curan más y Regeneración no espera.",
+          "efecto": "Gran cura a los aliados a 5 casillas y una regeneración de 10 s.",
           "activa": {
-            "mana": 60,
+            "mana": 70,
             "espera_s": 120,
             "carga_ms": 0,
             "alcance": 0,
-            "efecto": "Durante 10 s tus curas cuestan la mitad de maná y curan 25 % más, y Regeneración no tiene espera."
+            "efecto": "Cura 30 + 5 por nivel a los aliados a 5 casillas y les deja 5 + 1 por nivel cada 2 s durante 10 s."
           },
-          "implementacion": "Hechizo nuevo: condición marcador 10 s (CONDITION_ATTRIBUTES subId propio); los hechizos de curación la consultan para coste/fórmula/espera; cambiar el outfit temporal (CONDITION_OUTFIT, lookType de treant)."
+          "implementacion": "clases/druida.lua: 302 Primavera."
         }
       ]
     },
@@ -349,23 +355,23 @@
           "implementacion": "amenaza.lua: multiplicar la amenaza por curación/absorción del druida por 1 − 0,1 × rango."
         },
         {
-          "id": "bendicion_de_los_antiguos",
-          "nombre": "Bendición de los Antiguos",
+          "id": "espinas",
+          "nombre": "Espinas",
           "fila": 4,
           "col": 2,
           "rangos": 1,
           "tipo": "activa",
           "icono": 166,
           "requiere": null,
-          "efecto": "Bendice a los aliados cercanos con más daño y velocidad.",
+          "efecto": "Cubres a un aliado de espinas: quien le pega cuerpo a cuerpo recibe daño de tierra.",
           "activa": {
-            "mana": 40,
-            "espera_s": 30,
+            "mana": 30,
+            "espera_s": 15,
             "carga_ms": 0,
-            "alcance": 0,
-            "efecto": "Los aliados a 3 casillas hacen 10 % más daño y ganan 20 de velocidad durante 15 s."
+            "alcance": 5,
+            "efecto": "Aliado (o tú) 15 s: quien le pega cuerpo a cuerpo recibe 5 + 1 por nivel y un 30 % del golpe como daño de tierra."
           },
-          "implementacion": "Hechizo nuevo: área AREA_CIRCLE3X3, solo jugadores; CONDITION_ATTRIBUTES con CONDITION_PARAM_BUFF_DAMAGEDEALT 110 + CONDITION_HASTE 20, 15 s, BUFF_SPELL true."
+          "implementacion": "clases/druida.lua: 303 Espinas."
         },
         {
           "id": "savia_en_flor",
@@ -381,28 +387,34 @@
           "implementacion": "onTargetCreatureRegenerar: crear la condición con HEALTHGAIN 8 × (1 + 0,06 × rango) en lugar de la fija."
         },
         {
-          "id": "bendicion_duradera",
-          "nombre": "Bendición Duradera",
+          "id": "piel_de_roble",
+          "nombre": "Piel de Roble",
           "fila": 5,
           "col": 2,
-          "rangos": 3,
-          "tipo": "mejora",
+          "rangos": 1,
+          "tipo": "activa",
           "icono": 158,
-          "requiere": "bendicion_de_los_antiguos",
-          "efecto": "Bendición de los Antiguos dura {3/6/9} s más.",
-          "activa": null,
-          "implementacion": "Ticks de las condiciones de la bendición: 15000 + 3000 × rango."
+          "requiere": "espinas",
+          "efecto": "La piel de un aliado se vuelve corteza: recibe un 25 % menos de daño 10 s.",
+          "activa": {
+            "mana": 40,
+            "espera_s": 30,
+            "carga_ms": 0,
+            "alcance": 5,
+            "efecto": "Aliado (o tú) 10 s: recibe un 25 % menos de daño."
+          },
+          "implementacion": "clases/druida.lua: 304 Piel de Roble."
         },
         {
           "id": "corteza_pronta",
           "nombre": "Corteza Pronta",
           "fila": 5,
           "col": 3,
-          "rangos": 3,
+          "rangos": 5,
           "tipo": "mejora",
           "icono": 14,
           "requiere": null,
-          "efecto": "La espera de Corteza Protectora baja {1/2/3} s.",
+          "efecto": "La espera de Corteza Protectora baja {0,5/1/1,5/2/2,5} s.",
           "activa": null,
           "implementacion": "Tras lanzar: reducir la CONDITION_SPELLCOOLDOWN del hechizo en 1000 × rango ms (o registrar el hechizo con la espera mínima y ponerla a mano)."
         },
@@ -427,14 +439,14 @@
           "rangos": 3,
           "tipo": "mejora",
           "icono": 184,
-          "requiere": "bendicion_duradera",
-          "efecto": "Bendición de los Antiguos también cura {2/4/6} % de la vida máxima cada 3 s.",
+          "requiere": "piel_de_roble",
+          "efecto": "Piel de Roble también cura {2/4/6} % de la vida máxima cada 2 s.",
           "activa": null,
-          "implementacion": "Añadir CONDITION_REGENERATION (HEALTHTICKS 3000, HEALTHGAIN = vida máx × 0,02 × rango calculado por objetivo) a la bendición."
+          "implementacion": "clases/druida.lua: 304 Piel de Roble (rango de quien la lanza)."
         },
         {
-          "id": "santuario_de_raices",
-          "nombre": "Santuario de Raíces",
+          "id": "muralla_verde",
+          "nombre": "Muralla Verde",
           "fila": 7,
           "col": 2,
           "rangos": 1,
@@ -445,11 +457,11 @@
           "activa": {
             "mana": 70,
             "espera_s": 120,
-            "carga_ms": 1000,
+            "carga_ms": 0,
             "alcance": 0,
-            "efecto": "Crea un círculo de 5×5 durante 8 s: los aliados dentro reciben 30 % menos daño y curan 1 por nivel cada segundo."
+            "efecto": "Área de 5×5 a tus pies 8 s: los aliados dentro reciben un 30 % menos de daño y curan 1 por nivel cada segundo."
           },
-          "implementacion": "Hechizo nuevo: Lanzamiento.iniciar (1 s); addEvent cada 1 s durante 8 s sobre el área 5×5 fija: a los jugadores dentro, condición BUFF_DAMAGERECEIVED 70 de 1,2 s + cura; efecto de suelo CONST_ME_PLANTATTACK."
+          "implementacion": "clases/druida.lua: 305 Muralla Verde."
         }
       ]
     },
@@ -575,23 +587,23 @@
           "implementacion": "Mismo callback de crítico: multiplicador 1,5 + 0,05 × rango."
         },
         {
-          "id": "enjambre_voraz",
-          "nombre": "Enjambre Voraz",
+          "id": "rayo",
+          "nombre": "Rayo",
           "fila": 4,
           "col": 2,
           "rangos": 1,
           "tipo": "activa",
           "icono": 110,
           "requiere": null,
-          "efecto": "Un enjambre muerde al objetivo y salta a otro enemigo si muere.",
+          "efecto": "Un rayo cae sobre el objetivo.",
           "activa": {
-            "mana": 35,
-            "espera_s": 12,
+            "mana": 30,
+            "espera_s": 8,
             "carga_ms": 0,
             "alcance": 5,
-            "efecto": "6 + 1 por nivel de daño de tierra cada segundo durante 6 s; si el objetivo muere, salta a otro enemigo cercano."
+            "efecto": "Daño de energía 25 + 3 por nivel a 40 + 4 por nivel al objetivo."
           },
-          "implementacion": "Hechizo nuevo: CONDITION_POISON (o addEvent cada 1 s) con daño de tierra; en el CreatureEvent death del monstruo con el enjambre, aplicarlo a otro monstruo a 3 casillas con lo que quede."
+          "implementacion": "clases/druida.lua: 306 Rayo."
         },
         {
           "id": "retumbo",
@@ -607,28 +619,34 @@
           "implementacion": "Tras el daño de Furia del Cielo: tirada; otro monstruo a 2 casillas del objetivo (Game.getSpectators), mismo combate con CONST_ANI_ENERGY desde el objetivo."
         },
         {
-          "id": "plaga_del_bosque",
-          "nombre": "Plaga del Bosque",
+          "id": "granizo",
+          "nombre": "Granizo",
           "fila": 5,
           "col": 2,
-          "rangos": 3,
-          "tipo": "mejora",
+          "rangos": 1,
+          "tipo": "activa",
           "icono": 36,
-          "requiere": "enjambre_voraz",
-          "efecto": "Enjambre Voraz dura {2/4/6} s más.",
-          "activa": null,
-          "implementacion": "Duración del enjambre: 6 + 2 × rango ticks."
+          "requiere": "rayo",
+          "efecto": "Granizo sobre el objetivo: tres golpes de hielo en 3×3 que ralentizan.",
+          "activa": {
+            "mana": 40,
+            "espera_s": 15,
+            "carga_ms": 0,
+            "alcance": 5,
+            "efecto": "3 golpes (uno por segundo) de 15 + 2 por nivel de hielo en 3×3 sobre el objetivo; ralentiza un 30 % 2 s."
+          },
+          "implementacion": "clases/druida.lua: 307 Granizo."
         },
         {
           "id": "calma_de_la_tormenta",
           "nombre": "Calma de la Tormenta",
           "fila": 5,
           "col": 3,
-          "rangos": 3,
+          "rangos": 5,
           "tipo": "amenaza",
           "icono": 93,
           "requiere": null,
-          "efecto": "Tus hechizos generan {10/20/30} % menos amenaza.",
+          "efecto": "Tus hechizos generan {6/12/18/24/30} % menos amenaza.",
           "activa": null,
           "implementacion": "amenaza.lua: amenaza por daño del druida × (1 − 0,1 × rango)."
         },
@@ -640,10 +658,10 @@
           "rangos": 5,
           "tipo": "mejora",
           "icono": 0,
-          "requiere": "plaga_del_bosque",
-          "efecto": "Furia del Cielo hace {5/10/15/20/25} % más daño a un objetivo con Enjambre Voraz.",
+          "requiere": "granizo",
+          "efecto": "Rayo, Granizo y Huracán hacen {5/10/15/20/25} % más daño.",
           "activa": null,
-          "implementacion": "Fórmula de Furia del Cielo: si el objetivo tiene la condición del enjambre (subId propio), × (1 + 0,05 × rango)."
+          "implementacion": "clases/druida.lua: fórmulas de 306-308."
         },
         {
           "id": "savia_de_rayo",
@@ -659,23 +677,23 @@
           "implementacion": "Tras el daño de Furia del Cielo: player:addHealth(daño × 0,01 × rango)."
         },
         {
-          "id": "ira_del_cielo",
-          "nombre": "Ira del Cielo",
+          "id": "huracan",
+          "nombre": "Huracán",
           "fila": 7,
           "col": 2,
           "rangos": 1,
           "tipo": "activa",
           "icono": 153,
           "requiere": "tormenta_viva",
-          "efecto": "Una tormenta descarga rayos a tu alrededor durante unos segundos.",
+          "efecto": "Un huracán gira a tu alrededor: daño cada segundo y ralentiza.",
           "activa": {
             "mana": 70,
             "espera_s": 90,
-            "carga_ms": 2000,
+            "carga_ms": 0,
             "alcance": 0,
-            "efecto": "Durante 6 s caen rayos en un área de 5×5 a tu alrededor: 15 + 3 por nivel de daño de energía por segundo a cada enemigo."
+            "efecto": "6 s de viento en 5×5 a tu alrededor: 15 + 3 por nivel de energía por segundo y ralentiza un 50 %."
           },
-          "implementacion": "Hechizo nuevo: Lanzamiento.iniciar (2 s, con danio = true); después addEvent cada 1 s durante 6 s: combate AREA_SQUARE2X2 alrededor de la posición de lanzamiento, COMBAT_ENERGYDAMAGE."
+          "implementacion": "clases/druida.lua: 308 Huracán."
         }
       ]
     }

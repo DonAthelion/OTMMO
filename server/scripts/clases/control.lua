@@ -12,9 +12,10 @@ function Control.inmovil(c, ms, efecto)
 	if not c or c:getHealth() <= 0 then
 		return false
 	end
-	-- ROOTED no deja andar (la parálisis sola deja la velocidad mínima del motor, 40); la parálisis lo muestra al cliente
+	-- ROOTED no deja andar (la parálisis sola deja la velocidad mínima del motor, 40); la parálisis lo muestra al cliente.
+	-- ROOTED va SIN subid: el motor solo mira el subid 0 (Creature::hasCondition en internalMoveCreature/startAutoWalk);
+	-- con el 4960 los monstruos seguían andando a 40 (visto en la prueba del 23-oct, tanda 2).
 	local r = Condition(CONDITION_ROOTED)
-	r:setParameter(CONDITION_PARAM_SUBID, SUB_INMOVIL)
 	r:setParameter(CONDITION_PARAM_TICKS, math.floor(ms))
 	c:addCondition(r)
 	local p = Condition(CONDITION_PARALYZE)
@@ -26,10 +27,12 @@ function Control.inmovil(c, ms, efecto)
 		c:getPosition():sendMagicEffect(efecto)
 	end
 	-- los inmunes no se la quedan (hasCondition(tipo, subid): sin el subid busca el 0 y siempre daba false)
-	return c:hasCondition(CONDITION_ROOTED, SUB_INMOVIL) or c:hasCondition(CONDITION_PARALYZE, SUB_INMOVIL)
+	return c:hasCondition(CONDITION_ROOTED) or c:hasCondition(CONDITION_PARALYZE, SUB_INMOVIL)
 end
 
 -- Ralentiza un «frac» (0,5 = la mitad de velocidad) durante ms.
+-- Con la velocidad en CONDITION_PARAM_SPEED: en este Canary setFormula da la velocidad NUEVA como a × (base − 40) + b,
+-- así que setFormula(-0,5…) dejaba al monstruo en el mínimo (40), no a la mitad (visto en la prueba del 23-oct).
 function Control.lento(c, ms, frac)
 	if not c or c:getHealth() <= 0 then
 		return false
@@ -37,7 +40,7 @@ function Control.lento(c, ms, frac)
 	local p = Condition(CONDITION_PARALYZE)
 	p:setParameter(CONDITION_PARAM_SUBID, SUB_LENTO)
 	p:setParameter(CONDITION_PARAM_TICKS, math.floor(ms))
-	p:setFormula(-frac, 0, -frac, 0)
+	p:setParameter(CONDITION_PARAM_SPEED, -math.max(1, math.floor(c:getBaseSpeed() * frac)))
 	c:addCondition(p)
 	return c:hasCondition(CONDITION_PARALYZE, SUB_LENTO)
 end
@@ -173,4 +176,34 @@ function Control.cobrarMana(player, n)
 			p:addMana(-math.min(n, p:getMana()))
 		end
 	end, 0, player:getId())
+end
+
+-- Huir (Miedo del Brujo): n pasos de 0,5 s alejándose de «de» (posición fija), sin objetivo ni a quién seguir (si no, la
+-- persecución lo devuelve al instante). Como Visión del Pozo (brujo.lua). Si no puede moverse, se queda quieto.
+function Control.huir(m, de, n)
+	local mid = m:getId()
+	local function paso(k)
+		local mm = Monster(mid)
+		if not mm or mm:getHealth() <= 0 or k <= 0 then
+			return
+		end
+		mm:setTarget(nil)
+		mm:setFollowCreature(nil)
+		local a = mm:getPosition()
+		local sx = a.x > de.x and 1 or a.x < de.x and -1 or 0
+		local sy = a.y > de.y and 1 or a.y < de.y and -1 or 0
+		for _, d in ipairs({ { sx, sy }, { sx, 0 }, { 0, sy }, { sx ~= 0 and sx or 1, sy ~= 0 and sy or 1 } }) do
+			if d[1] ~= 0 or d[2] ~= 0 then
+				local t = Tile(Position(a.x + d[1], a.y + d[2], a.z))
+				if t and not t:hasFlag(TILESTATE_PROTECTIONZONE) and mm:move(t, 0) == RETURNVALUE_NOERROR then
+					break
+				end
+			end
+		end
+		if k % 2 == 0 then
+			mm:getPosition():sendMagicEffect(CONST_ME_SMALLCLOUDS)
+		end
+		addEvent(paso, 500, k - 1)
+	end
+	paso(n)
 end

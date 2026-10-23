@@ -13,8 +13,8 @@ Brujo = Brujo or {}
 Mascota = Mascota or {}
 Mascota.NOMBRES = Mascota.NOMBRES or {}
 
-local TIZON, CARCELERO = "Tizon del Pozo", "Carcelero del Pozo"
-Mascota.NOMBRES[TIZON], Mascota.NOMBRES[CARCELERO] = true, true
+local TIZON, CARCELERO, SIERVO = "Tizon del Pozo", "Carcelero del Pozo", "Siervo del Pozo" -- Siervo: Segundo Siervo (Vínculo)
+Mascota.NOMBRES[TIZON], Mascota.NOMBRES[CARCELERO], Mascota.NOMBRES[SIERVO] = true, true, true
 local OPCODE = 120
 
 -- Reserva de Ceniza -------------------------------------------------------------------------------------------------
@@ -68,10 +68,13 @@ Brujo.demonioDe = demonioDe
 -- Daño del demonio: crece con el nivel del amo (como el lobo) y con la Reserva alta. Lo usa amenaza.lua al golpear.
 function Brujo.factorDemonio(demonio, amo)
 	local n = demonio:getName()
-	if n ~= TIZON and n ~= CARCELERO then
+	if n ~= TIZON and n ~= CARCELERO and n ~= SIERVO then
 		return nil
 	end
 	local f = (1 + amo:getLevel() / 9) * Talentos.mult(amo, "lazo_ceniza", 0.04)
+	if Magia and Magia.conBono(amo, "furia_siervo") then
+		f = f * 2 -- Furia del Siervo
+	end
 	if Brujo.reserva(amo) * 2 >= Brujo.reservaMax(amo) and Brujo.reservaMax(amo) > 0 then
 		f = f * 1.25 -- alimentado
 	end
@@ -90,11 +93,13 @@ end
 
 -- Daño en el tiempo propio (Marca de Ceniza, Peste Gris): cada golpe pasa por doTargetCombatHealth, así cuenta como
 -- daño del Brujo (amenaza, críticos) y una parte va a la Reserva. salta = true: si muere, pasa al enemigo más cercano.
-local dots = {} -- [clave «pid:mid:tipo»] = true mientras dure
-function Brujo.dot(p, objetivo, tipo, golpes, valor, salta)
+-- crece (Agonía): cada golpe vale «crece» veces el anterior. restan = golpes que faltan (Podredumbre los hace de golpe).
+local dots = {} -- [clave «pid:mid:tipo»] = { golpes, restan, valor, salta, crece, pid, mid } mientras dure
+Brujo.dots = dots
+function Brujo.dot(p, objetivo, tipo, golpes, valor, salta, crece)
 	local pid, mid = p:getId(), objetivo:getId()
 	local clave = pid .. ":" .. mid .. ":" .. tipo
-	dots[clave] = { golpes = golpes, valor = valor, salta = salta }
+	dots[clave] = { golpes = golpes, restan = golpes, valor = valor, salta = salta, crece = crece, pid = pid, mid = mid }
 	local function golpe(restan)
 		local pl, ob, d = Player(pid), Creature(mid), dots[clave]
 		if not d then
@@ -103,19 +108,12 @@ function Brujo.dot(p, objetivo, tipo, golpes, valor, salta)
 		if not pl or not ob or ob:getHealth() <= 0 then
 			dots[clave] = nil
 			if pl and d.salta and ob == nil then
-				-- el objetivo murió: la peste busca a otro a 4 casillas
-				local cerca, dist = nil, 99
-				for _, c in ipairs(Game.getSpectators(pl:getPosition(), false, false, 6, 6, 6, 6)) do
-					if c:isMonster() and not c:getMaster() and c:getId() ~= mid then
-						local dd = c:getPosition():getDistance(pl:getPosition())
-						if dd < dist then
-							cerca, dist = c, dd
-						end
-					end
-				end
+				-- el objetivo murió: la peste busca al enemigo más cercano a 4 casillas (getSpectators devolvía monstruos
+				-- más lejos del radio pedido: Control.enemigos filtra la distancia a mano)
+				local cerca = Control.enemigos(pl:getPosition(), 4, { [mid] = true })[1]
 				if cerca then
 					cerca:getPosition():sendMagicEffect(CONST_ME_SMALLCLOUDS)
-					Brujo.dot(pl, cerca, tipo, d.golpes, d.valor, false)
+					Brujo.dot(pl, cerca, tipo, d.golpes, d.valor, tipo == "contagio") -- Ceniza Contagiosa sigue saltando
 				end
 			end
 			return
@@ -123,6 +121,10 @@ function Brujo.dot(p, objetivo, tipo, golpes, valor, salta)
 		local v = math.max(1, math.floor(d.valor))
 		doTargetCombatHealth(pl, ob, COMBAT_DEATHDAMAGE, -v, -v, CONST_ME_SMALLCLOUDS)
 		Brujo.sumarReserva(pl, v * 0.25)
+		d.restan = restan - 1
+		if d.crece then
+			d.valor = d.valor * d.crece
+		end
 		if restan > 1 then
 			addEvent(golpe, 2000, restan - 1)
 		else
@@ -156,11 +158,9 @@ function repaso.onThink(interval)
 				gritos[d:getId()] = gritos[d:getId()] or 0
 				if t - gritos[d:getId()] >= cada then
 					gritos[d:getId()] = t
-					for _, c in ipairs(Game.getSpectators(d:getPosition(), false, false, 1, 1, 1, 1)) do
-						if c:isMonster() and not c:getMaster() then
-							Amenaza.sumar(c, p, 20 + p:getLevel() * 3)
-							Amenaza.reevaluar(c)
-						end
+					for _, c in ipairs(Control.enemigos(d:getPosition(), 1)) do -- solo los de al lado (filtra la distancia)
+						Amenaza.sumar(c, p, 20 + p:getLevel() * 3)
+						Amenaza.reevaluar(c)
 					end
 					d:getPosition():sendMagicEffect(CONST_ME_MAGIC_RED)
 				end
@@ -234,6 +234,9 @@ do
 		local player = creature:getPlayer()
 		if not player then
 			return combat:execute(creature, variant)
+		end
+		if Maestro and Maestro.mejora(player, "Saeta de Ceniza") then
+			return Brujo.granSaeta(player, variant, true) -- ya sabe Gran Saeta de Ceniza (al final del archivo)
 		end
 		local id = variant:getNumber()
 		local carga = 1500 - 100 * Talentos.rango(player, "mano_presta")
@@ -547,3 +550,562 @@ demonio(TIZON, "un tizon del pozo", 2010, -- arte propio (arte/criaturas/tizon)
 demonio(CARCELERO, "el carcelero del pozo", 2011, -- arte propio (arte/criaturas/carcelero)
 	{ { name = "melee", interval = 2000, chance = 100, minDamage = -6, maxDamage = -16 } },
 	{ defense = 18, armor = 16 }, 1, "Nadie sale del Pozo.")
+demonio(SIERVO, "un siervo del pozo", 2010, -- Segundo Siervo (Vínculo): un Tizón más, 60 s
+	{ { name = "combat", interval = 2000, chance = 100, type = COMBAT_FIREDAMAGE, minDamage = -5, maxDamage = -13, range = 5,
+		shootEffect = CONST_ANI_FIRE, effect = CONST_ME_HITBYFIRE, target = true } },
+	{ defense = 4, armor = 4 }, 3, "Ceniza... ceniza...")
+
+-- Hechizos de clase de nivel 15-100 (tanda 2 del 23-oct; diseño: vault OT-MMO/clases/hechizos-por-nivel.md):
+-- maldiciones, daño en el tiempo e invocaciones. Se aprenden con el maestro de clase (needLearn; precios en
+-- maestro_precios.lua). Ids 260-270 y Zancada del Pozo 290 (clases/prisa.lua); ramas 309-317 (más abajo).
+-- Cliente: gamelib/spells.lua. Piezas en clases/magia.lua y clases/control.lua.
+
+local function regB(spell, d)
+	spell:needLearn(true)
+	if not d.nivel then
+		d.nivel = Talentos and Talentos.NIVEL_ESPEC or 10
+	end
+	base(spell, d)
+end
+
+local function ob(variant)
+	return Magia.objetivo(variant)
+end
+
+-- 260 Maldición de Debilidad (nv 15): el objetivo hace un 20 % menos de daño durante 10 s.
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local t = ob(variant)
+		if not t or not t:isMonster() then
+			return false
+		end
+		Magia.debilitar(t, 10000, 0.8)
+		creature:getPosition():sendDistanceEffect(t:getPosition(), CONST_ANI_DEATH)
+		t:getPosition():sendMagicEffect(CONST_ME_SMALLCLOUDS)
+		return true
+	end
+	regB(spell, { nombre = "Maldici\243n de Debilidad", palabras = "maldicion de debilidad", grupo = "support", id = 260, nivel = 15, espera = 15, mana = 20, alcance = 5 })
+end
+
+-- 261 Miedo (nv 20 ✦): el objetivo huye 4 s (8 pasos alejándose de ti). No en jefes.
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local t = ob(variant)
+		if not t or not t:isMonster() then
+			return false
+		end
+		if Control.esJefe(t) then
+			creature:sendCancelMessage(Cine.limpio("No tiene miedo de nada."))
+			return false
+		end
+		Control.huir(t, creature:getPosition(), 8)
+		t:getPosition():sendMagicEffect(CONST_ME_SOUND_PURPLE)
+		return true
+	end
+	regB(spell, { nombre = "Miedo", palabras = "miedo", grupo = "support", id = 261, nivel = 20, espera = 25, mana = 25, alcance = 5 })
+end
+
+-- 262 Ceniza Contagiosa (nv 25): una Marca de Ceniza que, al morir el objetivo, salta al enemigo más cercano (y sigue).
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local t = ob(variant)
+		if not t then
+			return false
+		end
+		local v = (3 + creature:getLevel() * 0.6) * Talentos.mult(creature, "ceniza_densa", 0.03)
+		Brujo.dot(creature, t, "contagio", 6 + Talentos.rango(creature, "raices_pozo"), v, true)
+		t:getPosition():sendMagicEffect(CONST_ME_GREEN_RINGS)
+		return true
+	end
+	regB(spell, { nombre = "Ceniza Contagiosa", palabras = "ceniza contagiosa", grupo = "attack", id = 262, nivel = 25, espera = 12, mana = 30, alcance = 5 })
+end
+
+-- 263 Gran Saeta de Ceniza (nv 30): reemplaza a Saeta de Ceniza (más daño, misma carga). La palabra vieja lanzada por
+-- quien sabe esta hace lo mismo y comparten espera (maestro.lua).
+do
+	local combat = Combat()
+	combat:setParameter(COMBAT_PARAM_TYPE, COMBAT_DEATHDAMAGE)
+	combat:setParameter(COMBAT_PARAM_EFFECT, 400)
+	combat:setParameter(COMBAT_PARAM_DISTANCEEFFECT, 102)
+	function onGetFormulaValuesGranSaeta(player, level, maglevel)
+		local m = Talentos.mult(player, "saeta_ardiente", 0.03)
+		return -(30 + level * 4.2) * m, -(45 + level * 5.5) * m
+	end
+	combat:setCallback(CALLBACK_PARAM_LEVELMAGICVALUE, "onGetFormulaValuesGranSaeta")
+
+	function Brujo.granSaeta(player, variant, desdeViejo)
+		if desdeViejo and player:getMana() < 22 then
+			player:sendCancelMessage(RETURNVALUE_NOTENOUGHMANA)
+			return false
+		end
+		local id = variant:getNumber()
+		local carga = 1500 - 100 * Talentos.rango(player, "mano_presta")
+		if desdeViejo then
+			Control.cobrarMana(player, 7) -- la vieja cuesta 15; la Gran, 22
+		end
+		Control.espera(player, 216, 2000)
+		Control.espera(player, 263, 2000)
+		return Lanzamiento.iniciar(player, desdeViejo and 216 or 263, 22, "Gran Saeta de Ceniza", carga, function(p)
+			if Creature(id) then
+				combat:execute(p, Variant(id))
+			end
+		end)
+	end
+
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local p = creature:getPlayer()
+		if not p then
+			return combat:execute(creature, variant)
+		end
+		return Brujo.granSaeta(p, variant, false)
+	end
+	regB(spell, { nombre = "Gran Saeta de Ceniza", palabras = "gran saeta de ceniza", grupo = "attack", id = 263, nivel = 30, espera = 2, mana = 22, alcance = 5 })
+end
+
+-- 264 Pacto de Sangre (nv 40 ✦): entregas el 15 % de tu vida (no mata) y haces un 30 % más de daño durante 10 s.
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local coste = math.floor(creature:getMaxHealth() * 0.15)
+		if creature:getHealth() <= coste then
+			creature:sendCancelMessage(Cine.limpio("No te queda vida para el pacto."))
+			return false
+		end
+		creature:addHealth(-coste)
+		Magia.bono(creature, "pacto", 10000, 1.3)
+		creature:getPosition():sendMagicEffect(CONST_ME_DRAWBLOOD)
+		return true
+	end
+	regB(spell, { nombre = "Pacto de Sangre", palabras = "pacto de sangre", grupo = "support", id = 264, nivel = 40, espera = 60, mana = 0, solo = true })
+end
+
+-- 265 Maldición de Lentitud (nv 50): el objetivo y los enemigos a 2 casillas de él, 8 s: andan un 30 % más despacio y
+-- (al atacar más despacio) hacen un 30 % menos de daño. Canary no deja cambiar el ritmo de ataque de un monstruo: se
+-- traduce en daño.
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local t = ob(variant)
+		if not t then
+			return false
+		end
+		for _, m in ipairs(Control.enemigos(t:getPosition(), 2)) do
+			Control.lento(m, 8000, 0.3)
+			Magia.debilitar(m, 8000, 0.7)
+			m:getPosition():sendMagicEffect(CONST_ME_SMALLCLOUDS)
+		end
+		return true
+	end
+	regB(spell, { nombre = "Maldici\243n de Lentitud", palabras = "maldicion de lentitud", grupo = "support", id = 265, nivel = 50, espera = 20, mana = 35, alcance = 5 })
+end
+
+-- 266 Puerta del Pozo (nv 60 ✦): la primera vez marca el sitio (5 min); la segunda, fuera de combate, te lleva a ti y a
+-- los aliados a 2 casillas de vuelta a la marca. No en dungeons. La espera de 5 min corre solo tras el viaje.
+local puertas = {} -- [playerId] = { pos, hasta (s) }
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local pos = creature:getPosition()
+		if Instancias and Instancias.enRegion and Instancias.enRegion(pos) then
+			creature:sendCancelMessage(Cine.limpio("El Pozo no abre puertas aquí dentro."))
+			return false
+		end
+		local m = puertas[creature:getId()]
+		if not m or os.time() > m.hasta then
+			puertas[creature:getId()] = { pos = pos, hasta = os.time() + 300 }
+			pos:sendMagicEffect(CONST_ME_MORTAREA)
+			creature:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Marcas este sitio. Vuelve a abrir la Puerta del Pozo para regresar (5 min).")
+			Control.espera(creature, 266, 2000)
+			return true
+		end
+		if Hogar and Hogar.enCombate and Hogar.enCombate(creature) then
+			creature:sendCancelMessage(Cine.limpio("No puedes abrir la Puerta en pleno combate."))
+			Control.espera(creature, 266, 1000)
+			return false
+		end
+		puertas[creature:getId()] = nil
+		for _, a in ipairs(Magia.aliados(pos, 2)) do
+			a:getPosition():sendMagicEffect(CONST_ME_MORTAREA)
+			a:teleportTo(m.pos, false)
+		end
+		m.pos:sendMagicEffect(CONST_ME_TELEPORT)
+		return true
+	end
+	regB(spell, { nombre = "Puerta del Pozo", palabras = "puerta del pozo", grupo = "support", id = 266, nivel = 60, espera = 300, mana = 50, solo = true })
+end
+
+-- 267 Alma Encadenada (nv 70): une al objetivo con el enemigo más cercano a él (4 casillas) 10 s: la mitad del daño que
+-- le hagas a uno lo recibe también el otro.
+local almas = {} -- [monsterId] = { otro, hasta, de (playerId) }
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local t = ob(variant)
+		if not t or not t:isMonster() then
+			return false
+		end
+		local otro = Control.enemigos(t:getPosition(), 4, { [t:getId()] = true })[1]
+		if not otro then
+			creature:sendCancelMessage("No hay otro enemigo cerca al que encadenarlo.")
+			return false
+		end
+		local hasta = systemTime() + 10000
+		almas[t:getId()] = { otro = otro:getId(), hasta = hasta }
+		almas[otro:getId()] = { otro = t:getId(), hasta = hasta }
+		t:registerEvent("BrujoAlma")
+		otro:registerEvent("BrujoAlma")
+		t:getPosition():sendDistanceEffect(otro:getPosition(), CONST_ANI_DEATH)
+		return true
+	end
+	regB(spell, { nombre = "Alma Encadenada", palabras = "alma encadenada", grupo = "attack", id = 267, nivel = 70, espera = 30, mana = 40, alcance = 5 })
+
+	local pasando = false
+	local ev = CreatureEvent("BrujoAlma")
+	function ev.onHealthChange(creature, attacker, primary, ptipo, secondary, stipo, origin)
+		local a = almas[creature:getId()]
+		if pasando or not a or ptipo == COMBAT_HEALING or not attacker or not attacker:isPlayer() then
+			return primary, ptipo, secondary, stipo
+		end
+		if systemTime() > a.hasta then
+			almas[creature:getId()] = nil
+			return primary, ptipo, secondary, stipo
+		end
+		local otro = Creature(a.otro)
+		local v = math.floor(-(primary + secondary) / 2)
+		if otro and otro:getHealth() > 0 and v > 0 then
+			pasando = true
+			doTargetCombatHealth(attacker, otro, COMBAT_DEATHDAMAGE, -v, -v, CONST_ME_SMALLCLOUDS)
+			pasando = false
+		end
+		return primary, ptipo, secondary, stipo
+	end
+	ev:register()
+end
+
+-- 268 Lluvia de Ceniza (nv 80): 5×5 sobre el objetivo durante 6 s: 8 + 1 por nivel de muerte por segundo a los enemigos.
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local t = ob(variant)
+		if not t then
+			return false
+		end
+		local pid, centro, l = creature:getId(), t:getPosition(), creature:getLevel()
+		Magia.repetir(6, 1000, function()
+			local p = Player(pid)
+			if not p then
+				return false
+			end
+			Magia.pintar(centro, 2, CONST_ME_SMALLCLOUDS)
+			local n = Magia.area(p, centro, 2, COMBAT_DEATHDAMAGE, 8 + l, 8 + l, CONST_ME_NONE)
+			Brujo.sumarReserva(p, n * (8 + l) * 0.1)
+		end, true)
+		return true
+	end
+	regB(spell, { nombre = "Lluvia de Ceniza", palabras = "lluvia de ceniza", grupo = "attack", id = 268, nivel = 80, espera = 25, mana = 70, alcance = 6 })
+end
+
+-- 269 Drenaje Total (nv 90): roba 20 + 2 por nivel a 30 + 3 por nivel a cada enemigo a 3 casillas y te cura la mitad de
+-- lo que hace (lo que sobra va a la Reserva).
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local l, hecho = creature:getLevel(), 0
+		for _, m in ipairs(Control.enemigos(creature:getPosition(), 3)) do
+			local antes = m:getHealth()
+			doTargetCombatHealth(creature, m, COMBAT_DEATHDAMAGE, -(20 + 2 * l), -(30 + 3 * l), CONST_ME_DRAWBLOOD)
+			hecho = hecho + math.max(0, antes - m:getHealth())
+			m:getPosition():sendDistanceEffect(creature:getPosition(), CONST_ANI_SUDDENDEATH)
+		end
+		if hecho == 0 then
+			creature:sendCancelMessage("No hay enemigos cerca.")
+			return true
+		end
+		local cura = math.floor(hecho / 2)
+		local falta = creature:getMaxHealth() - creature:getHealth()
+		creature:addHealth(math.min(cura, falta))
+		Brujo.sumarReserva(creature, cura - math.min(cura, falta))
+		creature:getPosition():sendMagicEffect(CONST_ME_MAGIC_RED)
+		return true
+	end
+	regB(spell, { nombre = "Drenaje Total", palabras = "drenaje total", grupo = "attack", id = 269, nivel = 90, espera = 45, mana = 60, solo = true })
+end
+
+-- 270 Despertar del Pozo (nv 100 ✦): 15 s transformado: el maná que gastas vuelve y lo paga tu vida (nunca baja de 1) y
+-- haces un 20 % más de daño.
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local pid, mana = creature:getId(), creature:getMana()
+		Magia.bono(creature, "despertar", 15000, 1.2)
+		creature:getPosition():sendMagicEffect(CONST_ME_MORTAREA)
+		creature:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Despiertas al Pozo: 15 s en los que tus hechizos cuestan vida.")
+		Magia.repetir(75, 200, function()
+			local p = Player(pid)
+			if not p or not Magia.conBono(p, "despertar") then
+				return false
+			end
+			local gastado = mana - p:getMana()
+			if gastado > 0 then
+				local paga = math.min(gastado, p:getHealth() - 1)
+				p:addMana(paga)
+				p:addHealth(-paga)
+			end
+			mana = p:getMana()
+		end)
+		return true
+	end
+	regB(spell, { nombre = "Despertar del Pozo", palabras = "despertar del pozo", grupo = "support", id = 270, nivel = 100, espera = 180, mana = 0, solo = true })
+end
+
+-- Ramas (activas del árbol, filas 4/5/7 = los «30/50/70» del diseño; se aprenden al poner el punto: ramas_nuevas.lua) --
+Talentos = Talentos or {}
+Talentos.ACTIVAS = Talentos.ACTIVAS or {}
+for id, nombre in pairs({ agonia = "Agon\237a", plaga = "Plaga", podredumbre = "Podredumbre", sacrificio_siervo = "Sacrificio del Siervo",
+	segundo_siervo = "Segundo Siervo", furia_siervo = "Furia del Siervo", lengua_brasa = "Lengua de Brasa",
+	suelo_ardiente = "Suelo Ardiente", estallido_brasa = "Estallido de Brasa" }) do
+	Talentos.ACTIVAS[id] = nombre
+end
+
+-- Marchitez · 309 Agonía: 6 golpes de muerte, uno cada 2 s, que crecen un tercio cada vez (el primero 3 + 1 cada 2 niveles).
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local t = ob(variant)
+		if not t then
+			return false
+		end
+		Brujo.dot(creature, t, "agonia", 6, 3 + creature:getLevel() / 2, false, 4 / 3)
+		t:getPosition():sendMagicEffect(CONST_ME_SMALLCLOUDS)
+		return true
+	end
+	regB(spell, { nombre = "Agon\237a", palabras = "agonia", grupo = "attack", id = 309, espera = 12, mana = 30, alcance = 5 })
+end
+
+-- Marchitez · 310 Plaga: Marca de Ceniza (6 golpes) al objetivo y a todos los enemigos a 2 casillas de él.
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local t = ob(variant)
+		if not t then
+			return false
+		end
+		local v = (3 + creature:getLevel() * 0.6) * Talentos.mult(creature, "ceniza_densa", 0.03)
+		for _, m in ipairs(Control.enemigos(t:getPosition(), 2)) do
+			Brujo.dot(creature, m, "marca", 6 + Talentos.rango(creature, "raices_pozo"), v, false)
+			m:getPosition():sendMagicEffect(CONST_ME_GREEN_RINGS)
+		end
+		return true
+	end
+	regB(spell, { nombre = "Plaga", palabras = "plaga", grupo = "attack", id = 310, espera = 20, mana = 40, alcance = 5 })
+end
+
+-- Marchitez · 311 Podredumbre: carga 1,5 s; tus daños en el tiempo sobre enemigos a 6 casillas hacen ya lo que les
+-- queda, un 50 % más, y se acaban.
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local p = creature:getPlayer()
+		if not p then
+			return false
+		end
+		return Lanzamiento.iniciar(p, 311, 60, "Podredumbre", 1500, function(pl)
+			local pos, n = pl:getPosition(), 0
+			for clave, d in pairs(dots) do
+				local m = d.pid == pl:getId() and Creature(d.mid)
+				if m and m:getHealth() > 0 and m:getPosition().z == pos.z and m:getPosition():getDistance(pos) <= 6 and (d.restan or 0) > 0 then
+					local total, v = 0, d.valor
+					for _ = 1, d.restan do
+						total = total + v
+						v = v * (d.crece or 1)
+					end
+					dots[clave] = nil
+					local x = math.floor(total * 1.5)
+					doTargetCombatHealth(pl, m, COMBAT_DEATHDAMAGE, -x, -x, CONST_ME_MORTAREA)
+					n = n + 1
+				end
+			end
+			logger.info("[Brujo] Podredumbre de {}: {} danos en el tiempo detonados", pl:getName(), n)
+		end)
+	end
+	regB(spell, { nombre = "Podredumbre", palabras = "podredumbre", grupo = "attack", id = 311, espera = 90, mana = 60, solo = true })
+end
+
+-- Vínculo · 312 Sacrificio del Siervo: quita tu demonio; su vida restante va a la Reserva y la mitad a tu maná.
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local d = demonioDe(creature)
+		if not d then
+			creature:sendCancelMessage("No tienes ning\250n demonio que sacrificar.")
+			return false
+		end
+		local v = d:getHealth()
+		d:getPosition():sendMagicEffect(CONST_ME_MORTAREA)
+		d:remove()
+		Brujo.sumarReserva(creature, v)
+		creature:addMana(math.floor(v / 2))
+		creature:getPosition():sendMagicEffect(CONST_ME_MAGIC_RED)
+		return true
+	end
+	regB(spell, { nombre = "Sacrificio del Siervo", palabras = "sacrificio del siervo", grupo = "support", id = 312, espera = 60, mana = 0, solo = true })
+end
+
+-- Vínculo · 313 Segundo Siervo: un Siervo del Pozo (como un Tizón) a tu lado 60 s, junto al demonio que ya tengas.
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local tile = Tile(creature:getPosition())
+		if tile and tile:hasFlag(TILESTATE_PROTECTIONZONE) then
+			creature:sendCancelMessage(Cine.limpio("El Pozo no responde en una zona protegida: llámalo fuera."))
+			return false
+		end
+		for _, s in ipairs(creature:getSummons()) do
+			if s:getName() == SIERVO then
+				s:remove()
+			end
+		end
+		local d = Game.createMonster(SIERVO, creature:getPosition(), true, false, creature)
+		if not d then
+			creature:sendCancelMessage(RETURNVALUE_NOTENOUGHROOM)
+			return false
+		end
+		Brujo.ajustarDemonio(d, creature)
+		d:changeSpeed(math.max(creature:getSpeed() - d:getBaseSpeed(), 0))
+		d:getPosition():sendMagicEffect(CONST_ME_MORTAREA)
+		local sid = d:getId()
+		addEvent(function()
+			local s = Creature(sid)
+			if s then
+				s:getPosition():sendMagicEffect(CONST_ME_POFF)
+				s:remove()
+			end
+		end, 60000)
+		return true
+	end
+	regB(spell, { nombre = "Segundo Siervo", palabras = "segundo siervo", grupo = "support", id = 313, espera = 90, mana = 50, solo = true })
+end
+
+-- Vínculo · 314 Furia del Siervo: carga 1,5 s; 10 s en los que tus demonios hacen el doble de daño y ningún golpe los
+-- baja de 1 de vida.
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local p = creature:getPlayer()
+		if not p or #p:getSummons() == 0 then
+			creature:sendCancelMessage("No tienes ning\250n demonio.")
+			return false
+		end
+		return Lanzamiento.iniciar(p, 314, 60, "Furia del Siervo", 1500, function(pl)
+			Magia.bono(pl, "furia_siervo", 10000, 1) -- lo lee Brujo.factorDemonio (×2); al Brujo no le sube nada
+			for _, s in ipairs(pl:getSummons()) do
+				s:registerEvent("BrujoFuria")
+				s:getPosition():sendMagicEffect(CONST_ME_MAGIC_RED)
+			end
+		end)
+	end
+	regB(spell, { nombre = "Furia del Siervo", palabras = "furia del siervo", grupo = "support", id = 314, espera = 120, mana = 60, solo = true })
+
+	local ev = CreatureEvent("BrujoFuria")
+	function ev.onHealthChange(creature, attacker, primary, ptipo, secondary, stipo, origin)
+		local amo = creature:getMaster()
+		if ptipo ~= COMBAT_HEALING and amo and amo:isPlayer() and Magia.conBono(amo, "furia_siervo") then
+			local vida = creature:getHealth()
+			if -(primary + secondary) >= vida then
+				return -(vida - 1), ptipo, 0, stipo
+			end
+		end
+		return primary, ptipo, secondary, stipo
+	end
+	ev:register()
+end
+
+-- Brasa · 315 Lengua de Brasa: línea de 5 casillas hacia el objetivo: 20 + 3 por nivel a 32 + 4 por nivel de fuego.
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local t = ob(variant)
+		if not t then
+			return false
+		end
+		local l, desde = creature:getLevel(), creature:getPosition()
+		local golpeados = {}
+		for _, c in ipairs(Control.linea(desde, t:getPosition(), 5)) do
+			c:sendMagicEffect(CONST_ME_FIREAREA)
+			local tile = Tile(c)
+			for _, m in ipairs(tile and tile:getCreatures() or {}) do
+				if m:isMonster() and not m:getMaster() and not golpeados[m:getId()] then
+					golpeados[m:getId()] = true
+					doTargetCombatHealth(creature, m, COMBAT_FIREDAMAGE, -(20 + 3 * l), -(32 + 4 * l), CONST_ME_HITBYFIRE)
+				end
+			end
+		end
+		return true
+	end
+	regB(spell, { nombre = "Lengua de Brasa", palabras = "lengua de brasa", grupo = "attack", id = 315, espera = 18, mana = 40, alcance = 5 })
+end
+
+-- Brasa · 316 Suelo Ardiente: el 3×3 sobre el objetivo arde 6 s: 8 + 1 por nivel de fuego por segundo a quien esté dentro.
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local t = ob(variant)
+		if not t then
+			return false
+		end
+		local pid, centro, l = creature:getId(), t:getPosition(), creature:getLevel()
+		Magia.repetir(6, 1000, function()
+			local p = Player(pid)
+			if not p then
+				return false
+			end
+			Magia.pintar(centro, 1, CONST_ME_HITBYFIRE)
+			Magia.area(p, centro, 1, COMBAT_FIREDAMAGE, 8 + l, 8 + l, CONST_ME_NONE)
+		end, true)
+		return true
+	end
+	regB(spell, { nombre = "Suelo Ardiente", palabras = "suelo ardiente", grupo = "attack", id = 316, espera = 20, mana = 45, alcance = 5 })
+end
+
+-- Brasa · 317 Estallido de Brasa: carga 2 s; 50 + 5 por nivel a 80 + 7 por nivel de fuego en 5×5 a tu alrededor y
+-- llena la Reserva de Ceniza.
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local p = creature:getPlayer()
+		if not p then
+			return false
+		end
+		return Lanzamiento.iniciar(p, 317, 70, "Estallido de Brasa", 2000, function(pl)
+			local l, c = pl:getLevel(), pl:getPosition()
+			Magia.pintar(c, 2, CONST_ME_FIREAREA)
+			Magia.area(pl, c, 2, COMBAT_FIREDAMAGE, 50 + 5 * l, 80 + 7 * l, CONST_ME_HITBYFIRE)
+			Brujo.sumarReserva(pl, Brujo.reservaMax(pl))
+		end)
+	end
+	regB(spell, { nombre = "Estallido de Brasa", palabras = "estallido de brasa", grupo = "attack", id = 317, espera = 120, mana = 70, solo = true })
+end

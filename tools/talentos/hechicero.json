@@ -123,60 +123,66 @@
      "implementacion": "spell:mana(0) y cobrar el maná a mano en onCastSpell con el descuento."
     },
     {
-     "id": "llamarada",
-     "nombre": "Llamarada",
+     "id": "inflamar",
+     "nombre": "Inflamar",
      "fila": 4,
      "col": 2,
      "rangos": 1,
      "tipo": "activa",
      "icono": 48,
      "requiere": null,
-     "efecto": "Onda de fuego en cono frente a ti: daña y aturde 2 s a los enemigos.",
+     "efecto": "Prende al objetivo: arde varios segundos.",
      "activa": {
-      "mana": 40,
-      "espera_s": 20,
+      "mana": 25,
+      "espera_s": 8,
       "carga_ms": 0,
-      "alcance": 3,
-      "efecto": "Cono de 3 casillas: -(25+3L) a -(40+4L) de fuego y aturdimiento de 2 s a cada enemigo."
+      "alcance": 5,
+      "efecto": "El objetivo arde 6 golpes, uno cada 1,5 s, de 5 + 1 por nivel de fuego."
      },
-     "implementacion": "Spell instant con área de onda (AREA_WAVE4) y CONDITION_PARALYZE fórmula -1 de 2 s (como Golpe Aturdidor); solo con el talento."
+     "implementacion": "clases/hechicero.lua: 318 Inflamar."
     },
     {
      "id": "escudo_brasas",
      "nombre": "Escudo de Brasas",
      "fila": 4,
      "col": 4,
-     "rangos": 3,
+     "rangos": 5,
      "tipo": "disparador",
      "icono": 54,
      "requiere": null,
-     "efecto": "Quien te golpea cuerpo a cuerpo tiene {10/20/30} % de probabilidad de quedar Ardiendo.",
+     "efecto": "Quien te golpea cuerpo a cuerpo tiene {6/12/18/24/30} % de probabilidad de quedar Ardiendo.",
      "activa": null,
      "implementacion": "onHealthChange del jugador: daño físico de un atacante a 1 casilla → tirada y Ardiendo al atacante."
     },
     {
-     "id": "fuego_desatado",
-     "nombre": "Fuego Desatado",
+     "id": "combustion",
+     "nombre": "Combustión",
      "fila": 5,
      "col": 2,
-     "rangos": 5,
-     "tipo": "mejora",
+     "rangos": 1,
+     "tipo": "activa",
      "icono": 20,
-     "requiere": "llamarada",
-     "efecto": "Llamarada hace {6/12/18/24/30} % más daño y espera {1/2/3/4/5} s menos.",
-     "activa": null,
-     "implementacion": "Multiplicador en la fórmula; espera: quitar CONDITION_SPELLCOOLDOWN del id y ponerla con los ticks reducidos."
+     "requiere": "inflamar",
+     "efecto": "Los enemigos que arden estallan.",
+     "activa": {
+      "mana": 40,
+      "espera_s": 15,
+      "carga_ms": 0,
+      "alcance": 0,
+      "efecto": "Cada enemigo ardiendo a 6 casillas estalla: 20 + 3 por nivel a 30 + 4 por nivel de fuego en 3×3 y deja de arder."
+     },
+     "implementacion": "clases/hechicero.lua: 319 Combustión."
     },
     {
      "id": "contagio",
      "nombre": "Contagio",
      "fila": 5,
      "col": 3,
-     "rangos": 3,
+     "rangos": 5,
      "tipo": "disparador",
      "icono": 37,
      "requiere": "ignicion",
-     "efecto": "Si muere un enemigo Ardiendo, el fuego salta a {1/2/3} enemigos cercanos.",
+     "efecto": "Si muere un enemigo Ardiendo, el fuego salta a {1/2/3/4/5} enemigos cercanos.",
      "activa": null,
      "implementacion": "Registrar un onDeath al prender Ardiendo; al morir, Ardiendo a hasta rango enemigos en 3 casillas."
     },
@@ -207,23 +213,23 @@
      "implementacion": "onHealthChange: si el daño ≥ vida actual y la espera (storage con la hora) pasó, lo recorta para dejar 20 %."
     },
     {
-     "id": "meteoro",
-     "nombre": "Meteoro",
+     "id": "lluvia_fuego",
+     "nombre": "Lluvia de Fuego",
      "fila": 7,
      "col": 2,
      "rangos": 1,
      "tipo": "activa",
      "icono": 38,
      "requiere": "maestro_incendio",
-     "efecto": "Carga y hace caer un meteoro: gran daño de fuego en 3×3 y Ardiendo a todos.",
+     "efecto": "Carga y hace llover fuego sobre el objetivo.",
      "activa": {
       "mana": 80,
       "espera_s": 45,
       "carga_ms": 2000,
       "alcance": 6,
-      "efecto": "Tras 2 s de carga, -(60+6L) a -(90+8L) de fuego en 3×3 sobre el objetivo y Ardiendo a cada enemigo."
+      "efecto": "Tras 2 s, 4 oleadas (una cada segundo) de 20 + 3 por nivel a 30 + 4 por nivel de fuego en 5×5 sobre el objetivo."
      },
-     "implementacion": "Spell con Lanzamiento.iniciar (2 s) y Combat de área 3×3 en la posición del objetivo; Ardiendo a cada enemigo."
+     "implementacion": "clases/hechicero.lua: 320 Lluvia de Fuego."
     }
    ]
   },
@@ -349,49 +355,55 @@
      "implementacion": "En el callback de daño de hechizos (server/scripts/talentos.lua, Talentos.rango): objetivo Congelado → suma 10 × rango a la probabilidad de crítico."
     },
     {
-     "id": "barrera_hielo",
-     "nombre": "Barrera de Hielo",
+     "id": "prision_hielo",
+     "nombre": "Prisión de Hielo",
      "fila": 4,
      "col": 2,
      "rangos": 1,
      "tipo": "activa",
      "icono": 106,
      "requiere": null,
-     "efecto": "Escudo de hielo que absorbe daño durante 20 s y te quita la ralentización al lanzarlo.",
+     "efecto": "Encierra al objetivo en hielo.",
      "activa": {
-      "mana": 50,
-      "espera_s": 30,
+      "mana": 30,
+      "espera_s": 15,
       "carga_ms": 0,
-      "alcance": 0,
-      "efecto": "Absorbe hasta 40+6L de daño durante 20 s y quita la ralentización que tengas."
+      "alcance": 5,
+      "efecto": "Daño de hielo 15 + 2 por nivel y el objetivo queda inmóvil 4 s (los jefes, 1 s)."
      },
-     "implementacion": "Absorción en onHealthChange (tabla barreras[playerId] con lo que queda); removeCondition(CONDITION_PARALYZE) al lanzar."
+     "implementacion": "clases/hechicero.lua: 321 Prisión de Hielo."
     },
     {
      "id": "sangre_fria",
      "nombre": "Sangre Fría",
      "fila": 4,
      "col": 4,
-     "rangos": 3,
+     "rangos": 5,
      "tipo": "mejora",
      "icono": 161,
      "requiere": null,
-     "efecto": "Recibes {4/8/12} % menos daño de los enemigos ralentizados.",
+     "efecto": "Recibes {3/6/9/12/15} % menos daño de los enemigos ralentizados.",
      "activa": null,
      "implementacion": "onHealthChange del jugador: si el atacante tiene CONDITION_PARALYZE, reduce el daño."
     },
     {
-     "id": "coraza_glacial",
-     "nombre": "Coraza Glacial",
+     "id": "ventisca",
+     "nombre": "Ventisca",
      "fila": 5,
      "col": 2,
-     "rangos": 3,
-     "tipo": "mejora",
+     "rangos": 1,
+     "tipo": "activa",
      "icono": 121,
-     "requiere": "barrera_hielo",
-     "efecto": "Barrera de Hielo absorbe {10/20/30} % más; al romperse congela 2 s a quien esté a tu lado.",
-     "activa": null,
-     "implementacion": "Escala la absorción; al llegar a 0, Congelado a los monstruos en 1 casilla."
+     "requiere": "prision_hielo",
+     "efecto": "Una ventisca sobre el objetivo: daño cada segundo y ralentiza.",
+     "activa": {
+      "mana": 50,
+      "espera_s": 25,
+      "carga_ms": 0,
+      "alcance": 5,
+      "efecto": "6 s en 5×5 sobre el objetivo: 10 + 1 por nivel a 16 + 2 por nivel de hielo por segundo y ralentiza un 60 %."
+     },
+     "implementacion": "clases/hechicero.lua: 322 Ventisca."
     },
     {
      "id": "ventisca_constante",
@@ -433,23 +445,23 @@
      "implementacion": "Callback CALLBACK_PARAM_TARGETCREATURE en Nova de Hielo: tirada por objetivo y Congelado."
     },
     {
-     "id": "tormenta_invernal",
-     "nombre": "Tormenta Invernal",
+     "id": "cometa_hielo",
+     "nombre": "Cometa de Hielo",
      "fila": 7,
      "col": 2,
      "rangos": 1,
      "tipo": "activa",
      "icono": 58,
      "requiere": "corazon_invierno",
-     "efecto": "Invoca una ventisca de 6 s: daño de hielo cada segundo en 5×5 y ralentiza un 60 %.",
+     "efecto": "Carga y deja caer un cometa de hielo que congela.",
      "activa": {
       "mana": 80,
       "espera_s": 60,
       "carga_ms": 1500,
-      "alcance": 5,
-      "efecto": "Tras 1,5 s, ventisca de 6 s en 5×5 sobre el objetivo: -(10+L) a -(16+2L) por segundo y ralentiza 60 %."
+      "alcance": 6,
+      "efecto": "Tras 1,5 s, 60 + 6 por nivel a 90 + 8 por nivel de hielo en 3×3 sobre el objetivo; inmóviles 2 s."
      },
-     "implementacion": "Lanzamiento.iniciar (1,5 s) y luego addEvent cada 1000 ms × 6 con un Combat de área 5×5 en la posición elegida."
+     "implementacion": "clases/hechicero.lua: 323 Cometa de Hielo."
     }
    ]
   },
@@ -575,49 +587,55 @@
      "implementacion": "En el callback de daño de hechizos (server/scripts/talentos.lua, Talentos.rango): Descarga Arcana con cargas = 4 → suma 4 × rango."
     },
     {
-     "id": "estallido_arcano",
-     "nombre": "Estallido Arcano",
+     "id": "onda_arcana",
+     "nombre": "Onda Arcana",
      "fila": 4,
      "col": 2,
      "rangos": 1,
      "tipo": "activa",
      "icono": 170,
      "requiere": null,
-     "efecto": "Consume las Cargas Arcanas: daño de energía en 3×3 sobre el objetivo, +50 % por carga.",
+     "efecto": "Una onda de energía sale de ti y frena a los enemigos.",
      "activa": {
       "mana": 30,
       "espera_s": 12,
       "carga_ms": 0,
-      "alcance": 5,
-      "efecto": "-(20+3L) a -(30+4L) de energía en 3×3 alrededor del objetivo, × (1 + 0,5 × cargas); las cargas vuelven a 0."
+      "alcance": 0,
+      "efecto": "Enemigos a 2 casillas: 18 + 2 por nivel a 28 + 3 por nivel de energía; ralentiza un 30 % 2 s."
      },
-     "implementacion": "Spell con Combat de área 3×3 en la posición del objetivo; fórmula × (1 + 0,5 × cargas); deja las cargas en 0."
+     "implementacion": "clases/hechicero.lua: 324 Onda Arcana."
     },
     {
      "id": "desvio_arcano",
      "nombre": "Desvío Arcano",
      "fila": 4,
      "col": 4,
-     "rangos": 3,
+     "rangos": 5,
      "tipo": "mejora",
      "icono": 169,
      "requiere": null,
-     "efecto": "Recibes {3/6/9} % menos daño que no sea físico.",
+     "efecto": "Recibes {2/4/6/8/10} % menos daño que no sea físico.",
      "activa": null,
      "implementacion": "onHealthChange del jugador: si el tipo de daño no es COMBAT_PHYSICALDAMAGE, reduce el daño."
     },
     {
-     "id": "eco_estallido",
-     "nombre": "Eco del Estallido",
+     "id": "distorsion",
+     "nombre": "Distorsión",
      "fila": 5,
      "col": 2,
-     "rangos": 3,
-     "tipo": "mejora",
+     "rangos": 1,
+     "tipo": "activa",
      "icono": 142,
-     "requiere": "estallido_arcano",
-     "efecto": "Estallido Arcano te devuelve {2/4/6} % de tu maná máximo por cada carga consumida.",
-     "activa": null,
-     "implementacion": "Al lanzar Estallido: addMana(maxMana × 0,02 × rango × cargas)."
+     "requiere": "onda_arcana",
+     "efecto": "Desplaza al enemigo lejos de ti.",
+     "activa": {
+      "mana": 30,
+      "espera_s": 20,
+      "carga_ms": 0,
+      "alcance": 5,
+      "efecto": "El objetivo aparece a 4 casillas de ti, en la dirección contraria, y pierde de vista a su presa (no en jefes)."
+     },
+     "implementacion": "clases/hechicero.lua: 325 Distorsión."
     },
     {
      "id": "chispa_errante",
@@ -659,23 +677,23 @@
      "implementacion": "onManaChange (o al cobrar maná a mano): si baja de 20 % y la espera pasó, addMana y guarda la hora."
     },
     {
-     "id": "ascenso_arcano",
-     "nombre": "Ascenso Arcano",
+     "id": "singularidad",
+     "nombre": "Singularidad",
      "fila": 7,
      "col": 2,
      "rangos": 1,
      "tipo": "activa",
      "icono": 94,
      "requiere": "maestria_arcana",
-     "efecto": "Durante 15 s tus hechizos hacen 30 % más daño y Descarga Arcana no necesita carga.",
+     "efecto": "Un punto que atrae a los enemigos y luego estalla.",
      "activa": {
       "mana": 60,
-      "espera_s": 90,
+      "espera_s": 60,
       "carga_ms": 0,
-      "alcance": 0,
-      "efecto": "Durante 15 s: +30 % de daño de hechizos y Descarga Arcana sale al instante."
+      "alcance": 6,
+      "efecto": "Atrae a los enemigos a 4 casillas del objetivo a su lado; 1 s después, 40 + 5 por nivel a 60 + 7 por nivel de energía."
      },
-     "implementacion": "Marca ascenso[playerId] = fin; el callback de daño de hechizos (server/scripts/talentos.lua, Talentos.rango) suma 30 % y Descarga Arcana se lanza sin Lanzamiento.iniciar mientras dure."
+     "implementacion": "clases/hechicero.lua: 326 Singularidad."
     }
    ]
   }

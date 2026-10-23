@@ -127,6 +127,9 @@ function Talentos.alGolpear(player, target, primary, ptipo, secondary, stipo, or
 	if Control then -- Marca del Cazador, Grilletes (Guardia Inamovible), trampas (Presa Atrapada): clases/control.lua
 		m = m * Control.multMarcas(player, target)
 	end
+	if Magia then -- Pacto de Sangre, Despertar del Pozo (clases/magia.lua)
+		m = m * Magia.multAtacante(player)
+	end
 	local fisico, magico = critico(player)
 	local prob = MAGIA[ptipo] and (fisico + magico) or fisico
 	local critico = prob > 0 and math.random(100) <= prob

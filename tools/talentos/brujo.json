@@ -123,60 +123,66 @@
           "implementacion": "Sin efecto hasta el tramo 2."
         },
         {
-          "id": "enjambre",
-          "nombre": "Enjambre Gris",
+          "id": "agonia",
+          "nombre": "Agonía",
           "fila": 4,
           "col": 2,
           "rangos": 1,
           "tipo": "activa",
           "icono": 147,
           "requiere": null,
-          "efecto": "Nube de ceniza 3×3 en el objetivo: aplica Marca de Ceniza a todos.",
+          "efecto": "Maldición que duele más cuanto más dura.",
           "activa": {
-            "mana": 40,
-            "espera_s": 20,
-            "carga_ms": 1000,
+            "mana": 30,
+            "espera_s": 12,
+            "carga_ms": 0,
             "alcance": 5,
-            "efecto": "Marca de Ceniza en área 3×3."
+            "efecto": "6 golpes de muerte, uno cada 2 s, que crecen: el primero 3 + 1 cada 2 niveles y cada uno un tercio más."
           },
-          "implementacion": "Sin efecto hasta el tramo 2."
+          "implementacion": "clases/brujo.lua: 309 Agonía."
         },
         {
           "id": "velo_ceniza",
           "nombre": "Velo de Ceniza",
           "fila": 4,
           "col": 4,
-          "rangos": 3,
+          "rangos": 5,
           "tipo": "atributo",
           "icono": 18,
           "requiere": null,
-          "efecto": "Recibes {1/2/3} % menos daño mientras tienes Reserva.",
+          "efecto": "Recibes {1/2/3/4/5} % menos daño mientras tienes Reserva.",
           "activa": null,
           "implementacion": "Sin efecto hasta el tramo 2."
         },
         {
-          "id": "enjambre_voraz",
-          "nombre": "Enjambre Voraz",
+          "id": "plaga",
+          "nombre": "Plaga",
           "fila": 5,
           "col": 2,
-          "rangos": 5,
-          "tipo": "mejora",
+          "rangos": 1,
+          "tipo": "activa",
           "icono": 150,
-          "requiere": "enjambre",
-          "efecto": "Enjambre Gris hace {6/12/18/24/30} % más daño.",
-          "activa": null,
-          "implementacion": "Sin efecto hasta el tramo 2."
+          "requiere": "agonia",
+          "efecto": "Marca de Ceniza al objetivo y a los enemigos a 2 casillas de él.",
+          "activa": {
+            "mana": 40,
+            "espera_s": 20,
+            "carga_ms": 0,
+            "alcance": 5,
+            "efecto": "Marca de Ceniza (6 golpes) al objetivo y a todos los enemigos a 2 casillas de él."
+          },
+          "implementacion": "clases/brujo.lua: 310 Plaga."
         },
         {
           "id": "contagio_gris",
           "nombre": "Contagio Gris",
           "fila": 5,
           "col": 3,
-          "rangos": 3,
+          "rangos": 5,
           "tipo": "disparador",
           "icono": 145,
           "requiere": "cosecha",
-          "efecto": "Peste Gris salta a {1/2/3} enemigos más al morir el objetivo.",
+          "efecto": "Peste Gris salta a {1/2/3/4/5} enemigos más al morir el objetivo.",
           "activa": null,
           "implementacion": "Sin efecto hasta el tramo 2."
         },
@@ -207,23 +213,23 @@
           "implementacion": "Sin efecto hasta el tramo 2."
         },
         {
-          "id": "ceniza_eterna",
-          "nombre": "Ceniza Eterna",
+          "id": "podredumbre",
+          "nombre": "Podredumbre",
           "fila": 7,
           "col": 2,
           "rangos": 1,
           "tipo": "activa",
           "icono": 148,
           "requiere": "tierra_muerta",
-          "efecto": "Todos los enemigos marcados cerca sufren de golpe el daño que les queda.",
+          "efecto": "Los enemigos malditos cerca sufren de golpe lo que les queda, y más.",
           "activa": {
             "mana": 60,
             "espera_s": 90,
             "carga_ms": 1500,
-            "alcance": 6,
-            "efecto": "Detona los daños en el tiempo pendientes."
+            "alcance": 0,
+            "efecto": "Tus daños en el tiempo sobre enemigos a 6 casillas estallan: hacen ya lo que les queda, un 50 % más."
           },
-          "implementacion": "Sin efecto hasta el tramo 2."
+          "implementacion": "clases/brujo.lua: 311 Podredumbre."
         }
       ]
     },
@@ -349,60 +355,66 @@
           "implementacion": "Sin efecto hasta el tramo 2."
         },
         {
-          "id": "sacrificio",
-          "nombre": "Sacrificio",
+          "id": "sacrificio_siervo",
+          "nombre": "Sacrificio del Siervo",
           "fila": 4,
           "col": 2,
           "rangos": 1,
           "tipo": "activa",
           "icono": 29,
           "requiere": null,
-          "efecto": "Consume a tu invocación: recuperas su vida restante como Reserva y maná.",
+          "efecto": "Consume a tu invocación: su vida pasa a tu Reserva y a tu maná.",
           "activa": {
             "mana": 0,
             "espera_s": 60,
             "carga_ms": 0,
             "alcance": 0,
-            "efecto": "Quita la invocación y da su vida como Reserva."
+            "efecto": "Quita tu demonio: su vida restante va a la Reserva de Ceniza y la mitad, a tu maná."
           },
-          "implementacion": "Sin efecto hasta el tramo 2."
+          "implementacion": "clases/brujo.lua: 312 Sacrificio del Siervo."
         },
         {
           "id": "vinculo_sangre",
           "nombre": "Vínculo de Sangre",
           "fila": 4,
           "col": 4,
-          "rangos": 3,
+          "rangos": 5,
           "tipo": "mascota",
           "icono": 30,
           "requiere": null,
-          "efecto": "El {5/10/15} % del daño que recibes lo recibe tu invocación.",
+          "efecto": "El {3/6/9/12/15} % del daño que recibes lo recibe tu invocación.",
           "activa": null,
           "implementacion": "Sin efecto hasta el tramo 2."
         },
         {
-          "id": "sacrificio_voraz",
-          "nombre": "Sacrificio Voraz",
+          "id": "segundo_siervo",
+          "nombre": "Segundo Siervo",
           "fila": 5,
           "col": 2,
-          "rangos": 5,
-          "tipo": "mejora",
+          "rangos": 1,
+          "tipo": "activa",
           "icono": 151,
-          "requiere": "sacrificio",
-          "efecto": "Sacrificio da {10/20/30/40/50} % más.",
-          "activa": null,
-          "implementacion": "Sin efecto hasta el tramo 2."
+          "requiere": "sacrificio_siervo",
+          "efecto": "Llama a un segundo Tizón que lucha a tu lado 60 s.",
+          "activa": {
+            "mana": 50,
+            "espera_s": 90,
+            "carga_ms": 0,
+            "alcance": 0,
+            "efecto": "Un segundo Tizón del Pozo, junto al demonio que ya tengas, durante 60 s."
+          },
+          "implementacion": "clases/brujo.lua: 313 Segundo Siervo."
         },
         {
           "id": "legion",
           "nombre": "Legión",
           "fila": 5,
           "col": 3,
-          "rangos": 3,
+          "rangos": 5,
           "tipo": "mascota",
           "icono": 24,
           "requiere": "ojos_pozo",
-          "efecto": "{1/2/3} Tizones menores aparecen unos segundos al llamar al Carcelero.",
+          "efecto": "{1/1/2/2/3} Tizones menores aparecen unos segundos al llamar al Carcelero.",
           "activa": null,
           "implementacion": "Sin efecto hasta el tramo 2."
         },
@@ -433,23 +445,23 @@
           "implementacion": "Sin efecto hasta el tramo 2."
         },
         {
-          "id": "puerta_pozo",
-          "nombre": "Puerta del Pozo",
+          "id": "furia_siervo",
+          "nombre": "Furia del Siervo",
           "fila": 7,
           "col": 2,
           "rangos": 1,
           "tipo": "activa",
           "icono": 167,
           "requiere": "amo_pozo",
-          "efecto": "Abre el Pozo 10 s: tu invocación hace el doble de daño y no puede morir.",
+          "efecto": "Tus demonios hacen el doble de daño y no pueden morir 10 s.",
           "activa": {
             "mana": 60,
             "espera_s": 120,
             "carga_ms": 1500,
             "alcance": 0,
-            "efecto": "Potencia a la invocación 10 s."
+            "efecto": "10 s: tus demonios hacen el doble de daño y ningún golpe los baja de 1 de vida."
           },
-          "implementacion": "Sin efecto hasta el tramo 2."
+          "implementacion": "clases/brujo.lua: 314 Furia del Siervo."
         }
       ]
     },
@@ -575,60 +587,66 @@
           "implementacion": "Sin efecto hasta el tramo 2."
         },
         {
-          "id": "columna",
-          "nombre": "Columna del Pozo",
+          "id": "lengua_brasa",
+          "nombre": "Lengua de Brasa",
           "fila": 4,
           "col": 2,
           "rangos": 1,
           "tipo": "activa",
           "icono": 52,
           "requiere": null,
-          "efecto": "Columna de fuego gris en línea: daña a todo lo que cruza.",
+          "efecto": "Una lengua de fuego gris en línea: daña a todo lo que cruza.",
           "activa": {
             "mana": 40,
             "espera_s": 18,
             "carga_ms": 0,
             "alcance": 5,
-            "efecto": "Onda en línea de 5 casillas."
+            "efecto": "Línea de 5 casillas hacia el objetivo: 20 + 3 por nivel a 32 + 4 por nivel de fuego a cada enemigo."
           },
-          "implementacion": "Sin efecto hasta el tramo 2."
+          "implementacion": "clases/brujo.lua: 315 Lengua de Brasa."
         },
         {
           "id": "piel_brasa",
           "nombre": "Piel de Brasa",
           "fila": 4,
           "col": 4,
-          "rangos": 3,
+          "rangos": 5,
           "tipo": "disparador",
           "icono": 23,
           "requiere": null,
-          "efecto": "Quien te golpea cuerpo a cuerpo tiene {10/20/30} % de quemarse.",
+          "efecto": "Quien te golpea cuerpo a cuerpo tiene {6/12/18/24/30} % de quemarse.",
           "activa": null,
           "implementacion": "Sin efecto hasta el tramo 2."
         },
         {
-          "id": "columna_viva",
-          "nombre": "Columna Viva",
+          "id": "suelo_ardiente",
+          "nombre": "Suelo Ardiente",
           "fila": 5,
           "col": 2,
-          "rangos": 5,
-          "tipo": "mejora",
+          "rangos": 1,
+          "tipo": "activa",
           "icono": 176,
-          "requiere": "columna",
-          "efecto": "Columna del Pozo hace {6/12/18/24/30} % más daño.",
-          "activa": null,
-          "implementacion": "Sin efecto hasta el tramo 2."
+          "requiere": "lengua_brasa",
+          "efecto": "El suelo bajo el objetivo arde y quema a los que lo pisan.",
+          "activa": {
+            "mana": 45,
+            "espera_s": 20,
+            "carga_ms": 0,
+            "alcance": 5,
+            "efecto": "3×3 sobre el objetivo arde 6 s: 8 + 1 por nivel de fuego por segundo a los enemigos dentro."
+          },
+          "implementacion": "clases/brujo.lua: 316 Suelo Ardiente."
         },
         {
           "id": "ascuas_vivas",
           "nombre": "Ascuas Vivas",
           "fila": 5,
           "col": 3,
-          "rangos": 3,
+          "rangos": 5,
           "tipo": "mejora",
           "icono": 180,
           "requiere": "rescoldo",
-          "efecto": "Erupción del Pozo deja el suelo ardiendo {2/4/6} s.",
+          "efecto": "Erupción del Pozo deja el suelo ardiendo {1/2/3/4/5} s.",
           "activa": null,
           "implementacion": "Sin efecto hasta el tramo 2."
         },
@@ -659,8 +677,8 @@
           "implementacion": "Sin efecto hasta el tramo 2."
         },
         {
-          "id": "cataclismo",
-          "nombre": "Cataclismo",
+          "id": "estallido_brasa",
+          "nombre": "Estallido de Brasa",
           "fila": 7,
           "col": 2,
           "rangos": 1,
@@ -673,9 +691,9 @@
             "espera_s": 120,
             "carga_ms": 2000,
             "alcance": 0,
-            "efecto": "Área 5×5 alrededor."
+            "efecto": "Tras 2 s, 50 + 5 por nivel a 80 + 7 por nivel de fuego en 5×5 a tu alrededor; llena la Reserva."
           },
-          "implementacion": "Sin efecto hasta el tramo 2."
+          "implementacion": "clases/brujo.lua: 317 Estallido de Brasa."
         }
       ]
     }

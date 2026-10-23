@@ -11,14 +11,19 @@
 Talentos = Talentos or {}
 
 -- Activas del árbol que ya tienen hechizo: id del talento -> nombre del hechizo.
-Talentos.ACTIVAS = {
+-- (las de las clases mágicas y Salva Implacable se añaden en clases/{druida,brujo,hechicero,cazador}.lua: por eso no se
+-- reescribe la tabla, Canary no carga los scripts en orden)
+Talentos.ACTIVAS = Talentos.ACTIVAS or {}
+for id, nombre in pairs({
 	muro_contencion = "Muro de Contenci\243n",
 	grilletes = "Grilletes",
 	zona_prohibida = "Zona Prohibida",
 	trampa_explosiva = "Trampa Explosiva",
 	red = "Red",
 	campo_trampas = "Campo de Trampas",
-}
+}) do
+	Talentos.ACTIVAS[id] = nombre
+end
 
 -- Aprende las activas con punto y olvida las que ya no lo tienen (reinicio). La llama talentos.lua al refrescar.
 function Talentos.sincronizarActivas(player)

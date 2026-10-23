@@ -83,10 +83,86 @@ NUEVOS = [
     ("Campo de Trampas", "Trampero fila 7", 183),     # 58
 ]
 
+# Tanda 2 del 23-oct (Druida, Brujo, Hechicero, Prisa, ramas mágicas, Salva Implacable), clientId 59-130. Las de rama
+# usan el ícono de su cuadro en tools/talentos/*.json.
+TANDA2 = [
+    ('Alimento Silvestre', 98),  # 59
+    ('Semilla de Vida', 164),  # 60
+    ('Círculo de Sanación', 184),  # 61 (Mass Spirit Mend: el 8 ya es Rocío, del árbol)
+    ('Purificar', 9),  # 62
+    ('Gran Curación', 1),  # 63
+    ('Enlace Vital', 162),  # 64
+    ('Brote', 161),  # 65
+    ('Revivir', 59),  # 66
+    ('Arboleda', 149),  # 67
+    ('Escudo de Savia', 133),  # 68
+    ('Renacer', 107),  # 69
+    ('Bendición del Bosque', 125),  # 70
+    ('Maldición de Debilidad', 110),  # 71
+    ('Miedo', 178),  # 72
+    ('Ceniza Contagiosa', 57),  # 73
+    ('Gran Saeta de Ceniza', 157),  # 74
+    ('Pacto de Sangre', 95),  # 75
+    ('Maldición de Lentitud', 109),  # 76
+    ('Puerta del Pozo', 124),  # 77
+    ('Alma Encadenada', 176),  # 78
+    ('Lluvia de Ceniza', 63),  # 79
+    ('Drenaje Total', 53),  # 80
+    ('Despertar del Pozo', 148),  # 81
+    ('Luz Arcana', 115),  # 82
+    ('Chispa', 129),  # 83
+    ('Muro de Fuego', 79),  # 84
+    ('Parpadeo', 97),  # 85
+    ('Ralentizar', 70),  # 86
+    ('Esfera Inestable', 85),  # 87
+    ('Cadena de Rayos', 50),  # 88
+    ('Gran Proyectil Arcano', 29),  # 89
+    ('Silencio', 138),  # 90
+    ('Meteoro', 77),  # 91
+    ('Polimorfia', 90),  # 92
+    ('Barrera de Maná', 122),  # 93
+    ('Gran Nova de Hielo', 45),  # 94
+    ('Espejo', 99),  # 95
+    ('Tormenta Elemental', 62),  # 96
+    ('Robo de Maná', 41),  # 97
+    ('Cataclismo', 102),  # 98
+    ('Prisa', 100),  # 99
+    ('Paso del Ciervo', 118),  # 100
+    ('Zancada del Pozo', 101),  # 101
+    ('Prisa Arcana', 101),  # 102
+    ('Rocío', 8),  # 103
+    ('Sauce Llorón', 165),  # 104
+    ('Primavera', 149),  # 105
+    ('Espinas', 166),  # 106
+    ('Piel de Roble', 158),  # 107
+    ('Muralla Verde', 155),  # 108
+    ('Rayo', 110),  # 109
+    ('Granizo', 36),  # 110
+    ('Huracán', 153),  # 111
+    ('Agonía', 147),  # 112
+    ('Plaga', 150),  # 113
+    ('Podredumbre', 148),  # 114
+    ('Sacrificio del Siervo', 29),  # 115
+    ('Segundo Siervo', 151),  # 116
+    ('Furia del Siervo', 167),  # 117
+    ('Lengua de Brasa', 52),  # 118
+    ('Suelo Ardiente', 176),  # 119
+    ('Estallido de Brasa', 178),  # 120
+    ('Inflamar', 48),  # 121
+    ('Combustión', 20),  # 122
+    ('Lluvia de Fuego', 38),  # 123
+    ('Prisión de Hielo', 106),  # 124
+    ('Ventisca', 121),  # 125
+    ('Cometa de Hielo', 58),  # 126
+    ('Onda Arcana', 170),  # 127
+    ('Distorsión', 142),  # 128
+    ('Singularidad', 94),  # 129
+    ('Salva Implacable', 168),  # 130
+]
 if __name__ == "__main__":
     for tam in (32, 20):
         hoja = Image.open(SP / f"spell-icons-{tam}x{tam}.png").convert("RGBA")
-        tira = Image.new("RGBA", (tam * (len(ELEGIDOS) + len(PROPIOS) + len(BRUJO) + len(NUEVOS)), tam))
+        tira = Image.new("RGBA", (tam * (len(ELEGIDOS) + len(PROPIOS) + len(BRUJO) + len(NUEVOS) + len(TANDA2)), tam))
         for i, (_, _, c) in enumerate(ELEGIDOS):
             tira.paste(hoja.crop((c * tam, 0, c * tam + tam, tam)), (i * tam, 0))
         for j, (_, ruta) in enumerate(PROPIOS):
@@ -95,6 +171,9 @@ if __name__ == "__main__":
             tira.paste(hoja.crop((c * tam, 0, c * tam + tam, tam)), ((len(ELEGIDOS) + len(PROPIOS) + k) * tam, 0))
         for k, (_, _, c) in enumerate(NUEVOS):
             tira.paste(hoja.crop((c * tam, 0, c * tam + tam, tam)), ((len(ELEGIDOS) + len(PROPIOS) + len(BRUJO) + k) * tam, 0))
+        base = len(ELEGIDOS) + len(PROPIOS) + len(BRUJO) + len(NUEVOS)
+        for k, (_, c) in enumerate(TANDA2):
+            tira.paste(hoja.crop((c * tam, 0, c * tam + tam, tam)), ((base + k) * tam, 0))
         tira.save(SP / f"otmmo-{tam}x{tam}.png")
     t = Image.open(SP / "otmmo-32x32.png")
     t.resize((t.width * 4, 128), Image.NEAREST).save(AQUI / "preview-tibia.png")

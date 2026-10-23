@@ -1,6 +1,7 @@
 -- Hechizos que enseña el maestro de clase (Corvo, en el templo de Vigilia: npcs/vigilia.lua) y su PRECIO EN ORO.
 -- Este es el ÚNICO sitio donde se cambian precios y niveles: maestro.lua lo lee al hablar, no hay que tocar nada más.
--- Diseño: vault OT-MMO/clases/hechizos-por-nivel.md. Tanda 1 (23-oct): Guardián y Cazador.
+-- Diseño: vault OT-MMO/clases/hechizos-por-nivel.md. Tanda 1 (23-oct): Guardián y Cazador. Tanda 2 (23-oct): Druida,
+-- Brujo, Hechicero y la Prisa de las 5 clases (nv 20; clases/prisa.lua).
 --
 -- Cómo se eligieron los precios (economía real del servidor el 23-oct):
 --   * Botín medio por muerte (probabilidad del oro × media de 1..máximo, server/scripts/monstruos):
@@ -10,6 +11,8 @@
 --     de vida 50 (Maren).
 --   * Del nivel 30 en adelante aún no hay contenido: se EXTRAPOLA ≈ 1 oro/min por nivel (nv 40 ≈ 40/min, nv 60 ≈ 60,
 --     nv 80 ≈ 80, nv 100 ≈ 100). Revisar cuando existan las regiones 30+.
+--   * Por debajo del 15 (tanda 2): nv 5 ≈ 7 oro/min, nv 8 ≈ 12, nv 12 ≈ 20, nv 18 ≈ 28 (Bosque 1-10 y primeras Tierras
+--     Altas). Entre los niveles con cifra se interpola: nv 35 ≈ 35/min, nv 45 ≈ 45, nv 70 ≈ 70, nv 90 ≈ 90.
 --   * Objetivo: un hechizo normal ≈ 15 min de caza a su nivel; una versión «Gran» o uno ✦ ≈ 20 min; el definitivo
 --     de nivel 100 ≈ 30 min. Sin monetización real: solo oro del juego (encima o en el banco).
 --
@@ -31,6 +34,7 @@ Maestro.HECHIZOS = {
 		{ nombre = "Desaf\237o", nivel = 60, precio = 1200, mision = true },          -- ✦ 20 min × 60/min
 		{ nombre = "Remolino de Cadenas", nivel = 80, precio = 1200 },                -- 15 min × 80/min
 		{ nombre = "\218ltimo Basti\243n", nivel = 100, precio = 3000, mision = true }, -- ✦ 30 min × 100/min
+		{ nombre = "Prisa", nivel = 20, precio = 420 },                               -- 15 min × 28/min (la suave)
 	},
 	cazador = {
 		{ nombre = "Salto Atr\225s", nivel = 15, precio = 400 },
@@ -42,5 +46,55 @@ Maestro.HECHIZOS = {
 		{ nombre = "Ojo de Halc\243n", nivel = 60, precio = 1200, mision = true },
 		{ nombre = "Andanada", nivel = 80, precio = 1200 },
 		{ nombre = "Flecha del \218ltimo Faro", nivel = 100, precio = 3000, mision = true },
+		{ nombre = "Prisa", nivel = 20, precio = 420 },                               -- 15 min × 28/min
+	},
+	druida = {
+		{ nombre = "Alimento Silvestre", nivel = 5, precio = 100 },                   -- 15 min × 7/min
+		{ nombre = "Semilla de Vida", nivel = 15, precio = 400 },                     -- 15 min × 27/min
+		{ nombre = "C\237rculo de Sanaci\243n", nivel = 20, precio = 550, mision = true }, -- ✦ 20 min × 28/min
+		{ nombre = "Paso del Ciervo", nivel = 20, precio = 420 },                     -- 15 min × 28/min
+		{ nombre = "Purificar", nivel = 25, precio = 450 },                           -- 15 min × 30/min
+		{ nombre = "Gran Curaci\243n", nivel = 30, precio = 600, reemplaza = "Curacion Directa" }, -- 20 min × 30/min
+		{ nombre = "Enlace Vital", nivel = 40, precio = 800, mision = true },          -- ✦ 20 min × 40/min
+		{ nombre = "Brote", nivel = 50, precio = 750 },                               -- 15 min × 50/min
+		{ nombre = "Revivir", nivel = 60, precio = 1200, mision = true },             -- ✦ 20 min × 60/min
+		{ nombre = "Arboleda", nivel = 70, precio = 1050 },                           -- 15 min × 70/min
+		{ nombre = "Escudo de Savia", nivel = 80, precio = 1200 },                    -- 15 min × 80/min
+		{ nombre = "Renacer", nivel = 90, precio = 1350 },                            -- 15 min × 90/min
+		{ nombre = "Bendici\243n del Bosque", nivel = 100, precio = 3000, mision = true }, -- ✦ 30 min × 100/min
+	},
+	brujo = {
+		{ nombre = "Maldici\243n de Debilidad", nivel = 15, precio = 400 },
+		{ nombre = "Miedo", nivel = 20, precio = 550, mision = true },
+		{ nombre = "Zancada del Pozo", nivel = 20, precio = 420 },
+		{ nombre = "Ceniza Contagiosa", nivel = 25, precio = 450 },
+		{ nombre = "Gran Saeta de Ceniza", nivel = 30, precio = 600, reemplaza = "Saeta de Ceniza" },
+		{ nombre = "Pacto de Sangre", nivel = 40, precio = 800, mision = true },
+		{ nombre = "Maldici\243n de Lentitud", nivel = 50, precio = 750 },
+		{ nombre = "Puerta del Pozo", nivel = 60, precio = 1200, mision = true },
+		{ nombre = "Alma Encadenada", nivel = 70, precio = 1050 },
+		{ nombre = "Lluvia de Ceniza", nivel = 80, precio = 1200 },
+		{ nombre = "Drenaje Total", nivel = 90, precio = 1350 },
+		{ nombre = "Despertar del Pozo", nivel = 100, precio = 3000, mision = true },
+	},
+	hechicero = {
+		{ nombre = "Luz Arcana", nivel = 5, precio = 100 },                           -- 15 min × 7/min
+		{ nombre = "Chispa", nivel = 8, precio = 180 },                               -- 15 min × 12/min
+		{ nombre = "Muro de Fuego", nivel = 12, precio = 300 },                       -- 15 min × 20/min
+		{ nombre = "Parpadeo", nivel = 15, precio = 400 },                            -- 15 min × 27/min
+		{ nombre = "Ralentizar", nivel = 18, precio = 420 },                          -- 15 min × 28/min
+		{ nombre = "Esfera Inestable", nivel = 20, precio = 550, mision = true },     -- ✦ 20 min × 28/min
+		{ nombre = "Prisa Arcana", nivel = 20, precio = 420 },
+		{ nombre = "Cadena de Rayos", nivel = 25, precio = 450 },
+		{ nombre = "Gran Proyectil Arcano", nivel = 30, precio = 600, reemplaza = "Proyectil Arcano" },
+		{ nombre = "Silencio", nivel = 35, precio = 525 },                            -- 15 min × 35/min
+		{ nombre = "Meteoro", nivel = 40, precio = 800, mision = true },
+		{ nombre = "Polimorfia", nivel = 45, precio = 675 },                          -- 15 min × 45/min
+		{ nombre = "Barrera de Man\225", nivel = 50, precio = 750 },
+		{ nombre = "Gran Nova de Hielo", nivel = 60, precio = 1200, mision = true, reemplaza = "Nova de Hielo" }, -- ✦ Gran
+		{ nombre = "Espejo", nivel = 70, precio = 1050 },
+		{ nombre = "Tormenta Elemental", nivel = 80, precio = 1200 },
+		{ nombre = "Robo de Man\225", nivel = 90, precio = 1350 },
+		{ nombre = "Cataclismo", nivel = 100, precio = 3000, mision = true },
 	},
 }
