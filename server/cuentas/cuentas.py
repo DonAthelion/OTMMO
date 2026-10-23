@@ -246,6 +246,42 @@ def create_character(email, password, name, sex, clase, req=None):
         c.close()
 
 
+def delete_character(email, password, name):
+    """Borra un personaje de la cuenta (22-oct: botón «Borrar personaje» de la lista). Se autentica como createcharacter.
+    No borra si está conectado, si tiene casa o si funda un gremio: así no quedan casas ni gremios huérfanos."""
+    pw_hash = hashlib.sha1(password.encode()).hexdigest()
+    c = db()
+    try:
+        with c.cursor() as cur:
+            cur.execute("SELECT id FROM accounts WHERE email = %s AND password = %s ORDER BY id LIMIT 1", (email, pw_hash))
+            row = cur.fetchone()
+            if not row:
+                return "Email o contraseña incorrectos."
+            cur.execute("SELECT id FROM players WHERE name = %s AND account_id = %s FOR UPDATE", (name, row[0]))
+            pj = cur.fetchone()
+            if not pj:
+                c.rollback()
+                return "Ese personaje no es de tu cuenta."
+            pid = pj[0]
+            cur.execute("SELECT 1 FROM players_online WHERE player_id = %s", (pid,))
+            if cur.fetchone():
+                c.rollback()
+                return "Sal del juego con ese personaje antes de borrarlo."
+            cur.execute("SELECT 1 FROM houses WHERE owner = %s", (pid,))
+            if cur.fetchone():
+                c.rollback()
+                return "Ese personaje tiene una casa. Déjala antes de borrarlo."
+            cur.execute("SELECT 1 FROM guilds WHERE ownerid = %s", (pid,))
+            if cur.fetchone():
+                c.rollback()
+                return "Ese personaje lidera un gremio. Pasa el liderazgo antes de borrarlo."
+            cur.execute("DELETE FROM players WHERE id = %s", (pid,))
+        c.commit()
+        return None
+    finally:
+        c.close()
+
+
 def suggest_name():
     for _ in range(20):
         name = f"{random.choice(NAME_PARTS[0])} {random.choice(NAME_PARTS[1])}"
@@ -256,7 +292,7 @@ def suggest_name():
 
 def handle(req, ip):
     kind = req.get("type")
-    if kind == "createcharacter":
+    if kind in ("createcharacter", "deletecharacter"):
         if not allowed(ip, "create_try", TRY_LIMIT, 3600):
             return {"Success": False, "errorCode": 429, "errorMessage": "Demasiados intentos. Intenta más tarde."}
     elif kind == "createaccountandcharacter":
@@ -303,6 +339,13 @@ def handle(req, ip):
         if err:
             return {"Success": False, "errorCode": 1, "errorMessage": err}
         print(f"personaje creado desde {ip}", flush=True)
+        return {"Success": True}
+    if kind == "deletecharacter":
+        err = delete_character(str(req.get("EMail", "")).strip().lower(), str(req.get("Password", "")),
+                               str(req.get("CharacterName", "")).strip())
+        if err:
+            return {"Success": False, "errorCode": 1, "errorMessage": err}
+        print(f"personaje borrado desde {ip}", flush=True)
         return {"Success": True}
     return {"errorCode": 400, "errorMessage": "Solicitud desconocida."}
 
