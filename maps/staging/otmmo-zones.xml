@@ -2,54 +2,37 @@
 <zones>
 	<zone name="Templo del Ultimo Faro" zoneid="1" />
 	<zone name="Depot y Banco" zoneid="2" />
-	<zone name="Gran Mercado" zoneid="3" />
-	<zone name="Talleres" zoneid="4" />
-	<zone name="Taberna" zoneid="5" />
-	<zone name="Coliseo" zoneid="6" />
+	<zone name="Taberna del Faro" zoneid="5" />
 	<zone name="Puerto" zoneid="7" />
-	<zone name="Parque del Faro" zoneid="8" />
-	<zone name="Plaza Central" zoneid="9" />
-	<zone name="Tienda de Maren" zoneid="10" />
-	<zone name="Coliseo - arena PvP" zoneid="11" />
-	<zone name="Coliseo - preparacion norte" zoneid="12" />
-	<zone name="Coliseo - preparacion sur" zoneid="13" />
-	<zone name="Paseo maritimo" zoneid="14" />
+	<zone name="Plaza del Faro" zoneid="9" />
 	<zone name="Ultimo Faro" zoneid="15" />
-	<zone name="Plaza del Norte" zoneid="20" />
-	<zone name="Plaza de la Fuente" zoneid="21" />
-	<zone name="Plaza del Sur" zoneid="22" />
-	<zone name="Mercado puesto 01" zoneid="101" />
-	<zone name="Mercado puesto 02" zoneid="102" />
-	<zone name="Mercado puesto 03" zoneid="103" />
-	<zone name="Mercado puesto 04" zoneid="104" />
-	<zone name="Mercado puesto 05" zoneid="105" />
-	<zone name="Mercado puesto 06" zoneid="106" />
-	<zone name="Mercado puesto 07" zoneid="107" />
-	<zone name="Mercado puesto 08" zoneid="108" />
-	<zone name="Mercado puesto 09" zoneid="109" />
-	<zone name="Mercado puesto 10" zoneid="110" />
-	<zone name="Mercado puesto 11" zoneid="111" />
-	<zone name="Mercado puesto 12" zoneid="112" />
-	<zone name="Mercado puesto 13" zoneid="113" />
-	<zone name="Mercado puesto 14" zoneid="114" />
-	<zone name="Mercado puesto 15" zoneid="115" />
-	<zone name="Mercado puesto 16" zoneid="116" />
-	<zone name="Mercado puesto 17" zoneid="117" />
-	<zone name="Mercado puesto 18" zoneid="118" />
-	<zone name="Mercado puesto 19" zoneid="119" />
-	<zone name="Mercado puesto 20" zoneid="120" />
-	<zone name="Mercado puesto 21" zoneid="121" />
-	<zone name="Mercado puesto 22" zoneid="122" />
-	<zone name="Mercado puesto 23" zoneid="123" />
-	<zone name="Mercado puesto 24" zoneid="124" />
-	<zone name="Mercado puesto 25" zoneid="125" />
-	<zone name="Mercado puesto 26" zoneid="126" />
-	<zone name="Mercado puesto 27" zoneid="127" />
-	<zone name="Mercado puesto 28" zoneid="128" />
-	<zone name="Mercado puesto 29" zoneid="129" />
-	<zone name="Mercado puesto 30" zoneid="130" />
-	<zone name="Portal Cripta (reserva)" zoneid="201" />
-	<zone name="Portal expediciones (reserva)" zoneid="202" />
+	<zone name="Linde del Bosque" zoneid="30" />
+	<zone name="Campamento Furtivo" zoneid="31" />
+	<zone name="Bosque Profundo" zoneid="32" />
+	<zone name="Cueva de los Contrabandistas" zoneid="33" />
+	<zone name="Fortaleza de los Bandidos" zoneid="34" />
+	<zone name="Ciudad de Vigilia" zoneid="40" />
+	<zone name="Aldea del Molino" zoneid="41" />
+	<zone name="Cloaca de Vigilia" zoneid="42" />
+	<zone name="Ciudad Alta" zoneid="43" />
+	<zone name="Campo de Vigilia" zoneid="44" />
+	<zone name="Paso del Norte" zoneid="50" />
+	<zone name="Fuerte Brasa" zoneid="51" />
+	<zone name="Pinar Blanco" zoneid="52" />
+	<zone name="Desfiladero de los Colmillos" zoneid="53" />
+	<zone name="Cumbres de Escarcha" zoneid="54" />
+	<zone name="Mina de Hondahierro" zoneid="55" />
+	<zone name="Dungeon de Gorruk (instancias)" zoneid="56" />
+	<zone name="Tierras Altas" zoneid="57" />
+	<zone name="Calzada Vieja" zoneid="60" />
+	<zone name="Juncobruma" zoneid="61" />
+	<zone name="Juncales del Norte" zoneid="62" />
+	<zone name="Turberas de Cenagal" zoneid="63" />
+	<zone name="Lodazal de los Ojos" zoneid="64" />
+	<zone name="Canales de los Anguileros" zoneid="65" />
+	<zone name="Bosque Ahogado" zoneid="66" />
+	<zone name="Ojos del Fango" zoneid="67" />
+	<zone name="Marismas de Cenagal" zoneid="68" />
 	<zone name="Portal sala de prueba (reserva)" zoneid="203" />
 	<zone name="Salida de reserva (reserva)" zoneid="204" />
 	<zone name="Portal de vuelta a Vigilia (reserva)" zoneid="205" />

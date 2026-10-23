@@ -37,4 +37,2158 @@
 		<monster name="Lobo Gris" x="2" y="0" z="7" spawntime="75" />
 		<monster name="Bandido Gris" x="0" y="2" z="7" spawntime="75" />
 	</monster>
+	<monster centerx="1300" centery="1388" centerz="7" radius="3">
+		<monster name="Rata" x="0" y="3" z="7" spawntime="60" />
+		<monster name="Rata" x="1" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1306" centery="1414" centerz="7" radius="3">
+		<monster name="Rata" x="3" y="-2" z="7" spawntime="60" />
+		<monster name="Rata" x="3" y="-1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1292" centery="1420" centerz="7" radius="3">
+		<monster name="Rata" x="-3" y="1" z="7" spawntime="60" />
+		<monster name="Rata" x="1" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1296" centery="1380" centerz="7" radius="3">
+		<monster name="Rata" x="2" y="0" z="7" spawntime="60" />
+		<monster name="Rata" x="0" y="-1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1288" centery="1410" centerz="7" radius="3">
+		<monster name="Serpiente" x="-1" y="-2" z="7" spawntime="60" />
+		<monster name="Serpiente" x="0" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1302" centery="1428" centerz="7" radius="3">
+		<monster name="Serpiente" x="3" y="2" z="7" spawntime="60" />
+		<monster name="Serpiente" x="0" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1284" centery="1386" centerz="7" radius="3">
+		<monster name="Serpiente" x="1" y="-1" z="7" spawntime="60" />
+		<monster name="Serpiente" x="1" y="-3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1272" centery="1384" centerz="7" radius="4">
+		<monster name="Lobo" x="2" y="4" z="7" spawntime="60" />
+		<monster name="Lobo" x="0" y="-1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1268" centery="1420" centerz="7" radius="4">
+		<monster name="Lobo" x="2" y="1" z="7" spawntime="60" />
+		<monster name="Lobo" x="-2" y="-4" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1276" centery="1432" centerz="7" radius="4">
+		<monster name="Lobo" x="2" y="1" z="7" spawntime="60" />
+		<monster name="Lobo" x="-4" y="-1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1264" centery="1396" centerz="7" radius="4">
+		<monster name="Lobo" x="3" y="-4" z="7" spawntime="60" />
+		<monster name="Lobo" x="2" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1222" centery="1433" centerz="7" radius="3">
+		<monster name="Cazador Furtivo" x="1" y="2" z="7" spawntime="60" />
+		<monster name="Cazador Furtivo" x="-3" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1218" centery="1440" centerz="7" radius="3">
+		<monster name="Cazador Furtivo" x="-1" y="3" z="7" spawntime="60" />
+		<monster name="Cazador Furtivo" x="2" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1227" centery="1441" centerz="7" radius="3">
+		<monster name="Cazador Furtivo" x="-3" y="-3" z="7" spawntime="60" />
+		<monster name="Cazador Furtivo" x="-2" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1208" centery="1426" centerz="7" radius="3">
+		<monster name="Perro Rastreador" x="-3" y="3" z="7" spawntime="60" />
+		<monster name="Perro Rastreador" x="0" y="2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1236" centery="1446" centerz="7" radius="3">
+		<monster name="Perro Rastreador" x="1" y="3" z="7" spawntime="60" />
+		<monster name="Perro Rastreador" x="-2" y="2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1240" centery="1384" centerz="7" radius="3">
+		<monster name="Bandido" x="2" y="2" z="7" spawntime="60" />
+		<monster name="Bandido" x="0" y="-1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1222" centery="1390" centerz="7" radius="3">
+		<monster name="Bandido" x="2" y="1" z="7" spawntime="60" />
+		<monster name="Bandido" x="-3" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1206" centery="1386" centerz="7" radius="3">
+		<monster name="Bandido" x="-1" y="-2" z="7" spawntime="60" />
+		<monster name="Bandido" x="3" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1212" centery="1414" centerz="7" radius="3">
+		<monster name="Bandido" x="-1" y="-3" z="7" spawntime="60" />
+		<monster name="Bandido" x="3" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1196" centery="1418" centerz="7" radius="3">
+		<monster name="Bandido" x="0" y="0" z="7" spawntime="60" />
+		<monster name="Bandido" x="0" y="-3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1258" centery="1416" centerz="7" radius="3">
+		<monster name="Bandido" x="0" y="-3" z="7" spawntime="60" />
+		<monster name="Bandido" x="-2" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1244" centery="1355" centerz="8" radius="2">
+		<monster name="Rata Cavernaria" x="-2" y="-1" z="8" spawntime="60" />
+		<monster name="Rata Cavernaria" x="2" y="1" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="1220" centery="1351" centerz="8" radius="3">
+		<monster name="Rata Cavernaria" x="-1" y="-1" z="8" spawntime="60" />
+		<monster name="Rata Cavernaria" x="0" y="-1" z="8" spawntime="60" />
+		<monster name="Rata Cavernaria" x="2" y="1" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="1236" centery="1340" centerz="8" radius="4">
+		<monster name="Contrabandista" x="-3" y="-3" z="8" spawntime="60" />
+		<monster name="Contrabandista" x="1" y="-4" z="8" spawntime="60" />
+		<monster name="Contrabandista" x="-4" y="-3" z="8" spawntime="60" />
+		<monster name="Contrabandista" x="-4" y="-1" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="1262" centery="1346" centerz="8" radius="4">
+		<monster name="Contrabandista" x="-2" y="-4" z="8" spawntime="60" />
+		<monster name="Contrabandista" x="4" y="-4" z="8" spawntime="60" />
+		<monster name="Contrabandista" x="0" y="-2" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="1250" centery="1326" centerz="8" radius="4">
+		<monster name="Contrabandista" x="-1" y="3" z="8" spawntime="60" />
+		<monster name="Contrabandista" x="4" y="-2" z="8" spawntime="60" />
+		<monster name="Contrabandista" x="4" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="1250" centery="1324" centerz="8" radius="4">
+		<monster name="Saqueador" x="1" y="3" z="8" spawntime="60" />
+		<monster name="Saqueador" x="2" y="-3" z="8" spawntime="60" />
+		<monster name="Saqueador" x="2" y="2" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="1262" centery="1349" centerz="8" radius="3">
+		<monster name="Saqueador" x="2" y="1" z="8" spawntime="60" />
+		<monster name="Saqueador" x="-3" y="-1" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="1234" centery="1343" centerz="8" radius="3">
+		<monster name="Saqueador" x="0" y="0" z="8" spawntime="60" />
+		<monster name="Saqueador" x="-1" y="1" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="1470" centery="1410" centerz="8" radius="3">
+		<monster name="Rata" x="-1" y="-1" z="8" spawntime="60" />
+		<monster name="Rata" x="3" y="1" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="1483" centery="1409" centerz="8" radius="3">
+		<monster name="Rata" x="-2" y="0" z="8" spawntime="60" />
+		<monster name="Rata" x="-3" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="1496" centery="1411" centerz="8" radius="3">
+		<monster name="Rata" x="3" y="1" z="8" spawntime="60" />
+		<monster name="Rata" x="1" y="2" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="1518" centery="1413" centerz="8" radius="3">
+		<monster name="Rata" x="1" y="-3" z="8" spawntime="60" />
+		<monster name="Rata" x="2" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="1490" centery="1398" centerz="8" radius="3">
+		<monster name="Rata" x="0" y="0" z="8" spawntime="60" />
+		<monster name="Rata" x="-1" y="3" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="1490" centery="1373" centerz="8" radius="3">
+		<monster name="Rata" x="0" y="-2" z="8" spawntime="60" />
+		<monster name="Rata" x="-3" y="1" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="1479" centery="1419" centerz="8" radius="3">
+		<monster name="Rata" x="0" y="0" z="8" spawntime="60" />
+		<monster name="Rata" x="2" y="2" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="1480" centery="1443" centerz="8" radius="3">
+		<monster name="Rata" x="2" y="-3" z="8" spawntime="60" />
+		<monster name="Rata" x="0" y="3" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="1509" centery="1420" centerz="8" radius="3">
+		<monster name="Rata" x="0" y="1" z="8" spawntime="60" />
+		<monster name="Rata" x="1" y="2" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="1514" centery="1441" centerz="8" radius="3">
+		<monster name="Rata" x="2" y="3" z="8" spawntime="60" />
+		<monster name="Rata" x="2" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="1446" centery="1244" centerz="7" radius="4">
+		<monster name="Lobo Invernal" x="-4" y="1" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-1" y="2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1414" centery="1236" centerz="7" radius="4">
+		<monster name="Lobo Invernal" x="4" y="-1" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-2" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1386" centery="1216" centerz="7" radius="4">
+		<monster name="Lobo Invernal" x="-2" y="0" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-1" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1456" centery="1182" centerz="7" radius="4">
+		<monster name="Lobo Invernal" x="2" y="4" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="4" y="-4" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1400" centery="1172" centerz="7" radius="4">
+		<monster name="Lobo Invernal" x="2" y="-2" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="1" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1432" centery="1158" centerz="7" radius="4">
+		<monster name="Lobo Invernal" x="1" y="4" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="4" y="1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1400" centery="1240" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="2" y="-1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1452" centery="1212" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="3" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1376" centery="1192" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="3" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1418" centery="1150" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="0" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1514" centery="1184" centerz="7" radius="3">
+		<monster name="Orco" x="3" y="-1" z="7" spawntime="60" />
+		<monster name="Orco" x="-2" y="2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1516" centery="1176" centerz="7" radius="3">
+		<monster name="Orco Lancero" x="3" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1522" centery="1160" centerz="7" radius="3">
+		<monster name="Orco Lancero" x="0" y="0" z="7" spawntime="60" />
+		<monster name="Orco Lancero" x="-1" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1522" centery="1152" centerz="7" radius="3">
+		<monster name="Orco Guerrero" x="-1" y="-3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1529" centery="1136" centerz="7" radius="3">
+		<monster name="Orco Guerrero" x="-2" y="-3" z="7" spawntime="60" />
+		<monster name="Orco Guerrero" x="1" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1529" centery="1128" centerz="7" radius="3">
+		<monster name="Chaman Orco" x="-1" y="-3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1535" centery="1116" centerz="7" radius="3">
+		<monster name="Orco Guerrero" x="-2" y="2" z="7" spawntime="60" />
+		<monster name="Orco Guerrero" x="-1" y="-3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1535" centery="1108" centerz="7" radius="2">
+		<monster name="Chaman Orco" x="-1" y="2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1537" centery="1112" centerz="7" radius="3">
+		<monster name="Orco Berserker" x="-3" y="3" z="7" spawntime="60" />
+		<monster name="Orco Berserker" x="3" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1519" centery="1168" centerz="7" radius="3">
+		<monster name="Orco Lancero" x="0" y="0" z="7" spawntime="60" />
+		<monster name="Orco Lancero" x="2" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1526" centery="1144" centerz="7" radius="3">
+		<monster name="Orco Lancero" x="3" y="-2" z="7" spawntime="60" />
+		<monster name="Orco Lancero" x="-1" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1532" centery="1122" centerz="7" radius="3">
+		<monster name="Orco Lancero" x="-3" y="1" z="7" spawntime="60" />
+		<monster name="Orco Lancero" x="1" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1380" centery="1125" centerz="7" radius="4">
+		<monster name="Troll de Escarcha" x="-2" y="-4" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="3" y="1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1410" centery="1118" centerz="7" radius="4">
+		<monster name="Troll de Escarcha" x="-4" y="-2" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="-1" y="-1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1440" centery="1110" centerz="7" radius="4">
+		<monster name="Troll de Escarcha" x="0" y="3" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="0" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1372" centery="1100" centerz="7" radius="4">
+		<monster name="Troll de Escarcha" x="2" y="0" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="1" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1425" centery="1092" centerz="7" radius="4">
+		<monster name="Troll de Escarcha" x="4" y="1" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="4" y="-3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1377" centery="1143" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="-2" y="3" z="7" spawntime="60" />
+		<monster name="Oso Pardo" x="-2" y="-1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1390" centery="1140" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="3" y="2" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="3" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1402" centery="1143" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="2" y="0" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="3" y="-3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1442" centery="1142" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="1" y="-3" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-3" y="1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1456" centery="1142" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="-3" y="2" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="2" y="1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1376" centery="1155" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="3" y="-1" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="2" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1391" centery="1151" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="-1" y="-2" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="2" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1405" centery="1157" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="-3" y="0" z="7" spawntime="60" />
+		<monster name="Oso Pardo" x="2" y="-3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1445" centery="1155" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="0" y="3" z="7" spawntime="60" />
+		<monster name="Oso Pardo" x="2" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1460" centery="1151" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="0" y="-2" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="3" y="1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1387" centery="1165" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="1" y="1" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="3" y="-1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1441" centery="1170" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="2" y="1" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="1" y="2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1372" centery="1182" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="2" y="2" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-3" y="2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1389" centery="1180" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="-1" y="1" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="1" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1416" centery="1185" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="1" y="2" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-1" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1432" centery="1184" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="-2" y="2" z="7" spawntime="60" />
+		<monster name="Oso Pardo" x="-1" y="2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1444" centery="1180" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="1" y="0" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="1" y="1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1387" centery="1197" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="-1" y="1" z="7" spawntime="60" />
+		<monster name="Oso Pardo" x="-1" y="-1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1399" centery="1193" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="0" y="-3" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="0" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1413" centery="1199" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="-2" y="-1" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="1" y="1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1443" centery="1199" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="-2" y="2" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-2" y="-3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1458" centery="1195" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="3" y="1" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="2" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1405" centery="1207" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="-1" y="0" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-1" y="-1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1418" centery="1208" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="-1" y="-3" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-1" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1428" centery="1210" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="0" y="-2" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="0" y="-1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1445" centery="1208" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="-1" y="-1" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-1" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1373" centery="1222" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="-2" y="-3" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="0" y="-1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1387" centery="1225" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="1" y="-2" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="3" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1403" centery="1222" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="3" y="-1" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="2" y="1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1413" centery="1224" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="3" y="-1" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="1" y="1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1432" centery="1225" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="1" y="2" z="7" spawntime="60" />
+		<monster name="Oso Pardo" x="-1" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1443" centery="1223" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="2" y="1" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="2" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1456" centery="1223" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="-2" y="1" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="1" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1433" centery="1240" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="3" y="-2" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-3" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1444" centery="1254" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="-1" y="-1" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-3" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1458" centery="1252" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="1" y="-2" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="2" y="-1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1371" centery="1071" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="3" y="1" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="2" y="-1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1387" centery="1067" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="0" y="2" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="3" y="-3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1403" centery="1071" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="0" y="1" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="3" y="-3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1413" centery="1069" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="-1" y="-3" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="0" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1359" centery="1086" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="0" y="3" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="-1" y="2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1399" centery="1082" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="-1" y="3" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="0" y="1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1413" centery="1087" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="-2" y="3" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="2" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1432" centery="1087" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="2" y="0" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="2" y="2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1357" centery="1096" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="1" y="-2" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="0" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1385" centery="1098" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="-3" y="-3" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="-2" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1415" centery="1097" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="0" y="-2" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="-1" y="2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1446" centery="1095" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="3" y="3" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="2" y="-1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1458" centery="1097" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="0" y="0" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="-2" y="2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1372" centery="1111" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="3" y="-1" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="0" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1386" centery="1111" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="-2" y="-1" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="-3" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1401" centery="1111" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="-2" y="-1" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="2" y="-1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1414" centery="1111" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="0" y="-2" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="0" y="1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1428" centery="1109" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="-1" y="-1" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="3" y="-1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1456" centery="1111" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="0" y="2" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="3" y="-3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1361" centery="1128" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="-1" y="2" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="-2" y="-3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1391" centery="1126" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="-2" y="2" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="-1" y="-1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1415" centery="1123" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="0" y="3" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="0" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1431" centery="1129" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="0" y="1" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="1" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1445" centery="1129" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="-3" y="-3" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="-2" y="1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1459" centery="1129" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="0" y="2" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="-2" y="2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1363" centery="1139" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="-3" y="2" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="-2" y="-1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1433" centery="1139" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="2" y="1" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="3" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1469" centery="1140" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="-2" y="-1" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="-2" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1474" centery="1104" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="-3" y="3" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="-3" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1490" centery="1105" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="-3" y="-3" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-2" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1514" centery="1104" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="2" y="0" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="-2" y="2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1591" centery="1103" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="1" y="0" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="-1" y="2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1471" centery="1122" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="-3" y="1" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="3" y="-1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1494" centery="1124" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="-1" y="1" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="0" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1513" centery="1119" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="-3" y="-1" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="3" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1553" centery="1125" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="-1" y="1" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="-3" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1572" centery="1122" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="2" y="-1" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="0" y="1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1595" centery="1122" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="3" y="-3" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="-1" y="2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1613" centery="1120" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="1" y="-3" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="3" y="1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1490" centery="1139" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="-1" y="-2" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="-1" y="-3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1512" centery="1141" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="2" y="-3" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="1" y="-3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1554" centery="1141" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="3" y="-3" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="-1" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1574" centery="1139" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="-2" y="-1" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="-3" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1589" centery="1143" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="2" y="-2" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="-2" y="-3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1613" centery="1141" centerz="7" radius="3">
+		<monster name="Troll de Escarcha" x="2" y="-2" z="7" spawntime="60" />
+		<monster name="Troll de Escarcha" x="3" y="-3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1632" centery="1141" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="2" y="-3" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="2" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1473" centery="1163" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="-2" y="1" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-2" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1491" centery="1165" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="0" y="1" z="7" spawntime="60" />
+		<monster name="Oso Pardo" x="3" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1531" centery="1165" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="3" y="-3" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="1" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1552" centery="1165" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="-2" y="-2" z="7" spawntime="60" />
+		<monster name="Oso Pardo" x="0" y="-3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1575" centery="1163" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="1" y="-3" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-2" y="1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1595" centery="1162" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="3" y="1" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="2" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1610" centery="1164" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="2" y="3" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-2" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1633" centery="1164" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="-2" y="-1" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-1" y="1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1492" centery="1183" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="1" y="-2" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-1" y="-1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1531" centery="1180" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="2" y="3" z="7" spawntime="60" />
+		<monster name="Oso Pardo" x="1" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1574" centery="1184" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="-3" y="2" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="3" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1592" centery="1185" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="-2" y="-1" z="7" spawntime="60" />
+		<monster name="Oso Pardo" x="-1" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1631" centery="1179" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="3" y="1" z="7" spawntime="60" />
+		<monster name="Oso Pardo" x="3" y="-3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1355" centery="1199" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="1" y="-2" z="7" spawntime="60" />
+		<monster name="Oso Pardo" x="0" y="-1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1473" centery="1201" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="2" y="-3" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="2" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1533" centery="1203" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="2" y="-2" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-3" y="-3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1552" centery="1200" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="1" y="3" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-3" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1571" centery="1204" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="-3" y="-3" z="7" spawntime="60" />
+		<monster name="Oso Pardo" x="-1" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1595" centery="1202" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="-3" y="-3" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="1" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1615" centery="1204" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="2" y="0" z="7" spawntime="60" />
+		<monster name="Oso Pardo" x="3" y="1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1633" centery="1204" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="2" y="0" z="7" spawntime="60" />
+		<monster name="Oso Pardo" x="2" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1653" centery="1201" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="2" y="1" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="2" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1549" centery="1222" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="-1" y="-3" z="7" spawntime="60" />
+		<monster name="Oso Pardo" x="2" y="0" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1573" centery="1222" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="0" y="2" z="7" spawntime="60" />
+		<monster name="Oso Pardo" x="1" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1595" centery="1222" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="-1" y="-2" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="0" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1610" centery="1224" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="0" y="0" z="7" spawntime="60" />
+		<monster name="Oso Pardo" x="2" y="-3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1630" centery="1219" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="1" y="-2" z="7" spawntime="60" />
+		<monster name="Oso Pardo" x="-2" y="1" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1531" centery="1242" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="3" y="-1" z="7" spawntime="60" />
+		<monster name="Oso Pardo" x="-1" y="2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1552" centery="1239" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="-2" y="3" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="1" y="2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1575" centery="1243" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="2" y="-1" z="7" spawntime="60" />
+		<monster name="Oso Pardo" x="3" y="-3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1591" centery="1242" centerz="7" radius="3">
+		<monster name="Oso Pardo" x="1" y="-3" z="7" spawntime="60" />
+		<monster name="Oso Pardo" x="2" y="-3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1609" centery="1244" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="2" y="0" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-3" y="3" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1629" centery="1242" centerz="7" radius="3">
+		<monster name="Lobo Invernal" x="3" y="0" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="0" y="-2" z="7" spawntime="60" />
+	</monster>
+	<monster centerx="1608" centery="1190" centerz="8" radius="2">
+		<monster name="Orco Minero" x="-1" y="-2" z="8" spawntime="75" />
+		<monster name="Orco Minero" x="2" y="-2" z="8" spawntime="75" />
+		<monster name="Orco Minero" x="-2" y="-2" z="8" spawntime="75" />
+	</monster>
+	<monster centerx="1595" centery="1170" centerz="8" radius="4">
+		<monster name="Orco Minero" x="-1" y="-2" z="8" spawntime="75" />
+		<monster name="Orco Minero" x="-2" y="-2" z="8" spawntime="75" />
+		<monster name="Orco Minero" x="-3" y="-4" z="8" spawntime="75" />
+	</monster>
+	<monster centerx="1589" centery="1170" centerz="8" radius="4">
+		<monster name="Orco Minero" x="3" y="4" z="8" spawntime="75" />
+		<monster name="Orco Minero" x="-2" y="-2" z="8" spawntime="75" />
+		<monster name="Orco Minero" x="0" y="3" z="8" spawntime="75" />
+	</monster>
+	<monster centerx="1625" centery="1172" centerz="8" radius="4">
+		<monster name="Escarabajo de Roca" x="-3" y="-4" z="8" spawntime="75" />
+		<monster name="Escarabajo de Roca" x="3" y="-1" z="8" spawntime="75" />
+		<monster name="Escarabajo de Roca" x="-1" y="1" z="8" spawntime="75" />
+	</monster>
+	<monster centerx="1619" centery="1172" centerz="8" radius="4">
+		<monster name="Escarabajo de Roca" x="1" y="2" z="8" spawntime="75" />
+		<monster name="Escarabajo de Roca" x="0" y="-3" z="8" spawntime="75" />
+		<monster name="Escarabajo de Roca" x="-1" y="-3" z="8" spawntime="75" />
+	</monster>
+	<monster centerx="1644" centery="1200" centerz="8" radius="5">
+		<monster name="Orco Minero" x="-4" y="-2" z="8" spawntime="75" />
+		<monster name="Orco Minero" x="4" y="2" z="8" spawntime="75" />
+		<monster name="Orco Minero" x="1" y="2" z="8" spawntime="75" />
+	</monster>
+	<monster centerx="1638" centery="1203" centerz="8" radius="5">
+		<monster name="Orco Minero" x="1" y="-1" z="8" spawntime="75" />
+		<monster name="Orco Minero" x="1" y="-3" z="8" spawntime="75" />
+		<monster name="Orco Minero" x="5" y="3" z="8" spawntime="75" />
+	</monster>
+	<monster centerx="1638" centery="1197" centerz="8" radius="5">
+		<monster name="Orco Minero" x="2" y="-3" z="8" spawntime="75" />
+		<monster name="Orco Minero" x="-2" y="-5" z="8" spawntime="75" />
+		<monster name="Orco Minero" x="4" y="1" z="8" spawntime="75" />
+	</monster>
+	<monster centerx="1605" centery="1214" centerz="8" radius="3">
+		<monster name="Orco Minero" x="-2" y="-1" z="8" spawntime="75" />
+		<monster name="Orco Minero" x="-1" y="-1" z="8" spawntime="75" />
+		<monster name="Orco Minero" x="2" y="0" z="8" spawntime="75" />
+	</monster>
+	<monster centerx="1600" centery="1212" centerz="8" radius="3">
+		<monster name="Orco Minero" x="1" y="2" z="8" spawntime="75" />
+		<monster name="Orco Minero" x="3" y="2" z="8" spawntime="75" />
+	</monster>
+	<monster centerx="1628" centery="1225" centerz="8" radius="4">
+		<monster name="Escarabajo de Roca" x="-1" y="-4" z="8" spawntime="75" />
+		<monster name="Escarabajo de Roca" x="1" y="0" z="8" spawntime="75" />
+		<monster name="Escarabajo de Roca" x="-2" y="-2" z="8" spawntime="75" />
+	</monster>
+	<monster centerx="1623" centery="1226" centerz="8" radius="4">
+		<monster name="Escarabajo de Roca" x="2" y="-3" z="8" spawntime="75" />
+		<monster name="Escarabajo de Roca" x="-1" y="-3" z="8" spawntime="75" />
+		<monster name="Escarabajo de Roca" x="3" y="3" z="8" spawntime="75" />
+	</monster>
+	<monster centerx="1659" centery="1178" centerz="8" radius="3">
+		<monster name="Orco Minero" x="-2" y="2" z="8" spawntime="75" />
+		<monster name="Orco Minero" x="0" y="3" z="8" spawntime="75" />
+		<monster name="Orco Minero" x="2" y="-2" z="8" spawntime="75" />
+	</monster>
+	<monster centerx="1656" centery="1176" centerz="8" radius="3">
+		<monster name="Orco Minero" x="3" y="2" z="8" spawntime="75" />
+	</monster>
+	<monster centerx="1649" centery="1200" centerz="9" radius="4">
+		<monster name="Escarabajo de Roca" x="-1" y="-1" z="9" spawntime="75" />
+		<monster name="Escarabajo de Roca" x="1" y="1" z="9" spawntime="75" />
+		<monster name="Escarabajo de Roca" x="-4" y="-2" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1644" centery="1202" centerz="9" radius="4">
+		<monster name="Escarabajo de Roca" x="-1" y="2" z="9" spawntime="75" />
+		<monster name="Escarabajo de Roca" x="0" y="2" z="9" spawntime="75" />
+		<monster name="Escarabajo de Roca" x="1" y="2" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1645" centery="1197" centerz="9" radius="4">
+		<monster name="Escarabajo de Roca" x="-2" y="-2" z="9" spawntime="75" />
+		<monster name="Escarabajo de Roca" x="-4" y="2" z="9" spawntime="75" />
+		<monster name="Escarabajo de Roca" x="0" y="3" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1597" centery="1168" centerz="9" radius="4">
+		<monster name="Orco Berserker" x="3" y="2" z="9" spawntime="75" />
+		<monster name="Orco Berserker" x="-1" y="2" z="9" spawntime="75" />
+		<monster name="Orco Berserker" x="-1" y="-2" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1593" centery="1171" centerz="9" radius="4">
+		<monster name="Orco Berserker" x="0" y="-2" z="9" spawntime="75" />
+		<monster name="Orco Berserker" x="1" y="-1" z="9" spawntime="75" />
+		<monster name="Orco Berserker" x="0" y="2" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1593" centery="1165" centerz="9" radius="4">
+		<monster name="Orco Berserker" x="-1" y="4" z="9" spawntime="75" />
+		<monster name="Orco Berserker" x="1" y="-1" z="9" spawntime="75" />
+		<monster name="Orco Berserker" x="4" y="0" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1624" centery="1150" centerz="9" radius="5">
+		<monster name="Golem de Piedra" x="-5" y="4" z="9" spawntime="75" />
+		<monster name="Golem de Piedra" x="1" y="5" z="9" spawntime="75" />
+		<monster name="Golem de Piedra" x="-3" y="0" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1621" centery="1154" centerz="9" radius="5">
+		<monster name="Golem de Piedra" x="-1" y="5" z="9" spawntime="75" />
+		<monster name="Golem de Piedra" x="-2" y="3" z="9" spawntime="75" />
+		<monster name="Golem de Piedra" x="2" y="-2" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1617" centery="1152" centerz="9" radius="5">
+		<monster name="Golem de Piedra" x="2" y="4" z="9" spawntime="75" />
+		<monster name="Golem de Piedra" x="1" y="1" z="9" spawntime="75" />
+		<monster name="Golem de Piedra" x="-3" y="2" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1617" centery="1148" centerz="9" radius="5">
+		<monster name="Golem de Piedra" x="-1" y="1" z="9" spawntime="75" />
+		<monster name="Golem de Piedra" x="5" y="-1" z="9" spawntime="75" />
+		<monster name="Golem de Piedra" x="3" y="3" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1621" centery="1146" centerz="9" radius="5">
+		<monster name="Golem de Piedra" x="2" y="5" z="9" spawntime="75" />
+		<monster name="Golem de Piedra" x="3" y="4" z="9" spawntime="75" />
+		<monster name="Golem de Piedra" x="3" y="-2" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1665" centery="1160" centerz="9" radius="3">
+		<monster name="Escarabajo de Roca" x="2" y="0" z="9" spawntime="75" />
+		<monster name="Escarabajo de Roca" x="-3" y="2" z="9" spawntime="75" />
+		<monster name="Escarabajo de Roca" x="-1" y="1" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1660" centery="1162" centerz="9" radius="3">
+		<monster name="Escarabajo de Roca" x="3" y="3" z="9" spawntime="75" />
+		<monster name="Escarabajo de Roca" x="-1" y="-2" z="9" spawntime="75" />
+		<monster name="Escarabajo de Roca" x="1" y="1" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1662" centery="1157" centerz="9" radius="3">
+		<monster name="Escarabajo de Roca" x="0" y="3" z="9" spawntime="75" />
+		<monster name="Escarabajo de Roca" x="1" y="2" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1627" centery="1186" centerz="9" radius="4">
+		<monster name="Orco Berserker" x="1" y="-3" z="9" spawntime="75" />
+		<monster name="Orco Berserker" x="-1" y="-1" z="9" spawntime="75" />
+		<monster name="Orco Berserker" x="0" y="4" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1623" centery="1189" centerz="9" radius="4">
+		<monster name="Orco Berserker" x="1" y="1" z="9" spawntime="75" />
+		<monster name="Orco Berserker" x="-2" y="2" z="9" spawntime="75" />
+		<monster name="Orco Berserker" x="-3" y="-3" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1623" centery="1183" centerz="9" radius="4">
+		<monster name="Orco Berserker" x="3" y="3" z="9" spawntime="75" />
+		<monster name="Orco Berserker" x="0" y="0" z="9" spawntime="75" />
+		<monster name="Orco Berserker" x="-4" y="0" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1603" centery="1136" centerz="9" radius="3">
+		<monster name="Golem de Piedra" x="-1" y="1" z="9" spawntime="75" />
+		<monster name="Golem de Piedra" x="-1" y="3" z="9" spawntime="75" />
+		<monster name="Golem de Piedra" x="-1" y="-3" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1598" centery="1136" centerz="9" radius="3">
+		<monster name="Golem de Piedra" x="-2" y="0" z="9" spawntime="75" />
+		<monster name="Golem de Piedra" x="-1" y="2" z="9" spawntime="75" />
+		<monster name="Golem de Piedra" x="1" y="-2" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1623" centery="1150" centerz="10" radius="4">
+		<monster name="Orco Berserker" x="-1" y="3" z="10" spawntime="75" />
+		<monster name="Orco Berserker" x="-4" y="1" z="10" spawntime="75" />
+		<monster name="Orco Berserker" x="-3" y="0" z="10" spawntime="75" />
+	</monster>
+	<monster centerx="1619" centery="1153" centerz="10" radius="4">
+		<monster name="Orco Berserker" x="-1" y="-3" z="10" spawntime="75" />
+		<monster name="Orco Berserker" x="4" y="-3" z="10" spawntime="75" />
+		<monster name="Orco Berserker" x="2" y="-4" z="10" spawntime="75" />
+	</monster>
+	<monster centerx="1618" centery="1148" centerz="10" radius="4">
+		<monster name="Orco Berserker" x="4" y="-2" z="10" spawntime="75" />
+		<monster name="Orco Berserker" x="3" y="-1" z="10" spawntime="75" />
+		<monster name="Orco Berserker" x="4" y="4" z="10" spawntime="75" />
+	</monster>
+	<monster centerx="1621" centery="1147" centerz="10" radius="4">
+		<monster name="Orco Berserker" x="0" y="-3" z="10" spawntime="75" />
+	</monster>
+	<monster centerx="1665" centery="1160" centerz="10" radius="3">
+		<monster name="Chaman Orco" x="1" y="-1" z="10" spawntime="75" />
+		<monster name="Chaman Orco" x="0" y="0" z="10" spawntime="75" />
+		<monster name="Chaman Orco" x="-2" y="3" z="10" spawntime="75" />
+	</monster>
+	<monster centerx="1661" centery="1162" centerz="10" radius="3">
+		<monster name="Chaman Orco" x="3" y="1" z="10" spawntime="75" />
+		<monster name="Chaman Orco" x="2" y="1" z="10" spawntime="75" />
+		<monster name="Chaman Orco" x="2" y="-2" z="10" spawntime="75" />
+	</monster>
+	<monster centerx="1661" centery="1158" centerz="10" radius="3">
+		<monster name="Chaman Orco" x="2" y="-2" z="10" spawntime="75" />
+		<monster name="Chaman Orco" x="1" y="0" z="10" spawntime="75" />
+		<monster name="Chaman Orco" x="-1" y="3" z="10" spawntime="75" />
+	</monster>
+	<monster centerx="1644" centery="1128" centerz="10" radius="6">
+		<monster name="Golem de Piedra" x="-6" y="-4" z="10" spawntime="75" />
+		<monster name="Golem de Piedra" x="-6" y="6" z="10" spawntime="75" />
+		<monster name="Golem de Piedra" x="-5" y="3" z="10" spawntime="75" />
+	</monster>
+	<monster centerx="1639" centery="1132" centerz="10" radius="6">
+		<monster name="Golem de Piedra" x="0" y="-4" z="10" spawntime="75" />
+		<monster name="Golem de Piedra" x="2" y="-1" z="10" spawntime="75" />
+		<monster name="Golem de Piedra" x="3" y="2" z="10" spawntime="75" />
+	</monster>
+	<monster centerx="1636" centery="1127" centerz="10" radius="6">
+		<monster name="Golem de Piedra" x="5" y="4" z="10" spawntime="75" />
+		<monster name="Golem de Piedra" x="5" y="-4" z="10" spawntime="75" />
+		<monster name="Golem de Piedra" x="-2" y="-1" z="10" spawntime="75" />
+	</monster>
+	<monster centerx="1642" centery="1124" centerz="10" radius="6">
+		<monster name="Golem de Piedra" x="0" y="-2" z="10" spawntime="75" />
+		<monster name="Golem de Piedra" x="-5" y="5" z="10" spawntime="75" />
+	</monster>
+	<monster centerx="1607" centery="1126" centerz="10" radius="3">
+		<monster name="Orco Berserker" x="-2" y="-2" z="10" spawntime="75" />
+		<monster name="Orco Berserker" x="1" y="-1" z="10" spawntime="75" />
+		<monster name="Orco Berserker" x="-3" y="-1" z="10" spawntime="75" />
+	</monster>
+	<monster centerx="1602" centery="1127" centerz="10" radius="3">
+		<monster name="Orco Berserker" x="2" y="-3" z="10" spawntime="75" />
+		<monster name="Orco Berserker" x="-1" y="3" z="10" spawntime="75" />
+		<monster name="Orco Berserker" x="0" y="1" z="10" spawntime="75" />
+	</monster>
+	<monster centerx="1606" centery="1124" centerz="10" radius="3">
+		<monster name="Orco Berserker" x="-2" y="2" z="10" spawntime="75" />
+	</monster>
+	<monster centerx="1653" centery="1182" centerz="10" radius="4">
+		<monster name="Chaman Orco" x="2" y="1" z="10" spawntime="75" />
+		<monster name="Chaman Orco" x="1" y="-2" z="10" spawntime="75" />
+		<monster name="Chaman Orco" x="-2" y="3" z="10" spawntime="75" />
+	</monster>
+	<monster centerx="1649" centery="1185" centerz="10" radius="4">
+		<monster name="Chaman Orco" x="-3" y="-1" z="10" spawntime="75" />
+		<monster name="Chaman Orco" x="1" y="3" z="10" spawntime="75" />
+		<monster name="Chaman Orco" x="3" y="-2" z="10" spawntime="75" />
+	</monster>
+	<monster centerx="1648" centery="1180" centerz="10" radius="4">
+		<monster name="Chaman Orco" x="3" y="4" z="10" spawntime="75" />
+		<monster name="Chaman Orco" x="4" y="1" z="10" spawntime="75" />
+		<monster name="Chaman Orco" x="-4" y="1" z="10" spawntime="75" />
+	</monster>
+	<monster centerx="1651" centery="1179" centerz="10" radius="4">
+		<monster name="Chaman Orco" x="3" y="4" z="10" spawntime="75" />
+	</monster>
+	<monster centerx="1683" centery="1140" centerz="10" radius="3">
+		<monster name="Golem de Piedra" x="2" y="-1" z="10" spawntime="75" />
+		<monster name="Golem de Piedra" x="-3" y="2" z="10" spawntime="75" />
+		<monster name="Golem de Piedra" x="0" y="0" z="10" spawntime="75" />
+	</monster>
+	<monster centerx="1678" centery="1141" centerz="10" radius="3">
+		<monster name="Golem de Piedra" x="-1" y="-1" z="10" spawntime="75" />
+		<monster name="Golem de Piedra" x="3" y="1" z="10" spawntime="75" />
+		<monster name="Golem de Piedra" x="3" y="-2" z="10" spawntime="75" />
+	</monster>
+	<monster centerx="1682" centery="1138" centerz="10" radius="3">
+		<monster name="Golem de Piedra" x="-1" y="0" z="10" spawntime="75" />
+	</monster>
+	<monster centerx="1221" centery="1344" centerz="9" radius="2">
+		<monster name="Saqueador" x="-1" y="-1" z="9" spawntime="75" />
+		<monster name="Saqueador" x="1" y="-1" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1235" centery="1336" centerz="9" radius="3">
+		<monster name="Contrabandista" x="0" y="0" z="9" spawntime="75" />
+		<monster name="Contrabandista" x="0" y="3" z="9" spawntime="75" />
+		<monster name="Contrabandista" x="-1" y="2" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1243" centery="1335" centerz="9" radius="3">
+		<monster name="Contrabandista" x="-1" y="2" z="9" spawntime="75" />
+		<monster name="Contrabandista" x="2" y="0" z="9" spawntime="75" />
+		<monster name="Contrabandista" x="0" y="3" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1239" centery="1332" centerz="9" radius="3">
+		<monster name="Saqueador" x="1" y="-3" z="9" spawntime="75" />
+		<monster name="Saqueador" x="2" y="1" z="9" spawntime="75" />
+		<monster name="Saqueador" x="1" y="2" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1240" centery="1340" centerz="9" radius="3">
+		<monster name="Contrabandista" x="-3" y="1" z="9" spawntime="75" />
+		<monster name="Contrabandista" x="2" y="-3" z="9" spawntime="75" />
+		<monster name="Contrabandista" x="1" y="1" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1255" centery="1315" centerz="9" radius="2">
+		<monster name="Rata Cavernaria" x="-2" y="0" z="9" spawntime="75" />
+		<monster name="Rata Cavernaria" x="-1" y="-1" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1264" centery="1328" centerz="9" radius="3">
+		<monster name="Saqueador" x="-3" y="-2" z="9" spawntime="75" />
+		<monster name="Saqueador" x="2" y="1" z="9" spawntime="75" />
+		<monster name="Saqueador" x="-3" y="3" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1265" centery="1332" centerz="9" radius="3">
+		<monster name="Saqueador" x="1" y="-3" z="9" spawntime="75" />
+		<monster name="Saqueador" x="0" y="-2" z="9" spawntime="75" />
+		<monster name="Saqueador" x="1" y="-1" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1276" centery="1345" centerz="9" radius="2">
+		<monster name="Capataz del Muelle" x="1" y="2" z="9" spawntime="300" />
+	</monster>
+	<monster centerx="1275" centery="1343" centerz="9" radius="2">
+		<monster name="Contrabandista" x="2" y="2" z="9" spawntime="75" />
+		<monster name="Contrabandista" x="-2" y="-2" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1231" centery="1356" centerz="9" radius="3">
+		<monster name="Rata Cavernaria" x="-2" y="3" z="9" spawntime="75" />
+		<monster name="Rata Cavernaria" x="1" y="-3" z="9" spawntime="75" />
+		<monster name="Rata Cavernaria" x="2" y="0" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1232" centery="1354" centerz="9" radius="2">
+		<monster name="Saqueador" x="-1" y="-1" z="9" spawntime="75" />
+		<monster name="Saqueador" x="0" y="1" z="9" spawntime="75" />
+	</monster>
+	<monster centerx="1302" centery="1971" centerz="7" radius="3">
+		<monster name="Caiman de Ria" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Caiman de Ria" x="-2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1349" centery="1970" centerz="7" radius="3">
+		<monster name="Caiman de Ria" x="-1" y="2" z="7" spawntime="75" />
+		<monster name="Caiman de Ria" x="2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1466" centery="1973" centerz="7" radius="3">
+		<monster name="Caiman de Ria" x="-2" y="0" z="7" spawntime="75" />
+		<monster name="Caiman de Ria" x="-1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1255" centery="1983" centerz="7" radius="3">
+		<monster name="Caiman de Ria" x="2" y="2" z="7" spawntime="75" />
+		<monster name="Caiman de Ria" x="3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1250" centery="1994" centerz="7" radius="3">
+		<monster name="Caiman de Ria" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Caiman de Ria" x="0" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1542" centery="1997" centerz="7" radius="3">
+		<monster name="Caiman de Ria" x="0" y="3" z="7" spawntime="75" />
+		<monster name="Caiman de Ria" x="1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1556" centery="2008" centerz="7" radius="3">
+		<monster name="Caiman de Ria" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Caiman de Ria" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1241" centery="2025" centerz="7" radius="3">
+		<monster name="Caiman de Ria" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Caiman de Ria" x="-1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1240" centery="2037" centerz="7" radius="3">
+		<monster name="Caiman de Ria" x="0" y="2" z="7" spawntime="75" />
+		<monster name="Caiman de Ria" x="-1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1240" centery="2048" centerz="7" radius="3">
+		<monster name="Caiman de Ria" x="-1" y="1" z="7" spawntime="75" />
+		<monster name="Caiman de Ria" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1564" centery="2048" centerz="7" radius="3">
+		<monster name="Caiman de Ria" x="-3" y="1" z="7" spawntime="75" />
+		<monster name="Caiman de Ria" x="-3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1280" centery="1982" centerz="7" radius="3">
+		<monster name="Garza Zancuda" x="-3" y="1" z="7" spawntime="75" />
+		<monster name="Garza Zancuda" x="3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1308" centery="1982" centerz="7" radius="3">
+		<monster name="Sanguijuela Gigante" x="0" y="2" z="7" spawntime="75" />
+		<monster name="Sanguijuela Gigante" x="1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1325" centery="1978" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="-3" y="-1" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="-1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1361" centery="1982" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="-1" y="-2" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1457" centery="1978" centerz="7" radius="3">
+		<monster name="Garza Zancuda" x="-3" y="0" z="7" spawntime="75" />
+		<monster name="Garza Zancuda" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1502" centery="1981" centerz="7" radius="3">
+		<monster name="Garza Zancuda" x="2" y="2" z="7" spawntime="75" />
+		<monster name="Garza Zancuda" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1261" centery="1999" centerz="7" radius="3">
+		<monster name="Sanguijuela Gigante" x="-3" y="0" z="7" spawntime="75" />
+		<monster name="Sanguijuela Gigante" x="2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1279" centery="1995" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="2" y="-3" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1292" centery="1996" centerz="7" radius="3">
+		<monster name="Garza Zancuda" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Garza Zancuda" x="-2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1324" centery="1999" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="-1" y="-3" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1341" centery="1996" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="0" y="2" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="-3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1359" centery="1999" centerz="7" radius="3">
+		<monster name="Sanguijuela Gigante" x="-3" y="3" z="7" spawntime="75" />
+		<monster name="Sanguijuela Gigante" x="-1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1473" centery="1994" centerz="7" radius="3">
+		<monster name="Garza Zancuda" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Garza Zancuda" x="-3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1487" centery="1999" centerz="7" radius="3">
+		<monster name="Garza Zancuda" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Garza Zancuda" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1499" centery="1999" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1518" centery="1995" centerz="7" radius="3">
+		<monster name="Sanguijuela Gigante" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Sanguijuela Gigante" x="3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1260" centery="2010" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="-3" y="0" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="-2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1277" centery="2009" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="-1" y="1" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="-3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1329" centery="2012" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1361" centery="2011" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="-1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1457" centery="2009" centerz="7" radius="3">
+		<monster name="Garza Zancuda" x="2" y="-1" z="7" spawntime="75" />
+		<monster name="Garza Zancuda" x="-3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1472" centery="2012" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="-2" y="3" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="0" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1503" centery="2014" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="-2" y="1" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1520" centery="2015" centerz="7" radius="3">
+		<monster name="Garza Zancuda" x="-3" y="-1" z="7" spawntime="75" />
+		<monster name="Garza Zancuda" x="-1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1531" centery="2013" centerz="7" radius="3">
+		<monster name="Sanguijuela Gigante" x="-2" y="-2" z="7" spawntime="75" />
+		<monster name="Sanguijuela Gigante" x="-3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1262" centery="2031" centerz="7" radius="3">
+		<monster name="Garza Zancuda" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Garza Zancuda" x="1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1278" centery="2026" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1291" centery="2028" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="-1" y="1" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1310" centery="2030" centerz="7" radius="3">
+		<monster name="Garza Zancuda" x="-1" y="3" z="7" spawntime="75" />
+		<monster name="Garza Zancuda" x="1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1325" centery="2031" centerz="7" radius="3">
+		<monster name="Sanguijuela Gigante" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Sanguijuela Gigante" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1345" centery="2026" centerz="7" radius="3">
+		<monster name="Garza Zancuda" x="-1" y="1" z="7" spawntime="75" />
+		<monster name="Garza Zancuda" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1358" centery="2025" centerz="7" radius="3">
+		<monster name="Garza Zancuda" x="3" y="1" z="7" spawntime="75" />
+		<monster name="Garza Zancuda" x="0" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1375" centery="2028" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="-3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1389" centery="2028" centerz="7" radius="3">
+		<monster name="Garza Zancuda" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Garza Zancuda" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1404" centery="2030" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1419" centery="2029" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="2" y="-3" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1441" centery="2031" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="1" y="2" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1504" centery="2031" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="2" y="-3" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="-1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1536" centery="2027" centerz="7" radius="3">
+		<monster name="Sanguijuela Gigante" x="-3" y="3" z="7" spawntime="75" />
+		<monster name="Sanguijuela Gigante" x="2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1550" centery="2030" centerz="7" radius="3">
+		<monster name="Sanguijuela Gigante" x="0" y="3" z="7" spawntime="75" />
+		<monster name="Sanguijuela Gigante" x="-2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1359" centery="2041" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="-3" y="-3" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="-3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1376" centery="2046" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="-3" y="-3" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1408" centery="2043" centerz="7" radius="3">
+		<monster name="Garza Zancuda" x="-2" y="0" z="7" spawntime="75" />
+		<monster name="Garza Zancuda" x="0" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1419" centery="2044" centerz="7" radius="3">
+		<monster name="Sanguijuela Gigante" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Sanguijuela Gigante" x="-3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1436" centery="2042" centerz="7" radius="3">
+		<monster name="Sanguijuela Gigante" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Sanguijuela Gigante" x="-3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1451" centery="2041" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="-3" y="-1" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="0" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1470" centery="2042" centerz="7" radius="3">
+		<monster name="Sanguijuela Gigante" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Sanguijuela Gigante" x="-2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1485" centery="2044" centerz="7" radius="3">
+		<monster name="Sanguijuela Gigante" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Sanguijuela Gigante" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1503" centery="2042" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="1" y="2" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1520" centery="2043" centerz="7" radius="3">
+		<monster name="Sapo de Cieno" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Sapo de Cieno" x="1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1549" centery="2041" centerz="7" radius="3">
+		<monster name="Garza Zancuda" x="-3" y="-2" z="7" spawntime="75" />
+		<monster name="Garza Zancuda" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1263" centery="2047" centerz="7" radius="3">
+		<monster name="Troll del Fango" x="-2" y="0" z="7" spawntime="75" />
+		<monster name="Troll del Fango" x="-3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1281" centery="2051" centerz="7" radius="3">
+		<monster name="Troll del Fango" x="0" y="-3" z="7" spawntime="75" />
+		<monster name="Troll del Fango" x="0" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1300" centery="2051" centerz="7" radius="3">
+		<monster name="Ortiga Escupidora" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Ortiga Escupidora" x="1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1329" centery="2050" centerz="7" radius="3">
+		<monster name="Ortiga Escupidora" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Ortiga Escupidora" x="-1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1245" centery="2069" centerz="7" radius="3">
+		<monster name="Boca de Cieno" x="-1" y="1" z="7" spawntime="75" />
+		<monster name="Boca de Cieno" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1264" centery="2065" centerz="7" radius="3">
+		<monster name="Troll del Fango" x="2" y="0" z="7" spawntime="75" />
+		<monster name="Troll del Fango" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1280" centery="2069" centerz="7" radius="3">
+		<monster name="Boca de Cieno" x="-1" y="-3" z="7" spawntime="75" />
+		<monster name="Boca de Cieno" x="0" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1300" centery="2069" centerz="7" radius="3">
+		<monster name="Troll del Fango" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Troll del Fango" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1312" centery="2069" centerz="7" radius="3">
+		<monster name="Boca de Cieno" x="-3" y="-1" z="7" spawntime="75" />
+		<monster name="Boca de Cieno" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1334" centery="2063" centerz="7" radius="3">
+		<monster name="Troll del Fango" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Troll del Fango" x="-1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1250" centery="2082" centerz="7" radius="3">
+		<monster name="Ortiga Escupidora" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Ortiga Escupidora" x="0" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1266" centery="2084" centerz="7" radius="3">
+		<monster name="Troll del Fango" x="-2" y="3" z="7" spawntime="75" />
+		<monster name="Troll del Fango" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1280" centery="2084" centerz="7" radius="3">
+		<monster name="Troll del Fango" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Troll del Fango" x="-1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1300" centery="2082" centerz="7" radius="3">
+		<monster name="Boca de Cieno" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Boca de Cieno" x="0" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1317" centery="2086" centerz="7" radius="3">
+		<monster name="Boca de Cieno" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Boca de Cieno" x="2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1333" centery="2083" centerz="7" radius="3">
+		<monster name="Ortiga Escupidora" x="1" y="1" z="7" spawntime="75" />
+		<monster name="Ortiga Escupidora" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1346" centery="2084" centerz="7" radius="3">
+		<monster name="Boca de Cieno" x="1" y="3" z="7" spawntime="75" />
+		<monster name="Boca de Cieno" x="-1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1249" centery="2098" centerz="7" radius="3">
+		<monster name="Ortiga Escupidora" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Ortiga Escupidora" x="1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1264" centery="2097" centerz="7" radius="3">
+		<monster name="Ortiga Escupidora" x="1" y="3" z="7" spawntime="75" />
+		<monster name="Ortiga Escupidora" x="1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1278" centery="2098" centerz="7" radius="3">
+		<monster name="Boca de Cieno" x="-3" y="1" z="7" spawntime="75" />
+		<monster name="Boca de Cieno" x="-1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1299" centery="2102" centerz="7" radius="3">
+		<monster name="Troll del Fango" x="3" y="-2" z="7" spawntime="75" />
+		<monster name="Troll del Fango" x="-2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1318" centery="2103" centerz="7" radius="3">
+		<monster name="Ortiga Escupidora" x="3" y="-1" z="7" spawntime="75" />
+		<monster name="Ortiga Escupidora" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1333" centery="2102" centerz="7" radius="3">
+		<monster name="Troll del Fango" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Troll del Fango" x="3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1347" centery="2098" centerz="7" radius="3">
+		<monster name="Boca de Cieno" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Boca de Cieno" x="3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1265" centery="2118" centerz="7" radius="3">
+		<monster name="Troll del Fango" x="-1" y="-3" z="7" spawntime="75" />
+		<monster name="Troll del Fango" x="3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1284" centery="2118" centerz="7" radius="3">
+		<monster name="Troll del Fango" x="1" y="2" z="7" spawntime="75" />
+		<monster name="Troll del Fango" x="0" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1300" centery="2114" centerz="7" radius="3">
+		<monster name="Troll del Fango" x="-2" y="1" z="7" spawntime="75" />
+		<monster name="Troll del Fango" x="1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1334" centery="2117" centerz="7" radius="3">
+		<monster name="Troll del Fango" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Troll del Fango" x="0" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1346" centery="2115" centerz="7" radius="3">
+		<monster name="Ortiga Escupidora" x="-1" y="-3" z="7" spawntime="75" />
+		<monster name="Ortiga Escupidora" x="0" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1264" centery="2137" centerz="7" radius="3">
+		<monster name="Troll del Fango" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Troll del Fango" x="1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1282" centery="2133" centerz="7" radius="3">
+		<monster name="Troll del Fango" x="0" y="1" z="7" spawntime="75" />
+		<monster name="Troll del Fango" x="2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1298" centery="2135" centerz="7" radius="3">
+		<monster name="Troll del Fango" x="2" y="2" z="7" spawntime="75" />
+		<monster name="Troll del Fango" x="-1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1334" centery="2131" centerz="7" radius="3">
+		<monster name="Troll del Fango" x="-3" y="3" z="7" spawntime="75" />
+		<monster name="Troll del Fango" x="3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1389" centery="2046" centerz="7" radius="3">
+		<monster name="Limo de Turba" x="-3" y="-2" z="7" spawntime="75" />
+		<monster name="Limo de Turba" x="0" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1375" centery="2057" centerz="7" radius="3">
+		<monster name="Escolopendra del Fango" x="-2" y="1" z="7" spawntime="75" />
+		<monster name="Escolopendra del Fango" x="1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1387" centery="2060" centerz="7" radius="3">
+		<monster name="Escolopendra del Fango" x="-3" y="2" z="7" spawntime="75" />
+		<monster name="Escolopendra del Fango" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1408" centery="2062" centerz="7" radius="3">
+		<monster name="Limo de Turba" x="-3" y="0" z="7" spawntime="75" />
+		<monster name="Limo de Turba" x="-3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1440" centery="2062" centerz="7" radius="3">
+		<monster name="Escolopendra del Fango" x="-2" y="0" z="7" spawntime="75" />
+		<monster name="Escolopendra del Fango" x="-3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1358" centery="2073" centerz="7" radius="3">
+		<monster name="Limo de Turba" x="-2" y="3" z="7" spawntime="75" />
+		<monster name="Limo de Turba" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1373" centery="2079" centerz="7" radius="3">
+		<monster name="Escolopendra del Fango" x="0" y="3" z="7" spawntime="75" />
+		<monster name="Escolopendra del Fango" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1391" centery="2078" centerz="7" radius="3">
+		<monster name="Escolopendra del Fango" x="-3" y="-3" z="7" spawntime="75" />
+		<monster name="Escolopendra del Fango" x="-1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1420" centery="2075" centerz="7" radius="3">
+		<monster name="Limo de Turba" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Limo de Turba" x="1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1355" centery="2094" centerz="7" radius="3">
+		<monster name="Limo de Turba" x="-3" y="-2" z="7" spawntime="75" />
+		<monster name="Limo de Turba" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1390" centery="2090" centerz="7" radius="3">
+		<monster name="Escolopendra del Fango" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Escolopendra del Fango" x="-1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1423" centery="2090" centerz="7" radius="3">
+		<monster name="Escolopendra del Fango" x="2" y="0" z="7" spawntime="75" />
+		<monster name="Escolopendra del Fango" x="0" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1440" centery="2090" centerz="7" radius="3">
+		<monster name="Limo de Turba" x="1" y="3" z="7" spawntime="75" />
+		<monster name="Limo de Turba" x="1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1371" centery="2109" centerz="7" radius="3">
+		<monster name="Limo de Turba" x="3" y="-3" z="7" spawntime="75" />
+		<monster name="Limo de Turba" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1390" centery="2109" centerz="7" radius="3">
+		<monster name="Escolopendra del Fango" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Escolopendra del Fango" x="-1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1406" centery="2109" centerz="7" radius="3">
+		<monster name="Escolopendra del Fango" x="1" y="1" z="7" spawntime="75" />
+		<monster name="Escolopendra del Fango" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1422" centery="2108" centerz="7" radius="3">
+		<monster name="Escolopendra del Fango" x="2" y="-1" z="7" spawntime="75" />
+		<monster name="Escolopendra del Fango" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1441" centery="2108" centerz="7" radius="3">
+		<monster name="Limo de Turba" x="2" y="-1" z="7" spawntime="75" />
+		<monster name="Limo de Turba" x="-1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1451" centery="2110" centerz="7" radius="3">
+		<monster name="Escolopendra del Fango" x="-1" y="0" z="7" spawntime="75" />
+		<monster name="Escolopendra del Fango" x="3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1357" centery="2121" centerz="7" radius="3">
+		<monster name="Limo de Turba" x="-2" y="0" z="7" spawntime="75" />
+		<monster name="Limo de Turba" x="2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1404" centery="2121" centerz="7" radius="3">
+		<monster name="Escolopendra del Fango" x="3" y="-3" z="7" spawntime="75" />
+		<monster name="Escolopendra del Fango" x="1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1419" centery="2121" centerz="7" radius="3">
+		<monster name="Escolopendra del Fango" x="1" y="-3" z="7" spawntime="75" />
+		<monster name="Escolopendra del Fango" x="-2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1472" centery="2053" centerz="7" radius="3">
+		<monster name="Anguilero" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Anguilero" x="3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1487" centery="2057" centerz="7" radius="3">
+		<monster name="Arponero Anguilero" x="-1" y="-3" z="7" spawntime="75" />
+		<monster name="Arponero Anguilero" x="-2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1499" centery="2052" centerz="7" radius="3">
+		<monster name="Arponero Anguilero" x="-2" y="0" z="7" spawntime="75" />
+		<monster name="Arponero Anguilero" x="1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1518" centery="2055" centerz="7" radius="3">
+		<monster name="Curandera de los Canales" x="-3" y="0" z="7" spawntime="75" />
+		<monster name="Curandera de los Canales" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1472" centery="2067" centerz="7" radius="3">
+		<monster name="Anguilero" x="-3" y="1" z="7" spawntime="75" />
+		<monster name="Anguilero" x="3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1497" centery="2066" centerz="7" radius="3">
+		<monster name="Anguilero" x="3" y="-1" z="7" spawntime="75" />
+		<monster name="Anguilero" x="-2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1533" centery="2071" centerz="7" radius="3">
+		<monster name="Arponero Anguilero" x="2" y="-2" z="7" spawntime="75" />
+		<monster name="Arponero Anguilero" x="3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1467" centery="2087" centerz="7" radius="3">
+		<monster name="Arponero Anguilero" x="0" y="3" z="7" spawntime="75" />
+		<monster name="Arponero Anguilero" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1487" centery="2081" centerz="7" radius="3">
+		<monster name="Curandera de los Canales" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Curandera de los Canales" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1547" centery="2085" centerz="7" radius="3">
+		<monster name="Arponero Anguilero" x="-3" y="-1" z="7" spawntime="75" />
+		<monster name="Arponero Anguilero" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1558" centery="2081" centerz="7" radius="3">
+		<monster name="Anguilero" x="-3" y="3" z="7" spawntime="75" />
+		<monster name="Anguilero" x="2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1470" centery="2099" centerz="7" radius="3">
+		<monster name="Curandera de los Canales" x="3" y="2" z="7" spawntime="75" />
+		<monster name="Curandera de los Canales" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1484" centery="2101" centerz="7" radius="3">
+		<monster name="Arponero Anguilero" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Arponero Anguilero" x="-2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1531" centery="2102" centerz="7" radius="3">
+		<monster name="Curandera de los Canales" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Curandera de los Canales" x="2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1544" centery="2096" centerz="7" radius="3">
+		<monster name="Curandera de los Canales" x="2" y="2" z="7" spawntime="75" />
+		<monster name="Curandera de los Canales" x="-1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1468" centery="2117" centerz="7" radius="3">
+		<monster name="Anguilero" x="-3" y="-2" z="7" spawntime="75" />
+		<monster name="Anguilero" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1483" centery="2111" centerz="7" radius="3">
+		<monster name="Anguilero" x="-1" y="-3" z="7" spawntime="75" />
+		<monster name="Anguilero" x="1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1498" centery="2116" centerz="7" radius="3">
+		<monster name="Anguilero" x="3" y="-2" z="7" spawntime="75" />
+		<monster name="Anguilero" x="-2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1516" centery="2116" centerz="7" radius="3">
+		<monster name="Anguilero" x="0" y="2" z="7" spawntime="75" />
+		<monster name="Anguilero" x="0" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1528" centery="2111" centerz="7" radius="3">
+		<monster name="Anguilero" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Anguilero" x="2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1485" centery="2126" centerz="7" radius="3">
+		<monster name="Anguilero" x="-1" y="-2" z="7" spawntime="75" />
+		<monster name="Anguilero" x="3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1359" centery="2130" centerz="7" radius="3">
+		<monster name="Eco de Ceniza" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza" x="-2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1387" centery="2132" centerz="7" radius="3">
+		<monster name="Hermana Salmodiante" x="2" y="2" z="7" spawntime="75" />
+		<monster name="Hermana Salmodiante" x="1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1399" centery="2135" centerz="7" radius="3">
+		<monster name="Fuego Fatuo" x="-1" y="0" z="7" spawntime="75" />
+		<monster name="Fuego Fatuo" x="0" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1409" centery="2135" centerz="7" radius="3">
+		<monster name="Ahogado" x="-1" y="-2" z="7" spawntime="75" />
+		<monster name="Ahogado" x="-2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1428" centery="2133" centerz="7" radius="3">
+		<monster name="Hermana Salmodiante" x="-2" y="2" z="7" spawntime="75" />
+		<monster name="Hermana Salmodiante" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1465" centery="2133" centerz="7" radius="3">
+		<monster name="Penitente Silente" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Penitente Silente" x="1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1269" centery="2148" centerz="7" radius="3">
+		<monster name="Hermana Salmodiante" x="-3" y="-1" z="7" spawntime="75" />
+		<monster name="Hermana Salmodiante" x="0" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1316" centery="2146" centerz="7" radius="3">
+		<monster name="Fuego Fatuo" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Fuego Fatuo" x="-1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1329" centery="2146" centerz="7" radius="3">
+		<monster name="Hermana Salmodiante" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Hermana Salmodiante" x="0" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1367" centery="2147" centerz="7" radius="3">
+		<monster name="Ahogado" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Ahogado" x="-3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1383" centery="2146" centerz="7" radius="3">
+		<monster name="Ahogado" x="2" y="0" z="7" spawntime="75" />
+		<monster name="Ahogado" x="2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1399" centery="2145" centerz="7" radius="3">
+		<monster name="Eco de Ceniza" x="3" y="1" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza" x="1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1411" centery="2148" centerz="7" radius="3">
+		<monster name="Eco de Ceniza" x="-1" y="-2" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza" x="-1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1425" centery="2146" centerz="7" radius="3">
+		<monster name="Ahogado" x="2" y="-3" z="7" spawntime="75" />
+		<monster name="Ahogado" x="0" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1439" centery="2143" centerz="7" radius="3">
+		<monster name="Hermana Salmodiante" x="-2" y="0" z="7" spawntime="75" />
+		<monster name="Hermana Salmodiante" x="0" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1456" centery="2147" centerz="7" radius="3">
+		<monster name="Penitente Silente" x="-3" y="3" z="7" spawntime="75" />
+		<monster name="Penitente Silente" x="-3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1466" centery="2146" centerz="7" radius="3">
+		<monster name="Eco de Ceniza" x="-3" y="-3" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1524" centery="2146" centerz="7" radius="3">
+		<monster name="Fuego Fatuo" x="3" y="-2" z="7" spawntime="75" />
+		<monster name="Fuego Fatuo" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1287" centery="2160" centerz="7" radius="3">
+		<monster name="Fuego Fatuo" x="-1" y="-2" z="7" spawntime="75" />
+		<monster name="Fuego Fatuo" x="1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1313" centery="2162" centerz="7" radius="3">
+		<monster name="Ahogado" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Ahogado" x="3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1327" centery="2161" centerz="7" radius="3">
+		<monster name="Ahogado" x="0" y="1" z="7" spawntime="75" />
+		<monster name="Ahogado" x="3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1341" centery="2160" centerz="7" radius="3">
+		<monster name="Fuego Fatuo" x="-3" y="1" z="7" spawntime="75" />
+		<monster name="Fuego Fatuo" x="3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1357" centery="2162" centerz="7" radius="3">
+		<monster name="Ahogado" x="1" y="-3" z="7" spawntime="75" />
+		<monster name="Ahogado" x="1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1386" centery="2158" centerz="7" radius="3">
+		<monster name="Penitente Silente" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Penitente Silente" x="1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1429" centery="2158" centerz="7" radius="3">
+		<monster name="Ahogado" x="1" y="2" z="7" spawntime="75" />
+		<monster name="Ahogado" x="-1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1438" centery="2163" centerz="7" radius="3">
+		<monster name="Ahogado" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Ahogado" x="1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1455" centery="2158" centerz="7" radius="3">
+		<monster name="Fuego Fatuo" x="3" y="1" z="7" spawntime="75" />
+		<monster name="Fuego Fatuo" x="1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1467" centery="2159" centerz="7" radius="3">
+		<monster name="Penitente Silente" x="-1" y="3" z="7" spawntime="75" />
+		<monster name="Penitente Silente" x="2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1483" centery="2163" centerz="7" radius="3">
+		<monster name="Penitente Silente" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Penitente Silente" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1493" centery="2159" centerz="7" radius="3">
+		<monster name="Ahogado" x="-3" y="1" z="7" spawntime="75" />
+		<monster name="Ahogado" x="0" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1509" centery="2162" centerz="7" radius="3">
+		<monster name="Hermana Salmodiante" x="-2" y="-3" z="7" spawntime="75" />
+		<monster name="Hermana Salmodiante" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1283" centery="2172" centerz="7" radius="3">
+		<monster name="Eco de Ceniza" x="1" y="-3" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza" x="0" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1300" centery="2177" centerz="7" radius="3">
+		<monster name="Penitente Silente" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Penitente Silente" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1314" centery="2172" centerz="7" radius="3">
+		<monster name="Eco de Ceniza" x="-2" y="1" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza" x="-2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1341" centery="2173" centerz="7" radius="3">
+		<monster name="Eco de Ceniza" x="3" y="-1" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza" x="-1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1359" centery="2175" centerz="7" radius="3">
+		<monster name="Ahogado" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Ahogado" x="1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1414" centery="2171" centerz="7" radius="3">
+		<monster name="Eco de Ceniza" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza" x="1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1441" centery="2176" centerz="7" radius="3">
+		<monster name="Hermana Salmodiante" x="2" y="0" z="7" spawntime="75" />
+		<monster name="Hermana Salmodiante" x="1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1455" centery="2172" centerz="7" radius="3">
+		<monster name="Fuego Fatuo" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Fuego Fatuo" x="0" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1467" centery="2172" centerz="7" radius="3">
+		<monster name="Eco de Ceniza" x="0" y="-3" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza" x="3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1498" centery="2171" centerz="7" radius="3">
+		<monster name="Fuego Fatuo" x="1" y="1" z="7" spawntime="75" />
+		<monster name="Fuego Fatuo" x="-1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1513" centery="2173" centerz="7" radius="3">
+		<monster name="Ahogado" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Ahogado" x="0" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1327" centery="2186" centerz="7" radius="3">
+		<monster name="Penitente Silente" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Penitente Silente" x="0" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1344" centery="2191" centerz="7" radius="3">
+		<monster name="Penitente Silente" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Penitente Silente" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1372" centery="2191" centerz="7" radius="3">
+		<monster name="Eco de Ceniza" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza" x="2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1382" centery="2191" centerz="7" radius="3">
+		<monster name="Ahogado" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Ahogado" x="3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1400" centery="2188" centerz="7" radius="3">
+		<monster name="Penitente Silente" x="2" y="-3" z="7" spawntime="75" />
+		<monster name="Penitente Silente" x="-1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1413" centery="2190" centerz="7" radius="3">
+		<monster name="Fuego Fatuo" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Fuego Fatuo" x="0" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1428" centery="2191" centerz="7" radius="3">
+		<monster name="Hermana Salmodiante" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Hermana Salmodiante" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1451" centery="2185" centerz="7" radius="3">
+		<monster name="Penitente Silente" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Penitente Silente" x="0" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1479" centery="2189" centerz="7" radius="3">
+		<monster name="Fuego Fatuo" x="0" y="2" z="7" spawntime="75" />
+		<monster name="Fuego Fatuo" x="-1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1496" centery="2185" centerz="7" radius="3">
+		<monster name="Ahogado" x="-1" y="2" z="7" spawntime="75" />
+		<monster name="Ahogado" x="1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1252" centery="2131" centerz="7" radius="3">
+		<monster name="Ahogado" x="3" y="-1" z="7" spawntime="75" />
+		<monster name="Ahogado" x="-2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1509" centery="2100" centerz="7" radius="3">
+		<monster name="Anguilero" x="-1" y="-2" z="7" spawntime="75" />
+		<monster name="Anguilero" x="-3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1515" centery="2095" centerz="7" radius="3">
+		<monster name="Arponero Anguilero" x="2" y="-3" z="7" spawntime="75" />
+		<monster name="Arponero Anguilero" x="0" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1513" centery="2102" centerz="7" radius="2">
+		<monster name="Curandera de los Canales" x="2" y="-1" z="7" spawntime="75" />
+		<monster name="Curandera de los Canales" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1478" centery="2110" centerz="7" radius="3">
+		<monster name="Curandera de los Canales" x="1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1539" centery="2063" centerz="7" radius="3">
+		<monster name="Curandera de los Canales" x="-2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1380" centery="2162" centerz="7" radius="3">
+		<monster name="Penitente Silente" x="3" y="1" z="7" spawntime="75" />
+		<monster name="Penitente Silente" x="1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1383" centery="2164" centerz="7" radius="2">
+		<monster name="Hermana Salmodiante" x="-2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1428" centery="2158" centerz="7" radius="3">
+		<monster name="Penitente Silente" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Penitente Silente" x="0" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1431" centery="2160" centerz="7" radius="2">
+		<monster name="Hermana Salmodiante" x="0" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1360" centery="2180" centerz="7" radius="3">
+		<monster name="Penitente Silente" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Penitente Silente" x="-2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1363" centery="2182" centerz="7" radius="2">
+		<monster name="Hermana Salmodiante" x="1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1450" centery="2176" centerz="7" radius="3">
+		<monster name="Penitente Silente" x="3" y="-3" z="7" spawntime="75" />
+		<monster name="Penitente Silente" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1453" centery="2178" centerz="7" radius="2">
+		<monster name="Hermana Salmodiante" x="0" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1394" centery="2191" centerz="7" radius="3">
+		<monster name="Penitente Silente" x="-2" y="3" z="7" spawntime="75" />
+		<monster name="Penitente Silente" x="2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1397" centery="2191" centerz="7" radius="2">
+		<monster name="Hermana Salmodiante" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1269" centery="2103" centerz="8" radius="3">
+		<monster name="Durmiente de la Turba" x="3" y="3" z="8" spawntime="90" />
+		<monster name="Durmiente de la Turba" x="-2" y="1" z="8" spawntime="90" />
+		<monster name="Durmiente de la Turba" x="-1" y="-2" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1275" centery="2104" centerz="8" radius="3">
+		<monster name="Durmiente de la Turba" x="3" y="0" z="8" spawntime="90" />
+		<monster name="Durmiente de la Turba" x="2" y="-3" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1315" centery="2119" centerz="8" radius="3">
+		<monster name="Durmiente de la Turba" x="0" y="-1" z="8" spawntime="90" />
+		<monster name="Durmiente de la Turba" x="1" y="3" z="8" spawntime="90" />
+		<monster name="Durmiente de la Turba" x="3" y="3" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1321" centery="2120" centerz="8" radius="3">
+		<monster name="Durmiente de la Turba" x="-2" y="-2" z="8" spawntime="90" />
+		<monster name="Durmiente de la Turba" x="-2" y="0" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1387" centery="2076" centerz="8" radius="4">
+		<monster name="Escolopendra del Fango" x="1" y="1" z="8" spawntime="90" />
+		<monster name="Escolopendra del Fango" x="-1" y="3" z="8" spawntime="90" />
+		<monster name="Escolopendra del Fango" x="2" y="4" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1381" centery="2077" centerz="8" radius="4">
+		<monster name="Escolopendra del Fango" x="0" y="-4" z="8" spawntime="90" />
+		<monster name="Escolopendra del Fango" x="1" y="3" z="8" spawntime="90" />
+		<monster name="Escolopendra del Fango" x="-2" y="0" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1386" centery="2074" centerz="8" radius="4">
+		<monster name="Escolopendra del Fango" x="2" y="-1" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1427" centery="2072" centerz="8" radius="4">
+		<monster name="Limo de Turba" x="-2" y="0" z="8" spawntime="90" />
+		<monster name="Limo de Turba" x="-2" y="1" z="8" spawntime="90" />
+		<monster name="Limo de Turba" x="0" y="-3" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1421" centery="2073" centerz="8" radius="4">
+		<monster name="Limo de Turba" x="-3" y="4" z="8" spawntime="90" />
+		<monster name="Limo de Turba" x="-4" y="3" z="8" spawntime="90" />
+		<monster name="Limo de Turba" x="2" y="-4" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1426" centery="2070" centerz="8" radius="4">
+		<monster name="Limo de Turba" x="-2" y="-3" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1373" centery="2100" centerz="8" radius="4">
+		<monster name="Sanguijuela Gigante" x="2" y="-1" z="8" spawntime="90" />
+		<monster name="Sanguijuela Gigante" x="0" y="-1" z="8" spawntime="90" />
+		<monster name="Sanguijuela Gigante" x="1" y="-4" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1368" centery="2102" centerz="8" radius="4">
+		<monster name="Sanguijuela Gigante" x="2" y="-4" z="8" spawntime="90" />
+		<monster name="Sanguijuela Gigante" x="-3" y="2" z="8" spawntime="90" />
+		<monster name="Sanguijuela Gigante" x="-3" y="-1" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1370" centery="2097" centerz="8" radius="4">
+		<monster name="Sanguijuela Gigante" x="-2" y="-3" z="8" spawntime="90" />
+		<monster name="Sanguijuela Gigante" x="4" y="3" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1435" centery="2102" centerz="8" radius="4">
+		<monster name="Escolopendra del Fango" x="1" y="-3" z="8" spawntime="90" />
+		<monster name="Escolopendra del Fango" x="-1" y="2" z="8" spawntime="90" />
+		<monster name="Escolopendra del Fango" x="3" y="1" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1429" centery="2103" centerz="8" radius="4">
+		<monster name="Escolopendra del Fango" x="3" y="-4" z="8" spawntime="90" />
+		<monster name="Escolopendra del Fango" x="-1" y="-1" z="8" spawntime="90" />
+		<monster name="Escolopendra del Fango" x="-4" y="3" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1434" centery="2100" centerz="8" radius="4">
+		<monster name="Escolopendra del Fango" x="2" y="4" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1403" centery="2114" centerz="8" radius="4">
+		<monster name="Limo de Turba" x="0" y="-4" z="8" spawntime="90" />
+		<monster name="Limo de Turba" x="-4" y="0" z="8" spawntime="90" />
+		<monster name="Limo de Turba" x="2" y="-2" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1398" centery="2116" centerz="8" radius="4">
+		<monster name="Limo de Turba" x="-2" y="-4" z="8" spawntime="90" />
+		<monster name="Limo de Turba" x="0" y="-1" z="8" spawntime="90" />
+		<monster name="Limo de Turba" x="3" y="-3" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1400" centery="2111" centerz="8" radius="4">
+		<monster name="Limo de Turba" x="4" y="1" z="8" spawntime="90" />
+		<monster name="Limo de Turba" x="-2" y="4" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1362" centery="2062" centerz="8" radius="2">
+		<monster name="Sanguijuela Gigante" x="0" y="-1" z="8" spawntime="90" />
+		<monster name="Sanguijuela Gigante" x="1" y="1" z="8" spawntime="90" />
+		<monster name="Sanguijuela Gigante" x="2" y="1" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1435" centery="2106" centerz="9" radius="4">
+		<monster name="Escarabajo del Fango" x="1" y="-3" z="9" spawntime="90" />
+		<monster name="Escarabajo del Fango" x="-1" y="-2" z="9" spawntime="90" />
+		<monster name="Escarabajo del Fango" x="0" y="3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1431" centery="2109" centerz="9" radius="4">
+		<monster name="Escarabajo del Fango" x="2" y="-3" z="9" spawntime="90" />
+		<monster name="Escarabajo del Fango" x="-2" y="-4" z="9" spawntime="90" />
+		<monster name="Escarabajo del Fango" x="-2" y="0" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1430" centery="2104" centerz="9" radius="4">
+		<monster name="Escarabajo del Fango" x="-1" y="4" z="9" spawntime="90" />
+		<monster name="Escarabajo del Fango" x="-2" y="2" z="9" spawntime="90" />
+		<monster name="Escarabajo del Fango" x="-3" y="-2" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1434" centery="2104" centerz="9" radius="4">
+		<monster name="Escarabajo del Fango" x="2" y="4" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1373" centery="2098" centerz="9" radius="4">
+		<monster name="Limo de Turba" x="3" y="-4" z="9" spawntime="90" />
+		<monster name="Limo de Turba" x="3" y="-1" z="9" spawntime="90" />
+		<monster name="Limo de Turba" x="-2" y="2" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1369" centery="2101" centerz="9" radius="4">
+		<monster name="Limo de Turba" x="-4" y="-3" z="9" spawntime="90" />
+		<monster name="Limo de Turba" x="0" y="-3" z="9" spawntime="90" />
+		<monster name="Limo de Turba" x="-3" y="-1" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1368" centery="2096" centerz="9" radius="4">
+		<monster name="Limo de Turba" x="-3" y="-1" z="9" spawntime="90" />
+		<monster name="Limo de Turba" x="2" y="-4" z="9" spawntime="90" />
+		<monster name="Limo de Turba" x="-2" y="2" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1372" centery="2096" centerz="9" radius="4">
+		<monster name="Limo de Turba" x="3" y="-1" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1404" centery="2080" centerz="9" radius="5">
+		<monster name="Escolopendra del Fango" x="-5" y="3" z="9" spawntime="90" />
+		<monster name="Escolopendra del Fango" x="1" y="1" z="9" spawntime="90" />
+		<monster name="Escolopendra del Fango" x="4" y="4" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1401" centery="2083" centerz="9" radius="5">
+		<monster name="Escolopendra del Fango" x="-4" y="-5" z="9" spawntime="90" />
+		<monster name="Escolopendra del Fango" x="-3" y="-3" z="9" spawntime="90" />
+		<monster name="Escolopendra del Fango" x="3" y="3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1397" centery="2082" centerz="9" radius="5">
+		<monster name="Escolopendra del Fango" x="2" y="-2" z="9" spawntime="90" />
+		<monster name="Escolopendra del Fango" x="-4" y="2" z="9" spawntime="90" />
+		<monster name="Escolopendra del Fango" x="4" y="-1" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1398" centery="2077" centerz="9" radius="5">
+		<monster name="Escolopendra del Fango" x="-1" y="4" z="9" spawntime="90" />
+		<monster name="Escolopendra del Fango" x="5" y="5" z="9" spawntime="90" />
+		<monster name="Escolopendra del Fango" x="3" y="-3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1402" centery="2077" centerz="9" radius="5">
+		<monster name="Escolopendra del Fango" x="4" y="5" z="9" spawntime="90" />
+		<monster name="Escolopendra del Fango" x="-2" y="2" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1449" centery="2076" centerz="9" radius="3">
+		<monster name="Escarabajo del Fango" x="1" y="1" z="9" spawntime="90" />
+		<monster name="Escarabajo del Fango" x="1" y="-1" z="9" spawntime="90" />
+		<monster name="Escarabajo del Fango" x="0" y="-3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1444" centery="2078" centerz="9" radius="3">
+		<monster name="Escarabajo del Fango" x="3" y="2" z="9" spawntime="90" />
+		<monster name="Escarabajo del Fango" x="-3" y="-2" z="9" spawntime="90" />
+		<monster name="Escarabajo del Fango" x="-1" y="-1" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1446" centery="2073" centerz="9" radius="3">
+		<monster name="Escarabajo del Fango" x="1" y="-1" z="9" spawntime="90" />
+		<monster name="Escarabajo del Fango" x="-1" y="-3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1383" centery="2122" centerz="9" radius="4">
+		<monster name="Limo de Turba" x="0" y="-4" z="9" spawntime="90" />
+		<monster name="Limo de Turba" x="0" y="3" z="9" spawntime="90" />
+		<monster name="Limo de Turba" x="-3" y="-2" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1379" centery="2124" centerz="9" radius="4">
+		<monster name="Limo de Turba" x="-2" y="-4" z="9" spawntime="90" />
+		<monster name="Limo de Turba" x="-4" y="0" z="9" spawntime="90" />
+		<monster name="Limo de Turba" x="4" y="-4" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1377" centery="2122" centerz="9" radius="4">
+		<monster name="Limo de Turba" x="0" y="-3" z="9" spawntime="90" />
+		<monster name="Limo de Turba" x="-1" y="4" z="9" spawntime="90" />
+		<monster name="Limo de Turba" x="2" y="2" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1380" centery="2119" centerz="9" radius="4">
+		<monster name="Limo de Turba" x="1" y="2" z="9" spawntime="90" />
+		<monster name="Limo de Turba" x="3" y="-2" z="9" spawntime="90" />
+		<monster name="Limo de Turba" x="0" y="0" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1421" centery="2126" centerz="9" radius="4">
+		<monster name="Escolopendra del Fango" x="-3" y="4" z="9" spawntime="90" />
+		<monster name="Escolopendra del Fango" x="-1" y="2" z="9" spawntime="90" />
+		<monster name="Escolopendra del Fango" x="2" y="-3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1417" centery="2129" centerz="9" radius="4">
+		<monster name="Escolopendra del Fango" x="-3" y="0" z="9" spawntime="90" />
+		<monster name="Escolopendra del Fango" x="0" y="-3" z="9" spawntime="90" />
+		<monster name="Escolopendra del Fango" x="1" y="3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1416" centery="2124" centerz="9" radius="4">
+		<monster name="Escolopendra del Fango" x="-1" y="4" z="9" spawntime="90" />
+		<monster name="Escolopendra del Fango" x="4" y="-1" z="9" spawntime="90" />
+		<monster name="Escolopendra del Fango" x="-3" y="2" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1420" centery="2124" centerz="9" radius="4">
+		<monster name="Escolopendra del Fango" x="2" y="4" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1356" centery="2078" centerz="9" radius="2">
+		<monster name="Escarabajo del Fango" x="1" y="2" z="9" spawntime="90" />
+		<monster name="Escarabajo del Fango" x="1" y="-2" z="9" spawntime="90" />
+		<monster name="Escarabajo del Fango" x="1" y="0" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1352" centery="2078" centerz="9" radius="2">
+		<monster name="Escarabajo del Fango" x="1" y="-2" z="9" spawntime="90" />
+		<monster name="Escarabajo del Fango" x="0" y="1" z="9" spawntime="90" />
+		<monster name="Escarabajo del Fango" x="2" y="2" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1383" centery="2122" centerz="10" radius="3">
+		<monster name="Durmiente de la Turba" x="2" y="0" z="10" spawntime="90" />
+		<monster name="Durmiente de la Turba" x="-2" y="-3" z="10" spawntime="90" />
+		<monster name="Durmiente de la Turba" x="-2" y="1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1379" centery="2124" centerz="10" radius="3">
+		<monster name="Durmiente de la Turba" x="1" y="-3" z="10" spawntime="90" />
+		<monster name="Durmiente de la Turba" x="3" y="-2" z="10" spawntime="90" />
+		<monster name="Durmiente de la Turba" x="0" y="0" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1377" centery="2121" centerz="10" radius="3">
+		<monster name="Durmiente de la Turba" x="3" y="-1" z="10" spawntime="90" />
+		<monster name="Durmiente de la Turba" x="2" y="-3" z="10" spawntime="90" />
+		<monster name="Durmiente de la Turba" x="0" y="1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1381" centery="2119" centerz="10" radius="3">
+		<monster name="Durmiente de la Turba" x="3" y="3" z="10" spawntime="90" />
+		<monster name="Durmiente de la Turba" x="2" y="1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1421" centery="2126" centerz="10" radius="3">
+		<monster name="Eco de Ceniza" x="-1" y="1" z="10" spawntime="90" />
+		<monster name="Eco de Ceniza" x="-2" y="0" z="10" spawntime="90" />
+		<monster name="Eco de Ceniza" x="-1" y="3" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1417" centery="2128" centerz="10" radius="3">
+		<monster name="Eco de Ceniza" x="1" y="-2" z="10" spawntime="90" />
+		<monster name="Eco de Ceniza" x="-3" y="-2" z="10" spawntime="90" />
+		<monster name="Eco de Ceniza" x="2" y="-1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1417" centery="2124" centerz="10" radius="3">
+		<monster name="Eco de Ceniza" x="-3" y="2" z="10" spawntime="90" />
+		<monster name="Eco de Ceniza" x="0" y="-1" z="10" spawntime="90" />
+		<monster name="Eco de Ceniza" x="-2" y="1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1403" centery="2102" centerz="10" radius="4">
+		<monster name="Eco de Ceniza" x="4" y="-3" z="10" spawntime="90" />
+		<monster name="Eco de Ceniza" x="1" y="1" z="10" spawntime="90" />
+		<monster name="Eco de Ceniza" x="2" y="-4" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1401" centery="2105" centerz="10" radius="4">
+		<monster name="Eco de Ceniza" x="2" y="2" z="10" spawntime="90" />
+		<monster name="Eco de Ceniza" x="1" y="0" z="10" spawntime="90" />
+		<monster name="Eco de Ceniza" x="-4" y="-4" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1397" centery="2103" centerz="10" radius="4">
+		<monster name="Eco de Ceniza" x="4" y="2" z="10" spawntime="90" />
+		<monster name="Eco de Ceniza" x="-3" y="2" z="10" spawntime="90" />
+		<monster name="Eco de Ceniza" x="-1" y="0" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1398" centery="2100" centerz="10" radius="4">
+		<monster name="Eco de Ceniza" x="4" y="3" z="10" spawntime="90" />
+		<monster name="Eco de Ceniza" x="3" y="1" z="10" spawntime="90" />
+		<monster name="Eco de Ceniza" x="4" y="-4" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1402" centery="2100" centerz="10" radius="4">
+		<monster name="Eco de Ceniza" x="-3" y="2" z="10" spawntime="90" />
+		<monster name="Eco de Ceniza" x="-4" y="-3" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1375" centery="2086" centerz="10" radius="3">
+		<monster name="Durmiente de la Turba" x="0" y="1" z="10" spawntime="90" />
+		<monster name="Durmiente de la Turba" x="0" y="-3" z="10" spawntime="90" />
+		<monster name="Durmiente de la Turba" x="-2" y="1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1371" centery="2088" centerz="10" radius="3">
+		<monster name="Durmiente de la Turba" x="2" y="-2" z="10" spawntime="90" />
+		<monster name="Durmiente de la Turba" x="2" y="-1" z="10" spawntime="90" />
+		<monster name="Durmiente de la Turba" x="2" y="0" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1371" centery="2084" centerz="10" radius="3">
+		<monster name="Durmiente de la Turba" x="-1" y="2" z="10" spawntime="90" />
+		<monster name="Durmiente de la Turba" x="-3" y="-1" z="10" spawntime="90" />
+		<monster name="Durmiente de la Turba" x="3" y="2" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1433" centery="2090" centerz="10" radius="3">
+		<monster name="Eco de Ceniza" x="1" y="2" z="10" spawntime="90" />
+		<monster name="Eco de Ceniza" x="-3" y="1" z="10" spawntime="90" />
+		<monster name="Eco de Ceniza" x="-3" y="-1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1428" centery="2091" centerz="10" radius="3">
+		<monster name="Eco de Ceniza" x="2" y="-2" z="10" spawntime="90" />
+		<monster name="Eco de Ceniza" x="-2" y="1" z="10" spawntime="90" />
+		<monster name="Eco de Ceniza" x="3" y="-3" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1429" centery="2088" centerz="10" radius="3">
+		<monster name="Eco de Ceniza" x="0" y="1" z="10" spawntime="90" />
+		<monster name="Eco de Ceniza" x="3" y="0" z="10" spawntime="90" />
+		<monster name="Eco de Ceniza" x="-2" y="1" z="10" spawntime="90" />
+	</monster>
 </monsters>
