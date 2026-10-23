@@ -132,7 +132,9 @@ function controllerNpcTrader:setupWindowDragBehavior()
         return true
     end
     dragHandle.onDragLeave = function(widget, droppedWidget, mousePos)
-        self.ui:onDragLeave(droppedWidget, mousePos)
+        -- VALDREN: signalcall y no self.ui:onDragLeave(): OtmmoVentanas.recordar (connect) lo convierte en una lista
+        -- de manejadores, y así también corre el que guarda la posición.
+        signalcall(self.ui.onDragLeave, self.ui, droppedWidget, mousePos)
         return true
     end
 end
@@ -174,6 +176,15 @@ function controllerNpcTrader:initNpcWindow(creature, buttons)
         self:loadHtml('templates/game_npctrader.html')
     end
     self:setupWindowDragBehavior()
+    -- VALDREN: recuerda dónde la dejó el jugador (corelib/ui/ventanas.lua; se guarda al soltar la cabecera)
+    if OtmmoVentanas and self.ui then
+        OtmmoVentanas.recordar(self.ui, 'npc')
+        -- el motor HTML centra la ventana (placement="center") después de crearla: se recoloca un instante después
+        local ui = self.ui
+        scheduleEvent(function()
+            if ui and not ui:isDestroyed() and ui:isVisible() then OtmmoVentanas.aplicar(ui) end
+        end, 50)
+    end
     local creatureOutfit = self:findWidget("#creatureOutfit")
     if creatureOutfit then
         creatureOutfit:setCreatureSize(64) -- dentro de la casilla de 64 del retrato, centrado (fase 4)

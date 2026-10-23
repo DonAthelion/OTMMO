@@ -103,15 +103,18 @@ function controllerNpcTrader:setTradeMode(mode)
     local buyTab = self:findWidget("#tabBuy")
     local sellTab = self:findWidget("#tabSell")
 
+    -- VALDREN: la pestaña activa se marca con $checked (borde de acento del botón base), no desactivada (se leía como
+    -- «no disponible»). Pulsar la activa solo vuelve a cargar la lista.
     if buyTab then
-        buyTab:setEnabled(mode ~= controllerNpcTrader.BUY)
+        buyTab:setChecked(mode == controllerNpcTrader.BUY)
     end
     if sellTab then
-        sellTab:setEnabled(mode ~= controllerNpcTrader.SELL)
+        sellTab:setChecked(mode == controllerNpcTrader.SELL)
     end
     local toggleButton = self:findWidget("#toggleButton")
     if toggleButton then
         toggleButton:setText(mode == controllerNpcTrader.BUY and "Comprar" or "Vender")
+        toggleButton:setHeight(22) -- VALDREN: el motor HTML le suma el relleno del estilo Button (salía de 42 px)
     end
 
     self.shouldFocusFirst = true
@@ -183,7 +186,7 @@ function controllerNpcTrader:onTradeListRendered()
             local item = self:getRowItem(child)
             if item then
                 local canTrade = self:canTradeItem(item)
-                local color = canTrade and '#c0c0c0' or '#707070'
+                local color = canTrade and OtmmoTheme.color.text or OtmmoTheme.color.textDisabled -- VALDREN: tokens
                 local infoBlock = child:getChildByIndex(2)
                 if infoBlock then
                     local nameLabel = infoBlock:getChildById("nameLabel")

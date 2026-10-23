@@ -305,6 +305,7 @@ function onSpellGroupCooldown(groupId, duration)
 end
 
 function setSpellGroupCooldownsVisible(visible)
+    visible = false -- OT-MMO (23-oct): fila de recargas de Tibia retirada; la barra de habilidades ya las muestra
     if visible then
         cooldownWindow:setHeight(30)
         cooldownWindow:show()

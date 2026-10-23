@@ -46,7 +46,8 @@ local function hex2(v)
 end
 
 local function segundos(ms)
-    return string.format('%.1f', math.max(0, ms) / 1000)
+    -- decimal con coma, como el resto del juego («2,4»)
+    return (string.format('%.1f', math.max(0, ms) / 1000):gsub('%.', ','))
 end
 
 local function mapa()

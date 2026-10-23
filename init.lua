@@ -25,6 +25,12 @@ Services = {
 
 --- Enables or disables the entire server configuration block.
 -- Set to `false` to disable all configuration below.
+-- VALDREN (apertura, 23-oct): herramientas de desarrollo del cliente con UNA bandera. false = build publica:
+-- no se cargan client_terminal (Ctrl+T, consola Lua), client_debug_info (Ctrl+Alt+D) ni dev_otui (Ctrl+Alt+U),
+-- asi que sus atajos y botones no existen. true = pruebas. Espejo del servidor: server/scripts/modo_pruebas.lua.
+MODO_PRUEBAS = false
+HERRAMIENTAS_PRUEBAS = { 'client_terminal', 'client_debug_info', 'dev_otui' }
+
 local ENABLE_SERVERS = true
 
 ---
@@ -140,6 +146,11 @@ local function loadModules()
     -- client modules 100-499
     g_modules.autoLoadModules(499)
     g_modules.ensureModuleLoaded('client')
+    if MODO_PRUEBAS then
+        for _, nombre in ipairs(HERRAMIENTAS_PRUEBAS) do
+            g_modules.ensureModuleLoaded(nombre)
+        end
+    end
 
     -- game modules 500-999
     g_modules.autoLoadModules(999)

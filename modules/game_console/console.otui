@@ -94,15 +94,21 @@ ExcludeNameWindow < NewMainWindow
       size: 43 20
       margin-right: 10
 
+// VALDREN (apertura, 23-oct): chat en el Design System (guía A.6/A.6b, fase4-ventanas). En reposo sigue invisible
+// (CHAT_IDLE_OPACITY = 0 en game_interface); esto es su aspecto activo: marco del HUD (hud_marco, como minimapa y barra),
+// pestañas GameTab (text-2, activa en text con subrayado de acento), mensajes en Geist 12, scroll fino de la piel,
+// entrada GameInput de 22 px con el modo de habla como ícono de línea y botones de cabecera de la familia propia.
 ConsoleLabel < UITextEdit
   font: verdana-11px-antialised
-  height: 14
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-sm
+  height: 16
   color: yellow
   margin-left: 2
   text-wrap: true
   text-auto-resize: true
-  selection-color: #f4f4f4ff
-  selection-background-color: #808080ff
+  selection-color: $otmmo-text
+  selection-background-color: $otmmo-selection
   change-cursor-image: false
   cursor-visible: false
   editable: false
@@ -112,30 +118,34 @@ ConsoleLabel < UITextEdit
 
 ConsolePhantomLabel < UILabel
   font: verdana-11px-antialised
-  height: 14
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-sm
+  height: 16
   color: yellow
   text-wrap: true
   text-auto-resize: true
-  selection-color: #111416
-  selection-background-color: #999999
+  selection-color: $otmmo-text
+  selection-background-color: $otmmo-selection
 
 ConsoleTabBar < MoveableTabBar
-  height: 28
+  height: 24
   phantom: true
 
+// El fondo y el borde van en el panel de la pestaña y el buffer queda 1 px adentro: el ScrollablePanel recorta en su
+// propio rect y la línea de arriba tapaba el borde.
 ConsoleTabBarPanel < MoveableTabBarPanel
   id: consoleTab
+  background-color: $otmmo-bg
+  border-width: 1
+  border-color: $otmmo-border
 
   ScrollablePanel
     id: consoleBuffer
     anchors.fill: parent
-    image-source: /images/ui/3pixel_frame_borderimage
-    image-border: 4
-    padding: 1
-    padding-right: 12
-    padding-left: 4
-    padding-top: 4
-    padding-bottom: 4
+    margin: 1
+    padding: 4
+    padding-right: 14
+    padding-left: 6
     vertical-scrollbar: consoleScrollBar
     layout:
       type: verticalBox
@@ -147,56 +157,103 @@ ConsoleTabBarPanel < MoveableTabBarPanel
     anchors.top: parent.top
     anchors.bottom: parent.bottom
     anchors.right: parent.right
-    step: 14
+    step: 16
     pixels-scroll: true
-    margin-top: 4
-    margin-right: 4
-    margin-bottom: 4
+    margin-top: 2
+    margin-right: 2
+    margin-bottom: 2
 
+// Pestaña del chat = GameTab (20-tabbars.otui) como UIButton, que es lo que pide UIMoveableTabBar. Ancho fijo 64
+// (Local, Server, NPCs); los nombres largos se ajustan a su texto (uimovabletabbar.lua). Los avisos de mensaje nuevo
+// los pinta console.lua con OtmmoTheme (warn).
 ConsoleTabBarButton < UIButton
-  size: 96 18
-  image-source: /images/ui/console_button
-  image-clip: 0 18 96 18
-  color: #7f7f7fff
-  text-offset: 0 -1
-  font: verdana-11px-rounded
+  size: 64 24
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text-2
+  text-align: center
+  border-width-bottom: 2
+  border-color: alpha
   anchors.top: parent.top
   anchors.left: parent.left
-  padding: 5
+  padding: 0 8
   tab-spacing: 0
-  padding-left: 20
-  padding-right: 20
-  &tabWidth: 95
+  change-cursor-image: true
+  cursor: pointer
+  &tabWidth: 64
+
+  $hover !checked:
+    color: $otmmo-text
 
   $checked:
-    image-clip: 0 0 96 18
-    color: #dfdfdfff
+    color: $otmmo-text
+    border-color: $otmmo-accent
 
-  $on !checked:
-    image-clip: 0 18 96 18
-    color: #7f7f7fff
+// Botón de cabecera del chat: GameIconButton a 20 px (íconos de línea de 18, data/images/game/hud/iconos).
+ConsoleHeaderButton < UIButton
+  size: 20 20
+  image-source: /images/ui/boton_icono
+  image-clip: 0 0 28 28
+  image-border: 4
+  icon-color: $otmmo-text-2
+  icon-align: center
+  change-cursor-image: true
+  cursor: pointer
+
+  $hover !disabled:
+    image-clip: 0 28 28 28
+    icon-color: $otmmo-text
+
+  $pressed !disabled:
+    image-clip: 0 56 28 28
+    icon-offset-y: 1
+
+  $disabled:
+    image-clip: 0 112 28 28
+    icon-color: $otmmo-text-disabled
+    change-cursor-image: false
+
+// Flechas de navegación entre pestañas: solo aparecen cuando no caben (ancho 0 si no).
+ConsoleNavButton < UIButton
+  size: 0 24
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-md
+  color: $otmmo-text-2
+  text-align: center
+  enabled: false
+  &dynamicNavigation: 64
+
+  $!disabled:
+    width: 16
+
+  $disabled:
+    width: 0
+
+  $hover !disabled:
+    color: $otmmo-text
 
 Panel
   id: consolePanel
   anchors.fill: parent
 
   UIWidget
-    image-source: /images/ui/2pixel_up_frame_borderimage
-    image-border: 3
+    id: consoleFrame
+    image-source: /images/ui/hud_marco
+    image-border: 5
     anchors.fill: parent
-    margin-top: 16
     focusable: false
+    phantom: true
+
   Panel
     id: consoleContentPanel
     anchors.top: parent.top
     anchors.left: parent.left
-    anchors.right: parent.horizontalCenter
+    anchors.right: parent.right
     anchors.bottom: consoleTextEdit.top
-    margin-left: 3
-    margin-right: 2
-    margin-bottom: 4
-    margin-top: 20
-    padding: 1
+    margin-left: 8
+    margin-right: 8
+    margin-bottom: 6
+    margin-top: 32
     focusable: false
 
   Panel
@@ -206,22 +263,21 @@ Panel
     anchors.right: parent.right
     anchors.bottom: consoleTextEdit.top
     margin-left: 2
-    margin-right: 6
-    margin-bottom: 4
-    margin-top: 20
-    padding: 1
+    margin-right: 8
+    margin-bottom: 6
+    margin-top: 32
     focusable: false
+    background-color: $otmmo-bg
+    border-width: 1
+    border-color: $otmmo-border
     ScrollablePanel
       id: panel
       anchors.fill: parent
+      margin: 1
       vertical-scrollbar: consoleScrollBarReadOnlyPanel
-      image-source: /images/ui/3pixel_frame_borderimage
-      image-border: 4
-      padding: 1
-      padding-right: 12
-      padding-left: 4
-      padding-top: 4
-      padding-bottom: 4
+      padding: 4
+      padding-right: 14
+      padding-left: 6
       inverted-scroll: true
       layout:
         type: verticalBox
@@ -231,256 +287,184 @@ Panel
       anchors.top: parent.top
       anchors.bottom: parent.bottom
       anchors.right: parent.right
-      step: 14
+      step: 16
       pixels-scroll: true
-      margin-top: 4
-      margin-bottom: 4
-      margin-right: 4
+      margin-top: 2
+      margin-bottom: 2
+      margin-right: 2
+
+  ConsoleNavButton
+    id: prevChannelButton
+    !text: '<'
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 8
+    margin-top: 6
 
   ConsoleTabBar
     id: consoleTabBar
-    anchors.left: parent.left
-    anchors.bottom: consoleContentPanel.top
+    anchors.left: prevChannelButton.right
+    anchors.top: parent.top
     anchors.right: closeChannelButton.left
+    margin-top: 6
     margin-right: 20
-    margin-left: 18
-    margin-bottom: -7
     tab-spacing: 2
     movable: true
 
-  TabButton
-    id: prevChannelButton
-    image-source: /images/ui/console_flash_left
-    image-clip: 36 0 18 18
-    anchors.left: parent.left
-    anchors.top: consoleTabBar.top
-    size: 18 18
-    enabled: false
-    &dynamicNavigation: 96
-
-    $disabled:
-      image-clip: 36 0 18 18
-
-    $!disabled:
-      image-clip: 0 0 18 18
-
-    $pressed !disabled:
-      image-clip: 18 0 18 18
-
-  TabButton
+  ConsoleNavButton
     id: nextChannelButton
-    image-source: /images/ui/console_flash_right
-    image-clip: 36 0 18 18
+    !text: '>'
     anchors.left: consoleTabBar.right
     anchors.top: consoleTabBar.top
-    margin-right: 1
-    size: 0 18
-    enabled: false
-    &dynamicNavigation: 96
 
-    $disabled:
-      image-clip: 36 0 18 18
-      width: 0
-
-    $!disabled:
-      image-clip: 0 0 18 18
-      width: 18
-
-    $pressed !disabled:
-      image-clip: 18 0 18 18
-
-  TabButton
+  // Vista extendida de OTClient (chat arrastrable / oculto): sin uso en el HUD de VALDREN. Se conservan los widgets
+  // (console.lua los consulta y returnChat los vuelve visibles), pero sin tamaño ni imagen.
+  UIButton
     id: extendedViewDraggable
-    !tooltip: tr('Enable/ Disable draggable chat')
-    image-source: /images/ui/console_buttons
-    image-clip: 0 64 16 16
-    anchors.right: extendedViewHide.left
-    anchors.bottom: consoleContentPanel.top
-    margin-bottom: 5
-    margin-right: 1
-    size: 16 16
+    anchors.right: closeChannelButton.left
+    anchors.top: parent.top
+    width: 0
+    height: 0
+    opacity: 0
+    phantom: true
     visible: false
     checked: true
-
     @onClick: |
       self:setChecked(not self:isChecked())
       extendedViewDraggable(self:isChecked())
 
-    $checked:
-      image-clip: 16 64 16 16
-    $!checked:
-      image-clip: 0 64 16 16
-    $pressed:
-      image-clip: 16 64 16 16
-
-  TabButton
+  UIButton
     id: extendedViewHide
-    !tooltip: tr('Hide Chat')
-    image-source: /images/ui/console_buttons
-    image-clip: 0 80 16 16
     anchors.right: closeChannelButton.left
-    anchors.bottom: consoleContentPanel.top
-    margin-bottom: 5
-    margin-right: 1
+    anchors.top: parent.top
+    width: 0
+    height: 0
+    opacity: 0
+    phantom: true
     visible: false
-    size: 16 16
     @onClick: |
       self:setChecked(not self:isChecked())
       extendedViewHide(self:isChecked())
 
-    $checked:
-      image-clip: 16 80 16 16
-    $!checked:
-      image-clip: 0 80 16 16
-    $pressed:
-      image-clip: 16 80 16 16
-
-  TabButton
+  ConsoleHeaderButton
     id: closeChannelButton
     !tooltip: tr('Close this channel') .. ' (Ctrl+E)'
-    image-source: /images/ui/console_buttons
-    image-clip: 0 48 16 16
+    icon: /images/game/hud/iconos/chat-cerrar
     anchors.right: channelsButton.left
-    anchors.bottom: consoleContentPanel.top
-    margin-bottom: 5
-    margin-right: 1
-    size: 16 16
+    anchors.top: parent.top
+    margin-top: 8
+    margin-right: 4
     @onClick: removeCurrentTab()
 
-    $hover !disabled:
-      image-clip: 0 48 16 16
-
-    $pressed:
-      image-clip: 16 48 16 16
-
-  TabButton
+  ConsoleHeaderButton
     id: channelsButton
     !tooltip: tr('Open new channel') .. ' (Ctrl+O)'
-    image-source: /images/ui/console_buttons
-    image-clip: 0 0 16 16
+    icon: /images/game/hud/iconos/zoom-mas
     anchors.right: ignoreButton.left
-    anchors.bottom: consoleContentPanel.top
-    margin-bottom: 5
-    margin-right: 1
-    size: 16 16
+    anchors.top: parent.top
+    margin-top: 8
+    margin-right: 4
     @onClick: g_game.requestChannels()
 
-    $hover !disabled:
-      image-clip: 0 0 16 16
-
-    $pressed:
-      image-clip: 16 0 16 16
-
-  TabButton
+  ConsoleHeaderButton
     id: ignoreButton
     !tooltip: tr('Ignore players')
-    image-source: /images/ui/console_buttons
-    image-clip: 0 32 16 16
+    icon: /images/game/hud/iconos/chat-ignorar
     anchors.right: exivaOption.left
-    anchors.bottom: consoleContentPanel.top
-    margin-bottom: 5
-    margin-right: 1
-    size: 16 16
+    anchors.top: parent.top
+    margin-top: 8
+    margin-right: 4
     @onClick: onClickIgnoreButton()
 
-    $hover !disabled:
-      image-clip: 0 32 16 16
-
-    $pressed:
-      image-clip: 16 32 16 16
-
-  TabButton
+  // Exiva (Tibia, mundos Optional PvP): sin uso en VALDREN. Se conserva el widget (console.lua lo consulta), sin ancho.
+  UIButton
     id: exivaOption
-    image-clip: 16 64 16 16
-    image-source: /images/ui/console_buttons
     anchors.right: readOnlyButton.left
-    anchors.bottom: consoleContentPanel.top
-    margin-bottom: 5
-    margin-right: 5
-    size: 16 16
+    anchors.top: parent.top
+    width: 0
+    height: 0
+    opacity: 0
+    phantom: true
+    visible: false
     @onClick: |
       if self:isOn() then
         modules.game_console.onRequestExivaOptions()
       end
-    !tooltip: tr('Exiva Options are only available on Optional Pvp game worlds')
-    $on:
-      image-clip: 0 95 16 16
-    $!on:
-      image-clip: 32 95 16 16
-    $pressed:
-      image-clip: 16 95 16 16
-    $pressed !on:
-      image-clip: 32 95 16 16
-    $disabled:
-      image-clip: 32 95 16 16
-      
+
+  // Canal de solo lectura al lado: ícono de ojo; con un canal elegido muestra su nombre como pestaña activa.
   UIButton
     id: readOnlyButton
     text: ""
+    !tooltip: tr('Arrastra una pestaña aquí (o clic derecho) para leerla al lado')
     anchors.right: parent.right
     anchors.top: parent.top
-    margin-right: 5
-    size: 96 18
-    image-clip: 0 0 96 18
-    icon: /images/game/console/readOnly
-    color: #dfdfdfff
-    font: verdana-11px-rounded
-    padding: 5
-    tab-spacing: 0
-    &tabWidth: 95
-    padding-left: 20
-    padding-right: 20
-    $checked:
-      image-clip: 0 0 96 18
-      color: #dfdfdfff
+    margin-right: 8
+    margin-top: 6
+    size: 24 24
+    icon: /images/game/hud/iconos/chat-leer
+    icon-color: $otmmo-text-2
+    icon-align: center
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text
+    text-align: center
+    border-width-bottom: 2
+    border-color: alpha
+    padding: 0 8
+    change-cursor-image: true
+    cursor: pointer
+    &tabWidth: 24
+    $hover:
+      icon-color: $otmmo-text
+    $on:
+      border-color: $otmmo-accent
 
-    $on !checked:
-      image-clip: 0 0 96 18
-      color: #dfdfdfff
-
+  // Modo de habla (susurrar / decir / gritar): ícono de línea a la izquierda de la entrada; clic para cambiarlo.
   UIButton
     id: sayModeButton
     anchors.left: parent.left
     anchors.bottom: parent.bottom
-    margin-bottom: 4
-    margin-left: 5
+    margin-left: 8
+    margin-bottom: 10
     size: 18 18
-    image-source: /images/ui/console_say
-    image-clip: 0 0 18 18
+    image-source: /images/game/hud/iconos/chat-decir
+    image-color: $otmmo-text-2
+    change-cursor-image: true
+    cursor: pointer
     !tooltip: tr('Set talk type')
     &sayMode: 2
     @onClick: sayModeChange()
 
-    $pressed:
-      image-clip: 18 0 18 18
-
     $hover !disabled:
-      image-clip: 0 0 18 18
+      image-color: $otmmo-text
+
+    $pressed:
+      image-color: $otmmo-accent
 
   TextEdit
     id: consoleTextEdit
     anchors.left: sayModeButton.right
     anchors.right: toggleChat.left
     anchors.bottom: parent.bottom
-    margin-right: 5
-    margin-left: 5
-    margin-bottom: 3
+    margin-right: 8
+    margin-left: 6
+    margin-bottom: 8
+    padding-left: 8
     shift-navigation: true
     max-length: 255
-    height: 18
-    !placeholder: tr('Type here to chat')
-    placeholder-color: #707070
+    height: 22
+    !placeholder: tr('Escribe un mensaje')
+    placeholder-color: $otmmo-text-2
     @onTextChange: onTextChange(self:getText())
 
-  TopToggleButton
+  // Modo atajos / modo chat (WASD): botón base (GameButton) en pequeño.
+  Button
     id: toggleChat
     anchors.right: parent.right
     anchors.bottom: parent.bottom
-    margin-bottom: 3
-    margin-right: 3
-    size: 64 18
-    color: #c0c0c0ff
-    font: cipsoftFont
+    margin-bottom: 8
+    margin-right: 8
+    size: 68 22
     !text: tr('Chat Off')
     &isChecked: false
     @onClick: toggleChat()

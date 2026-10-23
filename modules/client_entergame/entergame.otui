@@ -53,7 +53,7 @@ EnterGameWindow
   CheckBox
     id: rememberEmailBox
     !text: tr('Recordar email')
-    !tooltip: tr('Guarda el email y la contraseña en este navegador.')
+    !tooltip: tr('Guarda solo el email en este navegador. La contraseña no se guarda.')
     height: 16
     margin-top: 12
     @onCheckChange: |

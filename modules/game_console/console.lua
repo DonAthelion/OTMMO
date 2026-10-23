@@ -115,15 +115,15 @@ SpeakTypes = {
 SayModes = {
     [1] = {
         speakTypeDesc = 'whisper',
-        image = '/images/ui/console_whisper'
+        image = '/images/game/hud/iconos/chat-susurrar' -- VALDREN: íconos de línea del chat
     },
     [2] = {
         speakTypeDesc = 'say',
-        image = '/images/ui/console_say'
+        image = '/images/game/hud/iconos/chat-decir'
     },
     [3] = {
         speakTypeDesc = 'yell',
-        image = '/images/ui/console_yell'
+        image = '/images/game/hud/iconos/chat-gritar'
     }
 }
 
@@ -201,6 +201,7 @@ function consoleController:onInit()
         onChannelEvent = onChannelEvent
     })
     gameBottomPanel = modules.game_interface.getBottomPanel()
+    gameBottomPanel:setImageSource('') -- VALDREN: el marco lo pone consoleFrame (hud_marco), como el resto del HUD
     consolePanel = g_ui.loadUI('console', gameBottomPanel)
     consoleTextEdit = consolePanel:getChildById('consoleTextEdit')
     consoleContentPanel = consolePanel:getChildById('consoleContentPanel')
@@ -638,12 +639,12 @@ function onTabChange(tabBar, tab)
     end
 
     if tab.isOnRedMessage then
-        tab:setColor('#dfdfdfff')
+        tab:setColor(OtmmoTheme.color.text)
         tab.isOnRedMessage = false
     end
 
     if tab.newMessageEvent ~= nil then
-        tab:setColor('#dfdfdfff')
+        tab:setColor(OtmmoTheme.color.text)
         removeEvent(tab.newMessageEvent)
         tab.newMessageEvent = nil
     end
@@ -852,10 +853,10 @@ function addTab(name, focus)
     tab.onHoverChange = function()
         if consoleTabBar:getId() ~= tab then
             if tab.isOnRedMessage then
-                tab:setColor('#f75f5fff')
+                tab:setColor(OtmmoTheme.color.warn) -- VALDREN: mensaje sin leer
             end
             if tab.newMessageEvent ~= nil then
-                tab:setColor('#dfdfdfff')
+                tab:setColor(OtmmoTheme.color.text)
             end
         end
     end
@@ -1243,9 +1244,9 @@ local function changeNewNessageColor(tab)
         return
     end
 
-    tab:setColor('#dfdfdfff')
+    tab:setColor(OtmmoTheme.color.text)
     tab.newMessageEvent = scheduleEvent(function()
-        tab:setColor('#f75f5fff')
+        tab:setColor(OtmmoTheme.color.warn) -- VALDREN: mensaje sin leer
         tab.isOnRedMessage = true
         tab.newMessageEvent = nil
     end, 1000)
@@ -2533,9 +2534,9 @@ function returnChat()
             child:setVisible(not consoleToggleChat.isChecked)
         end
     end
-    consoleTabBar:getCurrentTab().tabPanel:getChildById('consoleBuffer'):setImageSource(
-        "/images/ui/3pixel_frame_borderimage")
-    gameBottomPanel:setImageSource("/images/ui/background_dark")
+    -- VALDREN: el fondo del buffer y el marco salen del estilo (console.otui), no de imágenes de Tibia
+    consoleTabBar:getCurrentTab().tabPanel:getChildById('consoleBuffer'):setImageSource("")
+    gameBottomPanel:setImageSource("")
     gameBottomPanel:setPhantom(false)
 end
 
@@ -2620,11 +2621,7 @@ end
 function activateReadOnlyMode(channelName)
     activeactiveReadOnlyTabName = channelName
     readOnlyButton:setText(activeactiveReadOnlyTabName)
-    if activeactiveReadOnlyTabName:len() > 13 then
-        readOnlyButton:setWidth(readOnlyButton:getTextSize().width + 10)
-    else
-        readOnlyButton:setWidth(readOnlyButton.tabWidth)
-    end
+    readOnlyButton:setWidth(math.max(72, readOnlyButton:getTextSize().width + 16)) -- VALDREN: como una pestaña
     copyMessagesToReadOnlyPanel(channelName)
     local tab = consoleTabBar:getTab(channelName)
     if tab then
@@ -2634,9 +2631,9 @@ function activateReadOnlyMode(channelName)
         end
         if tab.isOnRedMessage then
             if consoleTabBar:getCurrentTab() == tab then
-                tab:setColor('#dfdfdfff')
+                tab:setColor(OtmmoTheme.color.text)
             else
-                tab:setColor('#7f7f7fff')
+                tab:setColor(OtmmoTheme.color.text2)
             end
             tab.isOnRedMessage = false
         end
@@ -2728,8 +2725,9 @@ function toggleReadOnlyMode()
         consoleContentPanel:addAnchor(AnchorRight, "parent", AnchorRight)
         readOnlyPanel:hide()
         readOnlyButton:setText("")
-        readOnlyButton:setIcon("/images/game/console/readOnly")
+        readOnlyButton:setIcon("/images/game/hud/iconos/chat-leer")
         readOnlyButton:setImageSource("")
+        readOnlyButton:setOn(false)
         activeactiveReadOnlyTabName = ""
         readOnlyButton:setWidth(readOnlyButton.tabWidth)
     else
@@ -2742,7 +2740,8 @@ function toggleReadOnlyMode()
         readOnlyPanel:addAnchor(AnchorRight, "parent", AnchorRight)
         readOnlyButton:removeAnchor(AnchorLeft)
         readOnlyButton:setIcon("")
-        readOnlyButton:setImageSource("/images/ui/console_button")
+        readOnlyButton:setImageSource("")
+        readOnlyButton:setOn(true) -- VALDREN: subrayado de acento (console.otui)
     end
     readOnlyModeEnabled = not readOnlyModeEnabled
 end

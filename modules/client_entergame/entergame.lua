@@ -76,17 +76,16 @@ local function onCharacterList(protocol, characters, account, otui)
     g_settings.set('httpLogin', httpLogin)
 
     if enterGame:getChildById('rememberEmailBox'):isChecked() then
-        local account = g_crypt.encrypt(G.account)
-        local password = g_crypt.encrypt(G.password)
-
-        g_settings.set('account', account)
-        g_settings.set('password', password)
+        -- VALDREN: «Recordar email» guarda SOLO el email (cifrado como antes). La contraseña nunca se escribe en
+        -- g_settings y, sin contraseña, no hay entrada automática.
+        g_settings.set('account', g_crypt.encrypt(G.account))
+        g_settings.remove('password')
 
         ServerList.setServerAccount(G.host, G.account)
-        ServerList.setServerPassword(G.host, G.password)
-        ServerList.setServerAutologin(G.host, enterGame:getChildById('autoLoginBox'):isChecked())
+        ServerList.setServerPassword(G.host, '')
+        ServerList.setServerAutologin(G.host, false)
 
-        g_settings.set('autologin', enterGame:getChildById('autoLoginBox'):isChecked())
+        g_settings.set('autologin', false)
         ServerList.save()
     else
         -- reset server list account/password
@@ -193,9 +192,23 @@ function EnterGame.init()
 
     local servers = g_settings.getNode("ServerList") or {}
     local serverData = servers[host] or {}
+    -- VALDREN: borra la contraseña que guardaban las versiones anteriores (solo se recuerda el email).
+    -- Ojo: aquí NO se puede usar ServerList: client_serverlist se carga DESPUÉS de client_entergame (client.otmod)
+    -- y un error en init deja el login a medias (23-oct: dos ventanas y los campos de servidor a la vista). Se edita el
+    -- nodo de g_settings, que es de donde ServerList.init lee al cargarse.
+    if safeDecrypt(serverData.password) ~= '' or (g_settings.get('password') or '') ~= '' then
+        if servers[host] then
+            servers[host].password = ''
+            servers[host].autologin = false
+            g_settings.setNode('ServerList', servers)
+        end
+        g_settings.remove('password')
+        g_settings.set('autologin', false)
+        g_configs.saveSettings()
+    end
     if serverData and serverData.account then
         EnterGame.setAccountName(serverData.account)
-        EnterGame.setPassword(serverData.password)
+        EnterGame.setPassword('')
         enterGame:getChildById('rememberEmailBox'):setChecked(true)
     else
         EnterGame.setAccountName('')
@@ -252,12 +265,11 @@ function EnterGame.init()
         onCheckChange = function(self, checked)
             local host = enterGame:getChildById('serverHostTextEdit'):getText()
             local account = enterGame:getChildById('accountNameTextEdit'):getText()
-            local password = enterGame:getChildById('accountPasswordTextEdit'):getText()
 
             if checked and #account > 0 then
                 ServerList.setServerAccount(host, account)
-                ServerList.setServerPassword(host, password)
-                ServerList.setServerAutologin(host, enterGame:getChildById('autoLoginBox'):isChecked() or false)
+                ServerList.setServerPassword(host, '') -- VALDREN: solo el email
+                ServerList.setServerAutologin(host, false)
                 g_settings.set('host', host)
             else
                 ServerList.setServerAccount(host, '')
@@ -552,6 +564,10 @@ function EnterGame.show()
     enterGame:raise()
     enterGame:focus()
     enterGame:getLayout():update() -- OT-MMO: recalcula el alto tras los setHeight de toggleStayLoggedBox
+    -- VALDREN: con el email recordado, el cursor va directo a la contraseña.
+    if enterGame:getChildById('accountNameTextEdit'):getText() ~= '' then
+        enterGame:getChildById('accountPasswordTextEdit'):focus()
+    end
     hasAttemptedAuthenticator = false
 end
 
