@@ -25,6 +25,15 @@
 	<zone name="Mina de Hondahierro" zoneid="55" />
 	<zone name="Dungeon de Gorruk (instancias)" zoneid="56" />
 	<zone name="Tierras Altas" zoneid="57" />
+	<zone name="Calzada Vieja" zoneid="60" />
+	<zone name="Juncobruma" zoneid="61" />
+	<zone name="Juncales del Norte" zoneid="62" />
+	<zone name="Turberas de Cenagal" zoneid="63" />
+	<zone name="Lodazal de los Ojos" zoneid="64" />
+	<zone name="Canales de los Anguileros" zoneid="65" />
+	<zone name="Bosque Ahogado" zoneid="66" />
+	<zone name="Ojos del Fango" zoneid="67" />
+	<zone name="Marismas de Cenagal" zoneid="68" />
 	<zone name="Portal sala de prueba (reserva)" zoneid="203" />
 	<zone name="Salida de reserva (reserva)" zoneid="204" />
 	<zone name="Portal de vuelta a Vigilia (reserva)" zoneid="205" />

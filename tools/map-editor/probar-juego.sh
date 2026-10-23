@@ -28,6 +28,8 @@ arrancar)
   RUN="$AQUI/data/juego/$(date +%Y%m%d-%H%M%S)"
   mkdir -p "$RUN/world"
   cp "$ORIGEN"/otmmo.otbm "$ORIGEN"/*.xml "$RUN/world/"
+  # plantillas de las dungeons instanciadas (como probar-en-canary.sh): sin ellas no hay copias que cargar
+  [[ -d "$RAIZ/server/world/instancias" ]] && cp -r "$RAIZ/server/world/instancias" "$RUN/world/"
   cp "$RAIZ/deploy/server/config.lua" "$RUN/config.lua"
   cp -r "$RAIZ/server/scripts" "$RUN/scripts"
   cp "$AQUI/sonda/prueba_juego.lua" "$RUN/scripts/zz_prueba_juego.lua"

@@ -8367,6 +8367,16 @@
       7
      ],
      [
+      1305,
+      1601,
+      7
+     ],
+     [
+      1244,
+      1603,
+      7
+     ],
+     [
       1285,
       1595,
       7
@@ -8377,23 +8387,13 @@
       7
      ],
      [
-      1294,
-      1608,
+      1335,
+      1632,
       7
      ],
      [
       1310,
       1673,
-      7
-     ],
-     [
-      1258,
-      1670,
-      7
-     ],
-     [
-      1280,
-      1592,
       7
      ]
     ]
@@ -8403,43 +8403,43 @@
     "verbo": "Revisando la nasa",
     "pos": [
      [
-      1468,
-      1570,
-      7
-     ],
-     [
-      1295,
-      1525,
-      7
-     ],
-     [
-      1347,
-      1553,
-      7
-     ],
-     [
-      1367,
-      1552,
-      7
-     ],
-     [
-      1449,
-      1523,
-      7
-     ],
-     [
-      1327,
-      1543,
-      7
-     ],
-     [
-      1318,
-      1533,
+      1315,
+      1555,
       7
      ],
      [
       1310,
-      1533,
+      1589,
+      7
+     ],
+     [
+      1308,
+      1561,
+      7
+     ],
+     [
+      1302,
+      1528,
+      7
+     ],
+     [
+      1293,
+      1561,
+      7
+     ],
+     [
+      1437,
+      1559,
+      7
+     ],
+     [
+      1499,
+      1566,
+      7
+     ],
+     [
+      1433,
+      1523,
       7
      ]
     ]
@@ -8454,8 +8454,13 @@
       7
      ],
      [
-      1299,
-      1562,
+      1468,
+      1563,
+      7
+     ],
+     [
+      1447,
+      1547,
       7
      ],
      [
@@ -8464,38 +8469,33 @@
       7
      ],
      [
-      1493,
-      1597,
+      1251,
+      1554,
       7
      ],
      [
-      1256,
-      1547,
-      7
-     ],
-     [
-      1278,
-      1561,
-      7
-     ],
-     [
-      1346,
-      1619,
-      7
-     ],
-     [
-      1555,
-      1601,
-      7
-     ],
-     [
-      1510,
+      1495,
       1543,
       7
      ],
      [
-      1442,
-      1559,
+      1481,
+      1553,
+      7
+     ],
+     [
+      1367,
+      1550,
+      7
+     ],
+     [
+      1322,
+      1551,
+      7
+     ],
+     [
+      1362,
+      1524,
       7
      ]
     ]
@@ -8597,11 +8597,6 @@
       7
      ],
      [
-      1509,
-      1614,
-      7
-     ],
-     [
       1356,
       1623,
       7
@@ -8614,6 +8609,11 @@
      [
       1503,
       1654,
+      7
+     ],
+     [
+      1412,
+      1623,
       7
      ],
      [
@@ -8649,6 +8649,11 @@
       9
      ],
      [
+      1435,
+      1654,
+      9
+     ],
+     [
       1367,
       1652,
       9
@@ -8659,11 +8664,6 @@
       9
      ],
      [
-      1431,
-      1652,
-      9
-     ],
-     [
       1401,
       1634,
       9
@@ -8671,27 +8671,27 @@
     ]
    },
    "agua_ojo": {
-    "item": 2185,
+    "item": 5418,
     "verbo": "Llenando el frasco",
     "pos": [
-     [
-      1373,
-      1647,
-      8
-     ],
      [
       1382,
       1631,
       8
      ],
      [
-      1430,
-      1654,
+      1426,
+      1628,
       8
      ],
      [
-      1426,
-      1628,
+      1421,
+      1623,
+      8
+     ],
+     [
+      1405,
+      1667,
       8
      ]
     ]
@@ -8992,25 +8992,25 @@
     "name": "Marismas de Cenagal"
    }
   ],
-  "spawns": 259,
+  "spawns": 270,
   "por_monstruo": {
    "Caiman de Ria": 22,
-   "Garza Zancuda": 34,
-   "Sanguijuela Gigante": 43,
-   "Sapo de Cieno": 36,
-   "Troll del Fango": 26,
-   "Ortiga Escupidora": 12,
-   "Boca de Cieno": 20,
-   "Escolopendra del Fango": 54,
-   "Limo de Turba": 57,
-   "Anguilero": 24,
-   "Curandera de los Canales": 16,
-   "Arponero Anguilero": 8,
-   "Penitente Silente": 24,
-   "Eco de Ceniza": 62,
-   "Fuego Fatuo": 18,
+   "Garza Zancuda": 30,
+   "Sanguijuela Gigante": 35,
+   "Sapo de Cieno": 48,
+   "Troll del Fango": 34,
+   "Ortiga Escupidora": 16,
+   "Boca de Cieno": 16,
+   "Limo de Turba": 55,
+   "Escolopendra del Fango": 64,
+   "Anguilero": 22,
+   "Arponero Anguilero": 14,
+   "Curandera de los Canales": 14,
+   "Eco de Ceniza": 52,
    "Hermana Salmodiante": 21,
-   "Ahogado": 24,
+   "Fuego Fatuo": 20,
+   "Ahogado": 30,
+   "Penitente Silente": 30,
    "Durmiente de la Turba": 30,
    "Escarabajo del Fango": 24
   },
@@ -9046,26 +9046,26 @@
    "piedras_cueva": 47,
    "escombros_cueva": 55,
    "raices_cueva": 18,
-   "ceniza_cueva": 40,
-   "juncos_plantas": 451,
-   "deco_suelta": 15877,
-   "sauces_mangles": 1444,
-   "montones_turba": 596,
-   "plantas_cienaga": 338,
-   "mangles_sauces": 670,
+   "ceniza_cueva": 41,
+   "deco_suelta": 15860,
+   "sauces_mangles": 1451,
+   "juncos_plantas": 456,
+   "montones_turba": 588,
+   "plantas_cienaga": 325,
+   "mangles_sauces": 671,
    "lapidas_hundidas": 156,
    "mangles_muertos": 394,
    "raigones": 209,
    "nenufares": 135,
    "mangles_en_el_agua": 202,
-   "deco_quitada_para_despejar": 116,
+   "deco_quitada_para_despejar": 107,
    "monstruos_cueva_z8": 40,
    "monstruos_cueva_z9": 70,
    "monstruos_cueva_z10": 52,
-   "spawns_aire_libre": 195,
-   "monstruos_aire_libre": 383,
-   "spawns": 259,
-   "monstruos": 555
+   "spawns_aire_libre": 206,
+   "monstruos_aire_libre": 405,
+   "spawns": 270,
+   "monstruos": 577
   }
  }
 }

@@ -188,6 +188,11 @@ for (const [id, d] of [[485, 'down'], [1954, 'south']] as [number, string][]) if
 // puerta del relicario (cerrada; la abre la palanca)
 poner(...P.puertaRelicario, 6256 + 0 === 6256 ? 1631 : 1631); pisable.delete(k3(...P.puertaRelicario))
 const PUERTAS = new Set([1631])
+// el pincel deja de poste el muro pegado a un hueco (puerta puesta a mano, boca del crucero): pieza recta como en Tibia
+for (const [x, y, z, id] of [[28, 13, 8, 1295], [32, 29, 9, 1294]] as [number, number, number, number][]) {
+  const t = T(x, y, z)!, i = t.items.findIndex(it => [1294, 1295, 1296, 1298].includes(it.id))
+  if (i < 0) throw new Error(`(${x},${y},${z}) sin muro de piedra`); t.items[i] = { id }
+}
 
 // Decoración
 const reservado = new Set<string>()

@@ -7,6 +7,8 @@ registra la sonda (tools/map-editor/sonda/prueba_juego.lua) en el log del servid
 
 Escenario: {"jugadores": [{"nombre": "Qa Uno", "sesion": "token"}], "pasos": [[quien, accion, ...], ...]}
   ["Qa Uno", "decir", "texto"]                        habla (TALKTYPE_SAY): «hola» a un NPC, «!qa …»
+  ["Qa Uno", "npc", "texto"]                          habla en el canal del NPC (TALKTYPE_PRIVATE_PN), como el
+                                                      cliente tras el saludo: las palabras clave («vigilia», «hogar»)
   ["Qa Uno", "op", 111, "A|faro1"]                    opcode extendido (misiones 111, botín 122)
   ["Qa Uno", "usar", x, y, z, item_id]                usa el objeto de esa casilla (nodos de «recoger», portales)
   ["*", "esperar", segundos]                          pausa
@@ -117,6 +119,9 @@ class Cliente:
     def decir(self, texto):
         self.enviar(b"\x96\x01" + cadena(texto))
 
+    def npc(self, texto):
+        self.enviar(b"\x96\x0c" + cadena(texto))  # TALKTYPE_PRIVATE_PN = 12
+
     def op(self, opcode, texto):
         self.enviar(b"\x32" + bytes([opcode]) + cadena(texto))
 
@@ -155,6 +160,8 @@ def main():
         print(f"[cliente] {quien}: {accion} {resto}", flush=True)
         if accion == "decir":
             c.decir(resto[0])
+        elif accion == "npc":
+            c.npc(resto[0])
         elif accion == "op":
             c.op(int(resto[0]), resto[1])
         elif accion == "usar":

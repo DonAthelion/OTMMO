@@ -11,9 +11,10 @@
 --      !qa limpiar [r]          mata todo monstruo a r casillas (dungeons)
 --      !qa estado id            progreso de una misión
 --      !qa inventario           lista lo que lleva (con calidad y nivel)
---      !qa dungeon fortaleza|gorruk|cripta   mete a todos los «Qa …» en línea en una copia del dungeon
+--      !qa dungeon fortaleza|gorruk|cripta|abadia   mete a todos los «Qa …» en línea en una copia del dungeon
 --      !qa contar Nombre [r]    cuántos monstruos de ese nombre hay a r casillas (por piso)
 --      !qa donde                posición actual
+--      !qa rel x y z            a (x, y, z) relativos a la esquina de la copia de dungeon en la que se está
 --      !qa npc Nombre           posición del NPC
 
 local function log(fmt, ...)
@@ -63,7 +64,7 @@ local function cerca(player, r, filtro)
 end
 
 local MATADERO = Position(1300, 1405, 7) -- linde del bosque, sin zona protegida
-local DUNGEONS = { fortaleza = function() return Fortaleza end, gorruk = function() return Gorruk end, cripta = function() return Cripta end }
+local DUNGEONS = { fortaleza = function() return Fortaleza end, gorruk = function() return Gorruk end, cripta = function() return Cripta end, abadia = function() return Abadia end }
 
 local qa = TalkAction("!qa")
 function qa.onSay(player, words, param)
@@ -196,6 +197,13 @@ function qa.onSay(player, words, param)
 		if d then
 			d.entrar(grupo)
 		end
+	elseif c == "rel" then -- !qa rel x y z : a (x, y, z) relativos a la esquina de la copia de dungeon en la que estás
+		local inst = Dungeon and Dungeon.instEn and Dungeon.instEn(player:getPosition())
+		if inst and inst.copia and inst.copia.origen then
+			local o = inst.copia.origen
+			player:teleportTo(Position(o.x + tonumber(a[2]), o.y + tonumber(a[3]), tonumber(a[4])))
+		end
+		log("{} rel {} {} {}: {} {}", player:getName(), a[2], a[3], a[4], tostring(inst ~= nil), player:getPosition():toString())
 	elseif c == "junto" then -- !qa junto Nombre_NPC | !qa junto x y z : a una casilla libre al lado (como quien llega andando)
 		local destino
 		if tonumber(a[2]) then

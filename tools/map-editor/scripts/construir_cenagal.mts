@@ -410,7 +410,7 @@ for (let y = CALZADA_Y0; y <= CALZADA_Y1; y++) for (let x = 1398; x <= 1402; x++
 // islote de la torre y la torre (piedra), con el mirador en el piso 6
 for (let y = TORRE.y0 - 2; y <= TORRE.y1 + 2; y++) for (let x = TORRE.x0 - 2; x <= TORRE.x1; x++) {
   if (T(x, y, 7) && brochaDe(x, y) !== 'sea') continue
-  suelo(x, y, 7, dentroR(TORRE, x, y) ? 'stone floor' : 'mountain')
+  suelo(x, y, 7, dentroR(TORRE, x, y) ? 'stone floor' : 'rocky ground')   // «mountain» (roca alta de 2×2) dejaba un hueco negro pegado al muro
 }
 suelo(1398, PUERTA_TORRE[1], 7, 'stone floor')
 for (const [x, y] of celdas(TORRE)) suelo(x, y, 6, 'stone floor')
@@ -446,7 +446,7 @@ puerta(PUERTA_TORRE[0], PUERTA_TORRE[1], 7)
 poner(RAMPA_TORRE[0], RAMPA_TORRE[1], 7, 1956); poner(RAMPA_TORRE[0], RAMPA_TORRE[1] + 1, 7, 1957)
 sueloId(RAMPA_TORRE[0], RAMPA_TORRE[1], 6, 469)
 saltos.set(k3(RAMPA_TORRE[0], RAMPA_TORRE[1], 7), [RAMPA_TORRE[0], RAMPA_TORRE[1] - 1, 6]); saltos.set(k3(RAMPA_TORRE[0], RAMPA_TORRE[1], 6), [RAMPA_TORRE[0], RAMPA_TORRE[1] + 1, 7])
-for (const [x, y] of perimetro(TORRE)) pared(x, y, 6, 'broken wall')
+for (const [x, y] of perimetro(TORRE)) if (!(x === RAMPA_TORRE[0] && y === RAMPA_TORRE[1])) pared(x, y, 6, 'short stone wall')   // pretil del mirador («broken wall» no tiene piezas de muro: no ponía nada)
 poner(1396, 1500, 7, 2930 + 1 - 1 === 2930 ? 2110 : 2110); LUCES.push([1396, 1500, 7])   // brasero del peajero
 poner(1396, 1504, 6, 2742); poner(1393, 1504, 6, 2115); LUCES.push([1393, 1504, 6])
 for (const [x, y] of celdas(interiorDe(TORRE))) reservar(x, y, 7, 0)
@@ -589,7 +589,8 @@ for (const p of Object.values(NPC)) reservar(p[0], p[1], p[2], 1)
   // campanario de la abadía: torre de piedra hundida, puerta al norte, campana en el piso 6
   for (const [x, y] of celdas(CAMPANARIO)) { suelo(x, y, 7, 'stone floor'); quitarDeco(x, y); suelo(x, y, 6, 'stone floor') }
   mut.borderizeSelection(tocadas)
-  for (const [x, y] of perimetro(CAMPANARIO)) if (!(x === PUERTA_CAMPANARIO[0] && y === PUERTA_CAMPANARIO[1])) pared(x, y, 7, 'stone wall')
+  for (const [x, y] of perimetro(CAMPANARIO)) pared(x, y, 7, 'stone wall')
+  puerta(PUERTA_CAMPANARIO[0], PUERTA_CAMPANARIO[1], 7)   // puerta en el muro (un hueco dejaba los postes mal orientados)
   for (const [x, y] of perimetro(CAMPANARIO)) pared(x, y, 6, 'stone wall')
   poner(1402, 1724, 6, 15832)
   for (const [x, y] of [[1400, 1722], [1404, 1722], [1400, 1726], [1404, 1726]] as [number, number][]) poner(x, y, 7, elegir([3115, 3116]))
@@ -771,7 +772,8 @@ nodos('mangle', 5397, 'Cortando madera de mangle', 8, (x, y) => zn('bosque')(x, 
 nodos('flor', 3692, 'Recogiendo la flor', 8, (x, y) => (zn('canales')(x, y) || zn('lodazal')(x, y)) && junto(x, y, 2, esAgua))
 nodos('jaula_garza', 27948, 'Abriendo la jaula', 1, (x, y) => Math.hypot(x - CAMPO_ANGUILERO.cx, y - CAMPO_ANGUILERO.cy) <= 4.5 && Math.hypot(x - CAMPO_ANGUILERO.cx, y - CAMPO_ANGUILERO.cy) >= 2, 7, 3)
 nodos('medicion', 8739, 'Tomando la medida', 5, () => true, 9, 8, cueva[9])
-nodos('agua_ojo', 1066 === 0 ? 1066 : 2185, 'Llenando el frasco', 4, () => true, 8, 8, cueva[8])
+nodos('agua_ojo', 5418,   // burbujas (2185 son rejas, mal orientadas; 1066 «mud stain» tiene floorchange down)
+  'Llenando el frasco', 4, () => true, 8, 8, cueva[8])
 
 // ══ 5. Zonas ══════════════════════════════════════════════════════════════════════════════════════════════════════
 const ZONAS = [
