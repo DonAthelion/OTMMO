@@ -165,7 +165,33 @@ AJUSTES_CENAGAL = {
     19362: {"nivel": 28, "distancia": 3},                                                   # icicle bow → arco de la cera
 }
 AJUSTES.update(AJUSTES_CENAGAL)
-MIGRACION = "cenagal-20-30"
+# Costa de las Campanas (región 4, 30-40; vault OT-MMO/mapas/costa-campanas/plano.md §9): misiones y Bastión
+AJUSTES_COSTA = {
+    # nivel 34 (rara: misiones de la cadena y secundarias)
+    3574: {"tipo": "tela", "nivel": 34, "nivel_magico": 3},                                  # mystic turban → turbante del salinero
+    10439: {"tipo": "tela", "nivel": 34, "mana": 160, "vida": 50},                          # Zaoan robe → túnica de la Casa de las Cartas
+    11689: {"tipo": "cuero", "nivel": 34, "distancia": 3},                                  # elite draken helmet → casco de la Cornisa
+    8041: {"tipo": "cuero", "nivel": 34, "vida": 120, "distancia": 2},                      # greenwood coat → chaquetón del raquero
+    9014: {"tipo": "cuero", "nivel": 34, "vida": 70},                                       # leaf legs → calzas de las dunas
+    3369: {"tipo": "placas", "nivel": 34, "vida": 80},                                      # warrior helmet → yelmo de la Escollera
+    3386: {"tipo": "placas", "nivel": 34, "vida": 140, "escudo": 2},                        # dragon scale mail → cota de escamas de serpiente
+    3295: {"nivel": 34, "cuerpo": 3},                                                       # bright sword → espada de la Lengua de Sal
+    3349: {"nivel": 34, "distancia": 3},                                                    # crossbow → ballesta de los raqueros
+    3067: {"nivel": 34, "nivel_magico": 3},                                                 # hailstorm rod → vara de la niebla
+    3071: {"nivel": 34, "nivel_magico": 3},                                                 # wand of inferno → varita del farol
+    # nivel 38 (épica: «El Capitán Neral» y el Bastión del Campanario Hundido)
+    9103: {"tipo": "tela", "nivel": 38, "nivel_magico": 4},                                  # batwing hat → sombrero del Archivero
+    10438: {"tipo": "tela", "nivel": 38, "mana": 200, "vida": 60},                          # spellweaver's robe → manto de las nueve cadencias
+    10384: {"tipo": "cuero", "nivel": 38, "vida": 150, "distancia": 3},                     # Zaoan armor → coraza de la Rompiente
+    3391: {"tipo": "placas", "nivel": 38, "vida": 100, "armadura": 1},                      # crusader helmet → yelmo del Bastión
+    8050: {"tipo": "placas", "nivel": 38, "vida": 180, "escudo": 3},                        # crystalline armor → peto del Campanario
+    7402: {"nivel": 38, "cuerpo": 4},                                                       # dragon slayer → mandoble de Neral
+    8027: {"nivel": 38, "distancia": 4},                                                    # composite hornbow → arco de la Liga
+    8084: {"nivel": 38, "nivel_magico": 4},                                                 # springsprout rod → vara de la Rompiente
+    8092: {"nivel": 38, "nivel_magico": 4},                                                 # wand of starstorm → varita de la cadencia
+}
+AJUSTES.update(AJUSTES_COSTA)
+MIGRACION = "costa-30-40"
 
 
 def clases_de(voc):
@@ -251,7 +277,7 @@ def escribir_semilla(filas):
     cols = ["tipo", "clases", "nivel", *COLUMNAS]
     lineas.append(f'EquipoMigracion = {{ nombre = "{MIGRACION}", filas = {{')
     por_id = {f["id"]: f for f in filas}
-    for item_id in sorted(AJUSTES_CENAGAL):   # las de la Etapa B ya se aplicaron (migración «etapa-b-cierre»)
+    for item_id in sorted(AJUSTES_COSTA):   # las de la Etapa B («etapa-b-cierre») y Cenagal («cenagal-20-30») ya se aplicaron
         f = por_id[item_id]
         lineas.append("\t{ " + ", ".join([str(item_id)] + [f'"{f[c]}"' if isinstance(f[c], str) else str(f[c]) for c in cols]) + " },")
     lineas.append("} }")

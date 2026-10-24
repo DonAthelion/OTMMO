@@ -33,6 +33,16 @@
 	<zone name="Bosque Ahogado" zoneid="66" />
 	<zone name="Ojos del Fango" zoneid="67" />
 	<zone name="Marismas de Cenagal" zoneid="68" />
+	<zone name="Senda del Salinero" zoneid="70" />
+	<zone name="Salmuera" zoneid="71" />
+	<zone name="Salinas de la Cala" zoneid="72" />
+	<zone name="Cornisa de las Gaviotas" zoneid="73" />
+	<zone name="Altos del Raque" zoneid="74" />
+	<zone name="Playa de los Naufragios" zoneid="75" />
+	<zone name="Rocas de la Campana" zoneid="76" />
+	<zone name="Gruta de los Naufragos" zoneid="77" />
+	<zone name="Costa de las Campanas" zoneid="78" />
+	<zone name="Puente de los Raqueros" zoneid="79" />
 	<zone name="Portal sala de prueba (reserva)" zoneid="203" />
 	<zone name="Salida de reserva (reserva)" zoneid="204" />
 	<zone name="Portal de vuelta a Vigilia (reserva)" zoneid="205" />

@@ -31,6 +31,8 @@ Misiones.TABLONES = {
 	-- Marismas de Cenagal: en la plaza de Juncobruma (construir_cenagal.mts); sin el mapa publicado no hay casilla y no se crea
 	juncobruma = { nombre = "Tablón de Juncobruma", pos = Position(1403, 1992, 7), item = 19236, aid = 46404 },
 	vigilia = { nombre = "Tablón de Vigilia", pos = Position(1510, 1417, 7), item = 28268, aid = 46403 },
+	-- Costa de las Campanas: atril de la lonja de Salmuera (construir_costa.mts, CostaPlano.tablon); sin el mapa publicado no se crea
+	salmuera = { nombre = "Atril de Salmuera", pos = Position(995, 1981, 7), item = 28268, aid = 46405 },
 }
 
 local estado = {} -- [guid] = { [id] = { estado, prog = { [i] = n }, fecha } }
@@ -711,6 +713,33 @@ function nodo.onUse(player, item)
 end
 nodo:aid(AID_NODO)
 nodo:register()
+
+-- «recoger» desde otro script (objetos con su propia acción, p. ej. las campanas de boya de costa/niebla.lua, que además
+-- despejan la niebla): suma 1 al objetivo «recoger» de esa clave si el jugador lo lleva. «lugar» («x,y,z») tiene su
+-- espera por jugador (ESPERA_NODO o «espera»), así el mismo objeto no cuenta dos veces. Devuelve true si sumó.
+function Misiones.recogerExterno(player, clave, lugar, espera)
+	if not estado[player:getGuid()] then
+		return false
+	end
+	for _, m in ipairs(Misiones.LISTA) do
+		if enCurso(player, m) then
+			for i, o in ipairs(m.objetivos) do
+				if o.tipo == "recoger" and o.objeto == clave and actual(player, m, i) < o.n then
+					local u = usados[player:getGuid()] or {}
+					usados[player:getGuid()] = u
+					local k = clave .. "@" .. lugar
+					if u[k] and os.time() - u[k] < (espera or ESPERA_NODO) then
+						return false
+					end
+					u[k] = os.time()
+					sumar(player, m, i, 1)
+					return true
+				end
+			end
+		end
+	end
+	return false
+end
 
 -- Eventos ---------------------------------------------------------------------------------------------------------------
 local opcode = CreatureEvent("MisionesOpcode")

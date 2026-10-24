@@ -48,11 +48,24 @@ local ZONAS = {
 	{ 1455, 2045, 1559, 2141, 7, 7, 2, "Canales de los Anguileros", "Marismas de Cenagal", 1 },
 	{ 1267, 2127, 1529, 2197, 7, 7, 2, "Bosque Ahogado", "Marismas de Cenagal", 1 },
 	{ 1350, 2059, 1451, 2143, 8, 10, 2, "Ojos del Fango", "Niveles 24 a 30", 1 },
+	-- Costa de las Campanas (construir_costa.mts; costa/plano.lua): solo se ven con el mapa publicado
+	{ 830, 1936, 1024, 2200, 5, 7, 1, "Costa de las Campanas", "Niveles 30 a 40", 1 },
+	{ 1025, 1984, 1340, 2008, 7, 7, 2, "Senda del Salinero", "Camino a la Costa de las Campanas", 1 },
+	{ 832, 1670, 842, 2010, 7, 7, 2, "Puente de los Raqueros", "Camino costero al Brezal", 1 },
+	{ 964, 1957, 1017, 2004, 6, 7, 3, "Salmuera", "Costa de las Campanas · niveles 30 a 40", 1 },
+	{ 958, 2004, 1024, 2072, 7, 7, 2, "Salinas de la Cala", "Costa de las Campanas", 1 },
+	{ 838, 1938, 962, 2004, 5, 6, 2, "Cornisa de las Gaviotas", "Costa de las Campanas", 1 },
+	{ 878, 1964, 888, 1974, 5, 6, 3, "Atalaya Rota", "Cornisa de las Gaviotas", 1 },
+	{ 900, 2010, 1022, 2120, 6, 6, 2, "Altos del Raque", "Costa de las Campanas", 1 },
+	{ 843, 2004, 906, 2123, 7, 7, 2, "Playa de los Náufragos", "Costa de las Campanas", 1 },
+	{ 826, 2110, 1024, 2200, 7, 7, 2, "Rocas de la Campana", "Costa de las Campanas · la niebla", 1 },
+	{ 880, 2025, 1010, 2125, 8, 11, 2, "Gruta de los Náufragos", "Niveles 34 a 39", 1 },
 	-- Copias de mazmorra (filas de 64 casillas desde y = 4096; cada copia ocupa «cada» filas)
 	{ 4096, 4096, 6143, 4351, 0, 15, 5, "La Fortaleza de los Bandidos", "Mazmorra · de 2 a 4 aventureros", 0 },
 	{ 4096, 4352, 6143, 4607, 0, 15, 5, "El salón de Gorruk", "Mazmorra · de 2 a 4 aventureros", 0 },
 	{ 4096, 4608, 6143, 4863, 0, 15, 5, "La Cripta del Rey Hueco", "Mazmorra · de 2 a 4 aventureros", 0 },
 	{ 4096, 5632, 6143, 5887, 0, 15, 5, "La Abadía Sumergida", "Mazmorra · de 2 a 4 aventureros", 0 },
+	{ 4096, 5888, 6143, 6143, 0, 15, 5, "El Bastión del Campanario Hundido", "Mazmorra · de 2 a 4 aventureros", 0 },
 }
 
 local CP = { ["á"] = "\225", ["é"] = "\233", ["í"] = "\237", ["ó"] = "\243", ["ú"] = "\250", ["ñ"] = "\241",

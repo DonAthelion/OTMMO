@@ -174,5 +174,6 @@ local function porTipo(tipo)
 end
 A.registrar("fortaleza", "La Fortaleza de los Bandidos", porTipo("fortaleza"))
 A.registrar("abadia", "La Abadia Sumergida", porTipo("abadia"))
+A.registrar("bastion", "El Bastion del Campanario Hundido", porTipo("bastion"))
 A.registrar("gorruk", "El salón de Gorruk", function() return Gorruk and Gorruk.copiasActivas and Gorruk.copiasActivas() or 0 end)
 A.registrar("cripta", "La Cripta del Rey Hueco", function() return Cripta and Cripta.copiasActivas and Cripta.copiasActivas() or 0 end)

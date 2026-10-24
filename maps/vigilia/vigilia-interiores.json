@@ -502,6 +502,104 @@
      }
     }
    ]
+  },
+  {
+   "id": "sm-posada",
+   "nombre": "Salmuera: posada La Campana Rota (Celia)",
+   "tipo": "posada",
+   "semillas": [
+    {
+     "x": 974,
+     "y": 1972,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Celia",
+     "pos": {
+      "x": 971,
+      "y": 1966,
+      "z": 7
+     }
+    }
+   ],
+   "libres": [
+    {
+     "nombre": "hogar de Salmuera",
+     "pos": {
+      "x": 977,
+      "y": 1971,
+      "z": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "sm-remedios",
+   "nombre": "Salmuera: salazones y remedios (Remedios)",
+   "tipo": "tienda",
+   "semillas": [
+    {
+     "x": 984,
+     "y": 1986,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Remedios",
+     "pos": {
+      "x": 983,
+      "y": 1984,
+      "z": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "sm-calafate",
+   "nombre": "Salmuera: varadero de Tadeo",
+   "tipo": "tienda",
+   "semillas": [
+    {
+     "x": 1002,
+     "y": 1985,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Tadeo",
+     "pos": {
+      "x": 1005,
+      "y": 1984,
+      "z": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "sm-cartas",
+   "nombre": "Salmuera: Casa de las Cartas (Amaro)",
+   "tipo": "tienda",
+   "semillas": [
+    {
+     "x": 975,
+     "y": 1985,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Amaro",
+     "pos": {
+      "x": 972,
+      "y": 1984,
+      "z": 7
+     }
+    }
+   ]
   }
  ]
 }

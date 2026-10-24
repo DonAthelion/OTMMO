@@ -17,7 +17,9 @@ const S = 900   // semillas propias de la paleta
 
 export type Ctx = { agua: number; pozos: boolean; libre: boolean }
 export const AGUA_PALETA = new Set(['sea', 'swamp', 'dark swamp', 'dirty water'])   // no se pisan
-export const BIOMAS_PALETA = ['monte', 'brezal', 'bosque', 'ribera', 'aliso', 'carrizal', 'marisma', 'pinar', 'pinar_mixto', 'salinas', 'cienaga', 'ceniza', 'paramo', 'costa']
+export const BIOMAS_PALETA = ['monte', 'brezal', 'bosque', 'ribera', 'aliso', 'carrizal', 'marisma', 'pinar', 'pinar_mixto', 'salinas', 'cienaga', 'ceniza', 'paramo', 'costa',
+  // región 4, Costa de las Campanas (construir_costa.mts): la costa de la isla con su paleta propia
+  'campanas_playa', 'campanas_rocas', 'campanas_salinas', 'campanas_altos', 'campanas_cornisa', 'campanas_pueblo']
 
 export function suelo(b: string, x: number, y: number, c: Ctx): string {
   const n = fbm(x, y, 9, S), g = fbm(x, y, 22, S + 1), m = ruido(x, y, 4, S + 2), pozo = fbm(x, y, 8, S + 3)
@@ -42,6 +44,18 @@ export function suelo(b: string, x: number, y: number, c: Ctx): string {
     case 'ceniza': return g > 0.6 ? 'dark dirt' : 'basalt floor'
     case 'paramo': return g > 0.52 ? 'crystal floor' : n > 0.68 ? 'white gravel' : 'glistening stone floor'
     case 'costa': return g > 0.55 ? 'grass (dried)' : 'grass'
+    // Costa de las Campanas: arena con barro en la orilla, roca y arena en las Rocas, sal y grava en las eras, brezal
+    // azotado (hierba seca y tierra) en los Altos y roca con hierba seca en la Cornisa (los dos, piso 6)
+    case 'campanas_playa': return c.agua <= 1 && m > 0.5 ? 'muddy sand' : n > 0.8 ? 'brown sand' : 'sand'
+    case 'campanas_rocas':
+      if (c.pozos && pozo > 0.8) return 'shallow water'
+      return g > 0.5 ? 'rocky ground' : n > 0.62 ? 'sand' : 'basalt floor'
+    case 'campanas_salinas':
+      if (c.pozos && pozo > 0.7) return 'shallow water'
+      return g > 0.66 ? 'white gravel' : 'salt floor'
+    case 'campanas_altos': return g > 0.62 ? 'dirt' : n < 0.3 ? 'grass' : 'grass (dried)'
+    case 'campanas_cornisa': return g > 0.5 ? 'rocky ground' : 'grass (dried)'
+    case 'campanas_pueblo': return g > 0.6 ? 'sand' : 'grass (dried)'
     case 'cienaga':   // agua oscura con islotes de barro negro (los islotes no deben unirse: lo comprueba el BFS)
       if (pozo > 0.74 && n > 0.5) return 'darkest mud'
       return g > 0.5 ? 'dirty water' : 'dark swamp'
@@ -56,6 +70,7 @@ const L = {
   helechosGrandes: [3751, 3754], setas: [15121, 15122, 15123], matas: [21935, 6217, 6218, 6215], musgo: [4579], piedras: [1855, 1857, 1858, 1856],
   juncos: [30624, 30623], canas: [3688], nenufares: [38059, 38060], sal: [25356, 25357, 25358, 25359], raices: [38331, 38332, 38333, 38334, 38335, 38336, 38337, 38338, 38339, 38340],
   raicesGordas: [18558, 16384], huesos: [10336, 20179], cenizas: [2140], piedraOscura: [17679],
+  conchas: [5679, 5680, 5681, 5682], percebes: [17881, 17882, 17883], algas: [5420], redes: [2746, 2747, 2748, 2749],
   cristales: [14952, 14958], cristalesSueltos: [39484, 39485, 39486, 39487, 39488, 15846, 15847, 15848, 15849], cristalGrande: [14951], grietas: [43902],
 }
 // los huesos sueltos 6394-6400 y las grietas 6284/6285 son piezas de muro (validar_orientacion los toma por muros mal puestos)
@@ -123,6 +138,31 @@ export function deco(b: string, x: number, y: number, c: Ctx, r: number, s: stri
       if (c.libre && t(0.04)) return el(L.arbustos, r)
       if (t(0.05)) return el(L.piedras, r)
       return t(0.12) ? el(L.matas, r) : null
+    case 'campanas_playa':
+      if (c.agua <= 2 && t(0.06)) return el(L.conchas, r)
+      if (c.libre && c.agua <= 1 && t(0.03)) return el(L.algas, r)
+      if (t(0.03)) return el(L.percebes, r)
+      return t(0.03) ? el(L.piedras, r) : null
+    case 'campanas_rocas':
+      if (c.agua <= 2 && t(0.08)) return el(L.percebes, r)
+      if (c.libre && t(0.02)) return el(L.algas, r)
+      if (t(0.08)) return el(L.piedras, r)
+      return t(0.03) ? el(L.conchas, r) : null
+    case 'campanas_salinas':
+      if (t(0.07)) return el(L.sal, r)
+      return t(0.015) ? el(L.piedras, r) : null
+    case 'campanas_altos':
+      if (c.libre && t(enMancha ? 0.06 : 0.01)) return el(L.matasSecas, r)
+      if (c.libre && t(0.008)) return el(L.arbustos, r)
+      if (flor > 0.6 && t(0.2)) return el(L.moradas, r)
+      if (t(0.05)) return el(L.piedras, r)
+      return t(0.12) ? el(L.matas, r) : null
+    case 'campanas_cornisa':
+      if (c.libre && t(0.02)) return el(L.matasSecas, r)
+      if (t(0.09)) return el(L.piedras, r)
+      return t(0.08) ? el(L.matas, r) : null
+    case 'campanas_pueblo':
+      return t(0.04) ? el(L.matas, r) : t(0.02) ? el(L.conchas, r) : null
     default:   // monte
       if (c.libre && t(enMancha ? 0.22 : 0.012)) return r < 0.7 ? el(L.frondosos, r) : el(L.abetos, r)
       if (c.libre && t(enMancha || mancha > 0.48 ? 0.05 : 0.01)) return el(L.arbustos, r)

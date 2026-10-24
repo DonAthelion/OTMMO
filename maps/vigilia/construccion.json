@@ -9479,5 +9479,1520 @@
     "casillas_nuevas_alcanzables": 441618
    }
   }
+ },
+ "costa": {
+  "caja": {
+   "x0": 830,
+   "y0": 1936,
+   "x1": 1024,
+   "y1": 2200
+  },
+  "salmuera": {
+   "calleMuelle": {
+    "x0": 988,
+    "y0": 1958,
+    "x1": 990,
+    "y1": 2004
+   },
+   "calleMayor": {
+    "x0": 966,
+    "y0": 1993,
+    "x1": 1017,
+    "y1": 1995
+   },
+   "calleCala": {
+    "x0": 966,
+    "y0": 1975,
+    "x1": 987,
+    "y1": 1977
+   },
+   "calleCartas": {
+    "x0": 978,
+    "y0": 1975,
+    "x1": 979,
+    "y1": 1995
+   },
+   "lonja": {
+    "x0": 991,
+    "y0": 1980,
+    "x1": 999,
+    "y1": 1988
+   },
+   "calleja": {
+    "x0": 996,
+    "y0": 1970,
+    "x1": 998,
+    "y1": 1979
+   },
+   "muelle": {
+    "x0": 988,
+    "y0": 1948,
+    "x1": 990,
+    "y1": 1957
+   },
+   "posada": {
+    "x0": 968,
+    "y0": 1963,
+    "x1": 980,
+    "y1": 1974
+   },
+   "puertaPosada": [
+    974,
+    1974
+   ],
+   "cartas": {
+    "x0": 968,
+    "y0": 1979,
+    "x1": 977,
+    "y1": 1990
+   },
+   "puertaCartas": [
+    977,
+    1985
+   ],
+   "remedios": {
+    "x0": 980,
+    "y0": 1979,
+    "x1": 987,
+    "y1": 1990
+   },
+   "puertaRemedios": [
+    987,
+    1985
+   ],
+   "campanario": {
+    "x0": 994,
+    "y0": 1963,
+    "x1": 1000,
+    "y1": 1969
+   },
+   "puertaCampanario": [
+    997,
+    1969
+   ],
+   "rampaCampanario": [
+    995,
+    1966
+   ],
+   "tadeo": {
+    "x0": 1000,
+    "y0": 1979,
+    "x1": 1009,
+    "y1": 1990
+   },
+   "puertaTadeo": [
+    1000,
+    1985
+   ],
+   "caseta": {
+    "x0": 985,
+    "y0": 2005,
+    "x1": 993,
+    "y1": 2011
+   },
+   "puertaCaseta": [
+    989,
+    2005
+   ],
+   "casitas": [
+    [
+     {
+      "x0": 968,
+      "y0": 1996,
+      "x1": 976,
+      "y1": 2002
+     },
+     [
+      972,
+      1996
+     ]
+    ],
+    [
+     {
+      "x0": 993,
+      "y0": 1996,
+      "x1": 1001,
+      "y1": 2002
+     },
+     [
+      997,
+      1996
+     ]
+    ],
+    [
+     {
+      "x0": 1004,
+      "y0": 1996,
+      "x1": 1012,
+      "y1": 2002
+     },
+     [
+      1008,
+      1996
+     ]
+    ]
+   ]
+  },
+  "npc": {
+   "Celia": [
+    971,
+    1966,
+    7
+   ],
+   "Baltasar": [
+    989,
+    2008,
+    7
+   ],
+   "Nuno": [
+    989,
+    1950,
+    7
+   ],
+   "Jacinta": [
+    998,
+    1966,
+    6
+   ],
+   "Amaro": [
+    972,
+    1984,
+    7
+   ],
+   "Tadeo": [
+    1005,
+    1984,
+    7
+   ],
+   "Remedios": [
+    983,
+    1984,
+    7
+   ]
+  },
+  "hogar": [
+   977,
+   1971,
+   7
+  ],
+  "tablon": [
+   995,
+   1981,
+   7
+  ],
+  "hoguera": [
+   993,
+   1987
+  ],
+  "rampas": [
+   {
+    "nombre": "subida oeste de la Cornisa",
+    "tipo": "norte",
+    "p": [
+     878,
+     2001
+    ]
+   },
+   {
+    "nombre": "subida este de la Cornisa",
+    "tipo": "norte",
+    "p": [
+     941,
+     2003
+    ]
+   },
+   {
+    "nombre": "subida de la Playa a los Altos",
+    "tipo": "este",
+    "p": [
+     900,
+     2046
+    ]
+   },
+   {
+    "nombre": "subida de las Rocas a los Altos",
+    "tipo": "norte",
+    "p": [
+     985,
+     2111
+    ]
+   },
+   {
+    "nombre": "subida sur de la Playa a los Altos",
+    "tipo": "este",
+    "p": [
+     910,
+     2086
+    ]
+   }
+  ],
+  "atalaya": {
+   "x0": 880,
+   "y0": 1966,
+   "x1": 886,
+   "y1": 1972
+  },
+  "campo_raqueros": [
+   {
+    "cx": 875,
+    "cy": 2036,
+    "r": 5
+   },
+   {
+    "cx": 886,
+    "cy": 2074,
+    "r": 5
+   }
+  ],
+  "almacen": {
+   "x0": 874,
+   "y0": 2112,
+   "x1": 886,
+   "y1": 2120
+  },
+  "portal_bastion": [
+   870,
+   2163,
+   7
+  ],
+  "escollera": {
+   "y0": 2162,
+   "y1": 2164,
+   "x0": 877,
+   "x1": 926
+  },
+  "boca": [
+   899,
+   2097
+  ],
+  "cueva": {
+   "8": {
+    "salas": [
+     {
+      "nombre": "bajada de la boca",
+      "c": [
+       901,
+       2094
+      ],
+      "r": 4
+     },
+     {
+      "nombre": "canal de marea",
+      "c": [
+       922,
+       2082
+      ],
+      "r": 6
+     },
+     {
+      "nombre": "sala de los cangrejos",
+      "c": [
+       945,
+       2064
+      ],
+      "r": 6.5
+     },
+     {
+      "nombre": "rompiente",
+      "c": [
+       930,
+       2040
+      ],
+      "r": 6
+     },
+     {
+      "nombre": "charca de los murciélagos",
+      "c": [
+       968,
+       2046
+      ],
+      "r": 6
+     },
+     {
+      "nombre": "sala de los percebes",
+      "c": [
+       990,
+       2084
+      ],
+      "r": 6
+     },
+     {
+      "nombre": "callejón del náufrago",
+      "c": [
+       910,
+       2058
+      ],
+      "r": 4
+     }
+    ],
+    "tuneles": [
+     [
+      [
+       901,
+       2094
+      ],
+      [
+       911,
+       2088
+      ],
+      [
+       922,
+       2082
+      ]
+     ],
+     [
+      [
+       922,
+       2082
+      ],
+      [
+       934,
+       2073
+      ],
+      [
+       945,
+       2064
+      ]
+     ],
+     [
+      [
+       945,
+       2064
+      ],
+      [
+       938,
+       2052
+      ],
+      [
+       930,
+       2040
+      ]
+     ],
+     [
+      [
+       945,
+       2064
+      ],
+      [
+       958,
+       2054
+      ],
+      [
+       968,
+       2046
+      ]
+     ],
+     [
+      [
+       945,
+       2064
+      ],
+      [
+       968,
+       2074
+      ],
+      [
+       990,
+       2084
+      ]
+     ],
+     [
+      [
+       930,
+       2040
+      ],
+      [
+       918,
+       2050
+      ],
+      [
+       910,
+       2058
+      ]
+     ],
+     [
+      [
+       968,
+       2046
+      ],
+      [
+       982,
+       2066
+      ],
+      [
+       990,
+       2084
+      ]
+     ]
+    ]
+   },
+   "9": {
+    "salas": [
+     {
+      "nombre": "El Campamento",
+      "c": [
+       950,
+       2064
+      ],
+      "r": 7.6
+     },
+     {
+      "nombre": "galería de los cabos",
+      "c": [
+       928,
+       2084
+      ],
+      "r": 5.5
+     },
+     {
+      "nombre": "despensa",
+      "c": [
+       972,
+       2044
+      ],
+      "r": 5.5
+     },
+     {
+      "nombre": "sala de los gusanos",
+      "c": [
+       988,
+       2080
+      ],
+      "r": 6
+     },
+     {
+      "nombre": "pozo de la boca",
+      "c": [
+       930,
+       2042
+      ],
+      "r": 5.5
+     },
+     {
+      "nombre": "callejón de las cartas",
+      "c": [
+       912,
+       2066
+      ],
+      "r": 4
+     }
+    ],
+    "tuneles": [
+     [
+      [
+       950,
+       2064
+      ],
+      [
+       939,
+       2074
+      ],
+      [
+       928,
+       2084
+      ]
+     ],
+     [
+      [
+       950,
+       2064
+      ],
+      [
+       962,
+       2052
+      ],
+      [
+       972,
+       2044
+      ]
+     ],
+     [
+      [
+       950,
+       2064
+      ],
+      [
+       970,
+       2072
+      ],
+      [
+       988,
+       2080
+      ]
+     ],
+     [
+      [
+       950,
+       2064
+      ],
+      [
+       940,
+       2052
+      ],
+      [
+       930,
+       2042
+      ]
+     ],
+     [
+      [
+       928,
+       2084
+      ],
+      [
+       918,
+       2074
+      ],
+      [
+       912,
+       2066
+      ]
+     ],
+     [
+      [
+       972,
+       2044
+      ],
+      [
+       984,
+       2062
+      ],
+      [
+       988,
+       2080
+      ]
+     ]
+    ]
+   },
+   "10": {
+    "salas": [
+     {
+      "nombre": "Las Hamacas",
+      "c": [
+       960,
+       2072
+      ],
+      "r": 7
+     },
+     {
+      "nombre": "galería norte",
+      "c": [
+       945,
+       2048
+      ],
+      "r": 5.5
+     },
+     {
+      "nombre": "galería sur",
+      "c": [
+       940,
+       2092
+      ],
+      "r": 5.5
+     },
+     {
+      "nombre": "cámara del contramaestre",
+      "c": [
+       985,
+       2056
+      ],
+      "r": 5
+     },
+     {
+      "nombre": "pozo de la cuerda",
+      "c": [
+       952,
+       2112
+      ],
+      "r": 3.5
+     },
+     {
+      "nombre": "callejón de las velas",
+      "c": [
+       990,
+       2090
+      ],
+      "r": 4
+     }
+    ],
+    "tuneles": [
+     [
+      [
+       960,
+       2072
+      ],
+      [
+       952,
+       2060
+      ],
+      [
+       945,
+       2048
+      ]
+     ],
+     [
+      [
+       960,
+       2072
+      ],
+      [
+       950,
+       2082
+      ],
+      [
+       940,
+       2092
+      ]
+     ],
+     [
+      [
+       960,
+       2072
+      ],
+      [
+       972,
+       2064
+      ],
+      [
+       985,
+       2056
+      ]
+     ],
+     [
+      [
+       940,
+       2092
+      ],
+      [
+       946,
+       2102
+      ],
+      [
+       952,
+       2112
+      ]
+     ],
+     [
+      [
+       960,
+       2072
+      ],
+      [
+       976,
+       2082
+      ],
+      [
+       990,
+       2090
+      ]
+     ],
+     [
+      [
+       945,
+       2048
+      ],
+      [
+       964,
+       2050
+      ],
+      [
+       985,
+       2056
+      ]
+     ]
+    ]
+   },
+   "11": {
+    "salas": [
+     {
+      "nombre": "La Bolsa de Aire",
+      "c": [
+       958,
+       2070
+      ],
+      "r": 10.5
+     },
+     {
+      "nombre": "boca de la bolsa",
+      "c": [
+       944,
+       2050
+      ],
+      "r": 3.5
+     },
+     {
+      "nombre": "repisa sur",
+      "c": [
+       948,
+       2090
+      ],
+      "r": 3.5
+     }
+    ],
+    "tuneles": [
+     [
+      [
+       958,
+       2070
+      ],
+      [
+       950,
+       2060
+      ],
+      [
+       944,
+       2050
+      ]
+     ],
+     [
+      [
+       958,
+       2070
+      ],
+      [
+       952,
+       2080
+      ],
+      [
+       948,
+       2090
+      ]
+     ]
+    ]
+   }
+  },
+  "enlaces": [
+   [
+    930,
+    2044,
+    8
+   ],
+   [
+    989,
+    2084,
+    8
+   ],
+   [
+    955,
+    2068,
+    9
+   ],
+   [
+    970,
+    2048,
+    9
+   ],
+   [
+    945,
+    2050,
+    10
+   ],
+   [
+    946,
+    2092,
+    10
+   ]
+  ],
+  "cuerda": [
+   952,
+   2114,
+   10
+  ],
+  "salida_cuerda": [
+   950,
+   2141,
+   7
+  ],
+  "campanas": [
+   [
+    922,
+    2137
+   ],
+   [
+    926,
+    2186
+   ],
+   [
+    964,
+    2190
+   ]
+  ],
+  "niebla": [
+   [
+    929,
+    2126,
+    7
+   ],
+   [
+    979,
+    2178,
+    7
+   ],
+   [
+    919,
+    2134,
+    7
+   ],
+   [
+    931,
+    2197,
+    7
+   ],
+   [
+    993,
+    2197,
+    7
+   ],
+   [
+    991,
+    2167,
+    7
+   ],
+   [
+    912,
+    2122,
+    7
+   ],
+   [
+    999,
+    2182,
+    7
+   ],
+   [
+    1012,
+    2130,
+    7
+   ],
+   [
+    951,
+    2130,
+    7
+   ],
+   [
+    927,
+    2177,
+    7
+   ],
+   [
+    945,
+    2174,
+    7
+   ],
+   [
+    921,
+    2150,
+    7
+   ],
+   [
+    1012,
+    2187,
+    7
+   ],
+   [
+    1000,
+    2123,
+    7
+   ],
+   [
+    1006,
+    2173,
+    7
+   ]
+  ],
+  "puente": {
+   "x": [
+    836,
+    837,
+    838
+   ],
+   "y_norte": 1675,
+   "giro": 2007,
+   "roto": 1998
+  },
+  "poste_vigilia": [
+   1524,
+   1479,
+   7
+  ],
+  "llegada_vigilia": [
+   1523,
+   1479,
+   7
+  ],
+  "nodos": {
+   "pan_sal": {
+    "item": 25356,
+    "verbo": "Rascando sal de la era",
+    "nombre": "pan de sal",
+    "pos": [
+     [
+      993,
+      2022,
+      7
+     ],
+     [
+      968,
+      2013,
+      7
+     ],
+     [
+      969,
+      2042,
+      7
+     ],
+     [
+      975,
+      2055,
+      7
+     ],
+     [
+      967,
+      2037,
+      7
+     ],
+     [
+      969,
+      2064,
+      7
+     ],
+     [
+      1005,
+      2062,
+      7
+     ],
+     [
+      966,
+      2052,
+      7
+     ],
+     [
+      990,
+      2035,
+      7
+     ],
+     [
+      1003,
+      2039,
+      7
+     ]
+    ]
+   },
+   "percebe": {
+    "item": 17881,
+    "verbo": "Arrancando percebes",
+    "nombre": "roca con percebes",
+    "pos": [
+     [
+      980,
+      2121,
+      7
+     ],
+     [
+      889,
+      2128,
+      7
+     ],
+     [
+      962,
+      2179,
+      7
+     ],
+     [
+      969,
+      1954,
+      7
+     ],
+     [
+      957,
+      2007,
+      7
+     ],
+     [
+      852,
+      2040,
+      7
+     ],
+     [
+      962,
+      2140,
+      7
+     ],
+     [
+      969,
+      2181,
+      7
+     ],
+     [
+      849,
+      2119,
+      7
+     ],
+     [
+      927,
+      2015,
+      7
+     ]
+    ]
+   },
+   "alga": {
+    "item": 5420,
+    "verbo": "Cortando algas",
+    "nombre": "algas de roca",
+    "pos": [
+     [
+      1003,
+      2188,
+      7
+     ],
+     [
+      999,
+      2013,
+      7
+     ],
+     [
+      941,
+      2193,
+      7
+     ],
+     [
+      1001,
+      2058,
+      7
+     ],
+     [
+      976,
+      2119,
+      7
+     ],
+     [
+      979,
+      2012,
+      7
+     ],
+     [
+      965,
+      2006,
+      7
+     ],
+     [
+      958,
+      2143,
+      7
+     ],
+     [
+      954,
+      2162,
+      7
+     ],
+     [
+      994,
+      2070,
+      7
+     ]
+    ]
+   },
+   "farol": {
+    "item": 2109,
+    "verbo": "Apagando el farol",
+    "nombre": "farol de los raqueros",
+    "pos": [
+     [
+      1002,
+      2090,
+      6
+     ],
+     [
+      919,
+      2097,
+      6
+     ],
+     [
+      978,
+      2103,
+      6
+     ],
+     [
+      941,
+      2072,
+      6
+     ],
+     [
+      982,
+      2075,
+      6
+     ],
+     [
+      909,
+      2061,
+      6
+     ]
+    ]
+   },
+   "madera_pecio": {
+    "item": 5441,
+    "verbo": "Sacando tablones del pecio",
+    "nombre": "tablones de pecio",
+    "pos": [
+     [
+      865,
+      2055,
+      7
+     ],
+     [
+      854,
+      2045,
+      7
+     ],
+     [
+      860,
+      2052,
+      7
+     ],
+     [
+      870,
+      2056,
+      7
+     ],
+     [
+      873,
+      2051,
+      7
+     ],
+     [
+      871,
+      2084,
+      7
+     ],
+     [
+      863,
+      2051,
+      7
+     ],
+     [
+      875,
+      2063,
+      7
+     ],
+     [
+      856,
+      2104,
+      7
+     ],
+     [
+      850,
+      2075,
+      7
+     ]
+    ]
+   },
+   "cabo": {
+    "item": 2745,
+    "verbo": "Recogiendo cabos de cáñamo",
+    "nombre": "cabos de cáñamo",
+    "pos": [
+     [
+      891,
+      2058,
+      7
+     ],
+     [
+      941,
+      2011,
+      7
+     ],
+     [
+      875,
+      2035,
+      7
+     ],
+     [
+      868,
+      2003,
+      7
+     ],
+     [
+      878,
+      2089,
+      7
+     ],
+     [
+      891,
+      2039,
+      7
+     ]
+    ]
+   },
+   "cuaderno": {
+    "item": 5449,
+    "verbo": "Buscando el cuaderno de bitácora",
+    "nombre": "camarote de La Gaviota Parda",
+    "pos": [
+     [
+      862,
+      2080,
+      7
+     ]
+    ]
+   },
+   "badajo": {
+    "item": 5448,
+    "verbo": "Soltando el badajo",
+    "nombre": "palo de La Gaviota Parda",
+    "pos": [
+     [
+      858,
+      2075,
+      7
+     ]
+    ]
+   },
+   "tubo_cartas": {
+    "item": 8739,
+    "verbo": "Abriendo el tubo de cartas",
+    "nombre": "tubo de cartas",
+    "pos": [
+     [
+      956,
+      2065,
+      9
+     ],
+     [
+      974,
+      2040,
+      9
+     ],
+     [
+      946,
+      2064,
+      9
+     ]
+    ]
+   },
+   "rosa_bronce": {
+    "item": 8739,
+    "verbo": "Desclavando la rosa de bronce",
+    "nombre": "rosa de bronce",
+    "pos": [
+     [
+      884,
+      1970,
+      5
+     ]
+    ]
+   },
+   "puente_roto": {
+    "item": 5441,
+    "verbo": "Reparando el tramo roto",
+    "nombre": "tablones del puente",
+    "pos": [
+     [
+      858,
+      2010,
+      7
+     ]
+    ]
+   }
+  },
+  "areas": {
+   "salmuera": [
+    966,
+    1975,
+    1017,
+    2004,
+    7
+   ],
+   "campanario": [
+    994,
+    1963,
+    1000,
+    1969,
+    6
+   ],
+   "campamento": [
+    942,
+    2056,
+    958,
+    2072,
+    9
+   ],
+   "bolsa": [
+    947,
+    2059,
+    969,
+    2081,
+    11
+   ],
+   "rocas": [
+    900,
+    2120,
+    1022,
+    2198,
+    7
+   ],
+   "gaviota_parda": [
+    852,
+    2072,
+    864,
+    2084,
+    7
+   ],
+   "atalaya": [
+    880,
+    1966,
+    886,
+    1972,
+    5
+   ],
+   "marca_lengua": [
+    1018,
+    1990,
+    1040,
+    1999,
+    7
+   ],
+   "marca_atalaya": [
+    876,
+    1962,
+    890,
+    1976,
+    6
+   ],
+   "marca_cementerio": [
+    850,
+    2050,
+    875,
+    2100,
+    7
+   ],
+   "marca_gruta": [
+    894,
+    2092,
+    904,
+    2102,
+    7
+   ],
+   "marca_escollera": [
+    887,
+    2159,
+    926,
+    2167,
+    7
+   ]
+  },
+  "zonas": [
+   {
+    "id": 70,
+    "name": "Senda del Salinero"
+   },
+   {
+    "id": 71,
+    "name": "Salmuera"
+   },
+   {
+    "id": 72,
+    "name": "Salinas de la Cala"
+   },
+   {
+    "id": 73,
+    "name": "Cornisa de las Gaviotas"
+   },
+   {
+    "id": 74,
+    "name": "Altos del Raque"
+   },
+   {
+    "id": 75,
+    "name": "Playa de los Naufragios"
+   },
+   {
+    "id": 76,
+    "name": "Rocas de la Campana"
+   },
+   {
+    "id": 77,
+    "name": "Gruta de los Naufragos"
+   },
+   {
+    "id": 78,
+    "name": "Costa de las Campanas"
+   },
+   {
+    "id": 79,
+    "name": "Puente de los Raqueros"
+   }
+  ],
+  "spawns": 263,
+  "por_monstruo": {
+   "Cangrejo Rojo": 46,
+   "Tortuga Espinosa": 22,
+   "Guiverno de los Riscos": 44,
+   "Cuervo de los Riscos": 28,
+   "Gargola de la Atalaya": 15,
+   "Raquero": 50,
+   "Raquero de Garfio": 34,
+   "Farolero Raquero": 12,
+   "Naufrago Descarnado": 82,
+   "Contramaestre Raquero": 3,
+   "Corredor del Hollin": 16,
+   "Serpiente Marina Joven": 20,
+   "Amortajado": 99,
+   "Gaviota": 12,
+   "Murcielago de Gruta": 22,
+   "Gusano de Pecio": 37,
+   "Eco de Ceniza": 31
+  },
+  "medidas": {
+   "juncobruma": 762,
+   "lengua_de_sal": 1107,
+   "puerta_este": 1121,
+   "posada": 1155,
+   "tablon": 1127,
+   "salinas": 1191,
+   "cornisa": 1239,
+   "atalaya": 1301,
+   "altos": 1353,
+   "playa": 1331,
+   "gaviota_parda": 1364,
+   "almacen": 1379,
+   "boca_gruta": 1343,
+   "gruta_z9": 1488,
+   "gruta_z10": 1508,
+   "gruta_z11": 1564,
+   "rocas": 1331,
+   "escollera_bastion": 1436,
+   "vieja_pinza": 1373,
+   "puente_norte_por_tierra": 972,
+   "puente_sur_cerrado": 1321,
+   "puente_sur_abierto": 1295
+  },
+  "cifras": {
+   "casillas_z7": 51675,
+   "cima_z6": 12443,
+   "senda_salinero": 555,
+   "islotes_tableados": 34,
+   "puente_raqueros": 1094,
+   "piezas_de_pecio": 42,
+   "cueva_z8": 1130,
+   "cueva_z9": 992,
+   "cueva_z10": 921,
+   "cueva_z11": 484,
+   "escombros_cueva": 60,
+   "conchas_cueva": 66,
+   "huesos_cueva": 29,
+   "piedras_cueva": 46,
+   "hamacas_cueva": 10,
+   "ceniza_cueva": 24,
+   "deco_z7": 2573,
+   "deco_z6": 2645,
+   "deco_quitada_para_despejar": 6,
+   "monstruos_cueva_z8": 40,
+   "monstruos_cueva_z9": 54,
+   "monstruos_cueva_z10": 55,
+   "monstruos_cueva_z11": 34,
+   "spawns_aire_libre": 195,
+   "monstruos_aire_libre": 390,
+   "spawns": 263,
+   "monstruos": 573
+  }
  }
 }
