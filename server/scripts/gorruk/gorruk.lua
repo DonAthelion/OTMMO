@@ -215,7 +215,7 @@ local function tickPozo(inst)
 			local salen = 0
 			for _ = 1, 2 do
 				local rel = table.remove(inst.grietas, 1)
-				local troll = rel and Game.createMonster("Troll de Escarcha", pos(inst.copia, rel), false, true)
+				local troll = rel and DungeonBalance.crear("gorruk", "Troll de Escarcha", pos(inst.copia, rel), false, true)
 				if troll then
 					inst.trolls[#inst.trolls + 1] = troll:getId()
 					troll:getPosition():sendMagicEffect(CONST_ME_ICEAREA)
@@ -307,7 +307,7 @@ local function guardia(inst)
 	inst.guardiaLlamada = true
 	Cine.dialogo(miembrosEnLinea(inst), "Gorruk Rompehielos", GORRUK_LOOK, "¡Colmillos! ¡A mí!", 3000)
 	for _, rel in ipairs(P.guardia) do
-		local orco = Game.createMonster("Orco Berserker", pos(inst.copia, rel), false, true)
+		local orco = DungeonBalance.crear("gorruk", "Orco Berserker", pos(inst.copia, rel), false, true)
 		if orco then
 			inst.guardia[#inst.guardia + 1] = orco:getId()
 			pos(inst.copia, rel):sendMagicEffect(CONST_ME_TELEPORT)
@@ -485,7 +485,7 @@ muerte:register()
 
 -- Administrador de instancias ----------------------------------------------------------------------------------------
 local function crear(nombre, rel, copia)
-	local m = Game.createMonster(nombre, pos(copia, rel), false, true)
+	local m = DungeonBalance.crear("gorruk", nombre, pos(copia, rel), false, true)
 	return m and m:getId()
 end
 

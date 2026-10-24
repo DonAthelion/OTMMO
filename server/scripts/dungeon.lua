@@ -153,6 +153,9 @@ function Inst:crear(nombre, r, corto)
 		log("{}: no se pudo crear {} en {}", self:encuentro(), nombre, self:pos(r):toString())
 		return nil
 	end
+	if DungeonBalance then
+		DungeonBalance.aplicar(m, self.tipo) -- dungeon_balance.lua: vida y daño por dungeon
+	end
 	if corto then
 		self.aggroCorto = radioCorto(m) and true or false
 	end

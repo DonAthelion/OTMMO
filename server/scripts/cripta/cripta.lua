@@ -449,7 +449,7 @@ HAB.llamado = { -- Llamado de los Muertos: dos siervos; mientras vivan, el rey r
 		inst.ronda = inst.ronda + 1
 		for i = 1, 2 do
 			local punto = P.siervos[((inst.ronda * 2 + i) % #P.siervos) + 1]
-			local s = Game.createMonster("Siervo Hueco", pos(inst.copia, punto), false, true)
+			local s = DungeonBalance.crear("cripta", "Siervo Hueco", pos(inst.copia, punto), false, true)
 			if s then
 				inst.siervos[#inst.siervos + 1] = s:getId()
 			end
@@ -899,13 +899,13 @@ reyMuerte:register()
 local function poblar(inst)
 	local c = inst.copia
 	for _, punto in ipairs(P.esqueletos) do
-		Game.createMonster("Esqueleto Errante", pos(c, punto), false, true)
+		DungeonBalance.crear("cripta", "Esqueleto Errante", pos(c, punto), false, true)
 	end
-	local capitan = Game.createMonster("Capitan Osario", pos(c, P.capitan), false, true)
+	local capitan = DungeonBalance.crear("cripta", "Capitan Osario", pos(c, P.capitan), false, true)
 	inst.capitanId = capitan and capitan:getId()
-	local campeon = Game.createMonster("Campeon Caido", pos(c, P.campeon), false, true)
+	local campeon = DungeonBalance.crear("cripta", "Campeon Caido", pos(c, P.campeon), false, true)
 	inst.campeonId = campeon and campeon:getId()
-	local rey = Game.createMonster("Rey Hueco", pos(c, P.rey), false, true)
+	local rey = DungeonBalance.crear("cripta", "Rey Hueco", pos(c, P.rey), false, true)
 	if rey then
 		inst.reyId = rey:getId()
 		porMonstruo[rey:getId()] = c
