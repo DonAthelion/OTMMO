@@ -1,0 +1,9 @@
+Module
+  name: game_maestro
+  description: OT-MMO - ventana del maestro de clase (Corvo): hechizos de tu clase con nivel, precio y estado; se aprenden con un boton
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_maestro ]
+  @onLoad: maestroController:init()
+  @onUnload: maestroController:terminate()

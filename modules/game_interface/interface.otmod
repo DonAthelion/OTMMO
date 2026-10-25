@@ -32,6 +32,7 @@ Module
     - game_mapa
     - game_plano
     - game_libro
+    - game_maestro
     - game_mercado
     - game_avisos
     - game_objetivo
