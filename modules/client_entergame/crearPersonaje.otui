@@ -380,12 +380,44 @@ UIWidget
         id: apariencia
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
-        size: 280 344
+        size: 280 520
+
+        // Razas (25-oct): Humano, Orco, Elfo, Enano (los botones los crea crearApariencia).
+        CPSeccion
+          id: tituloRaza
+          anchors.top: parent.top
+          anchors.left: parent.left
+          !text: tr('Raza')
+
+        UIWidget
+          id: razas
+          anchors.top: tituloRaza.bottom
+          anchors.left: parent.left
+          anchors.right: parent.right
+          margin-top: 8
+          height: 60
+          layout:
+            type: grid
+            cell-size: 138 28
+            cell-spacing: 4
+            num-columns: 2
+            flow: true
+
+        Label
+          id: razaTexto
+          anchors.top: razas.bottom
+          anchors.left: parent.left
+          anchors.right: parent.right
+          margin-top: 8
+          height: 72
+          text-wrap: true
+          color: $otmmo-text-2
 
         CPSeccion
           id: tituloSexo
-          anchors.top: parent.top
+          anchors.top: razaTexto.bottom
           anchors.left: parent.left
+          margin-top: 16
           !text: tr('Cuerpo')
 
         UIWidget
@@ -463,6 +495,7 @@ UIWidget
           anchors.top: atuendo.bottom
           anchors.left: parent.left
           margin-top: 24
+          text-auto-resize: true
           !text: tr('Colores')
 
         UIButton

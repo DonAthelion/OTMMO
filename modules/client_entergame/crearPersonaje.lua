@@ -47,6 +47,23 @@ local ATUENDOS_CLASE = {
     cazador = { hombre = { { 129, 'Cazador' }, { 143, 'Bárbaro' } }, mujer = { { 137, 'Cazadora' }, { 147, 'Bárbara' } } },
     brujo = { hombre = { { 154, 'Chamán' }, { 133, 'Invocador' } }, mujer = { { 158, 'Chamana' }, { 141, 'Invocadora' } } },
 }
+-- Razas (25-oct, pruebas; server/scripts/razas/razas.lua). El Humano viste los de clase; Orco, Elfo y Enano, los suyos
+-- (los mismos para hombre y mujer). Misma tabla que RAZAS de server/cuentas/cuentas.py y Razas.DATOS de razas.lua.
+-- ARTE: criaturas de CipSoft, solo para las pruebas; reemplazar por arte propio antes del lanzamiento público.
+-- tine = el atuendo admite los 4 colores (los de criatura casi nunca).
+local RAZAS = {
+    { id = 'humano', nombre = 'Humano',
+      texto = 'Gente de Vigilia. Activa: Voluntad de Vigilia (te libra de parálisis y raíces). Pasivas: 5 % menos daño de muerte; +10 % de experiencia de Sastrería.' },
+    { id = 'orco', nombre = 'Orco',
+      texto = 'Los Libres de Hondahierro. Activa: Furia de Hondahierro (+10 % de daño 10 s). Pasivas: 5 % menos daño de fuego; +10 % de experiencia de Carpintería.',
+      atuendos = { { 5, 'Orco' }, { 7, 'Guerrero orco' }, { 50, 'Lancero orco' }, { 8, 'Berserker orco' }, { 59, 'Caudillo orco' }, { 2, 'Jefe de guerra orco' } } },
+    { id = 'elfo', nombre = 'Elfo',
+      texto = 'Hijos de la Raíz Antigua. Activa: Don de la Raíz (cura el 15 % de tu vida en 5 s). Pasivas: 5 % menos daño de energía; +10 % de experiencia de Alquimia.',
+      atuendos = { { 159, 'Elfo de la Raíz', tine = true }, { 62, 'Elfo' }, { 63, 'Arcanista elfo' }, { 64, 'Explorador elfo' } } },
+    { id = 'enano', nombre = 'Enano',
+      texto = 'Mineros de las Tierras Altas. Activa: Forma de Piedra (10 % menos daño 8 s y quita venenos). Pasivas: 5 % menos daño de tierra; +10 % de experiencia de Herrería.',
+      atuendos = { { 160, 'Enano minero', tine = true }, { 69, 'Enano' }, { 70, 'Guardia enano' }, { 71, 'Soldado enano' }, { 66, 'Geomante enano' } } },
+}
 local PARTES = { { 'head', 'Cabeza' }, { 'body', 'Torso' }, { 'legs', 'Piernas' }, { 'feet', 'Pies' } }
 local NUM_COLORES = 133 -- paleta de atuendos de Tibia (la de game_outfit), índices 0-132
 local look = { atuendo = 1, head = 78, body = 106, legs = 116, feet = 95 } -- por defecto = cuentas.py
@@ -59,8 +76,11 @@ local SUELO = 410
 local T = { acento = '#C1A16B', borde = '#39444C', hp = '#C94242', mana = '#347CCD' }
 
 local ventana, botones, opciones, giro
-local elegida, sexo = CLASES[1], 'hombre'
+local elegida, sexo, raza = CLASES[1], 'hombre', RAZAS[1]
 local function atuendos()
+    if raza.atuendos then
+        return raza.atuendos
+    end
     local l = { CIUDADANO[sexo] }
     for _, a in ipairs(ATUENDOS_CLASE[elegida.id][sexo]) do l[#l + 1] = a end
     return l
@@ -92,6 +112,12 @@ local function pintarFigura()
     a.sexo.hombre:setChecked(sexo == 'hombre')
     a.sexo.mujer:setChecked(sexo == 'mujer')
     a.atuendo.nombre:setText(at[2])
+    for _, w in ipairs(a.razas:getChildren()) do
+        w:setChecked(w.raza == raza)
+    end
+    a.razaTexto:setText(raza.texto)
+    local tine = not raza.atuendos or at.tine -- los atuendos de criatura no se tiñen: se avisa en el título
+    a.tituloColores:setText(tine and tr('Colores') or tr('Colores (este atuendo no se tiñe)'))
     for _, w in ipairs(a.partes:getChildren()) do
         w:setChecked(w.parte == parte)
         w.muestra:setBackgroundColor(getOutfitColor(look[w.parte]))
@@ -125,8 +151,20 @@ function CrearPersonaje.azar()
     pintarFigura()
 end
 
+function CrearPersonaje.raza(r)
+    raza = r
+    look.atuendo = 1
+    pintarFigura()
+end
+
 local function crearApariencia()
     local a = apariencia()
+    for _, r in ipairs(RAZAS) do
+        local w = g_ui.createWidget('Button', a.razas)
+        w.raza = r
+        w:setText(tr(r.nombre))
+        w.onClick = function() CrearPersonaje.raza(r) end
+    end
     for _, p in ipairs(PARTES) do
         local w = g_ui.createWidget('CPParte', a.partes)
         w.parte = p[1]
@@ -235,6 +273,7 @@ function CrearPersonaje.abrir(opts)
     opciones = opts
     look = { atuendo = 1, head = 78, body = 106, legs = 116, feet = 95 }
     parte = 'head'
+    raza = RAZAS[1]
     ventana = g_ui.displayUI('crearPersonaje')
     ventana.barra.titulo:setText(opts.modo == 'cuenta' and tr('Tu primer personaje') or tr('Nuevo personaje'))
     ventana.barra.cupo:setText(opts.cupo or '')
@@ -300,7 +339,7 @@ function CrearPersonaje.crear()
     post({
         type = o.modo == 'cuenta' and 'createaccountandcharacter' or 'createcharacter',
         EMail = o.email, Password = o.password,
-        CharacterName = nombre, CharacterSex = sexo, CharacterVocation = elegida.id,
+        CharacterName = nombre, CharacterSex = sexo, CharacterVocation = elegida.id, CharacterRace = raza.id,
         LookType = atuendos()[look.atuendo][1],
         LookHead = look.head, LookBody = look.body, LookLegs = look.legs, LookFeet = look.feet,
     }, function(r)

@@ -354,6 +354,7 @@ end
 -- Hechizos aprendidos (needLearn: maestro de clase y activas del árbol), del servidor por el opcode 115 «L|n;n…»
 -- (server/scripts/clases/maestro.lua). Los usa game_libro para pintar en gris lo que aún no sabes.
 local aprendidos = {}
+local raza = 'humano' -- «Z|raza» del opcode 115 (server/scripts/razas/razas.lua)
 
 -- «R|viejas|nuevas»: versión «Gran …» aprendida; en todas las barras, las palabras viejas pasan a ser las nuevas.
 local function reemplazarEnBarras(viejas, nuevas)
@@ -472,6 +473,11 @@ function deshacer()
     mostrarFicha(nil)
 end
 
+-- Para game_libro: raza del personaje («humano», «orco», «elfo», «enano»); la manda el servidor al entrar.
+function getRaza()
+    return raza
+end
+
 -- Para game_libro: { [nombre] = true } de los hechizos needLearn que ya sabes.
 function getAprendidos()
     return aprendidos
@@ -505,6 +511,14 @@ function talentosController:onInit()
     ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
     -- el servidor pide poner una habilidad en la barra (server/scripts/monturas/monturas.lua: al comprar una montura)
     ProtocolGame.registerExtendedOpcode(115, function(protocol, opcode, buffer)
+        local r = buffer:match('^Z|(%a+)$') -- raza del personaje (server/scripts/razas/razas.lua)
+        if r then
+            raza = r
+            if modules.game_libro and modules.game_libro.alCambiarRama then
+                modules.game_libro.alCambiarRama()
+            end
+            return
+        end
         local palabras = buffer:match('^B|(.+)$')
         if palabras then
             return ponerEnBarra(palabras)

@@ -37,6 +37,11 @@ local function esFirma(s) -- habilidades de las ramas: 201-210, las del Brujo 21
     return s.rama or (s.id >= 201 and s.id <= 210) or (s.id >= 213 and s.id <= 215)
 end
 
+local function raza()
+    local t = modules.game_talentos
+    return t and t.getRaza and t.getRaza() or 'humano'
+end
+
 local function aprendida(nombre)
     local t = modules.game_talentos and modules.game_talentos.getAprendidos and modules.game_talentos.getAprendidos()
     return t and t[nombre] or false
@@ -74,7 +79,8 @@ local function hechizos(firmas)
         end
     end
     for _, s in pairs(SpellInfo.Default) do
-        if table.contains(s.vocations, v) and esFirma(s) == firmas and not ocultas[s.name] then
+        if table.contains(s.vocations, v) and esFirma(s) == firmas and not ocultas[s.name]
+            and (not s.raza or s.raza == raza()) then -- las raciales, solo las de tu raza
             table.insert(lista, s)
         end
     end

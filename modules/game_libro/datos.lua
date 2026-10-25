@@ -275,4 +275,13 @@ LIBRO_DATOS = {
         texto = 'Atraes a los enemigos a 4 casillas del objetivo a su lado y, 1 segundo después, estalla.' },
     ['Salva Implacable'] = { tipo = 'Ataque', rama = true, cifra = { 9.8, 1.4, 16.8, 2.1, 'daño por flecha' },
         texto = 'Quieto, disparas una flecha por segundo a tu enemigo durante 6 segundos (cada una gasta una flecha). Moverte la corta.' },
+    -- Raciales (25-oct, server/scripts/razas/razas.lua): sin coste de maná, 2 minutos de espera, no gastan el tiempo global.
+    ['Voluntad de Vigilia'] = { tipo = 'Racial',
+        texto = 'Humano. Te libras de la parálisis, la lentitud y las raíces. Pasivas: 5 % menos daño de muerte y +10 % de experiencia de Sastrería.' },
+    ['Furia de Hondahierro'] = { tipo = 'Racial',
+        texto = 'Orco. Durante 10 segundos haces un 10 % más de daño a los monstruos. Pasivas: 5 % menos daño de fuego y +10 % de experiencia de Carpintería.' },
+    ['Don de la Raíz'] = { tipo = 'Racial',
+        texto = 'Elfo. Recuperas el 15 % de tu vida máxima en 5 segundos. Pasivas: 5 % menos daño de energía y +10 % de experiencia de Alquimia.' },
+    ['Forma de Piedra'] = { tipo = 'Racial',
+        texto = 'Enano. Durante 8 segundos recibes un 10 % menos de daño y te quitas el veneno, el fuego y el sangrado. Pasivas: 5 % menos daño de tierra y +10 % de experiencia de Herrería.' },
 }
