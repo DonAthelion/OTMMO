@@ -13,7 +13,7 @@ local RECARGA = 15 * 60
 local ST_HOGAR, ST_USO, ST_DADA = 47200, 47201, 47202
 -- ponytail: caja de la isla (rehacer_vigilia.mts); Cripta, Fortaleza, sala y Tierras Grises quedan fuera.
 -- Si se abren áreas nuevas fuera de la caja, añadir su caja aquí.
-local ISLA = { { 1100, 1260, 1640, 1520 }, { 1330, 1040, 1700, 1262 }, { 1222, 1480, 1580, 2210 }, { 820, 1660, 1250, 2225 } } -- isla · Tierras Altas y su mina · Marismas de Cenagal con su tramo de tránsito y su cueva (construir_cenagal.mts + mover_cenagal.mts, dy 450) · Costa de las Campanas con la Senda del Salinero y el Puente de los Raqueros (construir_costa.mts)
+local ISLA = { { 1100, 1260, 1640, 1520 }, { 1330, 1040, 1700, 1262 }, { 1222, 1480, 1580, 2210 }, { 820, 1660, 1250, 2225 }, { 850, 2195, 1420, 3015 } } -- isla · Tierras Altas y su mina · Marismas de Cenagal con su tramo de tránsito y su cueva (construir_cenagal.mts + mover_cenagal.mts, dy 450) · Costa de las Campanas con la Senda del Salinero y el Puente de los Raqueros (construir_costa.mts) · Cicatriz de Vidrio con el Camino del Faro Caído y el del Muelle (construir_cicatriz.mts)
 
 -- 1 = templo del pueblo del jugador; el resto, posadas (posadero = nombre del NPC que la ofrece)
 Hogar.LUGARES = {
@@ -23,6 +23,7 @@ Hogar.LUGARES = {
 	{ nombre = "la posada de Fuerte Brasa", pos = Position(1485, 1219, 7), posadero = "Hilde" }, -- Tierras Altas
 	{ nombre = "La Garza Tersa, en Juncobruma", pos = Position(1381, 1988, 7), posadero = "Sabela" }, -- Marismas de Cenagal (CenagalPlano.hogar)
 	{ nombre = "La Campana Rota, en Salmuera", pos = Position(977, 1971, 7), posadero = "Celia" }, -- Costa de las Campanas (CostaPlano.hogar)
+	{ nombre = "El Martillo Tibio, en Hollín Alto", pos = Position(1076, 2712, 7), posadero = "Orsa" }, -- Cicatriz de Vidrio (CicatrizPlano.hogar)
 }
 
 local function enIsla(p)

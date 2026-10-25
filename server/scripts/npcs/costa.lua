@@ -210,6 +210,8 @@ local NPCS = {
 				return decir(npc, player, h, "Las cartas viejas de esta costa se las llevó el mar con el Bastión. Las pocas que quedan valen más que la sal de un año.")
 			elseif msg:find("ruta") then
 				return decir(npc, player, h, "La Última Ruta dibuja lo que la corona dejó de dibujar. Fenna, en Juncobruma, es de las nuestras. Aquí tenemos casa.")
+			elseif msg:find("gael") or msg:find("lente") or msg:find("paramo") then
+				return decir(npc, player, h, "Al sur, por el Camino del Faro Caído, la tierra se vuelve ceniza y luego vidrio. Mandé allí a Gael, mi aprendiz: lo encontrarás en Hollín Alto, la ciudad de los enanos fundidores.")
 			elseif msg:find("hollin") then
 				return decir(npc, player, h, "Contrabandistas. Compran todo lo que lleva nueve rayos y no preguntan qué es. Tienen un almacén en la Cala Negra, en la Playa.")
 			end

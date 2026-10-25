@@ -35,6 +35,7 @@ local ACTIVIDADES = {
 		bloqueo = function(p) return Cripta.bloqueado and Cripta.bloqueado(p:getGuid()) and "Ya recibiste su botín hoy" end },
 	{ id = "abadia", tipo = "Mazmorra", ficha = function() return Abadia and Abadia.disponible() and Abadia.FICHA or nil end }, -- Marismas de Cenagal (abadia/abadia.lua)
 	{ id = "bastion", tipo = "Mazmorra", ficha = function() return Bastion and Bastion.disponible() and Bastion.FICHA or nil end }, -- Costa de las Campanas (bastion/bastion.lua)
+	{ id = "fundicion", tipo = "Mazmorra", ficha = function() return Fundicion and Fundicion.disponible() and Fundicion.FICHA or nil end }, -- Cicatriz de Vidrio (fundicion/fundicion.lua)
 }
 local POR_ID = {}
 for _, a in ipairs(ACTIVIDADES) do

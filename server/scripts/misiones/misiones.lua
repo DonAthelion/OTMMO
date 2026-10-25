@@ -33,6 +33,8 @@ Misiones.TABLONES = {
 	vigilia = { nombre = "Tablón de Vigilia", pos = Position(1510, 1417, 7), item = 28268, aid = 46403 },
 	-- Costa de las Campanas: atril de la lonja de Salmuera (construir_costa.mts, CostaPlano.tablon); sin el mapa publicado no se crea
 	salmuera = { nombre = "Atril de Salmuera", pos = Position(995, 1981, 7), item = 28268, aid = 46405 },
+	-- Cicatriz de Vidrio: atril de la plaza del Crisol de Hollín Alto (construir_cicatriz.mts, CicatrizPlano.tablon); sin el mapa publicado no se crea
+	hollin = { nombre = "Atril de Hollín Alto", pos = Position(1106, 2733, 7), item = 28268, aid = 46406 },
 }
 
 local estado = {} -- [guid] = { [id] = { estado, prog = { [i] = n }, fecha } }
@@ -450,6 +452,11 @@ end
 function Misiones.enCurso(player, id)
 	local m = POR_ID[id]
 	return m ~= nil and estado[player:getGuid()] ~= nil and enCurso(player, m)
+end
+
+-- ¿la entregó alguna vez? (los NPC cambian de frase después: npcs/cicatriz.lua)
+function Misiones.hecha(player, id)
+	return estado[player:getGuid()] ~= nil and POR_ID[id] ~= nil and hecha(player, id)
 end
 
 function Misiones.progreso(player, id, i)

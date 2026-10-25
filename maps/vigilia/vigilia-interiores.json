@@ -600,6 +600,82 @@
      }
     }
    ]
+  },
+  {
+   "id": "ha-posada",
+   "nombre": "Hollín Alto: posada El Martillo Tibio (Orsa)",
+   "tipo": "posada",
+   "semillas": [
+    {
+     "x": 1071,
+     "y": 2714,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Orsa",
+     "pos": {
+      "x": 1066,
+      "y": 2706,
+      "z": 7
+     }
+    }
+   ],
+   "libres": [
+    {
+     "nombre": "hogar de Hollín Alto",
+     "pos": {
+      "x": 1076,
+      "y": 2712,
+      "z": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "ha-botica",
+   "nombre": "Hollín Alto: botica (Pelayo)",
+   "tipo": "tienda",
+   "semillas": [
+    {
+     "x": 1129,
+     "y": 2724,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Pelayo",
+     "pos": {
+      "x": 1126,
+      "y": 2720,
+      "z": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "ha-vidrio",
+   "nombre": "Hollín Alto: Taller del Vidrio (Quiteria)",
+   "tipo": "tienda",
+   "semillas": [
+    {
+     "x": 1106,
+     "y": 2724,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Quiteria",
+     "pos": {
+      "x": 1104,
+      "y": 2719,
+      "z": 7
+     }
+    }
+   ]
   }
  ]
 }

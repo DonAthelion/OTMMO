@@ -33877,10 +33877,10 @@
 		<attribute key="duration" value="60"/>
 		<attribute key="decayTo" value="0"/>
 	</item>
-	<item id="16153" article="an" name="iron loadstone">
+	<item id="16153" article="un" name="elitro de vidrio verde" plural="elitros de vidrio verde">
 		<attribute key="primarytype" value="taming items"/>
-		<attribute key="description" value="A hermit near Carlin might be able to tell you more about it"/>
-		<attribute key="weight" value="200"/>
+		<attribute key="description" value="Lo guardaba Maese Urd. Sirve para domar un escarabajo de vidrio (nivel 30). Usalo."/>
+		<attribute key="weight" value="150"/>
 	</item>
 	<item id="16154" article="a" name="glow wine">
 		<attribute key="primarytype" value="taming items"/>

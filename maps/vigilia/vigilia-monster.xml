@@ -3253,4 +3253,1287 @@
 		<monster name="Eco de Ceniza" x="0" y="-1" z="11" spawntime="90" />
 		<monster name="Eco de Ceniza" x="-1" y="2" z="11" spawntime="90" />
 	</monster>
+	<monster centerx="1004" centery="2655" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="-3" y="-2" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1053" centery="2650" centerz="7" radius="3">
+		<monster name="Cuervo de los Riscos" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Cuervo de los Riscos" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1079" centery="2652" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="-3" y="-2" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1103" centery="2650" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="-2" y="2" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1124" centery="2650" centerz="7" radius="3">
+		<monster name="Cuervo de los Riscos" x="-2" y="3" z="7" spawntime="75" />
+		<monster name="Cuervo de los Riscos" x="2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1154" centery="2651" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="1" y="2" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1177" centery="2653" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="-2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1205" centery="2654" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="-1" y="0" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1228" centery="2653" centerz="7" radius="3">
+		<monster name="Cuervo de los Riscos" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Cuervo de los Riscos" x="1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1253" centery="2651" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1277" centery="2653" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1001" centery="2677" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="3" y="1" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1028" centery="2676" centerz="7" radius="3">
+		<monster name="Cuervo de los Riscos" x="2" y="-3" z="7" spawntime="75" />
+		<monster name="Cuervo de los Riscos" x="-3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1052" centery="2676" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="-2" y="-3" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1080" centery="2675" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="2" y="0" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1105" centery="2675" centerz="7" radius="3">
+		<monster name="Cuervo de los Riscos" x="1" y="-3" z="7" spawntime="75" />
+		<monster name="Cuervo de los Riscos" x="0" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1124" centery="2675" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="0" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1000" centery="2701" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1025" centery="2702" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1149" centery="2704" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1004" centery="2730" centerz="7" radius="3">
+		<monster name="Cuervo de los Riscos" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Cuervo de los Riscos" x="1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1024" centery="2727" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="-1" y="-2" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1050" centery="2728" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="-1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1029" centery="2752" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="-2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1052" centery="2754" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="-1" y="-2" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="0" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1002" centery="2777" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="1" y="1" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1024" centery="2776" centerz="7" radius="3">
+		<monster name="Contrabandista Fundidor" x="3" y="1" z="7" spawntime="75" />
+		<monster name="Contrabandista Fundidor" x="1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1053" centery="2776" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="-3" y="-3" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="0" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1078" centery="2775" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="-3" y="-3" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1102" centery="2779" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="-3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1124" centery="2776" centerz="7" radius="3">
+		<monster name="Corredor del Hollin" x="-2" y="0" z="7" spawntime="75" />
+		<monster name="Corredor del Hollin" x="0" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1055" centery="2804" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="-3" y="-2" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1075" centery="2803" centerz="7" radius="3">
+		<monster name="Ciclope Fundidor" x="1" y="-3" z="7" spawntime="75" />
+		<monster name="Ciclope Fundidor" x="-2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1103" centery="2801" centerz="7" radius="3">
+		<monster name="Corredor del Hollin" x="2" y="2" z="7" spawntime="75" />
+		<monster name="Corredor del Hollin" x="-2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1129" centery="2805" centerz="7" radius="3">
+		<monster name="Ciclope de Carga" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Ciclope de Carga" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1155" centery="2803" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="3" y="1" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1178" centery="2799" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="-1" y="3" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1199" centery="2805" centerz="7" radius="3">
+		<monster name="Ciclope de Carga" x="-1" y="-3" z="7" spawntime="75" />
+		<monster name="Ciclope de Carga" x="-1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1230" centery="2801" centerz="7" radius="3">
+		<monster name="Ciclope de Carga" x="1" y="1" z="7" spawntime="75" />
+		<monster name="Ciclope de Carga" x="2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1250" centery="2800" centerz="7" radius="3">
+		<monster name="Corredor del Hollin" x="1" y="3" z="7" spawntime="75" />
+		<monster name="Corredor del Hollin" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1003" centery="2826" centerz="7" radius="3">
+		<monster name="Ciclope de Carga" x="3" y="-1" z="7" spawntime="75" />
+		<monster name="Ciclope de Carga" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1028" centery="2825" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1054" centery="2829" centerz="7" radius="3">
+		<monster name="Contrabandista Fundidor" x="-1" y="-2" z="7" spawntime="75" />
+		<monster name="Contrabandista Fundidor" x="1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1078" centery="2826" centerz="7" radius="3">
+		<monster name="Corredor del Hollin" x="2" y="-3" z="7" spawntime="75" />
+		<monster name="Corredor del Hollin" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1100" centery="2824" centerz="7" radius="3">
+		<monster name="Ciclope Fundidor" x="2" y="-2" z="7" spawntime="75" />
+		<monster name="Ciclope Fundidor" x="3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1125" centery="2826" centerz="7" radius="3">
+		<monster name="Corredor del Hollin" x="-2" y="-2" z="7" spawntime="75" />
+		<monster name="Corredor del Hollin" x="1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1151" centery="2825" centerz="7" radius="3">
+		<monster name="Ciclope de Carga" x="-1" y="-2" z="7" spawntime="75" />
+		<monster name="Ciclope de Carga" x="0" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1174" centery="2828" centerz="7" radius="3">
+		<monster name="Ciclope de Carga" x="-3" y="2" z="7" spawntime="75" />
+		<monster name="Ciclope de Carga" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1205" centery="2830" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1228" centery="2824" centerz="7" radius="3">
+		<monster name="Ciclope de Carga" x="-2" y="-2" z="7" spawntime="75" />
+		<monster name="Ciclope de Carga" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1249" centery="2824" centerz="7" radius="3">
+		<monster name="Contrabandista Fundidor" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Contrabandista Fundidor" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1000" centery="2854" centerz="7" radius="3">
+		<monster name="Ciclope de Carga" x="0" y="3" z="7" spawntime="75" />
+		<monster name="Ciclope de Carga" x="3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1052" centery="2855" centerz="7" radius="3">
+		<monster name="Ciclope de Carga" x="3" y="-2" z="7" spawntime="75" />
+		<monster name="Ciclope de Carga" x="2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1075" centery="2854" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="2" y="2" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1101" centery="2851" centerz="7" radius="3">
+		<monster name="Ciclope de Carga" x="3" y="-3" z="7" spawntime="75" />
+		<monster name="Ciclope de Carga" x="-2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1125" centery="2850" centerz="7" radius="3">
+		<monster name="Corredor del Hollin" x="2" y="-1" z="7" spawntime="75" />
+		<monster name="Corredor del Hollin" x="-2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1149" centery="2849" centerz="7" radius="3">
+		<monster name="Corredor del Hollin" x="2" y="0" z="7" spawntime="75" />
+		<monster name="Corredor del Hollin" x="2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1200" centery="2850" centerz="7" radius="3">
+		<monster name="Corredor del Hollin" x="-3" y="2" z="7" spawntime="75" />
+		<monster name="Corredor del Hollin" x="-2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1224" centery="2855" centerz="7" radius="3">
+		<monster name="Ciclope de Carga" x="-1" y="2" z="7" spawntime="75" />
+		<monster name="Ciclope de Carga" x="-2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1002" centery="2880" centerz="7" radius="3">
+		<monster name="Ciclope de Carga" x="-2" y="3" z="7" spawntime="75" />
+		<monster name="Ciclope de Carga" x="-1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1030" centery="2879" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1052" centery="2878" centerz="7" radius="3">
+		<monster name="Corredor del Hollin" x="-2" y="0" z="7" spawntime="75" />
+		<monster name="Corredor del Hollin" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1080" centery="2879" centerz="7" radius="3">
+		<monster name="Corredor del Hollin" x="-3" y="2" z="7" spawntime="75" />
+		<monster name="Corredor del Hollin" x="0" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1105" centery="2875" centerz="7" radius="3">
+		<monster name="Ciclope de Carga" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Ciclope de Carga" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1125" centery="2880" centerz="7" radius="3">
+		<monster name="Corredor del Hollin" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Corredor del Hollin" x="-1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1152" centery="2879" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="3" y="-1" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1177" centery="2878" centerz="7" radius="3">
+		<monster name="Corredor del Hollin" x="2" y="-1" z="7" spawntime="75" />
+		<monster name="Corredor del Hollin" x="2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1199" centery="2875" centerz="7" radius="3">
+		<monster name="Ciclope Fundidor" x="-1" y="1" z="7" spawntime="75" />
+		<monster name="Ciclope Fundidor" x="-2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1228" centery="2878" centerz="7" radius="3">
+		<monster name="Corredor del Hollin" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Corredor del Hollin" x="2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1255" centery="2875" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="-3" y="2" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="-2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1003" centery="2905" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="-3" y="3" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1029" centery="2903" centerz="7" radius="3">
+		<monster name="Ciclope de Carga" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Ciclope de Carga" x="0" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1051" centery="2900" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="1" y="3" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="-3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1077" centery="2905" centerz="7" radius="3">
+		<monster name="Ciclope de Carga" x="-2" y="0" z="7" spawntime="75" />
+		<monster name="Ciclope de Carga" x="2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1105" centery="2903" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="3" y="-1" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1127" centery="2901" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="3" y="1" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1155" centery="2903" centerz="7" radius="3">
+		<monster name="Corredor del Hollin" x="1" y="2" z="7" spawntime="75" />
+		<monster name="Corredor del Hollin" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1175" centery="2899" centerz="7" radius="3">
+		<monster name="Contrabandista Fundidor" x="-3" y="-1" z="7" spawntime="75" />
+		<monster name="Contrabandista Fundidor" x="1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1201" centery="2901" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="-3" y="0" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1224" centery="2904" centerz="7" radius="3">
+		<monster name="Ciclope de Carga" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Ciclope de Carga" x="-2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1253" centery="2900" centerz="7" radius="3">
+		<monster name="Ciclope Fundidor" x="0" y="-3" z="7" spawntime="75" />
+		<monster name="Ciclope Fundidor" x="-1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1003" centery="2929" centerz="7" radius="3">
+		<monster name="Contrabandista Fundidor" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Contrabandista Fundidor" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1029" centery="2925" centerz="7" radius="3">
+		<monster name="Corredor del Hollin" x="3" y="-1" z="7" spawntime="75" />
+		<monster name="Corredor del Hollin" x="3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1049" centery="2925" centerz="7" radius="3">
+		<monster name="Contrabandista Fundidor" x="2" y="-1" z="7" spawntime="75" />
+		<monster name="Contrabandista Fundidor" x="-3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1076" centery="2926" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="2" y="-3" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="-2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1099" centery="2928" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="-3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1129" centery="2924" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="-3" y="3" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="-2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1153" centery="2928" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="0" y="2" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1180" centery="2925" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1202" centery="2924" centerz="7" radius="3">
+		<monster name="Ciclope de Carga" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Ciclope de Carga" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1250" centery="2924" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="0" y="-3" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1033" centery="2797" centerz="7" radius="2">
+		<monster name="Contrabandista Fundidor" x="-1" y="2" z="7" spawntime="75" />
+		<monster name="Contrabandista Fundidor" x="-1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1026" centery="2803" centerz="7" radius="2">
+		<monster name="Contrabandista Fundidor" x="-2" y="2" z="7" spawntime="75" />
+		<monster name="Contrabandista Fundidor" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1036" centery="2800" centerz="7" radius="2">
+		<monster name="Contrabandista Fundidor" x="0" y="1" z="7" spawntime="75" />
+		<monster name="Contrabandista Fundidor" x="0" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1035" centery="2804" centerz="7" radius="2">
+		<monster name="Corredor del Hollin" x="2" y="-2" z="7" spawntime="75" />
+		<monster name="Corredor del Hollin" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1063" centery="2867" centerz="7" radius="2">
+		<monster name="Contrabandista Fundidor" x="0" y="1" z="7" spawntime="75" />
+		<monster name="Contrabandista Fundidor" x="-2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1056" centery="2873" centerz="7" radius="2">
+		<monster name="Contrabandista Fundidor" x="-2" y="-2" z="7" spawntime="75" />
+		<monster name="Contrabandista Fundidor" x="2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1066" centery="2870" centerz="7" radius="2">
+		<monster name="Contrabandista Fundidor" x="0" y="1" z="7" spawntime="75" />
+		<monster name="Contrabandista Fundidor" x="1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1065" centery="2874" centerz="7" radius="2">
+		<monster name="Corredor del Hollin" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Corredor del Hollin" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1183" centery="2847" centerz="7" radius="2">
+		<monster name="Contrabandista Fundidor" x="-2" y="2" z="7" spawntime="75" />
+		<monster name="Contrabandista Fundidor" x="0" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1176" centery="2853" centerz="7" radius="2">
+		<monster name="Contrabandista Fundidor" x="-1" y="1" z="7" spawntime="75" />
+		<monster name="Contrabandista Fundidor" x="1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1185" centery="2849" centerz="7" radius="2">
+		<monster name="Contrabandista Fundidor" x="2" y="0" z="7" spawntime="75" />
+		<monster name="Contrabandista Fundidor" x="1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1185" centery="2854" centerz="7" radius="2">
+		<monster name="Corredor del Hollin" x="-1" y="-2" z="7" spawntime="75" />
+		<monster name="Corredor del Hollin" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1179" centery="2678" centerz="7" radius="3">
+		<monster name="Golem de Vidrio" x="0" y="-3" z="7" spawntime="75" />
+		<monster name="Golem de Vidrio" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1203" centery="2677" centerz="7" radius="3">
+		<monster name="Golem de Vidrio" x="2" y="0" z="7" spawntime="75" />
+		<monster name="Golem de Vidrio" x="-1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1228" centery="2679" centerz="7" radius="3">
+		<monster name="Golem de Vidrio" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Golem de Vidrio" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1279" centery="2679" centerz="7" radius="3">
+		<monster name="Elemental de Brasa" x="3" y="-3" z="7" spawntime="75" />
+		<monster name="Elemental de Brasa" x="-3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1180" centery="2704" centerz="7" radius="3">
+		<monster name="Golem de Vidrio" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Golem de Vidrio" x="3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1229" centery="2704" centerz="7" radius="3">
+		<monster name="Golem de Vidrio" x="-3" y="2" z="7" spawntime="75" />
+		<monster name="Golem de Vidrio" x="1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1255" centery="2700" centerz="7" radius="3">
+		<monster name="Elemental de Destello" x="0" y="-3" z="7" spawntime="75" />
+		<monster name="Elemental de Destello" x="3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1280" centery="2703" centerz="7" radius="3">
+		<monster name="Golem de Vidrio" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Golem de Vidrio" x="2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1155" centery="2724" centerz="7" radius="3">
+		<monster name="Golem de Vidrio" x="2" y="-2" z="7" spawntime="75" />
+		<monster name="Golem de Vidrio" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1178" centery="2726" centerz="7" radius="3">
+		<monster name="Golem de Vidrio" x="-2" y="1" z="7" spawntime="75" />
+		<monster name="Golem de Vidrio" x="-2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1199" centery="2730" centerz="7" radius="3">
+		<monster name="Golem de Vidrio" x="1" y="1" z="7" spawntime="75" />
+		<monster name="Golem de Vidrio" x="3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1255" centery="2728" centerz="7" radius="3">
+		<monster name="Golem de Vidrio" x="-3" y="-1" z="7" spawntime="75" />
+		<monster name="Golem de Vidrio" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1279" centery="2727" centerz="7" radius="3">
+		<monster name="Golem de Vidrio" x="-1" y="-2" z="7" spawntime="75" />
+		<monster name="Golem de Vidrio" x="2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1174" centery="2752" centerz="7" radius="3">
+		<monster name="Golem de Vidrio" x="-1" y="-3" z="7" spawntime="75" />
+		<monster name="Golem de Vidrio" x="2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1203" centery="2753" centerz="7" radius="3">
+		<monster name="Elemental de Destello" x="1" y="-3" z="7" spawntime="75" />
+		<monster name="Elemental de Destello" x="-3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1253" centery="2749" centerz="7" radius="3">
+		<monster name="Elemental de Brasa" x="-1" y="2" z="7" spawntime="75" />
+		<monster name="Elemental de Brasa" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1276" centery="2754" centerz="7" radius="3">
+		<monster name="Elemental de Brasa" x="-3" y="-3" z="7" spawntime="75" />
+		<monster name="Elemental de Brasa" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1155" centery="2777" centerz="7" radius="3">
+		<monster name="Elemental de Brasa" x="-1" y="2" z="7" spawntime="75" />
+		<monster name="Elemental de Brasa" x="3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1174" centery="2776" centerz="7" radius="3">
+		<monster name="Elemental de Brasa" x="0" y="-3" z="7" spawntime="75" />
+		<monster name="Elemental de Brasa" x="3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1202" centery="2779" centerz="7" radius="3">
+		<monster name="Golem de Vidrio" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Golem de Vidrio" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1227" centery="2777" centerz="7" radius="3">
+		<monster name="Golem de Vidrio" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Golem de Vidrio" x="-2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1255" centery="2776" centerz="7" radius="3">
+		<monster name="Elemental de Brasa" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Elemental de Brasa" x="-3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1278" centery="2777" centerz="7" radius="3">
+		<monster name="Elemental de Brasa" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Elemental de Brasa" x="0" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1204" centery="2747" centerz="7" radius="2">
+		<monster name="Elemental de Destello" x="-1" y="-2" z="7" spawntime="75" />
+		<monster name="Elemental de Destello" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1214" centery="2748" centerz="7" radius="2">
+		<monster name="Elemental de Destello" x="2" y="2" z="7" spawntime="75" />
+		<monster name="Elemental de Destello" x="0" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1209" centery="2755" centerz="7" radius="2">
+		<monster name="Elemental de Destello" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Elemental de Destello" x="-1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1260" centery="2705" centerz="7" radius="2">
+		<monster name="Elemental de Destello" x="0" y="1" z="7" spawntime="75" />
+		<monster name="Elemental de Destello" x="1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1270" centery="2706" centerz="7" radius="2">
+		<monster name="Elemental de Destello" x="1" y="2" z="7" spawntime="75" />
+		<monster name="Elemental de Destello" x="-2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1265" centery="2713" centerz="7" radius="2">
+		<monster name="Elemental de Destello" x="-1" y="0" z="7" spawntime="75" />
+		<monster name="Elemental de Destello" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1316" centery="2829" centerz="7" radius="2">
+		<monster name="Elemental de Destello" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Elemental de Destello" x="2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1326" centery="2830" centerz="7" radius="2">
+		<monster name="Elemental de Destello" x="-1" y="2" z="7" spawntime="75" />
+		<monster name="Elemental de Destello" x="0" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1321" centery="2837" centerz="7" radius="2">
+		<monster name="Elemental de Destello" x="-1" y="0" z="7" spawntime="75" />
+		<monster name="Elemental de Destello" x="2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1301" centery="2651" centerz="7" radius="3">
+		<monster name="Guardia Colmillo" x="3" y="-1" z="7" spawntime="75" />
+		<monster name="Guardia Colmillo" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1327" centery="2655" centerz="7" radius="3">
+		<monster name="Guardia Colmillo" x="2" y="-1" z="7" spawntime="75" />
+		<monster name="Guardia Colmillo" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1351" centery="2652" centerz="7" radius="3">
+		<monster name="Golem de Vidrio" x="-1" y="2" z="7" spawntime="75" />
+		<monster name="Golem de Vidrio" x="1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1379" centery="2652" centerz="7" radius="3">
+		<monster name="Guardia Colmillo" x="2" y="2" z="7" spawntime="75" />
+		<monster name="Guardia Colmillo" x="-1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1303" centery="2727" centerz="7" radius="3">
+		<monster name="Guardia Colmillo" x="-1" y="2" z="7" spawntime="75" />
+		<monster name="Guardia Colmillo" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1302" centery="2753" centerz="7" radius="3">
+		<monster name="Guardia Colmillo" x="2" y="0" z="7" spawntime="75" />
+		<monster name="Guardia Colmillo" x="-3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1326" centery="2754" centerz="7" radius="3">
+		<monster name="Golem de Vidrio" x="3" y="-2" z="7" spawntime="75" />
+		<monster name="Golem de Vidrio" x="2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1354" centery="2749" centerz="7" radius="3">
+		<monster name="Golem de Vidrio" x="-2" y="-3" z="7" spawntime="75" />
+		<monster name="Golem de Vidrio" x="3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1377" centery="2751" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="-2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1302" centery="2779" centerz="7" radius="3">
+		<monster name="Golem de Vidrio" x="-2" y="0" z="7" spawntime="75" />
+		<monster name="Golem de Vidrio" x="1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1324" centery="2780" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="3" y="1" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="-3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1353" centery="2774" centerz="7" radius="3">
+		<monster name="Guardia Colmillo" x="-2" y="2" z="7" spawntime="75" />
+		<monster name="Guardia Colmillo" x="1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1377" centery="2777" centerz="7" radius="3">
+		<monster name="Guardia Colmillo" x="-3" y="0" z="7" spawntime="75" />
+		<monster name="Guardia Colmillo" x="0" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1315" centery="2675" centerz="6" radius="3">
+		<monster name="Guardia Colmillo" x="-1" y="2" z="6" spawntime="75" />
+		<monster name="Guardia Colmillo" x="2" y="-3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1342" centery="2677" centerz="6" radius="3">
+		<monster name="Guardia Colmillo" x="-1" y="3" z="6" spawntime="75" />
+		<monster name="Guardia Colmillo" x="-3" y="0" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1364" centery="2681" centerz="6" radius="3">
+		<monster name="Guardia Colmillo" x="0" y="3" z="6" spawntime="75" />
+		<monster name="Guardia Colmillo" x="-1" y="-3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1317" centery="2704" centerz="6" radius="3">
+		<monster name="Guardia Colmillo" x="-3" y="0" z="6" spawntime="75" />
+		<monster name="Guardia Colmillo" x="1" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1367" centery="2705" centerz="6" radius="3">
+		<monster name="Guardia Colmillo" x="-3" y="-1" z="6" spawntime="75" />
+		<monster name="Guardia Colmillo" x="0" y="0" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1312" centery="2731" centerz="6" radius="3">
+		<monster name="Golem de Vidrio" x="2" y="1" z="6" spawntime="75" />
+		<monster name="Golem de Vidrio" x="0" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1340" centery="2733" centerz="6" radius="3">
+		<monster name="Golem de Vidrio" x="1" y="-2" z="6" spawntime="75" />
+		<monster name="Golem de Vidrio" x="-1" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1368" centery="2731" centerz="6" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="1" y="3" z="6" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="2" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1320" centery="2769" centerz="7" radius="2">
+		<monster name="Guardia Colmillo" x="2" y="-1" z="7" spawntime="75" />
+		<monster name="Guardia Colmillo" x="-2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1355" centery="2782" centerz="7" radius="2">
+		<monster name="Guardia Colmillo" x="-2" y="2" z="7" spawntime="75" />
+		<monster name="Guardia Colmillo" x="0" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1376" centery="2761" centerz="7" radius="2">
+		<monster name="Guardia Colmillo" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Guardia Colmillo" x="0" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1327" centery="2800" centerz="7" radius="3">
+		<monster name="Guardia Colmillo" x="-3" y="-2" z="7" spawntime="75" />
+		<monster name="Guardia Colmillo" x="1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1351" centery="2802" centerz="7" radius="3">
+		<monster name="Ciclope Fundidor" x="3" y="-1" z="7" spawntime="75" />
+		<monster name="Ciclope Fundidor" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1376" centery="2803" centerz="7" radius="3">
+		<monster name="Guardia Colmillo" x="2" y="0" z="7" spawntime="75" />
+		<monster name="Guardia Colmillo" x="-2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1353" centery="2826" centerz="7" radius="3">
+		<monster name="Ciclope Fundidor" x="-1" y="-2" z="7" spawntime="75" />
+		<monster name="Ciclope Fundidor" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1379" centery="2827" centerz="7" radius="3">
+		<monster name="Elemental de Brasa" x="1" y="1" z="7" spawntime="75" />
+		<monster name="Elemental de Brasa" x="0" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1330" centery="2851" centerz="7" radius="3">
+		<monster name="Ciclope Fundidor" x="-2" y="0" z="7" spawntime="75" />
+		<monster name="Ciclope Fundidor" x="-3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1353" centery="2849" centerz="7" radius="3">
+		<monster name="Elemental de Brasa" x="1" y="-3" z="7" spawntime="75" />
+		<monster name="Elemental de Brasa" x="-1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1380" centery="2854" centerz="7" radius="3">
+		<monster name="Elemental de Brasa" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Elemental de Brasa" x="0" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1278" centery="2878" centerz="7" radius="3">
+		<monster name="Golem de Vidrio" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Golem de Vidrio" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1299" centery="2880" centerz="7" radius="3">
+		<monster name="Ciclope Fundidor" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Ciclope Fundidor" x="-2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1329" centery="2879" centerz="7" radius="3">
+		<monster name="Ciclope Fundidor" x="3" y="-3" z="7" spawntime="75" />
+		<monster name="Ciclope Fundidor" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1355" centery="2877" centerz="7" radius="3">
+		<monster name="Golem de Vidrio" x="-1" y="2" z="7" spawntime="75" />
+		<monster name="Golem de Vidrio" x="1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1376" centery="2879" centerz="7" radius="3">
+		<monster name="Ciclope Fundidor" x="-3" y="-1" z="7" spawntime="75" />
+		<monster name="Ciclope Fundidor" x="2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1276" centery="2903" centerz="7" radius="3">
+		<monster name="Guardia Colmillo" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Guardia Colmillo" x="-1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1276" centery="2927" centerz="7" radius="3">
+		<monster name="Ciclope Fundidor" x="-3" y="0" z="7" spawntime="75" />
+		<monster name="Ciclope Fundidor" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1290" centery="2889" centerz="6" radius="3">
+		<monster name="Ciclope Fundidor" x="-2" y="0" z="6" spawntime="75" />
+		<monster name="Ciclope Fundidor" x="-1" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1289" centery="2911" centerz="6" radius="3">
+		<monster name="Ciclope Fundidor" x="3" y="1" z="6" spawntime="75" />
+		<monster name="Ciclope Fundidor" x="-2" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1316" centery="2909" centerz="6" radius="3">
+		<monster name="Ciclope Fundidor" x="0" y="-1" z="6" spawntime="75" />
+		<monster name="Ciclope Fundidor" x="0" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1340" centery="2913" centerz="6" radius="3">
+		<monster name="Elemental de Brasa" x="-1" y="0" z="6" spawntime="75" />
+		<monster name="Elemental de Brasa" x="0" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1369" centery="2913" centerz="6" radius="3">
+		<monster name="Elemental de Brasa" x="-1" y="2" z="6" spawntime="75" />
+		<monster name="Elemental de Brasa" x="2" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1394" centery="2912" centerz="6" radius="3">
+		<monster name="Elemental de Brasa" x="0" y="3" z="6" spawntime="75" />
+		<monster name="Elemental de Brasa" x="0" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="895" centery="2250" centerz="7" radius="3">
+		<monster name="Cuervo de los Riscos" x="-1" y="-3" z="7" spawntime="75" />
+		<monster name="Cuervo de los Riscos" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="914" centery="2262" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="3" y="-1" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="0" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="892" centery="2277" centerz="7" radius="3">
+		<monster name="Cuervo de los Riscos" x="-2" y="3" z="7" spawntime="75" />
+		<monster name="Cuervo de los Riscos" x="3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="909" centery="2292" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="2" y="-2" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="-3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="885" centery="2304" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="879" centery="2347" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="0" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="904" centery="2360" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="0" y="-3" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="884" centery="2376" centerz="7" radius="3">
+		<monster name="Cuervo de los Riscos" x="-3" y="-2" z="7" spawntime="75" />
+		<monster name="Cuervo de los Riscos" x="1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="914" centery="2384" centerz="7" radius="3">
+		<monster name="Cuervo de los Riscos" x="2" y="2" z="7" spawntime="75" />
+		<monster name="Cuervo de los Riscos" x="-3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="897" centery="2394" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="0" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="928" centery="2407" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="900" centery="2419" centerz="7" radius="3">
+		<monster name="Cuervo de los Riscos" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Cuervo de los Riscos" x="1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="930" centery="2429" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="-1" y="1" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="0" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="914" centery="2438" centerz="7" radius="3">
+		<monster name="Cuervo de los Riscos" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Cuervo de los Riscos" x="0" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="947" centery="2452" centerz="7" radius="3">
+		<monster name="Cuervo de los Riscos" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Cuervo de los Riscos" x="-1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="918" centery="2462" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="1" y="3" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="957" centery="2476" centerz="7" radius="3">
+		<monster name="Cuervo de los Riscos" x="-3" y="-1" z="7" spawntime="75" />
+		<monster name="Cuervo de los Riscos" x="1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="937" centery="2486" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="1" y="1" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="-1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="968" centery="2495" centerz="7" radius="3">
+		<monster name="Cuervo de los Riscos" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Cuervo de los Riscos" x="0" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="949" centery="2506" centerz="7" radius="3">
+		<monster name="Cuervo de los Riscos" x="-3" y="3" z="7" spawntime="75" />
+		<monster name="Cuervo de los Riscos" x="1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="975" centery="2516" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="-1" y="1" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="-3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="958" centery="2523" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="989" centery="2534" centerz="7" radius="3">
+		<monster name="Cuervo de los Riscos" x="-3" y="0" z="7" spawntime="75" />
+		<monster name="Cuervo de los Riscos" x="-2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="972" centery="2547" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1014" centery="2581" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="-3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="991" centery="2595" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="-2" y="2" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="-3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1027" centery="2607" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="-1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1008" centery="2620" centerz="7" radius="3">
+		<monster name="Cuervo de los Riscos" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Cuervo de los Riscos" x="3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1036" centery="2627" centerz="7" radius="3">
+		<monster name="Escarabajo de Cristal" x="3" y="-1" z="7" spawntime="75" />
+		<monster name="Escarabajo de Cristal" x="1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1013" centery="2636" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="3" y="2" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="0" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1038" centery="2645" centerz="7" radius="3">
+		<monster name="Eco de Ceniza Antiguo" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza Antiguo" x="1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1229" centery="2770" centerz="8" radius="4">
+		<monster name="Arana de Cristal" x="2" y="3" z="8" spawntime="90" />
+		<monster name="Arana de Cristal" x="4" y="3" z="8" spawntime="90" />
+		<monster name="Arana de Cristal" x="-4" y="-3" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1225" centery="2773" centerz="8" radius="4">
+		<monster name="Arana de Cristal" x="1" y="-3" z="8" spawntime="90" />
+		<monster name="Arana de Cristal" x="-4" y="1" z="8" spawntime="90" />
+		<monster name="Arana de Cristal" x="3" y="-4" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1223" centery="2768" centerz="8" radius="4">
+		<monster name="Arana de Cristal" x="-3" y="2" z="8" spawntime="90" />
+		<monster name="Arana de Cristal" x="-1" y="1" z="8" spawntime="90" />
+		<monster name="Arana de Cristal" x="2" y="-3" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1229" centery="2768" centerz="8" radius="4">
+		<monster name="Arana de Cristal" x="-3" y="2" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1271" centery="2760" centerz="8" radius="4">
+		<monster name="Escarabajo de Cristal" x="-4" y="3" z="8" spawntime="90" />
+		<monster name="Escarabajo de Cristal" x="-3" y="4" z="8" spawntime="90" />
+		<monster name="Escarabajo de Cristal" x="-1" y="1" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1267" centery="2763" centerz="8" radius="4">
+		<monster name="Escarabajo de Cristal" x="-2" y="-3" z="8" spawntime="90" />
+		<monster name="Escarabajo de Cristal" x="2" y="3" z="8" spawntime="90" />
+		<monster name="Escarabajo de Cristal" x="-2" y="-2" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1265" centery="2758" centerz="8" radius="4">
+		<monster name="Escarabajo de Cristal" x="1" y="-1" z="8" spawntime="90" />
+		<monster name="Escarabajo de Cristal" x="-3" y="0" z="8" spawntime="90" />
+		<monster name="Escarabajo de Cristal" x="2" y="-3" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1271" centery="2758" centerz="8" radius="4">
+		<monster name="Escarabajo de Cristal" x="0" y="0" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1208" centery="2805" centerz="8" radius="4">
+		<monster name="Escarabajo de Cristal" x="0" y="2" z="8" spawntime="90" />
+		<monster name="Escarabajo de Cristal" x="1" y="-4" z="8" spawntime="90" />
+		<monster name="Escarabajo de Cristal" x="-4" y="-3" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1204" centery="2808" centerz="8" radius="4">
+		<monster name="Escarabajo de Cristal" x="-4" y="1" z="8" spawntime="90" />
+		<monster name="Escarabajo de Cristal" x="3" y="1" z="8" spawntime="90" />
+		<monster name="Escarabajo de Cristal" x="3" y="3" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1202" centery="2803" centerz="8" radius="4">
+		<monster name="Escarabajo de Cristal" x="-1" y="1" z="8" spawntime="90" />
+		<monster name="Escarabajo de Cristal" x="1" y="0" z="8" spawntime="90" />
+		<monster name="Escarabajo de Cristal" x="1" y="4" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1208" centery="2803" centerz="8" radius="4">
+		<monster name="Escarabajo de Cristal" x="-1" y="-3" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1293" centery="2804" centerz="8" radius="4">
+		<monster name="Arana de Cristal" x="3" y="-2" z="8" spawntime="90" />
+		<monster name="Arana de Cristal" x="0" y="2" z="8" spawntime="90" />
+		<monster name="Arana de Cristal" x="4" y="1" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1289" centery="2807" centerz="8" radius="4">
+		<monster name="Arana de Cristal" x="3" y="-3" z="8" spawntime="90" />
+		<monster name="Arana de Cristal" x="-4" y="-2" z="8" spawntime="90" />
+		<monster name="Arana de Cristal" x="1" y="3" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1287" centery="2802" centerz="8" radius="4">
+		<monster name="Arana de Cristal" x="3" y="-2" z="8" spawntime="90" />
+		<monster name="Arana de Cristal" x="0" y="-1" z="8" spawntime="90" />
+		<monster name="Arana de Cristal" x="2" y="4" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1293" centery="2802" centerz="8" radius="4">
+		<monster name="Arana de Cristal" x="3" y="4" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1244" centery="2832" centerz="8" radius="2">
+		<monster name="Escarabajo de Cristal" x="1" y="2" z="8" spawntime="90" />
+		<monster name="Escarabajo de Cristal" x="0" y="1" z="8" spawntime="90" />
+		<monster name="Escarabajo de Cristal" x="0" y="-1" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1240" centery="2831" centerz="8" radius="2">
+		<monster name="Escarabajo de Cristal" x="1" y="0" z="8" spawntime="90" />
+		<monster name="Escarabajo de Cristal" x="-2" y="2" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1195" centery="2760" centerz="8" radius="3">
+		<monster name="Escarabajo de Cristal" x="-1" y="3" z="8" spawntime="90" />
+		<monster name="Escarabajo de Cristal" x="0" y="0" z="8" spawntime="90" />
+		<monster name="Escarabajo de Cristal" x="-3" y="3" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1190" centery="2760" centerz="8" radius="3">
+		<monster name="Escarabajo de Cristal" x="-2" y="2" z="8" spawntime="90" />
+		<monster name="Escarabajo de Cristal" x="3" y="2" z="8" spawntime="90" />
+		<monster name="Escarabajo de Cristal" x="3" y="1" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="1225" centery="2745" centerz="9" radius="4">
+		<monster name="Golem de Vidrio" x="-3" y="-1" z="9" spawntime="90" />
+		<monster name="Golem de Vidrio" x="-1" y="-1" z="9" spawntime="90" />
+		<monster name="Golem de Vidrio" x="0" y="-1" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1222" centery="2748" centerz="9" radius="4">
+		<monster name="Golem de Vidrio" x="2" y="3" z="9" spawntime="90" />
+		<monster name="Golem de Vidrio" x="-4" y="2" z="9" spawntime="90" />
+		<monster name="Golem de Vidrio" x="-3" y="-1" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1219" centery="2746" centerz="9" radius="4">
+		<monster name="Golem de Vidrio" x="2" y="0" z="9" spawntime="90" />
+		<monster name="Golem de Vidrio" x="4" y="3" z="9" spawntime="90" />
+		<monster name="Golem de Vidrio" x="1" y="3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1221" centery="2742" centerz="9" radius="4">
+		<monster name="Golem de Vidrio" x="-3" y="2" z="9" spawntime="90" />
+		<monster name="Golem de Vidrio" x="-4" y="3" z="9" spawntime="90" />
+		<monster name="Golem de Vidrio" x="3" y="3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1225" centery="2743" centerz="9" radius="4">
+		<monster name="Golem de Vidrio" x="0" y="2" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1285" centery="2746" centerz="9" radius="4">
+		<monster name="Arana de Cristal" x="-3" y="4" z="9" spawntime="90" />
+		<monster name="Arana de Cristal" x="0" y="-4" z="9" spawntime="90" />
+		<monster name="Arana de Cristal" x="-2" y="1" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1282" centery="2749" centerz="9" radius="4">
+		<monster name="Arana de Cristal" x="2" y="-1" z="9" spawntime="90" />
+		<monster name="Arana de Cristal" x="1" y="-3" z="9" spawntime="90" />
+		<monster name="Arana de Cristal" x="-3" y="1" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1279" centery="2745" centerz="9" radius="4">
+		<monster name="Arana de Cristal" x="3" y="-4" z="9" spawntime="90" />
+		<monster name="Arana de Cristal" x="-2" y="3" z="9" spawntime="90" />
+		<monster name="Arana de Cristal" x="4" y="-3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1283" centery="2743" centerz="9" radius="4">
+		<monster name="Arana de Cristal" x="-1" y="1" z="9" spawntime="90" />
+		<monster name="Arana de Cristal" x="2" y="-1" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1233" centery="2802" centerz="9" radius="4">
+		<monster name="Arana de Cristal" x="1" y="2" z="9" spawntime="90" />
+		<monster name="Arana de Cristal" x="0" y="2" z="9" spawntime="90" />
+		<monster name="Arana de Cristal" x="-3" y="-1" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1230" centery="2805" centerz="9" radius="4">
+		<monster name="Arana de Cristal" x="3" y="1" z="9" spawntime="90" />
+		<monster name="Arana de Cristal" x="3" y="2" z="9" spawntime="90" />
+		<monster name="Arana de Cristal" x="2" y="-4" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1227" centery="2803" centerz="9" radius="4">
+		<monster name="Arana de Cristal" x="0" y="0" z="9" spawntime="90" />
+		<monster name="Arana de Cristal" x="4" y="-4" z="9" spawntime="90" />
+		<monster name="Arana de Cristal" x="-1" y="-3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1229" centery="2799" centerz="9" radius="4">
+		<monster name="Arana de Cristal" x="1" y="0" z="9" spawntime="90" />
+		<monster name="Arana de Cristal" x="4" y="-2" z="9" spawntime="90" />
+		<monster name="Arana de Cristal" x="2" y="-1" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1233" centery="2800" centerz="9" radius="4">
+		<monster name="Arana de Cristal" x="-4" y="1" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1289" centery="2796" centerz="9" radius="4">
+		<monster name="Golem de Vidrio" x="-4" y="-4" z="9" spawntime="90" />
+		<monster name="Golem de Vidrio" x="2" y="3" z="9" spawntime="90" />
+		<monster name="Golem de Vidrio" x="-1" y="-1" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1286" centery="2799" centerz="9" radius="4">
+		<monster name="Golem de Vidrio" x="4" y="0" z="9" spawntime="90" />
+		<monster name="Golem de Vidrio" x="0" y="-2" z="9" spawntime="90" />
+		<monster name="Golem de Vidrio" x="0" y="3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1283" centery="2795" centerz="9" radius="4">
+		<monster name="Golem de Vidrio" x="2" y="0" z="9" spawntime="90" />
+		<monster name="Golem de Vidrio" x="3" y="1" z="9" spawntime="90" />
+		<monster name="Golem de Vidrio" x="-2" y="-3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1287" centery="2793" centerz="9" radius="4">
+		<monster name="Golem de Vidrio" x="3" y="-1" z="9" spawntime="90" />
+		<monster name="Golem de Vidrio" x="0" y="-2" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1205" centery="2772" centerz="9" radius="2">
+		<monster name="Arana de Cristal" x="-1" y="2" z="9" spawntime="90" />
+		<monster name="Arana de Cristal" x="1" y="-1" z="9" spawntime="90" />
+		<monster name="Arana de Cristal" x="-1" y="0" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1201" centery="2772" centerz="9" radius="2">
+		<monster name="Arana de Cristal" x="1" y="1" z="9" spawntime="90" />
+		<monster name="Arana de Cristal" x="2" y="2" z="9" spawntime="90" />
+		<monster name="Arana de Cristal" x="-1" y="-1" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="1247" centery="2762" centerz="10" radius="4">
+		<monster name="Gusano de Fulgurita" x="0" y="-1" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-2" y="2" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="1" y="-2" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1246" centery="2764" centerz="10" radius="4">
+		<monster name="Gusano de Fulgurita" x="2" y="-4" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="2" y="3" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-2" y="-1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1243" centery="2765" centerz="10" radius="4">
+		<monster name="Gusano de Fulgurita" x="-3" y="1" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-1" y="0" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="4" y="-1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1241" centery="2763" centerz="10" radius="4">
+		<monster name="Gusano de Fulgurita" x="-2" y="3" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="0" y="-2" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-1" y="-3" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1241" centery="2761" centerz="10" radius="4">
+		<monster name="Gusano de Fulgurita" x="3" y="4" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-4" y="-4" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="2" y="4" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1243" centery="2759" centerz="10" radius="4">
+		<monster name="Gusano de Fulgurita" x="0" y="-2" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="4" y="4" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-2" y="3" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1246" centery="2760" centerz="10" radius="4">
+		<monster name="Gusano de Fulgurita" x="-2" y="0" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="4" y="-4" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-1" y="3" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1213" centery="2732" centerz="10" radius="3">
+		<monster name="Golem de Vidrio" x="-3" y="0" z="10" spawntime="90" />
+		<monster name="Golem de Vidrio" x="1" y="2" z="10" spawntime="90" />
+		<monster name="Golem de Vidrio" x="1" y="0" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1211" centery="2734" centerz="10" radius="3">
+		<monster name="Golem de Vidrio" x="3" y="-3" z="10" spawntime="90" />
+		<monster name="Golem de Vidrio" x="2" y="-3" z="10" spawntime="90" />
+		<monster name="Golem de Vidrio" x="-3" y="2" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1208" centery="2733" centerz="10" radius="3">
+		<monster name="Golem de Vidrio" x="2" y="-3" z="10" spawntime="90" />
+		<monster name="Golem de Vidrio" x="0" y="3" z="10" spawntime="90" />
+		<monster name="Golem de Vidrio" x="-1" y="-1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1208" centery="2730" centerz="10" radius="3">
+		<monster name="Golem de Vidrio" x="-1" y="0" z="10" spawntime="90" />
+		<monster name="Golem de Vidrio" x="0" y="-1" z="10" spawntime="90" />
+		<monster name="Golem de Vidrio" x="2" y="3" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1212" centery="2730" centerz="10" radius="3">
+		<monster name="Golem de Vidrio" x="-3" y="0" z="10" spawntime="90" />
+		<monster name="Golem de Vidrio" x="-2" y="0" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1281" centery="2732" centerz="10" radius="3">
+		<monster name="Gusano de Fulgurita" x="0" y="-1" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="1" y="2" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-1" y="-2" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1279" centery="2734" centerz="10" radius="3">
+		<monster name="Gusano de Fulgurita" x="-1" y="1" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-2" y="-2" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-3" y="-3" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1276" centery="2733" centerz="10" radius="3">
+		<monster name="Gusano de Fulgurita" x="2" y="0" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="2" y="2" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="3" y="-1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1276" centery="2730" centerz="10" radius="3">
+		<monster name="Gusano de Fulgurita" x="-2" y="2" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-2" y="-1" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="3" y="0" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1280" centery="2730" centerz="10" radius="3">
+		<monster name="Gusano de Fulgurita" x="-2" y="-2" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-2" y="1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1293" centery="2772" centerz="10" radius="3">
+		<monster name="Gusano de Fulgurita" x="-1" y="0" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-3" y="-3" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-1" y="1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1291" centery="2774" centerz="10" radius="3">
+		<monster name="Gusano de Fulgurita" x="2" y="0" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-1" y="-3" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-1" y="-2" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1288" centery="2773" centerz="10" radius="3">
+		<monster name="Gusano de Fulgurita" x="1" y="-2" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="3" y="1" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-2" y="0" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1288" centery="2770" centerz="10" radius="3">
+		<monster name="Gusano de Fulgurita" x="2" y="2" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="0" y="1" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-1" y="3" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1292" centery="2770" centerz="10" radius="3">
+		<monster name="Gusano de Fulgurita" x="-2" y="1" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-3" y="0" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1221" centery="2792" centerz="10" radius="3">
+		<monster name="Golem de Vidrio" x="-2" y="1" z="10" spawntime="90" />
+		<monster name="Golem de Vidrio" x="1" y="1" z="10" spawntime="90" />
+		<monster name="Golem de Vidrio" x="-3" y="-2" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1219" centery="2794" centerz="10" radius="3">
+		<monster name="Golem de Vidrio" x="-1" y="2" z="10" spawntime="90" />
+		<monster name="Golem de Vidrio" x="-3" y="1" z="10" spawntime="90" />
+		<monster name="Golem de Vidrio" x="3" y="2" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1216" centery="2793" centerz="10" radius="3">
+		<monster name="Golem de Vidrio" x="0" y="-3" z="10" spawntime="90" />
+		<monster name="Golem de Vidrio" x="-2" y="0" z="10" spawntime="90" />
+		<monster name="Golem de Vidrio" x="2" y="-1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1216" centery="2790" centerz="10" radius="3">
+		<monster name="Golem de Vidrio" x="3" y="-2" z="10" spawntime="90" />
+		<monster name="Golem de Vidrio" x="1" y="1" z="10" spawntime="90" />
+		<monster name="Golem de Vidrio" x="2" y="-2" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1220" centery="2790" centerz="10" radius="3">
+		<monster name="Golem de Vidrio" x="-1" y="3" z="10" spawntime="90" />
+		<monster name="Golem de Vidrio" x="-3" y="-1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1258" centery="2806" centerz="10" radius="2">
+		<monster name="Gusano de Fulgurita" x="-2" y="2" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-1" y="0" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-2" y="-2" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1255" centery="2808" centerz="10" radius="2">
+		<monster name="Gusano de Fulgurita" x="1" y="0" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-2" y="-2" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="0" y="-1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1255" centery="2804" centerz="10" radius="2">
+		<monster name="Gusano de Fulgurita" x="1" y="-1" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="1" y="1" z="10" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="2" y="-1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="1259" centery="2752" centerz="11" radius="5">
+		<monster name="Gusano de Fulgurita" x="1" y="4" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-4" y="5" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-5" y="4" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="1258" centery="2757" centerz="11" radius="5">
+		<monster name="Gusano de Fulgurita" x="-1" y="3" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="1" y="-3" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-3" y="-1" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="1254" centery="2760" centerz="11" radius="5">
+		<monster name="Gusano de Fulgurita" x="-5" y="-1" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="1" y="1" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-1" y="0" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="1250" centery="2761" centerz="11" radius="5">
+		<monster name="Gusano de Fulgurita" x="1" y="0" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="3" y="1" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="4" y="-3" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="1245" centery="2760" centerz="11" radius="5">
+		<monster name="Gusano de Fulgurita" x="2" y="3" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="0" y="3" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="1" y="4" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="1242" centery="2756" centerz="11" radius="5">
+		<monster name="Gusano de Fulgurita" x="5" y="2" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-3" y="-4" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="3" y="2" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="1241" centery="2751" centerz="11" radius="5">
+		<monster name="Gusano de Fulgurita" x="-1" y="-3" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="2" y="-1" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="0" y="4" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="1243" centery="2746" centerz="11" radius="5">
+		<monster name="Gusano de Fulgurita" x="2" y="2" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-2" y="2" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="1" y="4" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="1246" centery="2743" centerz="11" radius="5">
+		<monster name="Gusano de Fulgurita" x="-2" y="3" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-2" y="1" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-1" y="0" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="1251" centery="2743" centerz="11" radius="5">
+		<monster name="Gusano de Fulgurita" x="4" y="1" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="4" y="2" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-2" y="1" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="1256" centery="2745" centerz="11" radius="5">
+		<monster name="Gusano de Fulgurita" x="-1" y="-1" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="1" y="-1" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="0" y="0" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="1258" centery="2748" centerz="11" radius="5">
+		<monster name="Gusano de Fulgurita" x="1" y="5" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-4" y="-3" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="1218" centery="2736" centerz="11" radius="2">
+		<monster name="Eco de Ceniza Antiguo" x="-1" y="-2" z="11" spawntime="90" />
+		<monster name="Eco de Ceniza Antiguo" x="-2" y="0" z="11" spawntime="90" />
+		<monster name="Eco de Ceniza Antiguo" x="1" y="-1" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="1210" centery="2735" centerz="11" radius="2">
+		<monster name="Eco de Ceniza Antiguo" x="2" y="1" z="11" spawntime="90" />
+		<monster name="Eco de Ceniza Antiguo" x="2" y="2" z="11" spawntime="90" />
+		<monster name="Eco de Ceniza Antiguo" x="1" y="1" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="1292" centery="2776" centerz="11" radius="2">
+		<monster name="Golem de Vidrio" x="-2" y="0" z="11" spawntime="90" />
+		<monster name="Golem de Vidrio" x="-2" y="-1" z="11" spawntime="90" />
+		<monster name="Golem de Vidrio" x="-1" y="1" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="1284" centery="2776" centerz="11" radius="2">
+		<monster name="Golem de Vidrio" x="0" y="-1" z="11" spawntime="90" />
+		<monster name="Golem de Vidrio" x="0" y="2" z="11" spawntime="90" />
+		<monster name="Golem de Vidrio" x="0" y="1" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="1241" centery="2782" centerz="11" radius="2">
+		<monster name="Gusano de Fulgurita" x="-1" y="-1" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="-2" y="-2" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="1" y="2" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="1236" centery="2779" centerz="11" radius="2">
+		<monster name="Gusano de Fulgurita" x="1" y="1" z="11" spawntime="90" />
+		<monster name="Gusano de Fulgurita" x="1" y="0" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="1239" centery="2752" centerz="12" radius="4">
+		<monster name="Eco de Ceniza Antiguo" x="-4" y="-3" z="12" spawntime="90" />
+		<monster name="Eco de Ceniza Antiguo" x="-3" y="-4" z="12" spawntime="90" />
+		<monster name="Eco de Ceniza Antiguo" x="-4" y="3" z="12" spawntime="90" />
+	</monster>
+	<monster centerx="1232" centery="2759" centerz="12" radius="4">
+		<monster name="Eco de Ceniza Antiguo" x="1" y="-2" z="12" spawntime="90" />
+		<monster name="Eco de Ceniza Antiguo" x="3" y="2" z="12" spawntime="90" />
+		<monster name="Eco de Ceniza Antiguo" x="-2" y="-3" z="12" spawntime="90" />
+	</monster>
+	<monster centerx="1225" centery="2752" centerz="12" radius="4">
+		<monster name="Eco de Ceniza Antiguo" x="4" y="-3" z="12" spawntime="90" />
+		<monster name="Eco de Ceniza Antiguo" x="-2" y="0" z="12" spawntime="90" />
+		<monster name="Eco de Ceniza Antiguo" x="2" y="0" z="12" spawntime="90" />
+	</monster>
+	<monster centerx="1232" centery="2745" centerz="12" radius="4">
+		<monster name="Eco de Ceniza Antiguo" x="2" y="-1" z="12" spawntime="90" />
+		<monster name="Eco de Ceniza Antiguo" x="1" y="-2" z="12" spawntime="90" />
+		<monster name="Eco de Ceniza Antiguo" x="3" y="4" z="12" spawntime="90" />
+	</monster>
 </monsters>

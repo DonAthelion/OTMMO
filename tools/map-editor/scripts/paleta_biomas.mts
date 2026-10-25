@@ -19,7 +19,9 @@ export type Ctx = { agua: number; pozos: boolean; libre: boolean }
 export const AGUA_PALETA = new Set(['sea', 'swamp', 'dark swamp', 'dirty water'])   // no se pisan
 export const BIOMAS_PALETA = ['monte', 'brezal', 'bosque', 'ribera', 'aliso', 'carrizal', 'marisma', 'pinar', 'pinar_mixto', 'salinas', 'cienaga', 'ceniza', 'paramo', 'costa',
   // región 4, Costa de las Campanas (construir_costa.mts): la costa de la isla con su paleta propia
-  'campanas_playa', 'campanas_rocas', 'campanas_salinas', 'campanas_altos', 'campanas_cornisa', 'campanas_pueblo']
+  'campanas_playa', 'campanas_rocas', 'campanas_salinas', 'campanas_altos', 'campanas_cornisa', 'campanas_pueblo',
+  // región 5, Cicatriz de Vidrio (construir_cicatriz.mts): gris, negro y verde botella con vetas ámbar
+  'cicatriz_llanura', 'cicatriz_escoria', 'cicatriz_vidrio', 'cicatriz_hornos', 'cicatriz_cantera', 'cicatriz_pueblo', 'cicatriz_meseta']
 
 export function suelo(b: string, x: number, y: number, c: Ctx): string {
   const n = fbm(x, y, 9, S), g = fbm(x, y, 22, S + 1), m = ruido(x, y, 4, S + 2), pozo = fbm(x, y, 8, S + 3)
@@ -56,6 +58,15 @@ export function suelo(b: string, x: number, y: number, c: Ctx): string {
     case 'campanas_altos': return g > 0.62 ? 'dirt' : n < 0.3 ? 'grass' : 'grass (dried)'
     case 'campanas_cornisa': return g > 0.5 ? 'rocky ground' : 'grass (dried)'
     case 'campanas_pueblo': return g > 0.6 ? 'sand' : 'grass (dried)'
+    // Cicatriz de Vidrio: ceniza gris fría (Llanura), escoria negra (Escoriales), vidrio verde botella con costras
+    // claras (la Cicatriz), piedra oscura con vetas rojizas (Hornos Muertos), roca volcánica y ámbar (Cantera)
+    case 'cicatriz_llanura': return g > 0.55 ? 'rock soil' : n > 0.7 ? 'basalt floor' : 'rocky ground'
+    case 'cicatriz_escoria': return g > 0.6 ? 'dark scaled ground' : n > 0.7 ? 'basalt floor' : 'dark stone floor'
+    case 'cicatriz_vidrio': return n > 0.72 || m > 0.86 ? 'crystal floor' : 'crystal glass floor'
+    case 'cicatriz_hornos': return g > 0.55 ? 'dark stone floor' : n > 0.7 ? 'rocky red floor' : 'basalt floor'
+    case 'cicatriz_cantera': return g > 0.5 ? 'rocky red floor' : n > 0.66 ? 'stony floor' : 'basalt floor'
+    case 'cicatriz_pueblo': return g > 0.6 ? 'basalt floor' : 'dark stone floor'
+    case 'cicatriz_meseta': return g > 0.55 ? 'basalt floor' : 'dark stone floor'
     case 'cienaga':   // agua oscura con islotes de barro negro (los islotes no deben unirse: lo comprueba el BFS)
       if (pozo > 0.74 && n > 0.5) return 'darkest mud'
       return g > 0.5 ? 'dirty water' : 'dark swamp'
@@ -163,6 +174,32 @@ export function deco(b: string, x: number, y: number, c: Ctx, r: number, s: stri
       return t(0.08) ? el(L.matas, r) : null
     case 'campanas_pueblo':
       return t(0.04) ? el(L.matas, r) : t(0.02) ? el(L.conchas, r) : null
+    case 'cicatriz_llanura':
+      if (c.libre && t(0.012)) return el(L.muertos, r)
+      if (c.libre && t(0.01)) return el(L.huesos, r)
+      if (t(0.08)) return el(L.cenizas, r)
+      return t(0.04) ? el(L.piedras, r) : null
+    case 'cicatriz_escoria': case 'cicatriz_meseta':
+      if (c.libre && t(0.012)) return el(L.piedraOscura, r)
+      if (t(0.06)) return el(L.cenizas, r)
+      if (t(0.05)) return el(L.piedras, r)
+      return t(0.02) ? el(L.grietas, r) : null
+    case 'cicatriz_vidrio':
+      if (c.libre && t(0.006)) return el(L.cristalGrande, r)
+      if (t(0.06)) return el(L.cristales, r)
+      if (t(0.06)) return el(L.cristalesSueltos, r)
+      return t(0.05) ? el(L.grietas, r) : null
+    case 'cicatriz_hornos':
+      if (t(0.05)) return el(L.cenizas, r)
+      if (t(0.04)) return el(L.piedras, r)
+      if (c.libre && t(0.006)) return el(L.piedraOscura, r)
+      return t(0.03) ? el(L.cristalesSueltos, r) : null
+    case 'cicatriz_cantera':
+      if (t(0.07)) return el(L.piedras, r)
+      if (c.libre && t(0.01)) return el(L.piedraOscura, r)
+      return t(0.03) ? el(L.grietas, r) : null
+    case 'cicatriz_pueblo':
+      return t(0.03) ? el(L.cenizas, r) : t(0.02) ? el(L.piedras, r) : null
     default:   // monte
       if (c.libre && t(enMancha ? 0.22 : 0.012)) return r < 0.7 ? el(L.frondosos, r) : el(L.abetos, r)
       if (c.libre && t(enMancha || mancha > 0.48 ? 0.05 : 0.01)) return el(L.arbustos, r)

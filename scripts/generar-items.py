@@ -56,6 +56,11 @@ PROPIOS = {
 		<attribute key="description" value="Sirven para domar un draptor (nivel 30). Usalas."/>
 		<attribute key="weight" value="200"/>
 	</item>""",  # era «draptor scales»
+    16153: """<item id="16153" article="un" name="elitro de vidrio verde" plural="elitros de vidrio verde">
+		<attribute key="primarytype" value="taming items"/>
+		<attribute key="description" value="Lo guardaba Maese Urd. Sirve para domar un escarabajo de vidrio (nivel 30). Usalo."/>
+		<attribute key="weight" value="150"/>
+	</item>""",  # era «iron loadstone»; trofeo de Maese Urd (Fundición del Sol Roto) → montura 49 «Jade Pincer»
 }
 PESOS = {"5880": 50, "5901": 100, "3115": 100, "3577": 100, "5909": 50}  # mineral de hierro, madera, hueso, carne, tela
 
@@ -191,7 +196,31 @@ AJUSTES_COSTA = {
     8092: {"nivel": 38, "nivel_magico": 4},                                                 # wand of starstorm → varita de la cadencia
 }
 AJUSTES.update(AJUSTES_COSTA)
-MIGRACION = "costa-30-40"
+# Cicatriz de Vidrio (región 5, 40-50; vault OT-MMO/mapas/cicatriz/plano.md §10): misiones y Fundición del Sol Roto
+AJUSTES_CICATRIZ = {
+    # nivel 44 (rara: misiones de la cadena y secundarias)
+    10451: {"tipo": "tela", "nivel": 44, "nivel_magico": 5},                                 # jade hat → sombrero del vidriero
+    826: {"tipo": "tela", "nivel": 44, "mana": 240, "vida": 80},                            # magma coat → abrigo del fundidor
+    7993: {"tipo": "cuero", "nivel": 44, "vida": 160, "distancia": 4},                      # witchhunter's coat → casaca de la Ceniza Gris
+    812: {"tipo": "cuero", "nivel": 44, "vida": 90},                                        # terra legs → calzas de ceniza
+    8051: {"tipo": "placas", "nivel": 44, "vida": 200, "escudo": 3},                        # voltage armor → peto de Hollín Alto
+    21168: {"tipo": "placas", "nivel": 44, "vida": 110},                                    # alloy legs → grebas de lingote negro
+    3320: {"nivel": 44, "cuerpo": 5},                                                       # fire axe → hacha de brasa
+    16163: {"nivel": 44, "distancia": 5},                                                   # crystal crossbow → ballesta de vidrio
+    8082: {"nivel": 44, "nivel_magico": 5},                                                 # underworld rod → vara de la ceniza
+    12741: {"nivel": 44, "nivel_magico": 5},                                                # shimmer wand → varita del destello
+    # nivel 48 (épica: «Maese Urd» y la Fundición del Sol Roto)
+    811: {"tipo": "tela", "nivel": 48, "mana": 280, "vida": 90},                            # terra mantle → manto del Sol Roto
+    8052: {"tipo": "cuero", "nivel": 48, "vida": 200, "distancia": 5},                      # swamplair armor → coraza de vidrio verde
+    8049: {"tipo": "placas", "nivel": 48, "vida": 240, "escudo": 4},                        # lavos armor → peto de la Lente Madre
+    821: {"tipo": "placas", "nivel": 48, "vida": 130, "armadura": 2},                       # magma legs → grebas del fundidor
+    661: {"nivel": 48, "cuerpo": 6},                                                        # fiery relic sword → espada del Sol Roto
+    47371: {"nivel": 48, "distancia": 6},                                                   # amber bow → arco de ámbar
+    12732: {"nivel": 48, "nivel_magico": 6},                                                # shimmer rod → vara de cadencia
+    8094: {"nivel": 48, "nivel_magico": 6},                                                 # wand of voodoo → varita de Urd
+}
+AJUSTES.update(AJUSTES_CICATRIZ)
+MIGRACION = "cicatriz-40-50"
 
 
 def clases_de(voc):
@@ -277,7 +306,7 @@ def escribir_semilla(filas):
     cols = ["tipo", "clases", "nivel", *COLUMNAS]
     lineas.append(f'EquipoMigracion = {{ nombre = "{MIGRACION}", filas = {{')
     por_id = {f["id"]: f for f in filas}
-    for item_id in sorted(AJUSTES_COSTA):   # las de la Etapa B («etapa-b-cierre») y Cenagal («cenagal-20-30») ya se aplicaron
+    for item_id in sorted(AJUSTES_CICATRIZ):   # las de la Etapa B, Cenagal («cenagal-20-30») y la Costa («costa-30-40») ya se aplicaron
         f = por_id[item_id]
         lineas.append("\t{ " + ", ".join([str(item_id)] + [f'"{f[c]}"' if isinstance(f[c], str) else str(f[c]) for c in cols]) + " },")
     lineas.append("} }")

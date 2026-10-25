@@ -60,12 +60,24 @@ local ZONAS = {
 	{ 843, 2004, 906, 2123, 7, 7, 2, "Playa de los Náufragos", "Costa de las Campanas", 1 },
 	{ 826, 2110, 1024, 2200, 7, 7, 2, "Rocas de la Campana", "Costa de las Campanas · la niebla", 1 },
 	{ 880, 2025, 1010, 2125, 8, 11, 2, "Gruta de los Náufragos", "Niveles 34 a 39", 1 },
+	-- Cicatriz de Vidrio (construir_cicatriz.mts; cicatriz/plano.lua): solo se ven con el mapa publicado
+	{ 1000, 2650, 1400, 3010, 5, 7, 1, "Cicatriz de Vidrio", "Niveles 40 a 50", 1 },
+	{ 860, 2201, 1040, 2649, 7, 7, 2, "Camino del Faro Caído", "Camino a Hollín Alto · nivel 40", 1 },
+	{ 1060, 2700, 1140, 2770, 6, 7, 3, "Hollín Alto", "Ciudad enana · niveles 40 a 50", 1 },
+	{ 1000, 2650, 1059, 2764, 7, 7, 2, "Llanura de la Ceniza Gris", "Cicatriz de Vidrio", 1 },
+	{ 1000, 2765, 1269, 2930, 7, 7, 2, "Escoriales", "Cicatriz de Vidrio", 1 },
+	{ 1150, 2676, 1289, 2791, 7, 7, 2, "La Cicatriz", "El Lago de Vidrio y los Ojos de Sol", 1 },
+	{ 1290, 2650, 1400, 2799, 6, 7, 2, "Hornos Muertos", "Cicatriz de Vidrio", 1 },
+	{ 1270, 2800, 1400, 2930, 6, 7, 2, "Cantera del Sol Roto", "Cicatriz de Vidrio", 1 },
+	{ 1180, 2715, 1310, 2845, 8, 12, 2, "Venas de Vidrio", "Niveles 41 a 49", 1 },
+	{ 1110, 2931, 1130, 3010, 7, 7, 2, "Camino del Muelle", "Muelle de Hollín Alto", 1 },
 	-- Copias de mazmorra (filas de 64 casillas desde y = 4096; cada copia ocupa «cada» filas)
 	{ 4096, 4096, 6143, 4351, 0, 15, 5, "La Fortaleza de los Bandidos", "Mazmorra · de 2 a 4 aventureros", 0 },
 	{ 4096, 4352, 6143, 4607, 0, 15, 5, "El salón de Gorruk", "Mazmorra · de 2 a 4 aventureros", 0 },
 	{ 4096, 4608, 6143, 4863, 0, 15, 5, "La Cripta del Rey Hueco", "Mazmorra · de 2 a 4 aventureros", 0 },
 	{ 4096, 5632, 6143, 5887, 0, 15, 5, "La Abadía Sumergida", "Mazmorra · de 2 a 4 aventureros", 0 },
 	{ 4096, 5888, 6143, 6143, 0, 15, 5, "El Bastión del Campanario Hundido", "Mazmorra · de 2 a 4 aventureros", 0 },
+	{ 4096, 5376, 6143, 5631, 0, 15, 5, "La Fundición del Sol Roto", "Mazmorra · de 2 a 4 aventureros", 0 },
 }
 
 local CP = { ["á"] = "\225", ["é"] = "\233", ["í"] = "\237", ["ó"] = "\243", ["ú"] = "\250", ["ñ"] = "\241",

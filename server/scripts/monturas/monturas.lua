@@ -26,6 +26,9 @@ Monturas.RARAS = {
 	[12307] = { id = 16, nombre = "lobo de cristal" }, -- cincha de lobo de cristal
 	[12040] = { id = 5, nombre = "pantera de medianoche" }, -- zarpa de pantera
 	[12309] = { id = 6, nombre = "draptor" }, -- escamas de draptor (para el primer jefe de raid)
+	-- Cicatriz de Vidrio (25-oct): la mejor que el servidor no daba aún, «Jade Pincer» (49, sin premium en mounts.xml):
+	-- un escarabajo de vidrio verde botella, el «Escarabajo de Cristal» del plano
+	[16153] = { id = 49, nombre = "escarabajo de vidrio" }, -- élitro de vidrio verde (Maese Urd)
 }
 
 -- Qué trofeo suelta cada jefe. Los de dungeon lo tiran dentro de su reparto de botín, una tirada personal por cada vivo
@@ -35,6 +38,7 @@ Monturas.JEFES = {
 	["Gorruk Rompehielos"] = 12308,
 	["Rey Hueco"] = 12040,
 	["Garra Blanca"] = 12307,
+	["Maese Urd"] = 16153, -- Fundición del Sol Roto (fundicion/fundicion.lua)
 }
 local JEFES_DE_MUNDO = { ["Garra Blanca"] = true }
 
@@ -247,7 +251,7 @@ do
 				player:removeMount(id)
 			end
 		else
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Uso: !montura trofeo 12308|12307|12040|12309 o !montura quitar")
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Uso: !montura trofeo 12308|12307|12040|12309|16153 o !montura quitar")
 		end
 		return false
 	end

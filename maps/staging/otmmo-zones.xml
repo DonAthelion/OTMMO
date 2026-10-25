@@ -43,6 +43,16 @@
 	<zone name="Gruta de los Naufragos" zoneid="77" />
 	<zone name="Costa de las Campanas" zoneid="78" />
 	<zone name="Puente de los Raqueros" zoneid="79" />
+	<zone name="Camino del Faro Caido" zoneid="80" />
+	<zone name="Hollin Alto" zoneid="81" />
+	<zone name="Llanura de la Ceniza Gris" zoneid="82" />
+	<zone name="Escoriales" zoneid="83" />
+	<zone name="La Cicatriz" zoneid="84" />
+	<zone name="Hornos Muertos" zoneid="85" />
+	<zone name="Cantera del Sol Roto" zoneid="86" />
+	<zone name="Venas de Vidrio" zoneid="87" />
+	<zone name="Cicatriz de Vidrio" zoneid="88" />
+	<zone name="Camino del Muelle" zoneid="89" />
 	<zone name="Portal sala de prueba (reserva)" zoneid="203" />
 	<zone name="Salida de reserva (reserva)" zoneid="204" />
 	<zone name="Portal de vuelta a Vigilia (reserva)" zoneid="205" />

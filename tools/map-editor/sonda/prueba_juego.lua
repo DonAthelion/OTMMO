@@ -11,7 +11,7 @@
 --      !qa limpiar [r]          mata todo monstruo a r casillas (dungeons)
 --      !qa estado id            progreso de una misión
 --      !qa inventario           lista lo que lleva (con calidad y nivel)
---      !qa dungeon fortaleza|gorruk|cripta|abadia|bastion   mete a todos los «Qa …» en línea en una copia del dungeon
+--      !qa dungeon fortaleza|gorruk|cripta|abadia|bastion|fundicion   mete a todos los «Qa …» en línea en una copia del dungeon
 --      !qa contar Nombre [r]    cuántos monstruos de ese nombre hay a r casillas (por piso)
 --      !qa donde                posición actual
 --      !qa rel x y z            a (x, y, z) relativos a la esquina de la copia de dungeon en la que se está
@@ -102,7 +102,7 @@ end
 
 local MATADERO = Position(1300, 1405, 7) -- linde del bosque, sin zona protegida
 PRUEBA_JUEGO = true -- los comandos de prueba de las dungeons nuevas (!bastion) miran esto además de MODO_PRUEBAS
-local DUNGEONS = { fortaleza = function() return Fortaleza end, gorruk = function() return Gorruk end, cripta = function() return Cripta end, abadia = function() return Abadia end, bastion = function() return Bastion end }
+local DUNGEONS = { fortaleza = function() return Fortaleza end, gorruk = function() return Gorruk end, cripta = function() return Cripta end, abadia = function() return Abadia end, bastion = function() return Bastion end, fundicion = function() return Fundicion end }
 
 local qa = TalkAction("!qa")
 function qa.onSay(player, words, param)
