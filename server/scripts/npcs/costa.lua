@@ -206,7 +206,9 @@ local NPCS = {
 		saludo = "Casa de las Cartas, |PLAYERNAME|. Si traes noticias de la costa, siéntate. Pregunta por las {cartas}, la {ruta} o el {hollin}.",
 		adios = "Apunta lo que veas. Con fecha y con rumbo.",
 		responder = function(npc, player, msg, h)
-			if msg:find("carta") then
+			if msg:find("faro") or msg:find("lampara") or msg:find("cadencia") then
+				return decir(npc, player, h, "Aquí hubo una luz antes que la campana. Al final de la Escollera queda el marco de la lente: el Faro del Cabo Roto. Apunta su placa: uno, uno y tres.")
+			elseif msg:find("carta") then
 				return decir(npc, player, h, "Las cartas viejas de esta costa se las llevó el mar con el Bastión. Las pocas que quedan valen más que la sal de un año.")
 			elseif msg:find("ruta") then
 				return decir(npc, player, h, "La Última Ruta dibuja lo que la corona dejó de dibujar. Fenna, en Juncobruma, es de las nuestras. Aquí tenemos casa.")

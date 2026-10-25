@@ -225,6 +225,9 @@ local NPCS = {
 				return decir(npc, player, h, "Nueve rayos alrededor de una llama. Está en la placa de bronce de la puerta, tan vieja como la torre. Qué significa, ya nadie lo sabe.")
 			elseif msg:find("fuego") then
 				return decir(npc, player, h, "Mi abuelo decía que una noche se apagaron ocho fuegos más allá del mar. Cuentos de farero... supongo.")
+			elseif (msg:find("tasacion") or msg:find("levante")) and player:getStorageValue(47260) == 1 then
+				-- región 7 (misiones/datos_micelio.lua): tras H12 de la Raíz, Anselmo manda al este por medio de Hesper
+				return decir(npc, player, h, "Levante... Mi maestro decía que el farero de Levante llevaba la cuenta de lo que pedía su luz. Una tasación. Hesper sabe llegar al este: el barco sale del muelle, ahí abajo, junto a esta torre.")
 			elseif msg:find("faro") then
 				return decir(npc, player, h, "Vigilia nació alrededor de esta luz. Yo solo la mantengo encendida, y cada invierno cuesta más. Pregúntame por la {linterna}, si quieres, o por los {fuegos}.")
 			end

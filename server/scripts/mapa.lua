@@ -107,6 +107,26 @@ local LUGARES = {
 	{ 205, 2740, 7, "mazmorra", "Campamento de los Olvidados", "Fresno el Olvidado, en las Calvas" },
 	{ 340, 2880, 7, "mazmorra", "El Tronco Gimiente", "Jefe raro de los Claros" },
 	{ 178, 2792, 7, "mazmorra", "El Santuario de los Juramentos", "Dungeon de grupo bajo la Raíz Antigua: el Guardián de Corteza" },
+	-- Bóvedas de Micelio (construir_micelio.mts; micelio/plano.lua)
+	{ 1622, 1471, 7, "portal", "Muelle del Faro", "La Perseverante al este: Bóvedas de Micelio (tras la semilla de la Raíz)" },
+	{ 2046, 1503, 7, "portal", "Fondeadero de Esporas", "La Perseverante: vuelta al Muelle del Faro" },
+	{ 2148, 1485, 7, "posada", "La Última Seta", "Zula: comida, cama y hogar para la Piedra de Hogar", "Zula" },
+	{ 2167, 1481, 7, "vigia", "Casa de los Nombres", "Narga, caudilla de los Libres de Hondahierro", "Narga" },
+	{ 2189, 1471, 7, "vigia", "Guardia Libre", "Olgar: Cobradores y Escultores", "Olgar" },
+	{ 2202, 1481, 7, "tienda", "Botica de las candelas", "Mogra: pociones; compra hongos y chitina", "Mogra" },
+	{ 2171, 1512, 7, "taller", "Herrería de hueso", "Hurk: flechas y virotes; compra piedra pálida y chitina", "Hurk" },
+	{ 2212, 1517, 7, "vigia", "Mojón de los Cartógrafos", "Tarka, libre y cartógrafa de la Última Ruta", "Tarka" },
+	{ 2179, 1499, 7, "tienda", "Cambio de Pagarés", "Gresh: oro o materiales por Pagarés", "Gresh" },
+	{ 2178, 1494, 7, "tablon", "Atril de Candela Baja", "Encargos diarios", "tablon:candela" },
+	{ 2094, 1294, 7, "vigia", "Faro de Levante", "Faro apagado: cadencia 2+1+1" },
+	{ 2330, 1695, 7, "cueva", "Sima del Eco", "Cueva de cinco pisos, niveles 61 a 68" },
+	{ 2378, 1336, 7, "mazmorra", "El Cobrador Mayor", "Jefe de mundo del Cráter" },
+	{ 2410, 1338, 7, "mazmorra", "El Archivo de los Nombres", "Dungeon de grupo en el fondo del Cráter: el Tasador" },
+	-- Faros apagados de las regiones 3-6 (construir_faros_apagados.mts; faros/faros.lua)
+	{ 1515, 2194, 7, "vigia", "Faro Anegado", "Faro apagado: cadencia 2+2" },
+	{ 872, 2164, 7, "vigia", "Faro del Cabo Roto", "Faro apagado: cadencia 1+1+3" },
+	{ 887, 2330, 7, "vigia", "Faro Caído", "Faro apagado: cadencia 4" },
+	{ 188, 2781, 7, "vigia", "Faro de la Raíz", "Faro apagado: cadencia 1+2" },
 }
 
 local function esc(s)

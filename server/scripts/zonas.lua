@@ -81,6 +81,16 @@ local ZONAS = {
 	{ 100, 2900, 299, 3030, 6, 7, 2, "Cañada de las Cascadas", "Isla de la Raíz Antigua", 1 },
 	{ 100, 2580, 254, 2899, 7, 7, 2, "Las Calvas", "Donde la ceniza avanza", 1 },
 	{ 160, 2635, 340, 2785, 8, 12, 2, "Senda de la Raíz Hueca", "Niveles 51 a 58", 1 },
+	-- Bóvedas de Micelio (construir_micelio.mts; micelio/plano.lua): solo se ven con el mapa publicado
+	{ 2030, 1250, 2560, 1740, 5, 7, 1, "Bóvedas de Micelio", "Niveles 60 a 70", 1 },
+	{ 2130, 1465, 2222, 1535, 6, 7, 3, "Candela Baja", "Pueblo de los Libres de Hondahierro · niveles 60 a 70", 1 },
+	{ 2030, 1400, 2150, 1625, 7, 7, 2, "Fondeadero de Esporas", "Bóvedas de Micelio", 1 },
+	{ 2150, 1540, 2560, 1740, 7, 7, 2, "Llanura del Moho", "Bóvedas de Micelio", 1 },
+	{ 2040, 1250, 2560, 1460, 5, 7, 2, "Bosque de Setas Altas", "Bóvedas de Micelio", 1 },
+	{ 2400, 1380, 2560, 1600, 7, 7, 2, "Cantera de las Tallas", "Donde se tallaba lo que se cobra", 1 },
+	{ 2345, 1275, 2465, 1370, 7, 7, 2, "Cráter del Archivo", "Bóvedas de Micelio", 1 },
+	{ 2190, 1565, 2360, 1705, 8, 12, 2, "Sima del Eco", "Niveles 61 a 68", 1 },
+	{ 1614, 1470, 1622, 1472, 7, 7, 3, "Muelle del Faro", "La Perseverante zarpa al este", 1 },
 	-- Copias de mazmorra (filas de 64 casillas desde y = 4096; cada copia ocupa «cada» filas)
 	{ 4096, 4096, 6143, 4351, 0, 15, 5, "La Fortaleza de los Bandidos", "Mazmorra · de 2 a 4 aventureros", 0 },
 	{ 4096, 4352, 6143, 4607, 0, 15, 5, "El salón de Gorruk", "Mazmorra · de 2 a 4 aventureros", 0 },
@@ -89,6 +99,7 @@ local ZONAS = {
 	{ 4096, 5888, 6143, 6143, 0, 15, 5, "El Bastión del Campanario Hundido", "Mazmorra · de 2 a 4 aventureros", 0 },
 	{ 4096, 5376, 6143, 5631, 0, 15, 5, "La Fundición del Sol Roto", "Mazmorra · de 2 a 4 aventureros", 0 },
 	{ 4096, 5120, 6143, 5375, 0, 15, 5, "El Santuario de los Juramentos", "Mazmorra · de 2 a 4 aventureros", 0 },
+	{ 4096, 4864, 6143, 5119, 0, 15, 5, "El Archivo de los Nombres", "Mazmorra · de 2 a 4 aventureros", 0 },
 }
 
 local CP = { ["á"] = "\225", ["é"] = "\233", ["í"] = "\237", ["ó"] = "\243", ["ú"] = "\250", ["ñ"] = "\241",

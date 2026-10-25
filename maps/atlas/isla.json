@@ -1,6 +1,6 @@
 {
  "meta": {
-  "nombre": "Atlas de Valdren (regiones 1-6)",
+  "nombre": "Atlas de Valdren (regiones 1-7)",
   "version": 3,
   "fecha": "2026-10-25",
   "estado": "PROPUESTA v2. Decididos por el usuario: TAM 3072; Cicatriz solo por la Costa; cordillera y Lago Gris se construyen como terreno; Tierras Grises islote por portal. 25-oct (región 6): la Isla de la Raíz Antigua va al OESTE-SUROESTE (x 100-545, y 2580-3030), solo en barco desde el muelle de Hollín Alto; la región 7 queda al este por el Muelle del Faro",
@@ -432,6 +432,27 @@
     }
    ],
    "nota": "decisión 15.1 (25-oct): corrige el atlas v2, que mandaba el muelle de Hollín Alto a (1100,3350), fuera del TAM 3072"
+  },
+  {
+   "n": 7,
+   "nombre": "Bóvedas de Micelio",
+   "bandas": "60-70",
+   "caja": [2040, 1250, 2560, 1740],
+   "estado": "construida 25-oct (candidato en maps/staging, sin publicar)",
+   "sub": [
+    {
+     "nombre": "Candela Baja",
+     "caja": [2130, 1465, 2222, 1535]
+    },
+    {
+     "nombre": "Cráter del Archivo",
+     "caja": [2345, 1275, 2465, 1370]
+    },
+    {
+     "nombre": "Cantera de las Tallas",
+     "caja": [2400, 1380, 2560, 1600]
+    }
+   ]
   }
  ],
  "transitos": [
@@ -469,6 +490,13 @@
    "entre": [5, 6],
    "caja": [1110, 3000, 1130, 3012],
    "nota": "barco (teletransporte con texto); solo con la lente de cadencia"
+  },
+  {
+   "id": "T5",
+   "nombre": "La Perseverante (este)",
+   "entre": [1, 7],
+   "caja": [1614, 1470, 1622, 1472],
+   "nota": "barco (teletransporte con texto); solo tras H12 de la región 6"
   }
  ],
  "caminos": [
@@ -633,9 +661,9 @@
    {
     "id": "vigilia_faro",
     "nombre": "Muelle del Faro (mar este)",
-    "pos": [1640, 1465],
-    "ruta": "islas exteriores del este: región 7 (Bóvedas de Micelio)",
-    "fuera_mapa": [2050, 1500]
+    "pos": [1622, 1471],
+    "ruta": "La Perseverante (Hesper): Fondeadero de Esporas, región 7 (solo tras H12 de la región 6; 80 de ida, 50 de vuelta)",
+    "estado": "construido (candidato)"
    },
    {
     "id": "ulme",
@@ -663,6 +691,13 @@
     "nombre": "Embarcadero de la Raíz",
     "pos": [539, 2868],
     "ruta": "La Perseverante a Hollín Alto",
+    "estado": "construido (candidato)"
+   },
+   {
+    "id": "micelio_fondeadero",
+    "nombre": "Fondeadero de Esporas",
+    "pos": [2046, 1503],
+    "ruta": "La Perseverante al Muelle del Faro",
     "estado": "construido (candidato)"
    }
   ],

@@ -257,7 +257,23 @@ local NPCS = {
 				if error then return decir(npc, player, h, error) end
 				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp("La niebla se abre delante de la proa. Arriba, sobre las nubes, una copa verde enorme: la Raíz Antigua."))
 				return true
+			elseif msg:find("levante") or msg:find("rumbo") or msg == "este" or msg:find("boveda") then
+				-- región 7 (npcs/micelio.lua): el siguiente rumbo de La Perseverante, al este, tras H12 de la región 6 (80 de ida)
+				local v = MicelioPlano and MicelioPlano.llegada_fond
+				if not (v and Micelio and Micelio.viajar and Tile(Position(v[1], v[2], v[3]))) then
+					return decir(npc, player, h, "Al este de Vigilia hay otro mar. La Perseverante aún no tiene carta para él.")
+				end
+				if player:getStorageValue(47260) ~= 1 then
+					return decir(npc, player, h, "Ese rumbo todavía no tiene luz. Termina lo de la Raíz y lleva su semilla a Vigilia: luego hablamos del este.")
+				end
+				local error = Micelio.viajar(player, Position(v[1], v[2], v[3]), Micelio.IDA)
+				if error then return decir(npc, player, h, error) end
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp(Micelio.TEXTO_IDA))
+				return true
 			elseif msg:find("mar") or msg:find("niebla") then
+				if player:getStorageValue(47260) == 1 and MicelioPlano then
+					return decir(npc, player, h, "La semilla llegó a Vigilia: el siguiente rumbo tiene luz. La Perseverante zarpa al este desde el Muelle del Faro, junto al Último Faro, ochenta monedas. O di {Levante} y te llevo desde aquí.")
+				end
 				if player:getStorageValue(Cicatriz.ST_LENTE) == 1 then
 					if RaizPlano then
 						return decir(npc, player, h, "Con tu lente en el farol, la niebla se abre. Al oeste hay una isla con una copa verde que asoma sobre las nubes. Di {Perseverante} y zarpamos: sesenta monedas, y la vuelta desde su embarcadero, cuarenta.")
@@ -276,7 +292,9 @@ local NPCS = {
 		saludo = "Gael, de la Última Ruta, |PLAYERNAME|. Amaro me mandó a cartografiar el {camino} y los {mojones}.",
 		adios = "Apunta lo que veas. Con fecha y con rumbo.",
 		responder = function(npc, player, msg, h)
-			if msg:find("camino") then
+			if msg:find("faro") or msg:find("lampara") or msg:find("cadencia") then
+				return decir(npc, player, h, "La torre caída de la Posta era un faro: el Faro Caído. Queda la linterna rota y una placa. Cuatro golpes seguidos. El Sol Roto forjaba las lentes de los nueve.")
+			elseif msg:find("camino") then
 				return decir(npc, player, h, "El Camino del Faro Caído baja de las Rocas de la Campana hasta la Puerta de la Cicatriz. Posta, Cruce de las Fraguas, Tres Mojones. Lo demás es ceniza.")
 			elseif msg:find("mojon") then
 				return decir(npc, player, h, "Alguien limó la marca de nueve rayos de los Tres Mojones. No fue el tiempo: fue una lima.")

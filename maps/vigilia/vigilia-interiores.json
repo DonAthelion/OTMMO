@@ -752,6 +752,82 @@
      }
     }
    ]
+  },
+  {
+   "id": "cb-posada",
+   "nombre": "Candela Baja: posada La Última Seta (Zula)",
+   "tipo": "posada",
+   "semillas": [
+    {
+     "x": 2143,
+     "y": 1487,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Zula",
+     "pos": {
+      "x": 2140,
+      "y": 1478,
+      "z": 7
+     }
+    }
+   ],
+   "libres": [
+    {
+     "nombre": "hogar de Candela Baja",
+     "pos": {
+      "x": 2148,
+      "y": 1485,
+      "z": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "cb-botica",
+   "nombre": "Candela Baja: botica de las candelas (Mogra)",
+   "tipo": "tienda",
+   "semillas": [
+    {
+     "x": 2202,
+     "y": 1487,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Mogra",
+     "pos": {
+      "x": 2202,
+      "y": 1481,
+      "z": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "cb-nombres",
+   "nombre": "Candela Baja: Casa de los Nombres (Narga)",
+   "tipo": "tienda",
+   "semillas": [
+    {
+     "x": 2167,
+     "y": 1487,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Narga",
+     "pos": {
+      "x": 2167,
+      "y": 1481,
+      "z": 7
+     }
+    }
+   ]
   }
  ],
  "origenes_extra": [
@@ -759,6 +835,12 @@
    "nombre": "Embarcadero de la Raíz",
    "x": 539,
    "y": 2868,
+   "z": 7
+  },
+  {
+   "nombre": "Fondeadero de Esporas",
+   "x": 2048,
+   "y": 1503,
    "z": 7
   }
  ]

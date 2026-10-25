@@ -23,7 +23,9 @@ export const BIOMAS_PALETA = ['monte', 'brezal', 'bosque', 'ribera', 'aliso', 'c
   // región 5, Cicatriz de Vidrio (construir_cicatriz.mts): gris, negro y verde botella con vetas ámbar
   'cicatriz_llanura', 'cicatriz_escoria', 'cicatriz_vidrio', 'cicatriz_hornos', 'cicatriz_cantera', 'cicatriz_pueblo', 'cicatriz_meseta',
   // región 6, Isla de la Raíz Antigua (construir_raiz.mts): selva alta de verde esmeralda y dorado; las Calvas, gris ceniza
-  'raiz_ribera', 'raiz_bosque', 'raiz_claros', 'raiz_canada', 'raiz_calvas', 'raiz_pueblo', 'raiz_meseta']
+  'raiz_ribera', 'raiz_bosque', 'raiz_claros', 'raiz_canada', 'raiz_calvas', 'raiz_pueblo', 'raiz_meseta',
+  // región 7, Bóvedas de Micelio (construir_micelio.mts): micelio blanco-violeta y ocre, setas faroles azules y ámbar
+  'micelio_fondeadero', 'micelio_llanura', 'micelio_bosque', 'micelio_cantera', 'micelio_crater', 'micelio_pueblo']
 // Las Calvas mezclan verde y gris a manchas (la ceniza «avanza»): misma prueba en suelo() y deco()
 export const calvaGris = (x: number, y: number) => fbm(x, y, 11, S + 40) > 0.56
 
@@ -80,6 +82,13 @@ export function suelo(b: string, x: number, y: number, c: Ctx): string {
     case 'raiz_calvas': return calvaGris(x, y) ? (n > 0.6 ? 'basalt floor' : 'white gravel') : (g > 0.5 ? 'grass (dried)' : 'grass (lush)')
     case 'raiz_pueblo': return g > 0.65 ? 'grass (jungle)' : 'grass (lush)'
     case 'raiz_meseta': return g > 0.5 ? 'mossy floor' : 'grass (jungle)'
+    // Bóvedas de Micelio: sin verde de bosque, sin hielo, sin vidrio (plano región 7 §6)
+    case 'micelio_fondeadero': return c.agua <= 2 ? (m > 0.55 ? 'muddy sand' : 'sand') : g > 0.58 ? 'mold floor' : n > 0.7 ? 'white gravel' : 'dirt'
+    case 'micelio_llanura': return g > 0.62 ? 'mushroom sponge' : n > 0.8 ? 'dirt' : 'mold floor'
+    case 'micelio_bosque': return g > 0.5 ? 'mushroom sponge' : n > 0.72 ? 'mold floor' : 'dirt'
+    case 'micelio_cantera': return g > 0.55 ? 'white gravel' : n > 0.66 ? 'basalt floor' : 'dirt'
+    case 'micelio_crater': return g > 0.45 ? 'mushroom sponge' : 'mold floor'
+    case 'micelio_pueblo': return g > 0.6 ? 'mold floor' : 'dirt'
     case 'cienaga':   // agua oscura con islotes de barro negro (los islotes no deben unirse: lo comprueba el BFS)
       if (pozo > 0.74 && n > 0.5) return 'darkest mud'
       return g > 0.5 ? 'dirty water' : 'dark swamp'
@@ -100,6 +109,9 @@ const L = {
   jungla: [3742, 3743, 3744, 5155, 5156], abdendriel: [18442, 18443, 18444, 18445], plantasJungla: [3747, 3748, 3749, 3750, 3751, 3870],
   paraguas: [3755, 3756, 3757, 3759, 3760], floresJungla: [3752, 3753, 3871, 3872, 3880, 3895], perla: [3900, 3901], bambu: [3761, 3762],
   helechoJungla: [3745, 3746, 3754], hierbaAlta: [3695], raicitas: [19375, 19376, 19377, 19378], lianas: [6219, 6220, 6221, 6222, 6223, 6224],
+  // Bóvedas de Micelio: setas pequeñas (se pisan), setas grandes (no se pisan), setas faroles (luz azul y ámbar), esporas
+  setasPeq: [15121, 15122, 15123, 3918, 3919], setasGrandes: [3903, 3904, 3905, 15130, 15131, 15133, 15134, 15136, 15124, 15125, 9894, 9896],
+  setasLuz: [15127, 15128, 3908, 3909, 3910, 3911], esporas: [15705, 15706, 15707, 15708],
 }
 // los huesos sueltos 6394-6400 y las grietas 6284/6285 son piezas de muro (validar_orientacion los toma por muros mal puestos)
 export const OBJETOS_PALETA = [...new Set(Object.values(L).flat())]
@@ -253,6 +265,30 @@ export function deco(b: string, x: number, y: number, c: Ctx, r: number, s: stri
     case 'raiz_pueblo':
       if (flor > 0.6 && t(0.15)) return el(L.moradas, r)
       return t(0.04) ? el([...L.helechos, ...L.raicitas], r) : null
+    case 'micelio_fondeadero':
+      if (c.agua <= 2) return t(0.06) ? el([...L.conchas, ...L.esporas], r) : null
+      if (c.libre && t(enMancha ? 0.08 : 0.012)) return el(L.setasGrandes, r)
+      if (c.libre && t(0.006)) return el(L.setasLuz, r)
+      return t(0.08) ? el([...L.setasPeq, ...L.esporas], r) : null
+    case 'micelio_llanura':   // alfombra de micelio: setas sueltas, esporas, huesos
+      if (c.libre && t(enMancha ? 0.06 : 0.008)) return el(L.setasGrandes, r)
+      if (c.libre && t(0.006)) return el(L.setasLuz, r)
+      if (t(0.1)) return el([...L.setasPeq, ...L.esporas], r)
+      return t(0.006) ? el(L.huesos, r) : null
+    case 'micelio_bosque':   // bajo las setas altas: setas grandes apretadas, faroles en los claros
+      if (c.libre && t(enMancha ? 0.24 : 0.03)) return el(L.setasGrandes, r)
+      if (c.libre && t(0.012)) return el(L.setasLuz, r)
+      return t(0.14) ? el([...L.setasPeq, ...L.esporas], r) : null
+    case 'micelio_cantera':   // piedra pálida tallada, pocas setas
+      if (c.libre && t(0.03)) return el([...L.piedraOscura, ...L.setasGrandes], r)
+      if (t(0.07)) return el(L.piedras, r)
+      return t(0.03) ? el(L.setasPeq, r) : null
+    case 'micelio_crater':   // la zona más luminosa
+      if (c.libre && t(0.03)) return el(L.setasLuz, r)
+      if (c.libre && t(enMancha ? 0.06 : 0.01)) return el(L.setasGrandes, r)
+      return t(0.12) ? el([...L.setasPeq, ...L.esporas], r) : null
+    case 'micelio_pueblo':
+      return t(0.04) ? el([...L.setasPeq, ...L.esporas], r) : null
     default:   // monte
       if (c.libre && t(enMancha ? 0.22 : 0.012)) return r < 0.7 ? el(L.frondosos, r) : el(L.abetos, r)
       if (c.libre && t(enMancha || mancha > 0.48 ? 0.05 : 0.01)) return el(L.arbustos, r)

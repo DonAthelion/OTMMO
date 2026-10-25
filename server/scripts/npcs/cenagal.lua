@@ -222,7 +222,9 @@ local NPCS = {
 		saludo = "Que la luz te guarde, |PLAYERNAME|. Si vienes por la {abadia}, siéntate. Si vienes por la {madre}, no.",
 		adios = "No apagues las velas al salir.",
 		responder = function(npc, player, msg, h)
-			if msg:find("abadia") then
+			if msg:find("faro") or msg:find("lampara") or msg:find("cadencia") then
+				return decir(npc, player, h, "Mi madre decía que la lámpara de la abadía era de otra luz, una que no se ve. Al este, en el agua, hay una torre con la linterna rota: el Faro Anegado. Dos y dos, decía.")
+			elseif msg:find("abadia") then
 				return decir(npc, player, h, "La Vigilia del Junco. Cuidábamos una lámpara en la sala capitular y tocábamos a completas. Luego la ciénaga se la tragó. O la dejamos tragar.")
 			elseif msg:find("madre") then
 				return decir(npc, player, h, "La abadesa. Dejó de querer oír. Hay cosas que no se curan tapándose los oídos.")

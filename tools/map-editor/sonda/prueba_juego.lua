@@ -102,7 +102,7 @@ end
 
 local MATADERO = Position(1300, 1405, 7) -- linde del bosque, sin zona protegida
 PRUEBA_JUEGO = true -- los comandos de prueba de las dungeons nuevas (!bastion) miran esto además de MODO_PRUEBAS
-local DUNGEONS = { fortaleza = function() return Fortaleza end, gorruk = function() return Gorruk end, cripta = function() return Cripta end, abadia = function() return Abadia end, bastion = function() return Bastion end, fundicion = function() return Fundicion end, santuario = function() return Santuario end }
+local DUNGEONS = { fortaleza = function() return Fortaleza end, gorruk = function() return Gorruk end, cripta = function() return Cripta end, abadia = function() return Abadia end, bastion = function() return Bastion end, fundicion = function() return Fundicion end, santuario = function() return Santuario end, archivo = function() return Archivo end }
 
 local qa = TalkAction("!qa")
 function qa.onSay(player, words, param)

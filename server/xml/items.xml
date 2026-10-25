@@ -44280,8 +44280,9 @@ Awarded by TibiaMisterios.com.br"/>
 		<attribute key="primarytype" value="valuables"/>
 		<attribute key="weight" value="20"/>
 	</item>
-	<item id="22721" article="a" name="gold token" plural="gold tokens">
+	<item id="22721" article="un" name="pagare" plural="pagares">
 		<attribute key="primarytype" value="valuables"/>
+		<attribute key="description" value="Una deuda con el sello de una balanza. No es moneda: se cambia en Candela Baja, con Gresh. Usalo junto a alguien Tasado para absolverlo."/>
 		<attribute key="weight" value="1"/>
 	</item>
 	<item id="22722" article="a" name="copper token" plural="copper tokens">
@@ -67534,9 +67535,10 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 		<attribute key="primarytype" value="creature products"/>
 		<attribute key="weight" value="250"/>
 	</item>
-	<item id="36972" article="a" name="old girtablilu carapace">
-		<attribute key="primarytype" value="creature products"/>
-		<attribute key="weight" value="250"/>
+	<item id="36972" article="un" name="caparazon cubierto de moho" plural="caparazones cubiertos de moho">
+		<attribute key="primarytype" value="taming items"/>
+		<attribute key="description" value="Lo llevaba el Tasador. Sirve para domar un caparazon de moho (nivel 30). Usalo."/>
+		<attribute key="weight" value="400"/>
 	</item>
 	<item id="36973" article="a" name="magic forcefield">
 		<attribute key="primarytype" value="teleporters"/>

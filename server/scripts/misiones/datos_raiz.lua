@@ -205,7 +205,7 @@ local LISTA = {
 			{ tipo = "hablar", npc = "Anselmo", texto = "Cuéntaselo a Anselmo, en el Último Faro" },
 		},
 		recompensa = { exp = 58000, oro = 540 },
-		alCompletar = marca(ST_SEMILLA, "La semilla de juramento viaja a Vigilia. Hesper habla de otro rumbo para La Perseverante, al sureste, donde alguien pone precio a lo que se jura."),
+		alCompletar = marca(ST_SEMILLA, "La semilla de juramento viaja a Vigilia. Hesper habla de otro rumbo para La Perseverante, al este, desde el Muelle del Faro, donde alguien pone precio a lo que se jura."),
 		intro = "Del esqueje he sacado una semilla de juramento. Es el método de la isla: contener entre todos y poder soltar. Vigilia sostiene sola lo que sostiene. Lleva la semilla a Hesper y luego al faro.",
 		progreso = "Hesper está en el despacho de la Liga de Hollín Alto. Anselmo, en el Último Faro de Vigilia.",
 		final = "Una semilla que se jura entre muchos y se suelta cuando hace falta... No sabía que había otra manera. Ahora sí.",

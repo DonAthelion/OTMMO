@@ -37,6 +37,8 @@ Misiones.TABLONES = {
 	hollin = { nombre = "Atril de Hollín Alto", pos = Position(1106, 2733, 7), item = 28268, aid = 46406 },
 	-- Isla de la Raíz Antigua: atril de la plaza del Hilo de Raízpuerto (construir_raiz.mts, RaizPlano.tablon); sin el mapa publicado no se crea
 	raiz = { nombre = "Atril de Raízpuerto", pos = Position(488, 2859, 7), item = 28268, aid = 46407 },
+	-- Bóvedas de Micelio: atril de la plaza de las Candelas de Candela Baja (construir_micelio.mts, MicelioPlano.tablon); sin el mapa publicado no se crea
+	candela = { nombre = "Atril de Candela Baja", pos = Position(2178, 1494, 7), item = 28268, aid = 46408 },
 }
 
 local estado = {} -- [guid] = { [id] = { estado, prog = { [i] = n }, fecha } }

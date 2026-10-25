@@ -5664,4 +5664,1198 @@
 		<monster name="Ent de Raiz" x="0" y="0" z="12" spawntime="90" />
 		<monster name="Ent de Raiz" x="1" y="2" z="12" spawntime="90" />
 	</monster>
+	<monster centerx="2093" centery="1409" centerz="7" radius="3">
+		<monster name="Escarabajo Micobionte" x="3" y="-2" z="7" spawntime="75" />
+		<monster name="Escarabajo Micobionte" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2121" centery="1405" centerz="7" radius="3">
+		<monster name="Escarabajo Micobionte" x="1" y="3" z="7" spawntime="75" />
+		<monster name="Escarabajo Micobionte" x="0" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2096" centery="1431" centerz="7" radius="3">
+		<monster name="Cobrador Menor" x="3" y="-1" z="7" spawntime="75" />
+		<monster name="Cobrador Menor" x="1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2119" centery="1436" centerz="7" radius="3">
+		<monster name="Cobrador Menor" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Cobrador Menor" x="1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2119" centery="1463" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2070" centery="1486" centerz="7" radius="3">
+		<monster name="Olisqueador" x="-2" y="-2" z="7" spawntime="75" />
+		<monster name="Olisqueador" x="2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2096" centery="1487" centerz="7" radius="3">
+		<monster name="Olisqueador" x="1" y="2" z="7" spawntime="75" />
+		<monster name="Olisqueador" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2119" centery="1485" centerz="7" radius="3">
+		<monster name="Escarabajo Micobionte" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Escarabajo Micobionte" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2095" centery="1515" centerz="7" radius="3">
+		<monster name="Cobrador Menor" x="-3" y="2" z="7" spawntime="75" />
+		<monster name="Cobrador Menor" x="-3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2120" centery="1509" centerz="7" radius="3">
+		<monster name="Cobrador Menor" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Cobrador Menor" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2093" centery="1540" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="3" y="1" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2093" centery="1565" centerz="7" radius="3">
+		<monster name="Olisqueador" x="-1" y="0" z="7" spawntime="75" />
+		<monster name="Olisqueador" x="0" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2121" centery="1563" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="2" y="-3" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2147" centery="1563" centerz="7" radius="3">
+		<monster name="Cobrador Menor" x="1" y="-3" z="7" spawntime="75" />
+		<monster name="Cobrador Menor" x="1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2171" centery="1561" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="0" y="3" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="0" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2093" centery="1593" centerz="7" radius="3">
+		<monster name="Olisqueador" x="0" y="3" z="7" spawntime="75" />
+		<monster name="Olisqueador" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2119" centery="1590" centerz="7" radius="3">
+		<monster name="Olisqueador" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Olisqueador" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2144" centery="1592" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="-1" y="3" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2093" centery="1614" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="-1" y="1" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2123" centery="1617" centerz="7" radius="3">
+		<monster name="Escarabajo Micobionte" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Escarabajo Micobionte" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2146" centery="1614" centerz="7" radius="3">
+		<monster name="Escarabajo Micobionte" x="-3" y="-2" z="7" spawntime="75" />
+		<monster name="Escarabajo Micobionte" x="-3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2123" centery="1639" centerz="7" radius="3">
+		<monster name="Escarabajo Micobionte" x="-3" y="-2" z="7" spawntime="75" />
+		<monster name="Escarabajo Micobionte" x="-2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2143" centery="1644" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="0" y="1" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2163" centery="1435" centerz="7" radius="3">
+		<monster name="Cobrador Menor" x="0" y="-3" z="7" spawntime="75" />
+		<monster name="Cobrador Menor" x="-1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2195" centery="1439" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="-1" y="2" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2291" centery="1497" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="1" y="1" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2231" centery="1530" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="0" y="2" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="0" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2257" centery="1533" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2292" centery="1530" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="-1" y="0" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="-3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2318" centery="1529" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="-3" y="3" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2350" centery="1532" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2383" centery="1533" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="-2" y="-2" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="0" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2199" centery="1562" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2228" centery="1565" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="1" y="3" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2261" centery="1565" centerz="7" radius="3">
+		<monster name="Cobrador Menor" x="-1" y="3" z="7" spawntime="75" />
+		<monster name="Cobrador Menor" x="3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2290" centery="1563" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="3" y="1" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2323" centery="1563" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="-1" y="2" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="-2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2354" centery="1560" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="-1" y="3" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2384" centery="1564" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="-2" y="-3" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2195" centery="1592" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="-1" y="2" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="-3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2227" centery="1590" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="-3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2256" centery="1592" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="-2" y="2" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2290" centery="1592" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="1" y="2" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2323" centery="1595" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="-2" y="1" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="-3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2350" centery="1594" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="-2" y="1" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2382" centery="1594" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="-3" y="0" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2413" centery="1593" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2474" centery="1595" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2541" centery="1592" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="-2" y="1" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2168" centery="1621" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="-2" y="-3" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2199" centery="1627" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="-1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2231" centery="1623" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="1" y="-3" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2258" centery="1626" centerz="7" radius="3">
+		<monster name="Cobrador Menor" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Cobrador Menor" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2288" centery="1627" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="0" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2318" centery="1624" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="0" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2353" centery="1625" centerz="7" radius="3">
+		<monster name="Cobrador Menor" x="3" y="1" z="7" spawntime="75" />
+		<monster name="Cobrador Menor" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2383" centery="1621" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2413" centery="1626" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="-3" y="-3" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="-1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2446" centery="1625" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="0" y="2" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2477" centery="1625" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="-1" y="3" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2104" centery="1654" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="2" y="-3" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="-3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2163" centery="1656" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2194" centery="1652" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="-3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2230" centery="1658" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="2" y="2" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2290" centery="1656" centerz="7" radius="3">
+		<monster name="Cobrador Menor" x="-1" y="0" z="7" spawntime="75" />
+		<monster name="Cobrador Menor" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2318" centery="1658" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="3" y="2" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2355" centery="1655" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="-3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2384" centery="1654" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="3" y="-3" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="-3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2414" centery="1657" centerz="7" radius="3">
+		<monster name="Cobrador Menor" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Cobrador Menor" x="3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2443" centery="1653" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="1" y="-3" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="-2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2475" centery="1658" centerz="7" radius="3">
+		<monster name="Cobrador Menor" x="-3" y="2" z="7" spawntime="75" />
+		<monster name="Cobrador Menor" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2510" centery="1654" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="0" y="1" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2539" centery="1655" centerz="7" radius="3">
+		<monster name="Cobrador Menor" x="-1" y="1" z="7" spawntime="75" />
+		<monster name="Cobrador Menor" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2101" centery="1689" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="3" y="1" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2135" centery="1688" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="1" y="2" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="-2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2165" centery="1683" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="-2" y="0" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="-2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2197" centery="1688" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="-1" y="1" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="0" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2227" centery="1687" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="-1" y="-3" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2257" centery="1685" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="-2" y="3" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2289" centery="1684" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="1" y="3" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2321" centery="1686" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="1" y="2" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2355" centery="1688" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="-1" y="3" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2380" centery="1687" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2412" centery="1685" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="0" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2442" centery="1684" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="0" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2473" centery="1685" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2508" centery="1685" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2197" centery="1715" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="-2" y="3" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2231" centery="1720" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="-3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2261" centery="1718" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2290" centery="1719" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2386" centery="1714" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="2" y="0" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2417" centery="1715" centerz="7" radius="3">
+		<monster name="Seta Ambulante" x="0" y="2" z="7" spawntime="75" />
+		<monster name="Seta Ambulante" x="-1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2448" centery="1714" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="1" y="1" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2508" centery="1714" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="-2" y="1" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2137" centery="1282" centerz="7" radius="3">
+		<monster name="Fungosaurio" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Fungosaurio" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2167" centery="1282" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="3" y="2" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="0" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2200" centery="1283" centerz="7" radius="3">
+		<monster name="Fungosaurio" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Fungosaurio" x="1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2291" centery="1284" centerz="7" radius="3">
+		<monster name="Fungosaurio" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Fungosaurio" x="0" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2319" centery="1284" centerz="7" radius="3">
+		<monster name="Fungosaurio" x="1" y="1" z="7" spawntime="75" />
+		<monster name="Fungosaurio" x="-2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2349" centery="1281" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="0" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2479" centery="1286" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="-1" y="-2" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2505" centery="1281" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2535" centery="1280" centerz="7" radius="3">
+		<monster name="Fungosaurio" x="-1" y="2" z="7" spawntime="75" />
+		<monster name="Fungosaurio" x="3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2074" centery="1317" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2133" centery="1315" centerz="7" radius="3">
+		<monster name="Fungosaurio" x="1" y="1" z="7" spawntime="75" />
+		<monster name="Fungosaurio" x="1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2163" centery="1311" centerz="7" radius="3">
+		<monster name="Fungosaurio" x="0" y="3" z="7" spawntime="75" />
+		<monster name="Fungosaurio" x="-2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2194" centery="1311" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2230" centery="1311" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2256" centery="1314" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="-3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2287" centery="1315" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="0" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2473" centery="1317" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="-1" y="3" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2507" centery="1314" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="-2" y="0" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="0" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2540" centery="1317" centerz="7" radius="3">
+		<monster name="Fungosaurio" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Fungosaurio" x="-2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2070" centery="1343" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="0" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2105" centery="1345" centerz="7" radius="3">
+		<monster name="Fungosaurio" x="-1" y="1" z="7" spawntime="75" />
+		<monster name="Fungosaurio" x="3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2137" centery="1343" centerz="7" radius="3">
+		<monster name="Fungosaurio" x="3" y="-2" z="7" spawntime="75" />
+		<monster name="Fungosaurio" x="3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2164" centery="1346" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2200" centery="1343" centerz="7" radius="3">
+		<monster name="Fungosaurio" x="3" y="-1" z="7" spawntime="75" />
+		<monster name="Fungosaurio" x="3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2229" centery="1347" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="3" y="-2" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="0" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2288" centery="1344" centerz="7" radius="3">
+		<monster name="Fungosaurio" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Fungosaurio" x="-3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2475" centery="1345" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="-1" y="3" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="-3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2509" centery="1346" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="0" y="-3" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2105" centery="1379" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2164" centery="1379" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="-3" y="-1" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2198" centery="1377" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="1" y="-3" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="-3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2256" centery="1377" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="-2" y="3" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2321" centery="1378" centerz="7" radius="3">
+		<monster name="Fungosaurio" x="-3" y="2" z="7" spawntime="75" />
+		<monster name="Fungosaurio" x="1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2349" centery="1378" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="3" y="2" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="-1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2448" centery="1374" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="2" y="-3" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2473" centery="1377" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="0" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2507" centery="1378" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2165" centery="1405" centerz="7" radius="3">
+		<monster name="Fungosaurio" x="-1" y="-3" z="7" spawntime="75" />
+		<monster name="Fungosaurio" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2199" centery="1404" centerz="7" radius="3">
+		<monster name="Fungosaurio" x="2" y="2" z="7" spawntime="75" />
+		<monster name="Fungosaurio" x="2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2260" centery="1407" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="0" y="-3" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2290" centery="1409" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="1" y="1" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="-1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2322" centery="1406" centerz="7" radius="3">
+		<monster name="Fungosaurio" x="-3" y="-3" z="7" spawntime="75" />
+		<monster name="Fungosaurio" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2350" centery="1408" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="2" y="-2" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="-2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2225" centery="1437" centerz="7" radius="3">
+		<monster name="Fungosaurio" x="2" y="2" z="7" spawntime="75" />
+		<monster name="Fungosaurio" x="3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2287" centery="1440" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="-2" y="3" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2319" centery="1436" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="0" y="2" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="-3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2351" centery="1440" centerz="7" radius="3">
+		<monster name="Fungosaurio" x="2" y="-3" z="7" spawntime="75" />
+		<monster name="Fungosaurio" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2385" centery="1441" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="0" y="3" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2414" centery="1435" centerz="7" radius="3">
+		<monster name="Fungosaurio" x="-1" y="-2" z="7" spawntime="75" />
+		<monster name="Fungosaurio" x="0" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2258" centery="1466" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="-2" y="1" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2288" centery="1470" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="3" y="1" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="-2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2353" centery="1472" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="-3" y="-2" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="0" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2383" centery="1468" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2257" centery="1499" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2320" centery="1501" centerz="7" radius="3">
+		<monster name="Hongo Hediondo" x="3" y="2" z="7" spawntime="75" />
+		<monster name="Hongo Hediondo" x="-1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2349" centery="1498" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="2" y="-1" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="-3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2434" centery="1411" centerz="7" radius="3">
+		<monster name="Cobrador Menor" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Cobrador Menor" x="-1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2458" centery="1406" centerz="7" radius="3">
+		<monster name="Escultor Sordo" x="2" y="-3" z="7" spawntime="75" />
+		<monster name="Escultor Sordo" x="0" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2482" centery="1407" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2513" centery="1409" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="2" y="2" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2535" centery="1407" centerz="7" radius="3">
+		<monster name="Escultor Sordo" x="1" y="3" z="7" spawntime="75" />
+		<monster name="Escultor Sordo" x="-3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2457" centery="1434" centerz="7" radius="3">
+		<monster name="Escultor Sordo" x="-1" y="2" z="7" spawntime="75" />
+		<monster name="Escultor Sordo" x="3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2483" centery="1434" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="3" y="-1" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="-1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2507" centery="1433" centerz="7" radius="3">
+		<monster name="Escultor Sordo" x="-3" y="-1" z="7" spawntime="75" />
+		<monster name="Escultor Sordo" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2536" centery="1433" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="2" y="-2" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="-2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2404" centery="1459" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="0" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2432" centery="1459" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="-3" y="-1" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2461" centery="1458" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2513" centery="1461" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="0" y="2" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2538" centery="1457" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="-2" y="3" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="-1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2403" centery="1484" centerz="7" radius="3">
+		<monster name="Escultor Sordo" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Escultor Sordo" x="3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2435" centery="1487" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2460" centery="1484" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2481" centery="1485" centerz="7" radius="3">
+		<monster name="Cobrador Menor" x="-1" y="0" z="7" spawntime="75" />
+		<monster name="Cobrador Menor" x="-2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2513" centery="1487" centerz="7" radius="3">
+		<monster name="Escultor Sordo" x="2" y="-1" z="7" spawntime="75" />
+		<monster name="Escultor Sordo" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2535" centery="1483" centerz="7" radius="3">
+		<monster name="Cobrador Menor" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Cobrador Menor" x="1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2409" centery="1514" centerz="7" radius="3">
+		<monster name="Escultor Sordo" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Escultor Sordo" x="2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2430" centery="1511" centerz="7" radius="3">
+		<monster name="Cobrador Menor" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Cobrador Menor" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2460" centery="1511" centerz="7" radius="3">
+		<monster name="Escultor Sordo" x="-1" y="2" z="7" spawntime="75" />
+		<monster name="Escultor Sordo" x="2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2483" centery="1513" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="-3" y="0" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="0" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2507" centery="1511" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="1" y="2" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="0" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2534" centery="1510" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="-1" y="0" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="-2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2433" centery="1541" centerz="7" radius="3">
+		<monster name="Cobrador Menor" x="2" y="-3" z="7" spawntime="75" />
+		<monster name="Cobrador Menor" x="1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2460" centery="1536" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="-2" y="0" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2484" centery="1540" centerz="7" radius="3">
+		<monster name="Cobrador Menor" x="-2" y="-3" z="7" spawntime="75" />
+		<monster name="Cobrador Menor" x="-3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2509" centery="1538" centerz="7" radius="3">
+		<monster name="Escultor Sordo" x="3" y="-1" z="7" spawntime="75" />
+		<monster name="Escultor Sordo" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2539" centery="1538" centerz="7" radius="3">
+		<monster name="Cobrador Menor" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Cobrador Menor" x="-3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2404" centery="1565" centerz="7" radius="3">
+		<monster name="Escultor Sordo" x="-1" y="3" z="7" spawntime="75" />
+		<monster name="Escultor Sordo" x="-3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2432" centery="1561" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="-2" y="-2" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2457" centery="1566" centerz="7" radius="3">
+		<monster name="Escultor Sordo" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Escultor Sordo" x="-2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2481" centery="1567" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2513" centery="1564" centerz="7" radius="3">
+		<monster name="Cobrador Menor" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Cobrador Menor" x="2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2536" centery="1564" centerz="7" radius="3">
+		<monster name="Fantasma de Moho" x="-2" y="1" z="7" spawntime="75" />
+		<monster name="Fantasma de Moho" x="0" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2510" centery="1592" centerz="7" radius="3">
+		<monster name="Cobrador Menor" x="-3" y="-2" z="7" spawntime="75" />
+		<monster name="Cobrador Menor" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2379" centery="1290" centerz="7" radius="3">
+		<monster name="Escultor Sordo" x="2" y="0" z="7" spawntime="75" />
+		<monster name="Escultor Sordo" x="-1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2402" centery="1293" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2424" centery="1294" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="-3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2440" centery="1290" centerz="7" radius="3">
+		<monster name="Escultor Sordo" x="-1" y="0" z="7" spawntime="75" />
+		<monster name="Escultor Sordo" x="0" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2363" centery="1313" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="-1" y="3" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="0" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2385" centery="1311" centerz="7" radius="3">
+		<monster name="Escultor Sordo" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Escultor Sordo" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2404" centery="1312" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="0" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2422" centery="1313" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="2" y="-2" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2442" centery="1311" centerz="7" radius="3">
+		<monster name="Escultor Sordo" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Escultor Sordo" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2359" centery="1330" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2402" centery="1331" centerz="7" radius="3">
+		<monster name="Escultor Sordo" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Escultor Sordo" x="-1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2425" centery="1335" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="-1" y="1" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2442" centery="1330" centerz="7" radius="3">
+		<monster name="Escultor Sordo" x="-3" y="1" z="7" spawntime="75" />
+		<monster name="Escultor Sordo" x="0" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2383" centery="1353" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="3" y="-2" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2402" centery="1352" centerz="7" radius="3">
+		<monster name="Escultor Sordo" x="2" y="0" z="7" spawntime="75" />
+		<monster name="Escultor Sordo" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2421" centery="1350" centerz="7" radius="3">
+		<monster name="Ojo de Eco" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Ojo de Eco" x="-3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="2308" centery="1673" centerz="8" radius="4">
+		<monster name="Escarabajo Micobionte" x="0" y="1" z="8" spawntime="90" />
+		<monster name="Escarabajo Micobionte" x="-4" y="2" z="8" spawntime="90" />
+		<monster name="Escarabajo Micobionte" x="-3" y="0" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="2303" centery="1676" centerz="8" radius="4">
+		<monster name="Escarabajo Micobionte" x="-4" y="-4" z="8" spawntime="90" />
+		<monster name="Escarabajo Micobionte" x="3" y="-2" z="8" spawntime="90" />
+		<monster name="Escarabajo Micobionte" x="3" y="2" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="2303" centery="1670" centerz="8" radius="4">
+		<monster name="Escarabajo Micobionte" x="-4" y="4" z="8" spawntime="90" />
+		<monster name="Escarabajo Micobionte" x="-1" y="2" z="8" spawntime="90" />
+		<monster name="Escarabajo Micobionte" x="0" y="3" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="2345" centery="1655" centerz="8" radius="4">
+		<monster name="Seta Ambulante" x="1" y="2" z="8" spawntime="90" />
+		<monster name="Seta Ambulante" x="-4" y="-4" z="8" spawntime="90" />
+		<monster name="Seta Ambulante" x="-2" y="-4" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="2340" centery="1658" centerz="8" radius="4">
+		<monster name="Seta Ambulante" x="3" y="-4" z="8" spawntime="90" />
+		<monster name="Seta Ambulante" x="1" y="-3" z="8" spawntime="90" />
+		<monster name="Seta Ambulante" x="1" y="-2" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="2340" centery="1652" centerz="8" radius="4">
+		<monster name="Seta Ambulante" x="4" y="4" z="8" spawntime="90" />
+		<monster name="Seta Ambulante" x="1" y="1" z="8" spawntime="90" />
+		<monster name="Seta Ambulante" x="1" y="-1" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="2281" centery="1645" centerz="8" radius="4">
+		<monster name="Seta Ambulante" x="1" y="-1" z="8" spawntime="90" />
+		<monster name="Seta Ambulante" x="2" y="-3" z="8" spawntime="90" />
+		<monster name="Seta Ambulante" x="-2" y="3" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="2276" centery="1648" centerz="8" radius="4">
+		<monster name="Seta Ambulante" x="-2" y="-1" z="8" spawntime="90" />
+		<monster name="Seta Ambulante" x="1" y="3" z="8" spawntime="90" />
+		<monster name="Seta Ambulante" x="-3" y="-4" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="2276" centery="1642" centerz="8" radius="4">
+		<monster name="Seta Ambulante" x="0" y="2" z="8" spawntime="90" />
+		<monster name="Seta Ambulante" x="3" y="4" z="8" spawntime="90" />
+		<monster name="Seta Ambulante" x="3" y="-2" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="2323" centery="1629" centerz="8" radius="4">
+		<monster name="Escarabajo Micobionte" x="1" y="1" z="8" spawntime="90" />
+		<monster name="Escarabajo Micobionte" x="-1" y="2" z="8" spawntime="90" />
+		<monster name="Escarabajo Micobionte" x="-3" y="1" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="2317" centery="1630" centerz="8" radius="4">
+		<monster name="Escarabajo Micobionte" x="1" y="2" z="8" spawntime="90" />
+		<monster name="Escarabajo Micobionte" x="3" y="2" z="8" spawntime="90" />
+		<monster name="Escarabajo Micobionte" x="2" y="4" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="2320" centery="1626" centerz="8" radius="4">
+		<monster name="Escarabajo Micobionte" x="1" y="1" z="8" spawntime="90" />
+		<monster name="Escarabajo Micobionte" x="3" y="3" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="2257" centery="1665" centerz="8" radius="3">
+		<monster name="Seta Ambulante" x="0" y="0" z="8" spawntime="90" />
+		<monster name="Seta Ambulante" x="0" y="-2" z="8" spawntime="90" />
+		<monster name="Seta Ambulante" x="-2" y="1" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="2252" centery="1664" centerz="8" radius="3">
+		<monster name="Seta Ambulante" x="-1" y="0" z="8" spawntime="90" />
+		<monster name="Seta Ambulante" x="1" y="3" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="2299" centery="1609" centerz="8" radius="3">
+		<monster name="Seta Ambulante" x="1" y="0" z="8" spawntime="90" />
+		<monster name="Seta Ambulante" x="0" y="0" z="8" spawntime="90" />
+		<monster name="Seta Ambulante" x="-2" y="2" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="2294" centery="1608" centerz="8" radius="3">
+		<monster name="Seta Ambulante" x="3" y="3" z="8" spawntime="90" />
+		<monster name="Seta Ambulante" x="-1" y="-1" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="2294" centery="1643" centerz="9" radius="5">
+		<monster name="Hongo Hediondo" x="0" y="5" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="4" y="-3" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="-5" y="-2" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="2291" centery="1647" centerz="9" radius="5">
+		<monster name="Hongo Hediondo" x="-4" y="-5" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="5" y="-5" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="3" y="-3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="2287" centery="1645" centerz="9" radius="5">
+		<monster name="Hongo Hediondo" x="-1" y="-5" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="0" y="4" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="3" y="3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="2287" centery="1641" centerz="9" radius="5">
+		<monster name="Hongo Hediondo" x="2" y="-3" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="3" y="-2" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="3" y="3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="2291" centery="1639" centerz="9" radius="5">
+		<monster name="Hongo Hediondo" x="-3" y="-3" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="2" y="0" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="2" y="5" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="2269" centery="1669" centerz="9" radius="4">
+		<monster name="Olisqueador" x="-3" y="-4" z="9" spawntime="90" />
+		<monster name="Olisqueador" x="2" y="4" z="9" spawntime="90" />
+		<monster name="Olisqueador" x="-2" y="0" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="2266" centery="1672" centerz="9" radius="4">
+		<monster name="Olisqueador" x="2" y="0" z="9" spawntime="90" />
+		<monster name="Olisqueador" x="-3" y="1" z="9" spawntime="90" />
+		<monster name="Olisqueador" x="-4" y="-4" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="2263" centery="1668" centerz="9" radius="4">
+		<monster name="Olisqueador" x="3" y="-1" z="9" spawntime="90" />
+		<monster name="Olisqueador" x="1" y="-4" z="9" spawntime="90" />
+		<monster name="Olisqueador" x="4" y="-3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="2267" centery="1666" centerz="9" radius="4">
+		<monster name="Olisqueador" x="4" y="-4" z="9" spawntime="90" />
+		<monster name="Olisqueador" x="-4" y="2" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="2327" centery="1665" centerz="9" radius="4">
+		<monster name="Hongo Hediondo" x="1" y="2" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="0" y="-3" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="-3" y="-4" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="2323" centery="1668" centerz="9" radius="4">
+		<monster name="Hongo Hediondo" x="2" y="2" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="3" y="-1" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="-1" y="-3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="2322" centery="1663" centerz="9" radius="4">
+		<monster name="Hongo Hediondo" x="4" y="2" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="1" y="3" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="-3" y="-2" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="2325" centery="1662" centerz="9" radius="4">
+		<monster name="Hongo Hediondo" x="2" y="1" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="2277" centery="1609" centerz="9" radius="4">
+		<monster name="Hongo Hediondo" x="2" y="1" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="-3" y="0" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="-2" y="0" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="2274" centery="1612" centerz="9" radius="4">
+		<monster name="Hongo Hediondo" x="-1" y="-1" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="1" y="-1" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="0" y="2" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="2271" centery="1608" centerz="9" radius="4">
+		<monster name="Hongo Hediondo" x="-3" y="4" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="4" y="1" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="-1" y="2" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="2275" centery="1606" centerz="9" radius="4">
+		<monster name="Hongo Hediondo" x="-3" y="-3" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="0" y="0" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="2327" centery="1619" centerz="9" radius="4">
+		<monster name="Olisqueador" x="-4" y="3" z="9" spawntime="90" />
+		<monster name="Olisqueador" x="2" y="0" z="9" spawntime="90" />
+		<monster name="Olisqueador" x="-4" y="0" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="2323" centery="1622" centerz="9" radius="4">
+		<monster name="Olisqueador" x="-2" y="-4" z="9" spawntime="90" />
+		<monster name="Olisqueador" x="-1" y="-1" z="9" spawntime="90" />
+		<monster name="Olisqueador" x="-2" y="2" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="2322" centery="1617" centerz="9" radius="4">
+		<monster name="Olisqueador" x="1" y="0" z="9" spawntime="90" />
+		<monster name="Olisqueador" x="2" y="4" z="9" spawntime="90" />
+		<monster name="Olisqueador" x="1" y="-4" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="2325" centery="1616" centerz="9" radius="4">
+		<monster name="Olisqueador" x="-3" y="2" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="2244" centery="1639" centerz="9" radius="2">
+		<monster name="Hongo Hediondo" x="-1" y="2" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="-2" y="-2" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="1" y="-2" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="2240" centery="1638" centerz="9" radius="2">
+		<monster name="Hongo Hediondo" x="1" y="0" z="9" spawntime="90" />
+		<monster name="Hongo Hediondo" x="0" y="2" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="2237" centery="1649" centerz="10" radius="3">
+		<monster name="Ojo de Eco" x="-3" y="1" z="10" spawntime="90" />
+		<monster name="Ojo de Eco" x="1" y="2" z="10" spawntime="90" />
+		<monster name="Ojo de Eco" x="1" y="-2" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="2234" centery="1651" centerz="10" radius="3">
+		<monster name="Ojo de Eco" x="-1" y="-2" z="10" spawntime="90" />
+		<monster name="Ojo de Eco" x="-3" y="-1" z="10" spawntime="90" />
+		<monster name="Ojo de Eco" x="3" y="0" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="2232" centery="1648" centerz="10" radius="3">
+		<monster name="Ojo de Eco" x="-2" y="-2" z="10" spawntime="90" />
+		<monster name="Ojo de Eco" x="0" y="-1" z="10" spawntime="90" />
+		<monster name="Ojo de Eco" x="3" y="0" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="2235" centery="1647" centerz="10" radius="3">
+		<monster name="Ojo de Eco" x="-3" y="0" z="10" spawntime="90" />
+		<monster name="Ojo de Eco" x="0" y="-1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="2309" centery="1649" centerz="10" radius="3">
+		<monster name="Fantasma de Moho" x="2" y="0" z="10" spawntime="90" />
+		<monster name="Fantasma de Moho" x="2" y="1" z="10" spawntime="90" />
+		<monster name="Fantasma de Moho" x="0" y="-2" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="2306" centery="1651" centerz="10" radius="3">
+		<monster name="Fantasma de Moho" x="-3" y="-3" z="10" spawntime="90" />
+		<monster name="Fantasma de Moho" x="-2" y="2" z="10" spawntime="90" />
+		<monster name="Fantasma de Moho" x="0" y="2" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="2304" centery="1648" centerz="10" radius="3">
+		<monster name="Fantasma de Moho" x="1" y="3" z="10" spawntime="90" />
+		<monster name="Fantasma de Moho" x="0" y="2" z="10" spawntime="90" />
+		<monster name="Fantasma de Moho" x="-2" y="3" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="2307" centery="1647" centerz="10" radius="3">
+		<monster name="Fantasma de Moho" x="2" y="-3" z="10" spawntime="90" />
+		<monster name="Fantasma de Moho" x="1" y="-3" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="2273" centery="1663" centerz="10" radius="3">
+		<monster name="Fantasma de Moho" x="-1" y="3" z="10" spawntime="90" />
+		<monster name="Fantasma de Moho" x="2" y="0" z="10" spawntime="90" />
+		<monster name="Fantasma de Moho" x="-3" y="3" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="2270" centery="1665" centerz="10" radius="3">
+		<monster name="Fantasma de Moho" x="-2" y="2" z="10" spawntime="90" />
+		<monster name="Fantasma de Moho" x="-3" y="-3" z="10" spawntime="90" />
+		<monster name="Fantasma de Moho" x="-2" y="3" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="2268" centery="1662" centerz="10" radius="3">
+		<monster name="Fantasma de Moho" x="3" y="3" z="10" spawntime="90" />
+		<monster name="Fantasma de Moho" x="-1" y="2" z="10" spawntime="90" />
+		<monster name="Fantasma de Moho" x="3" y="-2" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="2271" centery="1661" centerz="10" radius="3">
+		<monster name="Fantasma de Moho" x="-2" y="3" z="10" spawntime="90" />
+		<monster name="Fantasma de Moho" x="1" y="-1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="2251" centery="1591" centerz="10" radius="3">
+		<monster name="Ojo de Eco" x="1" y="2" z="10" spawntime="90" />
+		<monster name="Ojo de Eco" x="2" y="0" z="10" spawntime="90" />
+		<monster name="Ojo de Eco" x="-3" y="2" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="2248" centery="1593" centerz="10" radius="3">
+		<monster name="Ojo de Eco" x="-1" y="0" z="10" spawntime="90" />
+		<monster name="Ojo de Eco" x="1" y="2" z="10" spawntime="90" />
+		<monster name="Ojo de Eco" x="-3" y="-3" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="2245" centery="1589" centerz="10" radius="3">
+		<monster name="Ojo de Eco" x="0" y="3" z="10" spawntime="90" />
+		<monster name="Ojo de Eco" x="-2" y="2" z="10" spawntime="90" />
+		<monster name="Ojo de Eco" x="3" y="-2" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="2249" centery="1589" centerz="10" radius="3">
+		<monster name="Ojo de Eco" x="-1" y="2" z="10" spawntime="90" />
+		<monster name="Ojo de Eco" x="-2" y="1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="2304" centery="1593" centerz="10" radius="2">
+		<monster name="Fantasma de Moho" x="2" y="-2" z="10" spawntime="90" />
+		<monster name="Fantasma de Moho" x="0" y="0" z="10" spawntime="90" />
+		<monster name="Fantasma de Moho" x="-2" y="-2" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="2300" centery="1594" centerz="10" radius="2">
+		<monster name="Fantasma de Moho" x="1" y="-2" z="10" spawntime="90" />
+		<monster name="Fantasma de Moho" x="-1" y="-1" z="10" spawntime="90" />
+		<monster name="Fantasma de Moho" x="-1" y="0" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="2303" centery="1591" centerz="10" radius="2">
+		<monster name="Fantasma de Moho" x="0" y="2" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="2249" centery="1603" centerz="11" radius="5">
+		<monster name="Fungosaurio" x="-2" y="-5" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="-2" y="-3" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="-1" y="0" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="2247" centery="1607" centerz="11" radius="5">
+		<monster name="Fungosaurio" x="-1" y="0" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="-5" y="5" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="-1" y="1" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="2244" centery="1612" centerz="11" radius="5">
+		<monster name="Fungosaurio" x="-3" y="2" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="-2" y="0" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="2" y="-2" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="2238" centery="1612" centerz="11" radius="5">
+		<monster name="Fungosaurio" x="-1" y="-3" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="3" y="0" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="1" y="3" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="2233" centery="1610" centerz="11" radius="5">
+		<monster name="Fungosaurio" x="-2" y="-2" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="-3" y="-5" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="3" y="2" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="2231" centery="1605" centerz="11" radius="5">
+		<monster name="Fungosaurio" x="2" y="-4" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="0" y="2" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="3" y="-4" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="2231" centery="1599" centerz="11" radius="5">
+		<monster name="Fungosaurio" x="-1" y="0" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="3" y="3" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="0" y="-2" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="2235" centery="1595" centerz="11" radius="5">
+		<monster name="Fungosaurio" x="4" y="0" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="2" y="3" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="-2" y="4" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="2240" centery="1594" centerz="11" radius="5">
+		<monster name="Fungosaurio" x="0" y="3" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="3" y="1" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="1" y="5" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="2245" centery="1595" centerz="11" radius="5">
+		<monster name="Fungosaurio" x="3" y="-1" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="4" y="-5" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="-2" y="0" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="2248" centery="1598" centerz="11" radius="5">
+		<monster name="Fungosaurio" x="0" y="5" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="-5" y="1" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="2214" centery="1623" centerz="11" radius="2">
+		<monster name="Ojo de Eco" x="0" y="0" z="11" spawntime="90" />
+		<monster name="Ojo de Eco" x="1" y="-2" z="11" spawntime="90" />
+		<monster name="Ojo de Eco" x="-2" y="-2" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="2207" centery="1621" centerz="11" radius="2">
+		<monster name="Ojo de Eco" x="1" y="1" z="11" spawntime="90" />
+		<monster name="Ojo de Eco" x="-1" y="1" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="2206" centery="1581" centerz="11" radius="2">
+		<monster name="Fungosaurio" x="-2" y="0" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="0" y="-2" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="-1" y="-1" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="2199" centery="1579" centerz="11" radius="2">
+		<monster name="Fungosaurio" x="0" y="1" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="1" y="1" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="2265" centery="1575" centerz="11" radius="2">
+		<monster name="Fungosaurio" x="0" y="2" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="0" y="1" z="11" spawntime="90" />
+		<monster name="Fungosaurio" x="-2" y="1" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="2262" centery="1572" centerz="11" radius="2">
+		<monster name="Fungosaurio" x="1" y="2" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="2232" centery="1600" centerz="12" radius="4">
+		<monster name="Escultor Sordo" x="-3" y="2" z="12" spawntime="90" />
+		<monster name="Escultor Sordo" x="2" y="0" z="12" spawntime="90" />
+		<monster name="Escultor Sordo" x="-1" y="-4" z="12" spawntime="90" />
+	</monster>
+	<monster centerx="2225" centery="1607" centerz="12" radius="4">
+		<monster name="Escultor Sordo" x="-1" y="0" z="12" spawntime="90" />
+		<monster name="Escultor Sordo" x="1" y="1" z="12" spawntime="90" />
+		<monster name="Escultor Sordo" x="-1" y="1" z="12" spawntime="90" />
+	</monster>
+	<monster centerx="2218" centery="1600" centerz="12" radius="4">
+		<monster name="Escultor Sordo" x="-1" y="0" z="12" spawntime="90" />
+		<monster name="Escultor Sordo" x="4" y="1" z="12" spawntime="90" />
+		<monster name="Escultor Sordo" x="-1" y="3" z="12" spawntime="90" />
+	</monster>
+	<monster centerx="2225" centery="1593" centerz="12" radius="4">
+		<monster name="Escultor Sordo" x="-4" y="2" z="12" spawntime="90" />
+		<monster name="Escultor Sordo" x="-3" y="-1" z="12" spawntime="90" />
+		<monster name="Escultor Sordo" x="-4" y="3" z="12" spawntime="90" />
+	</monster>
 </monsters>

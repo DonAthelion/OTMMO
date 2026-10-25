@@ -62,4 +62,13 @@
 	<zone name="Las Calvas" zoneid="96" />
 	<zone name="Senda de la Raiz Hueca" zoneid="97" />
 	<zone name="Embarcadero de la Raiz" zoneid="98" />
+	<zone name="Bovedas de Micelio" zoneid="100" />
+	<zone name="Candela Baja" zoneid="101" />
+	<zone name="Fondeadero de Esporas" zoneid="102" />
+	<zone name="Llanura del Moho" zoneid="103" />
+	<zone name="Bosque de Setas Altas" zoneid="104" />
+	<zone name="Cantera de las Tallas" zoneid="105" />
+	<zone name="Crater del Archivo" zoneid="106" />
+	<zone name="Sima del Eco" zoneid="107" />
+	<zone name="Muelle del Faro" zoneid="108" />
 </zones>

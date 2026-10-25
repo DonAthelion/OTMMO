@@ -66,6 +66,16 @@ PROPIOS = {
 		<attribute key="description" value="La solto el Guardian de Corteza. Sirve para domar un principe del bosque (nivel 30). Usala."/>
 		<attribute key="weight" value="300"/>
 	</item>""",  # era «deer trophy»; trofeo del Guardián de Corteza (Santuario de los Juramentos) → montura 54 «Woodland Prince»
+    36972: """<item id="36972" article="un" name="caparazon cubierto de moho" plural="caparazones cubiertos de moho">
+		<attribute key="primarytype" value="taming items"/>
+		<attribute key="description" value="Lo llevaba el Tasador. Sirve para domar un caparazon de moho (nivel 30). Usalo."/>
+		<attribute key="weight" value="400"/>
+	</item>""",  # era «old girtablilu carapace»; trofeo del Tasador (Archivo de los Nombres) → montura 96 «Mould Shell»
+    22721: """<item id="22721" article="un" name="pagare" plural="pagares">
+		<attribute key="primarytype" value="valuables"/>
+		<attribute key="description" value="Una deuda con el sello de una balanza. No es moneda: se cambia en Candela Baja, con Gresh. Usalo junto a alguien Tasado para absolverlo."/>
+		<attribute key="weight" value="1"/>
+	</item>""",  # era «gold token»; el Pagaré de las Bóvedas de Micelio (server/scripts/micelio/recargo.lua)
 }
 PESOS = {"5880": 50, "5901": 100, "3115": 100, "3577": 100, "5909": 50}  # mineral de hierro, madera, hueso, carne, tela
 
@@ -248,11 +258,35 @@ AJUSTES_RAIZ = {
     16115: {"nivel": 58, "nivel_magico": 7},                                                # wand of everblazing → varita de savia
 }
 AJUSTES.update(AJUSTES_RAIZ)
-MIGRACION = "raiz-50-60"
-# semilla.lua tiene UNA sola EquipoMigracion: lleva las piezas de la Costa y la Cicatriz además de las de la Raíz, para
-# que una base que aún no aplicó «costa-30-40» o «cicatriz-40-50» las reciba igual (equipo.lua solo toca las filas que
-# nadie ha editado: en una base que ya las aplicó, esas filas tienen actualizado_por y no se repiten)
-MIGRACION_FILAS = {**AJUSTES_COSTA, **AJUSTES_CICATRIZ, **AJUSTES_RAIZ}
+# Bóvedas de Micelio (región 7, 60-70; vault OT-MMO/mapas/region-7/plano.md §10): misiones y Archivo de los Nombres
+AJUSTES_MICELIO = {
+    # nivel 62 (rara: misiones de la cadena y secundarias)
+    8040: {"tipo": "tela", "nivel": 62, "mana": 360, "vida": 120},                          # velvet mantle → manto de esporas
+    3571: {"tipo": "cuero", "nivel": 62, "vida": 260, "distancia": 6},                      # ranger's cloak → capa de cazador libre
+    8862: {"tipo": "placas", "nivel": 62, "vida": 300, "escudo": 5},                        # yalahari armor → coraza de chitina
+    3408: {"tipo": "placas", "nivel": 62, "vida": 140},                                     # bonelord helmet → yelmo de hueso de Candela
+    16162: {"nivel": 62, "cuerpo": 7},                                                      # mycological mace → maza micológica
+    7367: {"nivel": 62, "distancia": 7},                                                    # enchanted spear → lanza de hueso
+    3069: {"nivel": 62, "nivel_magico": 7},                                                 # necrotic rod → vara de micelio
+    25760: {"nivel": 62, "nivel_magico": 7},                                                # wand of darkness → varita de candela
+    # nivel 68 (épica: «El Tasador» y el Archivo de los Nombres)
+    8039: {"tipo": "tela", "nivel": 68, "mana": 400, "vida": 130},                          # dragon robe → túnica del Archivo
+    8060: {"tipo": "cuero", "nivel": 68, "vida": 300, "distancia": 7},                      # master archer's armor → jubón del Tasador
+    8061: {"tipo": "placas", "nivel": 68, "vida": 340, "escudo": 6},                        # skullcracker armor → peto de hueso pálido
+    3229: {"tipo": "placas", "nivel": 68, "vida": 160},                                     # helmet of the ancients → yelmo del Fiel
+    3389: {"tipo": "placas", "nivel": 68, "vida": 180, "armadura": 2},                      # demon legs → grebas de chitina
+    7428: {"nivel": 68, "cuerpo": 8},                                                       # bonebreaker → quebrantahuesos
+    16164: {"nivel": 68, "distancia": 8},                                                   # mycological bow → arco micológico
+    3066: {"nivel": 68, "nivel_magico": 8},                                                 # snakebite rod → vara de la Archivera
+    12603: {"nivel": 68, "nivel_magico": 8},                                                # wand of dimensions → varita del Recibo
+}
+AJUSTES.update(AJUSTES_MICELIO)
+MIGRACION = "micelio-60-70"
+# semilla.lua tiene UNA sola EquipoMigracion: lleva las piezas de la Costa, la Cicatriz y la Raíz además de las de las
+# Bóvedas, para que una base que aún no aplicó «costa-30-40», «cicatriz-40-50» o «raiz-50-60» las reciba igual
+# (equipo.lua solo toca las filas que nadie ha editado: en una base que ya las aplicó, esas filas tienen actualizado_por
+# y no se repiten)
+MIGRACION_FILAS = {**AJUSTES_COSTA, **AJUSTES_CICATRIZ, **AJUSTES_RAIZ, **AJUSTES_MICELIO}
 
 
 def clases_de(voc):

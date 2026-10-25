@@ -166,7 +166,9 @@ local NPCS = {
 		saludo = "Habla bajo, |PLAYERNAME|: aquí se guardan los juramentos de la isla. Pregunta por el {pacto}, la {ceniza} o las {piedras}.",
 		adios = "Todo juramento tiene su puerta de salida.",
 		responder = function(npc, player, msg, h)
-			if msg:find("pacto") or msg:find("juramento") or msg:find("raiz") then
+			if msg:find("faro") or msg:find("lampara") or msg:find("luz") then
+				return decir(npc, player, h, "El árbol era el faro. El pacto lo sostiene sin luz. Tilo te dirá dónde está la placa.")
+			elseif msg:find("pacto") or msg:find("juramento") or msg:find("raiz") then
 				if raza(player) == "elfo" then
 					return decir(npc, player, h, "Tú ya lo sabes: la Raíz te espera. Cada elfo, al hacerse adulto, jura un recuerdo y la Raíz lo guarda. No se pierde: se presta. Y se puede pedir de vuelta.")
 				end
@@ -250,7 +252,9 @@ local NPCS = {
 		saludo = "Tilo, de la Última Ruta, |PLAYERNAME|. Crucé el mar y volví. Pregunta por las {tallas} o por {Gael}.",
 		adios = "Apunta lo que veas. Con fecha y con rumbo.",
 		responder = function(npc, player, msg, h)
-			if msg:find("talla") then
+			if msg:find("faro") or msg:find("lampara") or msg:find("cadencia") then
+				return decir(npc, player, h, "El árbol de la Raíz Antigua era el faro. Al pie de los árboles enormes queda el anillo de la lente: uno y dos. El faro se apagó; el pacto lo sostiene sin luz.")
+			elseif msg:find("talla") then
 				return decir(npc, player, h, "Las tallas de la Senda son juramentos escritos en la madera. Copié uno: el final está cambiado. «Y no volverá». El original dice «hasta que se pida soltar».")
 			elseif msg:find("gael") then
 				return decir(npc, player, h, "Gael me escribe desde Hollín Alto. Dice que los mojones del Camino del Faro Caído están limados. Aquí las tallas también.")
@@ -357,7 +361,7 @@ function portal.onStepIn(creature, item, position, fromPosition)
 	player:teleportTo(fromPosition, true)
 	position:sendMagicEffect(CONST_ME_POFF)
 	if player:getStorageValue(Raiz.ST_SEMILLA) == 1 then
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp("Las raíces se aflojan un palmo... y vuelven a cerrarse. Hesper habla de otro rumbo, al sureste, pero aún no está trazado."))
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp("Las raíces se aflojan un palmo... y vuelven a cerrarse. Hesper habla de otro rumbo, al este, desde el Muelle del Faro de Vigilia: allí sí hay barco."))
 	else
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp("Las raíces no se mueven. La Raíz no abre caminos que no se le han pedido."))
 	end

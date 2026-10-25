@@ -32,6 +32,9 @@ Monturas.RARAS = {
 	-- Isla de la Raíz Antigua (25-oct): «Woodland Prince» (54, sin premium en mounts.xml), el ciervo del bosque con
 	-- cuernas de ramas (plan B si se veía mal: Emperor Deer, 74; ver RAZAS_SIN_MONTURA más abajo)
 	[7397] = { id = 54, nombre = "príncipe del bosque" }, -- asta del príncipe del bosque (Guardián de Corteza)
+	-- Bóvedas de Micelio (25-oct): «Mould Shell» (96, sin premium en mounts.xml, clientid 887), el caparazón cubierto de
+	-- moho; probado en el cliente con humanos montados (128, 130, 131, 136): se lee bien (plan B, Cave Tarantula 117)
+	[36972] = { id = 96, nombre = "caparazón de moho" }, -- caparazón cubierto de moho (El Tasador)
 }
 
 -- Qué trofeo suelta cada jefe. Los de dungeon lo tiran dentro de su reparto de botín, una tirada personal por cada vivo
@@ -43,6 +46,7 @@ Monturas.JEFES = {
 	["Garra Blanca"] = 12307,
 	["Maese Urd"] = 16153, -- Fundición del Sol Roto (fundicion/fundicion.lua)
 	["Guardian de Corteza"] = 7397, -- Santuario de los Juramentos (santuario/santuario.lua)
+	["El Tasador"] = 36972, -- Archivo de los Nombres (archivo/archivo.lua)
 }
 local JEFES_DE_MUNDO = { ["Garra Blanca"] = true }
 
