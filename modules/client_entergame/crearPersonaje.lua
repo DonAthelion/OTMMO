@@ -54,15 +54,7 @@ local ATUENDOS_CLASE = {
 local RAZAS = {
     { id = 'humano', nombre = 'Humano',
       texto = 'Gente de Vigilia. Activa: Voluntad de Vigilia (te libra de parálisis y raíces). Pasivas: 5 % menos daño de muerte; +10 % de experiencia de Sastrería.' },
-    { id = 'orco', nombre = 'Orco',
-      texto = 'Los Libres de Hondahierro. Activa: Furia de Hondahierro (+10 % de daño 10 s). Pasivas: 5 % menos daño de fuego; +10 % de experiencia de Carpintería.',
-      atuendos = { { 5, 'Orco' }, { 7, 'Guerrero orco' }, { 50, 'Lancero orco' }, { 8, 'Berserker orco' }, { 59, 'Caudillo orco' }, { 2, 'Jefe de guerra orco' } } },
-    { id = 'elfo', nombre = 'Elfo',
-      texto = 'Hijos de la Raíz Antigua. Activa: Don de la Raíz (cura el 15 % de tu vida en 5 s). Pasivas: 5 % menos daño de energía; +10 % de experiencia de Alquimia.',
-      atuendos = { { 159, 'Elfo de la Raíz', tine = true }, { 62, 'Elfo' }, { 63, 'Arcanista elfo' }, { 64, 'Explorador elfo' } } },
-    { id = 'enano', nombre = 'Enano',
-      texto = 'Mineros de las Tierras Altas. Activa: Forma de Piedra (10 % menos daño 8 s y quita venenos). Pasivas: 5 % menos daño de tierra; +10 % de experiencia de Herrería.',
-      atuendos = { { 160, 'Enano minero', tine = true }, { 69, 'Enano' }, { 70, 'Guardia enano' }, { 71, 'Soldado enano' }, { 66, 'Geomante enano' } } },
+    -- ponytail: Orco, Elfo y Enano retirados el 25-oct (sus atuendos no pueden montar). Ver git 9e02dbc5a para volver.
 }
 local PARTES = { { 'head', 'Cabeza' }, { 'body', 'Torso' }, { 'legs', 'Piernas' }, { 'feet', 'Pies' } }
 local NUM_COLORES = 133 -- paleta de atuendos de Tibia (la de game_outfit), índices 0-132

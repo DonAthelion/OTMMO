@@ -382,15 +382,17 @@ UIWidget
         anchors.verticalCenter: parent.verticalCenter
         size: 280 520
 
-        // Razas (25-oct): Humano, Orco, Elfo, Enano (los botones los crea crearApariencia).
+        // Razas (25-oct): solo Humano desde el 25-oct (las otras no pueden montar); la seccion queda oculta.
         CPSeccion
           id: tituloRaza
+          visible: false
           anchors.top: parent.top
           anchors.left: parent.left
           !text: tr('Raza')
 
         UIWidget
           id: razas
+          visible: false
           anchors.top: tituloRaza.bottom
           anchors.left: parent.left
           anchors.right: parent.right
@@ -405,6 +407,7 @@ UIWidget
 
         Label
           id: razaTexto
+          visible: false
           anchors.top: razas.bottom
           anchors.left: parent.left
           anchors.right: parent.right
@@ -415,9 +418,8 @@ UIWidget
 
         CPSeccion
           id: tituloSexo
-          anchors.top: razaTexto.bottom
+          anchors.top: parent.top
           anchors.left: parent.left
-          margin-top: 16
           !text: tr('Cuerpo')
 
         UIWidget
