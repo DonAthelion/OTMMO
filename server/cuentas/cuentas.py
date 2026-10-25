@@ -59,9 +59,7 @@ ATUENDOS_CLASE = {  # vocación -> {sexo: (looktypes)}; sexo 1 = hombre, 0 = muj
 # (server/sql/20261025_players_race.sql).
 RAZAS = {
     "humano": None,
-    "orco": (5, 7, 50, 8, 59, 2),
-    "elfo": (159, 62, 63, 64),
-    "enano": (160, 69, 70, 71, 66),
+    # Orco, Elfo y Enano retirados el 25-oct: sus atuendos de criatura no pueden montar y todos deben poder montar.
 }
 COLORES_DEF = (78, 106, 116, 95)  # cabeza, torso, piernas, pies por defecto
 
