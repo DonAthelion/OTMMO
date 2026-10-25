@@ -47,8 +47,15 @@ local function crear(def)
 	npcHandler:setMessage(MESSAGE_GREET, cp(def.saludo))
 	npcHandler:setCallback(CALLBACK_GREET, function(npc, player) -- misiones: abre la ventana si hay algo que dar o entregar
 		if Misiones then Misiones.alSaludar(player, def.nombre) end
+		if def.alSaludar then def.alSaludar(npc, player) end
 		return true
 	end)
+	if def.alQuitar then -- despedida o alejarse (npc_handler: removeInteraction)
+		npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, function(npc, player)
+			def.alQuitar(npc, player)
+			return true
+		end)
+	end
 	npcHandler:setMessage(MESSAGE_FAREWELL, cp(def.adios))
 	npcHandler:setMessage(MESSAGE_WALKAWAY, cp(def.adios))
 	if def.responder then
@@ -236,13 +243,20 @@ local NPCS = {
 	}),
 	-- Maestro de clase: reinicia los talentos por oro (server/scripts/talentos/talentos.lua). Dos pasos: «olvidar» y «sí».
 	-- También enseña los hechizos de clase de nivel 15-100 (clases/maestro.lua; precios en clases/maestro_precios.lua):
-	-- «hechizos» los lista, decir el nombre de uno lo ofrece y «sí» lo compra. Esos textos ya vienen en cp1252.
+	-- Al saludarlo (o decir «hechizos») abre la ventana de entrenador (opcode 125, clases/maestro.lua); por texto,
+	-- «aprender <nombre>» lo ofrece y «sí» lo compra. Esos textos ya vienen en cp1252.
 	crear({
 		nombre = "Corvo", descripcion = "Corvo, maestro de clase del templo", pos = Position(1506, 1390, 7),
 		outfit = { lookType = 130, lookHead = 95, lookBody = 94, lookLegs = 95, lookFeet = 115, lookAddons = 1 },
 		voz = "Cada camino se puede desandar. Tiene su precio.",
 		saludo = "Hola, |PLAYERNAME|. Conozco los caminos de cada clase. Te enseño {hechizos} de tu clase y puedo ayudarte a {olvidar} tus {talentos}.",
 		adios = "Que tu camino sea el bueno.",
+		alSaludar = function(npc, player)
+			Maestro.ventana(player, npc)
+		end,
+		alQuitar = function(npc, player)
+			Maestro.cerrarVentana(player)
+		end,
 		responder = function(npc, player, msg, h)
 			if msg:find("talento") then
 				return decir(npc, player, h, "A nivel 10 tu clase se divide en ramas: abre la ventana de talentos con la N. Si te equivocas, aquí se olvida, por oro.")
@@ -260,6 +274,9 @@ local NPCS = {
 				h:say(texto, npc, player)
 				return true
 			elseif msg:find("hechiz") or msg:find("aprend") or msg:find("ensen") then
+				if Maestro.ventana(player, npc) then
+					return decir(npc, player, h, "Elige en la lista lo que quieras aprender. También puedes decir {aprender} y el nombre.")
+				end
 				h:say(Maestro.texto(player), npc, player)
 				return true
 			elseif (msg == "si" or msg == "sí") and type(pendientes[player:getId()]) == "table" then

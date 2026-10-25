@@ -9,10 +9,19 @@
 --     (opcode 115 «R|viejas|nuevas»; game_talentos).
 -- Opcode 115 (cliente: modules/game_talentos): «B|palabras» pone una habilidad en la barra (monturas.lua),
 -- «L|nombre;nombre…» = hechizos aprendidos (el libro pinta en gris los que aún no), «R|viejas|nuevas».
+-- Opcode 125 (cliente: modules/game_maestro): ventana de entrenador al estilo WoW. Servidor -> cliente:
+--   «A|clase|oro|nivel|fila~fila...» abre o actualiza; fila = nombre^nivel^precio^estado^reemplaza^mision, con
+--   estado S (ya lo sabe) · D (disponible) · N (nivel insuficiente) · O (sin oro). «R|1|texto» / «R|0|texto»
+--   resultado de una compra. «X» cierra (despedida o alejarse de Corvo).
+--   Cliente -> servidor: «C|nombre» compra (el servidor valida clase, nivel, oro, que no lo sepa y estar junto a Corvo).
+--   El texto («aprender <nombre>» y «sí») sigue valiendo y refresca la ventana si está abierta.
 -- Canary no carga los scripts en orden: Talentos y los hechizos solo se usan dentro de funciones.
 
 Maestro = Maestro or {}
 local OPCODE = 115
+local OPCODE_VENTANA = 125
+local CERCA = 4 -- casillas hasta Corvo para comprar desde la ventana
+local abiertas = {} -- [playerId] = posición del maestro que abrió la ventana
 
 local SIN = { ["\225"] = "a", ["\233"] = "e", ["\237"] = "i", ["\243"] = "o", ["\250"] = "u", ["\193"] = "a", ["\201"] = "e",
 	["\205"] = "i", ["\211"] = "o", ["\218"] = "u", ["\241"] = "n", ["\209"] = "n" }
@@ -115,7 +124,7 @@ function Maestro.ofrecer(player, e)
 	return ("Te ense\241o %s por %d de oro (encima o en el banco).%s \191Lo hago? Di {s\237}."):format(e.nombre, e.precio, extra), true
 end
 
-function Maestro.ensenar(player, e)
+function Maestro.ensenar(player, e, sinVentana)
 	if player:hasLearnedSpell(e.nombre) then
 		return false, ("Ya sabes %s."):format(e.nombre)
 	end
@@ -133,12 +142,97 @@ function Maestro.ensenar(player, e)
 		Maestro.alBarra(player, e.nombre)
 	end
 	Maestro.enviar(player, e.reemplaza ~= nil)
+	if abiertas[player:getId()] and not sinVentana then -- se aprendió por texto: la ventana abierta se actualiza
+		Maestro.ventana(player)
+	end
 	return true, ("Hecho: ya sabes %s. \218sala bien."):format(e.nombre)
 end
+
+-- Ventana de entrenador (opcode 125) ----------------------------------------------------------------------------------
+local function estado(player, e, oro)
+	if player:hasLearnedSpell(e.nombre) then
+		return "S"
+	elseif player:getLevel() < e.nivel then
+		return "N"
+	elseif oro < e.precio then
+		return "O"
+	end
+	return "D"
+end
+
+-- Abre (con npc: recuerda dónde está el maestro) o actualiza la ventana. Sin hechizos para tu clase no abre nada.
+function Maestro.ventana(player, npc)
+	local l = lista(player)
+	if #l == 0 then
+		return false
+	end
+	if npc then
+		abiertas[player:getId()] = npc:getPosition()
+	end
+	local oro = player:getMoney() + player:getBankBalance()
+	local filas = {}
+	for _, e in ipairs(l) do
+		filas[#filas + 1] = table.concat({ e.nombre, e.nivel, e.precio, estado(player, e, oro), e.reemplaza or "", e.mision and 1 or 0 }, "^")
+	end
+	player:sendExtendedOpcode(OPCODE_VENTANA, ("A|%s|%d|%d|%s"):format(Talentos and Talentos.clase(player) or "", oro,
+		player:getLevel(), table.concat(filas, "~")))
+	return true
+end
+
+function Maestro.cerrarVentana(player)
+	if abiertas[player:getId()] then
+		abiertas[player:getId()] = nil
+		player:sendExtendedOpcode(OPCODE_VENTANA, "X")
+	end
+end
+
+local function comprar(player, nombre)
+	local function responder(ok, texto)
+		player:sendExtendedOpcode(OPCODE_VENTANA, ("R|%d|%s"):format(ok and 1 or 0, texto))
+	end
+	local donde = abiertas[player:getId()]
+	local pp = player:getPosition()
+	if not donde or pp.z ~= donde.z or pp:getDistance(donde) > CERCA then
+		responder(false, "Ac\233rcate a Corvo para aprender.")
+		return Maestro.cerrarVentana(player)
+	end
+	local e
+	for _, x in ipairs(lista(player)) do
+		if x.nombre == nombre then
+			e = x
+		end
+	end
+	if not e then
+		return responder(false, "Ese hechizo no es de tu clase.")
+	end
+	local ok, texto = Maestro.ensenar(player, e, true) -- valida nivel, oro y que no lo sepa
+	responder(ok, texto) -- primero el resultado y después la lista nueva: el cliente pinta el mensaje con ella
+	Maestro.ventana(player)
+end
+
+local op = CreatureEvent("MaestroOpcode")
+function op.onExtendedOpcode(player, opcode, buffer)
+	if opcode ~= OPCODE_VENTANA then
+		return
+	end
+	if buffer:sub(1, 2) == "C|" then
+		comprar(player, buffer:sub(3))
+	end
+end
+op:register()
+
+local salir = CreatureEvent("MaestroLogout")
+function salir.onLogout(player)
+	abiertas[player:getId()] = nil
+	return true
+end
+salir:register()
 
 local entrar = CreatureEvent("MaestroLogin")
 function entrar.onLogin(player)
 	local pid = player:getId()
+	player:registerEvent("MaestroOpcode")
+	player:registerEvent("MaestroLogout")
 	addEvent(function() -- tras el login de talentos (que repone la firma y las activas del árbol)
 		local p = Player(pid)
 		if p then
