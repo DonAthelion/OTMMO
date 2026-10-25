@@ -207,7 +207,8 @@ local function fabricarUna(player, receta)
 		item:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, cp(Comida and Comida.describir(receta.comida) or ""))
 	end
 	-- 3) experiencia de profesión y registro
-	local xp = xpDe(player, receta.prof) + receta.xp
+	local ganada = Razas and Razas.xpOficio(player, receta.prof, receta.xp) or receta.xp -- +10 % de oficio racial
+	local xp = xpDe(player, receta.prof) + ganada
 	player:setStorageValue(PROFESIONES[receta.prof].storage, xp)
 	local despues = nivel(xp)
 	db.query(("INSERT INTO `otmmo_crafteo` (`player_id`, `receta`, `calidad`, `fecha`) VALUES (%d, %d, %s, %d)")
@@ -218,7 +219,7 @@ local function fabricarUna(player, receta)
 	if calidad and calidad.bono > 0 and Equipo then
 		fabricado = Equipo.nombreColor(fabricado, calidad.bono) -- nombre en el color de su calidad (cp ya aplicado)
 	end
-	aviso(player, ("Fabricas %s. +%d de %s."):format(fabricado, receta.xp, PROFESIONES[receta.prof].nombre))
+	aviso(player, ("Fabricas %s. +%d de %s."):format(fabricado, ganada, PROFESIONES[receta.prof].nombre))
 	if despues > antes then
 		aviso(player, ("¡%s sube a nivel %d!"):format(PROFESIONES[receta.prof].nombre, despues))
 		player:getPosition():sendMagicEffect(CONST_ME_FIREWORK_YELLOW)

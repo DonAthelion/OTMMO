@@ -53,6 +53,16 @@ ATUENDOS_CLASE = {  # vocación -> {sexo: (looktypes)}; sexo 1 = hombre, 0 = muj
     3: {1: (128, 129, 143), 0: (136, 137, 147)},  # Cazador: Ciudadano, Cazador, Bárbaro
     11: {1: (128, 154, 133), 0: (136, 158, 141)},  # Brujo: Ciudadano, Chamán, Invocador
 }
+# Razas (25-oct, pruebas): Humano por defecto (atuendos de clase) y Orco, Elfo y Enano con atuendos propios para los
+# dos sexos (criaturas de CipSoft: cambiarlas por arte propio antes del lanzamiento público). Misma tabla que
+# server/scripts/razas/razas.lua y client_entergame/crearPersonaje.lua (RAZAS). Se guarda en players.race
+# (server/sql/20261025_players_race.sql).
+RAZAS = {
+    "humano": None,
+    "orco": (5, 7, 50, 8, 59, 2),
+    "elfo": (159, 62, 63, 64),
+    "enano": (160, 69, 70, 71, 66),
+}
 COLORES_DEF = (78, 106, 116, 95)  # cabeza, torso, piernas, pies por defecto
 
 EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$")
@@ -144,12 +154,14 @@ def name_error(name):
     return None
 
 
-def create(email, password, name, sex, clase, req=None):
+def create(email, password, name, sex, clase, req=None, raza="humano"):
     """Cuenta + personaje en una sola transacción: o se crean los dos o ninguno."""
     if sex not in SEX:
         return "Elige el sexo del personaje."
     if clase not in CLASES:
         return "Elige la clase del personaje."
+    if raza not in RAZAS:
+        return "Elige la raza del personaje."
     base = CLASES[clase]
     err = email_error(email) or name_error(name)
     if err:
@@ -166,7 +178,7 @@ def create(email, password, name, sex, clase, req=None):
                 (account_name(email), email, pw_hash, int(time.time())),
             )
             account_id = cur.lastrowid
-            insert_player(cur, account_id, name, base, sex, apariencia(req or {}, sex, base["vocation"]))
+            insert_player(cur, account_id, name, base, sex, apariencia(req or {}, sex, base["vocation"], raza), raza)
         c.commit()
         return None
     except pymysql.err.IntegrityError:
@@ -176,7 +188,7 @@ def create(email, password, name, sex, clase, req=None):
         c.close()
 
 
-def apariencia(req, sex, vocacion):
+def apariencia(req, sex, vocacion, raza="humano"):
     """LookType/LookHead/LookBody/LookLegs/LookFeet del cliente, validados. Lo que falte o no valga queda por
     defecto: atuendo Citizen del sexo y los colores de siempre. Colores = índice 0-132 de la paleta de Tibia."""
     sexo = SEX[sex]
@@ -184,7 +196,11 @@ def apariencia(req, sex, vocacion):
         tipo = int(req.get("LookType", LOOKTYPE[sex]))
     except (TypeError, ValueError):
         tipo = LOOKTYPE[sex]
-    if tipo not in ATUENDOS_CLASE[vocacion][sexo]:
+    propios = RAZAS.get(raza)
+    if propios:
+        if tipo not in propios:
+            tipo = propios[0]
+    elif tipo not in ATUENDOS_CLASE[vocacion][sexo]:
         tipo = LOOKTYPE[sex]
     colores = []
     for clave, defecto in zip(("LookHead", "LookBody", "LookLegs", "LookFeet"), COLORES_DEF):
@@ -196,23 +212,29 @@ def apariencia(req, sex, vocacion):
     return (tipo, *colores)
 
 
-def insert_player(cur, account_id, name, base, sex, look=None):
+def insert_player(cur, account_id, name, base, sex, look=None, raza="humano"):
     look = look or (LOOKTYPE[sex], *COLORES_DEF)
+    # El humano no escribe `race` (vale el DEFAULT de la columna): así crear humanos sigue funcionando aunque la
+    # migración server/sql/20261025_players_race.sql aún no esté aplicada.
+    con_raza = raza != "humano"
     cur.execute(
         "INSERT INTO players (name, group_id, account_id, level, vocation, health, healthmax, experience,"
-        " looktype, lookhead, lookbody, looklegs, lookfeet, mana, manamax, town_id, conditions, cap, sex)"
-        " VALUES (%s, 1, %s, 1, %s, %s, %s, 0, %s, %s, %s, %s, %s, %s, %s, %s, '', %s, %s)",
+        " looktype, lookhead, lookbody, looklegs, lookfeet, mana, manamax, town_id, conditions, cap, sex"
+        + (", race" if con_raza else "") + ")"
+        " VALUES (%s, 1, %s, 1, %s, %s, %s, 0, %s, %s, %s, %s, %s, %s, %s, %s, '', %s, %s" + (", %s" if con_raza else "") + ")",
         (name, account_id, base["vocation"], base["vida"], base["vida"], *look,
-         base["mana"], base["mana"], TOWN_ID, base["cap"], SEX[sex]),
+         base["mana"], base["mana"], TOWN_ID, base["cap"], SEX[sex], *((raza,) if con_raza else ())),
     )
 
 
-def create_character(email, password, name, sex, clase, req=None):
+def create_character(email, password, name, sex, clase, req=None, raza="humano"):
     """Personaje nuevo en una cuenta que ya existe. Se autentica con el mismo email y contraseña del login."""
     if sex not in SEX:
         return "Elige el sexo del personaje."
     if clase not in CLASES:
         return "Elige la clase del personaje."
+    if raza not in RAZAS:
+        return "Elige la raza del personaje."
     err = name_error(name)
     if err:
         return err
@@ -236,7 +258,8 @@ def create_character(email, password, name, sex, clase, req=None):
                 c.rollback()
                 return f"Tu cuenta ya tiene {limite} personajes, el máximo." + ("" if limite == SLOTS_PREMIUM else
                        f" Con Premium son {SLOTS_PREMIUM}.")
-            insert_player(cur, account_id, name, CLASES[clase], sex, apariencia(req or {}, sex, CLASES[clase]["vocation"]))
+            insert_player(cur, account_id, name, CLASES[clase], sex,
+                          apariencia(req or {}, sex, CLASES[clase]["vocation"], raza), raza)
         c.commit()
         return None
     except pymysql.err.IntegrityError:
@@ -290,6 +313,11 @@ def suggest_name():
     return ""
 
 
+def raza_de(req):
+    """CharacterRace del cliente; los clientes de antes no lo mandan y crean humanos."""
+    return str(req.get("CharacterRace", "") or "humano").lower()
+
+
 def handle(req, ip):
     kind = req.get("type")
     if kind in ("createcharacter", "deletecharacter"):
@@ -326,7 +354,7 @@ def handle(req, ip):
     if kind == "createaccountandcharacter":
         err = create(str(req.get("EMail", "")).strip().lower(), str(req.get("Password", "")),
                      str(req.get("CharacterName", "")).strip(), str(req.get("CharacterSex", "")).lower(),
-                     str(req.get("CharacterVocation", "")).lower(), req)
+                     str(req.get("CharacterVocation", "")).lower(), req, raza_de(req))
         if err:
             return {"Success": False, "errorCode": 1, "errorMessage": err}
         allowed(ip, "create", CREATE_LIMIT, 3600)  # registra la cuenta creada
@@ -335,7 +363,7 @@ def handle(req, ip):
     if kind == "createcharacter":
         err = create_character(str(req.get("EMail", "")).strip().lower(), str(req.get("Password", "")),
                                str(req.get("CharacterName", "")).strip(), str(req.get("CharacterSex", "")).lower(),
-                               str(req.get("CharacterVocation", "")).lower(), req)
+                               str(req.get("CharacterVocation", "")).lower(), req, raza_de(req))
         if err:
             return {"Success": False, "errorCode": 1, "errorMessage": err}
         print(f"personaje creado desde {ip}", flush=True)

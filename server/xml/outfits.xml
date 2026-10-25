@@ -257,4 +257,36 @@
 	<outfit type="1" looktype="1824" name="Monk" premium="no" unlocked="no" enabled="yes" />
 	<outfit type="1" looktype="1837" name="Martial Artist" premium="no" unlocked="no" from="store" enabled="yes" />
 	<outfit type="0" looktype="1860" name="Illuminator" premium="yes" unlocked="no" from="quest" enabled="yes" />
+	<!-- Razas (25-oct, PRUEBAS): criaturas de CipSoft como atuendo; las da server/scripts/razas/razas.lua.
+	     Reemplazar por arte propio antes del lanzamiento publico (licencia). Misma lista en cuentas.py y crearPersonaje.lua. -->
+	<outfit type="0" looktype="5" name="Orc" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="0" looktype="7" name="Orc Warrior" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="0" looktype="50" name="Orc Spearman" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="0" looktype="8" name="Orc Berserker" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="0" looktype="59" name="Orc Leader" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="0" looktype="2" name="Orc Warlord" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="1" looktype="5" name="Orc" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="1" looktype="7" name="Orc Warrior" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="1" looktype="50" name="Orc Spearman" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="1" looktype="8" name="Orc Berserker" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="1" looktype="59" name="Orc Leader" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="1" looktype="2" name="Orc Warlord" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="0" looktype="159" name="Elf Root" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="0" looktype="62" name="Elf" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="0" looktype="63" name="Elf Arcanist" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="0" looktype="64" name="Elf Scout" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="1" looktype="159" name="Elf Root" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="1" looktype="62" name="Elf" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="1" looktype="63" name="Elf Arcanist" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="1" looktype="64" name="Elf Scout" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="0" looktype="160" name="Dwarf Miner" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="0" looktype="69" name="Dwarf" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="0" looktype="70" name="Dwarf Guard" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="0" looktype="71" name="Dwarf Soldier" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="0" looktype="66" name="Dwarf Geomancer" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="1" looktype="160" name="Dwarf Miner" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="1" looktype="69" name="Dwarf" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="1" looktype="70" name="Dwarf Guard" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="1" looktype="71" name="Dwarf Soldier" premium="no" unlocked="no" enabled="yes" />
+	<outfit type="1" looktype="66" name="Dwarf Geomancer" premium="no" unlocked="no" enabled="yes" />
 </outfits>

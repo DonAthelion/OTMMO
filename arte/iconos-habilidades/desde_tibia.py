@@ -159,10 +159,17 @@ TANDA2 = [
     ('Singularidad', 94),  # 129
     ('Salva Implacable', 168),  # 130
 ]
+# Detrás de la tanda 2: las activas raciales (25-oct, server/scripts/razas/razas.lua), clientId 131-134.
+RAZAS = [
+    ('Voluntad de Vigilia', 185),  # 131 humano
+    ('Furia de Hondahierro', 163),  # 132 orco
+    ('Don de la Raíz', 10),  # 133 elfo
+    ('Forma de Piedra', 136),  # 134 enano
+]
 if __name__ == "__main__":
     for tam in (32, 20):
         hoja = Image.open(SP / f"spell-icons-{tam}x{tam}.png").convert("RGBA")
-        tira = Image.new("RGBA", (tam * (len(ELEGIDOS) + len(PROPIOS) + len(BRUJO) + len(NUEVOS) + len(TANDA2)), tam))
+        tira = Image.new("RGBA", (tam * (len(ELEGIDOS) + len(PROPIOS) + len(BRUJO) + len(NUEVOS) + len(TANDA2) + len(RAZAS)), tam))
         for i, (_, _, c) in enumerate(ELEGIDOS):
             tira.paste(hoja.crop((c * tam, 0, c * tam + tam, tam)), (i * tam, 0))
         for j, (_, ruta) in enumerate(PROPIOS):
@@ -173,6 +180,9 @@ if __name__ == "__main__":
             tira.paste(hoja.crop((c * tam, 0, c * tam + tam, tam)), ((len(ELEGIDOS) + len(PROPIOS) + len(BRUJO) + k) * tam, 0))
         base = len(ELEGIDOS) + len(PROPIOS) + len(BRUJO) + len(NUEVOS)
         for k, (_, c) in enumerate(TANDA2):
+            tira.paste(hoja.crop((c * tam, 0, c * tam + tam, tam)), ((base + k) * tam, 0))
+        base += len(TANDA2)
+        for k, (_, c) in enumerate(RAZAS):
             tira.paste(hoja.crop((c * tam, 0, c * tam + tam, tam)), ((base + k) * tam, 0))
         tira.save(SP / f"otmmo-{tam}x{tam}.png")
     t = Image.open(SP / "otmmo-32x32.png")

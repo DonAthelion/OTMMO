@@ -2,6 +2,7 @@
 -- atuendos de cada clase. El resto (Noble, Oriental, Pirata, Asesino, Mendigo, Nórdico...) se desbloquea jugando:
 -- Apariencias.desbloquear(player, looktype) desde la recompensa de un dungeon, raid u objeto.
 -- La misma tabla está en server/cuentas/cuentas.py (creación) y en client_entergame/crearPersonaje.lua (vista).
+-- Razas (25-oct): esto es para el Humano. Orco, Elfo y Enano visten solo los de su raza (server/scripts/razas/razas.lua).
 Apariencias = Apariencias or {}
 
 -- vocación -> { {hombre, mujer}, ... }
@@ -23,6 +24,9 @@ end
 
 local entrar = CreatureEvent("AparienciasLogin")
 function entrar.onLogin(player)
+	if Razas and Razas.atuendos(player) then
+		return true -- no humano: sus atuendos los da razas.lua
+	end
 	for _, par in ipairs(Apariencias.CLASE[player:getVocation():getId()] or {}) do
 		player:addOutfit(par[1])
 		player:addOutfit(par[2])
