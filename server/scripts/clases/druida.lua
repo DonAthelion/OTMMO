@@ -19,6 +19,9 @@ do
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
 		if not Lanzamiento.permitir(creature) then return false end
+		local t = Magia.aliadoDe(creature, variant, 7) -- «curar» a secas (botón de la barra) = uno mismo
+		if not t then return false end
+		variant = Variant(t:getId())
 		if creature:isPlayer() and Maestro and Maestro.mejora(creature, "Curacion Directa") then
 			return Druida.granCuracion(creature, variant, true) -- ya sabe Gran Curación (al final del archivo)
 		end
@@ -37,9 +40,7 @@ do
 	spell:groupCooldown(1000)
 	spell:level(1)
 	spell:mana(15)
-	spell:needTarget(true)
-	spell:hasParams(true)
-	spell:hasPlayerNameParam(true)
+	spell:hasParams(true) -- nombre resuelto en Lua (Magia.aliadoDe): con needTarget + hasPlayerNameParam fallaba sin nombre
 	spell:allowOnSelf(true)
 	spell:isAggressive(false)
 	spell:register()
@@ -324,7 +325,9 @@ do
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
 		if not Lanzamiento.permitir(creature) then return false end
-		return Druida.granCuracion(creature, variant, false)
+		local t = Magia.aliadoDe(creature, variant, 7)
+		if not t then return false end
+		return Druida.granCuracion(creature, Variant(t:getId()), false)
 	end
 	spell:name("Gran Curaci\243n")
 	spell:words("gran curacion")
@@ -336,9 +339,7 @@ do
 	spell:level(30)
 	spell:mana(30)
 	spell:needLearn(true)
-	spell:needTarget(true)
-	spell:hasParams(true)
-	spell:hasPlayerNameParam(true)
+	spell:hasParams(true) -- nombre resuelto en Lua (Magia.aliadoDe): con needTarget + hasPlayerNameParam fallaba sin nombre
 	spell:allowOnSelf(true)
 	spell:isAggressive(false)
 	spell:register()

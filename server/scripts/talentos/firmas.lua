@@ -30,8 +30,10 @@ local function registrar(spell, d)
 		spell:blockWalls(true)
 	end
 	if d.nombreJugador then
+		-- Parámetro = nombre del aliado, resuelto en Lua (Magia.aliadoDe); sin él, uno mismo. SIN hasPlayerNameParam:
+		-- con él Canary busca el nombre vacío y rechaza «floracion» a secas («A player with this name is not online»)
+		-- antes de llegar a onCastSpell, que es justo lo que manda el botón de la barra.
 		spell:hasParams(true)
-		spell:hasPlayerNameParam(true)
 		spell:allowOnSelf(true)
 		spell:isAggressive(false)
 	end
@@ -221,9 +223,8 @@ do
 		if not player or not deRama(player, "sanacion") then
 			return false
 		end
-		local target = Player(variant:getString()) or player
-		if target:getPosition():getDistance(player:getPosition()) > 5 then
-			player:sendCancelMessage("Est\225 demasiado lejos.")
+		local target = Magia.aliadoDe(player, variant, 5)
+		if not target then
 			return false
 		end
 		local l = player:getLevel()
@@ -251,9 +252,8 @@ do
 		if not player or not deRama(player, "amparo") then
 			return false
 		end
-		local target = Player(variant:getString()) or player
-		if target:getPosition():getDistance(player:getPosition()) > 5 then
-			player:sendCancelMessage("Est\225 demasiado lejos.")
+		local target = Magia.aliadoDe(player, variant, 5)
+		if not target then
 			return false
 		end
 		local absorbe = (20 + player:getLevel() * 4) * Talentos.mult(player, "corteza_gruesa", 0.04)
