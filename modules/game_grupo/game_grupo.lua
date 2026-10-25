@@ -25,8 +25,13 @@ local CLASES = {
 local FORMAS = { 'columna', 'fila', 'cuadricula' }
 local ETIQUETA = { columna = 'Columna', fila = 'Fila', cuadricula = 'Rejilla' }
 local SIN_CLASE = { nombre = '', rol = '', color = VIDA, fondo = FONDO, simbolo = '' }
--- Hechizos que van al aliado elegido.
-local CON_ALIADO = { curar = true }
+-- Hechizos que van al aliado elegido: los que el servidor lanza con el nombre como parámetro (y sin él, sobre uno
+-- mismo; Magia.aliadoDe en server/scripts/clases/magia.lua).
+local CON_ALIADO = {
+    ['curar'] = true, ['gran curacion'] = true, ['floracion'] = true, ['corteza protectora'] = true,
+    ['semilla de vida'] = true, ['purificar'] = true, ['brote'] = true, ['revivir'] = true, ['escudo de savia'] = true,
+    ['renacer'] = true, ['sauce lloron'] = true, ['espinas'] = true, ['piel de roble'] = true, ['interponerse'] = true,
+}
 
 grupoController = Controller:new()
 grupoController:setUI('grupo', modules.game_interface.getRootPanel())
