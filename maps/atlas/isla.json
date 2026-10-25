@@ -1,9 +1,9 @@
 {
  "meta": {
-  "nombre": "Atlas de la isla de Valdren (regiones 1-5)",
-  "version": 2,
-  "fecha": "2026-10-23",
-  "estado": "PROPUESTA v2. Decididos por el usuario: TAM 3072; Cicatriz solo por la Costa; cordillera y Lago Gris se construyen como terreno; Tierras Grises islote por portal",
+  "nombre": "Atlas de Valdren (regiones 1-6)",
+  "version": 3,
+  "fecha": "2026-10-25",
+  "estado": "PROPUESTA v2. Decididos por el usuario: TAM 3072; Cicatriz solo por la Costa; cordillera y Lago Gris se construyen como terreno; Tierras Grises islote por portal. 25-oct (región 6): la Isla de la Raíz Antigua va al OESTE-SUROESTE (x 100-545, y 2580-3030), solo en barco desde el muelle de Hollín Alto; la región 7 queda al este por el Muelle del Faro",
   "unidades": "tiles del juego (x este, y sur), piso 7",
   "velocidad_tiles_s": 3.3,
   "tiles_por_minuto": 198,
@@ -14,154 +14,59 @@
    "nota": "la isla llega a y 3020 (Cicatriz); con margen de mar 14 hacen falta 3072. La franja de instancias 4096-6143 queda libre"
   },
   "extension_isla": {
-   "x": [600,1760],
-   "y": [985,3010]
+   "x": [100, 1760],
+   "y": [985, 3030],
+   "nota": "isla principal 600-1760; la Isla de la Raíz Antigua (región 6) 100-545 × 2580-3030, mar abierto entre las dos (≈ 150 casillas)"
   },
-  "leyenda_fuentes": [
-   "server/scripts/mapa.lua LUGARES",
-   "server/scripts/cenagal/plano.lua",
-   "vault mapas/costa-campanas/plano.md",
-   "server/world/otmmo.otbm (silueta construida)"
-  ]
+  "leyenda_fuentes": ["server/scripts/mapa.lua LUGARES", "server/scripts/cenagal/plano.lua", "vault mapas/costa-campanas/plano.md", "server/world/otmmo.otbm (silueta construida)"]
  },
  "costa": {
-  "isla_principal": [
-   [1300,1000],
-   [1380,985],
-   [1470,1000],
-   [1560,1010],
-   [1660,1060],
-   [1730,1130],
-   [1745,1230],
-   [1700,1290],
-   [1672,1320],
-   [1650,1390],
-   [1648,1450],
-   [1660,1500],
-   [1730,1560],
-   [1760,1700],
-   [1760,1900],
-   [1740,2100],
-   [1700,2300],
-   [1630,2480],
-   [1540,2650],
-   [1460,2800],
-   [1390,2960],
-   [1250,3010],
-   [1100,3010],
-   [950,2975],
-   [820,2900],
-   [730,2760],
-   [690,2600],
-   [680,2400],
-   [700,2200],
-   [690,2020],
-   [700,1955],
-   [800,1945],
-   [900,1950],
-   [1000,1948],
-   [1200,1950],
-   [1300,1955],
-   [1330,1900],
-   [1325,1700],
-   [1330,1540],
-   [1290,1522],
-   [1200,1515],
-   [1140,1535],
-   [1100,1600],
-   [960,1660],
-   [820,1690],
-   [680,1680],
-   [620,1620],
-   [600,1520],
-   [640,1380],
-   [730,1270],
-   [880,1190],
-   [1020,1150],
-   [1130,1110],
-   [1230,1070],
-   [1260,1030]
-  ],
+  "isla_principal": [[1300, 1000], [1380, 985], [1470, 1000], [1560, 1010], [1660, 1060], [1730, 1130], [1745, 1230], [1700, 1290], [1672, 1320], [1650, 1390], [1648, 1450], [1660, 1500], [1730, 1560], [1760, 1700], [1760, 1900], [1740, 2100], [1700, 2300], [1630, 2480], [1540, 2650], [1460, 2800], [1390, 2960], [1250, 3010], [1100, 3010], [950, 2975], [820, 2900], [730, 2760], [690, 2600], [680, 2400], [700, 2200], [690, 2020], [700, 1955], [800, 1945], [900, 1950], [1000, 1948], [1200, 1950], [1300, 1955], [1330, 1900], [1325, 1700], [1330, 1540], [1290, 1522], [1200, 1515], [1140, 1535], [1100, 1600], [960, 1660], [820, 1690], [680, 1680], [620, 1620], [600, 1520], [640, 1380], [730, 1270], [880, 1190], [1020, 1150], [1130, 1110], [1230, 1070], [1260, 1030]],
   "tierras_grises_islote": {
    "nota": "construido: x1040-1130,y960-1040; solo por portal de expediciones (z7). Se dibuja islote aparte; no se puede ir a pie",
-   "poligono": [
-    [1020,965],
-    [1070,935],
-    [1130,945],
-    [1160,990],
-    [1140,1050],
-    [1080,1068],
-    [1025,1040]
-   ]
+   "poligono": [[1020, 965], [1070, 935], [1130, 945], [1160, 990], [1140, 1050], [1080, 1068], [1025, 1040]]
   },
   "lagos": [
    {
     "id": "lago_gris",
     "nombre": "Lago Gris",
-    "poligono": [
-     [1495,1525],
-     [1620,1520],
-     [1645,1600],
-     [1640,1780],
-     [1610,1900],
-     [1560,1950],
-     [1495,1945]
-    ],
+    "poligono": [[1495, 1525], [1620, 1520], [1645, 1600], [1640, 1780], [1610, 1900], [1560, 1950], [1495, 1945]],
     "nota": "desagua por el Río Turbio al delta; la barca Ulme-Vigilia lo cruza"
    }
-  ]
+  ],
+  "isla_raiz": [[130, 2610], [180, 2596], [230, 2604], [270, 2592], [330, 2600], [360, 2624], [392, 2604], [450, 2598], [500, 2610], [526, 2650], [518, 2690], [534, 2730], [536, 2800], [536, 2905], [522, 2948], [530, 2975], [500, 3008], [440, 2998], [400, 3016], [330, 3010], [300, 2996], [260, 3013], [200, 3012], [150, 3000], [128, 2970], [120, 2920], [136, 2880], [118, 2840], [116, 2760], [130, 2720], [118, 2680], [124, 2640]]
  },
  "cordillera": {
   "muralla_norte": {
    "nombre": "Muralla de las Tierras Altas",
    "tipo": "montaña infranqueable",
-   "eje": [
-    [1160,1290],
-    [1300,1285],
-    [1400,1288],
-    [1492,1290],
-    [1600,1290],
-    [1672,1310]
-   ],
+   "eje": [[1160, 1290], [1300, 1285], [1400, 1288], [1492, 1290], [1600, 1290], [1672, 1310]],
    "grosor": 50,
    "brecha": {
     "nombre": "Paso del Norte (derrumbe)",
-    "pos": [1492,1328],
+    "pos": [1492, 1328],
     "abre": "Brunna desde nivel 10"
    }
   },
   "espinazo": {
    "nombre": "El Espinazo",
    "tipo": "montaña infranqueable",
-   "eje": [
-    [1400,1090],
-    [1520,1150],
-    [1640,1200],
-    [1680,1300],
-    [1690,1520],
-    [1710,1700],
-    [1710,1900],
-    [1690,2100],
-    [1650,2300],
-    [1580,2480],
-    [1490,2650],
-    [1400,2770]
-   ],
+   "eje": [[1400, 1090], [1520, 1150], [1640, 1200], [1680, 1300], [1690, 1520], [1710, 1700], [1710, 1900], [1690, 2100], [1650, 2300], [1580, 2480], [1490, 2650], [1400, 2770]],
    "grosor": 70,
    "nota": "nace en las Cumbres de Escarcha (Garra Blanca 1400,1100), cierra Tierras Altas por el este, flanquea el Lago Gris y las Marismas y muere en la Cicatriz de Vidrio. Sin pasos: es el borde este de la isla"
   },
   "picos": [
    {
     "nombre": "Cumbres de Escarcha",
-    "pos": [1400,1090]
+    "pos": [1400, 1090]
    },
    {
     "nombre": "Hondahierro",
-    "pos": [1606,1195]
+    "pos": [1606, 1195]
    },
    {
     "nombre": "Pico del Faro Caído",
-    "pos": [1580,2480]
+    "pos": [1580, 2480]
    }
   ]
  },
@@ -170,19 +75,7 @@
    "id": "tuerto",
    "nombre": "Río del Tuerto",
    "nace": "Cumbres de Escarcha",
-   "eje": [
-    [1440,1105],
-    [1405,1170],
-    [1380,1235],
-    [1372,1288],
-    [1330,1340],
-    [1285,1385],
-    [1300,1440],
-    [1360,1485],
-    [1400,1505],
-    [1470,1520],
-    [1540,1560]
-   ],
+   "eje": [[1440, 1105], [1405, 1170], [1380, 1235], [1372, 1288], [1330, 1340], [1285, 1385], [1300, 1440], [1360, 1485], [1400, 1505], [1470, 1520], [1540, 1560]],
    "ancho": 6,
    "desemboca": "Lago Gris",
    "nota": "atraviesa la Muralla por la grieta bajo el derrumbe; cruza el Bosque del Tuerto"
@@ -191,12 +84,7 @@
    "id": "brasa",
    "nombre": "Río Brasa",
    "nace": "Hondahierro",
-   "eje": [
-    [1610,1170],
-    [1660,1210],
-    [1700,1250],
-    [1745,1235]
-   ],
+   "eje": [[1610, 1170], [1660, 1210], [1700, 1250], [1745, 1235]],
    "ancho": 4,
    "desemboca": "mar NE"
   },
@@ -204,11 +92,7 @@
    "id": "espinazo",
    "nombre": "Arroyo del Espinazo",
    "nace": "Espinazo",
-   "eje": [
-    [1720,1700],
-    [1680,1740],
-    [1645,1760]
-   ],
+   "eje": [[1720, 1700], [1680, 1740], [1645, 1760]],
    "ancho": 3,
    "desemboca": "Lago Gris"
   },
@@ -216,42 +100,31 @@
    "id": "turbio",
    "nombre": "Río Turbio",
    "nace": "Lago Gris",
-   "eje": [
-    [1560,1925],
-    [1530,1975],
-    [1500,2020],
-    [1470,2080]
-   ],
+   "eje": [[1560, 1925], [1530, 1975], [1500, 2020], [1470, 2080]],
    "ancho": 6,
    "desemboca": "delta de las Marismas",
-   "delta": [
-    [1470,2080],
-    [1420,2150],
-    [1470,2180],
-    [1530,2150],
-    [1545,2110]
-   ]
+   "delta": [[1470, 2080], [1420, 2150], [1470, 2180], [1530, 2150], [1545, 2110]]
   }
  ],
  "cruces": [
   {
    "tipo": "puente",
    "nombre": "Puente de la Calzada",
-   "pos": [1400,1503],
+   "pos": [1400, 1503],
    "rio": "tuerto",
    "estado": "construido (y 1487-1520)"
   },
   {
    "tipo": "vado",
    "nombre": "Vado del Linde",
-   "pos": [1296,1389],
+   "pos": [1296, 1389],
    "rio": "tuerto",
    "nota": "camino Aldea-Torre del Linde; vado a pie, se cruza sin barca"
   },
   {
    "tipo": "pasarelas",
    "nombre": "Pasarelas del Delta",
-   "pos": [1450,2040],
+   "pos": [1450, 2040],
    "rio": "turbio",
    "nota": "Juncobruma-Palafito de Cosme"
   }
@@ -272,59 +145,31 @@
   {
    "tipo": "acantilado",
    "nombre": "Acantilados de las Campanas",
-   "eje": [
-    [700,1955],
-    [900,1950],
-    [1050,1948]
-   ],
+   "eje": [[700, 1955], [900, 1950], [1050, 1948]],
    "nota": "borde norte de la región 4 sobre la bahía; los naufragios se ven desde arriba"
   },
   {
    "tipo": "acantilado",
    "nombre": "Costa Caída",
-   "eje": [
-    [700,2200],
-    [680,2400],
-    [690,2600],
-    [730,2760]
-   ],
+   "eje": [[700, 2200], [680, 2400], [690, 2600], [730, 2760]],
    "nota": "borde oeste del camino a la Cicatriz"
   },
   {
    "tipo": "ciénaga infranqueable",
    "nombre": "Ciénaga Honda",
-   "poligono": [
-    [1280,2260],
-    [1540,2250],
-    [1570,2400],
-    [1500,2470],
-    [1290,2470],
-    [1240,2360]
-   ],
+   "poligono": [[1280, 2260], [1540, 2250], [1570, 2400], [1500, 2470], [1290, 2470], [1240, 2360]],
    "nota": "agua profunda al sur de las Marismas: cierra la ruta directa y obliga a pasar por la Costa"
   },
   {
    "tipo": "río con paso",
    "nombre": "Río del Tuerto",
    "ref": "rios.tuerto",
-   "pasos": [
-    "Vado del Linde",
-    "Puente de la Calzada"
-   ]
+   "pasos": ["Vado del Linde", "Puente de la Calzada"]
   },
   {
    "tipo": "mar",
    "nombre": "Bahía de las Campanas",
-   "poligono": [
-    [700,1680],
-    [1100,1600],
-    [1330,1540],
-    [1325,1700],
-    [1330,1900],
-    [1300,1955],
-    [1000,1948],
-    [700,1955]
-   ],
+   "poligono": [[700, 1680], [1100, 1600], [1330, 1540], [1325, 1700], [1330, 1900], [1300, 1955], [1000, 1948], [700, 1955]],
    "nota": "el istmo de la Calzada tiene mar al oeste y Lago Gris al este"
   }
  ],
@@ -332,240 +177,109 @@
   {
    "id": "monte",
    "nombre": "Monte bajo (relleno)",
-   "color": [104,120,84]
+   "color": [104, 120, 84]
   },
   {
    "id": "brezal",
    "nombre": "Brezal del oeste",
-   "color": [112,124,78],
-   "poligono": [
-    [600,1400],
-    [760,1380],
-    [950,1420],
-    [1100,1400],
-    [1130,1470],
-    [1120,1560],
-    [1040,1600],
-    [960,1660],
-    [880,1650],
-    [820,1690],
-    [700,1660],
-    [640,1650],
-    [610,1540]
-   ]
+   "color": [112, 124, 78],
+   "poligono": [[600, 1400], [760, 1380], [950, 1420], [1100, 1400], [1130, 1470], [1120, 1560], [1040, 1600], [960, 1660], [880, 1650], [820, 1690], [700, 1660], [640, 1650], [610, 1540]]
   },
   {
    "id": "bosque",
    "nombre": "Bosque templado",
-   "color": [58,118,66],
-   "poligono": [
-    [760,1330],
-    [900,1300],
-    [1100,1290],
-    [1300,1300],
-    [1500,1285],
-    [1650,1300],
-    [1660,1420],
-    [1655,1520],
-    [1500,1524],
-    [1330,1527],
-    [1180,1530],
-    [1090,1480],
-    [950,1450],
-    [860,1440],
-    [780,1390]
-   ]
+   "color": [58, 118, 66],
+   "poligono": [[760, 1330], [900, 1300], [1100, 1290], [1300, 1300], [1500, 1285], [1650, 1300], [1660, 1420], [1655, 1520], [1500, 1524], [1330, 1527], [1180, 1530], [1090, 1480], [950, 1450], [860, 1440], [780, 1390]]
   },
   {
    "id": "pinar_mixto",
    "nombre": "Pinar mixto",
-   "color": [127,165,144],
-   "poligono": [
-    [900,1230],
-    [1100,1210],
-    [1300,1240],
-    [1450,1230],
-    [1600,1260],
-    [1700,1290],
-    [1600,1350],
-    [1450,1320],
-    [1300,1330],
-    [1100,1330],
-    [950,1320]
-   ]
+   "color": [127, 165, 144],
+   "poligono": [[900, 1230], [1100, 1210], [1300, 1240], [1450, 1230], [1600, 1260], [1700, 1290], [1600, 1350], [1450, 1320], [1300, 1330], [1100, 1330], [950, 1320]]
   },
   {
    "id": "pinar",
    "nombre": "Pinar y nieve",
-   "color": [196,214,222],
-   "poligono": [
-    [1000,1140],
-    [1180,1100],
-    [1380,1070],
-    [1560,1040],
-    [1700,1060],
-    [1750,1230],
-    [1690,1300],
-    [1620,1330],
-    [1560,1270],
-    [1480,1250],
-    [1420,1300],
-    [1350,1260],
-    [1250,1230],
-    [1180,1275],
-    [1100,1250],
-    [1020,1200]
-   ]
+   "color": [196, 214, 222],
+   "poligono": [[1000, 1140], [1180, 1100], [1380, 1070], [1560, 1040], [1700, 1060], [1750, 1230], [1690, 1300], [1620, 1330], [1560, 1270], [1480, 1250], [1420, 1300], [1350, 1260], [1250, 1230], [1180, 1275], [1100, 1250], [1020, 1200]]
   },
   {
    "id": "cumbres",
    "nombre": "Cumbres y roca",
-   "color": [140,140,150],
-   "poligono": [
-    [1380,1070],
-    [1560,1045],
-    [1700,1070],
-    [1720,1180],
-    [1620,1210],
-    [1500,1170],
-    [1400,1160]
-   ]
+   "color": [140, 140, 150],
+   "poligono": [[1380, 1070], [1560, 1045], [1700, 1070], [1720, 1180], [1620, 1210], [1500, 1170], [1400, 1160]]
   },
   {
    "id": "ribera",
    "nombre": "Bosque de ribera",
-   "color": [78,128,88],
-   "poligono": [
-    [1325,1522],
-    [1500,1522],
-    [1498,1650],
-    [1480,1730],
-    [1325,1700]
-   ]
+   "color": [78, 128, 88],
+   "poligono": [[1325, 1522], [1500, 1522], [1498, 1650], [1480, 1730], [1325, 1700]]
   },
   {
    "id": "aliso",
    "nombre": "Aliseda húmeda",
-   "color": [84,118,86],
-   "poligono": [
-    [1320,1690],
-    [1400,1675],
-    [1500,1715],
-    [1495,1850],
-    [1420,1880],
-    [1320,1850]
-   ]
+   "color": [84, 118, 86],
+   "poligono": [[1320, 1690], [1400, 1675], [1500, 1715], [1495, 1850], [1420, 1880], [1320, 1850]]
   },
   {
    "id": "carrizal",
    "nombre": "Carrizal y turbera",
-   "color": [96,122,84],
-   "poligono": [
-    [1320,1840],
-    [1420,1860],
-    [1500,1840],
-    [1500,1990],
-    [1320,1990]
-   ]
+   "color": [96, 122, 84],
+   "poligono": [[1320, 1840], [1420, 1860], [1500, 1840], [1500, 1990], [1320, 1990]]
   },
   {
    "id": "marisma",
    "nombre": "Marisma",
-   "color": [70,110,98],
-   "poligono": [
-    [1300,2010],
-    [1360,1965],
-    [1480,1960],
-    [1550,2000],
-    [1590,2100],
-    [1560,2200],
-    [1480,2250],
-    [1330,2240],
-    [1260,2150],
-    [1250,2060]
-   ]
+   "color": [70, 110, 98],
+   "poligono": [[1300, 2010], [1360, 1965], [1480, 1960], [1550, 2000], [1590, 2100], [1560, 2200], [1480, 2250], [1330, 2240], [1260, 2150], [1250, 2060]]
   },
   {
    "id": "costa",
    "nombre": "Costa acantilada",
-   "color": [176,160,120],
-   "poligono": [
-    [680,1955],
-    [860,1950],
-    [1040,1948],
-    [1075,2010],
-    [1050,2100],
-    [1090,2200],
-    [1000,2240],
-    [880,2215],
-    [760,2250],
-    [690,2215]
-   ]
+   "color": [176, 160, 120],
+   "poligono": [[680, 1955], [860, 1950], [1040, 1948], [1075, 2010], [1050, 2100], [1090, 2200], [1000, 2240], [880, 2215], [760, 2250], [690, 2215]]
   },
   {
    "id": "salinas",
    "nombre": "Salinas",
-   "color": [210,200,170],
-   "poligono": [
-    [1041,1965],
-    [1120,1950],
-    [1235,1970],
-    [1260,2030],
-    [1150,2045],
-    [1041,2030]
-   ]
+   "color": [210, 200, 170],
+   "poligono": [[1041, 1965], [1120, 1950], [1235, 1970], [1260, 2030], [1150, 2045], [1041, 2030]]
   },
   {
    "id": "cienaga",
    "nombre": "Ciénaga Honda",
-   "color": [52,84,82],
-   "poligono": [
-    [1280,2260],
-    [1540,2250],
-    [1570,2400],
-    [1500,2470],
-    [1290,2470],
-    [1240,2360]
-   ]
+   "color": [52, 84, 82],
+   "poligono": [[1280, 2260], [1540, 2250], [1570, 2400], [1500, 2470], [1290, 2470], [1240, 2360]]
   },
   {
    "id": "ceniza",
    "nombre": "Tierra de ceniza",
-   "color": [128,118,112],
-   "poligono": [
-    [690,2210],
-    [880,2225],
-    [1000,2245],
-    [1100,2210],
-    [1235,2230],
-    [1260,2330],
-    [1250,2470],
-    [1130,2520],
-    [1000,2590],
-    [880,2560],
-    [760,2620],
-    [700,2580]
-   ]
+   "color": [128, 118, 112],
+   "poligono": [[690, 2210], [880, 2225], [1000, 2245], [1100, 2210], [1235, 2230], [1260, 2330], [1250, 2470], [1130, 2520], [1000, 2590], [880, 2560], [760, 2620], [700, 2580]]
   },
   {
    "id": "paramo",
    "nombre": "Páramo mineral (vidrio)",
-   "color": [150,120,160],
-   "poligono": [
-    [700,2650],
-    [830,2600],
-    [980,2640],
-    [1150,2600],
-    [1330,2630],
-    [1500,2600],
-    [1480,2780],
-    [1420,2960],
-    [1250,3010],
-    [1100,3005],
-    [950,2975],
-    [800,2910],
-    [720,2780]
-   ]
+   "color": [150, 120, 160],
+   "poligono": [[700, 2650], [830, 2600], [980, 2640], [1150, 2600], [1330, 2630], [1500, 2600], [1480, 2780], [1420, 2960], [1250, 3010], [1100, 3005], [950, 2975], [800, 2910], [720, 2780]]
+  },
+  {
+   "id": "raiz_selva",
+   "nombre": "Selva de la Raíz (región 6)",
+   "color": [46, 150, 64],
+   "poligono": [[130, 2610], [180, 2596], [230, 2604], [270, 2592], [330, 2600], [360, 2624], [392, 2604], [450, 2598], [500, 2610], [526, 2650], [518, 2690], [534, 2730], [536, 2800], [536, 2905], [522, 2948], [530, 2975], [500, 3008], [440, 2998], [400, 3016], [330, 3010], [300, 2996], [260, 3013], [200, 3012], [150, 3000], [128, 2970], [120, 2920], [136, 2880], [118, 2840], [116, 2760], [130, 2720], [118, 2680], [124, 2640]]
+  },
+  {
+   "id": "raiz_calvas",
+   "nombre": "Las Calvas (ceniza gris entre el verde)",
+   "color": [150, 150, 146],
+   "poligono": [[116, 2600], [255, 2600], [255, 2900], [116, 2900]]
+  },
+  {
+   "id": "raiz_canada",
+   "nombre": "Cañada de las Cascadas",
+   "color": [56, 140, 118],
+   "poligono": [[116, 2900], [300, 2900], [300, 3015], [116, 3015]]
   }
  ],
  "feather_tiles": 28,
@@ -628,20 +342,20 @@
    "n": 1,
    "nombre": "Bosque del Tuerto + Vigilia",
    "bandas": "1-10",
-   "caja": [1136,1310,1616,1500],
+   "caja": [1136, 1310, 1616, 1500],
    "estado": "construido",
    "sub": [
     {
      "nombre": "Vigilia",
-     "caja": [1470,1320,1616,1470]
+     "caja": [1470, 1320, 1616, 1470]
     },
     {
      "nombre": "Aldea del Molino",
-     "caja": [1370,1370,1420,1400]
+     "caja": [1370, 1370, 1420, 1400]
     },
     {
      "nombre": "Fortaleza del Tuerto",
-     "caja": [1150,1380,1210,1420]
+     "caja": [1150, 1380, 1210, 1420]
     }
    ]
   },
@@ -649,12 +363,12 @@
    "n": 2,
    "nombre": "Tierras Altas",
    "bandas": "10-20",
-   "caja": [1345,1060,1663,1262],
+   "caja": [1345, 1060, 1663, 1262],
    "estado": "construido",
    "sub": [
     {
      "nombre": "Fuerte Brasa",
-     "caja": [1480,1210,1520,1240]
+     "caja": [1480, 1210, 1520, 1240]
     }
    ]
   },
@@ -662,12 +376,12 @@
    "n": 3,
    "nombre": "Marismas de Cenagal",
    "bandas": "20-30",
-   "caja": [1235,1967,1566,2210],
+   "caja": [1235, 1967, 1566, 2210],
    "estado": "construido (movida 450 al sur)",
    "sub": [
     {
      "nombre": "Juncobruma",
-     "caja": [1370,1962,1430,2015]
+     "caja": [1370, 1962, 1430, 2015]
     }
    ]
   },
@@ -675,12 +389,12 @@
    "n": 4,
    "nombre": "Costa de las Campanas",
    "bandas": "30-40",
-   "caja": [830,1936,1024,2200],
+   "caja": [830, 1936, 1024, 2200],
    "estado": "planeada",
    "sub": [
     {
      "nombre": "Salmuera",
-     "caja": [966,1962,1014,2002]
+     "caja": [966, 1962, 1014, 2002]
     }
    ]
   },
@@ -688,228 +402,222 @@
    "n": 5,
    "nombre": "Cicatriz de Vidrio",
    "bandas": "40-50",
-   "caja": [1000,2650,1400,2930],
+   "caja": [1000, 2650, 1400, 2930],
    "estado": "propuesta nueva",
    "sub": [
     {
      "nombre": "Hollín Alto",
-     "caja": [1060,2700,1140,2760]
+     "caja": [1060, 2700, 1140, 2760]
     }
    ]
+  },
+  {
+   "n": 6,
+   "nombre": "Isla de la Raíz Antigua",
+   "bandas": "50-60",
+   "caja": [100, 2580, 545, 3030],
+   "estado": "construida 25-oct (candidato en maps/staging, sin publicar)",
+   "sub": [
+    {
+     "nombre": "Raízpuerto",
+     "caja": [440, 2830, 532, 2900]
+    },
+    {
+     "nombre": "Las Calvas",
+     "caja": [100, 2580, 254, 2899]
+    },
+    {
+     "nombre": "Cañada de las Cascadas",
+     "caja": [100, 2900, 299, 3030]
+    }
+   ],
+   "nota": "decisión 15.1 (25-oct): corrige el atlas v2, que mandaba el muelle de Hollín Alto a (1100,3350), fuera del TAM 3072"
   }
  ],
  "transitos": [
   {
    "id": "T0",
    "nombre": "Brecha del Paso del Norte",
-   "entre": [1,2],
-   "caja": [1440,1262,1540,1310],
+   "entre": [1, 2],
+   "caja": [1440, 1262, 1540, 1310],
    "nota": "construido; ~50 tiles, unos 15 s"
   },
   {
    "id": "T1",
    "nombre": "Calzada Vieja",
-   "entre": [1,3],
-   "caja": [1330,1521,1500,1970],
+   "entre": [1, 3],
+   "caja": [1330, 1521, 1500, 1970],
    "nota": "construido (sin contenido); ~2,5 min"
   },
   {
    "id": "T2",
    "nombre": "Senda del Salinero",
-   "entre": [3,4],
-   "caja": [1041,1975,1370,2015],
+   "entre": [3, 4],
+   "caja": [1041, 1975, 1370, 2015],
    "nota": "planeada; 330 tiles, ~1,7 min"
   },
   {
    "id": "T3",
    "nombre": "Camino del Faro Caído",
-   "entre": [4,5],
-   "caja": [870,2200,1040,2650],
+   "entre": [4, 5],
+   "caja": [870, 2200, 1040, 2650],
    "nota": "propuesto; ~2,7 min; único camino a pie a la Cicatriz"
+  },
+  {
+   "id": "T4",
+   "nombre": "La Perseverante",
+   "entre": [5, 6],
+   "caja": [1110, 3000, 1130, 3012],
+   "nota": "barco (teletransporte con texto); solo con la lente de cadencia"
   }
  ],
  "caminos": [
   {
    "id": "calzada_vieja",
    "nombre": "Calzada Vieja",
-   "puntos": [
-    [1400,1486],
-    [1388,1560],
-    [1410,1650],
-    [1392,1760],
-    [1412,1850],
-    [1398,1930],
-    [1400,1971]
-   ],
+   "puntos": [[1400, 1486], [1388, 1560], [1410, 1650], [1392, 1760], [1412, 1850], [1398, 1930], [1400, 1971]],
    "estado": "construido"
   },
   {
    "id": "senda_salinero",
    "nombre": "Senda del Salinero",
-   "puntos": [
-    [1370,1995],
-    [1300,1990],
-    [1200,2000],
-    [1100,1994],
-    [1041,1995]
-   ],
+   "puntos": [[1370, 1995], [1300, 1990], [1200, 2000], [1100, 1994], [1041, 1995]],
    "estado": "planeado"
   },
   {
    "id": "faro_caido",
    "nombre": "Camino del Faro Caído",
-   "puntos": [
-    [930,2195],
-    [890,2330],
-    [930,2450],
-    [990,2560],
-    [1030,2650],
-    [1090,2720]
-   ],
+   "puntos": [[930, 2195], [890, 2330], [930, 2450], [990, 2560], [1030, 2650], [1090, 2720]],
    "estado": "propuesto"
   },
   {
    "id": "linde",
    "nombre": "Camino del Linde",
-   "puntos": [
-    [1512,1397],
-    [1395,1389],
-    [1319,1389],
-    [1244,1362],
-    [1178,1400]
-   ],
+   "puntos": [[1512, 1397], [1395, 1389], [1319, 1389], [1244, 1362], [1178, 1400]],
    "estado": "construido"
   },
   {
    "id": "brecha",
    "nombre": "Camino de la Brecha",
-   "puntos": [
-    [1512,1397],
-    [1492,1328],
-    [1505,1223]
-   ],
+   "puntos": [[1512, 1397], [1492, 1328], [1505, 1223]],
    "estado": "construido"
   },
   {
    "id": "hondahierro",
    "nombre": "Camino de Hondahierro",
-   "puntos": [
-    [1505,1223],
-    [1606,1195],
-    [1640,1121]
-   ],
+   "puntos": [[1505, 1223], [1606, 1195], [1640, 1121]],
    "estado": "construido"
   },
   {
    "id": "escarcha",
    "nombre": "Camino de las Cumbres",
-   "puntos": [
-    [1505,1223],
-    [1429,1199],
-    [1400,1100]
-   ],
+   "puntos": [[1505, 1223], [1429, 1199], [1400, 1100]],
    "estado": "construido"
   },
   {
    "id": "colmillos",
    "nombre": "Camino de los Colmillos",
-   "puntos": [
-    [1505,1223],
-    [1522,1156]
-   ],
+   "puntos": [[1505, 1223], [1522, 1156]],
    "estado": "construido"
   },
   {
    "id": "campanario",
    "nombre": "Camino del Campanario",
-   "puntos": [
-    [1400,1995],
-    [1404,2091],
-    [1402,2174]
-   ],
+   "puntos": [[1400, 1995], [1404, 2091], [1402, 2174]],
    "estado": "construido"
   },
   {
    "id": "delta",
    "nombre": "Pasarelas",
-   "puntos": [
-    [1400,1995],
-    [1450,2040],
-    [1527,2080]
-   ],
+   "puntos": [[1400, 1995], [1450, 2040], [1527, 2080]],
    "estado": "construido"
   }
  ],
  "lugares": [
   {
    "n": "Vigilia",
-   "p": [1512,1397],
+   "p": [1512, 1397],
    "k": "ciudad"
   },
   {
    "n": "Aldea del Molino",
-   "p": [1395,1389],
+   "p": [1395, 1389],
    "k": "pueblo"
   },
   {
    "n": "Fuerte Brasa",
-   "p": [1505,1223],
+   "p": [1505, 1223],
    "k": "pueblo"
   },
   {
    "n": "Juncobruma",
-   "p": [1400,1995],
+   "p": [1400, 1995],
    "k": "pueblo"
   },
   {
    "n": "Salmuera",
-   "p": [990,1982],
+   "p": [990, 1982],
    "k": "pueblo"
   },
   {
    "n": "Hollín Alto",
-   "p": [1100,2730],
+   "p": [1100, 2730],
    "k": "pueblo"
   },
   {
    "n": "Fortaleza del Tuerto",
-   "p": [1178,1400],
+   "p": [1178, 1400],
    "k": "dungeon"
   },
   {
    "n": "Mina de Hondahierro",
-   "p": [1606,1195],
+   "p": [1606, 1195],
    "k": "cueva"
   },
   {
    "n": "Abadía Sumergida",
-   "p": [1402,2174],
+   "p": [1402, 2174],
    "k": "dungeon"
   },
   {
    "n": "Gruta de los Náufragos",
-   "p": [888,2102],
+   "p": [888, 2102],
    "k": "cueva"
   },
   {
    "n": "Bastión del Campanario",
-   "p": [870,2170],
+   "p": [870, 2170],
    "k": "dungeon"
   },
   {
    "n": "Venas de Vidrio",
-   "p": [1250,2800],
+   "p": [1250, 2800],
    "k": "cueva"
   },
   {
    "n": "Fundición del Sol Roto",
-   "p": [1330,2870],
+   "p": [1330, 2870],
    "k": "dungeon"
   },
   {
    "n": "Tierras Grises (portal)",
-   "p": [1090,1000],
+   "p": [1090, 1000],
    "k": "portal"
+  },
+  {
+   "n": "Raízpuerto",
+   "p": [491, 2862],
+   "k": "pueblo"
+  },
+  {
+   "n": "Senda de la Raíz Hueca",
+   "p": [310, 2650],
+   "k": "cueva"
+  },
+  {
+   "n": "Santuario de los Juramentos",
+   "p": [178, 2792],
+   "k": "dungeon"
   }
  ],
  "transporte": {
@@ -918,56 +626,64 @@
    {
     "id": "vigilia_embarcadero",
     "nombre": "Embarcadero de Vigilia (lago)",
-    "pos": [1522,1478],
+    "pos": [1522, 1478],
     "ruta": "Ulme (barca, existe)",
     "estado": "construido"
    },
    {
     "id": "vigilia_faro",
     "nombre": "Muelle del Faro (mar este)",
-    "pos": [1640,1465],
-    "ruta": "islas exteriores: regiones 6-7",
-    "fuera_mapa": [2050,1500]
+    "pos": [1640, 1465],
+    "ruta": "islas exteriores del este: región 7 (Bóvedas de Micelio)",
+    "fuera_mapa": [2050, 1500]
    },
    {
     "id": "ulme",
     "nombre": "Muelle de Ulme",
-    "pos": [1425,1971],
+    "pos": [1425, 1971],
     "ruta": "Vigilia por Río Turbio y Lago Gris",
     "estado": "construido"
    },
    {
     "id": "salmuera",
     "nombre": "Muelle norte de Salmuera",
-    "pos": [996,1958],
+    "pos": [996, 1958],
     "ruta": "costa occidental y continente (regiones 8-10)",
-    "fuera_mapa": [500,1850]
+    "fuera_mapa": [500, 1850]
    },
    {
     "id": "hollin",
     "nombre": "Muelle de Hollín Alto",
-    "pos": [1120,2990],
-    "ruta": "Portal 1: Raízpuerto, isla de la Raíz Antigua (región 6)",
-    "fuera_mapa": [1100,3350]
+    "pos": [1120, 3007],
+    "ruta": "La Perseverante (Hesper): Embarcadero de la Raíz, región 6 (solo con la lente de cadencia; 60 de ida, 40 de vuelta)",
+    "estado": "construido (candidato)"
+   },
+   {
+    "id": "raiz_embarcadero",
+    "nombre": "Embarcadero de la Raíz",
+    "pos": [539, 2868],
+    "ruta": "La Perseverante a Hollín Alto",
+    "estado": "construido (candidato)"
    }
   ],
   "portales": [
    {
     "id": "portal1",
-    "pos": [1110,2735],
+    "pos": [1110, 2735],
     "destino": "Raízpuerto",
-    "abre": "al terminar la región 5"
+    "abre": "al terminar la región 5",
+    "nota": "Portal del Crisol, cerrado con lona: a la Isla de la Raíz Antigua se llega SOLO en barco (plano región 6 §1.2). En Raízpuerto, el Portal de la Raíz (496,2860) queda cerrado hacia la región 7"
    },
    {
     "id": "portal2",
-    "pos": [1562,1432],
+    "pos": [1562, 1432],
     "destino": "continente",
     "abre": "tras la región 7",
     "nota": "posición sin decidir"
    },
    {
     "id": "portal3",
-    "pos": [1566,1432],
+    "pos": [1566, 1432],
     "destino": "endgame",
     "abre": "tras la región 10",
     "nota": "posición sin decidir"
@@ -976,8 +692,8 @@
  },
  "evitar": {
   "instancias": {
-   "x": [4096,6143],
-   "y": [4096,6143]
+   "x": [4096, 6143],
+   "y": [4096, 6143]
   },
   "nota": "la isla cabe en 790-1760 x 985-3010; no toca la franja de instancias"
  }

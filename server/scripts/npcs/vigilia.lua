@@ -303,6 +303,10 @@ local NPCS = {
 			elseif msg == "si" and establo[player:getId()] then
 				local m = B[establo[player:getId()]]
 				establo[player:getId()] = nil
+				local puede, porque = Monturas.razaPuede(player)
+				if not puede then -- monturas solo para humanos (monturas/monturas.lua)
+					return decir(npc, player, h, porque)
+				end
 				if player:getLevel() < Monturas.NIVEL_BASICA then
 					return decir(npc, player, h, ("Vuelve cuando seas nivel %d: mis animales no cargan novatos."):format(Monturas.NIVEL_BASICA))
 				end

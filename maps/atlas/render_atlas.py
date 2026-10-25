@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 AQUI = Path(__file__).resolve().parent
 D = json.loads((AQUI / "isla.json").read_text(encoding="utf-8"))
 S = 0.62                      # px por tile
-X0, Y0, X1, Y1 = 560, 900, 1830, 3090
+X0, Y0, X1, Y1 = 60, 900, 1830, 3090   # desde x 60: la Isla de la Raíz Antigua (región 6) al oeste-suroeste
 W, H = int((X1 - X0) * S), int((Y1 - Y0) * S)
 LEG = 330
 TPM = D["meta"]["tiles_por_minuto"]
@@ -30,6 +30,8 @@ img = Image.new("RGB", (W + LEG, H), SEA)
 land = mask_poly(D["costa"]["isla_principal"])
 tg = mask_poly(D["costa"]["tierras_grises_islote"]["poligono"])
 land.paste(255, mask=tg)
+if "isla_raiz" in D["costa"]:
+    land.paste(255, mask=mask_poly(D["costa"]["isla_raiz"]))
 col = {b["id"]: tuple(b["color"]) for b in D["biomas"]}
 terr = Image.new("RGB", (W, H), col["monte"])
 import numpy as np
@@ -90,7 +92,7 @@ for c in D["caminos"]:
         for i in range(0, len(pts) - 1):
             pass
 # cajas de regiones y tránsitos
-rc = [(255, 120, 120), (120, 200, 255), (130, 230, 150), (255, 200, 90), (220, 150, 255)]
+rc = [(255, 120, 120), (120, 200, 255), (130, 230, 150), (255, 200, 90), (220, 150, 255), (120, 255, 200)]
 for r in D["regiones"]:
     c = rc[r["n"] - 1]
     x0, y0, x1, y1 = r["caja"]
@@ -147,8 +149,8 @@ dr.line([(sx, sy), (sx + 198 * S, sy)], fill=(255, 255, 255), width=3)
 dr.text((sx, sy - 16), "198 tiles = 1 min a pie (3,3 casillas/s)", fill=(255, 255, 255), font=f(10), stroke_width=2, stroke_fill=(0, 0, 0))
 dr.text((20, 20), "N", fill=(255, 255, 255), font=f(18, True)); dr.line([(26, 44), (26, 70)], fill=(255, 255, 255), width=2)
 # título y leyenda
-dr.text((30, H - 70), "ATLAS DE VALDREN: regiones 1-5", fill=(255, 235, 190), font=f(15, True), stroke_width=2, stroke_fill=(0, 0, 0))
-dr.text((30, H - 50), "propuesta de diseño, 23-oct-2026", fill=(210, 210, 210), font=f(11), stroke_width=2, stroke_fill=(0, 0, 0))
+dr.text((60, 20), "ATLAS DE VALDREN: regiones 1-6", fill=(255, 235, 190), font=f(15, True), stroke_width=2, stroke_fill=(0, 0, 0))
+dr.text((60, 40), "propuesta de diseño, 23-oct-2026 (región 6: 25-oct)", fill=(210, 210, 210), font=f(11), stroke_width=2, stroke_fill=(0, 0, 0))
 lg = ImageDraw.Draw(img)
 lg.rectangle([W, 0, W + LEG, H], fill=(14, 18, 26))
 y = 14

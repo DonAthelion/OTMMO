@@ -247,8 +247,21 @@ local NPCS = {
 				local error = v and viajar(player, Position(v[1], v[2], v[3])) or (not v and "El barco no sale hoy.") or nil
 				if error then return decir(npc, player, h, error) end
 				return true
+			elseif msg:find("perseverante") or msg:find("raiz") or msg:find("isla") then
+				-- región 6 (npcs/raiz.lua): La Perseverante a la Isla de la Raíz Antigua, 60 de ida (decisión 15.6)
+				local v = RaizPlano and RaizPlano.llegada_emb
+				if not (v and Raiz and Raiz.viajar and Tile(Position(v[1], v[2], v[3]))) then
+					return decir(npc, player, h, "La Perseverante espera tripulación. Al oeste hay tierra, pero aún no tengo carta para llegar.")
+				end
+				local error = Raiz.viajar(player, Position(v[1], v[2], v[3]), 60)
+				if error then return decir(npc, player, h, error) end
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp("La niebla se abre delante de la proa. Arriba, sobre las nubes, una copa verde enorme: la Raíz Antigua."))
+				return true
 			elseif msg:find("mar") or msg:find("niebla") then
 				if player:getStorageValue(Cicatriz.ST_LENTE) == 1 then
+					if RaizPlano then
+						return decir(npc, player, h, "Con tu lente en el farol, la niebla se abre. Al oeste hay una isla con una copa verde que asoma sobre las nubes. Di {Perseverante} y zarpamos: sesenta monedas, y la vuelta desde su embarcadero, cuarenta.")
+					end
 					return decir(npc, player, h, "Con tu lente en el farol, la niebla se abre. Al otro lado hay tierra. Cuando la Liga reúna tripulación, zarpamos.")
 				end
 				return decir(npc, player, h, "Tres barcos de la Liga se perdieron en la niebla del mar abierto. Sin una lente que fije el rumbo, no zarpo. No toda la Liga es lo que viste en la Costa.")
@@ -267,6 +280,8 @@ local NPCS = {
 				return decir(npc, player, h, "El Camino del Faro Caído baja de las Rocas de la Campana hasta la Puerta de la Cicatriz. Posta, Cruce de las Fraguas, Tres Mojones. Lo demás es ceniza.")
 			elseif msg:find("mojon") then
 				return decir(npc, player, h, "Alguien limó la marca de nueve rayos de los Tres Mojones. No fue el tiempo: fue una lima.")
+			elseif msg:find("tilo") or msg:find("talla") then
+				return decir(npc, player, h, "Tilo, otro aprendiz de la Última Ruta, cruzó el mar con Hesper y volvió a la isla de la Raíz. Me escribe que allí las tallas también están cambiadas.")
 			end
 			return false
 		end,
@@ -354,7 +369,8 @@ function portal1.onStepIn(creature, item, position, fromPosition)
 	player:teleportTo(fromPosition, true)
 	position:sendMagicEffect(CONST_ME_POFF)
 	if player:getStorageValue(Cicatriz.ST_LENTE) == 1 then
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp("Tras la cortina, la niebla se abre un palmo... y vuelve a cerrarse. Al otro lado hay tierra, pero el camino aún no está hecho."))
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp(RaizPlano and "Tras la cortina, la niebla se abre un palmo... y vuelve a cerrarse. A la isla de la Raíz no se llega por portales: se pide. Pregunta a Hesper por La Perseverante."
+			or "Tras la cortina, la niebla se abre un palmo... y vuelve a cerrarse. Al otro lado hay tierra, pero el camino aún no está hecho."))
 	else
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp("La cortina de lona no se mueve. La Liga dice que al otro lado solo hay niebla."))
 	end

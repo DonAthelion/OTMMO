@@ -676,6 +676,90 @@
      }
     }
    ]
+  },
+  {
+   "id": "rp-posada",
+   "nombre": "Raízpuerto: posada El Tronco Verde (Aralia)",
+   "tipo": "posada",
+   "semillas": [
+    {
+     "x": 453,
+     "y": 2852,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Aralia",
+     "pos": {
+      "x": 450,
+      "y": 2843,
+      "z": 7
+     }
+    }
+   ],
+   "libres": [
+    {
+     "nombre": "hogar de Raízpuerto",
+     "pos": {
+      "x": 458,
+      "y": 2850,
+      "z": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "rp-herbolario",
+   "nombre": "Raízpuerto: herbolario (Sauco)",
+   "tipo": "tienda",
+   "semillas": [
+    {
+     "x": 512,
+     "y": 2852,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Sauco",
+     "pos": {
+      "x": 512,
+      "y": 2846,
+      "z": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "rp-hilo",
+   "nombre": "Raízpuerto: Casa del Hilo (Madre Hiedra)",
+   "tipo": "tienda",
+   "semillas": [
+    {
+     "x": 477,
+     "y": 2852,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Madre Hiedra",
+     "pos": {
+      "x": 477,
+      "y": 2846,
+      "z": 7
+     }
+    }
+   ]
+  }
+ ],
+ "origenes_extra": [
+  {
+   "nombre": "Embarcadero de la Raíz",
+   "x": 539,
+   "y": 2868,
+   "z": 7
   }
  ]
 }

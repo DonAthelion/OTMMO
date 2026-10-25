@@ -53,4 +53,13 @@
 	<zone name="Venas de Vidrio" zoneid="87" />
 	<zone name="Cicatriz de Vidrio" zoneid="88" />
 	<zone name="Camino del Muelle" zoneid="89" />
+	<zone name="Isla de la Raiz Antigua" zoneid="90" />
+	<zone name="Raizpuerto" zoneid="91" />
+	<zone name="Ribera de las Lianas" zoneid="92" />
+	<zone name="Bosque de los Mil Troncos" zoneid="93" />
+	<zone name="Claros de los Juramentos" zoneid="94" />
+	<zone name="Canada de las Cascadas" zoneid="95" />
+	<zone name="Las Calvas" zoneid="96" />
+	<zone name="Senda de la Raiz Hueca" zoneid="97" />
+	<zone name="Embarcadero de la Raiz" zoneid="98" />
 </zones>

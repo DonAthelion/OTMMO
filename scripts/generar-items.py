@@ -61,6 +61,11 @@ PROPIOS = {
 		<attribute key="description" value="Lo guardaba Maese Urd. Sirve para domar un escarabajo de vidrio (nivel 30). Usalo."/>
 		<attribute key="weight" value="150"/>
 	</item>""",  # era «iron loadstone»; trofeo de Maese Urd (Fundición del Sol Roto) → montura 49 «Jade Pincer»
+    7397: """<item id="7397" article="un" name="asta del principe del bosque" plural="astas del principe del bosque">
+		<attribute key="primarytype" value="taming items"/>
+		<attribute key="description" value="La solto el Guardian de Corteza. Sirve para domar un principe del bosque (nivel 30). Usala."/>
+		<attribute key="weight" value="300"/>
+	</item>""",  # era «deer trophy»; trofeo del Guardián de Corteza (Santuario de los Juramentos) → montura 54 «Woodland Prince»
 }
 PESOS = {"5880": 50, "5901": 100, "3115": 100, "3577": 100, "5909": 50}  # mineral de hierro, madera, hueso, carne, tela
 
@@ -220,7 +225,34 @@ AJUSTES_CICATRIZ = {
     8094: {"nivel": 48, "nivel_magico": 6},                                                 # wand of voodoo → varita de Urd
 }
 AJUSTES.update(AJUSTES_CICATRIZ)
-MIGRACION = "cicatriz-40-50"
+# Isla de la Raíz Antigua (región 6, 50-60; vault OT-MMO/mapas/region-6/plano.md §10): misiones y Santuario de los Juramentos
+AJUSTES_RAIZ = {
+    # nivel 54 (rara: misiones de la cadena y secundarias)
+    825: {"tipo": "tela", "nivel": 54, "mana": 300, "vida": 100},                           # lightning robe → túnica de hoja de plata
+    22085: {"tipo": "cuero", "nivel": 54, "vida": 220, "distancia": 5},                     # fur armor → jubón de corteza
+    3399: {"tipo": "placas", "nivel": 54, "vida": 260, "escudo": 4},                        # elven mail → malla de la Raíz
+    9382: {"tipo": "placas", "nivel": 54, "vida": 120},                                     # helmet of nature → yelmo de la hiedra
+    7391: {"nivel": 54, "cuerpo": 6},                                                       # thaian sword → espada del guardabosques
+    25735: {"nivel": 54, "distancia": 6},                                                   # leaf star → estrella de hoja
+    16117: {"nivel": 54, "nivel_magico": 6},                                                # muck rod → vara de musgo
+    16096: {"nivel": 54, "nivel_magico": 6},                                                # wand of defiance → varita del juramento
+    # nivel 58 (épica: «Guardián de Corteza» y el Santuario de los Juramentos)
+    824: {"tipo": "tela", "nivel": 58, "mana": 340, "vida": 110},                           # glacier robe → manto de la Raíz
+    3394: {"tipo": "cuero", "nivel": 58, "vida": 260, "distancia": 6},                      # amazon armor → coraza de los Guardabosques
+    3360: {"tipo": "placas", "nivel": 58, "vida": 300, "escudo": 5},                        # golden armor → peto del Esqueje
+    26187: {"tipo": "placas", "nivel": 58, "vida": 140},                                    # leaf crown → corona de hojas
+    3363: {"tipo": "placas", "nivel": 58, "vida": 160, "armadura": 2},                      # dragon scale legs → grebas de corteza
+    11657: {"nivel": 58, "cuerpo": 7},                                                      # twiceslicer → hoja del Podador
+    8028: {"nivel": 58, "distancia": 7},                                                    # Yol's bow → arco de los juramentos
+    16118: {"nivel": 58, "nivel_magico": 7},                                                # glacial rod → vara del Esqueje
+    16115: {"nivel": 58, "nivel_magico": 7},                                                # wand of everblazing → varita de savia
+}
+AJUSTES.update(AJUSTES_RAIZ)
+MIGRACION = "raiz-50-60"
+# semilla.lua tiene UNA sola EquipoMigracion: lleva las piezas de la Costa y la Cicatriz además de las de la Raíz, para
+# que una base que aún no aplicó «costa-30-40» o «cicatriz-40-50» las reciba igual (equipo.lua solo toca las filas que
+# nadie ha editado: en una base que ya las aplicó, esas filas tienen actualizado_por y no se repiten)
+MIGRACION_FILAS = {**AJUSTES_COSTA, **AJUSTES_CICATRIZ, **AJUSTES_RAIZ}
 
 
 def clases_de(voc):
@@ -306,7 +338,7 @@ def escribir_semilla(filas):
     cols = ["tipo", "clases", "nivel", *COLUMNAS]
     lineas.append(f'EquipoMigracion = {{ nombre = "{MIGRACION}", filas = {{')
     por_id = {f["id"]: f for f in filas}
-    for item_id in sorted(AJUSTES_CICATRIZ):   # las de la Etapa B, Cenagal («cenagal-20-30») y la Costa («costa-30-40») ya se aplicaron
+    for item_id in sorted(MIGRACION_FILAS):   # las de la Etapa B y Cenagal («cenagal-20-30») ya se aplicaron
         f = por_id[item_id]
         lineas.append("\t{ " + ", ".join([str(item_id)] + [f'"{f[c]}"' if isinstance(f[c], str) else str(f[c]) for c in cols]) + " },")
     lineas.append("} }")

@@ -91,6 +91,22 @@ local LUGARES = {
 	{ 1330, 2900, 6, "vigia", "Mirador del Sol Roto", "Sobre los riscos de la Cantera" },
 	{ 1330, 2868, 7, "mazmorra", "La Fundición del Sol Roto", "Dungeon de grupo en la Cantera: Maese Urd" },
 	{ 991, 1960, 7, "portal", "Barco a Hollín Alto", "Poste del barco de Hesper en Salmuera" },
+	-- Isla de la Raíz Antigua (construir_raiz.mts; raiz/plano.lua)
+	{ 1119, 3007, 7, "portal", "La Perseverante", "Barco de Hesper a la Isla de la Raíz Antigua (con la lente de cadencia)" },
+	{ 539, 2868, 7, "portal", "Embarcadero de la Raíz", "La Perseverante: vuelta a Hollín Alto" },
+	{ 458, 2850, 7, "posada", "El Tronco Verde", "Aralia: comida, cama y hogar para la Piedra de Hogar", "Aralia" },
+	{ 477, 2846, 7, "vigia", "Casa del Hilo", "Madre Hiedra, custodia de los juramentos", "Madre Hiedra" },
+	{ 499, 2836, 7, "vigia", "Guardia de la Raíz", "Enebro, jefe de los Guardabosques", "Enebro" },
+	{ 512, 2846, 7, "tienda", "Herbolario de Sauco", "Pociones y antídoto; compra savia y hojas", "Sauco" },
+	{ 481, 2877, 7, "taller", "Arquería de Brezo", "Flechas y virotes; compra madera y corteza", "Brezo" },
+	{ 522, 2882, 7, "vigia", "Atalaya del mojón", "Tilo, aprendiz de los Cartógrafos de la Última Ruta", "Tilo" },
+	{ 488, 2859, 7, "tablon", "Atril de Raízpuerto", "Encargos diarios", "tablon:raiz" },
+	{ 496, 2860, 7, "portal", "Portal de la Raíz", "Cerrado por las raíces" },
+	{ 330, 2840, 7, "vigia", "Claro de la Primera Piedra", "Cuatro Piedras de Juramento: el Lazo" },
+	{ 310, 2650, 7, "cueva", "Senda de la Raíz Hueca", "Cueva de cinco pisos, niveles 51 a 58" },
+	{ 205, 2740, 7, "mazmorra", "Campamento de los Olvidados", "Fresno el Olvidado, en las Calvas" },
+	{ 340, 2880, 7, "mazmorra", "El Tronco Gimiente", "Jefe raro de los Claros" },
+	{ 178, 2792, 7, "mazmorra", "El Santuario de los Juramentos", "Dungeon de grupo bajo la Raíz Antigua: el Guardián de Corteza" },
 }
 
 local function esc(s)

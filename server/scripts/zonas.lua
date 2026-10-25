@@ -71,6 +71,16 @@ local ZONAS = {
 	{ 1270, 2800, 1400, 2930, 6, 7, 2, "Cantera del Sol Roto", "Cicatriz de Vidrio", 1 },
 	{ 1180, 2715, 1310, 2845, 8, 12, 2, "Venas de Vidrio", "Niveles 41 a 49", 1 },
 	{ 1110, 2931, 1130, 3010, 7, 7, 2, "Camino del Muelle", "Muelle de Hollín Alto", 1 },
+	-- Isla de la Raíz Antigua (construir_raiz.mts; raiz/plano.lua): solo se ven con el mapa publicado
+	{ 100, 2580, 556, 3030, 5, 7, 1, "Isla de la Raíz Antigua", "Niveles 50 a 60", 1 },
+	{ 440, 2830, 532, 2900, 6, 7, 3, "Raízpuerto", "Ciudad elfa · niveles 50 a 60", 1 },
+	{ 533, 2864, 556, 2872, 7, 7, 3, "Embarcadero de la Raíz", "La Perseverante amarra aquí", 1 },
+	{ 300, 2900, 545, 3030, 7, 7, 2, "Ribera de las Lianas", "Isla de la Raíz Antigua", 1 },
+	{ 255, 2580, 545, 2805, 6, 7, 2, "Bosque de los Mil Troncos", "Isla de la Raíz Antigua", 1 },
+	{ 255, 2806, 440, 2899, 7, 7, 2, "Claros de los Juramentos", "Las Piedras de Juramento", 1 },
+	{ 100, 2900, 299, 3030, 6, 7, 2, "Cañada de las Cascadas", "Isla de la Raíz Antigua", 1 },
+	{ 100, 2580, 254, 2899, 7, 7, 2, "Las Calvas", "Donde la ceniza avanza", 1 },
+	{ 160, 2635, 340, 2785, 8, 12, 2, "Senda de la Raíz Hueca", "Niveles 51 a 58", 1 },
 	-- Copias de mazmorra (filas de 64 casillas desde y = 4096; cada copia ocupa «cada» filas)
 	{ 4096, 4096, 6143, 4351, 0, 15, 5, "La Fortaleza de los Bandidos", "Mazmorra · de 2 a 4 aventureros", 0 },
 	{ 4096, 4352, 6143, 4607, 0, 15, 5, "El salón de Gorruk", "Mazmorra · de 2 a 4 aventureros", 0 },
@@ -78,6 +88,7 @@ local ZONAS = {
 	{ 4096, 5632, 6143, 5887, 0, 15, 5, "La Abadía Sumergida", "Mazmorra · de 2 a 4 aventureros", 0 },
 	{ 4096, 5888, 6143, 6143, 0, 15, 5, "El Bastión del Campanario Hundido", "Mazmorra · de 2 a 4 aventureros", 0 },
 	{ 4096, 5376, 6143, 5631, 0, 15, 5, "La Fundición del Sol Roto", "Mazmorra · de 2 a 4 aventureros", 0 },
+	{ 4096, 5120, 6143, 5375, 0, 15, 5, "El Santuario de los Juramentos", "Mazmorra · de 2 a 4 aventureros", 0 },
 }
 
 local CP = { ["á"] = "\225", ["é"] = "\233", ["í"] = "\237", ["ó"] = "\243", ["ú"] = "\250", ["ñ"] = "\241",

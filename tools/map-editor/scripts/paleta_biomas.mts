@@ -21,7 +21,11 @@ export const BIOMAS_PALETA = ['monte', 'brezal', 'bosque', 'ribera', 'aliso', 'c
   // región 4, Costa de las Campanas (construir_costa.mts): la costa de la isla con su paleta propia
   'campanas_playa', 'campanas_rocas', 'campanas_salinas', 'campanas_altos', 'campanas_cornisa', 'campanas_pueblo',
   // región 5, Cicatriz de Vidrio (construir_cicatriz.mts): gris, negro y verde botella con vetas ámbar
-  'cicatriz_llanura', 'cicatriz_escoria', 'cicatriz_vidrio', 'cicatriz_hornos', 'cicatriz_cantera', 'cicatriz_pueblo', 'cicatriz_meseta']
+  'cicatriz_llanura', 'cicatriz_escoria', 'cicatriz_vidrio', 'cicatriz_hornos', 'cicatriz_cantera', 'cicatriz_pueblo', 'cicatriz_meseta',
+  // región 6, Isla de la Raíz Antigua (construir_raiz.mts): selva alta de verde esmeralda y dorado; las Calvas, gris ceniza
+  'raiz_ribera', 'raiz_bosque', 'raiz_claros', 'raiz_canada', 'raiz_calvas', 'raiz_pueblo', 'raiz_meseta']
+// Las Calvas mezclan verde y gris a manchas (la ceniza «avanza»): misma prueba en suelo() y deco()
+export const calvaGris = (x: number, y: number) => fbm(x, y, 11, S + 40) > 0.56
 
 export function suelo(b: string, x: number, y: number, c: Ctx): string {
   const n = fbm(x, y, 9, S), g = fbm(x, y, 22, S + 1), m = ruido(x, y, 4, S + 2), pozo = fbm(x, y, 8, S + 3)
@@ -67,6 +71,15 @@ export function suelo(b: string, x: number, y: number, c: Ctx): string {
     case 'cicatriz_cantera': return g > 0.5 ? 'rocky red floor' : n > 0.66 ? 'stony floor' : 'basalt floor'
     case 'cicatriz_pueblo': return g > 0.6 ? 'basalt floor' : 'dark stone floor'
     case 'cicatriz_meseta': return g > 0.55 ? 'basalt floor' : 'dark stone floor'
+    // Isla de la Raíz Antigua: playa de raíces, hierba de la selva con musgo, claros de hierba alta, cañada húmeda y
+    // las Calvas (manchas de grava gris y basalto entre hierba seca)
+    case 'raiz_ribera': return c.agua <= 2 ? (m > 0.55 ? 'muddy sand' : 'sand') : g > 0.6 ? 'grass (lush)' : 'grass (jungle)'
+    case 'raiz_bosque': return g > 0.6 ? 'mossy floor' : n > 0.78 ? 'jungle dirt' : 'grass (jungle)'
+    case 'raiz_claros': return g > 0.62 ? 'grass (jungle)' : 'grass (lush)'
+    case 'raiz_canada': return g > 0.55 ? 'mossy floor' : 'grass (jungle)'
+    case 'raiz_calvas': return calvaGris(x, y) ? (n > 0.6 ? 'basalt floor' : 'white gravel') : (g > 0.5 ? 'grass (dried)' : 'grass (lush)')
+    case 'raiz_pueblo': return g > 0.65 ? 'grass (jungle)' : 'grass (lush)'
+    case 'raiz_meseta': return g > 0.5 ? 'mossy floor' : 'grass (jungle)'
     case 'cienaga':   // agua oscura con islotes de barro negro (los islotes no deben unirse: lo comprueba el BFS)
       if (pozo > 0.74 && n > 0.5) return 'darkest mud'
       return g > 0.5 ? 'dirty water' : 'dark swamp'
@@ -83,6 +96,10 @@ const L = {
   raicesGordas: [18558, 16384], huesos: [10336, 20179], cenizas: [2140], piedraOscura: [17679],
   conchas: [5679, 5680, 5681, 5682], percebes: [17881, 17882, 17883], algas: [5420], redes: [2746, 2747, 2748, 2749],
   cristales: [14952, 14958], cristalesSueltos: [39484, 39485, 39486, 39487, 39488, 15846, 15847, 15848, 15849], cristalGrande: [14951], grietas: [43902],
+  // Isla de la Raíz Antigua
+  jungla: [3742, 3743, 3744, 5155, 5156], abdendriel: [18442, 18443, 18444, 18445], plantasJungla: [3747, 3748, 3749, 3750, 3751, 3870],
+  paraguas: [3755, 3756, 3757, 3759, 3760], floresJungla: [3752, 3753, 3871, 3872, 3880, 3895], perla: [3900, 3901], bambu: [3761, 3762],
+  helechoJungla: [3745, 3746, 3754], hierbaAlta: [3695], raicitas: [19375, 19376, 19377, 19378], lianas: [6219, 6220, 6221, 6222, 6223, 6224],
 }
 // los huesos sueltos 6394-6400 y las grietas 6284/6285 son piezas de muro (validar_orientacion los toma por muros mal puestos)
 export const OBJETOS_PALETA = [...new Set(Object.values(L).flat())]
@@ -200,6 +217,42 @@ export function deco(b: string, x: number, y: number, c: Ctx, r: number, s: stri
       return t(0.03) ? el(L.grietas, r) : null
     case 'cicatriz_pueblo':
       return t(0.03) ? el(L.cenizas, r) : t(0.02) ? el(L.piedras, r) : null
+    case 'raiz_ribera':
+      if (c.agua <= 2) return t(0.08) ? el(L.raices, r) : t(0.03) ? el(L.conchas, r) : null
+      if (c.libre && t(enMancha ? 0.12 : 0.02)) return el(L.jungla, r)
+      if (c.libre && t(0.05)) return el(L.plantasJungla, r)
+      if (t(0.1)) return el([...L.raicitas, ...L.lianas], r)
+      return t(0.08) ? el(L.helechos, r) : null
+    case 'raiz_bosque':   // los Mil Troncos: selva cerrada con claros de luz
+      if (c.libre && t(enMancha ? 0.32 : 0.05)) return r < 0.45 ? el(L.abdendriel, r) : el(L.jungla, r)
+      if (c.libre && t(0.06)) return el([...L.plantasJungla, ...L.paraguas, ...L.helechoJungla], r)
+      if (t(enMancha ? 0.18 : 0.08)) return el([...L.helechos, ...L.lianas], r)
+      if (t(0.05)) return el(L.raicitas, r)
+      return t(0.06) ? el(L.musgo, r) : null
+    case 'raiz_claros':
+      if (c.libre && t(enMancha ? 0.1 : 0.008)) return el(L.abdendriel, r)
+      if (c.libre && flor > 0.55 && t(0.12)) return el([...L.floresJungla, ...L.perla], r)
+      if (flor > 0.5 && t(0.2)) return el(L.moradas, r)
+      if (t(0.12)) return el([...L.hierbaAlta, ...L.matas], r)
+      return t(0.04) ? el(L.helechos, r) : null
+    case 'raiz_canada': case 'raiz_meseta':
+      if (c.libre && t(enMancha ? 0.16 : 0.02)) return r < 0.5 ? el(L.jungla, r) : el(L.bambu, r)
+      if (c.libre && t(0.05)) return el([...L.helechoJungla, ...L.paraguas], r)
+      if (t(0.12)) return el([...L.helechos, ...L.raicitas], r)
+      return t(0.05) ? el(L.piedras, r) : null
+    case 'raiz_calvas':
+      if (calvaGris(x, y)) {   // ceniza: troncos secos y blancos, juramentos rotos
+        if (c.libre && t(0.03)) return el(L.muertos, r)
+        if (t(0.08)) return el(L.cenizas, r)
+        if (c.libre && t(0.008)) return el(L.huesos, r)
+        return t(0.04) ? el(L.piedras, r) : null
+      }
+      if (c.libre && t(enMancha ? 0.18 : 0.02)) return el(L.abdendriel, r)
+      if (t(0.1)) return el([...L.helechos, ...L.raicitas], r)
+      return t(0.06) ? el(L.matas, r) : null
+    case 'raiz_pueblo':
+      if (flor > 0.6 && t(0.15)) return el(L.moradas, r)
+      return t(0.04) ? el([...L.helechos, ...L.raicitas], r) : null
     default:   // monte
       if (c.libre && t(enMancha ? 0.22 : 0.012)) return r < 0.7 ? el(L.frondosos, r) : el(L.abetos, r)
       if (c.libre && t(enMancha || mancha > 0.48 ? 0.05 : 0.01)) return el(L.arbustos, r)

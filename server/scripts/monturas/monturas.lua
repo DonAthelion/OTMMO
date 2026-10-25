@@ -29,6 +29,9 @@ Monturas.RARAS = {
 	-- Cicatriz de Vidrio (25-oct): la mejor que el servidor no daba aún, «Jade Pincer» (49, sin premium en mounts.xml):
 	-- un escarabajo de vidrio verde botella, el «Escarabajo de Cristal» del plano
 	[16153] = { id = 49, nombre = "escarabajo de vidrio" }, -- élitro de vidrio verde (Maese Urd)
+	-- Isla de la Raíz Antigua (25-oct): «Woodland Prince» (54, sin premium en mounts.xml), el ciervo del bosque con
+	-- cuernas de ramas (plan B si se veía mal: Emperor Deer, 74; ver RAZAS_SIN_MONTURA más abajo)
+	[7397] = { id = 54, nombre = "príncipe del bosque" }, -- asta del príncipe del bosque (Guardián de Corteza)
 }
 
 -- Qué trofeo suelta cada jefe. Los de dungeon lo tiran dentro de su reparto de botín, una tirada personal por cada vivo
@@ -39,8 +42,25 @@ Monturas.JEFES = {
 	["Rey Hueco"] = 12040,
 	["Garra Blanca"] = 12307,
 	["Maese Urd"] = 16153, -- Fundición del Sol Roto (fundicion/fundicion.lua)
+	["Guardian de Corteza"] = 7397, -- Santuario de los Juramentos (santuario/santuario.lua)
 }
 local JEFES_DE_MUNDO = { ["Garra Blanca"] = true }
+
+-- Razas (prueba en el cliente del 25-oct, capturas en el vault OT-MMO/diseno/razas/monturas/): los looktypes de criatura
+-- de Orco, Elfo y Enano no tienen postura de jinete; montados, el cliente pinta la figura de pie en medio del animal y
+-- mirando siempre al sur. Decisión del usuario: si una raza no se ve bien montada, las monturas son SOLO para humanos.
+-- Se bloquea al montar (habilidad), al domar un trofeo y al comprar en el establo (npcs/vigilia.lua).
+Monturas.RAZAS_SIN_MONTURA = { orco = true, elfo = true, enano = true }
+
+-- true si la raza del jugador puede montar; si no, false y el texto para el jugador.
+function Monturas.razaPuede(player)
+	local r = Razas and Razas.de and Razas.de(player) or "humano"
+	if not Monturas.RAZAS_SIN_MONTURA[r] then
+		return true
+	end
+	local nombre = (Razas.DATOS[r] and Razas.DATOS[r].nombre or r):lower()
+	return false, ("Por ahora las monturas son solo para humanos: ninguna silla está hecha para un %s."):format(nombre)
+end
 
 local ID_HABILIDAD = 212
 local CP = { ["á"] = "\225", ["é"] = "\233", ["í"] = "\237", ["ó"] = "\243", ["ú"] = "\250", ["ñ"] = "\241",
@@ -127,6 +147,11 @@ do
 			player:getPosition():sendMagicEffect(CONST_ME_POFF)
 			return true
 		end
+		local puede, porque = Monturas.razaPuede(player)
+		if not puede then
+			cancelar(player, porque)
+			return false
+		end
 		if player:getLevel() < Monturas.NIVEL_BASICA then
 			cancelar(player, ("Necesitas nivel %d para montar."):format(Monturas.NIVEL_BASICA))
 			return false
@@ -172,6 +197,11 @@ do
 		local r = Monturas.RARAS[item:getId()]
 		if not r then
 			return false
+		end
+		local puede, porque = Monturas.razaPuede(player)
+		if not puede then
+			cancelar(player, porque) -- el trofeo no se gasta: se puede guardar o vender
+			return true
 		end
 		if player:getLevel() < Monturas.NIVEL_RARA then
 			cancelar(player, ("Necesitas nivel %d para domar esta montura."):format(Monturas.NIVEL_RARA))
@@ -251,7 +281,7 @@ do
 				player:removeMount(id)
 			end
 		else
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Uso: !montura trofeo 12308|12307|12040|12309|16153 o !montura quitar")
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Uso: !montura trofeo 12308|12307|12040|12309|16153|7397 o !montura quitar")
 		end
 		return false
 	end

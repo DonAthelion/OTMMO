@@ -19368,9 +19368,10 @@
 		<attribute key="primarytype" value="trophies"/>
 		<attribute key="weight" value="500"/>
 	</item>
-	<item id="7397" article="a" name="deer trophy">
-		<attribute key="primarytype" value="trophies"/>
-		<attribute key="weight" value="500"/>
+	<item id="7397" article="un" name="asta del principe del bosque" plural="astas del principe del bosque">
+		<attribute key="primarytype" value="taming items"/>
+		<attribute key="description" value="La solto el Guardian de Corteza. Sirve para domar un principe del bosque (nivel 30). Usala."/>
+		<attribute key="weight" value="300"/>
 	</item>
 	<item id="7398" article="a" name="cyclops trophy">
 		<attribute key="primarytype" value="trophies"/>

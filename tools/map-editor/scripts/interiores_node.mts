@@ -43,6 +43,8 @@ export function cargarInteriores(mapa: string, defs?: string) {
   const fallback = path.join(RAIZ, 'maps/vigilia/vigilia-interiores.json')
   const archivo = JSON.parse(fs.readFileSync(fs.existsSync(ruta) ? ruta : fallback, 'utf8'))
   const origenes = map.towns.map((t: any) => ({ x: t.templeX ?? t.temple?.x, y: t.templeY ?? t.temple?.y, z: t.templeZ ?? t.temple?.z }))
+  // llegadas de barco (islas que no se alcanzan a pie desde ningún templo, p. ej. la Isla de la Raíz Antigua): también son red pública
+  for (const o of archivo.origenes_extra ?? []) origenes.push({ x: o.x, y: o.y, z: o.z })
   return { map, ctx: { tiles: map.tiles, objetos: oraculoInterioresNode(), interiores: archivo.interiores, origenes } }
 }
 export { RAIZ }
