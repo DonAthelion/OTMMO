@@ -276,7 +276,7 @@ end
 
 -- Encuentro 2: el Campeón Caído carga en línea cada 12 s (aviso de 2 s) -----------------------------
 
-local CAMPEON = { CADA = 12000, AVISO = 2000, LARGO = 6, MIN = 70, MAX = 140 } -- nivel 18-22 (antes 40-80)
+local CAMPEON = { CADA = 12000, AVISO = 2000, LARGO = 6, MIN = 70, MAX = 140 } -- pensado para nivel 18-22 (antes 40-80); la dungeon pasó a 22-26: el ajuste va en dungeon_balance.lua
 
 local function tickCampeon(inst)
 	local c = Creature(inst.campeonId or 0)
@@ -1000,7 +1000,7 @@ local function meter(inst, player)
 	addEvent(function() -- tras la carga del mapa nuevo
 		local p = Player(yo)
 		if p then
-			Cine.escena({ p }, { { en = 0, franjas = true }, { en = 300, titulo = { "La Cripta del Rey Hueco", "Mazmorra · nivel 18-22 · grupo de 4", 4200 } }, { en = 4600, franjas = false } })
+			Cine.escena({ p }, { { en = 0, franjas = true }, { en = 300, titulo = { "La Cripta del Rey Hueco", "Mazmorra · nivel 22-26 · grupo de 4", 4200 } }, { en = 4600, franjas = false } })
 			objetivos(inst)
 		end
 	end, 600)
@@ -1038,10 +1038,10 @@ function Cripta.entrar(grupo)
 	end
 end
 
--- Ficha para la ventana de entrada. Etapa B (22-oct): nivel 18-22, cierre del tramo 1-20 (antes 1-99 provisional).
+-- Ficha para la ventana de entrada. Nivel 22-26 desde el 24-oct (balance de dungeons; antes 18-22, y 1-99 provisional).
 -- Grupo pensado de 4 (1 tanque, 1 sanador, 2 de daño); como la Fortaleza y Gorruk, el mínimo para entrar es 2.
 local FICHA = {
-	nombre = "La Cripta del Rey Hueco", dificultad = "Normal", nivel = { 18, 22 }, jugadores = { 2, CFG.MAX_GRUPO },
+	nombre = "La Cripta del Rey Hueco", dificultad = "Normal", nivel = { 22, 26 }, jugadores = { 2, CFG.MAX_GRUPO },
 	lema = "Bajo el puerto duerme un rey que ya no recuerda quién fue.",
 	portal = CFG.PORTAL, radio = CFG.RADIO_GRUPO,
 	enemigos = { { "Esqueleto Errante", { lookType = 33 } }, { "Capitán Osario", { lookType = 298 } }, { "Campeón Caído", { lookType = 306 } } },

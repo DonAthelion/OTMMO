@@ -68,10 +68,10 @@ local LISTA = {
 		final = "Cargas y cargas de hierro, todas con los nueve rayos y todas al almacén del malecón: el mismo sello de las cartas del bosque. No es un ladrón suelto. Alguien está juntando todo lo que hace falta para mantener una linterna como la mía. ¿Para levantar otra? ¿O para que esta se quede sin nada? Guarda ese registro. Esto no lo sabe nadie más.",
 	},
 
-	-- Puente de la Cripta del Rey Hueco (nivel 18-22, cierre del tramo 1-20) ---------------------------------------------
+	-- Puente de la Cripta del Rey Hueco (nivel 22-26 desde el 24-oct; antes 18-22) ---------------------------------------------
 	{
 		id = "faro_medallon", nombre = "El medallón apagado", zona = "Vigilia", cadena = "Nueve rayos",
-		da = "Anselmo", recibe = "Anselmo", nivel = 18, nivelRec = 20, previa = "faro_farero",
+		da = "Anselmo", recibe = "Anselmo", nivel = 22, nivelRec = 24, previa = "faro_farero",
 		objetivos = {
 			{ tipo = "matar", monstruo = "Rey Hueco", n = 1, texto = "Rey Hueco, en la Cripta (portal del malecón, grupo de 4)", donde = { 1556, 1432, 7, 3 } },
 		},

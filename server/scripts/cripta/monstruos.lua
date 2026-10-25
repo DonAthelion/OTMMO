@@ -1,4 +1,4 @@
--- Enemigos de La Cripta del Rey Hueco (fase 2). Etapa B (22-oct): nivel 18-22, cierre del tramo 1-20, grupo de 4
+-- Enemigos de La Cripta del Rey Hueco (fase 2). Etapa B (22-oct): nivel 18-22 (desde el 24-oct la dungeon es 22-26; vida y daño se ajustan en dungeon_balance.lua), grupo de 4
 -- (1 tanque, 1 sanador, 2 de daño). Números por encima de Gorruk (16-20): antes estaban pensados para nivel ~8. Las habilidades especiales (cono, carga, marcas, invocaciones)
 -- no están aquí: las controla server/scripts/cripta/cripta.lua.
 -- Canary carga los scripts en orden indefinido: este archivo no usa nada de los demás al cargarse.
