@@ -210,7 +210,7 @@ for _, m in ipairs({
 	{
 		id = "edda_cepos", nombre = "Cepos entre los arbustos", zona = "Bosque del Tuerto", da = "Edda", recibe = "Edda",
 		nivel = 5, nivelRec = 6, previa = "bosque2",
-		objetivos = { { tipo = "recoger", objeto = "cepo", n = 6, texto = "Cepos desarmados" } },
+		objetivos = { { tipo = "recoger", objeto = "cepo", n = 6, texto = "Cepos desarmados (arbustos con cepo)", donde = { 1224, 1445, 7, 20 } } },
 		recompensa = { exp = 500, oro = 40 },
 		intro = "Los furtivos esconden cepos entre los arbustos del sur, cerca de su campamento. Ya perdimos dos perros de la Aldea. Revisa los arbustos y desarma seis.",
 		progreso = "Los arbustos con cepos están al sur del camino, alrededor del campamento de los furtivos.",
@@ -273,4 +273,9 @@ end
 nodos("arandano", 3699, "Recogiendo arándanos", { { 1426, 1375 }, { 1428, 1386 }, { 1432, 1383 }, { 1435, 1378 }, { 1437, 1393 }, { 1441, 1387 }, { 1450, 1411 }, { 1451, 1377 } })
 nodos("saco", 116, "Cargando el saco", { { 1360, 1426 }, { 1363, 1404 }, { 1367, 1421 }, { 1378, 1407 }, { 1394, 1412 }, { 1395, 1416 }, { 1396, 1403 }, { 1402, 1428 } })
 nodos("cepo", 3681, "Desarmando el cepo", { { 1208, 1443 }, { 1210, 1451 }, { 1211, 1425 }, { 1211, 1460 }, { 1219, 1458 }, { 1231, 1445 }, { 1233, 1454 }, { 1240, 1461 } })
+for _, n in ipairs(Misiones.NODOS) do -- 26-oct: el cepo era un «bush» igual a los demás; nombre propio para encontrarlo
+	if n.clave == "cepo" then
+		n.nombre, n.descripcion = "arbusto con cepo", "Entre las ramas asoma el hierro de un cepo de furtivo. Úsalo para desarmarlo."
+	end
+end
 nodos("musgo", 1840, "Raspando el musgo", { { 1219, 1350, 8 }, { 1235, 1342, 8 }, { 1238, 1335, 8 }, { 1248, 1328, 8 }, { 1250, 1324, 8 }, { 1260, 1343, 8 }, { 1261, 1347, 8 }, { 1263, 1350, 8 } })
