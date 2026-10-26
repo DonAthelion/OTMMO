@@ -47,6 +47,7 @@
 --      !qa quieto Nombre [s]    los de ese nombre, inmóviles s segundos (para medir áreas en el suelo)
 --      !qa soltar               el jugador deja de atacar
 --      !qa mana n               deja el maná en n
+--   PvP (26-oct): !qa pegar Nombre_Jugador n [fuego] · !qa curar Nombre_Jugador n
 
 local function log(fmt, ...)
 	logger.info("[QA] " .. fmt, ...)
@@ -63,7 +64,7 @@ do
 		return cancel(self, texto, ...)
 	end
 	function Player.sendExtendedOpcode(self, opcode, buffer, ...)
-		if opcode == 111 or opcode == 122 or opcode == 115 or opcode == 125 or opcode == 131 or (opcode == 109 and tostring(buffer):sub(1, 1) == "M") then
+		if opcode == 111 or opcode == 122 or opcode == 115 or opcode == 125 or opcode == 131 or (opcode >= 133 and opcode <= 136) or (opcode == 109 and tostring(buffer):sub(1, 1) == "M") then
 			log("{} OP{} {}", self:getName(), opcode, tostring(buffer):sub(1, 900))
 		end
 		return op(self, opcode, buffer, ...)
@@ -467,6 +468,33 @@ function qa.onSay(player, words, param)
 			l[#l + 1] = ("%s %d/%d %s"):format(s:getName(), s:getHealth(), s:getMaxHealth(), s:getPosition():toString())
 		end
 		log("{} siervos: {}", player:getName(), table.concat(l, " | "))
+	elseif c == "pegar" then -- !qa pegar Nombre_Jugador n [fuego]: golpe de este jugador a otro por el combate normal (PvP)
+		local t = Player(((a[2] or ""):gsub("_", " ")))
+		local n = tonumber(a[3]) or 100
+		if t then
+			local antes = t:getHealth()
+			doTargetCombatHealth(player:getId(), t, a[4] == "fuego" and COMBAT_FIREDAMAGE or COMBAT_PHYSICALDAMAGE, -n, -n, CONST_ME_HITAREA)
+			local d = Player(t:getId())
+			log("{} pega {} a {}: vida {} -> {}", player:getName(), n, t:getName(), antes, d and d:getHealth() or -1)
+		end
+	elseif c == "equipar" then -- !qa equipar id: se pone el objeto en la ranura del cuerpo (CONST_SLOT_ARMOR)
+		local it = player:addItem(tonumber(a[2]) or 0, 1, false, 1, CONST_SLOT_ARMOR)
+		log("{} equipa {}: {}", player:getName(), a[2], tostring(it ~= nil))
+	elseif c == "mira" then -- !qa mira: descripción de la pieza del cuerpo como al mirarla (Equipo.describir)
+		for slot = CONST_SLOT_HEAD, CONST_SLOT_AMMO do
+			local it = player:getSlotItem(slot)
+			if it then
+				log("{} mira ranura {} ({}): {}", player:getName(), slot, it:getId(), Equipo.describir(it, player))
+			end
+		end
+	elseif c == "curar" then -- !qa curar Nombre_Jugador n: cura de este jugador a otro
+		local t = Player(((a[2] or ""):gsub("_", " ")))
+		local n = tonumber(a[3]) or 100
+		if t then
+			local antes = t:getHealth()
+			doTargetCombatHealth(player:getId(), t, COMBAT_HEALING, n, n, CONST_ME_MAGIC_BLUE)
+			log("{} cura {} a {}: vida {} -> {}", player:getName(), n, t:getName(), antes, t:getHealth())
+		end
 	elseif c == "vocacion" then
 		player:setVocation(Vocation(tonumber(a[2])))
 		log("{} vocacion {}", player:getName(), player:getVocation():getName())

@@ -27,6 +27,12 @@ local PIEZA = {
 	{ col = "defensa", texto = "defensa", attr = ITEM_ATTRIBUTE_DEFENSE, base = "getDefense" },
 	{ col = "ataque", texto = "ataque", attr = ITEM_ATTRIBUTE_ATTACK, base = "getAttack" },
 }
+-- Atributos PvP (vault OT-MMO/pvp/plan-pvp.md §1.6, pvp/atributos.md): solo cuentan ENTRE JUGADORES. No son una condición:
+-- se suman como los demás bonus y pvp/pvp.lua los lee con Equipo.pvp(player) en el combate. 1 punto = 1 %.
+local PVP = {
+	{ col = "templanza", texto = "templanza" }, -- menos daño recibido de jugadores
+	{ col = "ferocidad", texto = "ferocidad" }, -- más daño contra jugadores
+}
 local SUBID = 4900 -- + índice en STATS
 local RANURAS = {
 	cabeza = { [CONST_SLOT_HEAD] = true }, collar = { [CONST_SLOT_NECKLACE] = true }, cuerpo = { [CONST_SLOT_ARMOR] = true },
@@ -95,6 +101,9 @@ local function cargar()
 			for _, s in ipairs(PIEZA) do
 				f[s.col] = Result.getNumber(q, s.col)
 			end
+			for _, s in ipairs(PVP) do
+				f[s.col] = Result.getNumber(q, s.col)
+			end
 			nuevos[Result.getNumber(q, "item_id")] = f
 		until not Result.next(q)
 		Result.free(q)
@@ -138,6 +147,9 @@ local function crearTablas()
 		`extra` SMALLINT NOT NULL DEFAULT 0,
 		`actualizado` TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
 		`actualizado_por` VARCHAR(80) NULL)]])
+	-- columnas de los atributos PvP (26-oct): en tablas ya creadas se añaden; el panel aún no las edita
+	db.query([[ALTER TABLE `otmmo_equipo` ADD COLUMN IF NOT EXISTS `templanza` SMALLINT NOT NULL DEFAULT 0,
+		ADD COLUMN IF NOT EXISTS `ferocidad` SMALLINT NOT NULL DEFAULT 0]])
 	-- Probabilidad (%) al caer de un dungeon; multiplicador (%) de los bonus del objeto; extra al valor principal de la
 	-- pieza (armadura, ataque o defensa), como el +1/+2/+3 que ya daban la Fortaleza y el crafteo.
 	db.query([[INSERT IGNORE INTO `otmmo_calidades` (`id`, `nombre`, `probabilidad`, `multiplicador`, `extra`) VALUES
@@ -273,6 +285,10 @@ local function bonusDe(f, c)
 		-- en enteros (multiplicador en %, redondeo al más cercano): 10 × 115 % = 11,5 → 12. La calidad no agranda un castigo.
 		t[s.col] = v > 0 and math.floor((v * m + 50) / 100) or v
 	end
+	for _, s in ipairs(PVP) do
+		local v = f[s.col] or 0
+		t[s.col] = v > 0 and math.floor((v * m + 50) / 100) or v
+	end
 	return t
 end
 
@@ -343,6 +359,15 @@ local function aplicar(player)
 		end
 	end
 	aplicado[pid] = t
+end
+
+--- Templanza y ferocidad que lleva puestas (las piezas que puede usar, con su calidad). pvp/pvp.lua lo usa en el combate.
+function Equipo.pvp(player)
+	local t = aplicado[player:getId()]
+	if not t then
+		return 0, 0
+	end
+	return t.templanza or 0, t.ferocidad or 0
 end
 
 -- Lo que no puede llevar se le pasa a la mochila (p. ej. tras cambiar la tabla en el panel o si se equipó por un atajo).
@@ -478,6 +503,16 @@ function Equipo.describir(item, player)
 		lineas[#lineas + 1] = Equipo.nombreColor(mayuscula(c.nombre), c.n) .. (#lista > 0 and (": " .. bonus .. ".") or ".")
 	elseif #lista > 0 then
 		lineas[#lineas + 1] = "Bonus: " .. bonus .. "."
+	end
+	local pvp = {}
+	for _, s in ipairs(PVP) do
+		local v = b[s.col] or 0
+		if v ~= 0 then
+			pvp[#pvp + 1] = ("%s%d %s"):format(v > 0 and "+" or "", v, s.texto)
+		end
+	end
+	if #pvp > 0 then -- en su propia línea: el jugador ve de un vistazo que es equipo PvP
+		lineas[#lineas + 1] = limpio("Contra jugadores: " .. table.concat(pvp, ", ") .. " (1 = 1 %).")
 	end
 	local ok, motivo = Equipo.permite(player, item:getId())
 	if not ok then

@@ -445,6 +445,9 @@ function caer.onPrepareDeath(creature, killer)
 	if deJugador(killer) or p:getGroup():getAccess() then
 		return true
 	end
+	if PvpArena and PvpArena.enPartida(p) then -- pvp/arena.lua: en la arena no hay abatido (caes como espectador)
+		return true
+	end
 	A.abatir(p, killer)
 	return false
 end

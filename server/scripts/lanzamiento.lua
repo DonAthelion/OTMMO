@@ -79,6 +79,15 @@ function Lanzamiento.cargando(player)
 	return activos[player:getId()] ~= nil
 end
 
+--- Carga en curso: nombre y ms que le quedan (nil si no carga). Lo usa el HUD de arena (pvp/arena.lua).
+function Lanzamiento.carga(player)
+	local c = activos[player:getId()]
+	if not c then
+		return nil
+	end
+	return c.nombre, math.max(0, c.fin - systemTime())
+end
+
 -- !carga: SOLO PRUEBAS, quitar antes de abrir (como !evento y !materiales). Carga de 3 s sin hechizo
 -- para ver la barra sobre la cabeza sin gastar maná.
 local PROBADORES = { ["Prueba Uno"] = true, ["Prueba Dos"] = true }
