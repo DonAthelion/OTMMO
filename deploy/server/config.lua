@@ -308,7 +308,10 @@ onlyPremiumAccount = false
 -- NOTE: minTownIdToBankTransferFromMain blocks towns less than defined from receiving money transfers
 -- NOTE: enableSupportOutfit enable GODS and GMS to select support outfit (gamemaster, customer support or community manager)
 depotChest = 4
-autoLoot = false
+-- OT-MMO: autoLoot = true solo habilita el sistema; cada jugador lo activa con !botin o el botón del micromenú
+-- (server/scripts/autobotin.lua). showLootMessage = false apaga el anuncio «Loot of …» al matar una criatura.
+autoLoot = true
+showLootMessage = false
 autoBank = false
 toggleGoldPouchAllowAnything = false
 toggleGoldPouchQuickLootOnly = false

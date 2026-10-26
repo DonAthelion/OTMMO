@@ -8,6 +8,7 @@
 #   tools/map-editor/probar-juego.sh log [patron]              # líneas «[QA]» del servidor (o lo que se busque)
 #   tools/map-editor/probar-juego.sh sql "SELECT …"            # consulta a la BD efímera
 #   tools/map-editor/probar-juego.sh parar                     # borra todo (down -v)
+#   (BINARIO=/ruta/canary usa otro binario en vez de server/bin/canary)
 #
 # Como probar-en-canary.sh: proyecto Compose propio («otmmo-juego»), red interna (sin internet ni puertos publicados),
 # MariaDB en tmpfs con schema.sql y contraseña aleatoria, el mismo binario e imagen que el servidor real, todo en solo
@@ -66,7 +67,7 @@ services:
       SERVER_IP: server
       SERVER_NAME: Valdren prueba
     volumes:
-      - $RAIZ/server/bin/canary:/canary/canary:ro
+      - ${BINARIO:-$RAIZ/server/bin/canary}:/canary/canary:ro
       - $RAIZ/server/canary/data:/canary/data:ro
       - $RAIZ/server/canary/data-canary:/canary/data-canary:ro
       - $RAIZ/server/canary/key.pem:/canary/key.pem:ro

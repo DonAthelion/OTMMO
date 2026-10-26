@@ -99,6 +99,12 @@ def enemigos(c):  # espadas cruzadas
     c.linea((5.5, 12.5), (3, 15))
 
 
+def botin(c):  # bolsita con moneda: botín automático
+    c.poligono((6.5, 2.5), (11.5, 2.5), (10.5, 6), (7.5, 6))
+    c.rect(3.5, 6, 14.5, 16, radio=3.5)
+    c.circulo(9, 11, 2.2)
+
+
 def mas(c):  # menú
     for y in (5, 9, 13):
         c.linea((3.5, y), (14.5, y))
@@ -210,7 +216,7 @@ def main():
                        ("centrar", centrar), ("mapa", mapa), ("grupo", grupo), ("logros", logros),
                        ("misiones", misiones), ("ajustes", ajustes), ("chat-decir", chat_decir),
                        ("chat-susurrar", chat_susurrar), ("chat-gritar", chat_gritar), ("chat-cerrar", chat_cerrar),
-                       ("chat-ignorar", chat_ignorar), ("chat-leer", chat_leer)]:
+                       ("chat-ignorar", chat_ignorar), ("chat-leer", chat_leer), ("botin", botin)]:
         c = Lienzo()
         fn(c)
         c.guardar(nombre)
