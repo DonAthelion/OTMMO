@@ -239,6 +239,53 @@ do
 	trofeo:register()
 end
 
+-- Jefes de mundo (sin reparto a dados): una tirada por muerte, aún más rara que la de dungeon (usuario, 26-oct: «deja
+-- las de jefes de mundo, con un porcentaje muy bajo»). Si cae, se la lleva al azar uno del grupo a 30 casillas que
+-- pueda llevarla (sin esa montura y con raza que monta); si nadie puede, se pierde.
+Monturas.PROB_MUNDO = 0.05 -- %
+Monturas.JEFES_DE_MUNDO = { ["Garra Blanca"] = 12307 }
+do
+	local hechos = {} -- [idMonstruo] = true, para tirar una sola vez aunque lo maten varios
+	local matar = EventCallback("MonturasJefesMundo")
+	function matar.playerOnKill(player, monster)
+		local trofeo = monster and monster:isMonster() and Monturas.JEFES_DE_MUNDO[monster:getName()]
+		if not trofeo or hechos[monster:getId()] then
+			return
+		end
+		local mid = monster:getId()
+		hechos[mid] = true
+		addEvent(function() hechos[mid] = nil end, 2000)
+		if math.random(100000) > Monturas.PROB_MUNDO * 1000 then
+			return
+		end
+		local pos, candidatos, vistos = monster:getPosition(), {}, {}
+		local party = player:getParty()
+		local lista = party and party:getMembers() or {}
+		lista[#lista + 1] = party and party:getLeader() or player
+		lista[#lista + 1] = player
+		for _, p in ipairs(lista) do
+			local g = p and p:getGuid()
+			if g and not vistos[g] and p:getPosition().z == pos.z and p:getPosition():getDistance(pos) <= 30
+				and Monturas.puedeLlevar(p, trofeo) then
+				vistos[g] = true
+				candidatos[#candidatos + 1] = p
+			end
+		end
+		local ganador = candidatos[math.random(math.max(1, #candidatos))]
+		if not ganador then
+			return
+		end
+		if not ganador:addItem(trofeo, 1, false) then
+			local buzon = ganador:getInbox()
+			if buzon then buzon:addItem(trofeo, 1, INDEX_WHEREEVER, FLAG_NOLIMIT) end
+		end
+		ganador:getPosition():sendMagicEffect(CONST_ME_FIREWORK_YELLOW)
+		aviso(ganador, ("¡Entre los restos de %s encuentras %s! Úsalo desde nivel %d para domar una montura.")
+			:format(monster:getName(), ItemType(trofeo):getName(), Monturas.NIVEL_RARA))
+	end
+	matar:register()
+end
+
 -- !montura: SOLO PRUEBAS (Prueba Uno/Dos y personajes Kit*), quitar antes de abrir como !fortaleza y !gorruk.
 --   !montura trofeo <id>   da un trofeo · !montura quitar   quita todas las monturas de OT-MMO
 do
