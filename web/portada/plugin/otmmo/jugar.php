@@ -30,4 +30,3 @@ otmmo_cabecera('Jugar', 'El juego se abre en el navegador, sin instalar nada. So
 		<li><span class="paso-num cifra">4</span><div><span class="fuerte">Busca grupo</span> para las dungeons: tanque, sanador y dos de daño. <a href="<?= oe(getLink('wiki/dungeons')) ?>">Ver las dungeons</a></div></li>
 	</ol>
 </section>
-<p class="nota">Sin pagos, sin tienda y sin ventajas de pago.</p>

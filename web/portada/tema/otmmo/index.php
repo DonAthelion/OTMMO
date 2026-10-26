@@ -215,7 +215,6 @@ $otmmoHeroe = otmmo_arte('faro-vigilia.png');
 		<div class="pie-fila">
 			<div class="pie-marca">
 				<span class="marca-nombre"><?= oe($otmmoNombre) ?></span>
-				<p class="tenue">En desarrollo. Gratis: sin pagos, sin tienda y sin ventajas de pago.</p>
 			</div>
 			<ul class="pie-enlaces">
 				<li><a href="<?= oe(getLink('jugar')) ?>">Jugar y descargas</a></li>

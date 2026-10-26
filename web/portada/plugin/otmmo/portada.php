@@ -35,7 +35,7 @@ $nHeroicas = count(array_filter($w['dungeons'], fn($d) => $d['heroica']));
 		<dl class="pilares-datos">
 			<div><dt class="cifra"><?= count($w['regiones']) ?></dt><dd>regiones del nivel 1 al 100, de los bosques de Vigilia al Umbral de Brasa</dd></div>
 			<div><dt class="cifra"><?= $nDungeons ?></dt><dd>dungeons para grupos de 4, con buscador de grupo y botín a dados<?= $nHeroicas ? '; las ' . $nHeroicas . ' tienen versión heroica' : '' ?></dd></div>
-			<div><dt class="cifra">0</dt><dd>pagos: sin tienda, sin puntos y sin ventajas de pago</dd></div>
+			<div><dt class="cifra">5</dt><dd>clases: Guardián, Druida, Hechicero, Cazador y Brujo</dd></div>
 		</dl>
 	</div>
 </section>
