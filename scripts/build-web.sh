@@ -11,7 +11,7 @@ BUILD_TYPE=${BUILD_TYPE:-Release}
 EMSDK_VERSION=6.0.11
 IMAGE=otmmo-emsdk:$EMSDK_VERSION
 
-OUT=web/dist-${BUILD_TYPE,,}
+OUT=${OUT_DIR:-web/dist-${BUILD_TYPE,,}}   # OUT_DIR=web/dist-prueba compila SIN tocar lo que sirve el sitio
 mkdir -p .cache/vcpkg-wasm .cache/vcpkg-downloads $OUT
 
 if ! docker image inspect $IMAGE >/dev/null 2>&1; then
