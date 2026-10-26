@@ -1,0 +1,138 @@
+# VALDREN — cliente de Windows (OTClient, CMake + vcpkg, x64 estático).
+#
+# Solo corre al empujar a la rama `otclient` del repo privado o a mano (workflow_dispatch). El CI de upstream
+# (ci.yml) sigue atado a `main` y a los PR, así que no gasta minutos aquí.
+#
+# Ahorro de minutos (los runners de Windows cuentan x2 en repos privados):
+#   1. El EJECUTABLE se guarda en la caché con una clave sacada del código C++ y de la config de build. Si un push
+#      solo toca Lua/OTUI/data, no se compila nada: se reutiliza el .exe y solo se reempaqueta (~2 min).
+#   2. Los paquetes de vcpkg (angle, protobuf, openssl...) se guardan con el proveedor `files` + actions/cache.
+#   3. sccache para los .obj cuando sí hay que compilar.
+#
+# Artefacto `valdren-windows`: Valdren.exe + data/ + modules/ + mods/ + init.lua y compañía. NO lleva
+# data/things/1525 (los assets propios no están en git): los añade scripts/publicar-windows.sh del repo ot-mmo.
+name: VALDREN - Windows
+
+on:
+  push:
+    branches: [otclient]
+  workflow_dispatch:
+
+concurrency:
+  group: valdren-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Cliente Windows (Release)
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 150
+    env:
+      # Subir el sufijo invalida la caché del .exe a propósito (p. ej. si cambia el empaquetado del binario).
+      EXE_CACHE_VERSION: v1
+      VCPKG_ROOT: ${{ github.workspace }}\vcpkg
+      VCPKG_BINARY_SOURCES: clear;files,${{ github.workspace }}\vcpkg-bincache,readwrite
+      SCCACHE_DIR: ${{ github.workspace }}\.sccache
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Caché del ejecutable
+        id: exe
+        uses: actions/cache/restore@v4
+        with:
+          path: exe-cache
+          key: valdren-exe-${{ env.EXE_CACHE_VERSION }}-${{ hashFiles('src/**', 'cmake/**', 'CMakeLists.txt', 'CMakePresets.json', 'vcpkg.json', 'vcpkg-configuration.json', 'overlay-ports/**') }}
+
+      - name: Quitar el MySQL preinstalado (choca con el de vcpkg)
+        if: steps.exe.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: Remove-Item -Recurse -Force C:\mysql* -ErrorAction SilentlyContinue
+
+      - name: Caché de paquetes vcpkg
+        if: steps.exe.outputs.cache-hit != 'true'
+        uses: actions/cache@v4
+        with:
+          path: vcpkg-bincache
+          key: vcpkg-bin-v1-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'overlay-ports/**', 'cmake/triplets/**') }}
+          restore-keys: |
+            vcpkg-bin-v1-
+
+      - name: vcpkg en el baseline de vcpkg.json
+        if: steps.exe.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $baseline = (Get-Content vcpkg.json -Raw | ConvertFrom-Json).'builtin-baseline'
+          New-Item -ItemType Directory -Force -Path "$env:GITHUB_WORKSPACE\vcpkg-bincache" | Out-Null
+          git clone --quiet https://github.com/microsoft/vcpkg.git "$env:VCPKG_ROOT"
+          git -C "$env:VCPKG_ROOT" checkout --quiet $baseline
+          & "$env:VCPKG_ROOT\bootstrap-vcpkg.bat" -disableMetrics
+
+      - name: sccache
+        if: steps.exe.outputs.cache-hit != 'true'
+        uses: hendrikmuhs/ccache-action@v1.2.23
+        with:
+          max-size: "1G"
+          variant: "sccache"
+          key: sccache-valdren-windows
+          restore-keys: |
+            sccache-valdren-windows
+
+      - name: Entorno de MSVC (cl.exe, ninja)
+        if: steps.exe.outputs.cache-hit != 'true'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: CMake (preset windows-release)
+        if: steps.exe.outputs.cache-hit != 'true'
+        uses: lukka/run-cmake@v10
+        with:
+          configurePreset: windows-release
+          buildPreset: windows-release
+          configurePresetAdditionalArgs: "['-DTOGGLE_BIN_FOLDER=ON', '-DOPTIONS_ENABLE_IPO=OFF', '-DOTCLIENT_BUILD_TESTS=OFF']"
+
+      - name: Guardar el ejecutable compilado
+        if: steps.exe.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path exe-cache | Out-Null
+          Get-ChildItem build/windows-release/bin -File |
+            Where-Object { $_.Extension -in '.exe', '.dll' } |
+            Copy-Item -Destination exe-cache
+          Get-ChildItem exe-cache
+
+      - name: Subir el ejecutable a la caché
+        if: steps.exe.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: exe-cache
+          key: ${{ steps.exe.outputs.cache-primary-key }}
+
+      - name: Empaquetar el cliente
+        shell: pwsh
+        run: |
+          $out = "paquete"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          Get-ChildItem exe-cache -File | Where-Object Extension -eq '.dll' | Copy-Item -Destination $out
+          Copy-Item exe-cache/otclient.exe "$out/Valdren.exe"
+          foreach ($d in 'data', 'modules', 'mods') { Copy-Item -Recurse $d "$out/$d" }
+          foreach ($f in 'init.lua', 'otclientrc.lua', 'cacert.pem', 'config.ini', 'LICENSE') { Copy-Item $f $out }
+          # Restos de desarrollo que no deben ir al jugador.
+          Get-ChildItem -Recurse -Force $out -Include '.gitignore', '*.bak*' | Remove-Item -Force
+          "commit=$env:GITHUB_SHA`nrun=$env:GITHUB_RUN_ID`nfecha=$((Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'))" |
+            Out-File -Encoding ascii "$out/VERSION.txt"
+          $mb = [math]::Round(((Get-ChildItem -Recurse $out | Measure-Object Length -Sum).Sum / 1MB), 1)
+          Write-Host "Paquete: $mb MB"
+
+      - name: Artefacto
+        uses: actions/upload-artifact@v7
+        with:
+          name: valdren-windows
+          path: paquete/
+          retention-days: 14
+          if-no-files-found: error
