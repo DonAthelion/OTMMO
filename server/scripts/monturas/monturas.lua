@@ -38,6 +38,10 @@ Monturas.RARAS = {
 	-- Mesetas del Viento Roto (25-oct): «Tempest» (51, sin premium en mounts.xml, clientid 630), el caballo de tormenta;
 	-- probado en el cliente con humanos montados (128, 130, 131, 136): se lee bien (plan B, Steelbeak 34)
 	[19369] = { id = 51, nombre = "caballo de tormenta" }, -- ojo de la tempestad (El Mariscal Lorre)
+	-- Ruinas de Ardamar (26-oct): «Emperor Deer» (74, sin premium en mounts.xml, clientid 687), el ciervo emperador del Coto
+	-- Real; probado en el cliente con humanos montados (128, 130, 131, 136; sur, este, oeste y norte): se lee bien (plan B,
+	-- Shadow Hart 72)
+	[10297] = { id = 74, nombre = "ciervo emperador" }, -- astas del ciervo emperador (El Regente de los Ecos)
 }
 
 -- Qué trofeo suelta cada jefe. Los de dungeon lo tiran dentro de su reparto de botín, una tirada personal por cada vivo
@@ -51,6 +55,7 @@ Monturas.JEFES = {
 	["Guardian de Corteza"] = 7397, -- Santuario de los Juramentos (santuario/santuario.lua)
 	["El Tasador"] = 36972, -- Archivo de los Nombres (archivo/archivo.lua)
 	["El Mariscal Lorre"] = 19369, -- Batería del Cielo (bateria/bateria.lua)
+	["El Regente de los Ecos"] = 10297, -- Palacio de las Voces (palacio/palacio.lua)
 }
 local JEFES_DE_MUNDO = { ["Garra Blanca"] = true }
 

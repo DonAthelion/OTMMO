@@ -26288,10 +26288,10 @@
 		<attribute key="primarytype" value="creature products"/>
 		<attribute key="weight" value="50"/>
 	</item>
-	<item id="10297" name="antlers" plural="antlers">
-		<attribute key="primarytype" value="creature products"/>
-		<attribute key="showCount" value="0"/>
-		<attribute key="weight" value="90"/>
+	<item id="10297" name="astas del ciervo emperador" plural="astas del ciervo emperador">
+		<attribute key="primarytype" value="taming items"/>
+		<attribute key="description" value="Las llevaba el Regente de los Ecos sobre el trono. Sirven para domar un ciervo emperador (nivel 30). Usalas."/>
+		<attribute key="weight" value="150"/>
 	</item>
 	<item id="10298" article="a" name="metal spike">
 		<attribute key="primarytype" value="creature products"/>
@@ -44292,9 +44292,10 @@ Awarded by TibiaMisterios.com.br"/>
 		<attribute key="description" value="Lo que el cobre de un pararrayos guarda de un rayo. No es moneda: se cambia en Rocavento, con Casimiro."/>
 		<attribute key="weight" value="1"/>
 	</item>
-	<item id="22723" article="a" name="platinum token" plural="platinum tokens">
+	<item id="22723" article="un" name="sello de cera" plural="sellos de cera">
 		<attribute key="primarytype" value="valuables"/>
-		<attribute key="weight" value="20"/>
+		<attribute key="description" value="Cera con la corona partida: la Voz premia al que obedece. No es moneda: se cambia en Puerta Vieja, con Fabian."/>
+		<attribute key="weight" value="1"/>
 	</item>
 	<item id="22724" article="a" name="titanium token" plural="titanium tokens">
 		<attribute key="primarytype" value="valuables"/>

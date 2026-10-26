@@ -27,7 +27,9 @@ export const BIOMAS_PALETA = ['monte', 'brezal', 'bosque', 'ribera', 'aliso', 'c
   // región 7, Bóvedas de Micelio (construir_micelio.mts): micelio blanco-violeta y ocre, setas faroles azules y ámbar
   'micelio_fondeadero', 'micelio_llanura', 'micelio_bosque', 'micelio_cantera', 'micelio_crater', 'micelio_pueblo',
   // región 8, Mesetas del Viento Roto (construir_mesetas.mts): estepa roja y ocre, hierba seca, árboles torcidos por el viento
-  'mesetas_costa', 'mesetas_llanos', 'mesetas_canon', 'mesetas_meseta', 'mesetas_bateria', 'mesetas_pueblo']
+  'mesetas_costa', 'mesetas_llanos', 'mesetas_canon', 'mesetas_meseta', 'mesetas_bateria', 'mesetas_pueblo',
+  // región 9, Ruinas de Ardamar (construir_ardamar.mts): el otoño que no termina, hierba dorada y naranja, cipreses, mármol
+  'ardamar_costa', 'ardamar_vinedos', 'ardamar_campina', 'ardamar_coto', 'ardamar_arrabales', 'ardamar_colina', 'ardamar_pueblo']
 // Las Calvas mezclan verde y gris a manchas (la ceniza «avanza»): misma prueba en suelo() y deco()
 export const calvaGris = (x: number, y: number) => fbm(x, y, 11, S + 40) > 0.56
 
@@ -98,6 +100,14 @@ export function suelo(b: string, x: number, y: number, c: Ctx): string {
     case 'mesetas_meseta': return g > 0.58 ? 'rocky red floor' : n > 0.74 ? 'dry earth' : 'grass (dried)'
     case 'mesetas_bateria': return g > 0.45 ? 'rocky red floor' : n > 0.6 ? 'rocky ground' : 'dry earth'
     case 'mesetas_pueblo': return g > 0.6 ? 'dry earth' : 'grass (dried)'
+    // Ruinas de Ardamar: sin verde de bosque, sin nieve, sin setas, sin vidrio, sin estepa roja (plano región 9 §6)
+    case 'ardamar_costa': return c.agua <= 2 ? (m > 0.5 ? 'dark sand' : 'brown sand') : g > 0.6 ? 'krailos dirt' : n > 0.66 ? 'krailos yellow' : 'grass (krailos)'
+    case 'ardamar_vinedos': return g > 0.58 ? 'krailos dirt' : n > 0.7 ? 'krailos orange' : 'grass (krailos)'
+    case 'ardamar_campina': return g > 0.6 ? 'krailos orange' : n > 0.8 ? 'krailos dirt' : 'krailos yellow'
+    case 'ardamar_coto': return g > 0.5 ? 'krailos orange' : n > 0.72 ? 'krailos yellow' : 'grass (krailos)'
+    case 'ardamar_arrabales': return g > 0.62 ? 'krailos dirt' : n > 0.7 ? 'krailos orange' : 'grass (krailos)'
+    case 'ardamar_colina': return g > 0.55 ? 'krailos orange' : n > 0.75 ? 'krailos dirt' : 'krailos yellow'
+    case 'ardamar_pueblo': return g > 0.6 ? 'krailos yellow' : 'grass (krailos)'
     case 'cienaga':   // agua oscura con islotes de barro negro (los islotes no deben unirse: lo comprueba el BFS)
       if (pozo > 0.74 && n > 0.5) return 'darkest mud'
       return g > 0.5 ? 'dirty water' : 'dark swamp'
@@ -123,6 +133,9 @@ const L = {
   setasLuz: [15127, 15128, 3908, 3909, 3910, 3911], esporas: [15705, 15706, 15707, 15708],
   // Mesetas del Viento Roto: árboles muertos y torcidos por el viento, tocones, matorral seco
   torcidos: [7969, 7970], viento: [25476, 25477, 25478, 25479, 25480], tocones: [7957, 7958, 7959, 7960, 7961, 7962, 7963], rattle: [9960, 9961],
+  // Ruinas de Ardamar: cipreses, árboles de hoja roja, hojarasca, trigo seco, cepas muertas, estatuas y columnas caídas
+  cipreses: [20101, 20102, 20116, 20117], cipresesOscuros: [19671, 19675, 19676, 19677, 19689, 19690, 19716, 19692], otono: [9995], otonoSeco: [9996],
+  rojizas: [9813, 9814], hojarasca: [11772, 11775, 11778, 11781], trigo: [3651, 3652, 3653], cepas: [3698, 958], estatuas: [2062], columnas: [28008, 28010],
 }
 // los huesos sueltos 6394-6400 y las grietas 6284/6285 son piezas de muro (validar_orientacion los toma por muros mal puestos)
 export const OBJETOS_PALETA = [...new Set(Object.values(L).flat())]
@@ -325,6 +338,40 @@ export function deco(b: string, x: number, y: number, c: Ctx, r: number, s: stri
       return t(0.02) ? el(L.matas, r) : null
     case 'mesetas_pueblo':
       return t(0.03) ? el(L.matas, r) : null
+    case 'ardamar_costa':   // arena oscura, conchas, alguna hoja que llega del interior
+      if (c.agua <= 2) return t(0.05) ? el([...L.conchas, ...L.piedras], r) : null
+      if (c.libre && t(enMancha ? 0.02 : 0.003)) return el(L.cipreses, r)
+      if (t(0.04)) return el([...L.hojarasca, ...L.matas], r)
+      return t(0.02) ? el(L.piedras, r) : null
+    case 'ardamar_vinedos':   // cepas secas en hileras (la mancha), trigo seco, algún árbol rojo
+      if (c.libre && (y % 4 === 0) && t(enMancha ? 0.45 : 0.06)) return el(L.cepas, r)
+      if (c.libre && t(0.006)) return el(L.otono, r)
+      if (t(0.06)) return el([...L.hojarasca, ...L.trigo], r)
+      return t(0.03) ? el(L.piedras, r) : null
+    case 'ardamar_campina':   // hierba dorada, cipreses en hilera, árboles rojos sueltos, estatuas caídas
+      if (c.libre && (x % 7 === 0) && t(enMancha ? 0.5 : 0.04)) return el(L.cipreses, r)
+      if (c.libre && t(enMancha ? 0.03 : 0.006)) return el(L.otono, r)
+      if (c.libre && t(0.0025)) return el([...L.estatuas, ...L.columnas], r)
+      if (c.libre && t(0.012)) return el(L.rojizas, r)
+      if (t(0.1)) return el([...L.hojarasca, ...L.trigo, ...L.matas], r)
+      return t(0.015) ? el(L.piedras, r) : null
+    case 'ardamar_coto':   // el coto de caza: cipreses oscuros y árboles rojos apretados, claros de hojarasca
+      if (c.libre && t(enMancha ? 0.36 : 0.05)) return r < 0.55 ? el(L.cipresesOscuros, r) : r < 0.85 ? el(L.otono, r) : el(L.otonoSeco, r)
+      if (c.libre && t(0.03)) return el(L.rojizas, r)
+      if (t(0.16)) return el([...L.hojarasca, ...L.matas], r)
+      return t(0.01) ? el(L.huesos, r) : null
+    case 'ardamar_arrabales':   // casas caídas: cascotes, columnas, estatuas, poco verde
+      if (c.libre && t(0.006)) return el([...L.estatuas, ...L.columnas], r)
+      if (c.libre && t(0.008)) return el(L.otonoSeco, r)
+      if (t(0.08)) return el([...L.piedras, ...L.hojarasca], r)
+      return t(0.006) ? el(L.huesos, r) : null
+    case 'ardamar_colina':   // la Ciudad Alta: hojarasca sobre la losa, cipreses de jardín, estatuas
+      if (c.libre && t(enMancha ? 0.04 : 0.006)) return el(L.cipreses, r)
+      if (c.libre && t(0.004)) return el([...L.estatuas, ...L.columnas], r)
+      if (t(0.12)) return el(L.hojarasca, r)
+      return t(0.03) ? el(L.piedras, r) : null
+    case 'ardamar_pueblo':
+      return t(0.05) ? el(L.hojarasca, r) : null
     default:   // monte
       if (c.libre && t(enMancha ? 0.22 : 0.012)) return r < 0.7 ? el(L.frondosos, r) : el(L.abetos, r)
       if (c.libre && t(enMancha || mancha > 0.48 ? 0.05 : 0.01)) return el(L.arbustos, r)

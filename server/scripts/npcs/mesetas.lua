@@ -219,15 +219,22 @@ local NPCS = {
 		nombre = "Lope", descripcion = "Lope, cartógrafo de la Última Ruta",
 		outfit = ropa(129, 0, 63, 63, 76),
 		voz = "Cada mojón, un camino. Cada camino, una carta.",
-		saludo = "Lope, de la Última Ruta, |PLAYERNAME|. Pregunta por el {faro}, el {portulano} o {Ardamar}.",
+		saludo = "Lope, de la Última Ruta, |PLAYERNAME|. Pregunta por el {faro}, el {portulano}, {Ardamar} o el {Umbral}.",
 		adios = "Apunta lo que veas. Con fecha y con rumbo.",
 		responder = function(npc, player, msg, h)
 			if msg:find("faro") or msg:find("cadencia") then
 				return decir(npc, player, h, "El Faro del Viento Roto, en el cabo del sudeste. Cinco golpes seguidos: esa era su cadencia. La placa sigue en el muñón de la torre.")
 			elseif msg:find("portulano") or msg:find("hoja") then
 				return decir(npc, player, h, "Nueve hojas, nueve faros. Esta sería la séptima. Tarka, en Candela Baja, me manda las suyas por el portal.")
-			elseif msg:find("ardamar") or msg:find("oeste") or msg:find("camino") then
+			elseif msg:find("ardamar") or msg:find("oeste") or msg:find("camino") or msg:find("derrumbe") then
+				if player:getStorageValue(Mesetas.ST_ARDAMAR) == 1 then
+					-- región 9: tras T12, los zapadores de Ferro abren el Paso del Derrumbe (npcs/ardamar.lua)
+					return decir(npc, player, h, "Los zapadores de Ferro ya han abierto el derrumbe. Sigue el Camino de Ardamar hasta las Escarpas del oeste: al otro lado está la capital. Pregunta en la puerta por la Guardia.")
+				end
 				return decir(npc, player, h, "Al oeste, el Camino de Ardamar. Lo cerró un derrumbe hace años. Ardamar era la capital, y la Corona tenía su propio faro.")
+			elseif msg:find("umbral") or msg:find("sendas") then
+				-- región 9 (S16 «El Umbral», misiones/datos_ardamar.lua): el rumbo a la región 10
+				return decir(npc, player, h, "Al este, más allá de las sendas, hay basalto y una grieta que humea. Una torre encima. Los Buscadores del Cónclave van hacia allí desde hace meses. Lo llaman el Umbral.")
 			end
 			return false
 		end,

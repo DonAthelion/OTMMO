@@ -103,6 +103,18 @@ local ZONAS = {
 	{ 1410, 275, 1595, 435, 6, 6, 2, "Meseta de la Batería", "Donde se apuntó contra la luz", 1 },
 	{ 1710, 798, 1762, 852, 7, 7, 3, "Cabo del Viento Roto", "El faro que derribaron", 1 },
 	{ 1275, 515, 1445, 650, 8, 12, 2, "Fallas del Trueno", "Niveles 72 a 78", 1 },
+	{ 1176, 556, 1212, 564, 7, 7, 3, "Paso del Derrumbe", "Al oeste, Ardamar", 1 },
+	-- Ruinas de Ardamar (construir_ardamar.mts; ardamar/plano.lua): solo se ven con el mapa publicado
+	{ 560, 260, 1179, 880, 5, 7, 1, "Ruinas de Ardamar", "Niveles 80 a 90 · la capital de la Regencia", 1 },
+	{ 786, 596, 1024, 808, 6, 7, 3, "Puerta Vieja", "Ardamar, ciudad baja · niveles 80 a 90", 1 },
+	{ 920, 797, 940, 866, 7, 7, 3, "Espigón de la Corona", "El faro donde empezó la sobrecarga", 1 },
+	{ 560, 770, 1179, 880, 7, 7, 2, "Costa de la Corona", "Ruinas de Ardamar", 1 },
+	{ 1030, 430, 1179, 790, 7, 7, 2, "Viñedos Muertos", "Ruinas de Ardamar", 1 },
+	{ 560, 560, 790, 790, 7, 7, 2, "Campiña del Ocaso", "Ruinas de Ardamar", 1 },
+	{ 560, 270, 790, 560, 7, 7, 2, "Coto Real", "Ruinas de Ardamar", 1 },
+	{ 756, 566, 1056, 800, 7, 7, 2, "Arrabales de Ardamar", "Las casas que ya no tienen tejado", 1 },
+	{ 776, 316, 1044, 590, 6, 6, 2, "Ciudad Alta", "Ardamar · el Palacio de las Voces", 1 },
+	{ 640, 620, 830, 780, 8, 12, 2, "Catacumbas de los Jurados", "Niveles 82 a 88", 1 },
 	-- Copias de mazmorra (filas de 64 casillas desde y = 4096; cada copia ocupa «cada» filas)
 	{ 4096, 4096, 6143, 4351, 0, 15, 5, "La Fortaleza de los Bandidos", "Mazmorra · de 2 a 4 aventureros", 0 },
 	{ 4096, 4352, 6143, 4607, 0, 15, 5, "El salón de Gorruk", "Mazmorra · de 2 a 4 aventureros", 0 },
@@ -115,6 +127,9 @@ local ZONAS = {
 	-- la Batería del Cielo usa las filas IMPARES 1 y 3 (columnas impares) dentro del bloque de la Fortaleza: prioridad 6
 	{ 4096, 4160, 6143, 4223, 0, 15, 6, "La Batería del Cielo", "Mazmorra · de 2 a 4 aventureros", 0 },
 	{ 4096, 4288, 6143, 4351, 0, 15, 6, "La Batería del Cielo", "Mazmorra · de 2 a 4 aventureros", 0 },
+	-- el Palacio de las Voces usa las filas IMPARES 5 y 7 (columnas impares) dentro del bloque de Gorruk: prioridad 6
+	{ 4096, 4416, 6143, 4479, 0, 15, 6, "El Palacio de las Voces", "Mazmorra · de 2 a 4 aventureros", 0 },
+	{ 4096, 4544, 6143, 4607, 0, 15, 6, "El Palacio de las Voces", "Mazmorra · de 2 a 4 aventureros", 0 },
 }
 
 local CP = { ["á"] = "\225", ["é"] = "\233", ["í"] = "\237", ["ó"] = "\243", ["ú"] = "\250", ["ñ"] = "\241",

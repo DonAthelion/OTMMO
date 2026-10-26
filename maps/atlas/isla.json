@@ -1,9 +1,9 @@
 {
  "meta": {
-  "nombre": "Atlas de Valdren (regiones 1-8)",
+  "nombre": "Atlas de Valdren (regiones 1-9)",
   "version": 3,
-  "fecha": "2026-10-25",
-  "estado": "PROPUESTA v2. Decididos por el usuario: TAM 3072; Cicatriz solo por la Costa; cordillera y Lago Gris se construyen como terreno; Tierras Grises islote por portal. 25-oct (región 6): la Isla de la Raíz Antigua va al OESTE-SUROESTE (x 100-545, y 2580-3030), solo en barco desde el muelle de Hollín Alto; la región 7 queda al este por el Muelle del Faro. 25-oct (región 8): la costa continental va al NORTE (caja x 1180-1780, y 260-840, mar hasta y 880), por el Portal 2 del malecón de Vigilia; las regiones 9 y 10, en la misma banda norte (oeste x 100-1170 y este x 1790-3000)",
+  "fecha": "2026-10-26",
+  "estado": "PROPUESTA v2. Decididos por el usuario: TAM 3072; Cicatriz solo por la Costa; cordillera y Lago Gris se construyen como terreno; Tierras Grises islote por portal. 25-oct (región 6): la Isla de la Raíz Antigua va al OESTE-SUROESTE (x 100-545, y 2580-3030), solo en barco desde el muelle de Hollín Alto; la región 7 queda al este por el Muelle del Faro. 25-oct (región 8): la costa continental va al NORTE (caja x 1180-1780, y 260-840, mar hasta y 880), por el Portal 2 del malecón de Vigilia; las regiones 9 y 10, en la misma banda norte (oeste x 100-1170 y este x 1790-3000). 26-oct (región 9): Ardamar al OESTE de las Mesetas (caja x 560-1179, y 260-840, mar hasta y 880), a pie por el Paso del Derrumbe (tras T12 de la región 8) y después en barco Salmuera ↔ Puerta Vieja; la banda este (x 1790-3000) queda entera para la región 10 (el Umbral)",
   "unidades": "tiles del juego (x este, y sur), piso 7",
   "velocidad_tiles_s": 3.3,
   "tiles_por_minuto": 198,
@@ -483,6 +483,40 @@
     }
    ],
    "nota": "primera región de la costa continental; Escarpas al norte, oeste y este (el continente sigue: regiones 9 y 10)"
+  },
+  {
+   "n": 9,
+   "nombre": "Ruinas de Ardamar",
+   "bandas": "80-90",
+   "caja": [560, 260, 1179, 840],
+   "estado": "construida 26-oct (candidato en maps/staging, sin publicar)",
+   "sub": [
+    {
+     "nombre": "Puerta Vieja (Ardamar)",
+     "caja": [790, 600, 1020, 760]
+    },
+    {
+     "nombre": "Colina de la Corona / Ciudad Alta (piso 6)",
+     "caja": [776, 316, 1044, 590]
+    },
+    {
+     "nombre": "Viñedos Muertos",
+     "caja": [1030, 430, 1179, 790]
+    },
+    {
+     "nombre": "Campiña del Ocaso",
+     "caja": [560, 560, 790, 790]
+    },
+    {
+     "nombre": "Coto Real",
+     "caja": [560, 270, 790, 560]
+    },
+    {
+     "nombre": "Espigón y Faro de la Corona",
+     "caja": [920, 797, 940, 866]
+    }
+   ],
+   "nota": "capital de la Regencia; Escarpas al norte, oeste y este (el este pega con las de las Mesetas, cruzadas por el Paso del Derrumbe); reservado para la región 10: x 1790-3000 de la banda norte"
   }
  ],
  "transitos": [
@@ -534,6 +568,20 @@
    "entre": [1, 8],
    "caja": [1564, 1432, 1564, 1432],
    "nota": "portal (Lua) del malecón de Vigilia al Patio de las Luces de Rocavento (1548,674); solo tras T12 de la región 7 (storage 47270)"
+  },
+  {
+   "id": "T7",
+   "nombre": "Paso del Derrumbe",
+   "entre": [8, 9],
+   "caja": [1140, 558, 1212, 562],
+   "nota": "garganta a pie en las Escarpas entre Rocavento y Ardamar; compuerta (Lua, actionid 45420) en x 1183: solo tras T12 de la región 8 (storage 47343)"
+  },
+  {
+   "id": "T8",
+   "nombre": "Barco Salmuera ↔ Puerta Vieja",
+   "entre": [4, 9],
+   "caja": [989, 1953, 989, 1953],
+   "nota": "Nuño (Salmuera) y Rodrigo (Puerta Vieja), 120; solo tras llegar a pie a Ardamar (storage 47350)"
   }
  ],
  "caminos": [
@@ -703,6 +751,26 @@
    "n": "Faro del Viento Roto",
    "p": [1736, 824],
    "k": "faro"
+  },
+  {
+   "n": "Ardamar (Puerta Vieja)",
+   "p": [905, 690],
+   "k": "ciudad"
+  },
+  {
+   "n": "Catacumbas de los Jurados",
+   "p": [680, 640],
+   "k": "cueva"
+  },
+  {
+   "n": "Palacio de las Voces",
+   "p": [906, 360],
+   "k": "dungeon"
+  },
+  {
+   "n": "Faro de la Corona",
+   "p": [930, 860],
+   "k": "faro"
   }
  ],
  "transporte": {
@@ -733,9 +801,8 @@
     "id": "salmuera",
     "nombre": "Muelle norte de Salmuera",
     "pos": [996, 1958],
-    "ruta": "costa occidental y continente (regiones 8-10)",
-    "fuera_mapa": [500, 1850],
-    "nota": "revisable (región 8, decisión 1): el continente está al norte; esta salida queda para un barco a la región 9 o se borra"
+    "ruta": "Nuño: a Vigilia (región 4) y a Puerta Vieja de Ardamar (región 9, tras llegar a pie)",
+    "nota": "decidido 26-oct (región 9, decisión 3): la salida «costa occidental y continente» es el barco a Ardamar, desbloqueable tras entrar a pie"
    },
    {
     "id": "hollin",
@@ -763,6 +830,13 @@
     "nombre": "Patio de las Luces (Rocavento)",
     "pos": [1548, 669],
     "ruta": "portal de vuelta al malecón de Vigilia",
+    "estado": "construido (candidato)"
+   },
+   {
+    "id": "ardamar_muelle",
+    "nombre": "Muelle de la Liga (Puerta Vieja)",
+    "pos": [852, 800],
+    "ruta": "Rodrigo: a Salmuera (tras llegar a pie)",
     "estado": "construido (candidato)"
    }
   ],

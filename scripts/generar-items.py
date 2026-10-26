@@ -86,6 +86,16 @@ PROPIOS = {
 		<attribute key="description" value="Lo que el cobre de un pararrayos guarda de un rayo. No es moneda: se cambia en Rocavento, con Casimiro."/>
 		<attribute key="weight" value="1"/>
 	</item>""",  # era «copper token»; la Chispa de las Mesetas del Viento Roto (server/scripts/mesetas/tormenta.lua)
+    10297: """<item id="10297" name="astas del ciervo emperador" plural="astas del ciervo emperador">
+		<attribute key="primarytype" value="taming items"/>
+		<attribute key="description" value="Las llevaba el Regente de los Ecos sobre el trono. Sirven para domar un ciervo emperador (nivel 30). Usalas."/>
+		<attribute key="weight" value="150"/>
+	</item>""",  # era «antlers»; trofeo del Regente de los Ecos (Palacio de las Voces) → montura 74 «Emperor Deer»
+    22723: """<item id="22723" article="un" name="sello de cera" plural="sellos de cera">
+		<attribute key="primarytype" value="valuables"/>
+		<attribute key="description" value="Cera con la corona partida: la Voz premia al que obedece. No es moneda: se cambia en Puerta Vieja, con Fabian."/>
+		<attribute key="weight" value="1"/>
+	</item>""",  # era «platinum token»; el sello de las Ruinas de Ardamar (server/scripts/ardamar/decretos.lua)
 }
 PESOS = {"5880": 50, "5901": 100, "3115": 100, "3577": 100, "5909": 50}  # mineral de hierro, madera, hueso, carne, tela
 
@@ -314,12 +324,35 @@ AJUSTES_MESETAS = {
     34152: {"nivel": 78, "nivel_magico": 9},                                                # lion wand → varita del Mariscal
 }
 AJUSTES.update(AJUSTES_MESETAS)
-MIGRACION = "mesetas-70-80"
-# semilla.lua tiene UNA sola EquipoMigracion: lleva las piezas de la Costa, la Cicatriz, la Raíz y el Micelio además de
-# las de las Mesetas, para que una base que aún no aplicó «costa-30-40», «cicatriz-40-50», «raiz-50-60» o «micelio-60-70»
-# las reciba igual (equipo.lua solo toca las filas que nadie ha editado: en una base que ya las aplicó, esas filas tienen
-# actualizado_por y no se repiten)
-MIGRACION_FILAS = {**AJUSTES_COSTA, **AJUSTES_CICATRIZ, **AJUSTES_RAIZ, **AJUSTES_MICELIO, **AJUSTES_MESETAS}
+# Ruinas de Ardamar (región 9, 80-90; vault OT-MMO/mapas/region-9/plano.md §10): misiones y Palacio de las Voces
+AJUSTES_ARDAMAR = {
+    # nivel 82 (rara: misiones de la cadena y secundarias)
+    8062: {"tipo": "tela", "nivel": 82, "mana": 470, "vida": 150},                          # robe of the underworld → túnica de la Cancillería
+    22532: {"tipo": "cuero", "nivel": 82, "vida": 340, "distancia": 8},                     # thundersoul tabard → jubón del Coto Real
+    11686: {"tipo": "placas", "nivel": 82, "vida": 380, "escudo": 6},                       # royal draken mail → cota de la Guardia de la Puerta
+    22062: {"tipo": "placas", "nivel": 82, "vida": 180},                                    # werewolf helmet → yelmo de Puerta Vieja
+    3296: {"nivel": 82, "cuerpo": 8},                                                       # warlord sword → espada del Camino Real
+    20086: {"nivel": 82, "distancia": 8},                                                   # umbral crossbow → ballesta de la Puerta
+    35521: {"nivel": 82, "nivel_magico": 8},                                                # jungle rod → vara de los Viñedos
+    35522: {"nivel": 82, "nivel_magico": 8},                                                # jungle wand → varita del Ocaso
+    # nivel 88 (épica: «El Regente de los Ecos» y el Palacio de las Voces)
+    29423: {"tipo": "tela", "nivel": 88, "mana": 520, "vida": 175},                         # dream shroud → manto del Regente
+    13994: {"tipo": "cuero", "nivel": 88, "vida": 390, "distancia": 10},                    # depth lorica → loriga de los Ecos
+    13993: {"tipo": "placas", "nivel": 88, "vida": 440, "escudo": 8},                       # ornate chestplate → coraza de la Corona
+    31577: {"tipo": "placas", "nivel": 88, "vida": 210},                                    # terra helmet → yelmo del Palacio
+    35516: {"tipo": "placas", "nivel": 88, "vida": 230, "armadura": 2},                     # exotic legs → grebas del Jurado
+    7450: {"nivel": 88, "cuerpo": 10},                                                      # hammer of prophecy → martillo de la Proclama
+    20083: {"nivel": 88, "distancia": 10},                                                  # umbral bow → arco del Heraldo
+    27458: {"nivel": 88, "nivel_magico": 10},                                               # rod of destruction → vara de la Corona
+    27457: {"nivel": 88, "nivel_magico": 10},                                               # wand of destruction → varita del Regente
+}
+AJUSTES.update(AJUSTES_ARDAMAR)
+MIGRACION = "ardamar-80-90"
+# semilla.lua tiene UNA sola EquipoMigracion: lleva las piezas de la Costa, la Cicatriz, la Raíz, el Micelio y las Mesetas
+# además de las de Ardamar, para que una base que aún no aplicó «costa-30-40», «cicatriz-40-50», «raiz-50-60»,
+# «micelio-60-70» o «mesetas-70-80» las reciba igual (equipo.lua solo toca las filas que nadie ha editado: en una base que
+# ya las aplicó, esas filas tienen actualizado_por y no se repiten)
+MIGRACION_FILAS = {**AJUSTES_COSTA, **AJUSTES_CICATRIZ, **AJUSTES_RAIZ, **AJUSTES_MICELIO, **AJUSTES_MESETAS, **AJUSTES_ARDAMAR}
 
 
 def clases_de(voc):

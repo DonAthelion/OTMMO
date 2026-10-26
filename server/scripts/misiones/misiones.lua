@@ -41,6 +41,8 @@ Misiones.TABLONES = {
 	candela = { nombre = "Atril de Candela Baja", pos = Position(2178, 1494, 7), item = 28268, aid = 46408 },
 	-- Mesetas del Viento Roto: atril de la plaza mayor de Rocavento (construir_mesetas.mts, MesetasPlano.tablon); sin el mapa publicado no se crea
 	rocavento = { nombre = "Atril de Rocavento", pos = Position(1488, 649, 7), item = 28268, aid = 46411 },
+	-- Ruinas de Ardamar: atril de la Plaza de la Fuente de Puerta Vieja (construir_ardamar.mts, ArdamarPlano.tablon); sin el mapa publicado no se crea
+	ardamar = { nombre = "Atril de Ardamar", pos = Position(902, 687, 7), item = 28268, aid = 46412 },
 }
 
 local estado = {} -- [guid] = { [id] = { estado, prog = { [i] = n }, fecha } }

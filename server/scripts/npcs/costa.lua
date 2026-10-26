@@ -166,10 +166,17 @@ local NPCS = {
 		nombre = "Nuno", descripcion = "Nuño, barquero de la Liga del Puerto",
 		outfit = { lookType = 128, lookHead = 0, lookBody = 86, lookLegs = 87, lookFeet = 115, lookAddons = 0 },
 		voz = "Vigilia por mar. La Liga paga el remo.",
-		saludo = "¿Barco, |PLAYERNAME|? Te llevo a {vigilia} por " .. PRECIO_BARCO .. " monedas, si la Liga te conoce. Pregunta por la {liga} si quieres.",
+		saludo = "¿Barco, |PLAYERNAME|? Te llevo a {vigilia} por " .. PRECIO_BARCO .. " monedas, si la Liga te conoce. Y a {Ardamar}, al norte, si ya has estado allí a pie. Pregunta por la {liga} si quieres.",
 		adios = "Mira la luz al volver. La de verdad.",
 		responder = function(npc, player, msg, h)
-			if msg:find("vigilia") or msg:find("barco") or msg:find("viaje") then
+			if msg:find("ardamar") or msg:find("continente") or msg:find("norte") then
+				-- región 9 (decisión 3 del plano): la salida «costa occidental y continente» es esta ruta, solo tras llegar a pie
+				local d = Ardamar and Ardamar.punto and Ardamar.punto("llegada_puerto")
+				local error = d and Ardamar.viajar(player, d) or (not d and "Al norte no sale ningún barco todavía.") or nil
+				if error then return decir(npc, player, h, error) end
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, Cine.limpio("La barca de la Liga cruza el estrecho hacia el norte. Hojas rojas en el agua y una ciudad de mármol: el muelle de Puerta Vieja."))
+				return true
+			elseif msg:find("vigilia") or msg:find("barco") or msg:find("viaje") then
 				local v = CostaPlano and CostaPlano.llegada_vigilia
 				local error = v and viajar(player, Position(v[1], v[2], v[3])) or (not v and "El barco no sale hoy.") or nil
 				if error then return decir(npc, player, h, error) end

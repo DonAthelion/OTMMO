@@ -81,4 +81,14 @@
 	<zone name="Fallas del Trueno" zoneid="117" />
 	<zone name="Cabo del Viento Roto" zoneid="118" />
 	<zone name="Canon del Viento" zoneid="119" />
+	<zone name="Ruinas de Ardamar" zoneid="120" />
+	<zone name="Puerta Vieja" zoneid="121" />
+	<zone name="Costa de la Corona" zoneid="122" />
+	<zone name="Campina del Ocaso" zoneid="123" />
+	<zone name="Vinedos Muertos" zoneid="124" />
+	<zone name="Coto Real" zoneid="125" />
+	<zone name="Arrabales de Ardamar" zoneid="126" />
+	<zone name="Ciudad Alta" zoneid="127" />
+	<zone name="Catacumbas de los Jurados" zoneid="128" />
+	<zone name="Espigon de la Corona" zoneid="129" />
 </zones>

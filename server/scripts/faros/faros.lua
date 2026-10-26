@@ -1,10 +1,11 @@
--- Faros apagados (vault OT-MMO/lore/red-de-faros.md §3, aprobado el 25-oct): en cada región 3-8 un decorado pequeño del
+-- Faros apagados (vault OT-MMO/lore/red-de-faros.md §3, aprobado el 25-oct): en cada región 3-9 un decorado pequeño del
 -- faro y una PLACA DE CADENCIA. «Apuntar la cadencia» = usar la placa (barra de 2 s), una vez por personaje (storage): da
 -- la hoja del Portulano de ese faro (objeto de lectura), unos 2 000 de experiencia (para no tocar el reparto 65/20/15) y el
 -- aviso de que el faro queda anotado como «Faro apagado» (mapa.lua lo lista en LUGARES). Sin combate ni puerta de nivel.
 -- Placas: faros/plano.lua (FarosPlano, construir_faros_apagados.mts) para las regiones 3-6 y MicelioPlano.faro_placa
 -- (construir_micelio.mts) para el Faro de Levante y MesetasPlano.faro_placa (construir_mesetas.mts) para el del Viento
--- Roto (región 8, storage 47285). Inerte hasta que la casilla exista (mapa publicado).
+-- Roto (región 8, storage 47285) y ArdamarPlano.faro_placa (construir_ardamar.mts) para el de la Corona (región 9, storage
+-- 47286). Inerte hasta que la casilla exista (mapa publicado).
 -- Misiones: Misiones.recogerExterno(player, "cadencia_<clave>") (la S9 de la región 7 pide «cadencia_levante»).
 -- Sin nombrar el Pozo ni el Cónclave: los faros 2-5 son «luces que se apagaron».
 
@@ -25,6 +26,8 @@ Faros.LISTA = {
 		hoja = "Una hoja del portulano con un sello de balanza dentro de una lámpara apagada. «Faro de Levante. Dos, uno y uno. Su farero llevaba la cuenta del combustible.»" },
 	viento_roto = { storage = 47285, nombre = "Faro del Viento Roto", region = "Mesetas del Viento Roto", cadencia = "cinco",
 		hoja = "Una hoja del portulano chamuscada por un lado. «Faro del Viento Roto. Cinco golpes seguidos. No se apagó: lo derribaron desde las mesetas.»" },
+	corona = { storage = 47286, nombre = "Faro de la Corona", region = "Ruinas de Ardamar", cadencia = "uno y cuatro",
+		hoja = "Una hoja del portulano con el sello de una corona partida. «Faro de la Corona. Uno y cuatro. La lente reventó por dentro: desde aquí la corte tiraba de los nueve.»" },
 }
 
 local function aviso(p, t)
@@ -38,6 +41,10 @@ local function placaPos(clave)
 	end
 	if clave == "viento_roto" then
 		local p = MesetasPlano and MesetasPlano.faro_placa
+		return p and Position(p[1], p[2], p[3])
+	end
+	if clave == "corona" then
+		local p = ArdamarPlano and ArdamarPlano.faro_placa
 		return p and Position(p[1], p[2], p[3])
 	end
 	local f = FarosPlano and FarosPlano[clave]

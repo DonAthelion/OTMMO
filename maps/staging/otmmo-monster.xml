@@ -9032,4 +9032,2443 @@
 		<monster name="Behemot del Trueno" x="-3" y="0" z="12" spawntime="90" />
 		<monster name="Behemot del Trueno" x="0" y="0" z="12" spawntime="90" />
 	</monster>
+	<monster centerx="1065" centery="287" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1093" centery="285" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1110" centery="285" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1134" centery="286" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="1" y="1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1154" centery="282" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="0" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1049" centery="307" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="-3" y="2" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1071" centery="308" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="0" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1090" centery="307" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="-2" y="2" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1110" centery="306" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="0" y="1" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1134" centery="309" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="1" y="-3" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1153" centery="308" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1027" centery="328" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1044" centery="325" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1068" centery="331" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="2" y="-2" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1088" centery="330" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="-1" y="1" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1109" centery="329" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-3" y="0" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1131" centery="328" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="1" y="3" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1156" centery="330" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1046" centery="349" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1065" centery="348" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="0" y="3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1092" centery="352" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="2" y="0" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1113" centery="351" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="0" y="3" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1132" centery="347" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="1" y="3" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="0" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1156" centery="347" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="-3" y="1" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1065" centery="373" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="-3" y="2" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1090" centery="375" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1109" centery="372" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1137" centery="371" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1048" centery="391" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-1" y="-2" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1067" centery="395" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="-2" y="-2" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1093" centery="397" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="-2" y="1" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1111" centery="395" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="2" y="-3" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1133" centery="397" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-2" y="0" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1154" centery="397" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="3" y="-2" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1047" centery="416" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1067" centery="419" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-3" y="1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1091" centery="413" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1114" centery="418" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="-1" y="0" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1135" centery="416" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="-3" y="2" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1157" centery="415" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="-1" y="3" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1046" centery="441" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="-3" y="-1" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1070" centery="437" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="-1" y="3" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1090" centery="436" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="-3" y="-2" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1113" centery="438" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="-2" y="-3" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1136" centery="436" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="2" y="0" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1158" centery="435" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1049" centery="457" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1068" centery="459" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1093" centery="461" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="3" y="-3" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1109" centery="462" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-3" y="-1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1136" centery="460" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1154" centery="461" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1049" centery="482" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="0" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1068" centery="484" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1090" centery="482" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1109" centery="485" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="3" y="-1" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1135" centery="482" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1159" centery="480" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1045" centery="506" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="2" y="-2" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1066" centery="504" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1093" centery="503" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="-3" y="1" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1112" centery="504" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1133" centery="501" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-3" y="-3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1159" centery="505" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="0" y="-3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1048" centery="529" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="2" y="0" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1065" centery="523" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1089" centery="527" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-3" y="2" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1115" centery="525" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1132" centery="528" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="-3" y="-1" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1157" centery="527" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1049" centery="550" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="2" y="-2" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1070" centery="550" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="-2" y="1" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1093" centery="550" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="3" y="-3" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1137" centery="550" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="-3" y="-2" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1158" centery="549" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="0" y="2" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1021" centery="569" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1046" centery="569" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1067" centery="569" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="-2" y="2" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1089" centery="570" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1112" centery="570" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="3" y="2" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1153" centery="573" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1067" centery="593" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="1" y="3" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1093" centery="593" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="1" y="2" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="0" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1114" centery="592" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="3" y="-3" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1155" centery="592" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1071" centery="615" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="3" y="-1" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1089" centery="615" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1109" centery="612" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="0" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1131" centery="611" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="1" y="2" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="0" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1157" centery="611" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="0" y="-3" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1066" centery="638" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="0" y="-3" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1090" centery="637" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="3" y="-1" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1111" centery="636" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="1" y="-3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1131" centery="636" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1155" centery="633" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1068" centery="656" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1090" centery="655" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1109" centery="658" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="-2" y="3" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1131" centery="656" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="-1" y="0" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1154" centery="656" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="0" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1091" centery="681" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="0" y="-3" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1110" centery="678" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1132" centery="682" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="-1" y="2" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1156" centery="677" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="3" y="2" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1067" centery="703" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="0" y="2" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1091" centery="703" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="2" y="0" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1109" centery="703" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="3" y="-3" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1137" centery="703" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="-2" y="0" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1158" centery="704" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1067" centery="725" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="-2" y="-3" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1091" centery="724" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-2" y="3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1111" centery="723" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1135" centery="724" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1155" centery="723" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-2" y="1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="0" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1067" centery="747" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1092" centery="746" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="3" y="-1" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1109" centery="748" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="0" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1135" centery="743" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="3" y="2" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1155" centery="744" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="0" y="2" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1111" centery="767" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="-1" y="-3" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="0" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1131" centery="769" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="-1" y="-3" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="0" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1154" centery="766" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="-1" y="-2" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="650" centery="769" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="1" y="3" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="0" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="670" centery="769" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="-2" y="0" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="695" centery="770" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="1" y="2" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="0" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1090" centery="768" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="-3" y="-2" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="582" centery="793" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="1" y="1" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="-3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="604" centery="788" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="-2" y="-3" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="629" centery="787" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="3" y="1" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="652" centery="789" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="2" y="-2" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="671" centery="789" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="1" y="3" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="-3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="691" centery="792" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="3" y="-3" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="716" centery="789" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="-3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="740" centery="791" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="761" centery="789" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="-3" y="-3" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1049" centery="789" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="0" y="2" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1066" centery="793" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="2" y="-2" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="0" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1091" centery="792" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="2" y="2" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="0" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1114" centery="788" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="0" y="1" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1133" centery="790" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="3" y="-3" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="-3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1157" centery="793" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="583" centery="814" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="626" centery="812" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="0" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="652" centery="812" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="0" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="697" centery="811" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1066" centery="815" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="-2" y="-3" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1155" centery="810" centerz="7" radius="3">
+		<monster name="Jabali de los Vinedos" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Jabali de los Vinedos" x="-1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="800" centery="287" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-2" y="0" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="829" centery="284" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="3" y="-2" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="851" centery="285" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-2" y="1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="871" centery="288" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="1" y="3" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="900" centery="288" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-3" y="-3" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="920" centery="288" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="3" y="2" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="945" centery="285" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="971" centery="283" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="994" centery="287" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1018" centery="287" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-1" y="2" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="0" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1045" centery="289" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="800" centery="311" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-1" y="0" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="0" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="827" centery="313" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-1" y="1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="849" centery="310" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="0" y="3" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="876" centery="309" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-3" y="-3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="897" centery="311" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="1" y="1" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="925" centery="307" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="3" y="2" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="944" centery="313" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="0" y="-3" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="972" centery="313" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="0" y="3" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="0" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="991" centery="308" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1016" centery="308" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="994" centery="333" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1015" centery="335" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1040" centery="381" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="779" centery="476" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="800" centery="571" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="0" y="2" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="827" centery="573" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-2" y="2" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="995" centery="577" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-2" y="-2" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="583" centery="600" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-1" y="-3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="613" centery="595" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="1" y="1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="632" centery="600" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="3" y="1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="0" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="655" centery="596" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="683" centery="600" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-2" y="-3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="733" centery="597" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="-3" y="2" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="589" centery="620" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="609" centery="620" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-1" y="-3" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="636" centery="620" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-3" y="-2" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="0" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="657" centery="619" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="706" centery="622" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="0" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="728" centery="624" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="755" centery="625" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="-2" y="-2" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="584" centery="647" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="0" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="612" centery="645" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-3" y="0" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="633" centery="649" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-2" y="2" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="657" centery="647" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="705" centery="647" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="1" y="1" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="727" centery="648" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="2" y="-3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="753" centery="643" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-2" y="-2" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="588" centery="669" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-1" y="1" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="609" centery="668" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="637" centery="667" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="1" y="-3" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="-1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="656" centery="667" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="0" y="3" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="681" centery="669" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-2" y="-3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="730" centery="673" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="754" centery="671" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-3" y="-1" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="584" centery="691" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-3" y="2" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="610" centery="694" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="-3" y="-3" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="636" centery="697" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="2" y="0" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="657" centery="696" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-2" y="-3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="681" centery="692" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-1" y="-3" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="728" centery="697" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-3" y="-2" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="583" centery="718" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-3" y="2" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="0" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="608" centery="716" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="2" y="-3" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="0" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="633" centery="718" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="657" centery="721" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-1" y="-2" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="682" centery="720" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="731" centery="718" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="2" y="-1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="752" centery="717" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="-1" y="2" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="587" centery="741" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-3" y="1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="607" centery="740" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="2" y="-3" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="636" centery="741" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="3" y="-3" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="661" centery="741" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="-1" y="2" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="680" centery="741" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-2" y="3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="705" centery="741" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-3" y="-3" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="755" centery="745" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="585" centery="764" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="-3" y="0" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="613" centery="766" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-2" y="-2" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="634" centery="768" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="730" centery="764" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-3" y="-3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="765" centery="599" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1045" centery="602" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1043" centery="625" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="0" y="2" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="779" centery="645" centerz="7" radius="3">
+		<monster name="Salteador del Camino Real" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Salteador del Camino Real" x="-3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1040" centery="639" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="-3" y="0" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="-1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="760" centery="661" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="-3" y="0" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="-3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="779" centery="660" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="-1" y="3" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1044" centery="682" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="-3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="764" centery="704" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="-1" y="2" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1039" centery="704" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="761" centery="764" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="1" y="3" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="-3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="779" centery="761" centerz="7" radius="3">
+		<monster name="Penitente del Conclave" x="0" y="2" z="7" spawntime="75" />
+		<monster name="Penitente del Conclave" x="-1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="1043" centery="761" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="-2" y="2" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="629" centery="283" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-1" y="-2" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="649" centery="282" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="672" centery="286" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="693" centery="287" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="0" y="3" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="717" centery="284" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="0" y="2" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="735" centery="287" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-1" y="0" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="0" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="759" centery="285" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="783" centery="287" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="0" y="-2" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="0" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="648" centery="309" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="671" centery="309" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="694" centery="305" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="2" y="-3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="717" centery="303" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="1" y="-2" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="737" centery="308" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="2" y="-1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="757" centery="307" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="587" centery="328" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-1" y="3" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="603" centery="327" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="-3" y="-3" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="630" centery="330" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="-1" y="1" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="653" centery="327" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="0" y="3" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="669" centery="331" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-3" y="2" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="714" centery="326" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="735" centery="327" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-3" y="2" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="785" centery="331" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-2" y="-2" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="584" centery="348" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-1" y="0" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="606" centery="350" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-3" y="1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="629" centery="353" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="0" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="653" centery="348" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="2" y="0" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="671" centery="347" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-2" y="-3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="0" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="695" centery="349" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-3" y="2" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="717" centery="347" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="3" y="-2" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="736" centery="351" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="1" y="3" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="763" centery="347" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-1" y="-3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="0" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="779" centery="353" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="3" y="3" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="581" centery="375" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-2" y="2" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="604" centery="372" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="-3" y="-2" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="626" centery="369" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="0" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="651" centery="374" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-2" y="1" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="697" centery="373" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="-3" y="-1" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="713" centery="372" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-3" y="-1" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="738" centery="373" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-1" y="3" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="2" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="760" centery="375" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-2" y="0" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="609" centery="395" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-2" y="2" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="626" centery="392" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-3" y="1" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="653" centery="394" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="2" y="-1" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="674" centery="397" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-3" y="-2" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="695" centery="395" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="714" centery="395" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="735" centery="392" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-2" y="-3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="763" centery="395" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-2" y="-3" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="582" centery="418" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-1" y="-3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="609" centery="416" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-3" y="-1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="0" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="631" centery="414" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="3" y="-3" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="651" centery="417" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-1" y="1" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="697" centery="414" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-3" y="0" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="0" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="717" centery="414" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="0" y="-1" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="738" centery="419" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="-2" y="-3" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="758" centery="415" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="3" y="-2" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="603" centery="438" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="2" y="0" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="630" centery="438" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="652" centery="438" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="3" y="-2" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="673" centery="438" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-1" y="3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-1" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="692" centery="441" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="3" y="1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="3" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="736" centery="441" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="2" y="0" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="763" centery="435" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="2" y="-2" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="582" centery="460" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="0" y="2" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="607" centery="458" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="-3" y="3" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="630" centery="462" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-2" y="2" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="653" centery="461" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="1" y="-3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-1" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="692" centery="461" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="0" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="717" centery="461" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-2" y="3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-1" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="735" centery="459" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="-1" y="-2" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="760" centery="459" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="0" y="2" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="780" centery="460" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="0" y="3" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-3" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="608" centery="480" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="2" y="-1" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="0" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="647" centery="481" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="-2" y="-3" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="673" centery="484" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="0" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="694" centery="481" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="715" centery="485" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="3" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="738" centery="482" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="0" y="3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="759" centery="484" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-2" y="2" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="583" centery="505" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="0" y="3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="603" centery="507" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-2" y="-3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="626" centery="502" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="0" y="2" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="2" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="651" centery="505" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="674" centery="506" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="1" y="0" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="695" centery="506" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="719" centery="503" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="735" centery="502" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="0" y="3" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="784" centery="501" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="-2" y="-2" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="0" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="587" centery="525" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="3" y="0" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="0" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="608" centery="524" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="0" y="3" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="630" centery="525" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="0" y="0" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="650" centery="524" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="0" y="3" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="673" centery="526" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="-2" y="0" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="695" centery="526" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="-2" y="1" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="717" centery="523" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="0" y="2" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="741" centery="524" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="-1" y="-2" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-1" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="762" centery="528" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-3" y="-2" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="0" y="-1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="781" centery="524" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-3" y="3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="0" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="605" centery="550" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-1" y="1" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-3" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="631" centery="547" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="2" y="1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="652" centery="549" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="692" centery="547" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="2" y="-2" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="3" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="717" centery="551" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-2" y="0" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-1" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="735" centery="546" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="1" y="1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="2" y="-2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="779" centery="548" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-1" y="2" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="583" centery="569" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="-2" y="0" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="605" centery="570" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="0" y="1" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-1" y="-3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="630" centery="567" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="3" y="-3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="-1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="650" centery="571" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="-1" y="-1" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="3" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="692" centery="571" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="2" y="2" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-1" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="713" centery="569" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-3" y="1" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-2" y="3" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="735" centery="572" centerz="7" radius="3">
+		<monster name="Lobo del Coto" x="2" y="3" z="7" spawntime="75" />
+		<monster name="Lobo del Coto" x="2" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="762" centery="567" centerz="7" radius="3">
+		<monster name="Eco de Cortesano" x="1" y="-1" z="7" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-2" y="0" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="784" centery="573" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="-2" y="-1" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-3" y="1" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="714" centery="594" centerz="7" radius="3">
+		<monster name="Astado del Ocaso" x="1" y="1" z="7" spawntime="75" />
+		<monster name="Astado del Ocaso" x="-2" y="2" z="7" spawntime="75" />
+	</monster>
+	<monster centerx="795" centery="337" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-1" y="-3" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-2" y="-3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="848" centery="333" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="0" y="-3" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="2" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="871" centery="331" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-3" y="-3" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="0" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="884" centery="337" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="0" y="2" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="0" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="901" centery="333" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-1" y="0" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="1" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="919" centery="336" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="1" y="3" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="3" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="943" centery="331" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="-3" y="0" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="0" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="959" centery="332" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="0" y="3" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="1" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1009" centery="337" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="-1" y="-1" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-2" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="797" centery="355" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-2" y="0" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-2" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="811" centery="355" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="3" y="-2" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="0" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="833" centery="350" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="-1" y="2" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-2" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="852" centery="349" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="3" y="-3" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-2" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="869" centery="354" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="1" y="2" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-2" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="938" centery="355" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="3" y="-3" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="0" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="958" centery="353" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="1" y="0" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="2" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="977" centery="354" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-3" y="-2" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="1" y="0" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="995" centery="352" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="0" y="-1" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="3" y="-3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1011" centery="354" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-2" y="0" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="1" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="798" centery="370" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="2" y="0" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="3" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="813" centery="371" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-2" y="-1" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="3" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="832" centery="369" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-2" y="0" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-1" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="853" centery="368" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="0" y="3" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="1" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="869" centery="373" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="-2" y="0" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-1" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="939" centery="372" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="2" y="3" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="0" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="960" centery="369" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="1" y="0" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="1" y="-3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="977" centery="372" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-2" y="0" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="1" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="992" centery="373" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="-3" y="-1" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-3" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1013" centery="371" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="2" y="2" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-1" y="0" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="799" centery="389" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="1" y="0" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-2" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="813" centery="387" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="3" y="3" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-3" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="832" centery="390" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="3" y="-1" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="0" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="848" centery="391" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-2" y="-3" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="3" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="868" centery="391" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="1" y="2" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="1" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="883" centery="391" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="2" y="-1" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="2" y="-3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="904" centery="386" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-3" y="-2" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-2" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="920" centery="386" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="3" y="3" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-1" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="937" centery="387" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="1" y="2" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="2" y="-3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="961" centery="387" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-3" y="2" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="3" y="0" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="991" centery="389" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="-1" y="2" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="3" y="-3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1031" centery="390" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-2" y="2" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-1" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="796" centery="406" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-3" y="2" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-1" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="815" centery="408" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-2" y="-1" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-3" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="833" centery="404" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-3" y="2" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-2" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="851" centery="407" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="0" y="-1" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="1" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="868" centery="409" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-1" y="-2" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-1" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="883" centery="407" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="3" y="3" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-2" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="921" centery="408" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="2" y="0" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="2" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="943" centery="403" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="0" y="-3" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-3" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="961" centery="408" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="-2" y="0" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-1" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="974" centery="409" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="-3" y="2" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="0" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="991" centery="406" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="1" y="-1" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="3" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1015" centery="404" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-1" y="3" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="3" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1031" centery="405" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-2" y="0" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="2" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="798" centery="427" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="1" y="-2" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="1" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="812" centery="424" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-2" y="-1" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="1" y="-3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="833" centery="422" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-3" y="3" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="2" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="849" centery="425" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="-2" y="1" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-1" y="0" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="871" centery="422" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-1" y="-3" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="2" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="883" centery="424" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="2" y="3" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="1" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="923" centery="425" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="3" y="0" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="0" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="940" centery="423" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="2" y="1" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-2" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="957" centery="426" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="3" y="-2" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-2" y="0" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="976" centery="425" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-1" y="3" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="3" y="0" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="996" centery="427" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="1" y="-3" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="0" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1009" centery="421" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="1" y="-3" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-3" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1032" centery="425" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="-2" y="-2" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-2" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="793" centery="443" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="1" y="3" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-3" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="815" centery="441" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="-3" y="-2" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="0" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="833" centery="441" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="-3" y="-3" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-2" y="0" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="849" centery="441" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="0" y="0" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="0" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="867" centery="440" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-2" y="3" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="1" y="0" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="886" centery="443" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="2" y="-2" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="0" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="904" centery="441" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="-1" y="-1" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-2" y="-3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="923" centery="444" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-3" y="-1" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-2" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="938" centery="442" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="3" y="-3" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-1" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="959" centery="443" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="3" y="1" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="3" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="975" centery="440" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="2" y="0" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="0" y="0" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="996" centery="443" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-1" y="-3" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="3" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1010" centery="439" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="1" y="-2" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="3" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1032" centery="440" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="0" y="0" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="1" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="799" centery="459" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="0" y="1" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="0" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="813" centery="461" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-2" y="-2" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-3" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="834" centery="462" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-1" y="0" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-3" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="852" centery="461" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-2" y="1" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="1" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="871" centery="457" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="0" y="-1" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-1" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="884" centery="460" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="1" y="-3" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="3" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="924" centery="457" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="2" y="3" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-1" y="0" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="941" centery="463" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-2" y="3" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-2" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="961" centery="457" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-1" y="3" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-2" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="977" centery="461" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="3" y="-1" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="2" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="997" centery="458" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-2" y="3" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="0" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1027" centery="458" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-1" y="-1" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-1" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="795" centery="480" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-1" y="3" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="0" y="-3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="812" centery="481" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="3" y="1" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-3" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="834" centery="475" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="-3" y="2" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-1" y="-3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="850" centery="475" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="2" y="0" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-2" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="871" centery="480" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="2" y="1" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="0" y="0" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="883" centery="478" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="3" y="1" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-1" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="919" centery="475" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="2" y="-2" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-1" y="0" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="939" centery="475" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="0" y="0" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-1" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="961" centery="476" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-2" y="1" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="1" y="-3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="975" centery="480" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-3" y="2" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="1" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="995" centery="479" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="3" y="2" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-2" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1013" centery="481" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-1" y="-3" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="1" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1029" centery="475" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="1" y="0" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-3" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="799" centery="495" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="2" y="-2" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-1" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="832" centery="495" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="3" y="2" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-2" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="851" centery="493" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="0" y="1" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-2" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="869" centery="495" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-2" y="-2" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="2" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="883" centery="498" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="2" y="-3" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-2" y="-3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="904" centery="495" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-2" y="3" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-1" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="920" centery="496" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="3" y="2" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-3" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="940" centery="493" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="1" y="3" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="3" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="961" centery="495" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-3" y="0" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-1" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="979" centery="498" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-3" y="-1" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="0" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="995" centery="498" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-1" y="-2" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="2" y="-3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1015" centery="497" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="3" y="0" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-3" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="793" centery="514" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="3" y="0" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="3" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="817" centery="514" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-1" y="-2" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="0" y="-3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="833" centery="511" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-2" y="-1" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-1" y="-3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="849" centery="515" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="-1" y="-3" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="1" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="870" centery="516" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-2" y="-2" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="2" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="889" centery="511" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="-1" y="1" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="2" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="901" centery="514" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="0" y="0" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="2" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="921" centery="512" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="3" y="0" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-3" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="938" centery="513" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="3" y="-1" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-1" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="978" centery="516" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="2" y="0" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-2" y="0" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="993" centery="513" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="1" y="0" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="0" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1010" centery="513" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="1" y="-3" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-2" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="815" centery="529" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-2" y="-3" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-3" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="832" centery="535" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="1" y="2" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-3" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="849" centery="533" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="3" y="0" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="3" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="870" centery="532" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-3" y="0" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="1" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="888" centery="531" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="-1" y="2" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-3" y="0" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="901" centery="535" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-3" y="-1" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="1" y="-3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="923" centery="533" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="1" y="3" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="3" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="942" centery="529" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-1" y="2" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-2" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="961" centery="531" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-1" y="2" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="2" y="0" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="975" centery="535" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-2" y="3" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="1" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="996" centery="530" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-3" y="0" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="2" y="0" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1015" centery="533" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-1" y="1" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-3" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="811" centery="553" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="3" y="3" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="1" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="833" centery="551" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="2" y="-1" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="0" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="852" centery="548" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="-3" y="1" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="1" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="865" centery="551" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-3" y="3" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="1" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="884" centery="549" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-3" y="-2" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-2" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="922" centery="547" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="3" y="2" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-1" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="941" centery="550" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="0" y="3" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="1" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="956" centery="548" centerz="6" radius="3">
+		<monster name="Estatua de la Avenida" x="-2" y="-2" z="6" spawntime="75" />
+		<monster name="Estatua de la Avenida" x="-3" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="976" centery="552" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-1" y="3" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="0" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="992" centery="547" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="-2" y="3" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="0" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1012" centery="552" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="-2" y="1" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="1" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="831" centery="565" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="-1" y="-3" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="-3" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="851" centery="571" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="-3" y="-2" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="1" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="869" centery="565" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="2" y="-1" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-2" y="-1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="886" centery="569" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="2" y="0" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-3" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="924" centery="567" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="1" y="2" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="-3" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="943" centery="568" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="3" y="0" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="0" y="3" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="957" centery="567" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="3" y="1" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="1" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="979" centery="567" centerz="6" radius="3">
+		<monster name="Eco de Cortesano" x="-2" y="0" z="6" spawntime="75" />
+		<monster name="Eco de Cortesano" x="1" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="997" centery="567" centerz="6" radius="3">
+		<monster name="Caballero de la Regencia" x="3" y="0" z="6" spawntime="75" />
+		<monster name="Caballero de la Regencia" x="2" y="-2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="708" centery="662" centerz="8" radius="4">
+		<monster name="Anima de Jurado" x="0" y="-3" z="8" spawntime="90" />
+		<monster name="Anima de Jurado" x="4" y="0" z="8" spawntime="90" />
+		<monster name="Anima de Jurado" x="-4" y="-1" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="703" centery="665" centerz="8" radius="4">
+		<monster name="Anima de Jurado" x="3" y="-4" z="8" spawntime="90" />
+		<monster name="Anima de Jurado" x="-3" y="2" z="8" spawntime="90" />
+		<monster name="Anima de Jurado" x="1" y="-1" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="703" centery="659" centerz="8" radius="4">
+		<monster name="Anima de Jurado" x="-3" y="4" z="8" spawntime="90" />
+		<monster name="Anima de Jurado" x="3" y="2" z="8" spawntime="90" />
+		<monster name="Anima de Jurado" x="1" y="2" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="671" centery="679" centerz="8" radius="4">
+		<monster name="Eco de Cortesano" x="-2" y="2" z="8" spawntime="90" />
+		<monster name="Eco de Cortesano" x="1" y="1" z="8" spawntime="90" />
+		<monster name="Eco de Cortesano" x="1" y="-2" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="665" centery="682" centerz="8" radius="4">
+		<monster name="Eco de Cortesano" x="-1" y="0" z="8" spawntime="90" />
+		<monster name="Eco de Cortesano" x="-1" y="1" z="8" spawntime="90" />
+		<monster name="Eco de Cortesano" x="3" y="-1" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="666" centery="677" centerz="8" radius="4">
+		<monster name="Eco de Cortesano" x="3" y="3" z="8" spawntime="90" />
+		<monster name="Eco de Cortesano" x="2" y="1" z="8" spawntime="90" />
+		<monster name="Eco de Cortesano" x="-4" y="-1" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="735" centery="690" centerz="8" radius="4">
+		<monster name="Eco de Cortesano" x="0" y="2" z="8" spawntime="90" />
+		<monster name="Eco de Cortesano" x="2" y="3" z="8" spawntime="90" />
+		<monster name="Eco de Cortesano" x="1" y="-2" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="730" centery="693" centerz="8" radius="4">
+		<monster name="Eco de Cortesano" x="2" y="0" z="8" spawntime="90" />
+		<monster name="Eco de Cortesano" x="-2" y="2" z="8" spawntime="90" />
+		<monster name="Eco de Cortesano" x="1" y="-1" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="730" centery="687" centerz="8" radius="4">
+		<monster name="Eco de Cortesano" x="-1" y="2" z="8" spawntime="90" />
+		<monster name="Eco de Cortesano" x="3" y="3" z="8" spawntime="90" />
+		<monster name="Eco de Cortesano" x="-4" y="1" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="693" centery="706" centerz="8" radius="4">
+		<monster name="Anima de Jurado" x="-2" y="0" z="8" spawntime="90" />
+		<monster name="Anima de Jurado" x="0" y="-3" z="8" spawntime="90" />
+		<monster name="Anima de Jurado" x="-3" y="-4" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="688" centery="708" centerz="8" radius="4">
+		<monster name="Anima de Jurado" x="-2" y="2" z="8" spawntime="90" />
+		<monster name="Anima de Jurado" x="3" y="-3" z="8" spawntime="90" />
+		<monster name="Anima de Jurado" x="3" y="-1" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="690" centery="703" centerz="8" radius="4">
+		<monster name="Anima de Jurado" x="-4" y="-1" z="8" spawntime="90" />
+		<monster name="Anima de Jurado" x="1" y="4" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="759" centery="670" centerz="8" radius="3">
+		<monster name="Eco de Cortesano" x="-2" y="2" z="8" spawntime="90" />
+		<monster name="Eco de Cortesano" x="-1" y="1" z="8" spawntime="90" />
+		<monster name="Eco de Cortesano" x="0" y="1" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="754" centery="669" centerz="8" radius="3">
+		<monster name="Eco de Cortesano" x="-2" y="2" z="8" spawntime="90" />
+		<monster name="Eco de Cortesano" x="-2" y="0" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="717" centery="726" centerz="8" radius="3">
+		<monster name="Eco de Cortesano" x="0" y="2" z="8" spawntime="90" />
+		<monster name="Eco de Cortesano" x="0" y="0" z="8" spawntime="90" />
+		<monster name="Eco de Cortesano" x="-1" y="-1" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="712" centery="725" centerz="8" radius="3">
+		<monster name="Eco de Cortesano" x="0" y="-2" z="8" spawntime="90" />
+		<monster name="Eco de Cortesano" x="3" y="2" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="724" centery="692" centerz="9" radius="5">
+		<monster name="Anima de Jurado" x="0" y="-3" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="-3" y="5" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="5" y="0" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="721" centery="696" centerz="9" radius="5">
+		<monster name="Anima de Jurado" x="4" y="-4" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="-2" y="-2" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="5" y="-1" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="717" centery="694" centerz="9" radius="5">
+		<monster name="Anima de Jurado" x="1" y="-3" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="3" y="2" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="-3" y="0" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="717" centery="690" centerz="9" radius="5">
+		<monster name="Anima de Jurado" x="-3" y="5" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="3" y="-3" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="-4" y="0" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="721" centery="688" centerz="9" radius="5">
+		<monster name="Anima de Jurado" x="3" y="-2" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="1" y="-1" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="2" y="0" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="747" centery="666" centerz="9" radius="4">
+		<monster name="Eco de Cortesano" x="1" y="0" z="9" spawntime="90" />
+		<monster name="Eco de Cortesano" x="-3" y="-2" z="9" spawntime="90" />
+		<monster name="Eco de Cortesano" x="-4" y="1" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="744" centery="669" centerz="9" radius="4">
+		<monster name="Eco de Cortesano" x="-3" y="-4" z="9" spawntime="90" />
+		<monster name="Eco de Cortesano" x="4" y="-4" z="9" spawntime="90" />
+		<monster name="Eco de Cortesano" x="-2" y="3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="741" centery="665" centerz="9" radius="4">
+		<monster name="Eco de Cortesano" x="3" y="4" z="9" spawntime="90" />
+		<monster name="Eco de Cortesano" x="1" y="-2" z="9" spawntime="90" />
+		<monster name="Eco de Cortesano" x="-1" y="3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="745" centery="663" centerz="9" radius="4">
+		<monster name="Eco de Cortesano" x="-3" y="-2" z="9" spawntime="90" />
+		<monster name="Eco de Cortesano" x="-4" y="-3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="689" centery="670" centerz="9" radius="4">
+		<monster name="Anima de Jurado" x="-2" y="4" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="1" y="1" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="0" y="-1" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="685" centery="673" centerz="9" radius="4">
+		<monster name="Anima de Jurado" x="-3" y="0" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="0" y="3" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="-4" y="-4" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="683" centery="667" centerz="9" radius="4">
+		<monster name="Anima de Jurado" x="0" y="3" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="2" y="-1" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="3" y="4" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="688" centery="668" centerz="9" radius="4">
+		<monster name="Anima de Jurado" x="-1" y="3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="739" centery="726" centerz="9" radius="4">
+		<monster name="Anima de Jurado" x="-2" y="-1" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="-1" y="1" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="-4" y="3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="736" centery="728" centerz="9" radius="4">
+		<monster name="Anima de Jurado" x="0" y="-1" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="1" y="-4" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="0" y="-4" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="733" centery="725" centerz="9" radius="4">
+		<monster name="Anima de Jurado" x="4" y="-2" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="0" y="-4" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="3" y="0" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="737" centery="723" centerz="9" radius="4">
+		<monster name="Anima de Jurado" x="0" y="2" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="4" y="1" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="689" centery="716" centerz="9" radius="4">
+		<monster name="Eco de Cortesano" x="0" y="-2" z="9" spawntime="90" />
+		<monster name="Eco de Cortesano" x="-4" y="2" z="9" spawntime="90" />
+		<monster name="Eco de Cortesano" x="1" y="-1" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="685" centery="719" centerz="9" radius="4">
+		<monster name="Eco de Cortesano" x="1" y="-3" z="9" spawntime="90" />
+		<monster name="Eco de Cortesano" x="2" y="-3" z="9" spawntime="90" />
+		<monster name="Eco de Cortesano" x="3" y="-2" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="683" centery="713" centerz="9" radius="4">
+		<monster name="Eco de Cortesano" x="1" y="0" z="9" spawntime="90" />
+		<monster name="Eco de Cortesano" x="1" y="2" z="9" spawntime="90" />
+		<monster name="Eco de Cortesano" x="2" y="-3" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="688" centery="714" centerz="9" radius="4">
+		<monster name="Eco de Cortesano" x="-1" y="-2" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="770" centery="696" centerz="9" radius="2">
+		<monster name="Anima de Jurado" x="-2" y="-1" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="2" y="1" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="2" y="-2" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="766" centery="695" centerz="9" radius="2">
+		<monster name="Anima de Jurado" x="0" y="2" z="9" spawntime="90" />
+		<monster name="Anima de Jurado" x="-2" y="2" z="9" spawntime="90" />
+	</monster>
+	<monster centerx="779" centery="686" centerz="10" radius="3">
+		<monster name="Anima de Jurado" x="0" y="-3" z="10" spawntime="90" />
+		<monster name="Anima de Jurado" x="0" y="-2" z="10" spawntime="90" />
+		<monster name="Anima de Jurado" x="-3" y="-3" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="776" centery="688" centerz="10" radius="3">
+		<monster name="Anima de Jurado" x="-1" y="0" z="10" spawntime="90" />
+		<monster name="Anima de Jurado" x="-1" y="1" z="10" spawntime="90" />
+		<monster name="Anima de Jurado" x="2" y="2" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="774" centery="685" centerz="10" radius="3">
+		<monster name="Anima de Jurado" x="-3" y="-3" z="10" spawntime="90" />
+		<monster name="Anima de Jurado" x="1" y="-2" z="10" spawntime="90" />
+		<monster name="Anima de Jurado" x="2" y="-3" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="776" centery="683" centerz="10" radius="3">
+		<monster name="Anima de Jurado" x="-2" y="-1" z="10" spawntime="90" />
+		<monster name="Anima de Jurado" x="3" y="2" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="707" centery="686" centerz="10" radius="3">
+		<monster name="Estatua de la Avenida" x="-2" y="-1" z="10" spawntime="90" />
+		<monster name="Estatua de la Avenida" x="-2" y="-2" z="10" spawntime="90" />
+		<monster name="Estatua de la Avenida" x="1" y="3" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="704" centery="688" centerz="10" radius="3">
+		<monster name="Estatua de la Avenida" x="-1" y="3" z="10" spawntime="90" />
+		<monster name="Estatua de la Avenida" x="0" y="-3" z="10" spawntime="90" />
+		<monster name="Estatua de la Avenida" x="-3" y="1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="702" centery="685" centerz="10" radius="3">
+		<monster name="Estatua de la Avenida" x="2" y="3" z="10" spawntime="90" />
+		<monster name="Estatua de la Avenida" x="0" y="-3" z="10" spawntime="90" />
+		<monster name="Estatua de la Avenida" x="0" y="-2" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="705" centery="684" centerz="10" radius="3">
+		<monster name="Estatua de la Avenida" x="2" y="2" z="10" spawntime="90" />
+		<monster name="Estatua de la Avenida" x="-1" y="-3" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="743" centery="672" centerz="10" radius="3">
+		<monster name="Guardian de las Catacumbas" x="1" y="2" z="10" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="0" y="3" z="10" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="-3" y="-1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="740" centery="674" centerz="10" radius="3">
+		<monster name="Guardian de las Catacumbas" x="2" y="2" z="10" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="2" y="1" z="10" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="-3" y="-3" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="738" centery="671" centerz="10" radius="3">
+		<monster name="Guardian de las Catacumbas" x="-1" y="-2" z="10" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="2" y="1" z="10" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="-3" y="2" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="741" centery="670" centerz="10" radius="3">
+		<monster name="Guardian de las Catacumbas" x="2" y="2" z="10" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="-1" y="-1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="765" centery="744" centerz="10" radius="3">
+		<monster name="Anima de Jurado" x="-2" y="-3" z="10" spawntime="90" />
+		<monster name="Anima de Jurado" x="-2" y="1" z="10" spawntime="90" />
+		<monster name="Anima de Jurado" x="0" y="0" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="762" centery="746" centerz="10" radius="3">
+		<monster name="Anima de Jurado" x="-2" y="-1" z="10" spawntime="90" />
+		<monster name="Anima de Jurado" x="-3" y="0" z="10" spawntime="90" />
+		<monster name="Anima de Jurado" x="-3" y="1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="760" centery="743" centerz="10" radius="3">
+		<monster name="Anima de Jurado" x="0" y="3" z="10" spawntime="90" />
+		<monster name="Anima de Jurado" x="-2" y="1" z="10" spawntime="90" />
+		<monster name="Anima de Jurado" x="-2" y="-1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="763" centery="742" centerz="10" radius="3">
+		<monster name="Anima de Jurado" x="-2" y="-1" z="10" spawntime="90" />
+		<monster name="Anima de Jurado" x="-1" y="3" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="710" centery="742" centerz="10" radius="2">
+		<monster name="Estatua de la Avenida" x="0" y="1" z="10" spawntime="90" />
+		<monster name="Estatua de la Avenida" x="1" y="1" z="10" spawntime="90" />
+		<monster name="Estatua de la Avenida" x="2" y="1" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="705" centery="742" centerz="10" radius="2">
+		<monster name="Estatua de la Avenida" x="0" y="-2" z="10" spawntime="90" />
+		<monster name="Estatua de la Avenida" x="2" y="-2" z="10" spawntime="90" />
+		<monster name="Estatua de la Avenida" x="0" y="0" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="708" centery="739" centerz="10" radius="2">
+		<monster name="Estatua de la Avenida" x="2" y="2" z="10" spawntime="90" />
+	</monster>
+	<monster centerx="779" centery="732" centerz="11" radius="5">
+		<monster name="Guardian de las Catacumbas" x="-3" y="3" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="-2" y="-1" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="-1" y="3" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="778" centery="737" centerz="11" radius="5">
+		<monster name="Guardian de las Catacumbas" x="-2" y="-2" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="-5" y="1" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="-3" y="3" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="774" centery="741" centerz="11" radius="5">
+		<monster name="Guardian de las Catacumbas" x="1" y="2" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="0" y="-1" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="2" y="-3" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="769" centery="741" centerz="11" radius="5">
+		<monster name="Guardian de las Catacumbas" x="3" y="-2" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="-4" y="-4" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="1" y="0" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="764" centery="739" centerz="11" radius="5">
+		<monster name="Guardian de las Catacumbas" x="4" y="-1" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="4" y="1" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="-3" y="-5" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="761" centery="734" centerz="11" radius="5">
+		<monster name="Guardian de las Catacumbas" x="-2" y="-3" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="-1" y="-1" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="4" y="2" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="761" centery="729" centerz="11" radius="5">
+		<monster name="Guardian de las Catacumbas" x="2" y="-3" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="-2" y="-2" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="-2" y="1" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="764" centery="725" centerz="11" radius="5">
+		<monster name="Guardian de las Catacumbas" x="-1" y="1" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="-4" y="4" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="-3" y="4" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="768" centery="722" centerz="11" radius="5">
+		<monster name="Guardian de las Catacumbas" x="0" y="4" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="0" y="5" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="1" y="5" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="774" centery="723" centerz="11" radius="5">
+		<monster name="Guardian de las Catacumbas" x="-4" y="4" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="1" y="5" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="-5" y="-1" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="778" centery="727" centerz="11" radius="5">
+		<monster name="Guardian de las Catacumbas" x="0" y="0" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="-2" y="3" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="4" y="2" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="804" centery="712" centerz="11" radius="2">
+		<monster name="Anima de Jurado" x="1" y="0" z="11" spawntime="90" />
+		<monster name="Anima de Jurado" x="-1" y="2" z="11" spawntime="90" />
+		<monster name="Anima de Jurado" x="0" y="-1" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="797" centery="710" centerz="11" radius="2">
+		<monster name="Anima de Jurado" x="2" y="2" z="11" spawntime="90" />
+		<monster name="Anima de Jurado" x="0" y="-1" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="812" centery="754" centerz="11" radius="2">
+		<monster name="Guardian de las Catacumbas" x="-1" y="-1" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="-1" y="2" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="0" y="0" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="805" centery="752" centerz="11" radius="2">
+		<monster name="Guardian de las Catacumbas" x="1" y="2" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="-2" y="-2" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="751" centery="760" centerz="11" radius="2">
+		<monster name="Guardian de las Catacumbas" x="-1" y="0" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="-2" y="2" z="11" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="-2" y="-1" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="748" centery="757" centerz="11" radius="2">
+		<monster name="Guardian de las Catacumbas" x="2" y="-1" z="11" spawntime="90" />
+	</monster>
+	<monster centerx="792" centery="735" centerz="12" radius="4">
+		<monster name="Guardian de las Catacumbas" x="-3" y="1" z="12" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="1" y="-2" z="12" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="2" y="4" z="12" spawntime="90" />
+	</monster>
+	<monster centerx="785" centery="742" centerz="12" radius="4">
+		<monster name="Guardian de las Catacumbas" x="-2" y="-3" z="12" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="3" y="2" z="12" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="0" y="0" z="12" spawntime="90" />
+	</monster>
+	<monster centerx="778" centery="735" centerz="12" radius="4">
+		<monster name="Guardian de las Catacumbas" x="2" y="0" z="12" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="4" y="4" z="12" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="-2" y="2" z="12" spawntime="90" />
+	</monster>
+	<monster centerx="785" centery="728" centerz="12" radius="4">
+		<monster name="Guardian de las Catacumbas" x="1" y="0" z="12" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="2" y="0" z="12" spawntime="90" />
+		<monster name="Guardian de las Catacumbas" x="-3" y="4" z="12" spawntime="90" />
+	</monster>
 </monsters>

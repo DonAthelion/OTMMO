@@ -39,6 +39,7 @@ local ACTIVIDADES = {
 	{ id = "santuario", tipo = "Mazmorra", ficha = function() return Santuario and Santuario.disponible() and Santuario.FICHA or nil end }, -- Isla de la Raíz Antigua (santuario/santuario.lua)
 	{ id = "archivo", tipo = "Mazmorra", ficha = function() return Archivo and Archivo.disponible() and Archivo.FICHA or nil end }, -- Bóvedas de Micelio (archivo/archivo.lua)
 	{ id = "bateria", tipo = "Mazmorra", ficha = function() return Bateria and Bateria.disponible() and Bateria.FICHA or nil end }, -- Mesetas del Viento Roto (bateria/bateria.lua)
+	{ id = "palacio", tipo = "Mazmorra", ficha = function() return Palacio and Palacio.disponible() and Palacio.FICHA or nil end }, -- Ruinas de Ardamar (palacio/palacio.lua)
 }
 local POR_ID = {}
 for _, a in ipairs(ACTIVIDADES) do

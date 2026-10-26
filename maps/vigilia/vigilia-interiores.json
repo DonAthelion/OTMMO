@@ -904,6 +904,82 @@
      }
     }
    ]
+  },
+  {
+   "id": "ad-posada",
+   "nombre": "Puerta Vieja: posada La Corona Caída (Leonor)",
+   "tipo": "posada",
+   "semillas": [
+    {
+     "x": 867,
+     "y": 680,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Leonor",
+     "pos": {
+      "x": 864,
+      "y": 671,
+      "z": 7
+     }
+    }
+   ],
+   "libres": [
+    {
+     "nombre": "hogar de Puerta Vieja",
+     "pos": {
+      "x": 872,
+      "y": 678,
+      "z": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "ad-botica",
+   "nombre": "Puerta Vieja: botica (Ines)",
+   "tipo": "tienda",
+   "semillas": [
+    {
+     "x": 926,
+     "y": 680,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Ines",
+     "pos": {
+      "x": 926,
+      "y": 674,
+      "z": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "ad-archivo",
+   "nombre": "Puerta Vieja: archivo de la Cancillería (Matilde)",
+   "tipo": "tienda",
+   "semillas": [
+    {
+     "x": 891,
+     "y": 680,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Matilde",
+     "pos": {
+      "x": 891,
+      "y": 674,
+      "z": 7
+     }
+    }
+   ]
   }
  ],
  "origenes_extra": [
@@ -923,6 +999,12 @@
    "nombre": "Patio de las Luces",
    "x": 1548,
    "y": 674,
+   "z": 7
+  },
+  {
+   "nombre": "Plaza de la Fuente",
+   "x": 905,
+   "y": 690,
    "z": 7
   }
  ]
