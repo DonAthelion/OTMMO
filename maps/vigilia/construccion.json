@@ -22319,5 +22319,23 @@
    "spawns": 648,
    "monstruos": 1355
   }
+ },
+ "sin_copias_gorruk": {
+  "fecha": "2026-10-26T20-36-00-173Z",
+  "rectangulos": [
+   {
+    "nombre": "Gorruk",
+    "x0": 1800,
+    "y0": 960,
+    "x1": 1851,
+    "y1": 1133,
+    "z": 10,
+    "zona": 56
+   }
+  ],
+  "quitadas": {
+   "Gorruk": 6240
+  },
+  "nota": "solo Gorruk"
  }
 }

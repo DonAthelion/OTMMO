@@ -29,7 +29,7 @@ H.NIVEL = 100
 H.BLOQUEO_S = 24 * 3600 -- 24 h desde que cae el PRIMER jefe heroico de esa dungeon (como el bloqueo diario de WoW)
 H.EMBLEMA = 22516 -- objeto viejo «emblema del Faro» (26-oct, primera versión): se pasa al contador al entrar o al usarlo
 H.ST_SALDO = 47912 -- Emblemas del Faro: CONTADOR del personaje (moneda; no se pierde al morir)
-H.EMBLEMAS = { jefe = 1, final = 2 } -- por jefe heroico y por cabeza (4 por dungeon de 3 jefes; Gorruk, 3)
+H.EMBLEMAS = { jefe = 1, final = 2 } -- por jefe heroico y por cabeza (4 por dungeon de 3 jefes)
 H.INDICE = 110
 H.ST_BASE = 47900 -- storage 47901-47911: os.time() del bloqueo de cada dungeon (orden de H.IDS)
 H.IDS = { "fortaleza", "gorruk", "cripta", "abadia", "bastion", "fundicion", "santuario", "archivo", "bateria", "palacio", "camara" }
@@ -44,7 +44,7 @@ end
 -- de ≈ 450. jefes[nombre] = { vida, daño, orden }; orden 3 = jefe final (más emblemas). PROVISIONALES: medir con bots.
 H.CONFIG = {
 	fortaleza = { vida = 9.7, danio = 9.2, jefes = { ["Sargento Garra"] = { 20, 9.0, 1 }, ["Domador de Perros"] = { 17, 12, 2 }, ["Varg el Tuerto"] = { 55, 7.5, 3 } } },
-	gorruk = { vida = 21, danio = 8.0, jefes = { ["Rompehielo"] = { 31, 5.6, 1 }, ["Gorruk Rompehielos"] = { 22, 4.1, 3 } } },
+	gorruk = { vida = 21, danio = 8.0, jefes = { ["Capataz Skarn"] = { 29, 4.7, 1 }, ["Rompehielo"] = { 41, 5.6, 2 }, ["Gorruk Rompehielos"] = { 22, 4.1, 3 } } },
 	cripta = { vida = 9.5, danio = 8.0, jefes = { ["Capitan Osario"] = { 31, 5.0, 1 }, ["Campeon Caido"] = { 30, 4.5, 2 }, ["Rey Hueco"] = { 15, 3.9, 3 } } },
 	abadia = { vida = 6.3, danio = 4.0, jefes = { ["El Sacristan"] = { 15, 3.8, 1 }, ["El Campanero"] = { 15, 3.2, 2 }, ["Madre Sorda"] = { 9.7, 3.0, 3 } } },
 	bastion = { vida = 4.6, danio = 3.0, jefes = { ["Brea"] = { 8.2, 3.0, 1 }, ["El Archivero"] = { 8.2, 3.2, 2 }, ["Capitan Neral"] = { 6.4, 2.5, 3 } } },

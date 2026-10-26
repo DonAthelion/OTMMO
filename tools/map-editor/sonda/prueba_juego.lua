@@ -11,6 +11,8 @@
 --      !qa limpiar [r]          mata todo monstruo a r casillas (dungeons)
 --      !qa estado id            progreso de una misión
 --      !qa inventario           lista lo que lleva (con calidad y nivel)
+--      !qa tile x y z           si hay suelo en esas coordenadas absolutas
+--      !qa grupo                mete a todos los «Qa …» en línea en un grupo (líder: quien lo escribe)
 --      !qa dungeon fortaleza|gorruk|cripta|abadia|bastion|fundicion   mete a todos los «Qa …» en línea en una copia del dungeon
 --      !qa contar Nombre [r]    cuántos monstruos de ese nombre hay a r casillas (por piso)
 --      !qa donde                posición actual
@@ -222,6 +224,15 @@ function qa.onSay(player, words, param)
 			end
 		end
 		log("{} inventario: {}", player:getName(), table.concat(l, " | "))
+	elseif c == "grupo" then -- !qa grupo : todos los «Qa …» en línea en un grupo del juego (líder: quien escribe)
+		local party = player:getParty() or Party(player)
+		for _, p in ipairs(Game.getPlayers()) do
+			if p ~= player and p:getName():find("^Qa ") and p:getParty() ~= party then
+				party:addInvite(p)
+				party:addMember(p)
+			end
+		end
+		log("{} grupo de {}", player:getName(), #party:getMembers() + 1)
 	elseif c == "dungeon" then
 		local d = DUNGEONS[a[2] or ""] and DUNGEONS[a[2]]()
 		local grupo = {}
@@ -390,6 +401,9 @@ function qa.onSay(player, words, param)
 			l[#l + 1] = it:getId() .. (it:getActionId() > 0 and ("(aid " .. it:getActionId() .. ")") or "")
 		end
 		log("{} casilla {} {}: objetos [{}] bloquea {}", player:getName(), a[2], a[3], table.concat(l, ","), tostring(t and t:hasFlag(TILESTATE_BLOCKSOLID)))
+	elseif c == "tile" then -- !qa tile x y z : ¿hay casilla (suelo) en esas coordenadas absolutas? (copias viejas quitadas del mapa)
+		local t = Tile(Position(tonumber(a[2]), tonumber(a[3]), tonumber(a[4])))
+		log("{} tile {} {} {}: {}", player:getName(), a[2], a[3], a[4], t and (t:getGround() and "CON SUELO" or "existe sin suelo") or "VACIA")
 	elseif c == "marcas" then
 		local nombre = (a[2] or ""):gsub("_", " ")
 		local m = cerca(player, 10, function(x) return x:getName() == nombre end)[1]

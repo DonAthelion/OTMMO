@@ -40,7 +40,7 @@ H.MEC_TIPOS = {
 }
 
 -- Por jefe: { tipo, nombre que se ve en pantalla }. Primer jefe: zonas + frenesí; segundo: refuerzos + onda;
--- final: escudo + zonas + furia a los 6 min (Gorruk, de dos jefes, lleva lo del final en Gorruk).
+-- final: escudo + zonas + furia a los 6 min.
 local function primero(z, f) return { { "zonas", z }, { "frenesi", f } } end
 local function segundo(a, p) return { { "adds", a }, { "pulso", p } } end
 local function final(e, z, f) return { { "escudo", e }, { "zonas", z }, { "furia", f } } end
@@ -48,6 +48,7 @@ H.MECANICAS = {
 	["Sargento Garra"] = primero("Lluvia de flechas", "Garra se enfurece"),
 	["Domador de Perros"] = segundo("Suelta la jauría", "Látigo en círculo"),
 	["Varg el Tuerto"] = final("Pellejo de hierro", "Hachazo al suelo", "Varg pierde la cabeza"),
+	["Capataz Skarn"] = primero("Vagonetas desbocadas", "Skarn se enfurece"),
 	["Rompehielo"] = primero("Estalactitas", "Rompehielo se enfurece"),
 	["Gorruk Rompehielos"] = { { "adds", "Llama a su guardia" }, { "escudo", "Escudo de hielo" }, { "zonas", "Grietas en el hielo" }, { "furia", "Furia del caudillo" } },
 	["Capitan Osario"] = primero("Huesos que estallan", "El Capitán se enfurece"),
