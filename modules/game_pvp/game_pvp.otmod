@@ -1,0 +1,9 @@
+Module
+  name: game_pvp
+  description: OT-MMO - PvP instanciado: ventana PvP (H), aviso de partida lista, HUD de arena y marcador final
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_pvp ]
+  @onLoad: pvpController:init()
+  @onUnload: pvpController:terminate()

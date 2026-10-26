@@ -21,6 +21,7 @@ Module
     - game_vitals
     - game_grupo
     - game_buscador
+    - game_pvp
     - game_intercambio
     - game_mascota
     - game_tablon
