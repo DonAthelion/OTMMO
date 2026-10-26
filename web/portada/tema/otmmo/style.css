@@ -4,7 +4,7 @@
  * Geist Mono tabular para las cifras. Ilustraciones pixel art (PixelLab) a escala entera con image-rendering: pixelated.
  * Sin brillos de interfaz, sin texto con degradado y sin rejillas de tarjetas iguales. Los degradados son el velo que
  * hace legible el texto sobre una ilustración y la luz del faro (que es parte del dibujo, no de la interfaz).
- * Movimiento (27-oct): entradas escalonadas, paralaje y llama del faro, ceniza, apariciones al hacer scroll (vida.js);
+ * Movimiento (26-oct, pasada «premium»): entradas escalonadas, paralaje y llama del faro, ceniza, apariciones al hacer scroll (vida.js);
  * solo transform/opacity, curvas de salida exponenciales, y todo apagado con prefers-reduced-motion.
  */
 :root {

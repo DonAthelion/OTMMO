@@ -1,5 +1,5 @@
 /*
- * Movimiento de la web de VALDREN (27-oct-2026). Sin dependencias.
+ * Movimiento de la web de VALDREN (26-oct-2026). Sin dependencias.
  * - Cabecera: se vuelve sólida al bajar (.es-desplazada).
  * - Portada: paralaje del faro (--py en el lienzo) y la cabecera del héroe se desvanece al bajar (--sal).
  * - Apariciones al hacer scroll: añade .revela a los bloques de contenido y .es-visible al entrar en pantalla, con un
