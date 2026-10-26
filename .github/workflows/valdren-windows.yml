@@ -82,12 +82,8 @@ jobs:
           restore-keys: |
             sccache-valdren-windows
 
-      - name: Entorno de MSVC (cl.exe, ninja)
-        if: steps.exe.outputs.cache-hit != 'true'
-        uses: ilammy/msvc-dev-cmd@v1
-        with:
-          arch: x64
-
+      # run-cmake prepara el entorno de MSVC con `vcpkg env` usando VCPKG_ROOT. No usar ilammy/msvc-dev-cmd: pisa
+      # VCPKG_ROOT con el vcpkg de Visual Studio (sin modo clásico) y run-cmake falla.
       - name: CMake (preset windows-release)
         if: steps.exe.outputs.cache-hit != 'true'
         uses: lukka/run-cmake@v10
