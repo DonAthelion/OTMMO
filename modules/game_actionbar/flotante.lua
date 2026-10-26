@@ -58,7 +58,8 @@ function instalarFlotantes()
             bar.otmmoHost = host
             bar.otmmoColumnas = tonumber(g_settings.getString('otmmo-barra-forma-' .. i)) or 10
             if not table.find(FORMAS, bar.otmmoColumnas) then bar.otmmoColumnas = 10 end
-            local visible = bar:isVisible()
+            -- explícita, no efectiva: con el panel del juego oculto (salir) isVisible() da false aunque la barra siga encendida
+            local visible = bar:isExplicitlyVisible()
             bar:setParent(host)
             colocarFlotante(bar)
             local map = modules.game_interface.getMapPanel()
@@ -76,10 +77,17 @@ function instalarFlotantes()
                 OtmmoVentanas.guardar(host)
             end
             connect(bar, {
-                onVisibilityChange = function(_, v) if not host:isDestroyed() then host:setVisible(v) end end,
+                -- OJO: onVisibilityChange tambien llega cuando se oculta un ANTECESOR (al salir, gameRootPanel:hide()) con v=false.
+                -- Copiar ese v dejaba el host oculto para siempre (al reentrar nadie lo volvia a mostrar). Se copia la
+                -- visibilidad EXPLICITA de la barra, que no cambia por lo que le pase a sus padres.
+                onVisibilityChange = function() if not host:isDestroyed() then host:setVisible(bar:isExplicitlyVisible()) end end,
                 onDestroy = function() if not host:isDestroyed() then host:destroy() end end,
             })
         elseif bar then
+            -- reentrada: se reafirma el host con la visibilidad que la barra tiene ahora (ya con su juego de teclas)
+            if bar.otmmoHost and not bar.otmmoHost:isDestroyed() then
+                bar.otmmoHost:setVisible(bar:isExplicitlyVisible())
+            end
             colocarFlotante(bar)
         end
     end
