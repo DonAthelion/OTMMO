@@ -38,10 +38,15 @@ function destroyWindows()
     return nil
 end
 
+-- OT-MMO: sin ventana modal. A 0 de vida se queda abatido (modules/game_abatido, server/scripts/abatido.lua); la muerte
+-- de verdad llega cuando se acepta («Ir al templo»), se acaba el tiempo o hay un wipe: solo el aviso y vuelta a entrar.
 function display(deathType, penalty)
     displayDeadMessage()
-    openWindow(deathType, penalty)
-    scheduleReconnect()
+    deathController:scheduleEvent(function()
+        deathController.ui = destroyWindows()
+        g_game.cancelLogin()
+        CharacterList.doLogin()
+    end, 1500, 'otmmoReentrar')
 end
 
 function displayDeadMessage()

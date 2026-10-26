@@ -1,0 +1,9 @@
+Module
+  name: game_abatido
+  description: OT-MMO - aviso de abatido (cuenta atras, resurrecciones y boton Ir al templo; opcode 131) en lugar de la ventana de muerte
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_abatido ]
+  @onLoad: abatidoController:init()
+  @onUnload: abatidoController:terminate()

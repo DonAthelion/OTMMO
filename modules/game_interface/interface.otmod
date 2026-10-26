@@ -39,6 +39,7 @@ Module
     - game_estados
     - game_botin
     - game_autobotin
+    - game_abatido
     - game_cine
     - game_zonas
     - game_impacto

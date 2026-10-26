@@ -1,0 +1,78 @@
+// OT-MMO: aviso de abatido (server/scripts/abatido.lua, opcode 131). Lo coloca y lo llena game_abatido.lua.
+// Pequeno y debajo del personaje: no tapa el mapa ni pide confirmacion como la ventana de muerte.
+UIWidget
+  id: abatido
+  size: 368 82
+  background-color: #192127F0
+  border-width: 1
+  border-color: $otmmo-accent
+  focusable: false
+  visible: false
+
+  Label
+    id: texto
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: tiempo.left
+    margin: 8 8 0 12
+    height: 17
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-md
+    color: $otmmo-accent
+    text-auto-resize: false
+    phantom: true
+
+  Label
+    id: tiempo
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin: 8 12 0 0
+    width: 44
+    height: 17
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-md
+    color: $otmmo-text
+    text-align: right
+    text-auto-resize: false
+    phantom: true
+
+  UIWidget
+    id: barra
+    anchors.top: texto.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 6 12 0 12
+    height: 4
+    background-color: $otmmo-bg
+    phantom: true
+
+    UIWidget
+      id: fill
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      width: 0
+      background-color: $otmmo-accent
+      phantom: true
+
+  Label
+    id: estado
+    anchors.left: parent.left
+    anchors.right: templo.left
+    anchors.verticalCenter: templo.verticalCenter
+    margin: 0 8 0 12
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    text-wrap: true
+    text-auto-resize: false
+    height: 30
+    phantom: true
+
+  PrimaryButton
+    id: templo
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin: 0 10 8 0
+    size: 112 26
+    @onClick: modules.game_abatido.irAlTemplo()
