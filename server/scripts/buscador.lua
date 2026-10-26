@@ -42,6 +42,13 @@ local ACTIVIDADES = {
 	{ id = "palacio", tipo = "Mazmorra", ficha = function() return Palacio and Palacio.disponible() and Palacio.FICHA or nil end }, -- Ruinas de Ardamar (palacio/palacio.lua)
 	{ id = "camara", tipo = "Mazmorra", ficha = function() return Camara and Camara.disponible() and Camara.FICHA or nil end }, -- Umbral de Brasa (camara/camara.lua)
 }
+-- Versión heroica de cada mazmorra (heroicas/heroicas.lua): nivel 100, bloqueo de 24 h; misma entrada con Heroica.entrar.
+for i = 1, #ACTIVIDADES do
+	local a = ACTIVIDADES[i]
+	ACTIVIDADES[#ACTIVIDADES + 1] = { id = a.id .. "_heroica", tipo = "Heroica",
+		ficha = function() return Heroica and Heroica.ficha(a.id, a.ficha()) or nil end,
+		bloqueo = function(p) return Heroica and Heroica.bloqueo(p, a.id) end }
+end
 local POR_ID = {}
 for _, a in ipairs(ACTIVIDADES) do
 	POR_ID[a.id] = a

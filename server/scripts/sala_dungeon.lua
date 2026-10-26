@@ -150,6 +150,12 @@ local function mismoGrupo(s)
 end
 
 function Sala.pedir(player, ficha)
+	if Heroica and Heroica.fichaSala then -- heroicas/heroicas.lua: el líder eligió la heroica con «!heroica si»
+		ficha = Heroica.fichaSala(player, ficha)
+		if not ficha then
+			return
+		end
+	end
 	if DungeonAdmin then
 		local abierta, porque = DungeonAdmin.abiertaFicha(ficha)
 		if not abierta then

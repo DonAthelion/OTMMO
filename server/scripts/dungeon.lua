@@ -386,7 +386,8 @@ local function meter(inst, player, primeraVez)
 			return
 		end
 		if primeraVez and inst.def.titulo then
-			Cine.escena({ p }, { { en = 0, franjas = true }, { en = 300, titulo = { inst.def.titulo, inst.def.subtitulo or "", 4200 } }, { en = 4600, franjas = false } })
+			local sub = inst.heroica and "Heroica · nivel 100 · una vez cada 24 h" or inst.def.subtitulo or ""
+			Cine.escena({ p }, { { en = 0, franjas = true }, { en = 300, titulo = { inst.def.titulo, sub, 4200 } }, { en = 4600, franjas = false } })
 		end
 		inst:objetivos()
 	end, 600)
@@ -399,6 +400,7 @@ function D.entrar(nombre, grupo, alListo)
 	for _, m in ipairs(grupo) do
 		nombres[#nombres + 1] = m:getName()
 	end
+	local heroica = Heroica ~= nil and Heroica.enCurso == nombre -- heroicas/heroicas.lua: se abre desde Heroica.entrar
 	Instancias.abrir(nombre, function(copia, motivo)
 		local jugadores = {}
 		for _, n in ipairs(nombres) do
@@ -419,7 +421,7 @@ function D.entrar(nombre, grupo, alListo)
 		end
 		D.serie = D.serie + 1
 		local inst = setmetatable({ id = D.serie, tipo = nombre, def = def, copia = copia, miembros = {}, tamano = #jugadores,
-			inicio = ahora(), caidos = {}, packs = {}, barreras = {}, hecho = {}, datos = {}, muertes = 0, punto = def.hoguera }, Inst)
+			inicio = ahora(), caidos = {}, packs = {}, barreras = {}, hecho = {}, datos = {}, muertes = 0, punto = def.hoguera, heroica = heroica }, Inst)
 		for _, p in ipairs(jugadores) do
 			for _, otra in pairs(D.abiertas) do -- un jugador es miembro de una sola copia (la última en la que entró)
 				otra.miembros[p:getGuid()] = nil
@@ -432,7 +434,8 @@ function D.entrar(nombre, grupo, alListo)
 			logger.error("[Dungeon] {}: error al poblar: {}", nombre, tostring(err))
 		end
 		inst:hoguera(def.hoguera, true)
-		log("{} copia {} ({}:{}) abierta para {} jugadores; radio de aviso corto: {}", nombre, inst.id, copia.fila, copia.col, #jugadores, tostring(inst.aggroCorto))
+		log("{} copia {} ({}:{}) abierta para {} jugadores{}; radio de aviso corto: {}", nombre, inst.id, copia.fila, copia.col, #jugadores,
+			heroica and " (HEROICA)" or "", tostring(inst.aggroCorto))
 		for _, p in ipairs(jugadores) do
 			meter(inst, p, true)
 		end
@@ -488,7 +491,7 @@ end
 --- Una vez por día (del servidor) y personaje, al completar la dungeon. Devuelve la experiencia dada (0 si ya).
 function D.bonoDiario(inst, player)
 	local b = inst.def.bono
-	if not b then
+	if not b or inst.heroica then -- en heroica no hay bono de experiencia (nivel 100): no gasta el del día
 		return 0
 	end
 	local hoy = tonumber(os.date("%Y%m%d"))

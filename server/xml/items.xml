@@ -43804,8 +43804,9 @@ Awarded by TibiaMisterios.com.br"/>
 	<item id="22509" article="an" name="open door">
 		<attribute key="type" value="door"/>
 	</item>
-	<item id="22516" article="a" name="silver token">
+	<item id="22516" article="un" name="emblema del Faro" plural="emblemas del Faro">
 		<attribute key="primarytype" value="valuables"/>
+		<attribute key="description" value="Lo dan los jefes de las dungeons heroicas a todo el grupo. No es moneda: se cambia por equipo en Vigilia, con Aurelia."/>
 		<attribute key="weight" value="1"/>
 	</item>
 	<item id="22517" name="stairs">

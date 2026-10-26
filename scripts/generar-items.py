@@ -106,6 +106,11 @@ PROPIOS = {
 		<attribute key="description" value="Brasa de la Grieta, quieta en un frasco de basalto. No es moneda: se cambia en la Guardia de la Grieta, con Ezequiel."/>
 		<attribute key="weight" value="1"/>
 	</item>""",  # era «titanium token»; la ascua del Umbral de Brasa (server/scripts/umbral/brasa.lua)
+    22516: """<item id="22516" article="un" name="emblema del Faro" plural="emblemas del Faro">
+		<attribute key="primarytype" value="valuables"/>
+		<attribute key="description" value="Lo dan los jefes de las dungeons heroicas a todo el grupo. No es moneda: se cambia por equipo en Vigilia, con Aurelia."/>
+		<attribute key="weight" value="1"/>
+	</item>""",  # era «silver token»; emblema de las dungeons heroicas (server/scripts/heroicas/heroicas.lua)
 }
 PESOS = {"5880": 50, "5901": 100, "3115": 100, "3577": 100, "5909": 50}  # mineral de hierro, madera, hueso, carne, tela
 
@@ -382,12 +387,44 @@ AJUSTES_UMBRAL = {
     49882: {"nivel": 98, "nivel_magico": 11},                                               # rending inferniarch wand → varita de las Ascuas
 }
 AJUSTES.update(AJUSTES_UMBRAL)
-MIGRACION = "umbral-90-100"
+# Dungeons HEROICAS (26-oct; vault OT-MMO/dungeons/heroicas.md, plan de raids §13.5-8): equipo de ÍNDICE 110, nivel para
+# equipar 100 (el máximo). Lo sueltan los jefes heroicos y lo vende Aurelia en Vigilia por emblemas del Faro
+# (server/scripts/heroicas). Bonus ≈ ×1,2 sobre las piezas épicas de nivel 98 de la Cámara del Noveno Sello.
+AJUSTES_HEROICA = {
+    # tela (Hechicero, Druida, Brujo)
+    39151: {"tipo": "tela", "nivel": 100, "nivel_magico": 2, "mana": 300, "vida": 130},             # arcanomancer regalia → diadema del Faro
+    34096: {"tipo": "tela", "nivel": 100, "nivel_magico": 1, "mana": 670, "vida": 230},             # soulshroud → manto del Faro
+    34093: {"tipo": "tela", "nivel": 100, "mana": 360, "vida": 145},                                # soulstrider → calzas del Faro
+    43887: {"tipo": "tela", "nivel": 100, "mana": 160, "vida": 90, "velocidad": 10},                # sanguine galoshes → sandalias del Faro
+    # cuero (Cazador)
+    39149: {"tipo": "cuero", "nivel": 100, "vida": 265, "distancia": 5},                            # alicorn headguard → capucha del Faro
+    34094: {"tipo": "cuero", "nivel": 100, "vida": 500, "distancia": 13},                           # soulshell → jubón del Faro
+    43881: {"tipo": "cuero", "nivel": 100, "vida": 300, "distancia": 6},                            # sanguine greaves → perneras del Faro
+    34098: {"tipo": "cuero", "nivel": 100, "vida": 170, "distancia": 3, "velocidad": 10},           # pair of soulstalkers → botas de rastreo del Faro
+    # placas (Guardián)
+    39148: {"tipo": "placas", "nivel": 100, "vida": 275, "escudo": 2},                              # spiritthorn helmet → yelmo del Faro
+    39147: {"tipo": "placas", "nivel": 100, "vida": 580, "escudo": 11},                             # spiritthorn armor → coraza del Faro
+    43876: {"tipo": "placas", "nivel": 100, "vida": 300, "armadura": 3},                            # sanguine legs → grebas del Faro
+    34097: {"tipo": "placas", "nivel": 100, "vida": 190, "escudo": 2, "velocidad": 10},             # pair of soulwalkers → escarpes del Faro
+    # armas y escudo
+    43882: {"nivel": 100, "nivel_magico": 13},                                                      # sanguine coil → varita del Faro
+    43885: {"nivel": 100, "nivel_magico": 13},                                                      # sanguine rod → vara del Faro
+    43877: {"nivel": 100, "distancia": 13},                                                         # sanguine bow → arco del Faro
+    43864: {"nivel": 100, "cuerpo": 13},                                                            # sanguine blade → espada del Faro (una mano)
+    34099: {"nivel": 100, "escudo": 4, "vida": 200},                                                # soulbastion → escudo del Faro
+    # accesorios (todas las clases)
+    31621: {"nivel": 100, "vida": 120, "mana": 120},                                                # blister ring → anillo del Faro
+    31631: {"nivel": 100, "vida": 150, "mana": 150},                                                # cobra amulet → amuleto del Faro
+}
+AJUSTES.update(AJUSTES_HEROICA)
+MIGRACION = "heroicas-110"
 # semilla.lua tiene UNA sola EquipoMigracion: lleva las piezas de la Costa, la Cicatriz, la Raíz, el Micelio, las Mesetas y
 # Ardamar además de las del Umbral, para que una base que aún no aplicó «costa-30-40», «cicatriz-40-50», «raiz-50-60»,
 # «micelio-60-70», «mesetas-70-80» o «ardamar-80-90» las reciba igual (equipo.lua solo toca las filas que nadie ha editado:
 # en una base que ya las aplicó, esas filas tienen actualizado_por y no se repiten)
-MIGRACION_FILAS = {**AJUSTES_COSTA, **AJUSTES_CICATRIZ, **AJUSTES_RAIZ, **AJUSTES_MICELIO, **AJUSTES_MESETAS, **AJUSTES_ARDAMAR, **AJUSTES_UMBRAL}
+# (desde «heroicas-110» también las del Umbral, «umbral-90-100», por la misma razón)
+MIGRACION_FILAS = {**AJUSTES_COSTA, **AJUSTES_CICATRIZ, **AJUSTES_RAIZ, **AJUSTES_MICELIO, **AJUSTES_MESETAS, **AJUSTES_ARDAMAR, **AJUSTES_UMBRAL,
+                   **AJUSTES_HEROICA}
 
 
 def clases_de(voc):

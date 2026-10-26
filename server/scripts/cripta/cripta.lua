@@ -833,7 +833,7 @@ function Cripta.recompensar(inst)
 		end
 	end
 	for _, p in ipairs(vivos) do -- el bloqueo se mira ANTES de entregar nada (lo entregado ya cuenta como botín del día)
-		if bloqueado(p:getGuid()) then
+		if not inst.heroica and bloqueado(p:getGuid()) then -- la heroica tiene su propio bloqueo (heroicas/heroicas.lua)
 			aviso(p, "Hoy ya recibiste el botin del Rey Hueco. Vuelve manana.")
 		else
 			conBotin[#conBotin + 1] = p
@@ -1007,7 +1007,7 @@ local function meter(inst, player)
 			objetivos(inst)
 		end
 	end, 600)
-	if bloqueado(player:getGuid()) then
+	if not inst.heroica and bloqueado(player:getGuid()) then
 		aviso(player, "Ya recibiste el botin del Rey Hueco hoy: puedes entrar, pero no habra botin para ti.")
 	end
 end

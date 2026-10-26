@@ -246,6 +246,9 @@ end
 -- jugadores = { Player… } (vivos dentro de la copia), pool = { [voc] = { { id, nombre } } }, piezas = n }.
 -- Devuelve cuántas piezas salieron.
 function BotinDados.repartir(o)
+	if Heroica and Heroica.botin then -- heroicas/heroicas.lua: en una copia heroica el botín es el equipo de índice 110
+		o = Heroica.botin(o)
+	end
 	-- se vuelven a buscar por nombre: un objeto viejo (p. ej. de un grupo tras morir y volver) no recibe mensajes
 	local jugadores = {}
 	for _, p in ipairs(o.jugadores or {}) do

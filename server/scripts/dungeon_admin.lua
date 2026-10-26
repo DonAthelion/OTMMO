@@ -43,6 +43,10 @@ function A.abierta(id)
 	if A.estado[id] == false then
 		return false, "Cerrada por mantenimiento"
 	end
+	local base = id:match("^(.-)_heroica$") -- cerrar la normal cierra también su heroica
+	if base and A.estado[base] == false then
+		return false, "Cerrada por mantenimiento"
+	end
 	return true
 end
 
@@ -62,6 +66,9 @@ end
 
 --- Jefe final muerto: una fila por personaje de la copia. inst.miembros = { [guid] = nombre }, inst.inicio en ms.
 function A.completada(id, inst)
+	if inst and inst.heroica then -- heroicas/heroicas.lua: las partidas heroicas van aparte («<id>_heroica»)
+		id = id .. "_heroica"
+	end
 	local ok, err = pcall(function()
 		local ahora = os.time()
 		local dur = math.max(0, math.floor((systemTime() - (inst.inicio or systemTime())) / 1000))
@@ -183,3 +190,25 @@ A.registrar("palacio", "El Palacio de las Voces", porTipo("palacio"))
 A.registrar("camara", "La Camara del Noveno Sello", porTipo("camara"))
 A.registrar("gorruk", "El salón de Gorruk", function() return Gorruk and Gorruk.copiasActivas and Gorruk.copiasActivas() or 0 end)
 A.registrar("cripta", "La Cripta del Rey Hueco", function() return Cripta and Cripta.copiasActivas and Cripta.copiasActivas() or 0 end)
+
+-- Versión heroica de cada una (heroicas/heroicas.lua): id «<id>_heroica», se cierra aparte en el panel.
+local function heroicas(tipo)
+	return function()
+		local n = 0
+		for _, inst in pairs(Dungeon and Dungeon.abiertas or {}) do
+			if inst.tipo == tipo and inst.heroica then
+				n = n + 1
+			end
+		end
+		local M = ({ gorruk = Gorruk, cripta = Cripta })[tipo]
+		for _, inst in pairs(M and M.instancias or {}) do
+			if inst.heroica then
+				n = n + 1
+			end
+		end
+		return n
+	end
+end
+for _, id in ipairs({ "fortaleza", "abadia", "bastion", "fundicion", "santuario", "archivo", "bateria", "palacio", "camara", "gorruk", "cripta" }) do
+	A.registrar(id .. "_heroica", A.nombres[id] .. " (heroica)", heroicas(id))
+end

@@ -61,6 +61,9 @@ function DB.aplicar(m, dungeon)
 		danio[m:getId()] = d
 		m:registerEvent("DungeonBalanceMuerte")
 	end
+	if Heroica and Heroica.escalar then -- heroicas/heroicas.lua: en una copia heroica, además, al nivel 100
+		Heroica.escalar(m, dungeon)
+	end
 	return m
 end
 
