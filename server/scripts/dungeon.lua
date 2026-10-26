@@ -7,7 +7,7 @@
 --
 -- Una dungeon se declara con Dungeon.definir(nombre, def) ya con el servidor arrancado (en su GlobalEvent onStartup;
 -- los archivos de scripts se cargan en un orden cualquiera). def:
---   plantilla, filas, cada, lado, pisos, llegada {x,y,z}, precargar   → Instancias.registrar
+--   plantilla, filas, cada, desfase, lado, pisos, llegada {x,y,z}, precargar   → Instancias.registrar
 --   salida = Position (fuera, en el mundo), duracion, vaciaMax, esperaFin (ms)
 --   hogueras = { nombre = {x,y,z} }, hoguera = "nombre de la primera"
 --   bono = { storage = n, xp = function(nivel) -> n }        bono diario de experiencia por personaje
@@ -531,7 +531,7 @@ end
 function D.definir(nombre, def)
 	def.nombre = nombre
 	D.tipos[nombre] = def
-	Instancias.registrar(nombre, { plantilla = def.plantilla, filas = def.filas, cada = def.cada, ancho = def.lado, alto = def.lado,
+	Instancias.registrar(nombre, { plantilla = def.plantilla, filas = def.filas, cada = def.cada, desfase = def.desfase, ancho = def.lado, alto = def.lado,
 		pisos = def.pisos, llegada = def.llegada, precargar = def.precargar })
 	Instancias.precargar(nombre, def.precargar or 2, function()
 		log("{}: {} huecos precargados | {}", nombre, def.precargar or 2, Instancias.resumen())

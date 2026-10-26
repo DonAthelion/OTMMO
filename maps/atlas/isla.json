@@ -1,9 +1,9 @@
 {
  "meta": {
-  "nombre": "Atlas de Valdren (regiones 1-7)",
+  "nombre": "Atlas de Valdren (regiones 1-8)",
   "version": 3,
   "fecha": "2026-10-25",
-  "estado": "PROPUESTA v2. Decididos por el usuario: TAM 3072; Cicatriz solo por la Costa; cordillera y Lago Gris se construyen como terreno; Tierras Grises islote por portal. 25-oct (región 6): la Isla de la Raíz Antigua va al OESTE-SUROESTE (x 100-545, y 2580-3030), solo en barco desde el muelle de Hollín Alto; la región 7 queda al este por el Muelle del Faro",
+  "estado": "PROPUESTA v2. Decididos por el usuario: TAM 3072; Cicatriz solo por la Costa; cordillera y Lago Gris se construyen como terreno; Tierras Grises islote por portal. 25-oct (región 6): la Isla de la Raíz Antigua va al OESTE-SUROESTE (x 100-545, y 2580-3030), solo en barco desde el muelle de Hollín Alto; la región 7 queda al este por el Muelle del Faro. 25-oct (región 8): la costa continental va al NORTE (caja x 1180-1780, y 260-840, mar hasta y 880), por el Portal 2 del malecón de Vigilia; las regiones 9 y 10, en la misma banda norte (oeste x 100-1170 y este x 1790-3000)",
   "unidades": "tiles del juego (x este, y sur), piso 7",
   "velocidad_tiles_s": 3.3,
   "tiles_por_minuto": 198,
@@ -15,7 +15,7 @@
   },
   "extension_isla": {
    "x": [100, 1760],
-   "y": [985, 3030],
+   "y": [260, 3030],
    "nota": "isla principal 600-1760; la Isla de la Raíz Antigua (región 6) 100-545 × 2580-3030, mar abierto entre las dos (≈ 150 casillas)"
   },
   "leyenda_fuentes": ["server/scripts/mapa.lua LUGARES", "server/scripts/cenagal/plano.lua", "vault mapas/costa-campanas/plano.md", "server/world/otmmo.otbm (silueta construida)"]
@@ -453,6 +453,36 @@
      "caja": [2400, 1380, 2560, 1600]
     }
    ]
+  },
+  {
+   "n": 8,
+   "nombre": "Mesetas del Viento Roto",
+   "bandas": "70-80",
+   "caja": [1180, 260, 1780, 840],
+   "estado": "construida 25-oct (candidato en maps/staging, sin publicar)",
+   "sub": [
+    {
+     "nombre": "Rocavento",
+     "caja": [1398, 588, 1580, 712]
+    },
+    {
+     "nombre": "Meseta del Yunque (piso 6)",
+     "caja": [1210, 285, 1400, 475]
+    },
+    {
+     "nombre": "Meseta de las Torres (piso 6)",
+     "caja": [1585, 360, 1755, 605]
+    },
+    {
+     "nombre": "Meseta de la Batería (piso 6)",
+     "caja": [1410, 275, 1595, 435]
+    },
+    {
+     "nombre": "Cabo del Viento Roto",
+     "caja": [1710, 798, 1762, 852]
+    }
+   ],
+   "nota": "primera región de la costa continental; Escarpas al norte, oeste y este (el continente sigue: regiones 9 y 10)"
   }
  ],
  "transitos": [
@@ -497,6 +527,13 @@
    "entre": [1, 7],
    "caja": [1614, 1470, 1622, 1472],
    "nota": "barco (teletransporte con texto); solo tras H12 de la región 6"
+  },
+  {
+   "id": "T6",
+   "nombre": "Portal 2",
+   "entre": [1, 8],
+   "caja": [1564, 1432, 1564, 1432],
+   "nota": "portal (Lua) del malecón de Vigilia al Patio de las Luces de Rocavento (1548,674); solo tras T12 de la región 7 (storage 47270)"
   }
  ],
  "caminos": [
@@ -646,6 +683,26 @@
    "n": "Santuario de los Juramentos",
    "p": [178, 2792],
    "k": "dungeon"
+  },
+  {
+   "n": "Rocavento",
+   "p": [1491, 652],
+   "k": "ciudad"
+  },
+  {
+   "n": "Fallas del Trueno",
+   "p": [1300, 640],
+   "k": "cueva"
+  },
+  {
+   "n": "Batería del Cielo",
+   "p": [1502, 316],
+   "k": "dungeon"
+  },
+  {
+   "n": "Faro del Viento Roto",
+   "p": [1736, 824],
+   "k": "faro"
   }
  ],
  "transporte": {
@@ -677,7 +734,8 @@
     "nombre": "Muelle norte de Salmuera",
     "pos": [996, 1958],
     "ruta": "costa occidental y continente (regiones 8-10)",
-    "fuera_mapa": [500, 1850]
+    "fuera_mapa": [500, 1850],
+    "nota": "revisable (región 8, decisión 1): el continente está al norte; esta salida queda para un barco a la región 9 o se borra"
    },
    {
     "id": "hollin",
@@ -699,6 +757,13 @@
     "pos": [2046, 1503],
     "ruta": "La Perseverante al Muelle del Faro",
     "estado": "construido (candidato)"
+   },
+   {
+    "id": "rocavento_patio",
+    "nombre": "Patio de las Luces (Rocavento)",
+    "pos": [1548, 669],
+    "ruta": "portal de vuelta al malecón de Vigilia",
+    "estado": "construido (candidato)"
    }
   ],
   "portales": [
@@ -711,10 +776,11 @@
    },
    {
     "id": "portal2",
-    "pos": [1562, 1432],
-    "destino": "continente",
-    "abre": "tras la región 7",
-    "nota": "posición sin decidir"
+    "pos": [1564, 1432],
+    "destino": "Rocavento (Patio de las Luces, 1548,674)",
+    "abre": "T12 de la región 7 (storage 47270)",
+    "nota": "construido (candidato): campo de fuerza que pone npcs/mesetas.lua; vuelta desde el Patio (1548,669)",
+    "estado": "construido (candidato)"
    },
    {
     "id": "portal3",

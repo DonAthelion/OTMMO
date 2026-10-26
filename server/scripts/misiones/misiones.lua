@@ -39,6 +39,8 @@ Misiones.TABLONES = {
 	raiz = { nombre = "Atril de Raízpuerto", pos = Position(488, 2859, 7), item = 28268, aid = 46407 },
 	-- Bóvedas de Micelio: atril de la plaza de las Candelas de Candela Baja (construir_micelio.mts, MicelioPlano.tablon); sin el mapa publicado no se crea
 	candela = { nombre = "Atril de Candela Baja", pos = Position(2178, 1494, 7), item = 28268, aid = 46408 },
+	-- Mesetas del Viento Roto: atril de la plaza mayor de Rocavento (construir_mesetas.mts, MesetasPlano.tablon); sin el mapa publicado no se crea
+	rocavento = { nombre = "Atril de Rocavento", pos = Position(1488, 649, 7), item = 28268, aid = 46411 },
 }
 
 local estado = {} -- [guid] = { [id] = { estado, prog = { [i] = n }, fecha } }

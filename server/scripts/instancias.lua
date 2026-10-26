@@ -190,7 +190,8 @@ local function cargar(h, alTerminar)
 end
 
 -- ── API ───────────────────────────────────────────────────────────────────────────────────────────────────────────
---- def: plantilla (archivo en I.RUTA o ruta completa), filas {n…} (0-31), cada (opcional: usar 1 columna de cada n), ancho, alto (≤ 64), pisos {zmin, zmax},
+--- def: plantilla (archivo en I.RUTA o ruta completa), filas {n…} (0-31), cada (opcional: usar 1 columna de cada n), desfase
+--- (opcional: cuál de esas n columnas, 0 por defecto), ancho, alto (≤ 64), pisos {zmin, zmax},
 --- llegada {x, y, z} relativa (debe tener suelo: así se sabe que la carga fue bien), precargar (huecos listos al arrancar).
 function I.registrar(nombre, def)
 	assert(def.plantilla and def.filas and def.llegada, "Instancias.registrar: faltan plantilla, filas o llegada")
@@ -210,7 +211,10 @@ function I.registrar(nombre, def)
 			if not h then
 				-- cada = n: solo una columna de cada n (con plantillas de 56 de lado, cada = 2 deja ≥ 72 casillas entre
 				-- copias vecinas en vez de 8: ni la vista del cliente ni la de los monstruos llegan a la de al lado, D38)
-				local saltar = def.cada and def.cada > 1 and col % def.cada ~= 0
+				-- desfase = d: la columna que se usa de cada n es la d (0 por defecto). La Batería del Cielo (región 8) usa las
+				-- filas impares 1 y 3 con cada = 2 y desfase = 1: sus copias quedan en diagonal de las de las filas pares, a 8
+				-- casillas en x y en y de la más cercana (fuera de la vista del cliente)
+				local saltar = def.cada and def.cada > 1 and col % def.cada ~= (def.desfase or 0) % def.cada
 				I.huecos[k] = { fila = fila, col = col, tipo = nombre, estado = (I.EVITAR[k] or saltar) and "evitado" or "nuevo", cargas = 0 }
 			end
 		end

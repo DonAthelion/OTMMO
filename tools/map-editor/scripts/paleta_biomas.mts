@@ -25,7 +25,9 @@ export const BIOMAS_PALETA = ['monte', 'brezal', 'bosque', 'ribera', 'aliso', 'c
   // región 6, Isla de la Raíz Antigua (construir_raiz.mts): selva alta de verde esmeralda y dorado; las Calvas, gris ceniza
   'raiz_ribera', 'raiz_bosque', 'raiz_claros', 'raiz_canada', 'raiz_calvas', 'raiz_pueblo', 'raiz_meseta',
   // región 7, Bóvedas de Micelio (construir_micelio.mts): micelio blanco-violeta y ocre, setas faroles azules y ámbar
-  'micelio_fondeadero', 'micelio_llanura', 'micelio_bosque', 'micelio_cantera', 'micelio_crater', 'micelio_pueblo']
+  'micelio_fondeadero', 'micelio_llanura', 'micelio_bosque', 'micelio_cantera', 'micelio_crater', 'micelio_pueblo',
+  // región 8, Mesetas del Viento Roto (construir_mesetas.mts): estepa roja y ocre, hierba seca, árboles torcidos por el viento
+  'mesetas_costa', 'mesetas_llanos', 'mesetas_canon', 'mesetas_meseta', 'mesetas_bateria', 'mesetas_pueblo']
 // Las Calvas mezclan verde y gris a manchas (la ceniza «avanza»): misma prueba en suelo() y deco()
 export const calvaGris = (x: number, y: number) => fbm(x, y, 11, S + 40) > 0.56
 
@@ -89,6 +91,13 @@ export function suelo(b: string, x: number, y: number, c: Ctx): string {
     case 'micelio_cantera': return g > 0.55 ? 'white gravel' : n > 0.66 ? 'basalt floor' : 'dirt'
     case 'micelio_crater': return g > 0.45 ? 'mushroom sponge' : 'mold floor'
     case 'micelio_pueblo': return g > 0.6 ? 'mold floor' : 'dirt'
+    // Mesetas del Viento Roto: sin verde de bosque, sin nieve, sin setas (plano región 8 §6)
+    case 'mesetas_costa': return c.agua <= 2 ? (m > 0.5 ? 'dark sand' : 'brown sand') : g > 0.6 ? 'rocky ground' : n > 0.7 ? 'dry earth' : 'grass (dried)'
+    case 'mesetas_llanos': return g > 0.64 ? 'dry earth' : n > 0.78 ? 'rocky red floor' : 'grass (dried)'
+    case 'mesetas_canon': return g > 0.5 ? 'rocky red floor' : n > 0.66 ? 'dry earth' : 'rocky ground'
+    case 'mesetas_meseta': return g > 0.58 ? 'rocky red floor' : n > 0.74 ? 'dry earth' : 'grass (dried)'
+    case 'mesetas_bateria': return g > 0.45 ? 'rocky red floor' : n > 0.6 ? 'rocky ground' : 'dry earth'
+    case 'mesetas_pueblo': return g > 0.6 ? 'dry earth' : 'grass (dried)'
     case 'cienaga':   // agua oscura con islotes de barro negro (los islotes no deben unirse: lo comprueba el BFS)
       if (pozo > 0.74 && n > 0.5) return 'darkest mud'
       return g > 0.5 ? 'dirty water' : 'dark swamp'
@@ -112,6 +121,8 @@ const L = {
   // Bóvedas de Micelio: setas pequeñas (se pisan), setas grandes (no se pisan), setas faroles (luz azul y ámbar), esporas
   setasPeq: [15121, 15122, 15123, 3918, 3919], setasGrandes: [3903, 3904, 3905, 15130, 15131, 15133, 15134, 15136, 15124, 15125, 9894, 9896],
   setasLuz: [15127, 15128, 3908, 3909, 3910, 3911], esporas: [15705, 15706, 15707, 15708],
+  // Mesetas del Viento Roto: árboles muertos y torcidos por el viento, tocones, matorral seco
+  torcidos: [7969, 7970], viento: [25476, 25477, 25478, 25479, 25480], tocones: [7957, 7958, 7959, 7960, 7961, 7962, 7963], rattle: [9960, 9961],
 }
 // los huesos sueltos 6394-6400 y las grietas 6284/6285 son piezas de muro (validar_orientacion los toma por muros mal puestos)
 export const OBJETOS_PALETA = [...new Set(Object.values(L).flat())]
@@ -289,6 +300,31 @@ export function deco(b: string, x: number, y: number, c: Ctx, r: number, s: stri
       return t(0.12) ? el([...L.setasPeq, ...L.esporas], r) : null
     case 'micelio_pueblo':
       return t(0.04) ? el([...L.setasPeq, ...L.esporas], r) : null
+    case 'mesetas_costa':   // guijarros, conchas y algo de matorral; casi nada que bloquee (la orilla se cruza)
+      if (c.agua <= 2) return t(0.05) ? el([...L.conchas, ...L.piedras], r) : null
+      if (c.libre && t(enMancha ? 0.03 : 0.004)) return el(L.torcidos, r)
+      if (c.libre && t(0.02)) return el(L.matasSecas, r)
+      if (t(0.04)) return el([...L.matas, ...L.piedras], r)
+      return t(0.008) ? el(L.huesos, r) : null
+    case 'mesetas_llanos':   // estepa: matas secas, algún árbol del viento suelto, tocones y huesos
+      if (c.libre && t(enMancha ? 0.035 : 0.005)) return el([...L.viento, ...L.torcidos], r)
+      if (c.libre && t(0.012)) return el(L.rattle, r)
+      if (c.libre && t(0.03)) return el([...L.matasSecas, ...L.tocones], r)
+      if (t(0.08)) return el([...L.matas, ...L.piedras], r)
+      return t(0.006) ? el(L.huesos, r) : null
+    case 'mesetas_canon':   // pasillos de roca: piedras, poco verde
+      if (t(0.08)) return el(L.piedras, r)
+      return t(0.03) ? el(L.matas, r) : null
+    case 'mesetas_meseta':   // la planicie alta: viento, árboles torcidos en grupos, matas
+      if (c.libre && t(enMancha ? 0.06 : 0.006)) return el([...L.torcidos, ...L.viento], r)
+      if (c.libre && t(0.025)) return el([...L.matasSecas, ...L.tocones], r)
+      if (t(0.08)) return el([...L.matas, ...L.piedras], r)
+      return t(0.005) ? el(L.huesos, r) : null
+    case 'mesetas_bateria':   // alrededor de la fortaleza: cascotes, huesos, casi nada vivo
+      if (t(0.06)) return el([...L.piedras, ...L.huesos], r)
+      return t(0.02) ? el(L.matas, r) : null
+    case 'mesetas_pueblo':
+      return t(0.03) ? el(L.matas, r) : null
     default:   // monte
       if (c.libre && t(enMancha ? 0.22 : 0.012)) return r < 0.7 ? el(L.frondosos, r) : el(L.abetos, r)
       if (c.libre && t(enMancha || mancha > 0.48 ? 0.05 : 0.01)) return el(L.arbustos, r)

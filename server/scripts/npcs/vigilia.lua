@@ -235,6 +235,12 @@ local NPCS = {
 			elseif (msg:find("tasacion") or msg:find("levante")) and player:getStorageValue(47260) == 1 then
 				-- región 7 (misiones/datos_micelio.lua): tras H12 de la Raíz, Anselmo manda al este por medio de Hesper
 				return decir(npc, player, h, "Levante... Mi maestro decía que el farero de Levante llevaba la cuenta de lo que pedía su luz. Una tasación. Hesper sabe llegar al este: el barco sale del muelle, ahí abajo, junto a esta torre.")
+			elseif (msg:find("ardamar") or msg:find("corona")) and player:getStorageValue(47343) == 1 then
+				-- región 8 (misiones/datos_mesetas.lua): tras «Lo que queda de una luz», el rumbo a la región 9
+				return decir(npc, player, h, "La Corona de Ardamar tenía su propio faro. Si el sello de la orden es de su Regencia, allí empezó lo de aquella noche. No sé qué queda en Ardamar. Sé que alguien allí firmaba.")
+			elseif (msg:find("continente") or msg:find("portal")) and player:getStorageValue(47270) == 1 then
+				-- región 8 (misiones/datos_mesetas.lua): el Portal 2 del malecón lleva a Rocavento
+				return decir(npc, player, h, "El Portal 2 del malecón se encendió cuando trajiste la página de Edric. Al otro lado hay una costa que truena. Dicen que allí había un faro, el del Viento Roto.")
 			elseif msg:find("faro") then
 				return decir(npc, player, h, "Vigilia nació alrededor de esta luz. Yo solo la mantengo encendida, y cada invierno cuesta más. Pregúntame por la {linterna}, si quieres, o por los {fuegos}.")
 			end

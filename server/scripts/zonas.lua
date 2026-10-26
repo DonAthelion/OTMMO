@@ -91,6 +91,18 @@ local ZONAS = {
 	{ 2345, 1275, 2465, 1370, 7, 7, 2, "Cráter del Archivo", "Bóvedas de Micelio", 1 },
 	{ 2190, 1565, 2360, 1705, 8, 12, 2, "Sima del Eco", "Niveles 61 a 68", 1 },
 	{ 1614, 1470, 1622, 1472, 7, 7, 3, "Muelle del Faro", "La Perseverante zarpa al este", 1 },
+	-- Mesetas del Viento Roto (construir_mesetas.mts; mesetas/plano.lua): solo se ven con el mapa publicado
+	{ 1180, 260, 1780, 880, 5, 7, 1, "Mesetas del Viento Roto", "Niveles 70 a 80 · el continente", 1 },
+	{ 1398, 588, 1580, 712, 6, 7, 3, "Rocavento", "Ciudad de la Guarnición · niveles 70 a 80", 1 },
+	{ 1540, 664, 1556, 684, 7, 7, 4, "Patio de las Luces", "Rocavento · el portal de Vigilia", 1 },
+	{ 1180, 740, 1780, 880, 7, 7, 2, "Costa de los Pecios", "Mesetas del Viento Roto", 1 },
+	{ 1180, 440, 1420, 760, 7, 7, 2, "Llanos del Viento", "Mesetas del Viento Roto", 1 },
+	{ 1380, 430, 1612, 600, 7, 7, 2, "Cañón del Viento", "Mesetas del Viento Roto", 1 },
+	{ 1210, 285, 1400, 475, 6, 6, 2, "Meseta del Yunque", "Mesetas del Viento Roto", 1 },
+	{ 1585, 360, 1755, 605, 6, 6, 2, "Meseta de las Torres", "Mesetas del Viento Roto", 1 },
+	{ 1410, 275, 1595, 435, 6, 6, 2, "Meseta de la Batería", "Donde se apuntó contra la luz", 1 },
+	{ 1710, 798, 1762, 852, 7, 7, 3, "Cabo del Viento Roto", "El faro que derribaron", 1 },
+	{ 1275, 515, 1445, 650, 8, 12, 2, "Fallas del Trueno", "Niveles 72 a 78", 1 },
 	-- Copias de mazmorra (filas de 64 casillas desde y = 4096; cada copia ocupa «cada» filas)
 	{ 4096, 4096, 6143, 4351, 0, 15, 5, "La Fortaleza de los Bandidos", "Mazmorra · de 2 a 4 aventureros", 0 },
 	{ 4096, 4352, 6143, 4607, 0, 15, 5, "El salón de Gorruk", "Mazmorra · de 2 a 4 aventureros", 0 },
@@ -100,6 +112,9 @@ local ZONAS = {
 	{ 4096, 5376, 6143, 5631, 0, 15, 5, "La Fundición del Sol Roto", "Mazmorra · de 2 a 4 aventureros", 0 },
 	{ 4096, 5120, 6143, 5375, 0, 15, 5, "El Santuario de los Juramentos", "Mazmorra · de 2 a 4 aventureros", 0 },
 	{ 4096, 4864, 6143, 5119, 0, 15, 5, "El Archivo de los Nombres", "Mazmorra · de 2 a 4 aventureros", 0 },
+	-- la Batería del Cielo usa las filas IMPARES 1 y 3 (columnas impares) dentro del bloque de la Fortaleza: prioridad 6
+	{ 4096, 4160, 6143, 4223, 0, 15, 6, "La Batería del Cielo", "Mazmorra · de 2 a 4 aventureros", 0 },
+	{ 4096, 4288, 6143, 4351, 0, 15, 6, "La Batería del Cielo", "Mazmorra · de 2 a 4 aventureros", 0 },
 }
 
 local CP = { ["á"] = "\225", ["é"] = "\233", ["í"] = "\237", ["ó"] = "\243", ["ú"] = "\250", ["ñ"] = "\241",

@@ -76,6 +76,16 @@ PROPIOS = {
 		<attribute key="description" value="Una deuda con el sello de una balanza. No es moneda: se cambia en Candela Baja, con Gresh. Usalo junto a alguien Tasado para absolverlo."/>
 		<attribute key="weight" value="1"/>
 	</item>""",  # era «gold token»; el Pagaré de las Bóvedas de Micelio (server/scripts/micelio/recargo.lua)
+    19369: """<item id="19369" article="un" name="ojo de la tempestad" plural="ojos de la tempestad">
+		<attribute key="primarytype" value="taming items"/>
+		<attribute key="description" value="Lo llevaba el Mariscal Lorre en el pecho. Sirve para domar un caballo de tormenta (nivel 30). Usalo."/>
+		<attribute key="weight" value="150"/>
+	</item>""",  # era «eye of the storm»; trofeo del Mariscal Lorre (Batería del Cielo) → montura 51 «Tempest»
+    22722: """<item id="22722" article="una" name="chispa de tormenta" plural="chispas de tormenta">
+		<attribute key="primarytype" value="valuables"/>
+		<attribute key="description" value="Lo que el cobre de un pararrayos guarda de un rayo. No es moneda: se cambia en Rocavento, con Casimiro."/>
+		<attribute key="weight" value="1"/>
+	</item>""",  # era «copper token»; la Chispa de las Mesetas del Viento Roto (server/scripts/mesetas/tormenta.lua)
 }
 PESOS = {"5880": 50, "5901": 100, "3115": 100, "3577": 100, "5909": 50}  # mineral de hierro, madera, hueso, carne, tela
 
@@ -281,12 +291,35 @@ AJUSTES_MICELIO = {
     12603: {"nivel": 68, "nivel_magico": 8},                                                # wand of dimensions → varita del Recibo
 }
 AJUSTES.update(AJUSTES_MICELIO)
-MIGRACION = "micelio-60-70"
-# semilla.lua tiene UNA sola EquipoMigracion: lleva las piezas de la Costa, la Cicatriz y la Raíz además de las de las
-# Bóvedas, para que una base que aún no aplicó «costa-30-40», «cicatriz-40-50» o «raiz-50-60» las reciba igual
-# (equipo.lua solo toca las filas que nadie ha editado: en una base que ya las aplicó, esas filas tienen actualizado_por
-# y no se repiten)
-MIGRACION_FILAS = {**AJUSTES_COSTA, **AJUSTES_CICATRIZ, **AJUSTES_RAIZ, **AJUSTES_MICELIO}
+# Mesetas del Viento Roto (región 8, 70-80; vault OT-MMO/mapas/region-8/plano.md §10): misiones y Batería del Cielo
+AJUSTES_MESETAS = {
+    # nivel 72 (rara: misiones de la cadena y secundarias)
+    11687: {"tipo": "tela", "nivel": 72, "mana": 430, "vida": 140},                         # royal scale robe → túnica de la Guarnición
+    16105: {"tipo": "cuero", "nivel": 72, "vida": 320, "distancia": 8},                     # gill coat → chaqueta de cazador de grifos
+    11651: {"tipo": "placas", "nivel": 72, "vida": 360, "escudo": 6},                       # elite draken mail → cota de la Guarnición
+    3392: {"tipo": "placas", "nivel": 72, "vida": 170},                                     # royal helmet → yelmo de Rocavento
+    3319: {"nivel": 72, "cuerpo": 8},                                                       # stonecutter axe → hacha del cantero del viento
+    8023: {"nivel": 72, "distancia": 8},                                                    # royal crossbow → ballesta de la muralla
+    30400: {"nivel": 72, "nivel_magico": 8},                                                # cobra rod → vara del Cañón
+    30399: {"nivel": 72, "nivel_magico": 8},                                                # cobra wand → varita del rayo
+    # nivel 78 (épica: «El Mariscal» y la Batería del Cielo)
+    44623: {"tipo": "tela", "nivel": 78, "mana": 480, "vida": 160},                         # arcane dragon robe → túnica del Puesto de Mando
+    44622: {"tipo": "cuero", "nivel": 78, "vida": 360, "distancia": 9},                     # unerring dragon scale armor → jubón del artillero
+    22526: {"tipo": "placas", "nivel": 78, "vida": 400, "escudo": 7},                       # thunderheart platemail → coraza del trueno
+    16109: {"tipo": "placas", "nivel": 78, "vida": 190},                                    # prismatic helmet → yelmo de la Batería
+    32617: {"tipo": "placas", "nivel": 78, "vida": 210, "armadura": 2},                     # fabulous legs → grebas del Mariscal
+    3309: {"nivel": 78, "cuerpo": 9},                                                       # thunder hammer → martillo del trueno
+    8026: {"nivel": 78, "distancia": 9},                                                    # warsinger bow → arco del Viento Roto
+    34151: {"nivel": 78, "nivel_magico": 9},                                                # lion rod → vara de la Batería
+    34152: {"nivel": 78, "nivel_magico": 9},                                                # lion wand → varita del Mariscal
+}
+AJUSTES.update(AJUSTES_MESETAS)
+MIGRACION = "mesetas-70-80"
+# semilla.lua tiene UNA sola EquipoMigracion: lleva las piezas de la Costa, la Cicatriz, la Raíz y el Micelio además de
+# las de las Mesetas, para que una base que aún no aplicó «costa-30-40», «cicatriz-40-50», «raiz-50-60» o «micelio-60-70»
+# las reciba igual (equipo.lua solo toca las filas que nadie ha editado: en una base que ya las aplicó, esas filas tienen
+# actualizado_por y no se repiten)
+MIGRACION_FILAS = {**AJUSTES_COSTA, **AJUSTES_CICATRIZ, **AJUSTES_RAIZ, **AJUSTES_MICELIO, **AJUSTES_MESETAS}
 
 
 def clases_de(voc):

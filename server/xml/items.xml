@@ -38864,7 +38864,9 @@
 		</attribute>
 	</item>
 	<item fromid="19367" toid="19368" name="RESERVED SPRITE"/>
-	<item id="19369" article="an" name="eye of the storm">
+	<item id="19369" article="un" name="ojo de la tempestad" plural="ojos de la tempestad">
+		<attribute key="primarytype" value="taming items"/>
+		<attribute key="description" value="Lo llevaba el Mariscal Lorre en el pecho. Sirve para domar un caballo de tormenta (nivel 30). Usalo."/>
 		<attribute key="weight" value="150"/>
 	</item>
 	<item id="19370" name="RESERVED SPRITE"/>
@@ -44285,9 +44287,10 @@ Awarded by TibiaMisterios.com.br"/>
 		<attribute key="description" value="Una deuda con el sello de una balanza. No es moneda: se cambia en Candela Baja, con Gresh. Usalo junto a alguien Tasado para absolverlo."/>
 		<attribute key="weight" value="1"/>
 	</item>
-	<item id="22722" article="a" name="copper token" plural="copper tokens">
+	<item id="22722" article="una" name="chispa de tormenta" plural="chispas de tormenta">
 		<attribute key="primarytype" value="valuables"/>
-		<attribute key="weight" value="20"/>
+		<attribute key="description" value="Lo que el cobre de un pararrayos guarda de un rayo. No es moneda: se cambia en Rocavento, con Casimiro."/>
+		<attribute key="weight" value="1"/>
 	</item>
 	<item id="22723" article="a" name="platinum token" plural="platinum tokens">
 		<attribute key="primarytype" value="valuables"/>

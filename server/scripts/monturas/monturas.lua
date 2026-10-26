@@ -35,6 +35,9 @@ Monturas.RARAS = {
 	-- Bóvedas de Micelio (25-oct): «Mould Shell» (96, sin premium en mounts.xml, clientid 887), el caparazón cubierto de
 	-- moho; probado en el cliente con humanos montados (128, 130, 131, 136): se lee bien (plan B, Cave Tarantula 117)
 	[36972] = { id = 96, nombre = "caparazón de moho" }, -- caparazón cubierto de moho (El Tasador)
+	-- Mesetas del Viento Roto (25-oct): «Tempest» (51, sin premium en mounts.xml, clientid 630), el caballo de tormenta;
+	-- probado en el cliente con humanos montados (128, 130, 131, 136): se lee bien (plan B, Steelbeak 34)
+	[19369] = { id = 51, nombre = "caballo de tormenta" }, -- ojo de la tempestad (El Mariscal Lorre)
 }
 
 -- Qué trofeo suelta cada jefe. Los de dungeon lo tiran dentro de su reparto de botín, una tirada personal por cada vivo
@@ -47,6 +50,7 @@ Monturas.JEFES = {
 	["Maese Urd"] = 16153, -- Fundición del Sol Roto (fundicion/fundicion.lua)
 	["Guardian de Corteza"] = 7397, -- Santuario de los Juramentos (santuario/santuario.lua)
 	["El Tasador"] = 36972, -- Archivo de los Nombres (archivo/archivo.lua)
+	["El Mariscal Lorre"] = 19369, -- Batería del Cielo (bateria/bateria.lua)
 }
 local JEFES_DE_MUNDO = { ["Garra Blanca"] = true }
 

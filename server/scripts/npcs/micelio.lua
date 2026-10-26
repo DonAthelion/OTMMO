@@ -246,6 +246,9 @@ local NPCS = {
 		responder = function(npc, player, msg, h)
 			if msg:find("faro") or msg:find("levante") or msg:find("cadencia") then
 				return decir(npc, player, h, "En el cabo noroeste está el Faro de Levante, apagado. Dos, uno y uno: esa era su cadencia. Si apuntas la placa, me traes una hoja del portulano.")
+			elseif msg:find("corona") or msg:find("ardamar") then
+				-- región 8 (S16 «El otro faro», misiones/datos_mesetas.lua)
+				return decir(npc, player, h, "La Corona de Ardamar: uno y cuatro. Lo copié de un portulano que trajo un cautivo de la capital. Un faro en medio de una corte. Raro sitio para una luz.")
 			elseif msg:find("tilo") then
 				return decir(npc, player, h, "Tilo me escribe desde la Raíz. Dice que allí tallaron «y no volverá» en los juramentos. Aquí está la Cantera donde se tallaba.")
 			elseif msg:find("portulano") or msg:find("hoja") then

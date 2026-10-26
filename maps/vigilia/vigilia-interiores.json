@@ -828,6 +828,82 @@
      }
     }
    ]
+  },
+  {
+   "id": "rv-posada",
+   "nombre": "Rocavento: posada El Escudo Torcido (Berta)",
+   "tipo": "posada",
+   "semillas": [
+    {
+     "x": 1453,
+     "y": 642,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Berta",
+     "pos": {
+      "x": 1450,
+      "y": 633,
+      "z": 7
+     }
+    }
+   ],
+   "libres": [
+    {
+     "nombre": "hogar de Rocavento",
+     "pos": {
+      "x": 1458,
+      "y": 640,
+      "z": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "rv-botica",
+   "nombre": "Rocavento: botica (Bruno)",
+   "tipo": "tienda",
+   "semillas": [
+    {
+     "x": 1512,
+     "y": 642,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Bruno",
+     "pos": {
+      "x": 1512,
+      "y": 636,
+      "z": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "rv-biblioteca",
+   "nombre": "Rocavento: biblioteca de la Guarnición (Adelia)",
+   "tipo": "tienda",
+   "semillas": [
+    {
+     "x": 1477,
+     "y": 642,
+     "z": 7
+    }
+   ],
+   "npc": [
+    {
+     "nombre": "Adelia",
+     "pos": {
+      "x": 1477,
+      "y": 636,
+      "z": 7
+     }
+    }
+   ]
   }
  ],
  "origenes_extra": [
@@ -841,6 +917,12 @@
    "nombre": "Fondeadero de Esporas",
    "x": 2048,
    "y": 1503,
+   "z": 7
+  },
+  {
+   "nombre": "Patio de las Luces",
+   "x": 1548,
+   "y": 674,
    "z": 7
   }
  ]

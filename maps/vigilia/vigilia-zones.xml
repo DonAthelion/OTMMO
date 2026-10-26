@@ -71,4 +71,14 @@
 	<zone name="Crater del Archivo" zoneid="106" />
 	<zone name="Sima del Eco" zoneid="107" />
 	<zone name="Muelle del Faro" zoneid="108" />
+	<zone name="Mesetas del Viento Roto" zoneid="110" />
+	<zone name="Rocavento" zoneid="111" />
+	<zone name="Costa de los Pecios" zoneid="112" />
+	<zone name="Llanos del Viento" zoneid="113" />
+	<zone name="Meseta del Yunque" zoneid="114" />
+	<zone name="Meseta de las Torres" zoneid="115" />
+	<zone name="Meseta de la Bateria" zoneid="116" />
+	<zone name="Fallas del Trueno" zoneid="117" />
+	<zone name="Cabo del Viento Roto" zoneid="118" />
+	<zone name="Canon del Viento" zoneid="119" />
 </zones>
