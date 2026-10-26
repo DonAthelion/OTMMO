@@ -739,13 +739,12 @@ local function vigilarEspera(inst)
 	for clave, j in pairs(inst.datos.jefes) do
 		local c = j.estado == "ESPERA" and Creature(j.id)
 		if c then
-			local sitio = inst:pos(PL().P[clave])
-			if c:getTarget() and inst.hecho[req[clave]] then
+			Dungeon.vigilarEspera(c, inst:pos(PL().P[clave]), function()
 				j.estado = "COMBATE"
 				INICIO[clave](inst, j)
-			elseif c:getPosition():getDistance(sitio) > 1 then
-				c:teleportTo(sitio, true)
-			end
+			end, function()
+				return inst.hecho[req[clave]]
+			end)
 		end
 	end
 end

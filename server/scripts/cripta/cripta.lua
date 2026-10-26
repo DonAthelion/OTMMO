@@ -737,7 +737,13 @@ end
 
 local function tickRey(inst)
 	local rey = Creature(inst.reyId or 0)
-	if not rey or inst.estado == "ESPERA" or inst.estado == "DERROTA" then
+	if rey and inst.estado == "ESPERA" then -- quieto en el trono hasta el primer golpe o conjuro (Dungeon.vigilarEspera)
+		Dungeon.vigilarEspera(rey, pos(inst.copia, P.rey), function()
+			cambiarEstado(inst, rey, "FASE_1")
+		end)
+		return
+	end
+	if not rey or inst.estado == "DERROTA" then
 		return
 	end
 	if #jugadoresEnTrono(inst) == 0 then -- el grupo murió o huyó: el jefe se reinicia

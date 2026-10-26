@@ -28,6 +28,22 @@ D.LUZ = { [2928] = 2929, [2930] = 2931, [30252] = 30253 } -- apagada -> encendid
 D.HOGUERA = { apagada = 30252, encendida = 30254 }
 D.BARRERA = 27309 -- barricada de tablones (unpass)
 
+-- Jefe en ESPERA (común a todas las instancias): quieto en su sitio hasta que alguien lo golpea o lanza un conjuro
+-- hostil (eso lo despierta en su onHealthChange). Si es él quien elige objetivo (alguien entró en su radio de aviso),
+-- se despierta igual para cerrar la arena en vez de pegar con la puerta abierta; si no, se le devuelve a su sitio.
+-- c: la criatura; sitio: Position; despertar(): pasa al estado de combate; puede(): opcional, false = aún no toca.
+-- Al reiniciar la instancia o tras un wipe, cada módulo vuelve a poner su estado en ESPERA y teletransporta al jefe.
+function D.vigilarEspera(c, sitio, despertar, puede)
+	if not c then
+		return
+	end
+	if c:getTarget() and (not puede or puede()) then
+		despertar()
+	elseif c:getPosition():getDistance(sitio) > 1 then
+		c:teleportTo(sitio, true)
+	end
+end
+
 D.tipos = D.tipos or {}
 D.abiertas = D.abiertas or {} -- [id] = inst
 D.serie = D.serie or 0

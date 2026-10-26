@@ -316,6 +316,15 @@ local function guardia(inst)
 	Avisos.secundario({ encuentro = encuentro(inst), texto = "Gorruk llama a su guardia", ms = 3000, jugadores = miembrosEnLinea(inst) })
 end
 
+local function despertarGorruk(inst)
+	inst.estado = "COMBATE"
+	inst.proximoPisoton = ahora() + 6000
+	inst.proximasEstalactitas = ahora() + 9000
+	barrera(inst, "trono", true)
+	Avisos.temporizador({ encuentro = encuentro(inst), habilidad = "Pisotón", ms = 6000, jugadores = miembrosEnLinea(inst) })
+	avisarGrupo(inst, "Las rocas caen y cierran el paso del trono detrás de ustedes.")
+end
+
 local function reiniciarGorruk(inst, gorruk)
 	inst.estado = "ESPERA"
 	inst.marcas = {}
@@ -343,6 +352,9 @@ local function tickGorruk(inst)
 			inst.presentado = true
 			Cine.dialogo(miembrosEnLinea(inst), "Gorruk Rompehielos", GORRUK_LOOK, "¿Vienen a quitarme la montaña? Antes les quito los huesos.", 3500)
 		end
+		Dungeon.vigilarEspera(gorruk, pos(inst.copia, P.gorruk), function()
+			despertarGorruk(inst)
+		end)
 		return
 	end
 	if #jugadoresEnSalon(inst) == 0 then
@@ -377,12 +389,7 @@ function danio.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 		inst.participantes[attacker:getGuid()] = attacker:getName()
 	end
 	if inst.estado == "ESPERA" then
-		inst.estado = "COMBATE"
-		inst.proximoPisoton = ahora() + 6000
-		inst.proximasEstalactitas = ahora() + 9000
-		barrera(inst, "trono", true)
-		Avisos.temporizador({ encuentro = encuentro(inst), habilidad = "Pisotón", ms = 6000, jugadores = miembrosEnLinea(inst) })
-		avisarGrupo(inst, "Las rocas caen y cierran el paso del trono detrás de ustedes.")
+		despertarGorruk(inst)
 	end
 	return primaryDamage, primaryType, secondaryDamage, secondaryType
 end
