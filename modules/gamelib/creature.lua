@@ -59,7 +59,7 @@ function getSkullImagePath(skullId)
     if skullId == SkullYellow then
         path = '/images/game/skulls/skull_yellow'
     elseif skullId == SkullGreen then
-        path = '/images/game/skulls/skull_green'
+        path = '/images/game/skulls/marca_grupo' -- OT-MMO: marca dorada #c7a86b en vez de la calavera verde del grupo
     elseif skullId == SkullWhite then
         path = '/images/game/skulls/skull_white'
     elseif skullId == SkullRed then
@@ -78,22 +78,12 @@ function getShieldImagePathAndBlink(shieldId)
         path, blink = '/images/game/shields/shield_yellow_white', false
     elseif shieldId == ShieldWhiteBlue then
         path, blink = '/images/game/shields/shield_blue_white', false
-    elseif shieldId == ShieldBlue then
-        path, blink = '/images/game/shields/shield_blue', false
-    elseif shieldId == ShieldYellow then
-        path, blink = '/images/game/shields/shield_yellow', false
-    elseif shieldId == ShieldBlueSharedExp then
-        path, blink = '/images/game/shields/shield_blue_shared', false
-    elseif shieldId == ShieldYellowSharedExp then
-        path, blink = '/images/game/shields/shield_yellow_shared', false
-    elseif shieldId == ShieldBlueNoSharedExpBlink then
-        path, blink = '/images/game/shields/shield_blue_not_shared', true
-    elseif shieldId == ShieldYellowNoSharedExpBlink then
-        path, blink = '/images/game/shields/shield_yellow_not_shared', true
-    elseif shieldId == ShieldBlueNoSharedExp then
-        path, blink = '/images/game/shields/shield_blue_not_shared', false
-    elseif shieldId == ShieldYellowNoSharedExp then
-        path, blink = '/images/game/shields/shield_yellow_not_shared', false
+    elseif shieldId == ShieldBlue or shieldId == ShieldYellow or shieldId == ShieldBlueSharedExp
+        or shieldId == ShieldYellowSharedExp or shieldId == ShieldBlueNoSharedExpBlink
+        or shieldId == ShieldYellowNoSharedExpBlink or shieldId == ShieldBlueNoSharedExp
+        or shieldId == ShieldYellowNoSharedExp then
+        -- OT-MMO: el escudo de grupo se oculta (imagen vacia); la marca dorada va en el hueco de la calavera
+        path, blink = '/images/game/skulls/vacio', false
     elseif shieldId == ShieldGray then
         path, blink = '/images/game/shields/shield_gray', false
     end
