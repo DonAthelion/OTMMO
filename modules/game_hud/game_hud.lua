@@ -56,6 +56,9 @@ local BOTONES = {
         if g_game.getFeature(GamePVPMode) then g_game.setPVPMode(activar and PVPRedFist or PVPWhiteDove) end
         aviso(activar and 'PvP activo fuera de zonas protegidas.' or 'Ataques a jugadores desactivados.')
     end },
+    { 'autobotin', 'Botín automático: apagado (clic para activar)', 'botin', function()
+        modules.game_autobotin.alternar()
+    end },
     { 'mas', 'Más', 'mas', function(boton) abrirMas(boton) end },
 }
 
@@ -189,12 +192,22 @@ function acomodarDerecha()
     end
 end
 
+-- Lo llama game_autobotin cuando el servidor dice si el botín automático está activo (también al entrar).
+function marcarAutobotin(on)
+    local b = botones.autobotin
+    if b then
+        b:setOn(on and true or false)
+        b:setTooltip(on and 'Botín automático: activo (clic para apagar)' or 'Botín automático: apagado (clic para activar)')
+    end
+end
+
 local function refrescarContadores()
     if botones.bloqueo then
         botones.bloqueo:setOn(OtmmoVentanas.bloqueada())
         botones.bloqueo:setTooltip(OtmmoVentanas.bloqueada() and 'UI bloqueada: clic para editar' or 'UI editable: clic para bloquear')
     end
     if botones.pvp then botones.pvp:setOn(not g_game.isSafeFight()) end
+    marcarAutobotin(modules.game_autobotin and modules.game_autobotin.activo())
     local m = modules.game_misiones
     contador(botones.misiones, m and m.getListas and m.getListas() or nil)
     local t = modules.game_talentos

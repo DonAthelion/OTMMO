@@ -1,0 +1,9 @@
+Module
+  name: game_autobotin
+  description: OT-MMO - interruptor del botin automatico por personaje (opcode 126; boton en el micromenu de game_hud)
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_autobotin ]
+  @onLoad: autobotinController:init()
+  @onUnload: autobotinController:terminate()
