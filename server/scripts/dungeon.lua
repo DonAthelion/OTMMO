@@ -29,17 +29,19 @@ D.HOGUERA = { apagada = 30252, encendida = 30254 }
 D.BARRERA = 27309 -- barricada de tablones (unpass)
 
 -- Jefe en ESPERA (común a todas las instancias): quieto en su sitio hasta que alguien lo golpea o lanza un conjuro
--- hostil (eso lo despierta en su onHealthChange). Si es él quien elige objetivo (alguien entró en su radio de aviso),
--- se despierta igual para cerrar la arena en vez de pegar con la puerta abierta; si no, se le devuelve a su sitio.
--- c: la criatura; sitio: Position; despertar(): pasa al estado de combate; puede(): opcional, false = aún no toca.
+-- hostil (eso lo despierta en su onHealthChange). Si elige objetivo porque alguien entró en su radio, se le quita
+-- (26-oct, plan de raids §7: no ataca ni se mueve hasta que lo atacan) y se le devuelve a su sitio.
+-- c: la criatura; sitio: Position. despertar/puede ya no se usan aquí (se conservan para no tocar a los llamadores).
 -- Al reiniciar la instancia o tras un wipe, cada módulo vuelve a poner su estado en ESPERA y teletransporta al jefe.
 function D.vigilarEspera(c, sitio, despertar, puede)
 	if not c then
 		return
 	end
-	if c:getTarget() and (not puede or puede()) then
-		despertar()
-	elseif c:getPosition():getDistance(sitio) > 1 then
+	if c:getTarget() then
+		pcall(function() c:setTarget(nil) end)
+		pcall(function() c:setFollowCreature(nil) end)
+	end
+	if c:getPosition():getDistance(sitio) > 1 then
 		c:teleportTo(sitio, true)
 	end
 end
