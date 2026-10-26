@@ -413,6 +413,11 @@ def escribir_creditos():
                "modificación y se indica en su fila, junto con el recoloreado si lo hay).", "",
            "## Otros", "",
            "- Tipografía Geist (Vercel), licencia SIL Open Font License 1.1 (`client/otclient/data/fonts/ttf/OFL-Geist.txt`).", ""]
+    # Lo que va después de MARCA_MANUAL (ilustraciones de la web, etc.) se escribe a mano y se conserva al regenerar.
+    MARCA_MANUAL = "<!-- A mano: lo que sigue no lo genera este script. -->"
+    previo = CREDITOS.read_text(encoding="utf-8") if CREDITOS.exists() else ""
+    if MARCA_MANUAL in previo:
+        md.append(previo[previo.index(MARCA_MANUAL):].rstrip("\n") + "\n")
     CREDITOS.write_text("\n".join(md), encoding="utf-8")
 
     # datos de la página web

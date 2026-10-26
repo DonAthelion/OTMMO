@@ -57,3 +57,18 @@ Conversión técnica (no cambia el arte): los cuadros del formato 10.41 se recom
 ## Otros
 
 - Tipografía Geist (Vercel), licencia SIL Open Font License 1.1 (`client/otclient/data/fonts/ttf/OFL-Geist.txt`).
+<!-- A mano: lo que sigue no lo genera este script. -->
+
+## Ilustraciones de la web
+
+Las ilustraciones de la portada web (`web/portada/tema/otmmo/arte/`) se generaron con [PixelLab](https://pixellab.ai) el
+26-oct-2026 para VALDREN, con la suscripción del proyecto y según sus [términos de servicio](https://pixellab.ai/termsofservice).
+No usan sprites ni arte de Tibia/CipSoft. Ninguna se retocó a mano.
+
+| Archivo | Qué es | Herramienta |
+|---|---|---|
+| `faro-vigilia.png` (688×384) | El Último Faro de Vigilia de noche, con el puerto y los faros apagados al fondo | PixelLab Create Image (Pro) |
+| `clase-guardian.png`, `clase-druida.png`, `clase-hechicero.png`, `clase-cazador.png`, `clase-brujo.png` (128×128) | Retratos de las cinco clases | PixelLab Create Image (Pro), 1 de 4 candidatos |
+| `region-*.png` (320×180, 10 archivos) | Paisaje de cada región, del Bosque del Tuerto al Umbral de Brasa | PixelLab Create Image (Pro), con `faro-vigilia.png` como referencia de estilo |
+
+- Tipografía Cinzel (Natanael Gama), licencia SIL Open Font License 1.1, servida por Google Fonts en la portada web.

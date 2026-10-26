@@ -16,7 +16,7 @@ if ($id > 0) {
 	?>
 <article class="novedad novedad-sola">
 	<header class="cab-pagina">
-		<p class="miga"><a href="<?= oe(getLink('novedades')) ?>">Novedades</a></p>
+		<p class="miga"><a href="<?= oe(getLink('novedades')) ?>">Noticias</a></p>
 		<h1><?= oe($n['title']) ?></h1>
 		<p class="bajada"><time class="cifra" datetime="<?= date('c', (int)$n['date']) ?>"><?= otmmo_fecha((int)$n['date']) ?></time></p>
 	</header>
@@ -26,16 +26,17 @@ if ($id > 0) {
 	return;
 }
 
-$title = 'Novedades';
+$title = 'Noticias';
 $lista = $db->query('SELECT `id`, `title`, `body`, `date` FROM `myaac_news` WHERE `type` = 1 AND `hide` = 0 ORDER BY `date` DESC LIMIT 100')
 	->fetchAll(PDO::FETCH_ASSOC);
 ?>
-<header class="cab-pagina">
-	<h1>Novedades</h1>
-	<p class="bajada">Cambios en el juego, de lo más reciente a lo más antiguo.</p>
-</header>
+<?php otmmo_cabecera('Noticias', 'Lo nuevo en el juego, de lo más reciente a lo más antiguo.', otmmo_arte('faro-vigilia.png')); ?>
+<nav class="pestanas" aria-label="Noticias">
+	<a href="<?= oe(getLink('novedades')) ?>" aria-current="page">Noticias</a>
+	<a href="<?= oe(getLink('cambios')) ?>">Registro de cambios</a>
+</nav>
 <?php if (!$lista): ?>
-<p class="vacio">Todavía no hay novedades publicadas.</p>
+<p class="vacio">Todavía no hay noticias publicadas.</p>
 <?php else: ?>
 <ol class="lista-novedades">
 	<?php foreach ($lista as $n): ?>

@@ -76,6 +76,10 @@ uksort($porAutor, 'strcasecmp');
 <section class="bloque" aria-labelledby="t-otros">
 	<header class="bloque-cab"><h2 id="t-otros">Otros</h2></header>
 	<ul class="prosa" style="margin-top: 12px">
+		<li>Ilustraciones de esta web (el faro, los retratos de las clases y los paisajes de las regiones): generadas con
+			<a href="https://pixellab.ai" rel="noopener">PixelLab</a> para <?= oe(config('otmmo_nombre') ?: 'VALDREN') ?>. No usan arte de Tibia.</li>
+		<li>Tipografía <span class="fuerte">Cinzel</span> (Natanael Gama), licencia
+			<a href="https://openfontlicense.org/" rel="noopener license">SIL Open Font License 1.1</a>.</li>
 		<li>Tipografía <span class="fuerte">Geist</span> y <span class="fuerte">Geist Mono</span> (Vercel), licencia
 			<a href="https://openfontlicense.org/" rel="noopener license">SIL Open Font License 1.1</a>.</li>
 	</ul>

@@ -1,0 +1,4579 @@
+{
+ "_doc": "GENERADO por scripts/generar-wiki.py desde server/scripts y el vault: no editar a mano.",
+ "clases": [
+  {
+   "clave": "guardian",
+   "nombre": "Guardián",
+   "vocacion": 4,
+   "resumen": "tanque. Provoca, aguanta y controla.",
+   "ramas": [
+    {
+     "nombre": "Protector",
+     "rol": "Tanque",
+     "lema": "Mientras su escudo siga en pie, nadie del grupo cae.",
+     "firma": {
+      "nombre": "Golpe de Escudo",
+      "palabras": "golpe de escudo",
+      "mana": 15,
+      "espera": 6,
+      "texto": "Golpe con el escudo con el triple de amenaza; absorbes 20 + 2 por nivel de daño durante 6 s."
+     },
+     "activas": [
+      {
+       "nombre": "Muralla Viva",
+       "fila": 4,
+       "nivel": 40,
+       "mana": 40,
+       "espera": 60,
+       "texto": "Tú y los aliados a 2 casillas reciben un 20 % menos de daño durante 8 s."
+      },
+      {
+       "nombre": "Bastión Inquebrantable",
+       "fila": 7,
+       "nivel": 70,
+       "mana": 60,
+       "espera": 180,
+       "texto": "Durante 8 s ningún golpe te baja de 1 de vida y generas el doble de amenaza."
+      }
+     ],
+     "talentos": 15
+    },
+    {
+     "nombre": "Verdugo",
+     "rol": "Daño cuerpo a cuerpo",
+     "lema": "Un hacha a dos manos y ninguna prisa: la herida hace el resto.",
+     "firma": {
+      "nombre": "Tajo Sangriento",
+      "palabras": "tajo sangriento",
+      "mana": 15,
+      "espera": 6,
+      "texto": "Tajo de daño físico que deja al objetivo sangrando 6 s por otro tanto del golpe."
+     },
+     "activas": [
+      {
+       "nombre": "Torbellino de Acero",
+       "fila": 4,
+       "nivel": 40,
+       "mana": 35,
+       "espera": 12,
+       "texto": "Giras con el arma: daño físico a los enemigos a tu alrededor; los que sangran sangran 2 s más."
+      },
+      {
+       "nombre": "Golpe de Gracia",
+       "fila": 7,
+       "nivel": 70,
+       "mana": 30,
+       "espera": 20,
+       "texto": "Golpe brutal: triple daño a un enemigo bajo el 30 % de vida; si lo mata, no tiene espera."
+      }
+     ],
+     "talentos": 15
+    },
+    {
+     "nombre": "Centinela",
+     "rol": "Control de masas",
+     "lema": "Donde planta el escudo, nadie pasa.",
+     "firma": {
+      "nombre": "Escudo Lanzado",
+      "palabras": "escudo lanzado",
+      "mana": 15,
+      "espera": 8,
+      "texto": "Lanzas el escudo: daño físico y aturde 1 s; rebota a 2 enemigos más a 3 casillas, que también quedan aturdidos."
+     },
+     "activas": [
+      {
+       "nombre": "Muro de Contención",
+       "fila": 4,
+       "nivel": 40,
+       "mana": 30,
+       "espera": 20,
+       "texto": "Muro de 3 casillas delante de ti (perpendicular a donde miras) que bloquea el paso 6 s."
+      },
+      {
+       "nombre": "Grilletes",
+       "fila": 5,
+       "nivel": 50,
+       "mana": 35,
+       "espera": 25,
+       "texto": "Todos los enemigos a 2 casillas de ti quedan inmóviles 3 s."
+      },
+      {
+       "nombre": "Zona Prohibida",
+       "fila": 7,
+       "nivel": 70,
+       "mana": 50,
+       "espera": 60,
+       "texto": "Área de 5×5 a tu alrededor durante 8 s: los enemigos que estaban dentro no pueden salir."
+      }
+     ],
+     "talentos": 15
+    }
+   ],
+   "nivel_rama": 10,
+   "hechizos": [
+    {
+     "nombre": "Provocacion",
+     "palabras": "provocar",
+     "nivel": 1,
+     "mana": 10,
+     "espera": 8,
+     "rama": null,
+     "fuente": "inicial",
+     "id": 93,
+     "precio": null,
+     "mision": false,
+     "texto": "Los enemigos alrededor pasan a atacar al Guardián."
+    },
+    {
+     "nombre": "Muro de Escudos",
+     "palabras": "muro de escudos",
+     "nivel": 1,
+     "mana": 20,
+     "espera": 20,
+     "rama": null,
+     "fuente": "inicial",
+     "id": 132,
+     "precio": null,
+     "mision": false,
+     "texto": "Recibe la mitad del daño durante 6 segundos."
+    },
+    {
+     "nombre": "Golpe Aturdidor",
+     "palabras": "golpe aturdidor",
+     "nivel": 1,
+     "mana": 15,
+     "espera": 8,
+     "rama": null,
+     "fuente": "inicial",
+     "id": 61,
+     "precio": null,
+     "mision": false,
+     "texto": "Golpe cuerpo a cuerpo que deja al objetivo inmóvil 2 segundos."
+    },
+    {
+     "nombre": "Grito de Guerra",
+     "palabras": "grito de guerra",
+     "nivel": 15,
+     "mana": 25,
+     "espera": 15,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 224,
+     "precio": 400,
+     "mision": false,
+     "texto": "Todos los enemigos a 3 casillas pasan a atacarte (4 s fijados)."
+    },
+    {
+     "nombre": "Embestida",
+     "palabras": "embestida",
+     "nivel": 20,
+     "mana": 20,
+     "espera": 15,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 225,
+     "precio": 550,
+     "mision": true,
+     "texto": "Cargas hasta el enemigo (5 casillas), lo derribas 1,5 s y te fija como objetivo."
+    },
+    {
+     "nombre": "Interponerse",
+     "palabras": "interponerse",
+     "nivel": 25,
+     "mana": 20,
+     "espera": 25,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 226,
+     "precio": 450,
+     "mision": false,
+     "texto": "Saltas junto a un aliado y durante 6 s recibes tú el daño que le hacen; los monstruos que le pegaban pasan a atacarte."
+    },
+    {
+     "nombre": "Gran Golpe Aturdidor",
+     "palabras": "gran golpe aturdidor",
+     "nivel": 30,
+     "mana": 20,
+     "espera": 12,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 227,
+     "precio": 600,
+     "mision": false,
+     "texto": "Reemplaza a Golpe Aturdidor; más daño y aturde 3 s. Comparte espera con el viejo, y el viejo lanzado por quien ya sabe este hace lo mismo."
+    },
+    {
+     "nombre": "Cadena",
+     "palabras": "lanzar cadena",
+     "nivel": 40,
+     "mana": 25,
+     "espera": 15,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 228,
+     "precio": 800,
+     "mision": true,
+     "texto": "Atrae a un enemigo lejano (6 casillas) a tu lado y lo provoca. A los jefes no."
+    },
+    {
+     "nombre": "Pisotón",
+     "palabras": "pisoton",
+     "nivel": 50,
+     "mana": 35,
+     "espera": 20,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 229,
+     "precio": 750,
+     "mision": false,
+     "texto": "Daño físico en 5×5 a tu alrededor y aturde 1,5 s."
+    },
+    {
+     "nombre": "Desafío",
+     "palabras": "desafio",
+     "nivel": 60,
+     "mana": 40,
+     "espera": 45,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 230,
+     "precio": 1200,
+     "mision": true,
+     "texto": "Todos los enemigos a 5 casillas te atacan, fijados 6 s."
+    },
+    {
+     "nombre": "Remolino de Cadenas",
+     "palabras": "remolino de cadenas",
+     "nivel": 80,
+     "mana": 50,
+     "espera": 40,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 231,
+     "precio": 1200,
+     "mision": false,
+     "texto": "Junta a tu lado a todos los enemigos a 4 casillas (no jefes) y los provoca."
+    },
+    {
+     "nombre": "Último Bastión",
+     "palabras": "ultimo bastion",
+     "nivel": 100,
+     "mana": 60,
+     "espera": 180,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 232,
+     "precio": 3000,
+     "mision": true,
+     "texto": "8 s en los que ningún golpe te baja de 1 de vida y todos los enemigos a 7 casillas quedan fijados en ti."
+    }
+   ]
+  },
+  {
+   "clave": "druida",
+   "nombre": "Druida",
+   "vocacion": 2,
+   "resumen": "sanador. Cura a un aliado, regenera al grupo y enraíza enemigos.",
+   "ramas": [
+    {
+     "nombre": "Sanación",
+     "rol": "Curación",
+     "lema": "Mientras corra la savia, nadie de los suyos cae.",
+     "firma": {
+      "nombre": "Floración",
+      "palabras": "floracion",
+      "mana": 20,
+      "espera": 4,
+      "texto": "Cura a un aliado 15 + 2 por nivel al instante y 4 + 1 cada 2 niveles cada 1,5 s durante 9 s. Bajo 35 % de vida, la cura instantánea es 50 % mayor."
+     },
+     "activas": [
+      {
+       "nombre": "Rocío",
+       "fila": 4,
+       "nivel": 40,
+       "mana": 40,
+       "espera": 15,
+       "texto": "Los aliados a 3 casillas (tú incluido) recuperan 4 + 1 por nivel de vida cada segundo durante 6 s."
+      },
+      {
+       "nombre": "Sauce Llorón",
+       "fila": 5,
+       "nivel": 50,
+       "mana": 45,
+       "espera": 25,
+       "texto": "Aliado (o tú) 8 s: 10 + 2 por nivel de vida cada 2 s y recibe un 15 % menos de daño."
+      },
+      {
+       "nombre": "Primavera",
+       "fila": 7,
+       "nivel": 70,
+       "mana": 70,
+       "espera": 120,
+       "texto": "Cura 30 + 5 por nivel a los aliados a 5 casillas y les deja 5 + 1 por nivel cada 2 s durante 10 s."
+      }
+     ],
+     "talentos": 15
+    },
+    {
+     "nombre": "Amparo",
+     "rol": "Apoyo",
+     "lema": "Bendice a los suyos y los cubre con corteza viva.",
+     "firma": {
+      "nombre": "Corteza Protectora",
+      "palabras": "corteza protectora",
+      "mana": 20,
+      "espera": 6,
+      "texto": "Cubre a un aliado (o a ti) con corteza que absorbe 20 + 4 por nivel de daño durante 12 s."
+     },
+     "activas": [
+      {
+       "nombre": "Espinas",
+       "fila": 4,
+       "nivel": 40,
+       "mana": 30,
+       "espera": 15,
+       "texto": "Aliado (o tú) 15 s: quien le pega cuerpo a cuerpo recibe 5 + 1 por nivel y un 30 % del golpe como daño de tierra."
+      },
+      {
+       "nombre": "Piel de Roble",
+       "fila": 5,
+       "nivel": 50,
+       "mana": 40,
+       "espera": 30,
+       "texto": "Aliado (o tú) 10 s: recibe un 25 % menos de daño."
+      },
+      {
+       "nombre": "Muralla Verde",
+       "fila": 7,
+       "nivel": 70,
+       "mana": 70,
+       "espera": 120,
+       "texto": "Área de 5×5 a tus pies 8 s: los aliados dentro reciben un 30 % menos de daño y curan 1 por nivel cada segundo."
+      }
+     ],
+     "talentos": 15
+    },
+    {
+     "nombre": "Tormenta",
+     "rol": "Daño a distancia",
+     "lema": "El cielo y la espina responden a su voz.",
+     "firma": {
+      "nombre": "Furia del Cielo",
+      "palabras": "furia del cielo",
+      "mana": 20,
+      "espera": 3,
+      "texto": "Un rayo cae sobre el objetivo y hace 20 + 4 por nivel de daño de energía."
+     },
+     "activas": [
+      {
+       "nombre": "Rayo",
+       "fila": 4,
+       "nivel": 40,
+       "mana": 30,
+       "espera": 8,
+       "texto": "Daño de energía 25 + 3 por nivel a 40 + 4 por nivel al objetivo."
+      },
+      {
+       "nombre": "Granizo",
+       "fila": 5,
+       "nivel": 50,
+       "mana": 40,
+       "espera": 15,
+       "texto": "3 golpes (uno por segundo) de 15 + 2 por nivel de hielo en 3×3 sobre el objetivo; ralentiza un 30 % 2 s."
+      },
+      {
+       "nombre": "Huracán",
+       "fila": 7,
+       "nivel": 70,
+       "mana": 70,
+       "espera": 90,
+       "texto": "6 s de viento en 5×5 a tu alrededor: 15 + 3 por nivel de energía por segundo y ralentiza un 50 %."
+      }
+     ],
+     "talentos": 15
+    }
+   ],
+   "nivel_rama": 10,
+   "hechizos": [
+    {
+     "nombre": "Curacion Directa",
+     "palabras": "curar",
+     "nivel": 1,
+     "mana": 15,
+     "espera": 2,
+     "rama": null,
+     "fuente": "inicial",
+     "id": 84,
+     "precio": null,
+     "mision": false,
+     "texto": "Cura a un aliado por su nombre (o a sí mismo)."
+    },
+    {
+     "nombre": "Regeneracion",
+     "palabras": "regenerar",
+     "nivel": 1,
+     "mana": 25,
+     "espera": 10,
+     "rama": null,
+     "fuente": "inicial",
+     "id": 160,
+     "precio": null,
+     "mision": false,
+     "texto": "El druida y los jugadores a su alrededor recuperan vida durante 12 segundos. Tiene carga."
+    },
+    {
+     "nombre": "Raices",
+     "palabras": "raices",
+     "nivel": 1,
+     "mana": 15,
+     "espera": 12,
+     "rama": null,
+     "fuente": "inicial",
+     "id": 113,
+     "precio": null,
+     "mision": false,
+     "texto": "El objetivo queda inmóvil 3 segundos."
+    },
+    {
+     "nombre": "Alimento Silvestre",
+     "palabras": "alimento silvestre",
+     "nivel": 5,
+     "mana": 10,
+     "espera": 2,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 248,
+     "precio": 100,
+     "mision": false,
+     "texto": "5 manzanas a la mochila."
+    },
+    {
+     "nombre": "Semilla de Vida",
+     "palabras": "semilla de vida",
+     "nivel": 15,
+     "mana": 25,
+     "espera": 15,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 249,
+     "precio": 400,
+     "mision": false,
+     "texto": "15 s en un aliado; si baja del 30 % de vida, la semilla brota y le cura 30 + 5 por nivel."
+    },
+    {
+     "nombre": "Círculo de Sanación",
+     "palabras": "circulo de sanacion",
+     "nivel": 20,
+     "mana": 40,
+     "espera": 10,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 250,
+     "precio": 550,
+     "mision": true,
+     "texto": "Cura 20 + 3 por nivel a ti y a los aliados a 3 casillas."
+    },
+    {
+     "nombre": "Purificar",
+     "palabras": "purificar",
+     "nivel": 25,
+     "mana": 15,
+     "espera": 8,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 251,
+     "precio": 450,
+     "mision": false,
+     "texto": "Quita a un aliado venenos, fuego, sangrado, maldiciones y ralentizaciones."
+    },
+    {
+     "nombre": "Gran Curación",
+     "palabras": "gran curacion",
+     "nivel": 30,
+     "mana": 30,
+     "espera": 2,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 252,
+     "precio": 600,
+     "mision": false,
+     "texto": "Reemplaza a Curación Directa (cura mucho más)."
+    },
+    {
+     "nombre": "Enlace Vital",
+     "palabras": "enlace vital",
+     "nivel": 40,
+     "mana": 30,
+     "espera": 30,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 253,
+     "precio": 800,
+     "mision": true,
+     "texto": "Tú y los aliados a 5 casillas quedan con el mismo porcentaje de vida (la media)."
+    },
+    {
+     "nombre": "Brote",
+     "palabras": "brote",
+     "nivel": 50,
+     "mana": 35,
+     "espera": 6,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 254,
+     "precio": 750,
+     "mision": false,
+     "texto": "Cura 15 + 2 por nivel a un aliado y salta a los 3 aliados más heridos a 4 casillas del anterior."
+    },
+    {
+     "nombre": "Revivir",
+     "palabras": "revivir",
+     "nivel": 60,
+     "mana": 60,
+     "espera": 600,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 255,
+     "precio": 1200,
+     "mision": true,
+     "texto": "Levanta a un aliado que cayó hace menos de 10 min: vuelve al sitio donde cayó (estando tú a 4 casillas de él y fuera de combate) con el 40 % de vida y recupera la mitad de la experiencia que perdió."
+    },
+    {
+     "nombre": "Arboleda",
+     "palabras": "arboleda",
+     "nivel": 70,
+     "mana": 50,
+     "espera": 30,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 256,
+     "precio": 1050,
+     "mision": false,
+     "texto": "3×3 a tus pies 8 s; los aliados dentro curan 8 + 1,5 por nivel cada segundo."
+    },
+    {
+     "nombre": "Escudo de Savia",
+     "palabras": "escudo de savia",
+     "nivel": 80,
+     "mana": 40,
+     "espera": 20,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 257,
+     "precio": 1200,
+     "mision": false,
+     "texto": "Escudo en un aliado 10 s que absorbe 40 + 5 por nivel; si se rompe, le cura la mitad."
+    },
+    {
+     "nombre": "Renacer",
+     "palabras": "renacer",
+     "nivel": 90,
+     "mana": 70,
+     "espera": 180,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 258,
+     "precio": 1350,
+     "mision": false,
+     "texto": "10 s en un aliado; si un golpe lo mataría, se queda en pie con el 40 % de vida."
+    },
+    {
+     "nombre": "Bendición del Bosque",
+     "palabras": "bendicion del bosque",
+     "nivel": 100,
+     "mana": 0,
+     "espera": 180,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 259,
+     "precio": 3000,
+     "mision": true,
+     "texto": "Gasta TODO tu maná (mínimo la mitad): tú y los aliados a 4 casillas curan la mitad de su vida más 10 por nivel y pierden todo efecto malo."
+    }
+   ]
+  },
+  {
+   "clave": "hechicero",
+   "nombre": "Hechicero",
+   "vocacion": 1,
+   "resumen": "daño mágico a distancia y en área; se protege con escudo de maná.",
+   "ramas": [
+    {
+     "nombre": "Fuego",
+     "rol": "Daño y quemaduras",
+     "lema": "Todo lo que toca arde; lo que arde, cae.",
+     "firma": {
+      "nombre": "Bola de Fuego",
+      "palabras": "bola de fuego",
+      "mana": 20,
+      "espera": 4,
+      "texto": "Bola de fuego que daña al objetivo y lo deja Ardiendo 6 s (daño de fuego cada 2 s)."
+     },
+     "activas": [
+      {
+       "nombre": "Inflamar",
+       "fila": 4,
+       "nivel": 40,
+       "mana": 25,
+       "espera": 8,
+       "texto": "El objetivo arde 6 golpes, uno cada 1,5 s, de 5 + 1 por nivel de fuego."
+      },
+      {
+       "nombre": "Combustión",
+       "fila": 5,
+       "nivel": 50,
+       "mana": 40,
+       "espera": 15,
+       "texto": "Cada enemigo ardiendo a 6 casillas estalla: 20 + 3 por nivel a 30 + 4 por nivel de fuego en 3×3 y deja de arder."
+      },
+      {
+       "nombre": "Lluvia de Fuego",
+       "fila": 7,
+       "nivel": 70,
+       "mana": 80,
+       "espera": 45,
+       "texto": "Tras 2 s, 4 oleadas (una cada segundo) de 20 + 3 por nivel a 30 + 4 por nivel de fuego en 5×5 sobre el objetivo."
+      }
+     ],
+     "talentos": 15
+    },
+    {
+     "nombre": "Hielo",
+     "rol": "Daño y control",
+     "lema": "El frío no tiene prisa: espera a que dejes de moverte.",
+     "firma": {
+      "nombre": "Lanza de Escarcha",
+      "palabras": "lanza de escarcha",
+      "mana": 20,
+      "espera": 3,
+      "texto": "Lanza de hielo que daña al objetivo y lo ralentiza un 40 % durante 4 s."
+     },
+     "activas": [
+      {
+       "nombre": "Prisión de Hielo",
+       "fila": 4,
+       "nivel": 40,
+       "mana": 30,
+       "espera": 15,
+       "texto": "Daño de hielo 15 + 2 por nivel y el objetivo queda inmóvil 4 s (los jefes, 1 s)."
+      },
+      {
+       "nombre": "Ventisca",
+       "fila": 5,
+       "nivel": 50,
+       "mana": 50,
+       "espera": 25,
+       "texto": "6 s en 5×5 sobre el objetivo: 10 + 1 por nivel a 16 + 2 por nivel de hielo por segundo y ralentiza un 60 %."
+      },
+      {
+       "nombre": "Cometa de Hielo",
+       "fila": 7,
+       "nivel": 70,
+       "mana": 80,
+       "espera": 60,
+       "texto": "Tras 1,5 s, 60 + 6 por nivel a 90 + 8 por nivel de hielo en 3×3 sobre el objetivo; inmóviles 2 s."
+      }
+     ],
+     "talentos": 15
+    },
+    {
+     "nombre": "Arcano",
+     "rol": "Ráfagas de daño",
+     "lema": "El maná es paciencia; la ráfaga, su recompensa.",
+     "firma": {
+      "nombre": "Descarga Arcana",
+      "palabras": "descarga arcana",
+      "mana": 15,
+      "espera": 2,
+      "texto": "Daño de energía al objetivo. Cada uso suma una Carga Arcana: +20 % de daño y +50 % de coste (máx. 4)."
+     },
+     "activas": [
+      {
+       "nombre": "Onda Arcana",
+       "fila": 4,
+       "nivel": 40,
+       "mana": 30,
+       "espera": 12,
+       "texto": "Enemigos a 2 casillas: 18 + 2 por nivel a 28 + 3 por nivel de energía; ralentiza un 30 % 2 s."
+      },
+      {
+       "nombre": "Distorsión",
+       "fila": 5,
+       "nivel": 50,
+       "mana": 30,
+       "espera": 20,
+       "texto": "El objetivo aparece a 4 casillas de ti, en la dirección contraria, y pierde de vista a su presa (no en jefes)."
+      },
+      {
+       "nombre": "Singularidad",
+       "fila": 7,
+       "nivel": 70,
+       "mana": 60,
+       "espera": 60,
+       "texto": "Atrae a los enemigos a 4 casillas del objetivo a su lado; 1 s después, 40 + 5 por nivel a 60 + 7 por nivel de energía."
+      }
+     ],
+     "talentos": 15
+    }
+   ],
+   "nivel_rama": 10,
+   "hechizos": [
+    {
+     "nombre": "Proyectil Arcano",
+     "palabras": "proyectil arcano",
+     "nivel": 1,
+     "mana": 10,
+     "espera": 2,
+     "rama": null,
+     "fuente": "inicial",
+     "id": 88,
+     "precio": null,
+     "mision": false,
+     "texto": "Daño de energía a un objetivo a distancia."
+    },
+    {
+     "nombre": "Nova de Hielo",
+     "palabras": "nova de hielo",
+     "nivel": 1,
+     "mana": 30,
+     "espera": 10,
+     "rama": null,
+     "fuente": "inicial",
+     "id": 118,
+     "precio": null,
+     "mision": false,
+     "texto": "Daño de hielo alrededor del hechicero y ralentiza 3 segundos. Tiene carga."
+    },
+    {
+     "nombre": "Escudo Arcano",
+     "palabras": "escudo arcano",
+     "nivel": 1,
+     "mana": 25,
+     "espera": 30,
+     "rama": null,
+     "fuente": "inicial",
+     "id": 44,
+     "precio": null,
+     "mision": false,
+     "texto": "El daño se descuenta del maná en lugar de la vida, durante 60 segundos."
+    },
+    {
+     "nombre": "Luz Arcana",
+     "palabras": "luz arcana",
+     "nivel": 5,
+     "mana": 10,
+     "espera": 2,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 271,
+     "precio": 100,
+     "mision": false,
+     "texto": "Luz alrededor durante 10 min."
+    },
+    {
+     "nombre": "Chispa",
+     "palabras": "chispa",
+     "nivel": 8,
+     "mana": 8,
+     "espera": 1,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 272,
+     "precio": 180,
+     "mision": false,
+     "texto": "Rayo rápido y barato: 8 + 1,5 por nivel a 14 + 2 por nivel de energía."
+    },
+    {
+     "nombre": "Muro de Fuego",
+     "palabras": "muro de fuego",
+     "nivel": 12,
+     "mana": 30,
+     "espera": 12,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 273,
+     "precio": 300,
+     "mision": false,
+     "texto": "5 casillas de fuego delante de ti (de lado a donde miras) durante 6 s: 6 + 1 por nivel de fuego por segundo a los enemigos que estén encima."
+    },
+    {
+     "nombre": "Parpadeo",
+     "palabras": "parpadeo",
+     "nivel": 15,
+     "mana": 20,
+     "espera": 15,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 274,
+     "precio": 400,
+     "mision": false,
+     "texto": "Saltas hasta 4 casillas hacia donde miras (hasta la primera que no se pueda pisar)."
+    },
+    {
+     "nombre": "Ralentizar",
+     "palabras": "ralentizar",
+     "nivel": 18,
+     "mana": 15,
+     "espera": 10,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 275,
+     "precio": 420,
+     "mision": false,
+     "texto": "El objetivo va un 40 % más despacio durante 6 s."
+    },
+    {
+     "nombre": "Esfera Inestable",
+     "palabras": "esfera inestable",
+     "nivel": 20,
+     "mana": 30,
+     "espera": 10,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 276,
+     "precio": 550,
+     "mision": true,
+     "texto": "Un orbe lento (0,25 s por casilla) que al llegar estalla en 3×3: 20 + 3 por nivel a 32 + 4 por nivel de energía."
+    },
+    {
+     "nombre": "Cadena de Rayos",
+     "palabras": "cadena de rayos",
+     "nivel": 25,
+     "mana": 35,
+     "espera": 10,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 277,
+     "precio": 450,
+     "mision": false,
+     "texto": "15 + 2 por nivel a 25 + 3 por nivel de energía al objetivo y salta a 2 enemigos más (a 3 casillas del anterior), un 20 % menos en cada salto."
+    },
+    {
+     "nombre": "Gran Proyectil Arcano",
+     "palabras": "gran proyectil arcano",
+     "nivel": 30,
+     "mana": 18,
+     "espera": 2,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 278,
+     "precio": 600,
+     "mision": false,
+     "texto": "Reemplaza a Proyectil Arcano."
+    },
+    {
+     "nombre": "Silencio",
+     "palabras": "silencio",
+     "nivel": 35,
+     "mana": 25,
+     "espera": 25,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 279,
+     "precio": 525,
+     "mision": false,
+     "texto": "El objetivo no puede lanzar hechizos 4 s (sus golpes a distancia y de magia no hacen daño; el cuerpo a cuerpo, sí)."
+    },
+    {
+     "nombre": "Meteoro",
+     "palabras": "meteoro",
+     "nivel": 40,
+     "mana": 60,
+     "espera": 20,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 280,
+     "precio": 800,
+     "mision": true,
+     "texto": "Marca el suelo del objetivo y 1,5 s después cae: 40 + 4 por nivel a 60 + 6 por nivel de fuego en 5×5. Quien se aparta a tiempo se libra."
+    },
+    {
+     "nombre": "Polimorfia",
+     "palabras": "polimorfia",
+     "nivel": 45,
+     "mana": 30,
+     "espera": 30,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 281,
+     "precio": 675,
+     "mision": false,
+     "texto": "El objetivo es una oveja 8 s: no ataca ni se mueve. Cualquier daño lo rompe. No en jefes."
+    },
+    {
+     "nombre": "Barrera de Maná",
+     "palabras": "barrera de mana",
+     "nivel": 50,
+     "mana": 40,
+     "espera": 60,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 282,
+     "precio": 750,
+     "mision": false,
+     "texto": "10 s en los que el daño sale de tu maná (todo el que tengas) y recibes un 20 % menos."
+    },
+    {
+     "nombre": "Gran Nova de Hielo",
+     "palabras": "gran nova de hielo",
+     "nivel": 60,
+     "mana": 45,
+     "espera": 12,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 283,
+     "precio": 1200,
+     "mision": true,
+     "texto": "Reemplaza a Nova de Hielo: más daño y los alcanzados quedan congelados (inmóviles) 2 s. Misma carga de 1,5 s."
+    },
+    {
+     "nombre": "Espejo",
+     "palabras": "espejo",
+     "nivel": 70,
+     "mana": 35,
+     "espera": 45,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 284,
+     "precio": 1050,
+     "mision": false,
+     "texto": "Una imagen tuya a tu lado durante 6 s; los enemigos a 5 casillas la atacan a ella."
+    },
+    {
+     "nombre": "Tormenta Elemental",
+     "palabras": "tormenta elemental",
+     "nivel": 80,
+     "mana": 80,
+     "espera": 30,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 285,
+     "precio": 1200,
+     "mision": false,
+     "texto": "6 s a tu alrededor (5×5): cada segundo fuego, hielo o rayo, 15 + 2 por nivel a 25 + 3 por nivel (el hielo ralentiza un 30 %)."
+    },
+    {
+     "nombre": "Robo de Maná",
+     "palabras": "robo de mana",
+     "nivel": 90,
+     "mana": 0,
+     "espera": 30,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 286,
+     "precio": 1350,
+     "mision": false,
+     "texto": "30 + 3 por nivel a 45 + 4 por nivel de energía al objetivo y recuperas el 20 % de tu maná."
+    },
+    {
+     "nombre": "Cataclismo",
+     "palabras": "cataclismo",
+     "nivel": 100,
+     "mana": 0,
+     "espera": 180,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 287,
+     "precio": 3000,
+     "mision": true,
+     "texto": "Carga 2 s y gasta TODO tu maná (mínimo la mitad): 80 + 8 por nivel a 120 + 10 por nivel de fuego y energía a los enemigos a 3 casillas (7×7)."
+    }
+   ]
+  },
+  {
+   "clave": "cazador",
+   "nombre": "Cazador",
+   "vocacion": 3,
+   "resumen": "daño a distancia con arco y un lobo que lo acompaña. Las flechas se gastan (van en la",
+   "ramas": [
+    {
+     "nombre": "Bestias",
+     "rol": "Daño con bestias",
+     "lema": "El bosque caza contigo.",
+     "firma": {
+      "nombre": "Orden de Caza",
+      "palabras": "orden de caza",
+      "mana": 15,
+      "espera": 6,
+      "texto": "Tu lobo salta sobre el objetivo y lo muerde con fuerza (sube con tu nivel). Sin lobo no se puede usar."
+     },
+     "activas": [
+      {
+       "nombre": "Llamada del Oso",
+       "fila": 4,
+       "nivel": 40,
+       "mana": 40,
+       "espera": 60,
+       "texto": "Oso compañero 30 s (vida y daño según tu nivel, como el lobo). Al aparecer, provoca a los enemigos en 3×3."
+      },
+      {
+       "nombre": "Estampida",
+       "fila": 7,
+       "nivel": 70,
+       "mana": 60,
+       "espera": 90,
+       "texto": "10 s: bestias +50 % de daño y, cada 2 s, golpe en área 3×3 alrededor de cada bestia (daño físico según tu nivel)."
+      }
+     ],
+     "talentos": 15
+    },
+    {
+     "nombre": "Puntería",
+     "rol": "Daño a distancia",
+     "lema": "Una flecha, un final.",
+     "firma": {
+      "nombre": "Tiro Tensado",
+      "palabras": "tiro tensado",
+      "mana": 20,
+      "espera": 8,
+      "texto": "Tensas el arco 2 s y sueltas una flecha que hace mucho daño. Gasta una flecha."
+     },
+     "activas": [
+      {
+       "nombre": "Disparo Perforante",
+       "fila": 4,
+       "nivel": 40,
+       "mana": 35,
+       "espera": 12,
+       "texto": "Línea de 6 casillas hacia el objetivo: daño físico -(18+L*3) a -(30+L*4) a todos los enemigos. Gasta una flecha."
+      },
+      {
+       "nombre": "Salva Implacable",
+       "fila": 7,
+       "nivel": 70,
+       "mana": 50,
+       "espera": 60,
+       "texto": "Canalizada 6 s: 6 flechas, cada una como un Disparo Certero al 70 % de daño. Moverte la corta (se queda lo ya disparado)."
+      }
+     ],
+     "talentos": 15
+    },
+    {
+     "nombre": "Trampero",
+     "rol": "Control a distancia",
+     "lema": "La presa nunca ve el hierro hasta que muerde.",
+     "firma": {
+      "nombre": "Trampa de Cepo",
+      "palabras": "trampa de cepo",
+      "mana": 15,
+      "espera": 10,
+      "texto": "Dejas un cepo a tus pies (30 s): el primer enemigo que lo pisa recibe daño y queda inmóvil 3 s."
+     },
+     "activas": [
+      {
+       "nombre": "Trampa Explosiva",
+       "fila": 4,
+       "nivel": 40,
+       "mana": 25,
+       "espera": 12,
+       "texto": "Trampa a tus pies (30 s); el primer enemigo que la pisa la hace estallar: fuego en 3×3."
+      },
+      {
+       "nombre": "Red",
+       "fila": 5,
+       "nivel": 50,
+       "mana": 25,
+       "espera": 15,
+       "texto": "Red al objetivo: inmóvil 4 s; los enemigos a 1 casilla de él, 2 s."
+      },
+      {
+       "nombre": "Campo de Trampas",
+       "fila": 7,
+       "nivel": 70,
+       "mana": 50,
+       "espera": 45,
+       "texto": "Cuatro cepos a 2 casillas de ti (norte, sur, este, oeste) que duran 20 s."
+      }
+     ],
+     "talentos": 15
+    }
+   ],
+   "nivel_rama": 10,
+   "hechizos": [
+    {
+     "nombre": "Disparo Certero",
+     "palabras": "disparo certero",
+     "nivel": 1,
+     "mana": 10,
+     "espera": 2,
+     "rama": null,
+     "fuente": "inicial",
+     "id": 111,
+     "precio": null,
+     "mision": false,
+     "texto": "Flecha potente a un objetivo a distancia. No gasta flecha (es una habilidad, no el arco)."
+    },
+    {
+     "nombre": "Lluvia de Flechas",
+     "palabras": "lluvia de flechas",
+     "nivel": 1,
+     "mana": 30,
+     "espera": 10,
+     "rama": null,
+     "fuente": "inicial",
+     "id": 124,
+     "precio": null,
+     "mision": false,
+     "texto": "Área 3×3 sobre el objetivo y lo ralentiza 3 s. Tiene carga de 1,5 s."
+    },
+    {
+     "nombre": "Llamar al Lobo",
+     "palabras": "llamar lobo",
+     "nivel": 1,
+     "mana": 40,
+     "espera": 20,
+     "rama": null,
+     "fuente": "inicial",
+     "id": 194,
+     "precio": null,
+     "mision": false,
+     "texto": "Aparece el lobo compañero (uno solo). Si ya está contigo, lo cura un 40 % y lo trae a tu lado. Vida y daño crecen con el nivel del Cazador (ver Cazador.ajustarLobo)."
+    },
+    {
+     "nombre": "Crear Flechas",
+     "palabras": "crear flechas",
+     "nivel": 1,
+     "mana": 40,
+     "espera": 2,
+     "rama": null,
+     "fuente": "inicial",
+     "id": 211,
+     "precio": null,
+     "mision": false,
+     "texto": "30 flechas desde nivel 1 para que el Cazador no se quede sin munición. Van a la aljaba si ya lleva flechas ahí (hasta 100); si no, a la mochila."
+    },
+    {
+     "nombre": "Salto Atrás",
+     "palabras": "salto atras",
+     "nivel": 15,
+     "mana": 15,
+     "espera": 12,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 233,
+     "precio": 400,
+     "mision": false,
+     "texto": "Retrocedes hasta 3 casillas, lejos de tu objetivo (o de espaldas a donde miras)."
+    },
+    {
+     "nombre": "Marca del Cazador",
+     "palabras": "marca del cazador",
+     "nivel": 20,
+     "mana": 15,
+     "espera": 15,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 234,
+     "precio": 550,
+     "mision": true,
+     "texto": "El objetivo recibe un 15 % más de daño de todos durante 10 s."
+    },
+    {
+     "nombre": "Disparo Conmocionante",
+     "palabras": "disparo conmocionante",
+     "nivel": 25,
+     "mana": 20,
+     "espera": 10,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 235,
+     "precio": 450,
+     "mision": false,
+     "texto": "Daño y ralentiza al objetivo a la mitad 4 s."
+    },
+    {
+     "nombre": "Gran Disparo Certero",
+     "palabras": "gran disparo certero",
+     "nivel": 30,
+     "mana": 15,
+     "espera": 2,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 236,
+     "precio": 600,
+     "mision": false,
+     "texto": "Reemplaza a Disparo Certero (más daño, mismo coste y espera)."
+    },
+    {
+     "nombre": "Disparo Múltiple",
+     "palabras": "disparo multiple",
+     "nivel": 40,
+     "mana": 30,
+     "espera": 8,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 237,
+     "precio": 800,
+     "mision": true,
+     "texto": "Una flecha al objetivo y otra a cada uno de los 2 enemigos más cercanos a ti."
+    },
+    {
+     "nombre": "Flecha Envenenada",
+     "palabras": "flecha envenenada",
+     "nivel": 50,
+     "mana": 25,
+     "espera": 10,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 238,
+     "precio": 750,
+     "mision": false,
+     "texto": "Daño y veneno: 5 golpes, uno cada 2 s."
+    },
+    {
+     "nombre": "Ojo de Halcón",
+     "palabras": "ojo de halcon",
+     "nivel": 60,
+     "mana": 30,
+     "espera": 60,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 239,
+     "precio": 1200,
+     "mision": true,
+     "texto": "+2 de alcance a tus hechizos de arco durante 15 s."
+    },
+    {
+     "nombre": "Andanada",
+     "palabras": "andanada",
+     "nivel": 80,
+     "mana": 50,
+     "espera": 25,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 240,
+     "precio": 1200,
+     "mision": false,
+     "texto": "5 flechas seguidas al mismo objetivo (una cada 0,4 s), cada una al 60 % de Disparo Certero. Si el objetivo muere o se aleja, las que faltan no salen."
+    },
+    {
+     "nombre": "Flecha del Último Faro",
+     "palabras": "flecha del ultimo faro",
+     "nivel": 100,
+     "mana": 80,
+     "espera": 120,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 241,
+     "precio": 3000,
+     "mision": true,
+     "texto": "2 s de carga y una flecha que atraviesa 8 casillas en línea hacia el objetivo: gran daño a todos los enemigos de la línea."
+    }
+   ]
+  },
+  {
+   "clave": "brujo",
+   "nombre": "Brujo",
+   "vocacion": 11,
+   "resumen": "contrato con manifestaciones del Pozo",
+   "ramas": [
+    {
+     "nombre": "Marchitez",
+     "rol": "Daño en el tiempo",
+     "lema": "La ceniza no quema: pudre despacio lo que toca.",
+     "firma": {
+      "nombre": "Peste Gris",
+      "palabras": "peste gris",
+      "mana": 25,
+      "espera": 8,
+      "texto": "Ceniza viva: daño cada 2 s durante 12 s. Si el objetivo muere, salta al más cercano."
+     },
+     "activas": [
+      {
+       "nombre": "Agonía",
+       "fila": 4,
+       "nivel": 40,
+       "mana": 30,
+       "espera": 12,
+       "texto": "6 golpes de muerte, uno cada 2 s, que crecen: el primero 3 + 1 cada 2 niveles y cada uno un tercio más."
+      },
+      {
+       "nombre": "Plaga",
+       "fila": 5,
+       "nivel": 50,
+       "mana": 40,
+       "espera": 20,
+       "texto": "Marca de Ceniza (6 golpes) al objetivo y a todos los enemigos a 2 casillas de él."
+      },
+      {
+       "nombre": "Podredumbre",
+       "fila": 7,
+       "nivel": 70,
+       "mana": 60,
+       "espera": 90,
+       "texto": "Tus daños en el tiempo sobre enemigos a 6 casillas estallan: hacen ya lo que les queda, un 50 % más."
+      }
+     ],
+     "talentos": 15
+    },
+    {
+     "nombre": "Vínculo",
+     "rol": "Invocaciones del Pozo",
+     "lema": "Lo que llamas del Pozo come de tu mano.",
+     "firma": {
+      "nombre": "Llamar al Carcelero",
+      "palabras": "llamar al carcelero",
+      "mana": 50,
+      "espera": 30,
+      "texto": "Llama al Carcelero del Pozo, una manifestación que aguanta golpes y atrae a los enemigos cercanos. Sustituye al Tizón."
+     },
+     "activas": [
+      {
+       "nombre": "Sacrificio del Siervo",
+       "fila": 4,
+       "nivel": 40,
+       "mana": 0,
+       "espera": 60,
+       "texto": "Quita tu demonio: su vida restante va a la Reserva de Ceniza y la mitad, a tu maná."
+      },
+      {
+       "nombre": "Segundo Siervo",
+       "fila": 5,
+       "nivel": 50,
+       "mana": 50,
+       "espera": 90,
+       "texto": "Un segundo Tizón del Pozo, junto al demonio que ya tengas, durante 60 s."
+      },
+      {
+       "nombre": "Furia del Siervo",
+       "fila": 7,
+       "nivel": 70,
+       "mana": 60,
+       "espera": 120,
+       "texto": "10 s: tus demonios hacen el doble de daño y ningún golpe los baja de 1 de vida."
+      }
+     ],
+     "talentos": 15
+    },
+    {
+     "nombre": "Brasa",
+     "rol": "Ráfagas del Pozo",
+     "lema": "El Pozo devuelve en fuego lo que le diste en sangre.",
+     "firma": {
+      "nombre": "Erupción del Pozo",
+      "palabras": "erupcion del pozo",
+      "mana": 35,
+      "espera": 10,
+      "texto": "El suelo estalla bajo el objetivo (3×3) y quema tu Reserva de Ceniza como daño extra."
+     },
+     "activas": [
+      {
+       "nombre": "Lengua de Brasa",
+       "fila": 4,
+       "nivel": 40,
+       "mana": 40,
+       "espera": 18,
+       "texto": "Línea de 5 casillas hacia el objetivo: 20 + 3 por nivel a 32 + 4 por nivel de fuego a cada enemigo."
+      },
+      {
+       "nombre": "Suelo Ardiente",
+       "fila": 5,
+       "nivel": 50,
+       "mana": 45,
+       "espera": 20,
+       "texto": "3×3 sobre el objetivo arde 6 s: 8 + 1 por nivel de fuego por segundo a los enemigos dentro."
+      },
+      {
+       "nombre": "Estallido de Brasa",
+       "fila": 7,
+       "nivel": 70,
+       "mana": 70,
+       "espera": 120,
+       "texto": "Tras 2 s, 50 + 5 por nivel a 80 + 7 por nivel de fuego en 5×5 a tu alrededor; llena la Reserva."
+      }
+     ],
+     "talentos": 15
+    }
+   ],
+   "nivel_rama": 10,
+   "hechizos": [
+    {
+     "nombre": "Saeta de Ceniza",
+     "palabras": "saeta de ceniza",
+     "nivel": 1,
+     "mana": 15,
+     "espera": 2,
+     "rama": null,
+     "fuente": "inicial",
+     "id": 216,
+     "precio": null,
+     "mision": false,
+     "texto": "Proyectil de ceniza con carga de 1,5 s; el daño principal."
+    },
+    {
+     "nombre": "Marca de Ceniza",
+     "palabras": "marca de ceniza",
+     "nivel": 1,
+     "mana": 20,
+     "espera": 6,
+     "rama": null,
+     "fuente": "inicial",
+     "id": 217,
+     "precio": null,
+     "mision": false,
+     "texto": "Daño en el tiempo, 6 golpes cada 2 s; un cuarto va a la Reserva."
+    },
+    {
+     "nombre": "Beber Aliento",
+     "palabras": "beber aliento",
+     "nivel": 1,
+     "mana": 20,
+     "espera": 8,
+     "rama": null,
+     "fuente": "inicial",
+     "id": 218,
+     "precio": null,
+     "mision": false,
+     "texto": "Canalizada 3 s, 3 golpes; se cura la mitad de lo que hace. Con la vida llena, va a la Reserva."
+    },
+    {
+     "nombre": "Tributo Gris",
+     "palabras": "tributo gris",
+     "nivel": 1,
+     "mana": 0,
+     "espera": 15,
+     "rama": null,
+     "fuente": "inicial",
+     "id": 219,
+     "precio": null,
+     "mision": false,
+     "texto": "Entrega el 10 % de la vida (de la Reserva si alcanza) y recibe el 15 % del maná. No mata."
+    },
+    {
+     "nombre": "Llamar al Tizón",
+     "palabras": "llamar al tizon",
+     "nivel": 1,
+     "mana": 40,
+     "espera": 20,
+     "rama": null,
+     "fuente": "inicial",
+     "id": 220,
+     "precio": null,
+     "mision": false,
+     "texto": "Diablillo de brasa que lanza ascuas a lo que atacas."
+    },
+    {
+     "nombre": "Visión del Pozo",
+     "palabras": "vision del pozo",
+     "nivel": 1,
+     "mana": 25,
+     "espera": 20,
+     "rama": null,
+     "fuente": "inicial",
+     "id": 221,
+     "precio": null,
+     "mision": false,
+     "texto": "El objetivo ve lo que hay bajo el faro y huye 4 s. No funciona en jefes ni élites."
+    },
+    {
+     "nombre": "Maldición de Debilidad",
+     "palabras": "maldicion de debilidad",
+     "nivel": 15,
+     "mana": 20,
+     "espera": 15,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 260,
+     "precio": 400,
+     "mision": false,
+     "texto": "El objetivo hace un 20 % menos de daño durante 10 s."
+    },
+    {
+     "nombre": "Miedo",
+     "palabras": "miedo",
+     "nivel": 20,
+     "mana": 25,
+     "espera": 25,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 261,
+     "precio": 550,
+     "mision": true,
+     "texto": "El objetivo huye 4 s (8 pasos alejándose de ti). No en jefes."
+    },
+    {
+     "nombre": "Ceniza Contagiosa",
+     "palabras": "ceniza contagiosa",
+     "nivel": 25,
+     "mana": 30,
+     "espera": 12,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 262,
+     "precio": 450,
+     "mision": false,
+     "texto": "Una Marca de Ceniza que, al morir el objetivo, salta al enemigo más cercano (y sigue)."
+    },
+    {
+     "nombre": "Gran Saeta de Ceniza",
+     "palabras": "gran saeta de ceniza",
+     "nivel": 30,
+     "mana": 22,
+     "espera": 2,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 263,
+     "precio": 600,
+     "mision": false,
+     "texto": "Reemplaza a Saeta de Ceniza (más daño, misma carga)."
+    },
+    {
+     "nombre": "Pacto de Sangre",
+     "palabras": "pacto de sangre",
+     "nivel": 40,
+     "mana": 0,
+     "espera": 60,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 264,
+     "precio": 800,
+     "mision": true,
+     "texto": "Entregas el 15 % de tu vida (no mata) y haces un 30 % más de daño durante 10 s."
+    },
+    {
+     "nombre": "Maldición de Lentitud",
+     "palabras": "maldicion de lentitud",
+     "nivel": 50,
+     "mana": 35,
+     "espera": 20,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 265,
+     "precio": 750,
+     "mision": false,
+     "texto": "El objetivo y los enemigos a 2 casillas de él, 8 s: andan un 30 % más despacio y (al atacar más despacio) hacen un 30 % menos de daño."
+    },
+    {
+     "nombre": "Puerta del Pozo",
+     "palabras": "puerta del pozo",
+     "nivel": 60,
+     "mana": 50,
+     "espera": 300,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 266,
+     "precio": 1200,
+     "mision": true,
+     "texto": "La primera vez marca el sitio (5 min); la segunda, fuera de combate, te lleva a ti y a los aliados a 2 casillas de vuelta a la marca. No en dungeons. La espera de 5 min corre solo tras el viaje."
+    },
+    {
+     "nombre": "Alma Encadenada",
+     "palabras": "alma encadenada",
+     "nivel": 70,
+     "mana": 40,
+     "espera": 30,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 267,
+     "precio": 1050,
+     "mision": false,
+     "texto": "Une al objetivo con el enemigo más cercano a él (4 casillas) 10 s: la mitad del daño que le hagas a uno lo recibe también el otro."
+    },
+    {
+     "nombre": "Lluvia de Ceniza",
+     "palabras": "lluvia de ceniza",
+     "nivel": 80,
+     "mana": 70,
+     "espera": 25,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 268,
+     "precio": 1200,
+     "mision": false,
+     "texto": "5×5 sobre el objetivo durante 6 s: 8 + 1 por nivel de muerte por segundo a los enemigos."
+    },
+    {
+     "nombre": "Drenaje Total",
+     "palabras": "drenaje total",
+     "nivel": 90,
+     "mana": 60,
+     "espera": 45,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 269,
+     "precio": 1350,
+     "mision": false,
+     "texto": "Roba 20 + 2 por nivel a 30 + 3 por nivel a cada enemigo a 3 casillas y te cura la mitad de lo que hace (lo que sobra va a la Reserva)."
+    },
+    {
+     "nombre": "Despertar del Pozo",
+     "palabras": "despertar del pozo",
+     "nivel": 100,
+     "mana": 0,
+     "espera": 180,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 270,
+     "precio": 3000,
+     "mision": true,
+     "texto": "15 s transformado: el maná que gastas vuelve y lo paga tu vida (nunca baja de 1) y haces un 20 % más de daño."
+    }
+   ]
+  }
+ ],
+ "prisa": [
+  {
+   "nombre": "Prisa",
+   "palabras": "prisa",
+   "clases": [
+    "guardian",
+    "cazador"
+   ]
+  },
+  {
+   "nombre": "Paso del Ciervo",
+   "palabras": "paso del ciervo",
+   "clases": [
+    "druida"
+   ]
+  },
+  {
+   "nombre": "Zancada del Pozo",
+   "palabras": "zancada del pozo",
+   "clases": [
+    "brujo"
+   ]
+  },
+  {
+   "nombre": "Prisa Arcana",
+   "palabras": "prisa arcana",
+   "clases": [
+    "hechicero"
+   ]
+  }
+ ],
+ "dungeons": [
+  {
+   "id": "fortaleza",
+   "nombre": "La Fortaleza de los Bandidos",
+   "region": "Bosque del Tuerto",
+   "nivel": [
+    8,
+    12
+   ],
+   "jugadores": 4,
+   "lema": "Varg el Tuerto cobra peaje en el paso del bosque. Tres secciones, tres jefes, 17-21 min. Si caes, vuelves a la última hoguera.",
+   "jefe": "Varg el Tuerto",
+   "mecanicas": "Hacha giratoria · la jauría entra por las perreras",
+   "encuentros": [
+    "Sargento Garra (Patio de Armas)",
+    "El Domador (el Foso)",
+    "Varg el Tuerto (su Salón)"
+   ],
+   "jefes": [
+    "Sargento Garra",
+    "Domador de Perros",
+    "Varg el Tuerto"
+   ],
+   "heroica": true
+  },
+  {
+   "id": "gorruk",
+   "nombre": "El salón de Gorruk",
+   "region": "Tierras Altas",
+   "nivel": [
+    16,
+    20
+   ],
+   "jugadores": 4,
+   "lema": "Gorruk Rompehielos se sentó en el fondo de Hondahierro como si la montaña fuera suya. Tres pisos, tres jefes, 18-22 min. Si caes, vuelves a la última hoguera.",
+   "jefe": "Gorruk Rompehielos",
+   "mecanicas": "Pisotón en cruz · estalactitas · su guardia sale de los cuarteles",
+   "encuentros": [
+    "Capataz Skarn (el patio de carga)",
+    "Rompehielo (el Pozo Helado)",
+    "Gorruk Rompehielos (el trono tallado)"
+   ],
+   "jefes": [
+    "Capataz Skarn",
+    "Rompehielo",
+    "Gorruk Rompehielos"
+   ],
+   "heroica": true
+  },
+  {
+   "id": "cripta",
+   "nombre": "La Cripta del Rey Hueco",
+   "region": "Vigilia (bajo el puerto)",
+   "nivel": [
+    22,
+    26
+   ],
+   "jugadores": 4,
+   "lema": "Bajo el puerto duerme un rey que ya no recuerda quién fue.",
+   "jefe": "Rey Hueco",
+   "mecanicas": "Tajo · siervos · Marca de la Muerte",
+   "encuentros": [
+    "La Guardia de Huesos",
+    "El Osario",
+    "El trono del Rey Hueco"
+   ],
+   "jefes": [
+    "Capitan Osario",
+    "Campeon Caido",
+    "Rey Hueco"
+   ],
+   "heroica": true
+  },
+  {
+   "id": "abadia",
+   "nombre": "La Abadia Sumergida",
+   "region": "Marismas de Cenagal",
+   "nivel": [
+    26,
+    30
+   ],
+   "jugadores": 4,
+   "lema": "Bajo el agua todavía cantan. Ella ya no los oye. Tres jefes, ~25 min. Si caes, vuelves a la última hoguera.",
+   "jefe": "Madre Sorda",
+   "mecanicas": "Lámparas que hay que ocupar · el agua sube · lo que ya pasó vuelve",
+   "encuentros": [
+    "El Sacristán (el Claustro)",
+    "El Campanero (el Crucero)",
+    "Madre Sorda (la Sala capitular)"
+   ],
+   "jefes": [
+    "El Sacristan",
+    "El Campanero",
+    "Madre Sorda"
+   ],
+   "heroica": true
+  },
+  {
+   "id": "bastion",
+   "nombre": "El Bastion del Campanario Hundido",
+   "region": "Costa de las Campanas",
+   "nivel": [
+    36,
+    40
+   ],
+   "jugadores": 4,
+   "lema": "La campana sigue tocando bajo el agua. Neral la oye contar. Tres jefes, ~25 min. Si caes, vuelves a la última hoguera.",
+   "jefe": "Capitan Neral",
+   "mecanicas": "Luces falsas · la campana tres y uno · la brecha al mar",
+   "encuentros": [
+    "Brea (la Dársena)",
+    "El Archivero (la Sala de las Cartas)",
+    "Capitán Neral (la Cámara de la Campana)"
+   ],
+   "jefes": [
+    "Brea",
+    "El Archivero",
+    "Capitan Neral"
+   ],
+   "heroica": true
+  },
+  {
+   "id": "fundicion",
+   "nombre": "La Fundicion del Sol Roto",
+   "region": "Cicatriz de Vidrio",
+   "nivel": [
+    46,
+    50
+   ],
+   "jugadores": 4,
+   "lema": "Lo que se funde aquí no se olvida. Tres jefes, ~28 min. Si caes, vuelves a la última hoguera.",
+   "jefe": "Maese Urd",
+   "mecanicas": "El temple · la Lente Madre · las pilas de agua",
+   "encuentros": [
+    "Hurgón (la Sala de la Carga)",
+    "Vitra (la Sala de los Soplos)",
+    "Maese Urd (la Cámara del Sol Roto)"
+   ],
+   "jefes": [
+    "Hurgon",
+    "Vitra",
+    "Maese Urd"
+   ],
+   "heroica": true
+  },
+  {
+   "id": "santuario",
+   "nombre": "El Santuario de los Juramentos",
+   "region": "Isla de la Raíz Antigua",
+   "nivel": [
+    56,
+    60
+   ],
+   "jugadores": 4,
+   "lema": "Lo que se jura entre todos, entre todos se carga. Tres jefes, ~30 min. Si caes, vuelves a la última hoguera.",
+   "jefe": "Guardian de Corteza",
+   "mecanicas": "El Golpe de la Raíz · la muda · el juramento roto",
+   "encuentros": [
+    "Cardo el Podador (el Jardín Podado)",
+    "Mirra la Tejedora (la Sala del Telar)",
+    "Guardián de Corteza (la Cámara del Corazón)"
+   ],
+   "jefes": [
+    "Cardo el Podador",
+    "Mirra la Tejedora",
+    "Guardian de Corteza"
+   ],
+   "heroica": true
+  },
+  {
+   "id": "archivo",
+   "nombre": "El Archivo de los Nombres",
+   "region": "Bóvedas de Micelio",
+   "nivel": [
+    66,
+    70
+   ],
+   "jugadores": 4,
+   "lema": "Aquí se guarda lo que se vendió. Tres jefes, ~30 min. Si caes, vuelves a la última hoguera.",
+   "jefe": "El Tasador",
+   "mecanicas": "La tasación · las lámparas · la liquidación",
+   "encuentros": [
+    "Hifa la Archivera (la Sala de las Fichas)",
+    "El Fiel de la Balanza (la Sala del Pesaje)",
+    "El Tasador (la Cámara de la Tasación)"
+   ],
+   "jefes": [
+    "Hifa la Archivera",
+    "El Fiel de la Balanza",
+    "El Tasador"
+   ],
+   "heroica": true
+  },
+  {
+   "id": "bateria",
+   "nombre": "La Batería del Cielo",
+   "region": "Mesetas del Viento Roto",
+   "nivel": [
+    76,
+    80
+   ],
+   "jugadores": 4,
+   "lema": "Aquí se apuntó contra la luz. Tres jefes, ~30 min. Si caes, vuelves a la última hoguera.",
+   "jefe": "El Mariscal Lorre",
+   "mecanicas": "La salva · el escudo y las palancas · el ojo de la tormenta",
+   "encuentros": [
+    "La Veleta (el Patio de Armas)",
+    "El Condensador (la Sala de las Bobinas)",
+    "El Mariscal Lorre (el Puesto de Mando)"
+   ],
+   "jefes": [
+    "La Veleta",
+    "El Condensador",
+    "El Mariscal Lorre"
+   ],
+   "heroica": true
+  },
+  {
+   "id": "palacio",
+   "nombre": "El Palacio de las Voces",
+   "region": "Ruinas de Ardamar",
+   "nivel": [
+    86,
+    90
+   ],
+   "jugadores": 4,
+   "lema": "Aquí se votó la Noche de las Cenizas. Tres jefes, ~30 min. Si caes, vuelves a la última hoguera.",
+   "jefe": "El Regente de los Ecos",
+   "mecanicas": "El eco que se repite · las voces · la Corona y las lámparas",
+   "encuentros": [
+    "El Heraldo (el Salón del Pregón)",
+    "La Jurada Mayor (la Sala del Veredicto)",
+    "El Regente de los Ecos (el Salón del Trono)"
+   ],
+   "jefes": [
+    "El Heraldo de la Regencia",
+    "La Jurada Mayor",
+    "El Regente de los Ecos"
+   ],
+   "heroica": true
+  },
+  {
+   "id": "camara",
+   "nombre": "La Cámara del Noveno Sello",
+   "region": "Umbral de Brasa",
+   "nivel": [
+    96,
+    100
+   ],
+   "jugadores": 4,
+   "lema": "Bajo el faro, la luz la pagaba uno. Tres jefes, ~30 min. Si caes, vuelves a la última hoguera.",
+   "jefe": "El Portaascuas",
+   "mecanicas": "El Precio repartido · los ocho fuegos · todos sobre el Sello",
+   "encuentros": [
+    "El Carcelero de Ascuas (la Sala de los Grilletes)",
+    "La Lectora de Cadencias (la Sala de las Cadencias)",
+    "El Portaascuas (el Salón del Sello)"
+   ],
+   "jefes": [
+    "El Carcelero de Ascuas",
+    "La Lectora de Cadencias",
+    "El Portaascuas"
+   ],
+   "heroica": true
+  }
+ ],
+ "heroica": {
+  "nivel": 100,
+  "indice_equipo": 110,
+  "bloqueo_horas": 24,
+  "emblemas_jefe": 1,
+  "emblemas_final": 2,
+  "vendedor": "Aurelia"
+ },
+ "monstruos": [
+  {
+   "nombre": "Jabali de los Vinedos",
+   "region": "Ruinas de Ardamar",
+   "dungeon": null,
+   "zona": "Viñedos, Costa y Campiña (80-84)",
+   "vida": 1550,
+   "experiencia": 440,
+   "jefe": false
+  },
+  {
+   "nombre": "Salteador del Camino Real",
+   "region": "Ruinas de Ardamar",
+   "dungeon": null,
+   "zona": "Viñedos, Costa y Campiña (80-84)",
+   "vida": 1400,
+   "experiencia": 440,
+   "jefe": false
+  },
+  {
+   "nombre": "Lobo del Coto",
+   "region": "Ruinas de Ardamar",
+   "dungeon": null,
+   "zona": "Viñedos, Costa y Campiña (80-84)",
+   "vida": 1450,
+   "experiencia": 450,
+   "jefe": false
+  },
+  {
+   "nombre": "Penitente del Conclave",
+   "region": "Ruinas de Ardamar",
+   "dungeon": null,
+   "zona": "Viñedos, Costa y Campiña (80-84)",
+   "vida": 1600,
+   "experiencia": 460,
+   "jefe": false
+  },
+  {
+   "nombre": "Astado del Ocaso",
+   "region": "Ruinas de Ardamar",
+   "dungeon": null,
+   "zona": "Viñedos, Costa y Campiña (80-84)",
+   "vida": 1900,
+   "experiencia": 470,
+   "jefe": false
+  },
+  {
+   "nombre": "Eco de Cortesano",
+   "region": "Ruinas de Ardamar",
+   "dungeon": null,
+   "zona": "Arrabales, Coto, Colina y Catacumbas (82-90)",
+   "vida": 1650,
+   "experiencia": 480,
+   "jefe": false
+  },
+  {
+   "nombre": "Anima de Jurado",
+   "region": "Ruinas de Ardamar",
+   "dungeon": null,
+   "zona": "Arrabales, Coto, Colina y Catacumbas (82-90)",
+   "vida": 1700,
+   "experiencia": 480,
+   "jefe": false
+  },
+  {
+   "nombre": "Estatua de la Avenida",
+   "region": "Ruinas de Ardamar",
+   "dungeon": null,
+   "zona": "Arrabales, Coto, Colina y Catacumbas (82-90)",
+   "vida": 2400,
+   "experiencia": 500,
+   "jefe": false
+  },
+  {
+   "nombre": "Guardian de las Catacumbas",
+   "region": "Ruinas de Ardamar",
+   "dungeon": null,
+   "zona": "Arrabales, Coto, Colina y Catacumbas (82-90)",
+   "vida": 2300,
+   "experiencia": 510,
+   "jefe": false
+  },
+  {
+   "nombre": "Caballero de la Regencia",
+   "region": "Ruinas de Ardamar",
+   "dungeon": null,
+   "zona": "Arrabales, Coto, Colina y Catacumbas (82-90)",
+   "vida": 2500,
+   "experiencia": 520,
+   "jefe": false
+  },
+  {
+   "nombre": "Alguacil de la Voz",
+   "region": "Ruinas de Ardamar",
+   "dungeon": null,
+   "zona": "Arrabales, Coto, Colina y Catacumbas (82-90)",
+   "vida": 2400,
+   "experiencia": 300,
+   "jefe": false
+  },
+  {
+   "nombre": "El Gran Chambelan",
+   "region": "Ruinas de Ardamar",
+   "dungeon": null,
+   "zona": "Jefe de mundo",
+   "vida": 41000,
+   "experiencia": 13000,
+   "jefe": true
+  },
+  {
+   "nombre": "El Primer Jurado",
+   "region": "Ruinas de Ardamar",
+   "dungeon": null,
+   "zona": "Jefe de mundo",
+   "vida": 24000,
+   "experiencia": 7800,
+   "jefe": true
+  },
+  {
+   "nombre": "Ujier de la Regencia",
+   "region": "Ruinas de Ardamar",
+   "dungeon": null,
+   "zona": "Jefe de mundo",
+   "vida": 1800,
+   "experiencia": 180,
+   "jefe": true
+  },
+  {
+   "nombre": "Rata",
+   "region": "Bosque del Tuerto",
+   "dungeon": null,
+   "zona": "Linde del Bosque (niveles 1-5)",
+   "vida": 20,
+   "experiencia": 5,
+   "jefe": false
+  },
+  {
+   "nombre": "Lobo",
+   "region": "Bosque del Tuerto",
+   "dungeon": null,
+   "zona": "Linde del Bosque (niveles 1-5)",
+   "vida": 25,
+   "experiencia": 18,
+   "jefe": false
+  },
+  {
+   "nombre": "Serpiente",
+   "region": "Bosque del Tuerto",
+   "dungeon": null,
+   "zona": "Linde del Bosque (niveles 1-5)",
+   "vida": 15,
+   "experiencia": 10,
+   "jefe": false
+  },
+  {
+   "nombre": "Cazador Furtivo",
+   "region": "Bosque del Tuerto",
+   "dungeon": null,
+   "zona": "Campamento Furtivo (niveles 4-7)",
+   "vida": 90,
+   "experiencia": 70,
+   "jefe": false
+  },
+  {
+   "nombre": "Perro Rastreador",
+   "region": "Bosque del Tuerto",
+   "dungeon": null,
+   "zona": "Campamento Furtivo (niveles 4-7)",
+   "vida": 140,
+   "experiencia": 55,
+   "jefe": false
+  },
+  {
+   "nombre": "Bandido",
+   "region": "Bosque del Tuerto",
+   "dungeon": null,
+   "zona": "Bosque Profundo (niveles 5-8)",
+   "vida": 245,
+   "experiencia": 65,
+   "jefe": false
+  },
+  {
+   "nombre": "Rata Cavernaria",
+   "region": "Bosque del Tuerto",
+   "dungeon": null,
+   "zona": "Cueva de los Contrabandistas (piso 8, niveles 7-10)",
+   "vida": 30,
+   "experiencia": 10,
+   "jefe": false
+  },
+  {
+   "nombre": "Contrabandista",
+   "region": "Bosque del Tuerto",
+   "dungeon": null,
+   "zona": "Cueva de los Contrabandistas (piso 8, niveles 7-10)",
+   "vida": 130,
+   "experiencia": 48,
+   "jefe": false
+  },
+  {
+   "nombre": "Saqueador",
+   "region": "Bosque del Tuerto",
+   "dungeon": null,
+   "zona": "Cueva de los Contrabandistas (piso 8, niveles 7-10)",
+   "vida": 135,
+   "experiencia": 60,
+   "jefe": false
+  },
+  {
+   "nombre": "Capataz del Muelle",
+   "region": "Bosque del Tuerto",
+   "dungeon": null,
+   "zona": "Cueva de los Contrabandistas (piso 8, niveles 7-10)",
+   "vida": 420,
+   "experiencia": 160,
+   "jefe": false
+  },
+  {
+   "nombre": "Sapo de Cieno",
+   "region": "Marismas de Cenagal",
+   "dungeon": null,
+   "zona": "Juncales del Norte (20-23)",
+   "vida": 230,
+   "experiencia": 90,
+   "jefe": false
+  },
+  {
+   "nombre": "Garza Zancuda",
+   "region": "Marismas de Cenagal",
+   "dungeon": null,
+   "zona": "Juncales del Norte (20-23)",
+   "vida": 210,
+   "experiencia": 100,
+   "jefe": false
+  },
+  {
+   "nombre": "Sanguijuela Gigante",
+   "region": "Marismas de Cenagal",
+   "dungeon": null,
+   "zona": "Juncales del Norte (20-23)",
+   "vida": 260,
+   "experiencia": 110,
+   "jefe": false
+  },
+  {
+   "nombre": "Caiman de Ria",
+   "region": "Marismas de Cenagal",
+   "dungeon": null,
+   "zona": "Juncales del Norte (20-23)",
+   "vida": 380,
+   "experiencia": 140,
+   "jefe": false
+  },
+  {
+   "nombre": "Troll del Fango",
+   "region": "Marismas de Cenagal",
+   "dungeon": null,
+   "zona": "Turberas de Cenagal (22-26)",
+   "vida": 330,
+   "experiencia": 125,
+   "jefe": false
+  },
+  {
+   "nombre": "Ortiga Escupidora",
+   "region": "Marismas de Cenagal",
+   "dungeon": null,
+   "zona": "Turberas de Cenagal (22-26)",
+   "vida": 240,
+   "experiencia": 95,
+   "jefe": false
+  },
+  {
+   "nombre": "Boca de Cieno",
+   "region": "Marismas de Cenagal",
+   "dungeon": null,
+   "zona": "Turberas de Cenagal (22-26)",
+   "vida": 320,
+   "experiencia": 140,
+   "jefe": false
+  },
+  {
+   "nombre": "Durmiente de la Turba",
+   "region": "Marismas de Cenagal",
+   "dungeon": null,
+   "zona": "Turberas de Cenagal (22-26)",
+   "vida": 440,
+   "experiencia": 180,
+   "jefe": false
+  },
+  {
+   "nombre": "Escolopendra del Fango",
+   "region": "Marismas de Cenagal",
+   "dungeon": null,
+   "zona": "Lodazal de los Ojos y cueva (24-28)",
+   "vida": 360,
+   "experiencia": 150,
+   "jefe": false
+  },
+  {
+   "nombre": "Limo de Turba",
+   "region": "Marismas de Cenagal",
+   "dungeon": null,
+   "zona": "Lodazal de los Ojos y cueva (24-28)",
+   "vida": 320,
+   "experiencia": 160,
+   "jefe": false
+  },
+  {
+   "nombre": "Limo Menor",
+   "region": "Marismas de Cenagal",
+   "dungeon": null,
+   "zona": "Lodazal de los Ojos y cueva (24-28)",
+   "vida": 80,
+   "experiencia": 40,
+   "jefe": false
+  },
+  {
+   "nombre": "Escarabajo del Fango",
+   "region": "Marismas de Cenagal",
+   "dungeon": null,
+   "zona": "Lodazal de los Ojos y cueva (24-28)",
+   "vida": 470,
+   "experiencia": 170,
+   "jefe": false
+  },
+  {
+   "nombre": "Anguilero",
+   "region": "Marismas de Cenagal",
+   "dungeon": null,
+   "zona": "Canales de los Anguileros (24-27)",
+   "vida": 340,
+   "experiencia": 140,
+   "jefe": false
+  },
+  {
+   "nombre": "Arponero Anguilero",
+   "region": "Marismas de Cenagal",
+   "dungeon": null,
+   "zona": "Canales de los Anguileros (24-27)",
+   "vida": 290,
+   "experiencia": 150,
+   "jefe": false
+  },
+  {
+   "nombre": "Curandera de los Canales",
+   "region": "Marismas de Cenagal",
+   "dungeon": null,
+   "zona": "Canales de los Anguileros (24-27)",
+   "vida": 310,
+   "experiencia": 170,
+   "jefe": false
+  },
+  {
+   "nombre": "Ahogado",
+   "region": "Marismas de Cenagal",
+   "dungeon": null,
+   "zona": "Bosque Ahogado (27-30)",
+   "vida": 540,
+   "experiencia": 210,
+   "jefe": false
+  },
+  {
+   "nombre": "Penitente Silente",
+   "region": "Marismas de Cenagal",
+   "dungeon": null,
+   "zona": "Bosque Ahogado (27-30)",
+   "vida": 460,
+   "experiencia": 200,
+   "jefe": false
+  },
+  {
+   "nombre": "Hermana Salmodiante",
+   "region": "Marismas de Cenagal",
+   "dungeon": null,
+   "zona": "Bosque Ahogado (27-30)",
+   "vida": 390,
+   "experiencia": 240,
+   "jefe": false
+  },
+  {
+   "nombre": "Fuego Fatuo",
+   "region": "Marismas de Cenagal",
+   "dungeon": null,
+   "zona": "Bosque Ahogado (27-30)",
+   "vida": 200,
+   "experiencia": 120,
+   "jefe": false
+  },
+  {
+   "nombre": "Eco de Ceniza",
+   "region": "Marismas de Cenagal",
+   "dungeon": null,
+   "zona": "Bosque Ahogado (27-30)",
+   "vida": 280,
+   "experiencia": 170,
+   "jefe": false
+  },
+  {
+   "nombre": "Cosme Tres Dedos",
+   "region": "Marismas de Cenagal",
+   "dungeon": null,
+   "zona": "Jefe de mundo",
+   "vida": 1800,
+   "experiencia": 900,
+   "jefe": true
+  },
+  {
+   "nombre": "Tragajuncos",
+   "region": "Marismas de Cenagal",
+   "dungeon": null,
+   "zona": "Jefe de mundo",
+   "vida": 3400,
+   "experiencia": 2600,
+   "jefe": true
+  },
+  {
+   "nombre": "Escarabajo de Cristal",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": null,
+   "zona": "Llanura, Escoriales y Venas 8 (40-43)",
+   "vida": 520,
+   "experiencia": 190,
+   "jefe": false
+  },
+  {
+   "nombre": "Ciclope de Carga",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": null,
+   "zona": "Llanura, Escoriales y Venas 8 (40-43)",
+   "vida": 700,
+   "experiencia": 220,
+   "jefe": false
+  },
+  {
+   "nombre": "Ciclope Fundidor",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": null,
+   "zona": "Llanura, Escoriales y Venas 8 (40-43)",
+   "vida": 780,
+   "experiencia": 260,
+   "jefe": false
+  },
+  {
+   "nombre": "Contrabandista Fundidor",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": null,
+   "zona": "Llanura, Escoriales y Venas 8 (40-43)",
+   "vida": 620,
+   "experiencia": 230,
+   "jefe": false
+  },
+  {
+   "nombre": "Arana de Cristal",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": null,
+   "zona": "Llanura, Escoriales y Venas 8 (40-43)",
+   "vida": 700,
+   "experiencia": 260,
+   "jefe": false
+  },
+  {
+   "nombre": "Elemental de Brasa",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": null,
+   "zona": "La Cicatriz, Hornos Muertos y Cantera (43-50)",
+   "vida": 600,
+   "experiencia": 240,
+   "jefe": false
+  },
+  {
+   "nombre": "Elemental de Destello",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": null,
+   "zona": "La Cicatriz, Hornos Muertos y Cantera (43-50)",
+   "vida": 640,
+   "experiencia": 270,
+   "jefe": false
+  },
+  {
+   "nombre": "Golem de Vidrio",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": null,
+   "zona": "La Cicatriz, Hornos Muertos y Cantera (43-50)",
+   "vida": 1100,
+   "experiencia": 300,
+   "jefe": false
+  },
+  {
+   "nombre": "Gusano de Fulgurita",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": null,
+   "zona": "La Cicatriz, Hornos Muertos y Cantera (43-50)",
+   "vida": 900,
+   "experiencia": 300,
+   "jefe": false
+  },
+  {
+   "nombre": "Guardia Colmillo",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": null,
+   "zona": "La Cicatriz, Hornos Muertos y Cantera (43-50)",
+   "vida": 900,
+   "experiencia": 280,
+   "jefe": false
+  },
+  {
+   "nombre": "Eco de Ceniza Antiguo",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": null,
+   "zona": "La Cicatriz, Hornos Muertos y Cantera (43-50)",
+   "vida": 400,
+   "experiencia": 220,
+   "jefe": false
+  },
+  {
+   "nombre": "Zafra Sin Dedos",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": null,
+   "zona": "Jefe de mundo",
+   "vida": 4000,
+   "experiencia": 2200,
+   "jefe": true
+  },
+  {
+   "nombre": "Abuelo Cascajo",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": null,
+   "zona": "Jefe de mundo",
+   "vida": 8500,
+   "experiencia": 4200,
+   "jefe": true
+  },
+  {
+   "nombre": "Gaviota",
+   "region": "Costa de las Campanas",
+   "dungeon": null,
+   "zona": "Fauna",
+   "vida": 25,
+   "experiencia": 0,
+   "jefe": false
+  },
+  {
+   "nombre": "Cangrejo Rojo",
+   "region": "Costa de las Campanas",
+   "dungeon": null,
+   "zona": "Salinas de la Cala (30-32)",
+   "vida": 420,
+   "experiencia": 150,
+   "jefe": false
+  },
+  {
+   "nombre": "Tortuga Espinosa",
+   "region": "Costa de las Campanas",
+   "dungeon": null,
+   "zona": "Salinas de la Cala (30-32)",
+   "vida": 520,
+   "experiencia": 160,
+   "jefe": false
+  },
+  {
+   "nombre": "Cuervo de los Riscos",
+   "region": "Costa de las Campanas",
+   "dungeon": null,
+   "zona": "Cornisa de las Gaviotas (31-34, piso 6)",
+   "vida": 300,
+   "experiencia": 130,
+   "jefe": false
+  },
+  {
+   "nombre": "Guiverno de los Riscos",
+   "region": "Costa de las Campanas",
+   "dungeon": null,
+   "zona": "Cornisa de las Gaviotas (31-34, piso 6)",
+   "vida": 620,
+   "experiencia": 240,
+   "jefe": false
+  },
+  {
+   "nombre": "Gargola de la Atalaya",
+   "region": "Costa de las Campanas",
+   "dungeon": null,
+   "zona": "Cornisa de las Gaviotas (31-34, piso 6)",
+   "vida": 560,
+   "experiencia": 200,
+   "jefe": false
+  },
+  {
+   "nombre": "Raquero",
+   "region": "Costa de las Campanas",
+   "dungeon": null,
+   "zona": "Altos del Raque y Playa de los Naufragios (32-37)",
+   "vida": 480,
+   "experiencia": 170,
+   "jefe": false
+  },
+  {
+   "nombre": "Raquero de Garfio",
+   "region": "Costa de las Campanas",
+   "dungeon": null,
+   "zona": "Altos del Raque y Playa de los Naufragios (32-37)",
+   "vida": 450,
+   "experiencia": 190,
+   "jefe": false
+  },
+  {
+   "nombre": "Farolero Raquero",
+   "region": "Costa de las Campanas",
+   "dungeon": null,
+   "zona": "Altos del Raque y Playa de los Naufragios (32-37)",
+   "vida": 430,
+   "experiencia": 210,
+   "jefe": false
+  },
+  {
+   "nombre": "Contramaestre Raquero",
+   "region": "Costa de las Campanas",
+   "dungeon": null,
+   "zona": "Altos del Raque y Playa de los Naufragios (32-37)",
+   "vida": 700,
+   "experiencia": 260,
+   "jefe": false
+  },
+  {
+   "nombre": "Corredor del Hollin",
+   "region": "Costa de las Campanas",
+   "dungeon": null,
+   "zona": "Altos del Raque y Playa de los Naufragios (32-37)",
+   "vida": 460,
+   "experiencia": 200,
+   "jefe": false
+  },
+  {
+   "nombre": "Serpiente Marina Joven",
+   "region": "Costa de las Campanas",
+   "dungeon": null,
+   "zona": "Rocas de la Campana y Gruta de los Náufragos (34-40)",
+   "vida": 760,
+   "experiencia": 260,
+   "jefe": false
+  },
+  {
+   "nombre": "Naufrago Descarnado",
+   "region": "Costa de las Campanas",
+   "dungeon": null,
+   "zona": "Rocas de la Campana y Gruta de los Náufragos (34-40)",
+   "vida": 380,
+   "experiencia": 160,
+   "jefe": false
+  },
+  {
+   "nombre": "Amortajado",
+   "region": "Costa de las Campanas",
+   "dungeon": null,
+   "zona": "Rocas de la Campana y Gruta de los Náufragos (34-40)",
+   "vida": 640,
+   "experiencia": 230,
+   "jefe": false
+  },
+  {
+   "nombre": "Eco de la Guarnicion",
+   "region": "Costa de las Campanas",
+   "dungeon": null,
+   "zona": "Rocas de la Campana y Gruta de los Náufragos (34-40)",
+   "vida": 380,
+   "experiencia": 220,
+   "jefe": false
+  },
+  {
+   "nombre": "Murcielago de Gruta",
+   "region": "Costa de las Campanas",
+   "dungeon": null,
+   "zona": "Rocas de la Campana y Gruta de los Náufragos (34-40)",
+   "vida": 260,
+   "experiencia": 120,
+   "jefe": false
+  },
+  {
+   "nombre": "Gusano de Pecio",
+   "region": "Costa de las Campanas",
+   "dungeon": null,
+   "zona": "Rocas de la Campana y Gruta de los Náufragos (34-40)",
+   "vida": 520,
+   "experiencia": 180,
+   "jefe": false
+  },
+  {
+   "nombre": "Silvestre Tiznado",
+   "region": "Costa de las Campanas",
+   "dungeon": null,
+   "zona": "Jefe de mundo",
+   "vida": 2600,
+   "experiencia": 1400,
+   "jefe": true
+  },
+  {
+   "nombre": "Vieja Pinza",
+   "region": "Costa de las Campanas",
+   "dungeon": null,
+   "zona": "Jefe de mundo",
+   "vida": 5200,
+   "experiencia": 3400,
+   "jefe": true
+  },
+  {
+   "nombre": "Ogro de los Pecios",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": null,
+   "zona": "Costa de los Pecios y Llanos del Viento (70-73)",
+   "vida": 1200,
+   "experiencia": 380,
+   "jefe": false
+  },
+  {
+   "nombre": "Chispa Errante",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": null,
+   "zona": "Costa de los Pecios y Llanos del Viento (70-73)",
+   "vida": 1050,
+   "experiencia": 380,
+   "jefe": false
+  },
+  {
+   "nombre": "Arpia del Viento",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": null,
+   "zona": "Costa de los Pecios y Llanos del Viento (70-73)",
+   "vida": 1150,
+   "experiencia": 400,
+   "jefe": false
+  },
+  {
+   "nombre": "Grifo de las Mesetas",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": null,
+   "zona": "Costa de los Pecios y Llanos del Viento (70-73)",
+   "vida": 1300,
+   "experiencia": 400,
+   "jefe": false
+  },
+  {
+   "nombre": "Rinoceronte de Piedra",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": null,
+   "zona": "Costa de los Pecios y Llanos del Viento (70-73)",
+   "vida": 1600,
+   "experiencia": 410,
+   "jefe": false
+  },
+  {
+   "nombre": "Buscador del Conclave",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": null,
+   "zona": "Costa de los Pecios y Llanos del Viento (70-73)",
+   "vida": 1350,
+   "experiencia": 410,
+   "jefe": false
+  },
+  {
+   "nombre": "Ciclope de las Fallas",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": null,
+   "zona": "Cañón, mesetas y Fallas (72-80)",
+   "vida": 1700,
+   "experiencia": 420,
+   "jefe": false
+  },
+  {
+   "nombre": "Centinela Perdido",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": null,
+   "zona": "Cañón, mesetas y Fallas (72-80)",
+   "vida": 1750,
+   "experiencia": 430,
+   "jefe": false
+  },
+  {
+   "nombre": "Elemental de Tormenta",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": null,
+   "zona": "Cañón, mesetas y Fallas (72-80)",
+   "vida": 1500,
+   "experiencia": 440,
+   "jefe": false
+  },
+  {
+   "nombre": "Behemot del Trueno",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": null,
+   "zona": "Cañón, mesetas y Fallas (72-80)",
+   "vida": 2100,
+   "experiencia": 460,
+   "jefe": false
+  },
+  {
+   "nombre": "El Coloso del Trueno",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": null,
+   "zona": "Jefe de mundo",
+   "vida": 34000,
+   "experiencia": 11000,
+   "jefe": true
+  },
+  {
+   "nombre": "La Bestia de las Fallas",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": null,
+   "zona": "Jefe de mundo",
+   "vida": 20000,
+   "experiencia": 6500,
+   "jefe": true
+  },
+  {
+   "nombre": "Pararrayos Falso",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": null,
+   "zona": "Jefe de mundo",
+   "vida": 800,
+   "experiencia": 150,
+   "jefe": true
+  },
+  {
+   "nombre": "Seta Ambulante",
+   "region": "Bóvedas de Micelio",
+   "dungeon": null,
+   "zona": "Fondeadero, Llanura y Sima 8-9 (60-64)",
+   "vida": 900,
+   "experiencia": 300,
+   "jefe": false
+  },
+  {
+   "nombre": "Escarabajo Micobionte",
+   "region": "Bóvedas de Micelio",
+   "dungeon": null,
+   "zona": "Fondeadero, Llanura y Sima 8-9 (60-64)",
+   "vida": 1000,
+   "experiencia": 310,
+   "jefe": false
+  },
+  {
+   "nombre": "Olisqueador",
+   "region": "Bóvedas de Micelio",
+   "dungeon": null,
+   "zona": "Fondeadero, Llanura y Sima 8-9 (60-64)",
+   "vida": 950,
+   "experiencia": 320,
+   "jefe": false
+  },
+  {
+   "nombre": "Hongo Hediondo",
+   "region": "Bóvedas de Micelio",
+   "dungeon": null,
+   "zona": "Fondeadero, Llanura y Sima 8-9 (60-64)",
+   "vida": 1250,
+   "experiencia": 340,
+   "jefe": false
+  },
+  {
+   "nombre": "Cobrador Menor",
+   "region": "Bóvedas de Micelio",
+   "dungeon": null,
+   "zona": "Fondeadero, Llanura y Sima 8-9 (60-64)",
+   "vida": 1100,
+   "experiencia": 330,
+   "jefe": false
+  },
+  {
+   "nombre": "Fantasma de Moho",
+   "region": "Bóvedas de Micelio",
+   "dungeon": null,
+   "zona": "Llanura, Bosque, Cantera, Cráter y Sima 10-12 (63-70)",
+   "vida": 1100,
+   "experiencia": 360,
+   "jefe": false
+  },
+  {
+   "nombre": "Ojo de Eco",
+   "region": "Bóvedas de Micelio",
+   "dungeon": null,
+   "zona": "Llanura, Bosque, Cantera, Cráter y Sima 10-12 (63-70)",
+   "vida": 1000,
+   "experiencia": 370,
+   "jefe": false
+  },
+  {
+   "nombre": "Fungosaurio",
+   "region": "Bóvedas de Micelio",
+   "dungeon": null,
+   "zona": "Llanura, Bosque, Cantera, Cráter y Sima 10-12 (63-70)",
+   "vida": 1600,
+   "experiencia": 390,
+   "jefe": false
+  },
+  {
+   "nombre": "Escultor Sordo",
+   "region": "Bóvedas de Micelio",
+   "dungeon": null,
+   "zona": "Llanura, Bosque, Cantera, Cráter y Sima 10-12 (63-70)",
+   "vida": 1350,
+   "experiencia": 400,
+   "jefe": false
+  },
+  {
+   "nombre": "Cobrador",
+   "region": "Bóvedas de Micelio",
+   "dungeon": null,
+   "zona": "Llanura, Bosque, Cantera, Cráter y Sima 10-12 (63-70)",
+   "vida": 1500,
+   "experiencia": 420,
+   "jefe": false
+  },
+  {
+   "nombre": "Cobrador Mayor",
+   "region": "Bóvedas de Micelio",
+   "dungeon": null,
+   "zona": "Jefe de mundo",
+   "vida": 28000,
+   "experiencia": 9500,
+   "jefe": true
+  },
+  {
+   "nombre": "Cuerpo Fructifero",
+   "region": "Bóvedas de Micelio",
+   "dungeon": null,
+   "zona": "Jefe de mundo",
+   "vida": 16000,
+   "experiencia": 5000,
+   "jefe": true
+  },
+  {
+   "nombre": "Seta Hija",
+   "region": "Bóvedas de Micelio",
+   "dungeon": null,
+   "zona": "Jefe de mundo",
+   "vida": 600,
+   "experiencia": 120,
+   "jefe": true
+  },
+  {
+   "nombre": "Retono Arraigado",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": null,
+   "zona": "Ribera, Mil Troncos y Senda 8-9 (50-54)",
+   "vida": 700,
+   "experiencia": 240,
+   "jefe": false
+  },
+  {
+   "nombre": "Zarcillo Errante",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": null,
+   "zona": "Ribera, Mil Troncos y Senda 8-9 (50-54)",
+   "vida": 650,
+   "experiencia": 250,
+   "jefe": false
+  },
+  {
+   "nombre": "Luciernaga Gigante",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": null,
+   "zona": "Ribera, Mil Troncos y Senda 8-9 (50-54)",
+   "vida": 600,
+   "experiencia": 240,
+   "jefe": false
+  },
+  {
+   "nombre": "Mantis de Hoja",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": null,
+   "zona": "Ribera, Mil Troncos y Senda 8-9 (50-54)",
+   "vida": 800,
+   "experiencia": 270,
+   "jefe": false
+  },
+  {
+   "nombre": "Lobo de Corteza",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": null,
+   "zona": "Ribera, Mil Troncos y Senda 8-9 (50-54)",
+   "vida": 820,
+   "experiencia": 255,
+   "jefe": false
+  },
+  {
+   "nombre": "Oso de Musgo",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": null,
+   "zona": "Ribera, Mil Troncos y Senda 8-9 (50-54)",
+   "vida": 1100,
+   "experiencia": 280,
+   "jefe": false
+  },
+  {
+   "nombre": "Salamandra de Cascada",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": null,
+   "zona": "Claros, Cañada, Calvas y Senda 10-12 (53-60)",
+   "vida": 900,
+   "experiencia": 285,
+   "jefe": false
+  },
+  {
+   "nombre": "Olvidado",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": null,
+   "zona": "Claros, Cañada, Calvas y Senda 10-12 (53-60)",
+   "vida": 900,
+   "experiencia": 300,
+   "jefe": false
+  },
+  {
+   "nombre": "Driada Marchita",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": null,
+   "zona": "Claros, Cañada, Calvas y Senda 10-12 (53-60)",
+   "vida": 760,
+   "experiencia": 310,
+   "jefe": false
+  },
+  {
+   "nombre": "Eco de Juramento",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": null,
+   "zona": "Claros, Cañada, Calvas y Senda 10-12 (53-60)",
+   "vida": 950,
+   "experiencia": 330,
+   "jefe": false
+  },
+  {
+   "nombre": "Ent de Raiz",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": null,
+   "zona": "Claros, Cañada, Calvas y Senda 10-12 (53-60)",
+   "vida": 1300,
+   "experiencia": 360,
+   "jefe": false
+  },
+  {
+   "nombre": "Cierva Blanca",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": null,
+   "zona": "Claros, Cañada, Calvas y Senda 10-12 (53-60)",
+   "vida": 400,
+   "experiencia": 0,
+   "jefe": false
+  },
+  {
+   "nombre": "Fresno el Olvidado",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": null,
+   "zona": "Jefe de mundo",
+   "vida": 6500,
+   "experiencia": 3000,
+   "jefe": true
+  },
+  {
+   "nombre": "Tronco Gimiente",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": null,
+   "zona": "Jefe de mundo",
+   "vida": 24000,
+   "experiencia": 9000,
+   "jefe": true
+  },
+  {
+   "nombre": "Nudo Viejo",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": null,
+   "zona": "Jefe de mundo",
+   "vida": 9000,
+   "experiencia": 4500,
+   "jefe": true
+  },
+  {
+   "nombre": "Retono del Tronco",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": null,
+   "zona": "Jefe de mundo",
+   "vida": 500,
+   "experiencia": 120,
+   "jefe": true
+  },
+  {
+   "nombre": "Esqueleto Errante",
+   "region": "Refugio",
+   "dungeon": null,
+   "zona": null,
+   "vida": 260,
+   "experiencia": 110,
+   "jefe": false
+  },
+  {
+   "nombre": "Necrofago",
+   "region": "Refugio",
+   "dungeon": null,
+   "zona": null,
+   "vida": 150,
+   "experiencia": 60,
+   "jefe": false
+  },
+  {
+   "nombre": "Caballero Caido",
+   "region": "Refugio",
+   "dungeon": null,
+   "zona": null,
+   "vida": 1200,
+   "experiencia": 400,
+   "jefe": false
+  },
+  {
+   "nombre": "Lobo Invernal",
+   "region": "Tierras Altas",
+   "dungeon": null,
+   "zona": "Pinar Blanco (10-13)",
+   "vida": 90,
+   "experiencia": 40,
+   "jefe": false
+  },
+  {
+   "nombre": "Oso Pardo",
+   "region": "Tierras Altas",
+   "dungeon": null,
+   "zona": "Pinar Blanco (10-13)",
+   "vida": 160,
+   "experiencia": 60,
+   "jefe": false
+  },
+  {
+   "nombre": "Orco",
+   "region": "Tierras Altas",
+   "dungeon": null,
+   "zona": "Desfiladero de los Colmillos (12-17)",
+   "vida": 110,
+   "experiencia": 45,
+   "jefe": false
+  },
+  {
+   "nombre": "Orco Lancero",
+   "region": "Tierras Altas",
+   "dungeon": null,
+   "zona": "Desfiladero de los Colmillos (12-17)",
+   "vida": 130,
+   "experiencia": 55,
+   "jefe": false
+  },
+  {
+   "nombre": "Orco Guerrero",
+   "region": "Tierras Altas",
+   "dungeon": null,
+   "zona": "Desfiladero de los Colmillos (12-17)",
+   "vida": 180,
+   "experiencia": 75,
+   "jefe": false
+  },
+  {
+   "nombre": "Chaman Orco",
+   "region": "Tierras Altas",
+   "dungeon": null,
+   "zona": "Desfiladero de los Colmillos (12-17)",
+   "vida": 140,
+   "experiencia": 95,
+   "jefe": false
+  },
+  {
+   "nombre": "Orco Berserker",
+   "region": "Tierras Altas",
+   "dungeon": null,
+   "zona": "Desfiladero de los Colmillos (12-17)",
+   "vida": 240,
+   "experiencia": 110,
+   "jefe": false
+  },
+  {
+   "nombre": "Troll de Escarcha",
+   "region": "Tierras Altas",
+   "dungeon": null,
+   "zona": "Cumbres de Escarcha (14-17)",
+   "vida": 150,
+   "experiencia": 65,
+   "jefe": false
+  },
+  {
+   "nombre": "Orco Minero",
+   "region": "Tierras Altas",
+   "dungeon": null,
+   "zona": "Mina de Hondahierro (pisos 8-10, 15-20)",
+   "vida": 150,
+   "experiencia": 60,
+   "jefe": false
+  },
+  {
+   "nombre": "Escarabajo de Roca",
+   "region": "Tierras Altas",
+   "dungeon": null,
+   "zona": "Mina de Hondahierro (pisos 8-10, 15-20)",
+   "vida": 170,
+   "experiencia": 70,
+   "jefe": false
+  },
+  {
+   "nombre": "Golem de Piedra",
+   "region": "Tierras Altas",
+   "dungeon": null,
+   "zona": "Mina de Hondahierro (pisos 8-10, 15-20)",
+   "vida": 320,
+   "experiencia": 140,
+   "jefe": false
+  },
+  {
+   "nombre": "Garra Blanca",
+   "region": "Tierras Altas",
+   "dungeon": null,
+   "zona": "Jefe de mundo",
+   "vida": 2400,
+   "experiencia": 1800,
+   "jefe": true
+  },
+  {
+   "nombre": "Rompehielo",
+   "region": "Tierras Altas",
+   "dungeon": "gorruk",
+   "zona": null,
+   "vida": 1600,
+   "experiencia": 600,
+   "jefe": true
+  },
+  {
+   "nombre": "Gorruk Rompehielos",
+   "region": "Tierras Altas",
+   "dungeon": "gorruk",
+   "zona": null,
+   "vida": 5200,
+   "experiencia": 4000,
+   "jefe": true
+  },
+  {
+   "nombre": "Esqueleto Ceniciento",
+   "region": "Tierras Grises",
+   "dungeon": null,
+   "zona": null,
+   "vida": 60,
+   "experiencia": 35,
+   "jefe": false
+  },
+  {
+   "nombre": "Lobo Gris",
+   "region": "Tierras Grises",
+   "dungeon": null,
+   "zona": null,
+   "vida": 80,
+   "experiencia": 45,
+   "jefe": false
+  },
+  {
+   "nombre": "Bandido Gris",
+   "region": "Tierras Grises",
+   "dungeon": null,
+   "zona": null,
+   "vida": 150,
+   "experiencia": 70,
+   "jefe": false
+  },
+  {
+   "nombre": "Coloso de Ceniza",
+   "region": "Tierras Grises",
+   "dungeon": null,
+   "zona": null,
+   "vida": 1600,
+   "experiencia": 500,
+   "jefe": false
+  },
+  {
+   "nombre": "Sabueso de Ceniza",
+   "region": "Umbral de Brasa",
+   "dungeon": null,
+   "zona": "Llanos, Playa y Bosque (90-95)",
+   "vida": 1750,
+   "experiencia": 520,
+   "jefe": false
+  },
+  {
+   "nombre": "Bestia de Brasa",
+   "region": "Umbral de Brasa",
+   "dungeon": null,
+   "zona": "Llanos, Playa y Bosque (90-95)",
+   "vida": 1900,
+   "experiencia": 530,
+   "jefe": false
+  },
+  {
+   "nombre": "Reptante de Magma",
+   "region": "Umbral de Brasa",
+   "dungeon": null,
+   "zona": "Llanos, Playa y Bosque (90-95)",
+   "vida": 1850,
+   "experiencia": 530,
+   "jefe": false
+  },
+  {
+   "nombre": "Hongo de Ceniza",
+   "region": "Umbral de Brasa",
+   "dungeon": null,
+   "zona": "Llanos, Playa y Bosque (90-95)",
+   "vida": 1800,
+   "experiencia": 520,
+   "jefe": false
+  },
+  {
+   "nombre": "Elector del Conclave",
+   "region": "Umbral de Brasa",
+   "dungeon": null,
+   "zona": "Sendas del Cónclave, Campos de Escoria y la Grieta (93-98)",
+   "vida": 1900,
+   "experiencia": 540,
+   "jefe": false
+  },
+  {
+   "nombre": "Portaantorchas del Conclave",
+   "region": "Umbral de Brasa",
+   "dungeon": null,
+   "zona": "Sendas del Cónclave, Campos de Escoria y la Grieta (93-98)",
+   "vida": 2000,
+   "experiencia": 550,
+   "jefe": false
+  },
+  {
+   "nombre": "Golem de Escoria",
+   "region": "Umbral de Brasa",
+   "dungeon": null,
+   "zona": "Sendas del Cónclave, Campos de Escoria y la Grieta (93-98)",
+   "vida": 2900,
+   "experiencia": 580,
+   "jefe": false
+  },
+  {
+   "nombre": "Acechador de la Grieta",
+   "region": "Umbral de Brasa",
+   "dungeon": null,
+   "zona": "Sendas del Cónclave, Campos de Escoria y la Grieta (93-98)",
+   "vida": 2400,
+   "experiencia": 580,
+   "jefe": false
+  },
+  {
+   "nombre": "Igneo del Umbral",
+   "region": "Umbral de Brasa",
+   "dungeon": null,
+   "zona": "Sendas del Cónclave, Campos de Escoria y la Grieta (93-98)",
+   "vida": 2200,
+   "experiencia": 570,
+   "jefe": false
+  },
+  {
+   "nombre": "Gusano de Lava",
+   "region": "Umbral de Brasa",
+   "dungeon": null,
+   "zona": "Sendas del Cónclave, Campos de Escoria y la Grieta (93-98)",
+   "vida": 2100,
+   "experiencia": 560,
+   "jefe": false
+  },
+  {
+   "nombre": "Custodio de Basalto",
+   "region": "Umbral de Brasa",
+   "dungeon": null,
+   "zona": "Sendas del Cónclave, Campos de Escoria y la Grieta (93-98)",
+   "vida": 3000,
+   "experiencia": 600,
+   "jefe": false
+  },
+  {
+   "nombre": "Ascua Desbordada",
+   "region": "Umbral de Brasa",
+   "dungeon": null,
+   "zona": "Sendas del Cónclave, Campos de Escoria y la Grieta (93-98)",
+   "vida": 1500,
+   "experiencia": 200,
+   "jefe": false
+  },
+  {
+   "nombre": "El Fundidor del Conclave",
+   "region": "Umbral de Brasa",
+   "dungeon": null,
+   "zona": "Jefe de mundo",
+   "vida": 48000,
+   "experiencia": 15000,
+   "jefe": true
+  },
+  {
+   "nombre": "La Madre del Carbon",
+   "region": "Umbral de Brasa",
+   "dungeon": null,
+   "zona": "Jefe de mundo",
+   "vida": 28000,
+   "experiencia": 9000,
+   "jefe": true
+  },
+  {
+   "nombre": "Molde de Escoria",
+   "region": "Umbral de Brasa",
+   "dungeon": null,
+   "zona": "Jefe de mundo",
+   "vida": 2000,
+   "experiencia": 200,
+   "jefe": true
+  },
+  {
+   "nombre": "Bandido Veterano",
+   "region": "Bosque del Tuerto",
+   "dungeon": "fortaleza",
+   "zona": null,
+   "vida": 260,
+   "experiencia": 100,
+   "jefe": false
+  },
+  {
+   "nombre": "Arquero Bandido",
+   "region": "Bosque del Tuerto",
+   "dungeon": "fortaleza",
+   "zona": null,
+   "vida": 160,
+   "experiencia": 90,
+   "jefe": false
+  },
+  {
+   "nombre": "Sargento Garra",
+   "region": "Bosque del Tuerto",
+   "dungeon": "fortaleza",
+   "zona": null,
+   "vida": 800,
+   "experiencia": 300,
+   "jefe": true
+  },
+  {
+   "nombre": "Perro de Guerra",
+   "region": "Bosque del Tuerto",
+   "dungeon": "fortaleza",
+   "zona": null,
+   "vida": 180,
+   "experiencia": 80,
+   "jefe": false
+  },
+  {
+   "nombre": "Domador de Perros",
+   "region": "Bosque del Tuerto",
+   "dungeon": "fortaleza",
+   "zona": null,
+   "vida": 600,
+   "experiencia": 250,
+   "jefe": true
+  },
+  {
+   "nombre": "Varg el Tuerto",
+   "region": "Bosque del Tuerto",
+   "dungeon": "fortaleza",
+   "zona": null,
+   "vida": 3500,
+   "experiencia": 1500,
+   "jefe": true
+  },
+  {
+   "nombre": "Carcelero",
+   "region": "Bosque del Tuerto",
+   "dungeon": "fortaleza",
+   "zona": null,
+   "vida": 230,
+   "experiencia": 90,
+   "jefe": false
+  },
+  {
+   "nombre": "Maton",
+   "region": "Bosque del Tuerto",
+   "dungeon": "fortaleza",
+   "zona": null,
+   "vida": 280,
+   "experiencia": 95,
+   "jefe": false
+  },
+  {
+   "nombre": "Contable",
+   "region": "Bosque del Tuerto",
+   "dungeon": "fortaleza",
+   "zona": null,
+   "vida": 320,
+   "experiencia": 160,
+   "jefe": false
+  },
+  {
+   "nombre": "Capataz Skarn",
+   "region": "Tierras Altas",
+   "dungeon": "gorruk",
+   "zona": null,
+   "vida": 1700,
+   "experiencia": 900,
+   "jefe": true
+  },
+  {
+   "nombre": "Capitan Osario",
+   "region": "Vigilia (bajo el puerto)",
+   "dungeon": "cripta",
+   "zona": null,
+   "vida": 1600,
+   "experiencia": 600,
+   "jefe": true
+  },
+  {
+   "nombre": "Campeon Caido",
+   "region": "Vigilia (bajo el puerto)",
+   "dungeon": "cripta",
+   "zona": null,
+   "vida": 2200,
+   "experiencia": 900,
+   "jefe": true
+  },
+  {
+   "nombre": "Siervo Hueco",
+   "region": "Vigilia (bajo el puerto)",
+   "dungeon": "cripta",
+   "zona": null,
+   "vida": 400,
+   "experiencia": 0,
+   "jefe": false
+  },
+  {
+   "nombre": "Rey Hueco",
+   "region": "Vigilia (bajo el puerto)",
+   "dungeon": "cripta",
+   "zona": null,
+   "vida": 7500,
+   "experiencia": 6000,
+   "jefe": true
+  },
+  {
+   "nombre": "Penitente de la Abadia",
+   "region": "Marismas de Cenagal",
+   "dungeon": "abadia",
+   "zona": null,
+   "vida": 600,
+   "experiencia": 350,
+   "jefe": false
+  },
+  {
+   "nombre": "Hermana de la Abadia",
+   "region": "Marismas de Cenagal",
+   "dungeon": "abadia",
+   "zona": null,
+   "vida": 450,
+   "experiencia": 380,
+   "jefe": false
+  },
+  {
+   "nombre": "Ahogado de la Nave",
+   "region": "Marismas de Cenagal",
+   "dungeon": "abadia",
+   "zona": null,
+   "vida": 700,
+   "experiencia": 400,
+   "jefe": false
+  },
+  {
+   "nombre": "Ahogado de la Sala",
+   "region": "Marismas de Cenagal",
+   "dungeon": "abadia",
+   "zona": null,
+   "vida": 700,
+   "experiencia": 150,
+   "jefe": false
+  },
+  {
+   "nombre": "Eco de la Abadia",
+   "region": "Marismas de Cenagal",
+   "dungeon": "abadia",
+   "zona": null,
+   "vida": 300,
+   "experiencia": 150,
+   "jefe": false
+  },
+  {
+   "nombre": "El Sacristan",
+   "region": "Marismas de Cenagal",
+   "dungeon": "abadia",
+   "zona": null,
+   "vida": 3200,
+   "experiencia": 2000,
+   "jefe": true
+  },
+  {
+   "nombre": "El Campanero",
+   "region": "Marismas de Cenagal",
+   "dungeon": "abadia",
+   "zona": null,
+   "vida": 4500,
+   "experiencia": 3000,
+   "jefe": true
+  },
+  {
+   "nombre": "Madre Sorda",
+   "region": "Marismas de Cenagal",
+   "dungeon": "abadia",
+   "zona": null,
+   "vida": 12000,
+   "experiencia": 9000,
+   "jefe": true
+  },
+  {
+   "nombre": "Raquero del Bastion",
+   "region": "Costa de las Campanas",
+   "dungeon": "bastion",
+   "zona": null,
+   "vida": 900,
+   "experiencia": 600,
+   "jefe": false
+  },
+  {
+   "nombre": "Raquero de Garfio del Bastion",
+   "region": "Costa de las Campanas",
+   "dungeon": "bastion",
+   "zona": null,
+   "vida": 850,
+   "experiencia": 620,
+   "jefe": false
+  },
+  {
+   "nombre": "Farolero del Bastion",
+   "region": "Costa de las Campanas",
+   "dungeon": "bastion",
+   "zona": null,
+   "vida": 800,
+   "experiencia": 650,
+   "jefe": false
+  },
+  {
+   "nombre": "Eco de la Guarnicion del Bastion",
+   "region": "Costa de las Campanas",
+   "dungeon": "bastion",
+   "zona": null,
+   "vida": 700,
+   "experiencia": 600,
+   "jefe": false
+  },
+  {
+   "nombre": "Amortajado del Bastion",
+   "region": "Costa de las Campanas",
+   "dungeon": "bastion",
+   "zona": null,
+   "vida": 1100,
+   "experiencia": 700,
+   "jefe": false
+  },
+  {
+   "nombre": "Gargola del Bastion",
+   "region": "Costa de las Campanas",
+   "dungeon": "bastion",
+   "zona": null,
+   "vida": 1000,
+   "experiencia": 680,
+   "jefe": false
+  },
+  {
+   "nombre": "Contramaestre del Bastion",
+   "region": "Costa de las Campanas",
+   "dungeon": "bastion",
+   "zona": null,
+   "vida": 1300,
+   "experiencia": 850,
+   "jefe": false
+  },
+  {
+   "nombre": "Raquero de Abordaje",
+   "region": "Costa de las Campanas",
+   "dungeon": "bastion",
+   "zona": null,
+   "vida": 650,
+   "experiencia": 400,
+   "jefe": false
+  },
+  {
+   "nombre": "Raquero de Garfio de Abordaje",
+   "region": "Costa de las Campanas",
+   "dungeon": "bastion",
+   "zona": null,
+   "vida": 700,
+   "experiencia": 400,
+   "jefe": false
+  },
+  {
+   "nombre": "Eco del Archivo",
+   "region": "Costa de las Campanas",
+   "dungeon": "bastion",
+   "zona": null,
+   "vida": 600,
+   "experiencia": 400,
+   "jefe": false
+  },
+  {
+   "nombre": "Brea",
+   "region": "Costa de las Campanas",
+   "dungeon": "bastion",
+   "zona": null,
+   "vida": 6000,
+   "experiencia": 3000,
+   "jefe": true
+  },
+  {
+   "nombre": "El Archivero",
+   "region": "Costa de las Campanas",
+   "dungeon": "bastion",
+   "zona": null,
+   "vida": 8000,
+   "experiencia": 4000,
+   "jefe": true
+  },
+  {
+   "nombre": "Capitan Neral",
+   "region": "Costa de las Campanas",
+   "dungeon": "bastion",
+   "zona": null,
+   "vida": 18000,
+   "experiencia": 8000,
+   "jefe": true
+  },
+  {
+   "nombre": "Ciclope de Carga de la Fundicion",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": "fundicion",
+   "zona": null,
+   "vida": 1200,
+   "experiencia": 700,
+   "jefe": false
+  },
+  {
+   "nombre": "Guardia Colmillo de la Fundicion",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": "fundicion",
+   "zona": null,
+   "vida": 1300,
+   "experiencia": 820,
+   "jefe": false
+  },
+  {
+   "nombre": "Contrabandista de la Fundicion",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": "fundicion",
+   "zona": null,
+   "vida": 1000,
+   "experiencia": 760,
+   "jefe": false
+  },
+  {
+   "nombre": "Arana de Cristal de la Fundicion",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": "fundicion",
+   "zona": null,
+   "vida": 1100,
+   "experiencia": 740,
+   "jefe": false
+  },
+  {
+   "nombre": "Gusano de Fulgurita de la Fundicion",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": "fundicion",
+   "zona": null,
+   "vida": 1400,
+   "experiencia": 800,
+   "jefe": false
+  },
+  {
+   "nombre": "Golem de Vidrio de la Fundicion",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": "fundicion",
+   "zona": null,
+   "vida": 1800,
+   "experiencia": 900,
+   "jefe": false
+  },
+  {
+   "nombre": "Elemental de Destello de la Fundicion",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": "fundicion",
+   "zona": null,
+   "vida": 1100,
+   "experiencia": 780,
+   "jefe": false
+  },
+  {
+   "nombre": "Ciclope Fundidor de la Fundicion",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": "fundicion",
+   "zona": null,
+   "vida": 1500,
+   "experiencia": 900,
+   "jefe": false
+  },
+  {
+   "nombre": "Ayudante de Hurgon",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": "fundicion",
+   "zona": null,
+   "vida": 900,
+   "experiencia": 450,
+   "jefe": false
+  },
+  {
+   "nombre": "Fundidor de Urd",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": "fundicion",
+   "zona": null,
+   "vida": 1100,
+   "experiencia": 450,
+   "jefe": false
+  },
+  {
+   "nombre": "Burbuja de Vidrio",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": "fundicion",
+   "zona": null,
+   "vida": 1,
+   "experiencia": 0,
+   "jefe": false
+  },
+  {
+   "nombre": "Jaula de Vidrio",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": "fundicion",
+   "zona": null,
+   "vida": 600,
+   "experiencia": 0,
+   "jefe": false
+  },
+  {
+   "nombre": "Hurgon",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": "fundicion",
+   "zona": null,
+   "vida": 9000,
+   "experiencia": 4500,
+   "jefe": true
+  },
+  {
+   "nombre": "Vitra",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": "fundicion",
+   "zona": null,
+   "vida": 11000,
+   "experiencia": 6000,
+   "jefe": true
+  },
+  {
+   "nombre": "Maese Urd",
+   "region": "Cicatriz de Vidrio",
+   "dungeon": "fundicion",
+   "zona": null,
+   "vida": 26000,
+   "experiencia": 12000,
+   "jefe": true
+  },
+  {
+   "nombre": "Retono Arraigado del Santuario",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": "santuario",
+   "zona": null,
+   "vida": 1500,
+   "experiencia": 850,
+   "jefe": false
+  },
+  {
+   "nombre": "Zarcillo Errante del Santuario",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": "santuario",
+   "zona": null,
+   "vida": 1400,
+   "experiencia": 850,
+   "jefe": false
+  },
+  {
+   "nombre": "Oso de Musgo del Santuario",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": "santuario",
+   "zona": null,
+   "vida": 2100,
+   "experiencia": 1000,
+   "jefe": false
+  },
+  {
+   "nombre": "Olvidado del Santuario",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": "santuario",
+   "zona": null,
+   "vida": 1500,
+   "experiencia": 950,
+   "jefe": false
+  },
+  {
+   "nombre": "Driada Marchita del Santuario",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": "santuario",
+   "zona": null,
+   "vida": 1300,
+   "experiencia": 950,
+   "jefe": false
+  },
+  {
+   "nombre": "Lobo de Corteza del Santuario",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": "santuario",
+   "zona": null,
+   "vida": 1500,
+   "experiencia": 900,
+   "jefe": false
+  },
+  {
+   "nombre": "Eco de Juramento del Santuario",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": "santuario",
+   "zona": null,
+   "vida": 1700,
+   "experiencia": 1050,
+   "jefe": false
+  },
+  {
+   "nombre": "Ent de Raiz del Santuario",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": "santuario",
+   "zona": null,
+   "vida": 2400,
+   "experiencia": 1200,
+   "jefe": false
+  },
+  {
+   "nombre": "Zarcillo de Cardo",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": "santuario",
+   "zona": null,
+   "vida": 200,
+   "experiencia": 0,
+   "jefe": false
+  },
+  {
+   "nombre": "Eco del Telar",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": "santuario",
+   "zona": null,
+   "vida": 1100,
+   "experiencia": 400,
+   "jefe": false
+  },
+  {
+   "nombre": "Retono del Guardian",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": "santuario",
+   "zona": null,
+   "vida": 900,
+   "experiencia": 300,
+   "jefe": false
+  },
+  {
+   "nombre": "Cardo el Podador",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": "santuario",
+   "zona": null,
+   "vida": 12000,
+   "experiencia": 6000,
+   "jefe": true
+  },
+  {
+   "nombre": "Mirra la Tejedora",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": "santuario",
+   "zona": null,
+   "vida": 15000,
+   "experiencia": 7500,
+   "jefe": true
+  },
+  {
+   "nombre": "Guardian de Corteza",
+   "region": "Isla de la Raíz Antigua",
+   "dungeon": "santuario",
+   "zona": null,
+   "vida": 35000,
+   "experiencia": 15000,
+   "jefe": true
+  },
+  {
+   "nombre": "Escultor Sordo del Archivo",
+   "region": "Bóvedas de Micelio",
+   "dungeon": "archivo",
+   "zona": null,
+   "vida": 2200,
+   "experiencia": 1100,
+   "jefe": false
+  },
+  {
+   "nombre": "Ojo de Eco del Archivo",
+   "region": "Bóvedas de Micelio",
+   "dungeon": "archivo",
+   "zona": null,
+   "vida": 1700,
+   "experiencia": 1050,
+   "jefe": false
+  },
+  {
+   "nombre": "Fantasma de Moho del Archivo",
+   "region": "Bóvedas de Micelio",
+   "dungeon": "archivo",
+   "zona": null,
+   "vida": 1900,
+   "experiencia": 1050,
+   "jefe": false
+  },
+  {
+   "nombre": "Escarabajo Micobionte del Archivo",
+   "region": "Bóvedas de Micelio",
+   "dungeon": "archivo",
+   "zona": null,
+   "vida": 1900,
+   "experiencia": 950,
+   "jefe": false
+  },
+  {
+   "nombre": "Cobrador Menor del Archivo",
+   "region": "Bóvedas de Micelio",
+   "dungeon": "archivo",
+   "zona": null,
+   "vida": 2000,
+   "experiencia": 1000,
+   "jefe": false
+  },
+  {
+   "nombre": "Fungosaurio del Archivo",
+   "region": "Bóvedas de Micelio",
+   "dungeon": "archivo",
+   "zona": null,
+   "vida": 2800,
+   "experiencia": 1300,
+   "jefe": false
+  },
+  {
+   "nombre": "Hongo Hediondo del Archivo",
+   "region": "Bóvedas de Micelio",
+   "dungeon": "archivo",
+   "zona": null,
+   "vida": 2300,
+   "experiencia": 1100,
+   "jefe": false
+  },
+  {
+   "nombre": "Espora Lectora",
+   "region": "Bóvedas de Micelio",
+   "dungeon": "archivo",
+   "zona": null,
+   "vida": 900,
+   "experiencia": 300,
+   "jefe": false
+  },
+  {
+   "nombre": "Contrapeso",
+   "region": "Bóvedas de Micelio",
+   "dungeon": "archivo",
+   "zona": null,
+   "vida": 1200,
+   "experiencia": 300,
+   "jefe": false
+  },
+  {
+   "nombre": "Recibo",
+   "region": "Bóvedas de Micelio",
+   "dungeon": "archivo",
+   "zona": null,
+   "vida": 2500,
+   "experiencia": 200,
+   "jefe": false
+  },
+  {
+   "nombre": "Hifa la Archivera",
+   "region": "Bóvedas de Micelio",
+   "dungeon": "archivo",
+   "zona": null,
+   "vida": 22000,
+   "experiencia": 9000,
+   "jefe": true
+  },
+  {
+   "nombre": "El Fiel de la Balanza",
+   "region": "Bóvedas de Micelio",
+   "dungeon": "archivo",
+   "zona": null,
+   "vida": 30000,
+   "experiencia": 11000,
+   "jefe": true
+  },
+  {
+   "nombre": "El Tasador",
+   "region": "Bóvedas de Micelio",
+   "dungeon": "archivo",
+   "zona": null,
+   "vida": 52000,
+   "experiencia": 20000,
+   "jefe": true
+  },
+  {
+   "nombre": "Centinela de la Bateria",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": "bateria",
+   "zona": null,
+   "vida": 2600,
+   "experiencia": 1300,
+   "jefe": false
+  },
+  {
+   "nombre": "Elemental de la Bateria",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": "bateria",
+   "zona": null,
+   "vida": 2200,
+   "experiencia": 1250,
+   "jefe": false
+  },
+  {
+   "nombre": "Grifo de la Bateria",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": "bateria",
+   "zona": null,
+   "vida": 2100,
+   "experiencia": 1200,
+   "jefe": false
+  },
+  {
+   "nombre": "Rinoceronte de la Bateria",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": "bateria",
+   "zona": null,
+   "vida": 2500,
+   "experiencia": 1250,
+   "jefe": false
+  },
+  {
+   "nombre": "Buscador de la Bateria",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": "bateria",
+   "zona": null,
+   "vida": 2200,
+   "experiencia": 1200,
+   "jefe": false
+  },
+  {
+   "nombre": "Chispa de la Bateria",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": "bateria",
+   "zona": null,
+   "vida": 1800,
+   "experiencia": 1100,
+   "jefe": false
+  },
+  {
+   "nombre": "Behemot de la Bateria",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": "bateria",
+   "zona": null,
+   "vida": 3300,
+   "experiencia": 1500,
+   "jefe": false
+  },
+  {
+   "nombre": "Arpia de la Bateria",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": "bateria",
+   "zona": null,
+   "vida": 1900,
+   "experiencia": 1150,
+   "jefe": false
+  },
+  {
+   "nombre": "Remolino",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": "bateria",
+   "zona": null,
+   "vida": 1000,
+   "experiencia": 300,
+   "jefe": false
+  },
+  {
+   "nombre": "Bobina",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": "bateria",
+   "zona": null,
+   "vida": 1500,
+   "experiencia": 350,
+   "jefe": false
+  },
+  {
+   "nombre": "La Veleta",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": "bateria",
+   "zona": null,
+   "vida": 27000,
+   "experiencia": 11000,
+   "jefe": true
+  },
+  {
+   "nombre": "El Condensador",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": "bateria",
+   "zona": null,
+   "vida": 36000,
+   "experiencia": 13000,
+   "jefe": true
+  },
+  {
+   "nombre": "El Mariscal Lorre",
+   "region": "Mesetas del Viento Roto",
+   "dungeon": "bateria",
+   "zona": null,
+   "vida": 62000,
+   "experiencia": 24000,
+   "jefe": true
+  },
+  {
+   "nombre": "Caballero del Palacio",
+   "region": "Ruinas de Ardamar",
+   "dungeon": "palacio",
+   "zona": null,
+   "vida": 3100,
+   "experiencia": 1550,
+   "jefe": false
+  },
+  {
+   "nombre": "Eco del Palacio",
+   "region": "Ruinas de Ardamar",
+   "dungeon": "palacio",
+   "zona": null,
+   "vida": 2500,
+   "experiencia": 1450,
+   "jefe": false
+  },
+  {
+   "nombre": "Estatua del Palacio",
+   "region": "Ruinas de Ardamar",
+   "dungeon": "palacio",
+   "zona": null,
+   "vida": 3600,
+   "experiencia": 1600,
+   "jefe": false
+  },
+  {
+   "nombre": "Penitente del Palacio",
+   "region": "Ruinas de Ardamar",
+   "dungeon": "palacio",
+   "zona": null,
+   "vida": 2600,
+   "experiencia": 1450,
+   "jefe": false
+  },
+  {
+   "nombre": "Anima del Palacio",
+   "region": "Ruinas de Ardamar",
+   "dungeon": "palacio",
+   "zona": null,
+   "vida": 2600,
+   "experiencia": 1500,
+   "jefe": false
+  },
+  {
+   "nombre": "Guardian del Palacio",
+   "region": "Ruinas de Ardamar",
+   "dungeon": "palacio",
+   "zona": null,
+   "vida": 3900,
+   "experiencia": 1750,
+   "jefe": false
+  },
+  {
+   "nombre": "Pregonero",
+   "region": "Ruinas de Ardamar",
+   "dungeon": "palacio",
+   "zona": null,
+   "vida": 1300,
+   "experiencia": 350,
+   "jefe": false
+  },
+  {
+   "nombre": "Jurado del Palacio",
+   "region": "Ruinas de Ardamar",
+   "dungeon": "palacio",
+   "zona": null,
+   "vida": 1900,
+   "experiencia": 400,
+   "jefe": false
+  },
+  {
+   "nombre": "Eco del Regente",
+   "region": "Ruinas de Ardamar",
+   "dungeon": "palacio",
+   "zona": null,
+   "vida": 2600,
+   "experiencia": 400,
+   "jefe": false
+  },
+  {
+   "nombre": "El Heraldo de la Regencia",
+   "region": "Ruinas de Ardamar",
+   "dungeon": "palacio",
+   "zona": null,
+   "vida": 32000,
+   "experiencia": 13000,
+   "jefe": true
+  },
+  {
+   "nombre": "La Jurada Mayor",
+   "region": "Ruinas de Ardamar",
+   "dungeon": "palacio",
+   "zona": null,
+   "vida": 43000,
+   "experiencia": 15500,
+   "jefe": true
+  },
+  {
+   "nombre": "El Regente de los Ecos",
+   "region": "Ruinas de Ardamar",
+   "dungeon": "palacio",
+   "zona": null,
+   "vida": 74000,
+   "experiencia": 29000,
+   "jefe": true
+  },
+  {
+   "nombre": "Custodio de la Camara",
+   "region": "Umbral de Brasa",
+   "dungeon": "camara",
+   "zona": null,
+   "vida": 3700,
+   "experiencia": 1800,
+   "jefe": false
+  },
+  {
+   "nombre": "Elector de la Camara",
+   "region": "Umbral de Brasa",
+   "dungeon": "camara",
+   "zona": null,
+   "vida": 2900,
+   "experiencia": 1650,
+   "jefe": false
+  },
+  {
+   "nombre": "Igneo de la Camara",
+   "region": "Umbral de Brasa",
+   "dungeon": "camara",
+   "zona": null,
+   "vida": 2800,
+   "experiencia": 1650,
+   "jefe": false
+  },
+  {
+   "nombre": "Acechador de la Camara",
+   "region": "Umbral de Brasa",
+   "dungeon": "camara",
+   "zona": null,
+   "vida": 3100,
+   "experiencia": 1750,
+   "jefe": false
+  },
+  {
+   "nombre": "Golem de la Camara",
+   "region": "Umbral de Brasa",
+   "dungeon": "camara",
+   "zona": null,
+   "vida": 3900,
+   "experiencia": 1850,
+   "jefe": false
+  },
+  {
+   "nombre": "Portaantorchas de la Camara",
+   "region": "Umbral de Brasa",
+   "dungeon": "camara",
+   "zona": null,
+   "vida": 2900,
+   "experiencia": 1650,
+   "jefe": false
+  },
+  {
+   "nombre": "Chispa del Carcelero",
+   "region": "Umbral de Brasa",
+   "dungeon": "camara",
+   "zona": null,
+   "vida": 900,
+   "experiencia": 300,
+   "jefe": false
+  },
+  {
+   "nombre": "Lente Rota",
+   "region": "Umbral de Brasa",
+   "dungeon": "camara",
+   "zona": null,
+   "vida": 2200,
+   "experiencia": 350,
+   "jefe": false
+  },
+  {
+   "nombre": "Ascua de Faro",
+   "region": "Umbral de Brasa",
+   "dungeon": "camara",
+   "zona": null,
+   "vida": 2600,
+   "experiencia": 400,
+   "jefe": false
+  },
+  {
+   "nombre": "El Carcelero de Ascuas",
+   "region": "Umbral de Brasa",
+   "dungeon": "camara",
+   "zona": null,
+   "vida": 38000,
+   "experiencia": 15500,
+   "jefe": true
+  },
+  {
+   "nombre": "La Lectora de Cadencias",
+   "region": "Umbral de Brasa",
+   "dungeon": "camara",
+   "zona": null,
+   "vida": 51000,
+   "experiencia": 18500,
+   "jefe": true
+  },
+  {
+   "nombre": "El Portaascuas",
+   "region": "Umbral de Brasa",
+   "dungeon": "camara",
+   "zona": null,
+   "vida": 89000,
+   "experiencia": 34000,
+   "jefe": true
+  }
+ ],
+ "regiones": [
+  {
+   "nombre": "Bosque del Tuerto",
+   "nivel": [
+    1,
+    10
+   ],
+   "ambiente": "Bosque templado",
+   "poblados": "Vigilia y Aldea del Molino",
+   "cueva": "Cueva de los Contrabandistas",
+   "dungeon": "Fortaleza de los Bandidos / Varg el Tuerto",
+   "proposito": "Descubrir el tráfico irregular de materiales del faro.",
+   "en_mapa": true,
+   "cueva_en_mapa": true,
+   "lugares": [
+    "Campamento furtivo",
+    "Fortaleza de los Bandidos",
+    "Linde del Bosque"
+   ]
+  },
+  {
+   "nombre": "Tierras Altas",
+   "nivel": [
+    10,
+    20
+   ],
+   "ambiente": "Pinar, nieve, mina",
+   "poblados": "Fuerte Brasa",
+   "cueva": "Mina de Hondahierro",
+   "dungeon": "Dungeon de Gorruk / Rompehielo y Gorruk Rompehielos",
+   "proposito": "Abrir el paso y rastrear compradores secretos de mineral.",
+   "en_mapa": true,
+   "cueva_en_mapa": true,
+   "lugares": [
+    "Cumbres de Escarcha",
+    "Fuerte Brasa",
+    "Paso del Norte",
+    "Pinar Blanco"
+   ]
+  },
+  {
+   "nombre": "Marismas de Cenagal",
+   "nivel": [
+    20,
+    30
+   ],
+   "ambiente": "Humedal",
+   "poblados": "Juncobruma, posada La Garza Tersa",
+   "cueva": "Ojos del Fango",
+   "dungeon": "Abadía Sumergida / Madre Sorda",
+   "proposito": "Comprender las primeras anomalías de ceniza.",
+   "en_mapa": true,
+   "cueva_en_mapa": true,
+   "lugares": [
+    "Bosque Ahogado",
+    "Canales de los Anguileros",
+    "Juncales del Norte",
+    "Juncobruma",
+    "Lodazal de los Ojos",
+    "Turberas de Cenagal"
+   ]
+  },
+  {
+   "nombre": "Costa de las Campanas",
+   "nivel": [
+    30,
+    40
+   ],
+   "ambiente": "Acantilados y naufragios",
+   "poblados": "Salmuera, posada La Campana Rota",
+   "cueva": "Gruta de los Náufragos",
+   "dungeon": "Bastión del Campanario Hundido / Capitán Neral",
+   "proposito": "Conseguir mapas que demuestran la existencia de nueve faros.",
+   "en_mapa": true,
+   "cueva_en_mapa": true,
+   "lugares": [
+    "Altos del Raque",
+    "Cornisa de las Gaviotas",
+    "Playa de los Náufragos",
+    "Rocas de la Campana",
+    "Salinas de la Cala",
+    "Salmuera"
+   ]
+  },
+  {
+   "nombre": "Cicatriz de Vidrio",
+   "nivel": [
+    40,
+    50
+   ],
+   "ambiente": "Páramo mineral",
+   "poblados": "Hollín Alto, posada El Martillo Tibio",
+   "cueva": "Venas de Vidrio",
+   "dungeon": "Fundición del Sol Roto / Maese Urd",
+   "proposito": "Recuperar técnica antigua de fabricación y abrir el mar.",
+   "en_mapa": true,
+   "cueva_en_mapa": true,
+   "lugares": [
+    "Cantera del Sol Roto",
+    "Escoriales",
+    "Hornos Muertos",
+    "Llanura de la Ceniza Gris"
+   ]
+  },
+  {
+   "nombre": "Isla de la Raíz Antigua",
+   "nivel": [
+    50,
+    60
+   ],
+   "ambiente": "Vegetación exuberante",
+   "poblados": "Raízpuerto, posada El Tronco Verde",
+   "cueva": "Senda de la Raíz Hueca",
+   "dungeon": "Santuario de los Juramentos / Guardián de Corteza",
+   "proposito": "Descubrir un pacto voluntario de contención.",
+   "en_mapa": true,
+   "cueva_en_mapa": true,
+   "lugares": [
+    "Bosque de los Mil Troncos",
+    "Cañada de las Cascadas",
+    "Ribera de las Lianas"
+   ]
+  },
+  {
+   "nombre": "Bóvedas de Micelio",
+   "nivel": [
+    60,
+    70
+   ],
+   "ambiente": "Cavernas fúngicas",
+   "poblados": "Candela Baja, posada La Última Seta",
+   "cueva": "Sima del Eco",
+   "dungeon": "Archivo de los Nombres / El Tasador",
+   "proposito": "Recuperar pruebas sobre memoria y el Rey Hueco.",
+   "en_mapa": true,
+   "cueva_en_mapa": true,
+   "lugares": [
+    "Bosque de Setas Altas",
+    "Cráter del Archivo",
+    "Fondeadero de Esporas",
+    "Llanura del Moho"
+   ]
+  },
+  {
+   "nombre": "Mesetas del Viento Roto",
+   "nivel": [
+    70,
+    80
+   ],
+   "ambiente": "Mesetas y fortalezas",
+   "poblados": "Rocavento, posada El Escudo Torcido",
+   "cueva": "Fallas del Trueno",
+   "dungeon": "Batería del Cielo / Mariscal Lorre",
+   "proposito": "Encontrar piezas de un faro caído.",
+   "en_mapa": true,
+   "cueva_en_mapa": true,
+   "lugares": [
+    "Cañón del Viento",
+    "Costa de los Pecios",
+    "Llanos del Viento",
+    "Meseta de las Torres",
+    "Meseta del Yunque"
+   ]
+  },
+  {
+   "nombre": "Ruinas de Ardamar",
+   "nivel": [
+    80,
+    90
+   ],
+   "ambiente": "Antigua capital",
+   "poblados": "Puerta Vieja, posada La Corona Caída",
+   "cueva": "Catacumbas de los Jurados",
+   "dungeon": "Palacio de las Voces / Regente de los Ecos",
+   "proposito": "Revelar la historia política del desastre.",
+   "en_mapa": true,
+   "cueva_en_mapa": true,
+   "lugares": [
+    "Campiña del Ocaso",
+    "Costa de la Corona",
+    "Coto Real",
+    "Viñedos Muertos"
+   ]
+  },
+  {
+   "nombre": "Umbral de Brasa",
+   "nivel": [
+    90,
+    100
+   ],
+   "ambiente": "Basalto y estructuras de contención",
+   "poblados": "Guardia de la Grieta, posada La Vigía",
+   "cueva": "Túneles del Carbón Vivo",
+   "dungeon": "Cámara del Noveno Sello / El Portaascuas",
+   "proposito": "Completar la restauración y cerrar la campaña.",
+   "en_mapa": true,
+   "cueva_en_mapa": true,
+   "lugares": [
+    "Bosque Calcinado",
+    "Campos de Escoria",
+    "Llanos de Ceniza",
+    "Playa Negra"
+   ]
+  }
+ ],
+ "raids": {
+  "estado": "solo diseño, nada construido",
+  "lista": [
+   {
+    "id": "R1",
+    "nombre": "El Primer Farero",
+    "jugadores": 10,
+    "nivel": "100",
+    "donde": "Bajo el faro de Vigilia: sótano de la torre, la cámara donde se hizo el primer sacrificio. Entrada por el fondo de la cripta de la Guardia (puerta que solo abre la Llave del Farero, misión de 100).",
+    "jefes": 4,
+    "canon": true
+   },
+   {
+    "id": "R2",
+    "nombre": "La Voz del Pozo",
+    "jugadores": 20,
+    "nivel": "100",
+    "donde": "Profundidad bajo la grieta del Faro del Umbral (región 10), tras el final de campaña. Una manifestación del Pozo, no el Pozo entero.",
+    "jefes": 5,
+    "canon": true
+   }
+  ]
+ }
+}

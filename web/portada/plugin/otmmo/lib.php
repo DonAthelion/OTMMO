@@ -333,3 +333,45 @@ function otmmo_rango(string $rango): string
 {
 	return ['The Leader' => 'Líder', 'Vice-Leader' => 'Segundo al mando', 'Member' => 'Miembro'][$rango] ?? $rango;
 }
+
+// --- Wiki y arte ----------------------------------------------------------------------------------------------------
+
+/** Datos de la wiki (wiki.json, GENERADO por scripts/generar-wiki.py desde server/scripts y el vault). */
+function otmmo_wiki(): array
+{
+	static $w = null;
+	if ($w === null) {
+		$w = json_decode((string)@file_get_contents(__DIR__ . '/wiki.json'), true) ?: [];
+		$w += ['clases' => [], 'dungeons' => [], 'monstruos' => [], 'regiones' => [], 'raids' => ['lista' => []], 'heroica' => [], 'prisa' => []];
+	}
+	return $w;
+}
+
+/** «Isla de la Raíz Antigua» → «isla-de-la-raiz-antigua» (rutas y nombres de las ilustraciones). */
+function otmmo_slug(string $t): string
+{
+	$t = strtr(mb_strtolower($t, 'UTF-8'), ['á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u', 'ü' => 'u', 'ñ' => 'n']);
+	return trim(preg_replace('/[^a-z0-9]+/', '-', $t), '-');
+}
+
+/** URL de una ilustración del tema (templates/otmmo/arte/, PixelLab; ver CREDITOS.md). null si no existe. */
+function otmmo_arte(string $archivo): ?string
+{
+	return is_file(TEMPLATES . 'otmmo/arte/' . $archivo) ? BASE_URL . 'templates/otmmo/arte/' . rawurlencode($archivo) : null;
+}
+
+function otmmo_rango_nivel(?array $n): string
+{
+	return $n ? ($n[0] === $n[1] ? (string)$n[0] : $n[0] . '–' . $n[1]) : '—';
+}
+
+/** Cabecera de página con ilustración de fondo (la primera de cada página; el tema la pinta como banda). */
+function otmmo_cabecera(string $titulo, string $bajada = '', ?string $arte = null, string $miga = ''): void
+{
+	$estilo = $arte ? ' style="--arte: url(\'' . oe($arte) . '\')"' : '';
+	echo '<header class="cab-pagina' . ($arte ? ' con-arte' : '') . '"' . $estilo . '>'
+		. ($miga !== '' ? '<p class="miga">' . $miga . '</p>' : '')
+		. '<h1>' . oe($titulo) . '</h1>'
+		. ($bajada !== '' ? '<p class="bajada">' . oe($bajada) . '</p>' : '')
+		. '</header>';
+}

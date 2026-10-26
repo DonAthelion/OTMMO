@@ -1,9 +1,9 @@
 <?php
 /**
- * Tema «otmmo» de la portada (guía de diseño de OT-MMO, 22-oct-2026: pizarra, Geist, bordes de 1 px).
- * Estructura de portal clásico de OT (la de MyAAC/tibiacom): cabecera compacta, menú de secciones a la izquierda,
- * contenido en el centro y una columna con el estado del mundo, la cuenta y el top a la derecha. Colapsa a dos columnas
- * (menú en tira) y a una (≤ 760 px). Las páginas las pintan plugins/otmmo/*.php.
+ * Tema «otmmo» de la portada de VALDREN (26-oct-2026): fantasía oscura ilustrada. Cabecera con navegación principal,
+ * portada con la ilustración del Último Faro a sangre (PixelLab, ver CREDITOS.md), títulos en Cinzel y texto en Geist.
+ * Las páginas interiores van en dos columnas: contenido y una columna con el mundo, la cuenta y el top (en la wiki, el
+ * índice de la wiki). Una columna por debajo de 1100 px. Las páginas las pintan plugins/otmmo/*.php.
  */
 defined('MYAAC') or die('Direct access not allowed!');
 require_once PLUGINS . 'otmmo/lib.php';
@@ -16,9 +16,11 @@ if (PAGE === '404') {
 }
 
 $otmmoNombre = config('otmmo_nombre');
-$otmmoTitulo = (isset($title) && $title !== '' ? $title . ' · ' : '') . $otmmoNombre;
+$otmmoTitulo = (isset($title) && $title !== '' ? $title . ' · ' : '') . $otmmoNombre . (isset($title) && $title !== '' ? '' : ' · El Último Faro');
 $otmmoPagina = (string)PAGE;
+$otmmoEsPortada = !empty($otmmoPortada);
 $otmmoEnCuenta = str_starts_with($otmmoPagina, 'account');
+$otmmoEnWiki = str_starts_with($otmmoPagina, 'wiki');
 $otmmoActual = function (string ...$prefijos) use ($otmmoPagina): string {
 	foreach ($prefijos as $p) {
 		if ($otmmoPagina === $p || str_starts_with($otmmoPagina, $p . '/')) {
@@ -27,6 +29,7 @@ $otmmoActual = function (string ...$prefijos) use ($otmmoPagina): string {
 	}
 	return '';
 };
+$otmmoCliente = (string)config('otmmo_url_cliente');
 
 // Columna lateral: estado del mundo, cuenta y top 5 (mismos filtros que en-linea.php y clasificacion.php).
 $otmmoEnLinea = (int)$db->query('SELECT COUNT(*) FROM `players_online` `o` JOIN `players` `p` ON `p`.`id` = `o`.`player_id` WHERE ' . otmmo_filtro_publico())->fetchColumn();
@@ -37,6 +40,33 @@ $otmmoTop = $db->query('SELECT `p`.`name`, `p`.`level`, `p`.`vocation` FROM `pla
 	. ' ORDER BY `p`.`level` DESC, `p`.`experience` DESC LIMIT 5')->fetchAll(PDO::FETCH_ASSOC);
 $otmmoMisPersonajes = $logged ? otmmo_personajes((int)$account_logged->getId()) : [];
 $otmmoReglas = (bool)$db->query("SELECT 1 FROM `myaac_pages` WHERE `name` = 'rules' AND `hide` = 0")->fetch();
+
+$otmmoNav = [
+	['novedades', 'Noticias', $otmmoEsPortada ? ['novedades', 'cambios'] : ['novedades', 'news', 'cambios']],
+	['wiki', 'Wiki', ['wiki']],
+	['lore', 'Lore', ['lore']],
+	['clasificacion', 'Clasificación', ['clasificacion', 'highscores']],
+	['personajes', 'Personajes', ['personajes', 'characters']],
+	['gremios', 'Gremios', ['gremios', 'guilds']],
+];
+$otmmoEnlacesNav = function (bool $extra) use ($otmmoNav, $otmmoActual, $logged, $otmmoReglas): string {
+	$h = '';
+	foreach ($otmmoNav as [$ruta, $texto, $prefijos]) {
+		$h .= '<li><a href="' . oe(getLink($ruta)) . '"' . $otmmoActual(...$prefijos) . '>' . oe($texto) . '</a></li>';
+	}
+	if ($extra) {
+		$h .= '<li><a href="' . oe(getLink('en-linea')) . '"' . $otmmoActual('en-linea') . '>En línea</a></li>';
+		$h .= '<li><a href="' . oe(getLink('jugar')) . '"' . $otmmoActual('jugar') . '>Jugar y descargas</a></li>';
+		if ($otmmoReglas) {
+			$h .= '<li><a href="' . oe(getLink('rules')) . '"' . $otmmoActual('rules') . '>Reglas</a></li>';
+		}
+		$h .= $logged
+			? '<li><a href="' . oe(getLink('account/manage')) . '">Mi cuenta</a></li><li><a href="' . oe(getLink('account/logout')) . '">Salir</a></li>'
+			: '<li><a href="' . oe(getLink('account/manage')) . '">Entrar</a></li><li><a href="' . oe(getLink('account/create')) . '">Crear cuenta</a></li>';
+	}
+	return $h;
+};
+$otmmoHeroe = otmmo_arte('faro-vigilia.png');
 ?>
 <!doctype html>
 <html lang="es">
@@ -45,66 +75,69 @@ $otmmoReglas = (bool)$db->query("SELECT 1 FROM `myaac_pages` WHERE `name` = 'rul
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title><?= oe($otmmoTitulo) ?></title>
 	<meta name="description" content="<?= oe(setting('core.meta_description')) ?>">
-	<meta name="theme-color" content="#10161C">
+	<meta name="theme-color" content="#0E1216">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="<?= oe(BASE_URL . $template_path) ?>/style.css?v=2">
+	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="<?= oe(BASE_URL . $template_path) ?>/style.css?v=3">
+	<?php if ($otmmoHeroe): ?><link rel="preload" as="image" href="<?= oe($otmmoHeroe) ?>"><?php endif; ?>
 	<?= template_place_holder('head_end') ?>
 </head>
-<body>
+<body class="<?= $otmmoEsPortada ? 'es-portada' : 'es-interior' ?>">
 	<a class="saltar" href="#contenido">Saltar al contenido</a>
-	<header class="barra">
-		<div class="barra-fila">
-			<a class="marca" href="<?= oe(BASE_URL) ?>"><?= oe($otmmoNombre) ?><span class="marca-temporada"><?= oe(config('otmmo_temporada')) ?></span></a>
-			<div class="barra-der">
-				<a class="barra-estado" href="<?= oe(getLink('en-linea')) ?>"><span class="luz<?= $otmmoArriba ? ' es-arriba' : '' ?>" aria-hidden="true"></span><?php if ($otmmoArriba): ?><span class="cifra"><?= $otmmoEnLinea ?></span> en línea<?php else: ?>Mundo fuera de línea<?php endif; ?></a>
-				<a class="barra-cuenta" href="<?= oe(getLink('account/manage')) ?>"><?= $logged ? 'Mi cuenta' : 'Entrar' ?></a>
-				<a class="boton boton-pri" href="<?= oe(config('otmmo_url_cliente')) ?>">Jugar</a>
+	<header class="cab">
+		<div class="cab-fila">
+			<a class="marca" href="<?= oe(BASE_URL) ?>" aria-label="<?= oe($otmmoNombre) ?>, portada">
+				<span class="marca-nombre"><?= oe($otmmoNombre) ?></span>
+				<span class="marca-sub">El Último Faro</span>
+			</a>
+			<nav class="nav" aria-label="Principal"><ul><?= $otmmoEnlacesNav(false) ?></ul></nav>
+			<div class="cab-der">
+				<a class="cab-estado" href="<?= oe(getLink('en-linea')) ?>"><span class="luz<?= $otmmoArriba ? ' es-arriba' : '' ?>" aria-hidden="true"></span><?php if ($otmmoArriba): ?><span class="cifra"><?= $otmmoEnLinea ?></span> en línea<?php else: ?>Fuera de línea<?php endif; ?></a>
+				<a class="cab-cuenta" href="<?= oe(getLink('account/manage')) ?>"><?= $logged ? 'Mi cuenta' : 'Entrar' ?></a>
+				<a class="boton boton-pri" href="<?= oe($otmmoCliente) ?>">Jugar</a>
+				<details class="menu-movil">
+					<summary><span class="oculto-visual">Abrir el </span>Menú</summary>
+					<nav aria-label="Menú"><ul><?= $otmmoEnlacesNav(true) ?></ul></nav>
+				</details>
 			</div>
 		</div>
 	</header>
 
-	<div class="portal">
-		<nav class="menu" aria-label="Secciones">
-			<div class="menu-grupo">
-				<p class="menu-titulo">Noticias</p>
-				<ul>
-					<li><a href="<?= oe(BASE_URL) ?>"<?= $otmmoActual('news') ?>>Portada</a></li>
-					<li><a href="<?= oe(getLink('novedades')) ?>"<?= $otmmoActual('novedades') ?>>Novedades</a></li>
-				</ul>
+	<?php if ($otmmoEsPortada): ?>
+	<section class="heroe" aria-labelledby="t-heroe"<?= $otmmoHeroe ? ' style="--arte: url(\'' . oe($otmmoHeroe) . '\')"' : '' ?>>
+		<div class="heroe-fila">
+			<p class="heroe-sobre"><?= oe(config('otmmo_temporada')) ?> · Campaña I · niveles 1 a 100</p>
+			<h1 id="t-heroe" class="heroe-titulo"><?= oe($otmmoNombre) ?></h1>
+			<p class="heroe-sub">El Último Faro</p>
+			<p class="heroe-texto">Ocho faros se apagaron una noche, más allá del mar. El de Vigilia sigue encendido. Nadie en el puerto sabe muy bien por qué importa tanto, pero todos han notado la ceniza gris.</p>
+			<div class="heroe-acciones">
+				<a class="boton boton-pri boton-grande" href="<?= oe($otmmoCliente) ?>">Jugar en el navegador</a>
+				<?php if (!$logged): ?><a class="boton boton-sec boton-grande" href="<?= oe(getLink('account/create')) ?>">Crear cuenta</a><?php else: ?><a class="boton boton-sec boton-grande" href="<?= oe(getLink('account/manage')) ?>">Mi cuenta</a><?php endif; ?>
 			</div>
-			<div class="menu-grupo">
-				<p class="menu-titulo">Comunidad</p>
-				<ul>
-					<li><a href="<?= oe(getLink('clasificacion')) ?>"<?= $otmmoActual('clasificacion') ?>>Clasificación</a></li>
-					<li><a href="<?= oe(getLink('en-linea')) ?>"<?= $otmmoActual('en-linea') ?>>En línea</a></li>
-					<li><a href="<?= oe(getLink('personajes')) ?>"<?= $otmmoActual('personajes') ?>>Personajes</a></li>
-					<li><a href="<?= oe(getLink('gremios')) ?>"<?= $otmmoActual('gremios') ?>>Gremios</a></li>
-				</ul>
-			</div>
-			<div class="menu-grupo">
-				<p class="menu-titulo">Cuenta</p>
-				<ul>
-					<?php if ($logged): ?>
-					<li><a href="<?= oe(getLink('account/manage')) ?>"<?= $otmmoActual('account/manage', 'account/login', 'account/password') ?: ($otmmoPagina === 'account' ? ' aria-current="page"' : '') ?>>Mi cuenta</a></li>
-					<li><a href="<?= oe(getLink('account/character/create')) ?>"<?= $otmmoActual('account/character', 'account/characters') ?>>Crear personaje</a></li>
-					<?php else: ?>
-					<li><a href="<?= oe(getLink('account/manage')) ?>"<?= $otmmoActual('account/manage', 'account/login') ?: ($otmmoPagina === 'account' ? ' aria-current="page"' : '') ?>>Entrar</a></li>
-					<li><a href="<?= oe(getLink('account/create')) ?>"<?= $otmmoActual('account/create') ?>>Crear cuenta</a></li>
-					<?php endif; ?>
-					<?php if ($otmmoReglas): ?>
-					<li><a href="<?= oe(getLink('rules')) ?>"<?= $otmmoActual('rules') ?>>Reglas</a></li>
-					<?php endif; ?>
-				</ul>
-			</div>
-		</nav>
+			<p class="heroe-estado"><span class="luz<?= $otmmoArriba ? ' es-arriba' : '' ?>" aria-hidden="true"></span><?= $otmmoArriba ? 'Mundo en línea' : 'Mundo fuera de línea' ?><?php if ($otmmoArriba): ?> · <span class="cifra"><?= $otmmoEnLinea ?></span> jugando<?php endif; ?><?php if ($otmmoReinicio): ?> · reinicio diario <span class="cifra"><?= oe($otmmoReinicio) ?></span> (centro de México)<?php endif; ?> · gratis, sin tienda</p>
+		</div>
+	</section>
+	<?php endif; ?>
 
+	<div class="portal">
 		<main id="contenido" class="contenido">
 			<?= $content ?>
 		</main>
 
-		<aside class="lateral" aria-label="El mundo">
+		<aside class="lateral" aria-label="<?= $otmmoEnWiki ? 'Wiki' : 'El mundo' ?>">
+			<?php if ($otmmoEnWiki): ?>
+			<nav class="caja" aria-labelledby="t-wiki">
+				<header class="caja-cab"><h2 id="t-wiki"><a class="caja-titulo" href="<?= oe(getLink('wiki')) ?>">Wiki</a></h2></header>
+				<ul class="caja-menu">
+					<?php foreach (['clases' => 'Clases', 'hechizos' => 'Hechizos', 'regiones' => 'Regiones', 'dungeons' => 'Dungeons y heroicas', 'raids' => 'Raids', 'monstruos' => 'Monstruos'] as $k => $t): ?>
+					<li><a href="<?= oe(getLink('wiki/' . $k)) ?>"<?= $otmmoActual('wiki/' . $k) ?>><?= oe($t) ?></a></li>
+					<?php endforeach; ?>
+					<li><a href="<?= oe(getLink('lore')) ?>">Lore</a></li>
+				</ul>
+			</nav>
+			<?php endif; ?>
+
 			<section class="caja" aria-labelledby="t-mundo">
 				<header class="caja-cab">
 					<h2 id="t-mundo"><a class="caja-titulo" href="<?= oe(getLink('en-linea')) ?>">Mundo</a></h2>
@@ -122,7 +155,7 @@ $otmmoReglas = (bool)$db->query("SELECT 1 FROM `myaac_pages` WHERE `name` = 'rul
 				<?php endif; ?>
 			</section>
 
-			<?php if (!$otmmoEnCuenta): ?>
+			<?php if (!$otmmoEnCuenta && !$otmmoEnWiki): ?>
 			<section class="caja" aria-labelledby="t-cuenta">
 				<header class="caja-cab">
 					<h2 id="t-cuenta">Cuenta</h2>
@@ -154,6 +187,7 @@ $otmmoReglas = (bool)$db->query("SELECT 1 FROM `myaac_pages` WHERE `name` = 'rul
 			</section>
 			<?php endif; ?>
 
+			<?php if (!$otmmoEnWiki): ?>
 			<section class="caja" aria-labelledby="t-top">
 				<header class="caja-cab">
 					<h2 id="t-top">Mejores niveles</h2>
@@ -173,20 +207,24 @@ $otmmoReglas = (bool)$db->query("SELECT 1 FROM `myaac_pages` WHERE `name` = 'rul
 				</ol>
 				<?php endif; ?>
 			</section>
+			<?php endif; ?>
 		</aside>
 	</div>
 
 	<footer class="pie">
 		<div class="pie-fila">
-			<span><?= oe($otmmoNombre) ?> está en desarrollo. Sin pagos ni ventajas de pago.</span>
-			<span>Descarga para Windows: próximamente</span>
-			<a href="<?= oe(getLink('creditos')) ?>">Créditos</a>
+			<div class="pie-marca">
+				<span class="marca-nombre"><?= oe($otmmoNombre) ?></span>
+				<p class="tenue">En desarrollo. Gratis: sin pagos, sin tienda y sin ventajas de pago.</p>
+			</div>
+			<ul class="pie-enlaces">
+				<li><a href="<?= oe(getLink('jugar')) ?>">Jugar y descargas</a></li>
+				<li><a href="<?= oe(getLink('cambios')) ?>">Cambios</a></li>
+				<li><a href="<?= oe(getLink('en-linea')) ?>">En línea</a></li>
+				<li><a href="<?= oe(getLink('creditos')) ?>">Créditos</a></li>
+			</ul>
 		</div>
 	</footer>
-	<script>
-	// Menú en tira (pantallas estrechas): que la sección actual quede a la vista.
-	(function () { var a = document.querySelector('.menu [aria-current="page"]'); if (a && a.scrollIntoView && window.innerWidth < 1100) a.scrollIntoView({ block: 'nearest', inline: 'center' }); })();
-	</script>
 	<?= template_place_holder('body_end') ?>
 </body>
 </html>

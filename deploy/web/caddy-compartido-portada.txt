@@ -13,17 +13,13 @@
 #   4. docker exec canary-caddy caddy validate --config /etc/caddy/Caddyfile && docker exec canary-caddy caddy reload --config /etc/caddy/Caddyfile
 #      (el compartido sirve también skymp/eldervale, habbo, deep...: validar SIEMPRE antes de recargar)
 
-# ===== Opción A: portada en la raíz del dominio, cliente en /jugar =====================================================
-# deploy/.env:  PORTADA_URL=https://cacas.duckhosting.com.mx   PORTADA_URL_CLIENTE=https://cacas.duckhosting.com.mx/jugar/
+# ===== Opción A (la elegida el 26-oct): portada en la raíz del dominio, el cliente donde está (/ot/) ===================
+# /jugar es ahora una PÁGINA de la portada (Jugar y descargas), no el cliente: no se añade ningún bloque /jugar.
+# deploy/.env:  PORTADA_URL=https://cacas.duckhosting.com.mx   PORTADA_URL_CLIENTE=https://cacas.duckhosting.com.mx/ot/otclient.html
 #
-# (a1) Junto al bloque «/ot/*» (antes del «handle» final). /ot/ se queda: el cliente publicado habla con /ot/login.php y
-#      /ot/crear-cuenta, y quien lo tenga guardado sigue entrando.
-    redir /jugar /jugar/
-    handle_path /jugar/* {
-        reverse_proxy otmmo-web:8080
-    }
-#
-# (a2) Sustituir el «handle» final (hoy «reverse_proxy canary-myaac:80», un contenedor que ya no existe: la raíz da 502):
+# (a1) Sustituir SOLO el «handle» final (hoy «reverse_proxy canary-myaac:80», un contenedor que ya no existe: la raíz da
+#      502). Va el último: /captcha, /lpt, /deep, /reinos, /unitxweb, /skymp, /patos, /aib, /portside, /habbo, /ot,
+#      /ot-admin y el WebSocket de la raíz (@otmmoJuego) siguen ganando porque están antes.
     handle {
         reverse_proxy otmmo-web:8081
     }

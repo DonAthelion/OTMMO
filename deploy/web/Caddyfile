@@ -64,7 +64,7 @@ http://:8080 {
 # --- Portada web (MyAAC, servicio «portada») ---------------------------------------------------------------------------
 # Preparada para la apertura, SIN exponer: este puerto solo lo alcanza la red interna (el Caddy compartido por
 # canary_canary_net). Nada llega aquí hasta que el Caddy compartido (/opt/canary/Caddyfile) enrute a otmmo-web:8081,
-# con la opción A (portada en la raíz, cliente en /jugar) o la B (portada en /web): deploy/web/caddy-compartido-portada.txt
+# con la opción A (portada en la raíz, cliente en /ot/) o la B (portada en /web): deploy/web/caddy-compartido-portada.txt
 # y vault OT-MMO/apertura.md. Las dos usan ESTE mismo bloque; la B llega con /web ya quitado (handle_path).
 http://:8081 {
 	log {
