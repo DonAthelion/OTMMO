@@ -3675,6 +3675,21 @@ void Game::playerQuickLootCorpse(const std::shared_ptr<Player> &player, const st
 		corpse->clearLootHighlight(player);
 	}
 
+	if (player->autoLootQuiet) {
+		// Botín automático: sin mensajes de lo recogido. Si algo se quedó en el cadáver, un solo aviso hasta que
+		// vuelva a caber todo.
+		if (shouldNotifyCapacity || shouldNotifyNotEnoughRoom != OBJECTCATEGORY_NONE || missedAnyGold || missedAnyItem) {
+			if (!player->autoLootWarned) {
+				player->autoLootWarned = true;
+				player->sendTextMessage(MESSAGE_EVENT_ADVANCE, "Botín automático: no cabe todo en tu mochila o pesa demasiado; lo que falta sigue en el cadáver.");
+			}
+			corpse->sendUpdateToClient(player);
+		} else {
+			player->autoLootWarned = false;
+		}
+		return;
+	}
+
 	std::stringstream ss;
 	if (totalLootedGold != 0 || missedAnyGold || totalLootedItems != 0 || missedAnyItem) {
 		bool lootedAllGold = totalLootedGold != 0 && !missedAnyGold;

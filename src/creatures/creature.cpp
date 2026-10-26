@@ -785,7 +785,7 @@ bool Creature::dropCorpse(const std::shared_ptr<Creature> &lastHitCreature, cons
 			const auto &corpseContainer = corpse->getContainer();
 			if (corpseContainer && player && !disallowedCorpses) {
 				const auto &monster = getMonster();
-				if (monster && !monster->isRewardBoss()) {
+				if (monster && !monster->isRewardBoss() && g_configManager().getBoolean(SHOW_LOOT_MESSAGE)) {
 					auto collorMessage = player->getProtocolVersion() > 1200;
 					auto suffix = corpseContainer->getAttribute<std::string>(ItemAttribute_t::LOOTMESSAGE_SUFFIX);
 					std::string lootMessage = fmt::format("Loot of {}: {}", getNameDescription(), corpseContainer->getContentDescription(collorMessage));
@@ -805,9 +805,12 @@ bool Creature::dropCorpse(const std::shared_ptr<Creature> &lastHitCreature, cons
 				std::vector<Direction> dirList;
 				auto isReachable = g_game().map.getPathMatching(player->getPosition(), dirList, FrozenPathingConditionCall(corpse->getPosition()), fpp);
 
-				if (player->checkAutoLoot(monster->isRewardBoss()) && isReachable) {
+				const bool corpseIsMine = corpseContainer->getCorpseOwner() == 0 || player->canOpenCorpse(corpseContainer->getCorpseOwner());
+				if (monster && corpseIsMine && player->checkAutoLoot(monster->isRewardBoss()) && isReachable) {
 					g_dispatcher().addEvent([player, corpseContainer, corpsePosition = corpse->getPosition()] {
+						player->autoLootQuiet = true;
 						g_game().playerQuickLootCorpse(player, corpseContainer, corpsePosition);
+						player->autoLootQuiet = false;
 					},
 					                        "Game::playerQuickLootCorpse");
 				}

@@ -1468,6 +1468,9 @@ public:
 	bool isConcoctionActive(Concoction_t concotion) const;
 
 	bool checkAutoLoot(bool isBoss) const;
+	// Autobotín: mientras se recoge solo un cadáver no se anuncia lo recogido; si algo no cabe se avisa una vez.
+	bool autoLootQuiet = false;
+	bool autoLootWarned = false;
 
 	QuickLootFilter_t getQuickLootFilter() const;
 
