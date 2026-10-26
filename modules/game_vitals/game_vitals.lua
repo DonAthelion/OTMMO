@@ -252,10 +252,15 @@ function vitalsController:onGameStart()
     ui:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
     ui:setMarginBottom(174)
     ui.nivel:setPhantom(false)
-    ui.nivel:setTooltip('Arrastra para mover vida y mana')
-    OtmmoVentanas.moverCon(ui, ui.nivel, 'vitales')
+    ui.nivel:setTooltip('Arrastra el bloque para moverlo')
+    -- Todo el bloque (insignia, experiencia, vida y maná) agarra y arrastra, no solo la insignia «Nv»: antes nadie
+    -- encontraba el agarre. La posición se recuerda entre sesiones (OtmmoVentanas, clave "vitales").
+    for _, id in ipairs({ 'nivel', 'exp', 'health', 'mana' }) do
+        OtmmoVentanas.moverCon(ui, ui[id], 'vitales')
+    end
     ui:show()
     ui:raise()
+    OtmmoVentanas.aplicar(ui) -- posición guardada (si la movió); al reconectar el anclaje por defecto la pisaba
     pintarBarras(ui)
 
     self:registerEvents(LocalPlayer, {

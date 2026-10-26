@@ -29,6 +29,7 @@
 #include <framework/core/eventdispatcher.h>
 #include <framework/core/resourcemanager.h>
 #include <framework/util/crypt.h>
+#include <framework/stdext/string.h>
 #include "framework/core/graphicalapplication.h"
 
 BrowserWindow& g_browserWindow = (BrowserWindow&)g_window;
@@ -315,7 +316,7 @@ void BrowserWindow::poll() {
 extern "C" {
     //Called from javascript
     EMSCRIPTEN_KEEPALIVE inline int paste_return(char const* paste_data, void* callback_data) {
-        static_cast<BrowserWindow*>(callback_data)->setClipboardText(paste_data);
+        static_cast<BrowserWindow*>(callback_data)->setClipboardText(stdext::utf8_to_latin1(paste_data));
         return 1;
     }
 }
@@ -489,8 +490,13 @@ void BrowserWindow::handleKeyboardCallback(int eventType, const EmscriptenKeyboa
     if (eventType == EMSCRIPTEN_EVENT_KEYPRESS) {
         if (m_onInputEvent && keyboardEvent->key[0] && number_of_characters_in_utf8_string(keyboardEvent->key) == 1) {
             m_inputEvent.reset(Fw::KeyTextInputEvent);
-            m_inputEvent.keyText = keyboardEvent->key;
-            m_onInputEvent(m_inputEvent);
+            // VALDREN: el navegador entrega UTF-8 y el cliente trabaja en cp1252/latin1 (como WM_CHAR en Windows).
+            // Sin esta conversion, "a con tilde" y "enie" llegaban como 2 bytes y salian como mojibake.
+            const std::string texto = stdext::utf8_to_latin1(keyboardEvent->key);
+            if (!texto.empty()) {
+                m_inputEvent.keyText = texto;
+                m_onInputEvent(m_inputEvent);
+            }
         }
     }
     if (!keyboardEvent->repeat || eventType == EMSCRIPTEN_EVENT_KEYDOWN) {
@@ -541,7 +547,7 @@ void BrowserWindow::setClipboardText(const std::string_view text) {
     // clang-format off
     MAIN_THREAD_EM_ASM({
         navigator.clipboard.writeText(UTF8ToString($0));
-    }, content.c_str());
+    }, stdext::latin1_to_utf8(content).c_str());
     // clang-format on
 }
 
