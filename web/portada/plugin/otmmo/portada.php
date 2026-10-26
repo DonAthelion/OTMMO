@@ -2,7 +2,7 @@
 /**
  * Portada (ruta «/»). La ilustración del faro y la llamada a jugar las pinta el tema ($otmmoPortada = true); aquí van
  * las noticias, las clases, el camino de las regiones y los últimos logros. Cifras de wiki.json (datos del servidor).
- * El estado del mundo, la cuenta y el top van en la columna lateral del tema, igual en todas las páginas.
+ * La portada va a todo el ancho (sin la columna lateral del tema): el top de niveles sale aquí, en «Crónica».
  */
 defined('MYAAC') or die('Direct access not allowed!');
 require_once __DIR__ . '/lib.php';
@@ -27,44 +27,26 @@ foreach ($w['clases'] as $c) {
 }
 $nDungeons = count($w['dungeons']);
 $nHeroicas = count(array_filter($w['dungeons'], fn($d) => $d['heroica']));
+$top = $db->query('SELECT `p`.`name`, `p`.`level`, `p`.`vocation` FROM `players` `p` WHERE ' . otmmo_filtro_clasificacion()
+	. ' ORDER BY `p`.`level` DESC, `p`.`experience` DESC LIMIT 5')->fetchAll(PDO::FETCH_ASSOC);
+$cliente = (string)config('otmmo_url_cliente');
 ?>
-<section class="pilares" aria-labelledby="t-pilares">
-	<h2 id="t-pilares" class="titulo-seccion">Un MMORPG de grupo, en el navegador</h2>
-	<div class="pilares-fila">
+<section class="pilares revela" aria-labelledby="t-pilares">
+	<div class="pilares-texto">
+		<p class="antetitulo">Cooperativo por clases y roles</p>
+		<h2 id="t-pilares" class="titulo-seccion">Un MMORPG de grupo, en el navegador</h2>
 		<p class="pilares-lema">Cinco clases que se necesitan entre sí. Forma grupo con un tanque, un sanador y dos de daño, y baja a sitios donde un error se paga caro.</p>
-		<dl class="pilares-datos">
-			<div><dt class="cifra"><?= count($w['regiones']) ?></dt><dd>regiones del nivel 1 al 100, de los bosques de Vigilia al Umbral de Brasa</dd></div>
-			<div><dt class="cifra"><?= $nDungeons ?></dt><dd>dungeons para grupos de 4, con buscador de grupo y botín a dados<?= $nHeroicas ? '; las ' . $nHeroicas . ' tienen versión heroica' : '' ?></dd></div>
-			<div><dt class="cifra">5</dt><dd>clases: Guardián, Druida, Hechicero, Cazador y Brujo</dd></div>
-		</dl>
 	</div>
+	<ul class="rumbos">
+		<li><a href="<?= oe(getLink('wiki/regiones')) ?>"><span class="rumbo-cifra cifra"><?= count($w['regiones']) ?></span><span class="rumbo-nombre">Regiones</span><span class="rumbo-texto">Del nivel 1 al 100, de los bosques de Vigilia al Umbral de Brasa.</span></a></li>
+		<li><a href="<?= oe(getLink('wiki/dungeons')) ?>"><span class="rumbo-cifra cifra"><?= $nDungeons ?></span><span class="rumbo-nombre">Dungeons</span><span class="rumbo-texto">Para grupos de 4, con buscador de grupo y botín a dados<?= $nHeroicas ? '; ' . ($nHeroicas === $nDungeons ? 'todas' : $nHeroicas) . ' con versión heroica' : '' ?>.</span></a></li>
+		<li><a href="<?= oe(getLink('wiki/clases')) ?>"><span class="rumbo-cifra cifra"><?= count($clases) ?></span><span class="rumbo-nombre">Clases</span><span class="rumbo-texto">Guardián, Druida, Hechicero, Cazador y Brujo, con tres ramas de talento cada una.</span></a></li>
+	</ul>
 </section>
 
-<section class="bloque" aria-labelledby="t-novedades">
+<section class="bloque bloque-clases revela" aria-labelledby="t-clases">
 	<header class="bloque-cab">
-		<h2 id="t-novedades">Noticias</h2>
-		<a class="bloque-mas" href="<?= oe(getLink('novedades')) ?>">Todas</a>
-	</header>
-	<?php if (!$novedades): ?>
-	<p class="vacio">Todavía no hay noticias publicadas.</p>
-	<?php else: ?>
-	<ol class="lista-novedades">
-		<?php foreach ($novedades as $k => $n): ?>
-		<li class="novedad<?= $k === 0 ? ' novedad-destacada' : '' ?>">
-			<time class="novedad-fecha cifra" datetime="<?= date('Y-m-d', (int)$n['date']) ?>"><?= otmmo_fecha((int)$n['date']) ?></time>
-			<div>
-				<h3 class="novedad-titulo"><a href="<?= oe(getLink('novedades/' . (int)$n['id'])) ?>"><?= oe($n['title']) ?></a></h3>
-				<div class="prosa"><?= $n['body'] /* HTML escrito por el staff desde el panel de MyAAC */ ?></div>
-			</div>
-		</li>
-		<?php endforeach; ?>
-	</ol>
-	<?php endif; ?>
-</section>
-
-<section class="bloque" aria-labelledby="t-clases">
-	<header class="bloque-cab">
-		<h2 id="t-clases">Clases</h2>
+		<div><p class="antetitulo">Elige tu papel</p><h2 id="t-clases">Clases</h2></div>
 		<a class="bloque-mas" href="<?= oe(getLink('wiki/clases')) ?>">Ver en la wiki</a>
 	</header>
 	<div class="selector-clases">
@@ -81,55 +63,118 @@ $nHeroicas = count(array_filter($w['dungeons'], fn($d) => $d['heroica']));
 		</div>
 		<?php foreach ($clases as $clave => $c): ?>
 		<article class="selector-panel" data-clase="<?= oe($clave) ?>">
-			<?php if ($r = otmmo_arte('clase-' . $clave . '.png')): ?><img class="retrato retrato-grande" src="<?= oe($r) ?>" alt="Retrato de <?= oe($c['nombre']) ?>" width="160" height="160" loading="lazy"><?php endif; ?>
-			<div>
+			<div class="selector-retrato">
+				<?php if ($r = otmmo_arte('clase-' . $clave . '.png')): ?><img class="retrato retrato-grande" src="<?= oe($r) ?>" alt="Retrato de <?= oe($c['nombre']) ?>" width="224" height="224" loading="lazy"><?php endif; ?>
+			</div>
+			<div class="selector-info">
+				<p class="selector-rol"><?= oe($c['rol']) ?></p>
 				<h3><?= oe($c['nombre']) ?></h3>
-				<p class="tenue"><?= oe($c['rol']) ?></p>
 				<p class="selector-texto"><?= oe($c['texto']) ?></p>
-				<?php if (!empty($ramas[$clave])): ?>
-				<p class="selector-ramas"><span class="tenue">Ramas:</span> <?= oe(implode(' · ', array_map(fn($r) => $r['nombre'], $ramas[$clave]))) ?></p>
-				<?php endif; ?>
-				<p class="selector-cifras"><span class="cifra vida"><?= (int)$c['vida'] ?></span> vida <span class="cifra mana"><?= (int)$c['mana'] ?></span> maná <span class="tenue">a nivel 1</span></p>
-				<p><a href="<?= oe(getLink('wiki/clases/' . $clave)) ?>">Hechizos y talentos del <?= oe($c['nombre']) ?></a></p>
+				<dl class="selector-datos">
+					<div><dt>Vida a nivel 1</dt><dd class="cifra vida"><?= (int)$c['vida'] ?></dd></div>
+					<div><dt>Maná a nivel 1</dt><dd class="cifra mana"><?= (int)$c['mana'] ?></dd></div>
+					<?php if (!empty($ramas[$clave])): ?>
+					<div class="selector-ramas"><dt>Ramas de talento</dt><dd><?= oe(implode(' · ', array_map(fn($r) => $r['nombre'], $ramas[$clave]))) ?></dd></div>
+					<?php endif; ?>
+				</dl>
+				<p><a class="enlace-flecha" href="<?= oe(getLink('wiki/clases/' . $clave)) ?>">Hechizos y talentos del <?= oe($c['nombre']) ?></a></p>
 			</div>
 		</article>
 		<?php endforeach; ?>
 	</div>
 </section>
 
-<section class="bloque" aria-labelledby="t-camino">
+<section class="bloque bloque-camino revela" aria-labelledby="t-camino">
 	<header class="bloque-cab">
-		<h2 id="t-camino">El camino al Umbral</h2>
+		<div><p class="antetitulo">Del nivel 1 al 100</p><h2 id="t-camino">El camino al Umbral</h2></div>
 		<a class="bloque-mas" href="<?= oe(getLink('wiki/regiones')) ?>">Todas las regiones</a>
 	</header>
 	<ol class="camino">
 		<?php foreach ($w['regiones'] as $n => $r): $arte = otmmo_arte('region-' . otmmo_slug($r['nombre']) . '.png'); ?>
-		<li>
+		<li style="--i: <?= $n % 5 ?>">
 			<a href="<?= oe(getLink('wiki/regiones') . '#' . otmmo_slug($r['nombre'])) ?>">
-				<?php if ($arte): ?><img src="<?= oe($arte) ?>" alt="" width="160" height="90" loading="lazy"><?php endif; ?>
-				<span class="camino-nivel cifra"><?= oe(otmmo_rango_nivel($r['nivel'])) ?></span>
-				<span class="camino-nombre"><?= oe($r['nombre']) ?></span>
+				<span class="camino-marco"><?php if ($arte): ?><img src="<?= oe($arte) ?>" alt="" width="320" height="180" loading="lazy"><?php endif; ?></span>
+				<span class="camino-pie">
+					<span class="camino-paso cifra"><?= str_pad((string)($n + 1), 2, '0', STR_PAD_LEFT) ?></span>
+					<span class="camino-nombre"><?= oe($r['nombre']) ?></span>
+					<span class="camino-nivel cifra">Nivel <?= oe(otmmo_rango_nivel($r['nivel'])) ?></span>
+				</span>
 			</a>
 		</li>
 		<?php endforeach; ?>
 	</ol>
 </section>
 
-<section class="bloque" aria-labelledby="t-logros">
+<section class="bloque bloque-novedades revela" aria-labelledby="t-novedades">
 	<header class="bloque-cab">
-		<h2 id="t-logros">Últimos logros</h2>
+		<div><p class="antetitulo">Desde Vigilia</p><h2 id="t-novedades">Noticias</h2></div>
+		<a class="bloque-mas" href="<?= oe(getLink('novedades')) ?>">Todas las noticias</a>
 	</header>
-	<?php if (!$logros): ?>
-	<p class="vacio">Nadie ha conseguido un logro todavía.</p>
+	<?php if (!$novedades): ?>
+	<p class="vacio">Todavía no hay noticias publicadas.</p>
 	<?php else: ?>
-	<ol class="filas">
-		<?php foreach ($logros as $l): $info = $logrosInfo[$l['logro']] ?? ['nombre' => $l['logro'], 'titulo' => '']; ?>
-		<li class="fila-logro">
-			<span class="fila-quien"><?= otmmo_enlace_personaje($l['name']) ?></span>
-			<span class="fila-que"><?= oe($info['nombre']) ?><?php if ($info['titulo'] !== ''): ?> <span class="tenue">· título «<?= oe($info['titulo']) ?>»</span><?php endif; ?></span>
-			<time class="fila-cuando cifra" datetime="<?= date('c', (int)$l['fecha']) ?>"><?= otmmo_hace((int)$l['fecha']) ?></time>
+	<ol class="lista-novedades lista-novedades-portada">
+		<?php foreach ($novedades as $k => $n): ?>
+		<li class="novedad<?= $k === 0 ? ' novedad-destacada' : '' ?>">
+			<time class="novedad-fecha cifra" datetime="<?= date('Y-m-d', (int)$n['date']) ?>"><?= otmmo_fecha((int)$n['date']) ?></time>
+			<div>
+				<h3 class="novedad-titulo"><a href="<?= oe(getLink('novedades/' . (int)$n['id'])) ?>"><?= oe($n['title']) ?></a></h3>
+				<div class="prosa"><?= $n['body'] /* HTML escrito por el staff desde el panel de MyAAC */ ?></div>
+			</div>
 		</li>
 		<?php endforeach; ?>
 	</ol>
 	<?php endif; ?>
+</section>
+
+<section class="bloque bloque-cronica revela" aria-labelledby="t-cronica">
+	<header class="bloque-cab">
+		<div><p class="antetitulo">Lo que pasa en el mundo</p><h2 id="t-cronica">Crónica</h2></div>
+		<a class="bloque-mas" href="<?= oe(getLink('en-linea')) ?>">Quién está en línea</a>
+	</header>
+	<div class="cronica">
+		<section aria-labelledby="t-logros">
+			<h3 id="t-logros" class="cronica-titulo">Últimos logros</h3>
+			<?php if (!$logros): ?>
+			<p class="vacio">Nadie ha conseguido un logro todavía.</p>
+			<?php else: ?>
+			<ol class="filas">
+				<?php foreach ($logros as $l): $info = $logrosInfo[$l['logro']] ?? ['nombre' => $l['logro'], 'titulo' => '']; ?>
+				<li class="fila-logro">
+					<span class="fila-quien"><?= otmmo_enlace_personaje($l['name']) ?></span>
+					<span class="fila-que"><?= oe($info['nombre']) ?><?php if ($info['titulo'] !== ''): ?> <span class="tenue">· título «<?= oe($info['titulo']) ?>»</span><?php endif; ?></span>
+					<time class="fila-cuando cifra" datetime="<?= date('c', (int)$l['fecha']) ?>"><?= otmmo_hace((int)$l['fecha']) ?></time>
+				</li>
+				<?php endforeach; ?>
+			</ol>
+			<?php endif; ?>
+		</section>
+		<section aria-labelledby="t-top">
+			<h3 id="t-top" class="cronica-titulo">Mejores niveles <a class="bloque-mas" href="<?= oe(getLink('clasificacion')) ?>">Clasificación</a></h3>
+			<?php if (!$top): ?>
+			<p class="vacio">Aún no hay nadie en la clasificación.</p>
+			<?php else: ?>
+			<ol class="top top-portada">
+				<?php foreach ($top as $i => $p): ?>
+				<li<?= $i < 3 ? ' class="es-podio"' : '' ?>>
+					<span class="cifra top-puesto"><?= $i + 1 ?></span>
+					<span class="top-nombre"><?= otmmo_enlace_personaje($p['name']) ?><span class="sub"><?= oe(otmmo_nombre_vocacion((int)$p['vocation'])) ?></span></span>
+					<span class="cifra fuerte"><?= (int)$p['level'] ?></span>
+				</li>
+				<?php endforeach; ?>
+			</ol>
+			<?php endif; ?>
+		</section>
+	</div>
+</section>
+
+<section class="cierre revela" aria-labelledby="t-cierre"<?= ($f = otmmo_arte('faro-vigilia.png')) ? ' style="--arte: url(\'' . oe($f) . '\')"' : '' ?>>
+	<div class="cierre-texto">
+		<h2 id="t-cierre">El faro sigue encendido. Por ahora.</h2>
+		<p>Crea tu cuenta, elige una clase y entra en Vigilia desde el navegador.</p>
+	</div>
+	<div class="cierre-acciones">
+		<a class="boton boton-pri boton-grande" href="<?= oe($cliente) ?>">Jugar en el navegador</a>
+		<?php if (!$logged): ?><a class="boton boton-sec boton-grande" href="<?= oe(getLink('account/create')) ?>">Crear cuenta</a><?php endif; ?>
+	</div>
 </section>

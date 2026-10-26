@@ -3,7 +3,8 @@
  * Tema «otmmo» de la portada de VALDREN (26-oct-2026): fantasía oscura ilustrada. Cabecera con navegación principal,
  * portada con la ilustración del Último Faro a sangre (PixelLab, ver CREDITOS.md), títulos en Cinzel y texto en Geist.
  * Las páginas interiores van en dos columnas: contenido y una columna con el mundo, la cuenta y el top (en la wiki, el
- * índice de la wiki). Una columna por debajo de 1100 px. Las páginas las pintan plugins/otmmo/*.php.
+ * índice de la wiki); la portada va a todo el ancho, sin columna. Una columna por debajo de 1100 px. Animaciones en
+ * vida.js (entradas, paralaje del faro, apariciones al hacer scroll), todas apagadas con «reducir movimiento». Las páginas las pintan plugins/otmmo/*.php.
  */
 defined('MYAAC') or die('Direct access not allowed!');
 require_once PLUGINS . 'otmmo/lib.php';
@@ -79,8 +80,10 @@ $otmmoHeroe = otmmo_arte('faro-vigilia.png');
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="<?= oe(BASE_URL . $template_path) ?>/style.css?v=3">
-	<?php if ($otmmoHeroe): ?><link rel="preload" as="image" href="<?= oe($otmmoHeroe) ?>"><?php endif; ?>
+	<link rel="stylesheet" href="<?= oe(BASE_URL . $template_path) ?>/style.css?v=5">
+	<script>document.documentElement.classList.add('js');window.__otmmoVida=setTimeout(function(){document.documentElement.classList.add('sin-vida');},2500);</script>
+	<script src="<?= oe(BASE_URL . $template_path) ?>/vida.js?v=1" defer></script>
+	<?php if ($otmmoHeroe && $otmmoEsPortada): ?><link rel="preload" as="image" href="<?= oe($otmmoHeroe) ?>"><?php endif; ?>
 	<?= template_place_holder('head_end') ?>
 </head>
 <body class="<?= $otmmoEsPortada ? 'es-portada' : 'es-interior' ?>">
@@ -105,26 +108,47 @@ $otmmoHeroe = otmmo_arte('faro-vigilia.png');
 	</header>
 
 	<?php if ($otmmoEsPortada): ?>
-	<section class="heroe" aria-labelledby="t-heroe"<?= $otmmoHeroe ? ' style="--arte: url(\'' . oe($otmmoHeroe) . '\')"' : '' ?>>
+	<section class="heroe" aria-labelledby="t-heroe">
+		<div class="heroe-fondo" aria-hidden="true">
+			<div class="heroe-lienzo" data-paralaje="0.28">
+				<?php if ($otmmoHeroe): ?><img class="heroe-img" src="<?= oe($otmmoHeroe) ?>" alt="" width="688" height="384" fetchpriority="high"><?php endif; ?>
+				<span class="faro-halo"></span>
+				<span class="faro-haz"></span>
+				<span class="faro-llama"></span>
+			</div>
+			<div class="heroe-velo"></div>
+			<div class="ceniza">
+				<?php for ($i = 0; $i < 18; $i++): // Ceniza gris que sube despacio; posiciones fijas, sin azar en cada carga. ?>
+				<span style="--x: <?= ($i * 37 + 11) % 100 ?>%; --d: <?= 9 + ($i * 7) % 9 ?>s; --r: -<?= ($i * 13) % 17 ?>s; --s: <?= 1 + $i % 3 ?>; --o: <?= 0.25 + (($i * 5) % 6) / 10 ?>"></span>
+				<?php endfor; ?>
+			</div>
+		</div>
 		<div class="heroe-fila">
-			<p class="heroe-sobre"><?= oe(config('otmmo_temporada')) ?> · Campaña I · niveles 1 a 100</p>
-			<h1 id="t-heroe" class="heroe-titulo"><?= oe($otmmoNombre) ?></h1>
-			<p class="heroe-sub">El Último Faro</p>
-			<p class="heroe-texto">Ocho faros se apagaron una noche, más allá del mar. El de Vigilia sigue encendido. Nadie en el puerto sabe muy bien por qué importa tanto, pero todos han notado la ceniza gris.</p>
-			<div class="heroe-acciones">
+			<p class="heroe-sobre entra" style="--i: 0"><?= oe(config('otmmo_temporada')) ?><span class="sep" aria-hidden="true"></span>Campaña I<span class="sep" aria-hidden="true"></span>Niveles 1 a 100</p>
+			<h1 id="t-heroe" class="heroe-titulo entra" style="--i: 1"><?= oe($otmmoNombre) ?></h1>
+			<p class="heroe-sub entra" style="--i: 2">El Último Faro</p>
+			<p class="heroe-texto entra" style="--i: 3">Ocho faros se apagaron una noche, más allá del mar. El de Vigilia sigue encendido. Nadie en el puerto sabe muy bien por qué importa tanto, pero todos han notado la ceniza gris.</p>
+			<div class="heroe-acciones entra" style="--i: 4">
 				<a class="boton boton-pri boton-grande" href="<?= oe($otmmoCliente) ?>">Jugar en el navegador</a>
 				<?php if (!$logged): ?><a class="boton boton-sec boton-grande" href="<?= oe(getLink('account/create')) ?>">Crear cuenta</a><?php else: ?><a class="boton boton-sec boton-grande" href="<?= oe(getLink('account/manage')) ?>">Mi cuenta</a><?php endif; ?>
 			</div>
-			<p class="heroe-estado"><span class="luz<?= $otmmoArriba ? ' es-arriba' : '' ?>" aria-hidden="true"></span><?= $otmmoArriba ? 'Mundo en línea' : 'Mundo fuera de línea' ?><?php if ($otmmoArriba): ?> · <span class="cifra"><?= $otmmoEnLinea ?></span> jugando<?php endif; ?><?php if ($otmmoReinicio): ?> · reinicio diario <span class="cifra"><?= oe($otmmoReinicio) ?></span> (centro de México)<?php endif; ?> · gratis, sin tienda</p>
+			<dl class="heroe-estado entra" style="--i: 5">
+				<div><dt>Mundo</dt><dd class="<?= $otmmoArriba ? 'es-arriba' : '' ?>"><span class="luz" aria-hidden="true"></span><?= $otmmoArriba ? 'En línea' : 'Fuera de línea' ?></dd></div>
+				<?php if ($otmmoArriba): ?><div><dt>Jugando ahora</dt><dd class="cifra"><?= $otmmoEnLinea ?></dd></div><?php endif; ?>
+				<?php if ($otmmoReinicio): ?><div><dt>Reinicio diario</dt><dd><span class="cifra"><?= oe($otmmoReinicio) ?></span> <span class="tenue">centro de México</span></dd></div><?php endif; ?>
+			</dl>
 		</div>
+		<a class="heroe-bajar" href="#contenido" aria-label="Ir al contenido"><span aria-hidden="true"></span></a>
 	</section>
 	<?php endif; ?>
 
-	<div class="portal">
+	<?php if (!$otmmoEsPortada && $otmmoHeroe): ?><div class="ambiente" aria-hidden="true" style="--arte: url('<?= oe($otmmoHeroe) ?>')"></div><?php endif; ?>
+	<div class="portal<?= $otmmoEsPortada ? ' portal-ancho' : '' ?>">
 		<main id="contenido" class="contenido">
 			<?= $content ?>
 		</main>
 
+		<?php if (!$otmmoEsPortada): ?>
 		<aside class="lateral" aria-label="<?= $otmmoEnWiki ? 'Wiki' : 'El mundo' ?>">
 			<?php if ($otmmoEnWiki): ?>
 			<nav class="caja" aria-labelledby="t-wiki">
@@ -209,19 +233,34 @@ $otmmoHeroe = otmmo_arte('faro-vigilia.png');
 			</section>
 			<?php endif; ?>
 		</aside>
+		<?php endif; ?>
 	</div>
 
 	<footer class="pie">
 		<div class="pie-fila">
 			<div class="pie-marca">
-				<span class="marca-nombre"><?= oe($otmmoNombre) ?></span>
+				<a class="marca" href="<?= oe(BASE_URL) ?>"><span class="marca-nombre"><?= oe($otmmoNombre) ?></span><span class="marca-sub">El Último Faro</span></a>
+				<p class="tenue">Un MMORPG de grupo que se juega en el navegador. <?= oe(config('otmmo_temporada')) ?>, Campaña I.</p>
+				<a class="boton boton-pri" href="<?= oe($otmmoCliente) ?>">Jugar</a>
 			</div>
-			<ul class="pie-enlaces">
-				<li><a href="<?= oe(getLink('jugar')) ?>">Jugar y descargas</a></li>
-				<li><a href="<?= oe(getLink('cambios')) ?>">Cambios</a></li>
-				<li><a href="<?= oe(getLink('en-linea')) ?>">En línea</a></li>
-				<li><a href="<?= oe(getLink('creditos')) ?>">Créditos</a></li>
-			</ul>
+			<nav class="pie-columnas" aria-label="Pie">
+				<div><h2>El juego</h2><ul>
+					<li><a href="<?= oe(getLink('jugar')) ?>">Jugar y descargas</a></li>
+					<li><a href="<?= oe(getLink('wiki')) ?>">Wiki</a></li>
+					<li><a href="<?= oe(getLink('lore')) ?>">Lore</a></li>
+				</ul></div>
+				<div><h2>Comunidad</h2><ul>
+					<li><a href="<?= oe(getLink('clasificacion')) ?>">Clasificación</a></li>
+					<li><a href="<?= oe(getLink('personajes')) ?>">Personajes</a></li>
+					<li><a href="<?= oe(getLink('gremios')) ?>">Gremios</a></li>
+					<li><a href="<?= oe(getLink('en-linea')) ?>">En línea</a></li>
+				</ul></div>
+				<div><h2>Novedades</h2><ul>
+					<li><a href="<?= oe(getLink('novedades')) ?>">Noticias</a></li>
+					<li><a href="<?= oe(getLink('cambios')) ?>">Cambios</a></li>
+					<li><a href="<?= oe(getLink('creditos')) ?>">Créditos</a></li>
+				</ul></div>
+			</nav>
 		</div>
 	</footer>
 	<?= template_place_holder('body_end') ?>

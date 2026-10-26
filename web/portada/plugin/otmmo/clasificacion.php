@@ -50,8 +50,8 @@ $enlace = function (string $c, int $pag = 1): string {
 	<thead><tr><th scope="col" class="num">#</th><th scope="col">Personaje</th><th scope="col" class="col-clase">Clase</th><th scope="col" class="num">Nivel</th><th scope="col" class="num col-exp">Experiencia</th></tr></thead>
 	<tbody>
 	<?php foreach ($filas as $i => $p): ?>
-		<tr>
-			<td class="num cifra tenue"><?= $desde + $i + 1 ?></td>
+		<tr<?= $desde + $i < 3 ? ' class="es-podio"' : '' ?>>
+			<td class="num cifra tenue col-puesto"><?= $desde + $i + 1 ?></td>
 			<td><?= otmmo_enlace_personaje($p['name']) ?><span class="sub solo-movil"><?= oe(otmmo_nombre_vocacion((int)$p['vocation'])) ?></span></td>
 			<td class="col-clase tenue"><?= oe(otmmo_nombre_vocacion((int)$p['vocation'])) ?></td>
 			<td class="num cifra fuerte"><?= (int)$p['level'] ?></td>

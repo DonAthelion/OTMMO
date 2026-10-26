@@ -49,13 +49,19 @@ if ($seccion === '') {
 		'raids' => count($w['raids']['lista']) . ' en diseño',
 		'monstruos' => count($w['monstruos']) . ' criaturas',
 	];
+	// La misma ilustración que la cabecera de cada sección.
+	$artes = ['clases' => 'region-isla-de-la-raiz-antigua.png', 'hechizos' => 'region-bovedas-de-micelio.png', 'regiones' => 'region-tierras-altas.png',
+		'dungeons' => 'region-marismas-de-cenagal.png', 'raids' => 'region-umbral-de-brasa.png', 'monstruos' => 'region-bosque-del-tuerto.png'];
 	?>
 <ol class="indice-wiki">
 	<?php foreach ($secciones as $k => [$nombre, $texto]): ?>
 	<li>
-		<a href="<?= oe(getLink('wiki/' . $k)) ?>"><span class="indice-nombre"><?= oe($nombre) ?></span></a>
-		<span class="indice-texto"><?= oe($texto) ?></span>
-		<span class="indice-cifra cifra"><?= oe($cuentas[$k]) ?></span>
+		<a class="indice-fila" href="<?= oe(getLink('wiki/' . $k)) ?>">
+			<span class="indice-arte"><?php if ($a = otmmo_arte($artes[$k] ?? '')): ?><img src="<?= oe($a) ?>" alt="" width="160" height="90" loading="lazy"><?php endif; ?></span>
+			<span class="indice-nombre"><?= oe($nombre) ?></span>
+			<span class="indice-texto"><?= oe($texto) ?></span>
+			<span class="indice-cifra cifra"><?= oe($cuentas[$k]) ?></span>
+		</a>
 	</li>
 	<?php endforeach; ?>
 </ol>
