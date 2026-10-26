@@ -99,6 +99,10 @@ cmdCarga:register()
 
 -- Shared spell gate: never charge mana or start a second cooldown while channeling.
 function Lanzamiento.permitir(creature)
+    if Abatido and Abatido.es(creature) then -- abatido.lua: en el suelo no se lanza nada
+        creature:sendCancelMessage("Est\225s abatido.")
+        return false
+    end
     if creature and creature:isPlayer() and Lanzamiento.cargando(creature) then
         creature:sendCancelMessage("Ya estas canalizando. Muevete para cancelar antes de lanzar otra magia.")
         return false

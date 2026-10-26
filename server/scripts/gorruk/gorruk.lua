@@ -736,6 +736,7 @@ for voc, lista in pairs(BOTIN) do
 	end
 end
 Gorruk.FICHA = FICHA
+Gorruk.instancias, Gorruk.copiaDe = instancias, copiaDe -- abatido.lua: wipe y resurrecciones en combate
 
 -- Eventos -------------------------------------------------------------------------------------------------------------
 local arranque = GlobalEvent("GorrukArranque")

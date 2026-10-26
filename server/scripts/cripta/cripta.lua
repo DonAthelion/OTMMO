@@ -1063,6 +1063,7 @@ for voc, lista in pairs(BOTIN.equipo) do
 	FICHA.botin[voc][#FICHA.botin[voc] + 1] = { BOTIN.material.id, 0 }
 end
 Cripta.FICHA, Cripta.bloqueado = FICHA, bloqueado -- el buscador de grupo (buscador.lua): entrada y bloqueo diario
+Cripta.instancias, Cripta.copiaDe = instancias, copiaDe -- abatido.lua: wipe y resurrecciones en combate
 
 local function tickInstancia(copia, inst)
 	if ahora() - inst.inicio > CFG.DURACION then

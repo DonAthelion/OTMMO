@@ -412,6 +412,9 @@ do
 	function spell.onCastSpell(creature, variant)
 		if not Lanzamiento.permitir(creature) then return false end
 		local t = Player(variant:getString())
+		if t and Abatido and Abatido.es(t) and t:getId() ~= creature:getId() then -- abatido.lua: levanta al abatido, también en combate
+			return Abatido.levantarConHechizo(creature, t)
+		end
 		local c = t and caidos[t:getGuid()]
 		if not t or t:getId() == creature:getId() or not c or os.time() > c.hasta then
 			creature:sendCancelMessage("No hay nadie con ese nombre a quien levantar.")

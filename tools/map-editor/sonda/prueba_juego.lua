@@ -61,7 +61,7 @@ do
 		return cancel(self, texto, ...)
 	end
 	function Player.sendExtendedOpcode(self, opcode, buffer, ...)
-		if opcode == 111 or opcode == 122 or opcode == 115 or opcode == 125 or (opcode == 109 and tostring(buffer):sub(1, 1) == "M") then
+		if opcode == 111 or opcode == 122 or opcode == 115 or opcode == 125 or opcode == 131 or (opcode == 109 and tostring(buffer):sub(1, 1) == "M") then
 			log("{} OP{} {}", self:getName(), opcode, tostring(buffer):sub(1, 900))
 		end
 		return op(self, opcode, buffer, ...)
