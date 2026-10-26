@@ -252,7 +252,7 @@ local NPCS = {
 	}),
 	-- Maestro de clase: reinicia los talentos por oro (server/scripts/talentos/talentos.lua). Dos pasos: «olvidar» y «sí».
 	-- También enseña los hechizos de clase de nivel 15-100 (clases/maestro.lua; precios en clases/maestro_precios.lua):
-	-- Al saludarlo (o decir «hechizos») abre la ventana de entrenador (opcode 125, clases/maestro.lua); por texto,
+	-- Al decir «hechizos» (botón de la ventana del NPC; no al saludar, 26-oct) abre la ventana de entrenador (opcode 125, clases/maestro.lua); por texto,
 	-- «aprender <nombre>» lo ofrece y «sí» lo compra. Esos textos ya vienen en cp1252.
 	crear({
 		nombre = "Corvo", descripcion = "Corvo, maestro de clase del templo", pos = Position(1506, 1390, 7),
@@ -260,9 +260,6 @@ local NPCS = {
 		voz = "Cada camino se puede desandar. Tiene su precio.",
 		saludo = "Hola, |PLAYERNAME|. Conozco los caminos de cada clase. Te enseño {hechizos} de tu clase y puedo ayudarte a {olvidar} tus {talentos}.",
 		adios = "Que tu camino sea el bueno.",
-		alSaludar = function(npc, player)
-			Maestro.ventana(player, npc)
-		end,
 		alQuitar = function(npc, player)
 			Maestro.cerrarVentana(player)
 		end,
