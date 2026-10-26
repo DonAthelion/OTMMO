@@ -16,7 +16,7 @@
 --      miembros: nombre^vocación^nivel^look^estado^líder~…   estado: L listo · E esperando · F lejos · R listo pero lejos
 --   «C|segundos|nombre»       todos listos: cierra la ventana y muestra la cuenta atrás
 --   «X»                       cierra todo (cancelado o ya dentro); el motivo llega como mensaje
--- El cliente envía «L» (listo) o «N» (no / salir).
+-- El cliente envía «L» (listo), «N» (no / salir) o «H» (el líder cambia entre normal y heroica; heroicas/heroicas.lua).
 
 Sala = {}
 
@@ -150,11 +150,9 @@ local function mismoGrupo(s)
 end
 
 function Sala.pedir(player, ficha)
-	if Heroica and Heroica.fichaSala then -- heroicas/heroicas.lua: el líder eligió la heroica con «!heroica si»
-		ficha = Heroica.fichaSala(player, ficha)
-		if not ficha then
-			return
-		end
+	local normal = ficha
+	if Heroica and Heroica.fichaSala then -- heroicas/heroicas.lua: el líder eligió la heroica (botón o «!heroica si»);
+		ficha = Heroica.fichaSala(player, ficha) or ficha -- si no se puede (nivel, bloqueo), ya avisó: abre la normal
 	end
 	if DungeonAdmin then
 		local abierta, porque = DungeonAdmin.abiertaFicha(ficha)
@@ -191,7 +189,7 @@ function Sala.pedir(player, ficha)
 		aviso(player, ("Hace falta nivel %d. No llegan: %s."):format(ficha.nivel[1], table.concat(bajos, ", ")))
 		return
 	end
-	local s = { ficha = ficha, textoFicha = textoFicha(ficha), lider = player:getGuid(), guids = {}, nombres = {},
+	local s = { ficha = ficha, normal = normal, textoFicha = textoFicha(ficha), lider = player:getGuid(), guids = {}, nombres = {},
 		listos = { [player:getGuid()] = true }, fin = systemTime() + PLAZO }
 	for _, m in ipairs(grupo) do
 		s.guids[#s.guids + 1] = m:getGuid()
@@ -275,6 +273,33 @@ function opcode.onExtendedOpcode(player, op, buffer)
 	end
 	if buffer == "L" then
 		s.listos[player:getGuid()] = true
+	elseif buffer == "H" then -- botón HEROICA de la ventana (heroicas/heroicas.lua): solo el líder cambia normal ↔ heroica
+		if not Heroica or not s.normal then
+			return
+		end
+		if player:getGuid() ~= s.lider then
+			return aviso(player, "Solo el líder elige entre la normal y la heroica.")
+		end
+		local nueva
+		if s.ficha.heroica then
+			Heroica.modo[s.lider] = nil
+			nueva = s.normal
+		else
+			Heroica.modo[s.lider] = true
+			nueva = Heroica.fichaSala(player, s.normal)
+			if not nueva then
+				Heroica.modo[s.lider] = nil
+				return
+			end
+		end
+		s.ficha, s.textoFicha = nueva, textoFicha(nueva)
+		s.listos, s.fin = { [s.lider] = true }, systemTime() + PLAZO -- cambió lo que se acepta: todos vuelven a decir «Listo»
+		s.ultimo = texto(s)
+		enviar(s, s.ultimo)
+		for _, p in ipairs(jugadores(s)) do
+			aviso(p, nueva.heroica and ("El líder eligió la HEROICA de %s: nivel 100, una vez cada 24 h."):format(s.normal.nombre)
+				or ("El líder volvió a la versión normal de %s."):format(s.normal.nombre))
+		end
 	elseif buffer == "N" then
 		cerrar(s, player:getName() .. " no está listo: la entrada se cancela.")
 	end

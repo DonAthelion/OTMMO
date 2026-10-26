@@ -27,7 +27,8 @@ local H = Heroica
 H.SUFIJO = "_heroica"
 H.NIVEL = 100
 H.BLOQUEO_S = 24 * 3600 -- 24 h desde que cae el PRIMER jefe heroico de esa dungeon (como el bloqueo diario de WoW)
-H.EMBLEMA = 22516 -- emblema del Faro (era «silver token»; scripts/generar-items.py)
+H.EMBLEMA = 22516 -- objeto viejo «emblema del Faro» (26-oct, primera versión): se pasa al contador al entrar o al usarlo
+H.ST_SALDO = 47912 -- Emblemas del Faro: CONTADOR del personaje (moneda; no se pierde al morir)
 H.EMBLEMAS = { jefe = 1, final = 2 } -- por jefe heroico y por cabeza (4 por dungeon de 3 jefes; Gorruk, 3)
 H.INDICE = 110
 H.ST_BASE = 47900 -- storage 47901-47911: os.time() del bloqueo de cada dungeon (orden de H.IDS)
@@ -181,7 +182,14 @@ function H.ficha(id, base)
 	f.nombre = base.nombre .. " (heroica)"
 	f.dificultad = "Heroica"
 	f.nivel = { H.NIVEL, H.NIVEL }
-	f.lema = "Heroica: nivel 100, una vez cada 24 h. Enemigos reforzados, equipo de índice 110 y emblemas del Faro por jefe."
+	f.lema = "Nivel 100, una vez cada 24 h. Enemigos reforzados, mecánicas nuevas, equipo 110 y emblemas del Faro."
+	if base.jefe then -- la mecánica nueva del jefe final se ve en la ficha (mecanicas.lua)
+		local extra = {}
+		for _, m in ipairs(H.MECANICAS and H.MECANICAS[base.jefe[1]] or {}) do
+			extra[#extra + 1] = m[2]
+		end
+		f.jefe = { base.jefe[1], base.jefe[2], #extra > 0 and ("Heroica: " .. table.concat(extra, " · ")) or base.jefe[3] }
+	end
 	f.botin = {}
 	for voc, lista in pairs(H.POOL) do
 		f.botin[voc] = {}
@@ -350,6 +358,9 @@ function H.escalar(m, dungeon)
 	danio[mid], vidaF[mid] = j and j[2] or c.danio, v
 	if j then
 		jefes[mid] = { id = dungeon, orden = j[3], nombre = m:getName() }
+		if H.registrarJefe then -- heroicas/mecanicas.lua: mecánicas nuevas del jefe heroico
+			H.registrarJefe(m, dungeon)
+		end
 	end
 	m:registerEvent("HeroicaMuerte")
 end
@@ -407,10 +418,14 @@ function golpe.creatureOnCombat(caster, target, damage)
 	end
 	local c = H.CONFIG[id]
 	local f = caster and (danio[caster:getId()] or c.danio) or c.mecanica
+	local extra = caster and H.extraDanio and H.extraDanio[caster:getId()] or 1 -- frenesí / furia (mecanicas.lua)
 	local max = target:getMaxHealth()
 	for _, e in ipairs({ damage.primary, damage.secondary }) do
 		if e and e.type ~= COMBAT_HEALING and tonumber(e.value) then
 			escalarGolpe(e, f, max)
+			if extra ~= 1 then
+				e.value = math.floor(e.value * extra + 0.5)
+			end
 		end
 	end
 end
@@ -431,24 +446,70 @@ function muerte.onDeath(creature)
 	end
 	local n = j.orden == 3 and H.EMBLEMAS.final or H.EMBLEMAS.jefe
 	for _, p in ipairs(H.dentro(inst, j.id)) do
-		local item = p:addItem(H.EMBLEMA, n, false)
-		if not item then
-			local buzon = p:getInbox()
-			if buzon then
-				buzon:addItem(H.EMBLEMA, n, INDEX_WHEREEVER, FLAG_NOLIMIT)
-			end
-		end
+		H.sumar(p, n)
 		pcall(db.query, ("INSERT INTO `otmmo_recompensas` (`player_id`, `instancia`, `jefe`, `item`, `cantidad`, `fecha`) VALUES (%d, %d, %s, %d, %d, %d)")
 			:format(p:getGuid(), inst.id or 0, db.escapeString(j.nombre .. " (heroica)"), H.EMBLEMA, n, os.time()))
 		local nuevo = H.bloquear(p, j.id)
 		aviso(p, ("%s: +%d %s (llevas %d).%s"):format(j.nombre, n, n == 1 and "emblema del Faro" or "emblemas del Faro",
-			p:getItemCount(H.EMBLEMA), nuevo and " Quedas ligado a esta heroica 24 h." or ""))
+			H.saldo(p), nuevo and " Quedas ligado a esta heroica 24 h." or ""))
 		p:save()
 	end
 	log("{} ({}): {} emblemas a {} jugadores", j.nombre, j.id, n, #H.dentro(inst, j.id))
 	return true
 end
 muerte:register()
+
+-- ── Emblemas del Faro: contador del personaje ───────────────────────────────────────────────────────────────────
+function H.saldo(player)
+	return math.max(0, player:getStorageValue(H.ST_SALDO))
+end
+
+function H.sumar(player, n)
+	player:setStorageValue(H.ST_SALDO, H.saldo(player) + n)
+end
+
+--- Descuenta n si los tiene (true) o no toca nada (false).
+function H.gastar(player, n)
+	local s = H.saldo(player)
+	if s < n then
+		return false
+	end
+	player:setStorageValue(H.ST_SALDO, s - n)
+	return true
+end
+
+--- Pasa al contador los emblemas-objeto que queden (mochila, equipo y buzón) de la primera versión. Devuelve cuántos.
+function H.convertir(player)
+	local n = player:getItemCount(H.EMBLEMA)
+	if n > 0 then
+		player:removeItem(H.EMBLEMA, n)
+	end
+	local buzon = player:getInbox()
+	if buzon then
+		for _, it in ipairs(buzon:getItems(true) or {}) do
+			if it:getId() == H.EMBLEMA then
+				n = n + it:getCount()
+				it:remove()
+			end
+		end
+	end
+	if n > 0 then
+		H.sumar(player, n)
+		player:save()
+		aviso(player, ("Tus %d emblemas del Faro pasan a tu saldo de emblemas (ya no ocupan sitio ni se pierden al morir). Saldo: %d.")
+			:format(n, H.saldo(player)))
+		log("{}: {} emblemas-objeto pasados al contador", player:getName(), n)
+	end
+	return n
+end
+
+local usar = Action()
+function usar.onUse(player, item)
+	H.convertir(player)
+	return true
+end
+usar:id(22516)
+usar:register()
 
 -- ── Botín ───────────────────────────────────────────────────────────────────────────────────────────────────────
 --- BotinDados.repartir: en una copia heroica, el botín es el equipo de índice 110.
@@ -493,7 +554,7 @@ function cmd.onSay(player, words, param)
 	end
 	aviso(player, ("Heroicas (%s en el portal): %s. Emblemas del Faro: %d. «!heroica si» / «!heroica no».")
 		:format(H.modo[guid] and "modo heroico" or "modo normal", #l > 0 and ("bloqueadas: " .. table.concat(l, ", ")) or "ninguna bloqueada",
-			player:getItemCount(H.EMBLEMA)))
+			H.saldo(player)))
 	return false
 end
 cmd:separator(" ")
@@ -510,6 +571,13 @@ salida:register()
 local entrada = CreatureEvent("HeroicaLogin")
 function entrada.onLogin(player)
 	player:registerEvent("HeroicaLogout")
+	local pid = player:getId()
+	addEvent(function()
+		local p = Player(pid)
+		if p then
+			H.convertir(p)
+		end
+	end, 1500)
 	return true
 end
 entrada:register()

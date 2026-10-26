@@ -1,4 +1,5 @@
--- Aurelia, la intendente de los emblemas del Faro (Vigilia, junto al templo): cambia Emblemas del Faro por el equipo de
+-- Aurelia, la intendente de los emblemas del Faro (Vigilia, templo): cambia Emblemas del Faro (saldo del personaje,
+-- Heroica.saldo) por el equipo de
 -- índice 110 de las heroicas (heroicas/heroicas.lua, Heroica.PIEZAS: piezas y precios). Es la red contra la mala suerte en
 -- los dados (plan de raids §13.8): vende la pieza de TU tipo de armadura y clase, en calidad poco común; en los jefes
 -- heroicos la misma pieza puede salir rara o épica. Diálogo: {lista}, o la ranura ({cabeza}, {cuerpo}, {piernas}, {pies},
@@ -44,7 +45,7 @@ end
 
 local function comprar(npc, player, p)
 	oferta[player:getId()] = nil
-	local tengo = player:getItemCount(Heroica.EMBLEMA)
+	local tengo = Heroica.saldo(player)
 	if tengo < p.precio then
 		return decir(npc, player, ("Te faltan emblemas: %s cuesta %d y llevas %d."):format(p.nombre, p.precio, tengo))
 	end
@@ -53,16 +54,26 @@ local function comprar(npc, player, p)
 	if not item then
 		return decir(npc, player, "No puedo dártela ahora. Haz sitio y vuelve.")
 	end
-	player:removeItem(Heroica.EMBLEMA, p.precio)
+	if not Heroica.gastar(player, p.precio) then -- no debería pasar: ya se miró el saldo
+		item:remove()
+		return decir(npc, player, "Algo no cuadra con tus emblemas. Vuelve a intentarlo.")
+	end
 	pcall(db.query, ("INSERT INTO `otmmo_recompensas` (`player_id`, `instancia`, `jefe`, `item`, `cantidad`, `fecha`) VALUES (%d, 0, %s, %d, 1, %d)")
 		:format(player:getGuid(), db.escapeString("Aurelia (emblemas)"), p.id, os.time()))
 	player:save()
 	logger.info("[Heroica] {} compra {} ({}) por {} emblemas", player:getName(), p.nombre, p.id, p.precio)
 	return decir(npc, player, ("Aquí tienes: %s.%s Te quedan %d emblemas."):format(p.nombre, buzon and " Va a tu buzón." or "",
-		player:getItemCount(Heroica.EMBLEMA)))
+		Heroica.saldo(player)))
 end
 
-npcHandler:setMessage(MESSAGE_GREET, cp("La luz te reciba, |PLAYERNAME|. Cambio emblemas del Faro por equipo de las heroicas. Di {lista}, o la pieza: {cabeza}, {cuerpo}, {piernas}, {pies}, {arma}, {escudo}, {anillo} o {amuleto}."))
+local SALUDO = "La luz te reciba, |PLAYERNAME|. Tienes %d emblemas del Faro. Los cambio por equipo de las heroicas: di {lista}, o la pieza: {cabeza}, {cuerpo}, {piernas}, {pies}, {arma}, {escudo}, {anillo} o {amuleto}."
+npcHandler:setMessage(MESSAGE_GREET, cp(SALUDO:format(0)))
+-- el saludo lleva el saldo de quien saluda (se pone justo antes de decirlo: npc_handler.lua llama antes a este callback)
+npcHandler:setCallback(CALLBACK_GREET, function(npc, player)
+	Heroica.convertir(player)
+	npcHandler:setMessage(MESSAGE_GREET, cp(SALUDO:format(Heroica.saldo(player))))
+	return true
+end)
 npcHandler:setMessage(MESSAGE_FAREWELL, cp("Que el Faro te guíe."))
 npcHandler:setMessage(MESSAGE_WALKAWAY, cp("Que el Faro te guíe."))
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(npc, player, type, msg)
@@ -70,6 +81,7 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(npc, player, type, msg
 		return false
 	end
 	msg = sinAcentos(msg)
+	Heroica.convertir(player) -- emblemas-objeto que queden: al saldo
 	if msg:find("^%s*si%s*$") or msg:find("^%s*vale") then
 		local p = oferta[player:getId()]
 		if p then
@@ -88,7 +100,7 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(npc, player, type, msg
 			end
 		end
 		return decir(npc, player, ("Para ti (nivel %d, índice %d): %s. Llevas %d emblemas. Los dan los jefes de las dungeons heroicas.")
-			:format(Heroica.NIVEL, Heroica.INDICE, table.concat(l, ", "), player:getItemCount(Heroica.EMBLEMA)))
+			:format(Heroica.NIVEL, Heroica.INDICE, table.concat(l, ", "), Heroica.saldo(player)))
 	end
 	for _, r in ipairs(RANURAS) do
 		if msg:find(r) then

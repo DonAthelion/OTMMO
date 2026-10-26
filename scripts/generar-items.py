@@ -108,7 +108,7 @@ PROPIOS = {
 	</item>""",  # era «titanium token»; la ascua del Umbral de Brasa (server/scripts/umbral/brasa.lua)
     22516: """<item id="22516" article="un" name="emblema del Faro" plural="emblemas del Faro">
 		<attribute key="primarytype" value="valuables"/>
-		<attribute key="description" value="Lo dan los jefes de las dungeons heroicas a todo el grupo. No es moneda: se cambia por equipo en Vigilia, con Aurelia."/>
+		<attribute key="description" value="Emblema de la primera version de las heroicas. Usalo (o entra al juego) y pasa a tu saldo de emblemas del Faro."/>
 		<attribute key="weight" value="1"/>
 	</item>""",  # era «silver token»; emblema de las dungeons heroicas (server/scripts/heroicas/heroicas.lua)
 }
