@@ -1,7 +1,8 @@
 -- OT-MMO: ventana de entrada a un dungeon y cuenta atrás. Solo dibuja y pide: el servidor
 -- (server/scripts/sala_dungeon.lua) decide quién entra, cuándo y con qué grupo. Opcode extendido 108:
 --   «A|ficha|miembros|plazo»  abre o actualiza · «C|segundos|nombre» cuenta atrás · «X» cierra todo
---   El cliente envía «L» (listo) o «N» (no / salir).
+--   El cliente envía «L» (listo), «N» (no / salir) o «H» (el líder cambia entre normal y HEROICA; el servidor responde con
+--   otra «A» cuya dificultad es «Heroica» o «Normal»).
 local OPCODE = 108
 local CLASES = { [4] = 'Guardián', [2] = 'Druida', [1] = 'Hechicero', [3] = 'Cazador', [11] = 'Brujo' }
 local ORDEN = { 4, 2, 1, 3 }
@@ -73,6 +74,12 @@ local function pintarFicha(texto, miVoc)
     local nivel = nmax >= 99 and (nmin .. '+') or (nmin .. '-' .. nmax)
     ventana.meta:setText(string.format('%s  ·  Nivel %s  ·  %s a %s jugadores  ·  %d encuentros', dificultad, nivel, jmin, jmax, #encuentros))
     ventana.lema:setText(lema)
+    local heroica = dificultad == 'Heroica'
+    ventana.heroica:setChecked(heroica)
+    ventana.heroica:setText(heroica and 'HEROICA ACTIVA' or 'HEROICA')
+    ventana.heroica:setTooltip(heroica and 'Heroica elegida: nivel 100, una vez cada 24 h. Pulsa para volver a la normal.'
+        or 'Versión heroica: nivel 100, una vez cada 24 h, enemigos reforzados, mecánicas nuevas y equipo de índice 110. Solo el líder.')
+    ventana.heroicaBrillo:setBackgroundColor(heroica and '#FF3B3B70' or '#B3141C38')
 
     ventana.enemigos:destroyChildren()
     for _, e in ipairs((f[8] or ''):split(',')) do
@@ -250,6 +257,15 @@ end
 
 function listo()
     enviar('L')
+end
+
+function heroica()
+    enviar('H')
+end
+
+-- Para probar sin servidor: modules.game_dungeon.probar('A|ficha|miembros|30')
+function probar(buffer)
+    onOpcode(nil, OPCODE, buffer)
 end
 
 function salir()

@@ -34,6 +34,35 @@ DgBotin < GameCell
     virtual: true
     phantom: true
 
+// Botón de la versión HEROICA (heroicas, 26-oct): rojo sangre amenazante, no el dorado normal. Detrás va un halo rojo
+// (heroicaBrillo) que se enciende más cuando la heroica está elegida.
+DgHeroica < UIButton
+  size: 150 26
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-sm
+  color: #FFE9E9
+  background-color: #3A0608
+  border-width: 2
+  border-color: #B3141C
+  text: HEROICA
+  click-sound: 2774
+
+  $hover !disabled:
+    background-color: #5C0A0F
+    border-color: #E8262F
+
+  $checked !disabled:
+    background-color: #7A0C12
+    border-color: #FF4A4A
+    color: #FFFFFF
+
+  $hover checked !disabled:
+    background-color: #8E1017
+
+  $pressed !disabled:
+    background-color: #260304
+    text-offset: 0 1
+
 DgMiembro < GamePanel
   size: 146 150
 
@@ -313,3 +342,20 @@ MainWindow
     size: 80 26
     text: Salir
     @onClick: modules.game_dungeon.salir()
+
+  Panel
+    id: heroicaBrillo
+    anchors.top: heroica.top
+    anchors.bottom: heroica.bottom
+    anchors.left: heroica.left
+    anchors.right: heroica.right
+    margin: -4
+    background-color: #B3141C38
+    phantom: true
+
+  DgHeroica
+    id: heroica
+    anchors.bottom: parent.bottom
+    anchors.right: salir.left
+    margin-right: 16
+    @onClick: modules.game_dungeon.heroica()
