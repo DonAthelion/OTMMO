@@ -678,7 +678,6 @@ local function neralMuere(inst)
 	botinJefe(inst, "Capitan Neral", { 180, 340 }, { { BRONCE, 3, 100 } }, BotinDados.cuantas(inst.tamano))
 	for _, p in ipairs(vivos) do
 		pista(p, "carta_cadencias", CARTA)
-		if Monturas and Monturas.tirar then Monturas.tirar(p, "Capitan Neral") end
 	end
 	for _, p in ipairs(inst:dentro()) do
 		Dungeon.bonoDiario(inst, p)

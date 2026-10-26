@@ -615,9 +615,6 @@ local function portaascuasMuere(inst)
 	Cine.dialogo(vivos, "El Portaascuas", LOOK.portaascuas, "Severo... farero del Umbral... Éramos nueve por faro... Edric no esperó... y yo aprendí lo que no era... Tomad las ascuas. No las llevéis solos.", 6000)
 	Cine.escena(vivos, { { en = 6000, franjas = true }, { en = 6200, hacer = function() Cine.victoria(inst:vivos(), "MISIÓN CUMPLIDA", 5500) end }, { en = 10000, franjas = false } })
 	botinJefe(inst, "El Portaascuas", { 420, 700 }, { { CORAZON, 1, 100 }, { MAGMA, 2, 60 } }, BotinDados.cuantas(inst.tamano))
-	for _, p in ipairs(vivos) do
-		if Monturas and Monturas.tirar then Monturas.tirar(p, "El Portaascuas") end
-	end
 	for _, p in ipairs(inst:dentro()) do
 		Dungeon.bonoDiario(inst, p)
 	end

@@ -562,9 +562,6 @@ local function lorreMuere(inst)
 	Cine.dialogo(vivos, "El Mariscal Lorre", LOOK.lorre, "Si se encendía... se llevaba a los demás... Pregunta en Ardamar... quién firmó... el Regente todavía habla...", 5000)
 	Cine.escena(vivos, { { en = 5000, franjas = true }, { en = 5200, hacer = function() Cine.victoria(inst:vivos(), "MISIÓN CUMPLIDA", 5500) end }, { en = 9000, franjas = false } })
 	botinJefe(inst, "El Mariscal Lorre", { 340, 580 }, { { CRISTAL, 2, 100 }, { CUERNO, 2, 60 } }, BotinDados.cuantas(inst.tamano))
-	for _, p in ipairs(vivos) do
-		if Monturas and Monturas.tirar then Monturas.tirar(p, "El Mariscal Lorre") end
-	end
 	for _, p in ipairs(inst:dentro()) do
 		Dungeon.bonoDiario(inst, p)
 	end

@@ -175,6 +175,19 @@ local function resolver(id)
 			end
 		end
 	end
+	if t.montura then -- si ya la tiene (o su raza no monta) no puede llevársela: gana el siguiente mejor tirador
+		local function sinMontura(lista)
+			local fuera = {}
+			for _, guid in ipairs(lista) do
+				local p = Player(t.elegibles[guid].nombre)
+				if p and Monturas.puedeLlevar(p, t.item) then
+					fuera[#fuera + 1] = guid
+				end
+			end
+			return fuera
+		end
+		necesidad, codicia = sinMontura(necesidad), sinMontura(codicia)
+	end
 	table.sort(necesidad)
 	table.sort(codicia)
 	local candidatos = #necesidad > 0 and necesidad or codicia
@@ -245,9 +258,15 @@ function BotinDados.repartir(o)
 		return 0
 	end
 	local piezas = elegirPiezas(o.pool, jugadores, o.piezas or 2)
+	-- Montura de botín (monturas/monturas.lua): una tirada propia y como máximo UNA por muerte, aparte de las piezas.
+	local trofeo = Monturas and Monturas.sacarBotin and Monturas.sacarBotin(o.jefe)
+	if trofeo then
+		piezas[#piezas + 1] = { trofeo, ItemType(trofeo):getName(), montura = true }
+	end
 	for i, pieza in ipairs(piezas) do
-		local calidad = Equipo.tirarCalidad()
+		local calidad = pieza.montura and { n = 0, nombre = "montura" } or Equipo.tirarCalidad()
 		local t = {
+			montura = pieza.montura,
 			id = siguienteId, item = pieza[1], nombre = pieza[2], calidad = calidad, jefe = o.jefe, inst = o.inst,
 			origen = o.origen or ("Botín de " .. o.jefe), elegibles = {}, respuestas = {}, mensajes = {}, total = #jugadores,
 			fin = ahora() + PLAZO,
@@ -257,13 +276,18 @@ function BotinDados.repartir(o)
 		local tipo = ItemType(pieza[1])
 		for _, p in ipairs(jugadores) do
 			local info = Equipo.info(pieza[1], p:getVocation():getBaseId())
+			if pieza.montura then -- Necesidad: quien aún no la tiene y puede montar; el resto, Codicia o Pasar
+				local puede = Monturas.puedeLlevar(p, pieza[1])
+				info = { tipo = "Montura", nivel = Monturas.NIVEL_RARA, clases = "quien aún no tenga esta montura", deClase = puede }
+			end
 			t.elegibles[p:getGuid()] = { nombre = p:getName(), necesidad = info.deClase }
 			local etiqueta = info.tipo ~= "" and info.tipo or (tipo:getWeaponType() ~= WEAPON_NONE and "Arma" or "Objeto")
 			-- se guarda para volver a mandarla si el jugador se reconecta durante la tirada (con el tiempo que quede)
 			t.mensajes[p:getGuid()] = {
 				"T", t.id, pieza[1], calidad.n, limpio(pieza[2]), limpio(calidad.nombre:gsub("^%l", string.upper) .. " · " .. etiqueta),
 				info.nivel, info.deClase and 1 or 0, info.deClase and "" or limpio("Solo " .. info.clases), PLAZO,
-				tooltip(pieza[1], calidad, pieza[2], p),
+				pieza.montura and limpio(("%s\nMontura rara: úsala desde nivel %d para domarla."):format(pieza[2], Monturas.NIVEL_RARA))
+					or tooltip(pieza[1], calidad, pieza[2], p),
 			}
 			enviar(p, table.concat(t.mensajes[p:getGuid()], "|"))
 		end

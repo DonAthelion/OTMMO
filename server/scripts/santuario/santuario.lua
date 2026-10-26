@@ -700,7 +700,6 @@ local function guardianMuere(inst)
 	for _, p in ipairs(vivos) do
 		pista(p, "nota_hiedra_3", NOTA3)
 		pista(p, "esqueje_raiz", ESQUEJE)
-		if Monturas and Monturas.tirar then Monturas.tirar(p, "Guardian de Corteza") end
 	end
 	for _, p in ipairs(inst:dentro()) do
 		Dungeon.bonoDiario(inst, p)

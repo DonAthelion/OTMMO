@@ -841,9 +841,6 @@ function Cripta.recompensar(inst)
 	end
 	for _, p in ipairs(conBotin) do
 		entregar(p, BOTIN.material.id, math.random(BOTIN.material.min, BOTIN.material.max), inst)
-		if Monturas then -- trofeo de montura rara (1 %), solo con el botín del día (monturas/monturas.lua)
-			Monturas.tirar(p, "Rey Hueco")
-		end
 		p:save()
 		aviso(p, "Tu botin del Rey Hueco: huesos para fabricar. El equipo se reparte a dados.")
 	end

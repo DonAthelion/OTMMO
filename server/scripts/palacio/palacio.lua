@@ -628,9 +628,6 @@ local function regenteMuere(inst)
 	Cine.dialogo(vivos, "El Regente de los Ecos", LOOK.regente, "Aurelio... Regente de Ardamar... La luz se paga... la paga quien no manda... El Cónclave lo aprendió de mí... ya enciende en el Umbral...", 5500)
 	Cine.escena(vivos, { { en = 5500, franjas = true }, { en = 5700, hacer = function() Cine.victoria(inst:vivos(), "MISIÓN CUMPLIDA", 5500) end }, { en = 9500, franjas = false } })
 	botinJefe(inst, "El Regente de los Ecos", { 380, 640 }, { { POLVO, 2, 100 }, { COLMILLO, 2, 60 } }, BotinDados.cuantas(inst.tamano))
-	for _, p in ipairs(vivos) do
-		if Monturas and Monturas.tirar then Monturas.tirar(p, "El Regente de los Ecos") end
-	end
 	for _, p in ipairs(inst:dentro()) do
 		Dungeon.bonoDiario(inst, p)
 	end

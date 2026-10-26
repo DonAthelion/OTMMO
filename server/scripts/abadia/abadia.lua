@@ -604,9 +604,6 @@ local function madreMuere(inst)
 			Pistas.LISTA.diario = DIARIO
 			Pistas.dar(p, "diario")
 		end
-		if Monturas and Monturas.tirar then
-			Monturas.tirar(p, "Madre Sorda")
-		end
 	end
 	for _, p in ipairs(inst:dentro()) do
 		Dungeon.bonoDiario(inst, p)

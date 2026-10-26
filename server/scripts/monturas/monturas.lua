@@ -9,7 +9,9 @@
 Monturas = Monturas or {}
 
 Monturas.NIVEL_BASICA, Monturas.NIVEL_RARA = 10, 30
-Monturas.PROB = 1 -- % por jefe y jugador (raras: tiene que ser algo raro)
+-- Probabilidad (en %) de que el jefe final suelte su montura al morir: UN solo valor para todas. Es una tirada por
+-- muerte (no por jugador) y el trofeo entra en la tirada Necesidad/Codicia/Pasar (botin_dados.lua). Valor de juego: 0.2.
+Monturas.PROB_BOTIN = 0.2
 Monturas.OPCODE_BARRA = 115 -- cliente (game_talentos): «B|palabras» pone esa habilidad en el primer hueco de la barra
 
 -- Establo: palabra clave → montura
@@ -48,13 +50,12 @@ Monturas.RARAS = {
 	[12314] = { id = 90, nombre = "cascoceniza" }, -- pezuña de cascoceniza (El Portaascuas)
 }
 
--- Qué trofeo suelta cada jefe. Los de dungeon lo tiran dentro de su reparto de botín, una tirada personal por cada vivo
--- dentro (el equipo va a dados, la montura no; respeta el bloqueo diario: cripta/cripta.lua, gorruk/gorruk.lua); los de
--- mundo, al morir (abajo). Raids futuras: añadir aquí.
+-- Qué trofeo suelta cada jefe FINAL de dungeon (decisión del usuario, 26-oct: escasas y a dados; más adelante saldrán
+-- sobre todo en raids, añadir aquí). Lo pide botin_dados.lua al repartir (Monturas.sacarBotin); los jefes de mundo ya
+-- no dan monturas.
 Monturas.JEFES = {
 	["Gorruk Rompehielos"] = 12308,
 	["Rey Hueco"] = 12040,
-	["Garra Blanca"] = 12307,
 	["Maese Urd"] = 16153, -- Fundición del Sol Roto (fundicion/fundicion.lua)
 	["Guardian de Corteza"] = 7397, -- Santuario de los Juramentos (santuario/santuario.lua)
 	["El Tasador"] = 36972, -- Archivo de los Nombres (archivo/archivo.lua)
@@ -62,7 +63,6 @@ Monturas.JEFES = {
 	["El Regente de los Ecos"] = 10297, -- Palacio de las Voces (palacio/palacio.lua)
 	["El Portaascuas"] = 12314, -- Cámara del Noveno Sello (camara/camara.lua)
 }
-local JEFES_DE_MUNDO = { ["Garra Blanca"] = true }
 
 -- Razas (prueba en el cliente del 25-oct, capturas en el vault OT-MMO/diseno/razas/monturas/): los looktypes de criatura
 -- de Orco, Elfo y Enano no tienen postura de jinete; montados, el cliente pinta la figura de pie en medio del animal y
@@ -135,21 +135,19 @@ function Monturas.dar(player, id)
 	end
 end
 
--- Tirada de trofeo de un jefe para un jugador (personal: cada ganador tira la suya).
-function Monturas.tirar(player, jefe)
+-- Tirada de montura de un jefe (una por muerte). Devuelve el id del trofeo si cae, o nil.
+function Monturas.sacarBotin(jefe)
 	local trofeo = Monturas.JEFES[jefe]
-	if not trofeo or math.random(10000) > Monturas.PROB * 100 then
-		return false
+	if not trofeo or math.random(100000) > Monturas.PROB_BOTIN * 1000 then
+		return nil
 	end
-	local item = player:addItem(trofeo, 1, false)
-	if not item then
-		local buzon = player:getInbox()
-		item = buzon and buzon:addItem(trofeo, 1, INDEX_WHEREEVER, FLAG_NOLIMIT)
-	end
-	player:getPosition():sendMagicEffect(CONST_ME_FIREWORK_YELLOW)
-	aviso(player, ("¡Entre el botín de %s encuentras %s! Úsalo desde nivel %d para domar una montura.")
-		:format(jefe, ItemType(trofeo):getName(), Monturas.NIVEL_RARA))
-	return item ~= nil
+	return trofeo
+end
+
+-- true si ese jugador puede llevarse el trofeo: su raza monta y aún no tiene esa montura.
+function Monturas.puedeLlevar(player, trofeo)
+	local r = Monturas.RARAS[trofeo]
+	return r ~= nil and Monturas.razaPuede(player) == true and not player:hasMount(r.id)
 end
 
 -- Habilidad «Montar» --------------------------------------------------------------------------------------------------
@@ -239,41 +237,6 @@ do
 		trofeo:id(id)
 	end
 	trofeo:register()
-end
-
--- Jefes de mundo (sin reparto de botín propio): tira cada uno del grupo a 30 casillas, una vez por muerte.
-do
-	local contados = {} -- [idMonstruo] = { [guid] = true }
-	local matar = EventCallback("MonturasJefes")
-	function matar.playerOnKill(player, monster)
-		if not player or not monster or not monster:isMonster() or not JEFES_DE_MUNDO[monster:getName()] then
-			return
-		end
-		local mid = monster:getId()
-		local hechos = contados[mid]
-		if not hechos then
-			hechos = {}
-			contados[mid] = hechos
-			addEvent(function() contados[mid] = nil end, 2000)
-		end
-		local candidatos = { player }
-		local party = player:getParty()
-		if party then
-			candidatos[#candidatos + 1] = party:getLeader()
-			for _, p in ipairs(party:getMembers()) do
-				candidatos[#candidatos + 1] = p
-			end
-		end
-		local pos = monster:getPosition()
-		for _, p in ipairs(candidatos) do
-			local g = p and p:getGuid()
-			if g and not hechos[g] and p:getPosition().z == pos.z and p:getPosition():getDistance(pos) <= 30 then
-				hechos[g] = true
-				Monturas.tirar(p, monster:getName())
-			end
-		end
-	end
-	matar:register()
 end
 
 -- !montura: SOLO PRUEBAS (Prueba Uno/Dos y personajes Kit*), quitar antes de abrir como !fortaleza y !gorruk.

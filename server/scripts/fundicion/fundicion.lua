@@ -716,7 +716,6 @@ local function urdMuere(inst)
 	for _, p in ipairs(vivos) do
 		pista(p, "hoja_manual_3", HOJA3)
 		pista(p, "fragmento_lente_madre", FRAGMENTO)
-		if Monturas and Monturas.tirar then Monturas.tirar(p, "Maese Urd") end
 	end
 	for _, p in ipairs(inst:dentro()) do
 		Dungeon.bonoDiario(inst, p)

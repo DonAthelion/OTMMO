@@ -434,9 +434,6 @@ function Gorruk.recompensar(inst)
 		entregar(p, HIERRO, math.random(1, 2), inst)
 		p:save()
 		aviso(p, "Tu botín de Gorruk Rompehielos: monedas de oro, mineral y hierro. El equipo se reparte a dados.")
-		if Monturas then -- trofeo de montura rara (1 %, cada uno tira la suya; monturas/monturas.lua)
-			Monturas.tirar(p, "Gorruk Rompehielos")
-		end
 	end
 	-- la pista del faro es progreso de misión, no botín: también para quien golpeó al jefe y murió
 	local pista = {}

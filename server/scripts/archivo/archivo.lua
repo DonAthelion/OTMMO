@@ -667,7 +667,6 @@ local function tasadorMuere(inst)
 	botinJefe(inst, "El Tasador", { 300, 520 }, { { CHITINA, 2, 100 }, { PIEDRA, 2, 60 } }, BotinDados.cuantas(inst.tamano))
 	for _, p in ipairs(vivos) do
 		pista(p, "pagina_edric", PAGINA)
-		if Monturas and Monturas.tirar then Monturas.tirar(p, "El Tasador") end
 	end
 	for _, p in ipairs(inst:dentro()) do
 		Dungeon.bonoDiario(inst, p)
