@@ -96,6 +96,16 @@ PROPIOS = {
 		<attribute key="description" value="Cera con la corona partida: la Voz premia al que obedece. No es moneda: se cambia en Puerta Vieja, con Fabian."/>
 		<attribute key="weight" value="1"/>
 	</item>""",  # era «platinum token»; el sello de las Ruinas de Ardamar (server/scripts/ardamar/decretos.lua)
+    12314: """<item id="12314" article="una" name="pezuna de cascoceniza" plural="pezunas de cascoceniza">
+		<attribute key="primarytype" value="taming items"/>
+		<attribute key="description" value="Humea todavia. El Portaascuas la llevaba colgada del brasero. Sirve para domar un cascoceniza (nivel 30). Usala."/>
+		<attribute key="weight" value="180"/>
+	</item>""",  # era «hollow stampor hoof»; trofeo del Portaascuas (Cámara del Noveno Sello) → montura 90 «Cinderhoof»
+    22724: """<item id="22724" article="una" name="ascua contenida" plural="ascuas contenidas">
+		<attribute key="primarytype" value="valuables"/>
+		<attribute key="description" value="Brasa de la Grieta, quieta en un frasco de basalto. No es moneda: se cambia en la Guardia de la Grieta, con Ezequiel."/>
+		<attribute key="weight" value="1"/>
+	</item>""",  # era «titanium token»; la ascua del Umbral de Brasa (server/scripts/umbral/brasa.lua)
 }
 PESOS = {"5880": 50, "5901": 100, "3115": 100, "3577": 100, "5909": 50}  # mineral de hierro, madera, hueso, carne, tela
 
@@ -347,12 +357,37 @@ AJUSTES_ARDAMAR = {
     27457: {"nivel": 88, "nivel_magico": 10},                                               # wand of destruction → varita del Regente
 }
 AJUSTES.update(AJUSTES_ARDAMAR)
-MIGRACION = "ardamar-80-90"
-# semilla.lua tiene UNA sola EquipoMigracion: lleva las piezas de la Costa, la Cicatriz, la Raíz, el Micelio y las Mesetas
-# además de las de Ardamar, para que una base que aún no aplicó «costa-30-40», «cicatriz-40-50», «raiz-50-60»,
-# «micelio-60-70» o «mesetas-70-80» las reciba igual (equipo.lua solo toca las filas que nadie ha editado: en una base que
-# ya las aplicó, esas filas tienen actualizado_por y no se repiten)
-MIGRACION_FILAS = {**AJUSTES_COSTA, **AJUSTES_CICATRIZ, **AJUSTES_RAIZ, **AJUSTES_MICELIO, **AJUSTES_MESETAS, **AJUSTES_ARDAMAR}
+# Umbral de Brasa (región 10, 90-100; vault OT-MMO/mapas/region-10/plano.md §10): misiones y Cámara del Noveno Sello
+AJUSTES_UMBRAL = {
+    # nivel 92 (rara: misiones de la cadena y secundarias)
+    22534: {"tipo": "tela", "nivel": 92, "mana": 500, "vida": 160},                          # firemind raiment → túnica de la Vigía
+    22530: {"tipo": "cuero", "nivel": 92, "vida": 360, "distancia": 9},                     # firesoul tabard → tabardo de la Guardia de la Grieta
+    22518: {"tipo": "placas", "nivel": 92, "vida": 410, "escudo": 7},                       # fireheart cuirass → coraza de la Grieta
+    3387: {"tipo": "placas", "nivel": 92, "vida": 195},                                     # demon helmet → yelmo de basalto
+    8096: {"nivel": 92, "cuerpo": 9},                                                       # hellforged axe → hacha de la Guardia
+    49520: {"nivel": 92, "distancia": 9},                                                   # inferniarch bow → arco de los Llanos
+    49529: {"nivel": 92, "nivel_magico": 9},                                                # inferniarch rod → vara de la Contención
+    49528: {"nivel": 92, "nivel_magico": 9},                                                # inferniarch wand → varita de la Escoria
+    # nivel 98 (épica: «El Portaascuas» y la Cámara del Noveno Sello)
+    39164: {"tipo": "tela", "nivel": 98, "mana": 560, "vida": 190},                         # dawnfire sherwani → manto del Noveno Sello
+    39166: {"tipo": "tela", "nivel": 98, "mana": 300, "vida": 120},                         # dawnfire pantaloons → calzas de la Lectora
+    8058: {"tipo": "cuero", "nivel": 98, "vida": 420, "distancia": 11},                     # molten plate → coraza de colada
+    49532: {"tipo": "cuero", "nivel": 98, "vida": 220, "distancia": 4},                     # hellstalker visor → visera del Carcelero
+    8053: {"tipo": "placas", "nivel": 98, "vida": 480, "escudo": 9},                        # fireborn giant armor → armadura del Umbral
+    3400: {"tipo": "placas", "nivel": 98, "vida": 230},                                     # dragon scale helmet → yelmo de los Ocho Fuegos
+    37607: {"tipo": "placas", "nivel": 98, "vida": 250, "armadura": 2},                     # green demon legs → grebas del Portaascuas
+    49530: {"nivel": 98, "cuerpo": 11},                                                     # inferniarch slayer → espada del Portaascuas
+    49522: {"nivel": 98, "distancia": 11},                                                  # inferniarch arbalest → ballesta del Faro
+    49885: {"nivel": 98, "nivel_magico": 11},                                               # rending inferniarch rod → vara de las Cadencias
+    49882: {"nivel": 98, "nivel_magico": 11},                                               # rending inferniarch wand → varita de las Ascuas
+}
+AJUSTES.update(AJUSTES_UMBRAL)
+MIGRACION = "umbral-90-100"
+# semilla.lua tiene UNA sola EquipoMigracion: lleva las piezas de la Costa, la Cicatriz, la Raíz, el Micelio, las Mesetas y
+# Ardamar además de las del Umbral, para que una base que aún no aplicó «costa-30-40», «cicatriz-40-50», «raiz-50-60»,
+# «micelio-60-70», «mesetas-70-80» o «ardamar-80-90» las reciba igual (equipo.lua solo toca las filas que nadie ha editado:
+# en una base que ya las aplicó, esas filas tienen actualizado_por y no se repiten)
+MIGRACION_FILAS = {**AJUSTES_COSTA, **AJUSTES_CICATRIZ, **AJUSTES_RAIZ, **AJUSTES_MICELIO, **AJUSTES_MESETAS, **AJUSTES_ARDAMAR, **AJUSTES_UMBRAL}
 
 
 def clases_de(voc):

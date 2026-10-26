@@ -235,6 +235,9 @@ local NPCS = {
 			elseif (msg:find("tasacion") or msg:find("levante")) and player:getStorageValue(47260) == 1 then
 				-- región 7 (misiones/datos_micelio.lua): tras H12 de la Raíz, Anselmo manda al este por medio de Hesper
 				return decir(npc, player, h, "Levante... Mi maestro decía que el farero de Levante llevaba la cuenta de lo que pedía su luz. Una tasación. Hesper sabe llegar al este: el barco sale del muelle, ahí abajo, junto a esta torre.")
+			elseif (msg:find("umbral") or msg:find("edric") or msg:find("faro") or msg:find("precio")) and player:getStorageValue(47410) == 1 then
+				-- región 10 (misiones/datos_umbral.lua): tras «El Último Faro», el cierre de la campaña
+				return decir(npc, player, h, "Tres y dos, al este. Y esta luz ya no tiembla. Edric lo sostuvo solo porque nadie le dejó repartirlo. ¿Quién tiene derecho a exigirle a otros el precio de salvar el mundo? Nadie. Se ofrece, y se reparte.")
 			elseif (msg:find("umbral") or msg:find("edric") or msg:find("voto")) and player:getStorageValue(47364) == 1 then
 				-- región 9 (misiones/datos_ardamar.lua): tras «Lo que la Voz no dijo», el rumbo a la región 10
 				return decir(npc, player, h, "Edric dijo que no. Lo he leído dos veces y lo leeré más. Y el Cónclave quiere encender el Umbral pagando con alguien, como pagó él. No otra vez. No así.")

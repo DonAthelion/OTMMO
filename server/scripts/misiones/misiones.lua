@@ -43,6 +43,8 @@ Misiones.TABLONES = {
 	rocavento = { nombre = "Atril de Rocavento", pos = Position(1488, 649, 7), item = 28268, aid = 46411 },
 	-- Ruinas de Ardamar: atril de la Plaza de la Fuente de Puerta Vieja (construir_ardamar.mts, ArdamarPlano.tablon); sin el mapa publicado no se crea
 	ardamar = { nombre = "Atril de Ardamar", pos = Position(902, 687, 7), item = 28268, aid = 46412 },
+	-- Umbral de Brasa: atril de la plaza de la Guardia de la Grieta (construir_umbral.mts, UmbralPlano.tablon); sin el mapa publicado no se crea
+	umbral = { nombre = "Atril de la Guardia", pos = Position(2041, 653, 7), item = 28268, aid = 46413 },
 }
 
 local estado = {} -- [guid] = { [id] = { estado, prog = { [i] = n }, fecha } }

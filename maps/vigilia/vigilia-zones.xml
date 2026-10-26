@@ -91,4 +91,14 @@
 	<zone name="Ciudad Alta" zoneid="127" />
 	<zone name="Catacumbas de los Jurados" zoneid="128" />
 	<zone name="Espigon de la Corona" zoneid="129" />
+	<zone name="Umbral de Brasa" zoneid="130" />
+	<zone name="Guardia de la Grieta" zoneid="131" />
+	<zone name="Playa Negra" zoneid="132" />
+	<zone name="Llanos de Ceniza" zoneid="133" />
+	<zone name="Bosque Calcinado" zoneid="134" />
+	<zone name="Sendas del Conclave" zoneid="135" />
+	<zone name="Campos de Escoria" zoneid="136" />
+	<zone name="Meseta del Umbral" zoneid="137" />
+	<zone name="Tuneles del Carbon Vivo" zoneid="138" />
+	<zone name="La Grieta" zoneid="139" />
 </zones>

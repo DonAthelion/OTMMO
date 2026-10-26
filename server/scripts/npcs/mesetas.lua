@@ -232,7 +232,11 @@ local NPCS = {
 					return decir(npc, player, h, "Los zapadores de Ferro ya han abierto el derrumbe. Sigue el Camino de Ardamar hasta las Escarpas del oeste: al otro lado está la capital. Pregunta en la puerta por la Guardia.")
 				end
 				return decir(npc, player, h, "Al oeste, el Camino de Ardamar. Lo cerró un derrumbe hace años. Ardamar era la capital, y la Corona tenía su propio faro.")
-			elseif msg:find("umbral") or msg:find("sendas") then
+			elseif msg:find("umbral") or msg:find("sendas") or msg:find("portillo") then
+				if player:getStorageValue(47364) == 1 then
+					-- región 10: tras T12 de la región 9, los zapadores de Ferro abren el Portillo de Basalto (npcs/umbral.lua)
+					return decir(npc, player, h, "Los zapadores de Ferro han abierto el Portillo de Basalto, al final de las Sendas del este. Sal por la puerta este de Rocavento. Al otro lado está la Guardia de la Grieta.")
+				end
 				-- región 9 (S16 «El Umbral», misiones/datos_ardamar.lua): el rumbo a la región 10
 				return decir(npc, player, h, "Al este, más allá de las sendas, hay basalto y una grieta que humea. Una torre encima. Los Buscadores del Cónclave van hacia allí desde hace meses. Lo llaman el Umbral.")
 			end

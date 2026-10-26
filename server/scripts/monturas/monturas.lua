@@ -42,6 +42,10 @@ Monturas.RARAS = {
 	-- Real; probado en el cliente con humanos montados (128, 130, 131, 136; sur, este, oeste y norte): se lee bien (plan B,
 	-- Shadow Hart 72)
 	[10297] = { id = 74, nombre = "ciervo emperador" }, -- astas del ciervo emperador (El Regente de los Ecos)
+	-- Umbral de Brasa (26-oct): «Cinderhoof» (90, sin premium en mounts.xml, clientid 851), el cascoceniza; probado en el
+	-- cliente con humanos montados (128, 130, 131, 136; sur, este, oeste y norte): ver vault region-10/montura-cascoceniza.png
+	-- (plan B, Flamesteed 47)
+	[12314] = { id = 90, nombre = "cascoceniza" }, -- pezuña de cascoceniza (El Portaascuas)
 }
 
 -- Qué trofeo suelta cada jefe. Los de dungeon lo tiran dentro de su reparto de botín, una tirada personal por cada vivo
@@ -56,6 +60,7 @@ Monturas.JEFES = {
 	["El Tasador"] = 36972, -- Archivo de los Nombres (archivo/archivo.lua)
 	["El Mariscal Lorre"] = 19369, -- Batería del Cielo (bateria/bateria.lua)
 	["El Regente de los Ecos"] = 10297, -- Palacio de las Voces (palacio/palacio.lua)
+	["El Portaascuas"] = 12314, -- Cámara del Noveno Sello (camara/camara.lua)
 }
 local JEFES_DE_MUNDO = { ["Garra Blanca"] = true }
 

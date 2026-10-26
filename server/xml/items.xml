@@ -29332,8 +29332,9 @@
 		<attribute key="primarytype" value="creature products"/>
 		<attribute key="weight" value="170"/>
 	</item>
-	<item id="12314" article="a" name="hollow stampor hoof">
-		<attribute key="primarytype" value="creature products"/>
+	<item id="12314" article="una" name="pezuna de cascoceniza" plural="pezunas de cascoceniza">
+		<attribute key="primarytype" value="taming items"/>
+		<attribute key="description" value="Humea todavia. El Portaascuas la llevaba colgada del brasero. Sirve para domar un cascoceniza (nivel 30). Usala."/>
 		<attribute key="weight" value="180"/>
 	</item>
 	<item id="12315" article="a" name="maxilla">
@@ -44297,9 +44298,10 @@ Awarded by TibiaMisterios.com.br"/>
 		<attribute key="description" value="Cera con la corona partida: la Voz premia al que obedece. No es moneda: se cambia en Puerta Vieja, con Fabian."/>
 		<attribute key="weight" value="1"/>
 	</item>
-	<item id="22724" article="a" name="titanium token" plural="titanium tokens">
+	<item id="22724" article="una" name="ascua contenida" plural="ascuas contenidas">
 		<attribute key="primarytype" value="valuables"/>
-		<attribute key="weight" value="20"/>
+		<attribute key="description" value="Brasa de la Grieta, quieta en un frasco de basalto. No es moneda: se cambia en la Guardia de la Grieta, con Ezequiel."/>
+		<attribute key="weight" value="1"/>
 	</item>
 	<item id="22725" article="a" name="rift lamp">
 		<attribute key="primarytype" value="light sources"/>

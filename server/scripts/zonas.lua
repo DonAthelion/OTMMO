@@ -115,6 +115,19 @@ local ZONAS = {
 	{ 756, 566, 1056, 800, 7, 7, 2, "Arrabales de Ardamar", "Las casas que ya no tienen tejado", 1 },
 	{ 776, 316, 1044, 590, 6, 6, 2, "Ciudad Alta", "Ardamar · el Palacio de las Voces", 1 },
 	{ 640, 620, 830, 780, 8, 12, 2, "Catacumbas de los Jurados", "Niveles 82 a 88", 1 },
+	{ 1752, 642, 1810, 650, 7, 7, 3, "Portillo de Basalto", "Al este, el Umbral de Brasa", 1 },
+	-- Umbral de Brasa (construir_umbral.mts; umbral/plano.lua): solo se ven con el mapa publicado
+	{ 1781, 300, 2390, 880, 5, 7, 1, "Umbral de Brasa", "Niveles 90 a 100 · donde se cierra la campaña", 1 },
+	{ 1986, 596, 2104, 704, 6, 7, 3, "Guardia de la Grieta", "Niveles 90 a 100 · la posada La Vigía", 1 },
+	{ 1781, 775, 2390, 880, 7, 7, 2, "Playa Negra", "Umbral de Brasa", 1 },
+	{ 1781, 560, 1990, 775, 7, 7, 2, "Llanos de Ceniza", "Umbral de Brasa", 1 },
+	{ 1781, 300, 1990, 560, 7, 7, 2, "Bosque Calcinado", "Umbral de Brasa", 1 },
+	{ 1990, 300, 2150, 596, 7, 7, 2, "Sendas del Cónclave", "Donde acampan los Buscadores", 1 },
+	{ 2160, 560, 2390, 800, 7, 7, 2, "Campos de Escoria", "Umbral de Brasa", 1 },
+	{ 2130, 300, 2200, 860, 7, 7, 3, "La Grieta", "La lava no se pisa · dos puentes", 1 },
+	{ 2196, 316, 2384, 570, 6, 6, 2, "Meseta del Umbral", "El Faro del Umbral, sobre la Grieta", 1 },
+	{ 2220, 460, 2240, 480, 6, 6, 4, "Faro del Umbral", "Tres y dos · el único que se vuelve a encender", 1 },
+	{ 2080, 690, 2300, 840, 8, 12, 2, "Túneles del Carbón Vivo", "Niveles 92 a 98", 1 },
 	-- Copias de mazmorra (filas de 64 casillas desde y = 4096; cada copia ocupa «cada» filas)
 	{ 4096, 4096, 6143, 4351, 0, 15, 5, "La Fortaleza de los Bandidos", "Mazmorra · de 2 a 4 aventureros", 0 },
 	{ 4096, 4352, 6143, 4607, 0, 15, 5, "El salón de Gorruk", "Mazmorra · de 2 a 4 aventureros", 0 },
@@ -130,6 +143,9 @@ local ZONAS = {
 	-- el Palacio de las Voces usa las filas IMPARES 5 y 7 (columnas impares) dentro del bloque de Gorruk: prioridad 6
 	{ 4096, 4416, 6143, 4479, 0, 15, 6, "El Palacio de las Voces", "Mazmorra · de 2 a 4 aventureros", 0 },
 	{ 4096, 4544, 6143, 4607, 0, 15, 6, "El Palacio de las Voces", "Mazmorra · de 2 a 4 aventureros", 0 },
+	-- la Cámara del Noveno Sello usa las filas IMPARES 13 y 15 (columnas impares) dentro del bloque del Archivo: prioridad 6
+	{ 4096, 4928, 6143, 4991, 0, 15, 6, "La Cámara del Noveno Sello", "Mazmorra · de 2 a 4 aventureros", 0 },
+	{ 4096, 5056, 6143, 5119, 0, 15, 6, "La Cámara del Noveno Sello", "Mazmorra · de 2 a 4 aventureros", 0 },
 }
 
 local CP = { ["á"] = "\225", ["é"] = "\233", ["í"] = "\237", ["ó"] = "\243", ["ú"] = "\250", ["ñ"] = "\241",

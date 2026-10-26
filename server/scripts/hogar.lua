@@ -13,7 +13,7 @@ local RECARGA = 15 * 60
 local ST_HOGAR, ST_USO, ST_DADA = 47200, 47201, 47202
 -- ponytail: caja de la isla (rehacer_vigilia.mts); Cripta, Fortaleza, sala y Tierras Grises quedan fuera.
 -- Si se abren áreas nuevas fuera de la caja, añadir su caja aquí.
-local ISLA = { { 1100, 1260, 1640, 1520 }, { 1330, 1040, 1700, 1262 }, { 1222, 1480, 1580, 2210 }, { 820, 1660, 1250, 2225 }, { 850, 2195, 1420, 3015 }, { 100, 2580, 556, 3030 }, { 2030, 1250, 2560, 1740 }, { 1180, 260, 1780, 880 }, { 560, 260, 1179, 880 } } -- isla · Tierras Altas y su mina · Marismas de Cenagal con su tramo de tránsito y su cueva (construir_cenagal.mts + mover_cenagal.mts, dy 450) · Costa de las Campanas con la Senda del Salinero y el Puente de los Raqueros (construir_costa.mts) · Cicatriz de Vidrio con el Camino del Faro Caído y el del Muelle (construir_cicatriz.mts) · Isla de la Raíz Antigua (construir_raiz.mts) · Bóvedas de Micelio (construir_micelio.mts) · Mesetas del Viento Roto (construir_mesetas.mts) · Ruinas de Ardamar (construir_ardamar.mts)
+local ISLA = { { 1100, 1260, 1640, 1520 }, { 1330, 1040, 1700, 1262 }, { 1222, 1480, 1580, 2210 }, { 820, 1660, 1250, 2225 }, { 850, 2195, 1420, 3015 }, { 100, 2580, 556, 3030 }, { 2030, 1250, 2560, 1740 }, { 1180, 260, 1780, 880 }, { 560, 260, 1179, 880 }, { 1781, 300, 2390, 880 } } -- isla · Tierras Altas y su mina · Marismas de Cenagal con su tramo de tránsito y su cueva (construir_cenagal.mts + mover_cenagal.mts, dy 450) · Costa de las Campanas con la Senda del Salinero y el Puente de los Raqueros (construir_costa.mts) · Cicatriz de Vidrio con el Camino del Faro Caído y el del Muelle (construir_cicatriz.mts) · Isla de la Raíz Antigua (construir_raiz.mts) · Bóvedas de Micelio (construir_micelio.mts) · Mesetas del Viento Roto (construir_mesetas.mts) · Ruinas de Ardamar (construir_ardamar.mts) · Umbral de Brasa (construir_umbral.mts)
 
 -- 1 = templo del pueblo del jugador; el resto, posadas (posadero = nombre del NPC que la ofrece)
 Hogar.LUGARES = {
@@ -28,6 +28,7 @@ Hogar.LUGARES = {
 	{ nombre = "La Última Seta, en Candela Baja", pos = Position(2148, 1485, 7), posadero = "Zula" }, -- Bóvedas de Micelio (MicelioPlano.hogar), hogar n.º 9
 	{ nombre = "El Escudo Torcido, en Rocavento", pos = Position(1458, 640, 7), posadero = "Berta" }, -- Mesetas del Viento Roto (MesetasPlano.hogar), hogar n.º 10
 	{ nombre = "La Corona Caída, en Puerta Vieja", pos = Position(872, 678, 7), posadero = "Leonor" }, -- Ruinas de Ardamar (ArdamarPlano.hogar), hogar n.º 11
+	{ nombre = "La Vigía, en la Guardia de la Grieta", pos = Position(2017, 643, 7), posadero = "Brigida" }, -- Umbral de Brasa (UmbralPlano.hogar), hogar n.º 12
 }
 
 local function enIsla(p)

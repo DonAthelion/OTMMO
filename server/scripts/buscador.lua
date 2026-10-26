@@ -40,6 +40,7 @@ local ACTIVIDADES = {
 	{ id = "archivo", tipo = "Mazmorra", ficha = function() return Archivo and Archivo.disponible() and Archivo.FICHA or nil end }, -- Bóvedas de Micelio (archivo/archivo.lua)
 	{ id = "bateria", tipo = "Mazmorra", ficha = function() return Bateria and Bateria.disponible() and Bateria.FICHA or nil end }, -- Mesetas del Viento Roto (bateria/bateria.lua)
 	{ id = "palacio", tipo = "Mazmorra", ficha = function() return Palacio and Palacio.disponible() and Palacio.FICHA or nil end }, -- Ruinas de Ardamar (palacio/palacio.lua)
+	{ id = "camara", tipo = "Mazmorra", ficha = function() return Camara and Camara.disponible() and Camara.FICHA or nil end }, -- Umbral de Brasa (camara/camara.lua)
 }
 local POR_ID = {}
 for _, a in ipairs(ACTIVIDADES) do

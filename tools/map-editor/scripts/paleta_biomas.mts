@@ -29,7 +29,9 @@ export const BIOMAS_PALETA = ['monte', 'brezal', 'bosque', 'ribera', 'aliso', 'c
   // región 8, Mesetas del Viento Roto (construir_mesetas.mts): estepa roja y ocre, hierba seca, árboles torcidos por el viento
   'mesetas_costa', 'mesetas_llanos', 'mesetas_canon', 'mesetas_meseta', 'mesetas_bateria', 'mesetas_pueblo',
   // región 9, Ruinas de Ardamar (construir_ardamar.mts): el otoño que no termina, hierba dorada y naranja, cipreses, mármol
-  'ardamar_costa', 'ardamar_vinedos', 'ardamar_campina', 'ardamar_coto', 'ardamar_arrabales', 'ardamar_colina', 'ardamar_pueblo']
+  'ardamar_costa', 'ardamar_vinedos', 'ardamar_campina', 'ardamar_coto', 'ardamar_arrabales', 'ardamar_colina', 'ardamar_pueblo',
+  // región 10, Umbral de Brasa (construir_umbral.mts): basalto negro, tierra oscura, ceniza y grietas de lava; troncos calcinados
+  'umbral_playa', 'umbral_llanos', 'umbral_bosque', 'umbral_conclave', 'umbral_escoria', 'umbral_grieta', 'umbral_meseta', 'umbral_pueblo']
 // Las Calvas mezclan verde y gris a manchas (la ceniza «avanza»): misma prueba en suelo() y deco()
 export const calvaGris = (x: number, y: number) => fbm(x, y, 11, S + 40) > 0.56
 
@@ -111,6 +113,16 @@ export function suelo(b: string, x: number, y: number, c: Ctx): string {
     case 'cienaga':   // agua oscura con islotes de barro negro (los islotes no deben unirse: lo comprueba el BFS)
       if (pozo > 0.74 && n > 0.5) return 'darkest mud'
       return g > 0.5 ? 'dirty water' : 'dark swamp'
+    // Umbral de Brasa: sin verde, sin nieve, sin setas, sin vidrio, sin otoño (plano región 10 §6). Más negro que la Cicatriz
+    // (que es gris): tierra oscura y basalto, ceniza a manchas, roca rojiza junto a la lava
+    case 'umbral_playa': return c.agua <= 2 ? (m > 0.5 ? 'dark sand' : 'new dark sand floor') : g > 0.6 ? 'basalt floor' : 'dark sand'
+    case 'umbral_llanos': return g > 0.62 ? 'basalt floor' : n > 0.74 ? 'rock soil' : 'dark dirt'
+    case 'umbral_bosque': return g > 0.55 ? 'earth ground' : n > 0.7 ? 'rock soil' : 'dark dirt'
+    case 'umbral_conclave': return g > 0.6 ? 'rocky red floor' : n > 0.7 ? 'basalt floor' : 'dark dirt'
+    case 'umbral_escoria': return g > 0.55 ? 'basalt floor' : n > 0.66 ? 'rocky red floor' : 'dark stone floor'
+    case 'umbral_grieta': return g > 0.45 ? 'rocky red floor' : n > 0.6 ? 'basalt floor' : 'dark stone floor'
+    case 'umbral_meseta': return g > 0.58 ? 'basalt floor' : n > 0.74 ? 'slate floor 1' : 'dark stone floor'
+    case 'umbral_pueblo': return g > 0.6 ? 'basalt floor' : 'dark dirt'
     default: return n > 0.74 ? 'dirt' : 'grass'   // monte
   }
 }
@@ -136,6 +148,8 @@ const L = {
   // Ruinas de Ardamar: cipreses, árboles de hoja roja, hojarasca, trigo seco, cepas muertas, estatuas y columnas caídas
   cipreses: [20101, 20102, 20116, 20117], cipresesOscuros: [19671, 19675, 19676, 19677, 19689, 19690, 19716, 19692], otono: [9995], otonoSeco: [9996],
   rojizas: [9813, 9814], hojarasca: [11772, 11775, 11778, 11781], trigo: [3651, 3652, 3653], cepas: [3698, 958], estatuas: [2062], columnas: [28008, 28010],
+  // Umbral de Brasa: troncos calcinados, ceniza, grietas pequeñas de lava (no se pisan, son el «carbón vivo» del suelo)
+  calcinados: [3627, 3628, 3634, 958], ceniza2: [2140, 3134], lavitas: [5820, 5841, 5843],
 }
 // los huesos sueltos 6394-6400 y las grietas 6284/6285 son piezas de muro (validar_orientacion los toma por muros mal puestos)
 export const OBJETOS_PALETA = [...new Set(Object.values(L).flat())]
@@ -372,6 +386,39 @@ export function deco(b: string, x: number, y: number, c: Ctx, r: number, s: stri
       return t(0.03) ? el(L.piedras, r) : null
     case 'ardamar_pueblo':
       return t(0.05) ? el(L.hojarasca, r) : null
+    case 'umbral_playa':   // arena negra, barcas quemadas aparte (las pone el constructor), conchas y piedras
+      if (c.agua <= 2) return t(0.04) ? el([...L.conchas, ...L.piedras], r) : null
+      if (t(0.04)) return el(L.ceniza2, r)
+      return t(0.03) ? el(L.piedras, r) : null
+    case 'umbral_llanos':   // ceniza a manchas, piedra oscura, algún tronco calcinado
+      if (c.libre && t(enMancha ? 0.02 : 0.004)) return el(L.calcinados, r)
+      if (c.libre && t(0.006)) return el(L.piedraOscura, r)
+      if (t(enMancha ? 0.12 : 0.05)) return el(L.ceniza2, r)
+      return t(0.03) ? el(L.piedras, r) : null
+    case 'umbral_bosque':   // el bosque que ardió: troncos negros apretados, ceniza, huesos
+      if (c.libre && t(enMancha ? 0.34 : 0.05)) return el(L.calcinados, r)
+      if (t(0.12)) return el(L.ceniza2, r)
+      if (c.libre && t(0.01)) return el(L.huesos, r)
+      return t(0.02) ? el(L.piedras, r) : null
+    case 'umbral_conclave':   // las sendas: piedra, ceniza, poco más
+      if (c.libre && t(0.008)) return el(L.piedraOscura, r)
+      if (t(0.06)) return el([...L.ceniza2, ...L.piedras], r)
+      return t(0.006) ? el(L.huesos, r) : null
+    case 'umbral_escoria':   // escoria: rocas, grietas de lava, ceniza
+      if (c.libre && t(enMancha ? 0.03 : 0.008)) return el(L.piedraOscura, r)
+      if (t(enMancha ? 0.05 : 0.02)) return el(L.lavitas, r)
+      if (t(0.06)) return el([...L.ceniza2, ...L.piedras], r)
+      return null
+    case 'umbral_grieta':   // los labios de la grieta: grietas de lava, ceniza gris
+      if (t(0.06)) return el(L.lavitas, r)
+      if (t(0.08)) return el(L.ceniza2, r)
+      return t(0.02) ? el(L.piedras, r) : null
+    case 'umbral_meseta':   // la meseta de basalto: roca, ceniza, troncos sueltos
+      if (c.libre && t(enMancha ? 0.03 : 0.006)) return el([...L.piedraOscura, ...L.calcinados], r)
+      if (t(0.07)) return el([...L.ceniza2, ...L.piedras], r)
+      return t(0.01) ? el(L.lavitas, r) : null
+    case 'umbral_pueblo':
+      return t(0.03) ? el(L.ceniza2, r) : null
     default:   // monte
       if (c.libre && t(enMancha ? 0.22 : 0.012)) return r < 0.7 ? el(L.frondosos, r) : el(L.abetos, r)
       if (c.libre && t(enMancha || mancha > 0.48 ? 0.05 : 0.01)) return el(L.arbustos, r)
