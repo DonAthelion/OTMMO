@@ -1,5 +1,5 @@
 <?php
-/** Jugar / Descargas (rutas jugar, descargas, downloads): el cliente web y la descarga para Windows (próximamente). */
+/** Jugar / Descargas (rutas jugar, descargas, downloads): el cliente web y la descarga para Windows (ValdrenLauncher). */
 defined('MYAAC') or die('Direct access not allowed!');
 require_once __DIR__ . '/lib.php';
 
@@ -16,8 +16,8 @@ otmmo_cabecera('Jugar', 'El juego se abre en el navegador, sin instalar nada. So
 	</section>
 	<section class="jugar-opcion" aria-labelledby="t-win">
 		<h2 id="t-win">Windows</h2>
-		<p>Un cliente descargable para Windows llegará más adelante.</p>
-		<p><span class="boton" aria-disabled="true">Próximamente</span></p>
+		<p>ValdrenLauncher instala el cliente y lo mantiene al día solo. Windows puede avisar de que es una aplicación desconocida: pulsa «Más información» y «Ejecutar de todas formas».</p>
+		<p><a class="boton" href="https://cacas.duckhosting.com.mx/skymp/valdren/launcher/ValdrenLauncher-setup.exe" download>Descargar para Windows</a></p>
 	</section>
 </div>
 

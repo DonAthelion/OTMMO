@@ -25,6 +25,9 @@ services:
   server:
     build: ./server
     restart: unless-stopped
+    # Juego TCP para el cliente nativo de Windows (ValdrenLauncher); la web entra por WebSocket vía otmmo-web.
+    ports:
+      - "7172:7172"
     environment:
       DB_HOST: db
       DB_NAME: otmmo
