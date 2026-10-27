@@ -301,7 +301,7 @@ UIWindow
 // que se desliza despacio, nubes, el barco o el carro animado por fotogramas y el mar o el camino de delante, rápido.
 // Todo se mueve con image-clip sobre tiras dobles (sin tocar el layout). Phantom: no roba clics.
 ViajeFundido < UIWidget
-  background-color: #0B0F13F0
+  background-color: #0B0F1366
   phantom: true
   focusable: false
   visible: false
@@ -321,7 +321,7 @@ ViajeFundido < UIWidget
       anchors.centerIn: parent
       size: 600 340
       clipping: true
-      background-color: #0B0F13
+      background-color: #1B2026
       phantom: true
 
       UIWidget
@@ -364,7 +364,7 @@ ViajeFundido < UIWidget
     margin-bottom: 10
     ttf-font: geistsemibold
     ttf-font-size: 24
-    ttf-stroke: 1 #0B0F13
+    ttf-stroke: 2 #0B0F13
     color: #E8D3A2
     text-auto-resize: true
     phantom: true
@@ -374,9 +374,10 @@ ViajeFundido < UIWidget
     anchors.top: cuadro.bottom
     anchors.horizontalCenter: parent.horizontalCenter
     margin-top: 10
-    ttf-font: geist
+    ttf-font: geistsemibold
     ttf-font-size: 14
-    color: #C7A86B
+    ttf-stroke: 2 #0B0F13
+    color: #E8D3A2
     text-auto-resize: true
     phantom: true
 

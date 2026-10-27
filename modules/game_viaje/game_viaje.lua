@@ -18,9 +18,9 @@ local function aCarta(x, y)
 end
 -- Escenas: medidas en píxeles de pantalla (arte al doble). tira = ancho de un tramo de la tira triple (arte).
 local ESCENA = {
-    mar = { fondo = 'mar-fondo', frente = 'olas', frenteAlto = 64, tira = 272, sprite = 'barco', x = 150, y = 120,
+    mar = { fondo = 'mar-fondo', frente = 'olas', frenteAlto = 64, tira = 272, sprite = 'barco', x = 150, y = 120, nubesImg = 'nubes-tarde', nubesOp = 0.75,
         nubes = 10, vel = 54, pan = 20 },
-    camino = { fondo = 'camino-fondo', frente = 'camino', frenteAlto = 56, tira = 272, sprite = 'carro', x = 150, y = 126,
+    camino = { fondo = 'camino-fondo', frente = 'camino', frenteAlto = 56, tira = 272, sprite = 'carro', x = 150, y = 126, nubesImg = 'nubes-dia', nubesOp = 0.5,
         nubes = 6, vel = 70, pan = 20 },
 }
 local NUBES_TIRA, FOTOGRAMAS, FPS = 256, 9, 10
@@ -334,6 +334,8 @@ local function ponerEscena(destino, ms, medio, region)
     local e = ESCENA[medio == 'C' and 'camino' or 'mar']
     local v = fundido.cuadro.vista
     v.fondo:setImageSource(IMG .. e.fondo)
+    v.nubes:setImageSource(IMG .. e.nubesImg)
+    v.nubes:setOpacity(e.nubesOp)
     v.frente:setImageSource(IMG .. e.frente)
     v.frente:setHeight(e.frenteAlto * 2)
     v.sprite:setImageSource(IMG .. e.sprite)
@@ -426,10 +428,10 @@ function viajeController:onInit()
     ventana:hide()
     local src = ventana.carta:getImageSource() or ''
     if src:find('carta') then IMG = src:gsub('carta[^/]*$', '') end
-    local mapa = modules.game_interface.getMapPanel()
-    fundido = g_ui.createWidget('ViajeFundido', mapa)
+    -- velo y aviso sobre toda la pantalla (rootWidget), no solo sobre el panel del mapa
+    fundido = g_ui.createWidget('ViajeFundido', rootWidget)
     fundido:fill('parent')
-    cartel = g_ui.createWidget('CartelDestino', mapa)
+    cartel = g_ui.createWidget('CartelDestino', rootWidget)
     cartel:addAnchor(AnchorTop, 'parent', AnchorTop)
     cartel:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
     cartel:setMarginTop(220)
