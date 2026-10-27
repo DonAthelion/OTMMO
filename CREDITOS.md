@@ -177,3 +177,22 @@ Marcas de los monstruos élite en el cliente (`client/otclient/modules/game_elit
 
 Generado el 27-oct-2026 para VALDREN con la suscripción del proyecto y según los
 [términos de servicio](https://pixellab.ai/termsofservice) de PixelLab. Gasto: 10 generaciones (1 llamada).
+
+## Login de noche (27-oct-2026)
+
+Arte del login «El Último Faro de noche» y de la pantalla de elegir personaje (`client/otclient/data/images/login/`,
+fuentes sin retocar en `arte/login/fuente/`), generado con [PixelLab](https://pixellab.ai) el 27-oct-2026 para VALDREN,
+con la suscripción del proyecto y según sus [términos de servicio](https://pixellab.ai/termsofservice). Sin sprites ni
+arte de Tibia/CipSoft.
+
+| Archivo | Qué es | Herramienta |
+|---|---|---|
+| `noche-cielo.png` (480×270) | Cielo de noche con luna llena, nubes y estrellas; mar con el camino de luz de la luna y faros lejanos | PixelLab Create Image (Pro), con `faro-vigilia.png` como referencia de trazo y sombreado (no de color) |
+| `noche-acantilado.png` (240×270) | Acantilado con el faro encendido, la casa del farero y la escalera con faroles | PixelLab Create Image (Pro), misma referencia |
+| `noche-nubes.png`, `noche-olas.png` | Banda de nubes de noche y crestas de olas (capas que se deslizan) | PixelLab Create Image (Pro), misma referencia |
+| `clases/*.png` (32×32) | Iconos de clase: Guardián, Druida, Hechicero, Cazador, Brujo, Bardo, Gunslinger | PixelLab Create Image (Pro), 1 de 64 candidatos cada uno, paleta de 6 oros de VALDREN |
+
+Retoque técnico, no de dibujo (`scripts/login-faro-noche.py`): luz de las sombras subida (curva de gamma, para que la
+noche no se lea como un fondo negro), tiras de nubes y olas hechas continuas y con el borde de arriba fundido, y el logo
+del kit reducido a 112 px con contorno oscuro de 1 px (`noche-logo.png`). El haz del faro (`noche-haz*.png`), el brillo de
+la linterna, la sombra bajo el personaje y la ceniza son dibujo por script. Gasto: unas 160 generaciones.
