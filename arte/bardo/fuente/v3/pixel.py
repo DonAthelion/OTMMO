@@ -129,9 +129,9 @@ def laud_tibia(alto):
 # dónde va en cada dirección (fracción de la caja del cuerpo, rojo de la máscara) y si se refleja (mástil arriba-derecha)
 COLGADO = {
     'N': (0.62, 0.62, False, 'encima'),   # de espaldas: entero sobre la espalda, mástil hacia el hombro izquierdo de pantalla
-    'S': (0.55, 0.30, True, 'detras'),    # de frente: casi oculto, asoma el clavijero por encima del hombro
-    'E': (-0.12, 0.42, False, 'detras'),  # mira a la derecha: la espalda queda a la izquierda (asoma la caja y el mástil)
-    'O': (0.95, 0.45, True, 'detras'),    # mira a la izquierda: la espalda queda a la derecha
+    'S': (0.95, 0.40, True, 'detras'),    # de frente: asoman el mástil y el borde de la caja por el lado derecho
+    'E': (-0.40, 0.45, False, 'detras'),  # mira a la derecha: la espalda queda a la izquierda; caja y mástil bien fuera
+    'O': (1.30, 0.42, True, 'detras'),    # mira a la izquierda: la espalda queda a la derecha; caja y mástil bien fuera
 }
 
 
