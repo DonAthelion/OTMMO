@@ -372,7 +372,9 @@ local function dondeDe(player, m, completaYa)
 	return l
 end
 
+local NECESIDADES = {} -- [guid] = lo que necesita el jugador ahora (lo lee brillo.lua); se rehace tras cada cambio
 function Misiones.enviarEstado(player)
+	NECESIDADES[player:getGuid()] = nil
 	local activas, marcas = lista(), {}
 	for _, m in ipairs(Misiones.LISTA) do
 		if enCurso(player, m) then
@@ -758,6 +760,49 @@ function Misiones.recogerExterno(player, clave, lugar, espera)
 	return false
 end
 
+-- Para brillo.lua (marca de objetivos): qué necesita ahora el jugador. { rec = { [clave] = true } objetos de «recoger» sin
+-- cumplir, lleg = { { area, si } } lugares de «llegar», caza = { [nombre] = true } monstruos de «matar»/«botin», traer =
+-- { [id] = n } objetos de «traer» que aún le faltan, alguno = hay algo }. Se guarda hasta el siguiente enviarEstado.
+function Misiones.necesidades(player)
+	local g = player:getGuid()
+	if not estado[g] then
+		return nil
+	end
+	local nec = NECESIDADES[g]
+	if nec then
+		return nec
+	end
+	nec = { rec = {}, lleg = {}, caza = {}, traer = {}, alguno = false }
+	for _, m in ipairs(Misiones.LISTA) do
+		if enCurso(player, m) then
+			for i, o in ipairs(m.objetivos) do
+				if actual(player, m, i) < (o.n or 1) then
+					if o.tipo == "recoger" then
+						nec.rec[o.objeto] = true
+					elseif o.tipo == "llegar" and o.area then
+						nec.lleg[#nec.lleg + 1] = { o.area, o.si }
+					elseif o.tipo == "matar" or o.tipo == "botin" then
+						nec.caza[o.monstruo] = true
+					elseif o.tipo == "traer" then
+						nec.traer[o.item] = o.n
+					end
+					nec.alguno = true
+				end
+			end
+		end
+	end
+	NECESIDADES[g] = nec
+	return nec
+end
+
+-- ¿Ese nodo (clave «x,y,z») le sirve ahora al jugador? Falso mientras está en su espera de 60 s.
+function Misiones.nodoServible(player, clave)
+	local n = NODO_POR_POS[clave]
+	local u = usados[player:getGuid()]
+	return n ~= nil and not (u and u[clave] and os.time() - u[clave] < (n.espera or ESPERA_NODO))
+end
+Misiones.NODO_POR_POS = NODO_POR_POS
+
 -- Eventos ---------------------------------------------------------------------------------------------------------------
 local opcode = CreatureEvent("MisionesOpcode")
 function opcode.onExtendedOpcode(player, op, buffer)
@@ -806,6 +851,7 @@ entrar:register()
 local salir = CreatureEvent("MisionesLogout")
 function salir.onLogout(player)
 	estado[player:getGuid()] = nil
+	NECESIDADES[player:getGuid()] = nil
 	return true
 end
 salir:register()
@@ -825,6 +871,117 @@ for _, t in pairs(Misiones.TABLONES) do
 	tablon:aid(t.aid)
 end
 tablon:register()
+
+-- Refuerzo de nodos (26-oct, «Arándanos del arroyo» se quedaba corta): cada jugador tiene su propia espera por objeto, así
+-- que los nodos no compiten, pero hay que poder encontrar suficientes. Al arrancar: (1) los arbustos de arándanos que ya
+-- trae el mapa junto al arroyo pasan a ser nodos (se veían iguales y no servían); (2) toda clave de «recoger» con nodos
+-- en el mapa y n >= 2 se completa por script hasta REFUERZO × n (mínimo n + 3) con nodos nuevos en casillas libres a 2-6
+-- casillas de los existentes (suelo, sin objetos encima, sin bloqueo, sin casa, sin cambio de piso). Sin tocar el mapa.
+local REFUERZO = 2
+local ADOPTAR = { arandano = 3699 } -- clave = objeto del mapa que también cuenta (dentro del recuadro de sus nodos + 8)
+local ANILLO = {}
+for r = 2, 6 do
+	for dx = -r, r do
+		for dy = -r, r do
+			if math.max(math.abs(dx), math.abs(dy)) == r then
+				ANILLO[#ANILLO + 1] = { dx, dy }
+			end
+		end
+	end
+end
+
+local function libre(pos, ocupadas)
+	local tile = Tile(pos)
+	if not tile or not tile:getGround() or ocupadas[("%d,%d,%d"):format(pos.x, pos.y, pos.z)] then
+		return false
+	end
+	if tile:getItemCount() > 1 or tile:getCreatureCount() > 0 or tile:hasFlag(TILESTATE_BLOCKSOLID) or tile:hasFlag(TILESTATE_HOUSE)
+		or tile:hasFlag(TILESTATE_FLOORCHANGE) or tile:hasFlag(TILESTATE_TELEPORT) or tile:hasFlag(TILESTATE_PROTECTIONZONE) then
+		return false
+	end
+	for dx = -1, 1 do -- ni pegado a otro nodo
+		for dy = -1, 1 do
+			if NODO_POR_POS[("%d,%d,%d"):format(pos.x + dx, pos.y + dy, pos.z)] then
+				return false
+			end
+		end
+	end
+	return true
+end
+
+function Misiones.reforzarNodos()
+	local pedido, por_clave = {}, {}
+	for _, m in ipairs(Misiones.LISTA) do
+		for _, o in ipairs(m.objetivos) do
+			if o.tipo == "recoger" then
+				pedido[o.objeto] = math.max(pedido[o.objeto] or 0, o.n or 1)
+			end
+		end
+	end
+	for _, n in ipairs(Misiones.NODOS or {}) do
+		if NODO_POR_POS[("%d,%d,%d"):format(n.pos.x, n.pos.y, n.pos.z)] == n then
+			por_clave[n.clave] = por_clave[n.clave] or {}
+			table.insert(por_clave[n.clave], n)
+		end
+	end
+	local ocupadas = {}
+	for clave, lista_ in pairs(por_clave) do
+		local item, adoptados, nuevos = lista_[1].item, 0, 0
+		local id = ADOPTAR[clave]
+		if id then
+			local x1, y1, x2, y2, z = 1e9, 1e9, 0, 0, lista_[1].pos.z
+			for _, n in ipairs(lista_) do
+				x1, y1, x2, y2 = math.min(x1, n.pos.x), math.min(y1, n.pos.y), math.max(x2, n.pos.x), math.max(y2, n.pos.y)
+			end
+			for x = x1 - 8, x2 + 8 do
+				for y = y1 - 8, y2 + 8 do
+					local pos = Position(x, y, z)
+					local tile = Tile(pos)
+					local it = tile and tile:getItemById(id)
+					if it and it:getActionId() == 0 and not NODO_POR_POS[("%d,%d,%d"):format(x, y, z)] then
+						it:setActionId(AID_NODO)
+						local n = { clave = clave, item = id, verbo = lista_[1].verbo, pos = pos }
+						NODO_POR_POS[("%d,%d,%d"):format(x, y, z)] = n
+						Misiones.NODOS[#Misiones.NODOS + 1] = n
+						table.insert(lista_, n)
+						adoptados = adoptados + 1
+					end
+				end
+			end
+		end
+		local n_pedido = pedido[clave] or 0
+		local meta = n_pedido >= 2 and math.max(math.ceil(REFUERZO * n_pedido), n_pedido + 3) or 0
+		local base = #lista_
+		local i = 0
+		while #lista_ < meta and i < #ANILLO * base do
+			i = i + 1
+			local a = lista_[(i - 1) % base + 1]
+			local d = ANILLO[math.floor((i - 1) / base) + 1]
+			local pos = Position(a.pos.x + d[1], a.pos.y + d[2], a.pos.z)
+			if libre(pos, ocupadas) then
+				local it = Game.createItem(item, 1, pos)
+				if it then
+					it:setActionId(AID_NODO)
+					local n = { clave = clave, item = item, verbo = a.verbo, nombre = a.nombre, descripcion = a.descripcion, pos = pos }
+					if n.nombre then
+						it:setAttribute(ITEM_ATTRIBUTE_NAME, cp(n.nombre))
+						if n.descripcion then
+							it:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, cp(n.descripcion))
+						end
+					end
+					NODO_POR_POS[("%d,%d,%d"):format(pos.x, pos.y, pos.z)] = n
+					Misiones.NODOS[#Misiones.NODOS + 1] = n
+					table.insert(lista_, n)
+					nuevos = nuevos + 1
+				end
+			end
+		end
+		if #lista_ < meta then
+			logger.warn("[Misiones] «{}»: pedido {}, solo {} de {} nodos (no hay más casillas libres cerca)", clave, n_pedido, #lista_, meta)
+		end
+	end
+	Misiones.NODOS_LISTOS = true
+end
 
 local arranque = GlobalEvent("MisionesArranque")
 function arranque.onStartup()
@@ -851,6 +1008,7 @@ function arranque.onStartup()
 			logger.warn("[Misiones] no se pudo poner el objeto «{}» en {}", n.clave, n.pos:toString())
 		end -- sin casilla (área sin publicar, como las Tierras Altas): se omite en silencio
 	end
+	Misiones.reforzarNodos()
 	for _, t in pairs(Misiones.TABLONES) do
 		local tile = Tile(t.pos)
 		local it = tile and (tile:getItemById(t.item) or Game.createItem(t.item, 1, t.pos))
