@@ -973,6 +973,7 @@ local function soltar(p, tiempos)
 		if ok then
 			enviar(p, ("R|1|%s|%d"):format(texto, afinada and 1 or 0))
 		else
+			logger.info("[Bardo] {}: no suena {} ({})", p:getName(), e.flechas, texto or "Lanzamiento") -- 27-oct: diagnóstico
 			enviar(p, "R|0|" .. Cine.limpio(texto or ""))
 		end
 	end
@@ -1005,6 +1006,8 @@ local function soltar(p, tiempos)
 	if not ok then
 		if d then
 			fin(false, d)
+		else
+			logger.info("[Bardo] {}: no suena {} (Lanzamiento.permitir)", p:getName(), e.flechas)
 		end
 		return
 	end
