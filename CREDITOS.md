@@ -139,11 +139,11 @@ Arte de las ventanas de dungeon, buscador de grupo, PvP y raid, de las escenas d
 
 | Archivo | Qué es | Herramienta |
 |---|---|---|
-| `dungeons/fortaleza.png`, `gorruk.png`, `cripta.png`, `abadia.png`, `bastion.png`, `fundicion.png`, `santuario.png`, `archivo.png`, `bateria.png`, `palacio.png`, `camara.png` (320×180) | Una ilustración por cada una de las 11 dungeons | PixelLab Create Image (Pro), con `faro-vigilia.png` como referencia de trazo y sombreado |
+| `dungeons/fortaleza.png`, `gorruk.png`, `cripta.png`, `abadia.png`, `bastion.png`, `fundicion.png`, `santuario.png`, `archivo.png`, `bateria.png`, `palacio.png`, `camara.png` (320×180) | Una ilustración por cada una de las 11 dungeons, con luz de día o de atardecer | PixelLab Create Image (Pro), con `camino-fondo.png` como referencia de trazo y sombreado |
 | `dungeons/arena_patio.png`, `dungeons/arena_cantera.png` (320×180) | Las arenas Patio del Faro y Cantera de Basalto | PixelLab Create Image (Pro), ídem |
 | `dungeons/ciudadela.png` (320×180) | La Ciudadela del Faro Muerto (plantilla de raid) | PixelLab Create Image (Pro), ídem |
 | `portales/<dungeon>.png` (APNG 64×64, 8 fotogramas) y `portales/<dungeon>-hoja.png` | Portal de entrada animado (arco de runas con remolino), uno por dungeon | PixelLab Create Image (Pro), 1 de 16 candidatos; animado con PixelLab Animate Image (8 fotogramas) |
 | `marco-fino.png` | Marco fino de hierro y oro de las ventanas densas (9-slice) | PixelLab UI asset |
 
-Retoque técnico, no de dibujo: los 11 colores de los portales salen del mismo portal girando el tono del remolino y de las
+Retoque técnico, no de dibujo: las ilustraciones más oscuras (archivo, cámara, ciudadela, fundición, Gorruk, palacio, santuario) llevan una curva de gamma suave por script; los 11 colores de los portales salen del mismo portal girando el tono del remolino y de las
 runas por script; el APNG y las hojas se montan por script; el marco fino se recortó a su contenido.
