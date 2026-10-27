@@ -9,7 +9,7 @@
 -- de color sobre el bardo que ven todos. Hay un pulso de ritmo (una flecha por pulso, 500 ms): si todas caen a tiempo la
 -- canción sale «Afinada» (+15 % de efecto y destello dorado). El servidor manda: valida que la canción existe y la sabes,
 -- el nivel, el maná, la recarga y que el ritmo sea plausible (anti-trampas), y la lanza. Cada canción es también un
--- hechizo normal (palabras, barra y libro): así suena igual, pero nunca «Afinada».
+-- hechizo normal (libro, barra, maestro), pero desde el 27-oct NO se lanza por palabras ni desde la barra: solo así.
 --
 -- Opcode extendido 137:
 --   cliente → servidor  «F|dir|ms»       flecha marcada (dir U/R/D/L; ms desde la primera flecha, reloj del cliente)
@@ -852,15 +852,22 @@ function Bardo.porEstratagema(p, seq, afinada)
 	return true, d
 end
 
--- Hechizos: cada canción con sus palabras (barra, libro, maestro, cooldown en el cliente). Nunca «Afinada».
+-- Hechizos: cada canción está registrada con sus palabras para que exista en el libro de hechizos, el maestro, la barra
+-- (que enseña la secuencia y la recarga) y player_spells. DECISIÓN del 27-oct: las canciones se tocan SOLO por
+-- estratagema; por palabras o desde la barra se rechazan sin cobrar nada (Bardo.porEstratagema es la única vía).
+Bardo.SOLO_ESTRATAGEMA = true
 for _, d in pairs(C) do
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
-		if not Lanzamiento.permitir(creature) then return false end
 		local p = creature:getPlayer()
 		if not p then
 			return false
 		end
+		if Bardo.SOLO_ESTRATAGEMA then
+			p:sendCancelMessage("Las canciones se tocan con Ctrl + flechas.")
+			return false
+		end
+		if not Lanzamiento.permitir(creature) then return false end
 		if d.todoMana and p:getMana() > d.mana then
 			Control.cobrarMana(p, p:getMana() - d.mana) -- el motor cobra d.mana; Gran Final se lleva el resto
 		end
@@ -1121,6 +1128,7 @@ local entrar = CreatureEvent("BardoLogin")
 function entrar.onLogin(player)
 	if esBardo(player) and player:getLastLoginSaved() == 0 then
 		darKit(player)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Eres Bardo: tus hechizos son canciones. Mant\233n Ctrl y marca las flechas; J abre tu libro de canciones.")
 	end
 	player:registerEvent("BardoDefensa")
 	if esBardo(player) then

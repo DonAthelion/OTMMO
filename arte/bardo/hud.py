@@ -231,11 +231,42 @@ def pentagrama(w=200, h=34):
     return im
 
 
+MINI = [  # flecha arriba de 7×7 para la secuencia sobre el botón de la barra
+    "...1...",
+    "..111..",
+    ".11111.",
+    "1111111",
+    "..111..",
+    "..111..",
+    "..111..",
+]
+
+
+def flecha_mini(d):
+    giro = {"U": 0, "L": 90, "D": 180, "R": 270}[d]
+    m = Image.new("L", (7, 7), 0)
+    m.putdata([255 if c == "1" else 0 for f in MINI for c in f])
+    m = m.rotate(giro)
+    im = Image.new("RGBA", (9, 9), (0, 0, 0, 0))
+    relleno = NOTAS[d][1]
+    for y in range(7):
+        for x in range(7):
+            if m.getpixel((x, y)) > 127:
+                im.putpixel((x + 1, y + 1), relleno)
+    lleno = {(x, y) for y in range(9) for x in range(9) if im.getpixel((x, y))[3]}
+    for y in range(9):
+        for x in range(9):
+            if (x, y) not in lleno and any((x + dx, y + dy) in lleno for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
+                im.putpixel((x, y), CONTORNO)
+    return im
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for d in "URDL":
         flecha(d, 2).save(OUT / f"flecha-{d}.png")      # 28×28: la tira del HUD
         flecha(d, 1).save(OUT / f"flecha-{d}-chica.png")  # 14×14: secuencias del libro
+        flecha_mini(d).save(OUT / f"flecha-{d}-mini.png")  # 9×9: secuencia sobre el botón de la barra de acción
     tira = Image.new("RGBA", (34, 34 * 5), (0, 0, 0, 0))
     for i, e in enumerate(("vacia", "llena", "atiempo", "fuera", "mal")):
         tira.paste(casilla(e), (0, 34 * i))
