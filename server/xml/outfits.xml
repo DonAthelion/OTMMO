@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- OT-MMO (22-oct): solo el Ciudadano viene abierto. El Bufón (270/273) va sin premium: es atuendo de clase del Bardo (27-oct). Los atuendos de clase (2 por clase, sin premium) los da
+<!-- OT-MMO (22-oct): solo el Ciudadano viene abierto. El Bufón (270/273) va sin premium: es atuendo de clase del Bardo (27-oct); el Pirata (151/155), del Gunslinger (27-oct). Los atuendos de clase (2 por clase, sin premium) los da
      server/scripts/apariencias.lua al entrar; el resto se desbloquea jugando (dungeons, raids). -->
 <outfits>
 	<!-- Female -->
@@ -14,7 +14,7 @@
 	<outfit type="0" looktype="148" name="Druid" premium="no" unlocked="no" enabled="yes" />
 	<outfit type="0" looktype="149" name="Wizard" premium="no" unlocked="no" enabled="yes" />
 	<outfit type="0" looktype="150" name="Oriental" premium="yes" unlocked="no" enabled="yes" />
-	<outfit type="0" looktype="155" name="Pirate" premium="yes" unlocked="no" enabled="yes" from="quest" />
+	<outfit type="0" looktype="155" name="Pirate" premium="no" unlocked="no" enabled="yes" from="quest" />
 	<outfit type="0" looktype="156" name="Assassin" premium="yes" unlocked="no" enabled="yes" from="quest" />
 	<outfit type="0" looktype="157" name="Beggar" premium="yes" unlocked="no" enabled="yes" from="quest" />
 	<outfit type="0" looktype="158" name="Shaman" premium="no" unlocked="no" enabled="yes" from="quest" />
@@ -131,6 +131,8 @@
 	<outfit type="0" looktype="1861" name="Illuminator" premium="yes" unlocked="no" from="quest" enabled="yes" />
 	<!-- OT-MMO (27-oct): Trovadora, atuendo propio del Bardo (arte/bardo/atuendos, scripts/arte_propio.py); lo da apariencias.lua -->
 	<outfit type="0" looktype="2101" name="Trovadora" premium="no" unlocked="no" enabled="yes" />
+	<!-- OT-MMO (27-oct): Pistolera, atuendo propio del Gunslinger (arte/gunslinger/atuendos, scripts/arte_propio.py); lo da apariencias.lua -->
+	<outfit type="0" looktype="2103" name="Pistolera" premium="no" unlocked="no" enabled="yes" />
 
 	<!-- Male -->
 	<outfit type="1" looktype="128" name="Citizen" premium="no" unlocked="yes" enabled="yes" />
@@ -144,7 +146,7 @@
 	<outfit type="1" looktype="144" name="Druid" premium="no" unlocked="no" enabled="yes" />
 	<outfit type="1" looktype="145" name="Wizard" premium="no" unlocked="no" enabled="yes" />
 	<outfit type="1" looktype="146" name="Oriental" premium="yes" unlocked="no" enabled="yes" />
-	<outfit type="1" looktype="151" name="Pirate" premium="yes" unlocked="no" enabled="yes" from="quest" />
+	<outfit type="1" looktype="151" name="Pirate" premium="no" unlocked="no" enabled="yes" from="quest" />
 	<outfit type="1" looktype="152" name="Assassin" premium="yes" unlocked="no" enabled="yes" from="quest" />
 	<outfit type="1" looktype="153" name="Beggar" premium="yes" unlocked="no" enabled="yes" from="quest" />
 	<outfit type="1" looktype="154" name="Shaman" premium="no" unlocked="no" enabled="yes" from="quest" />
@@ -261,6 +263,8 @@
 	<outfit type="0" looktype="1860" name="Illuminator" premium="yes" unlocked="no" from="quest" enabled="yes" />
 	<!-- OT-MMO (27-oct): Trovador, atuendo propio del Bardo -->
 	<outfit type="1" looktype="2100" name="Trovador" premium="no" unlocked="no" enabled="yes" />
+	<!-- OT-MMO (27-oct): Pistolero, atuendo propio del Gunslinger -->
+	<outfit type="1" looktype="2102" name="Pistolero" premium="no" unlocked="no" enabled="yes" />
 	<!-- Razas (25-oct, PRUEBAS): criaturas de CipSoft como atuendo; las da server/scripts/razas/razas.lua.
 	     Reemplazar por arte propio antes del lanzamiento publico (licencia). Misma lista en cuentas.py y crearPersonaje.lua. -->
 	<outfit type="0" looktype="5" name="Orc" premium="no" unlocked="no" enabled="yes" />

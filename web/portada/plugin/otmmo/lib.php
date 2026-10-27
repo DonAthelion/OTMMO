@@ -27,6 +27,8 @@ function otmmo_clases(): array
 			'rol' => 'Daño en el tiempo · Invocaciones', 'texto' => 'Roba vida, la guarda como ceniza y la gasta en manifestaciones del Pozo.'],
 		'bardo' => ['vocation' => 12, 'vida' => 200, 'mana' => 140, 'cap' => 420, 'nombre' => 'Bardo',
 			'rol' => 'Cuerpo a cuerpo · Distancia · Sanador', 'texto' => 'Sus hechizos son canciones: Ctrl y flechas al pulso. Golpea, hiere a distancia o cura.'],
+		'gunslinger' => ['vocation' => 13, 'vida' => 210, 'mana' => 110, 'cap' => 430, 'nombre' => 'Gunslinger',
+			'rol' => 'Distancia · Pólvora de ceniza', 'texto' => 'Pistolas, rifle o metralleta. Cuenta las balas y recarga a tiempo: en la franja dorada, pega más.'],
 	];
 }
 
@@ -34,7 +36,7 @@ function otmmo_clases(): array
 function otmmo_nombre_vocacion(int $id): string
 {
 	static $nombres = [0 => 'Sin clase', 1 => 'Hechicero', 2 => 'Druida', 3 => 'Cazador', 4 => 'Guardián', 5 => 'Hechicero',
-		6 => 'Druida', 7 => 'Cazador', 8 => 'Guardián', 9 => 'Monje', 10 => 'Monje', 11 => 'Brujo', 12 => 'Bardo'];
+		6 => 'Druida', 7 => 'Cazador', 8 => 'Guardián', 9 => 'Monje', 10 => 'Monje', 11 => 'Brujo', 12 => 'Bardo', 13 => 'Gunslinger'];
 	return $nombres[$id] ?? 'Sin clase';
 }
 
@@ -253,7 +255,7 @@ function otmmo_filtro_clasificacion(string $a = 'p'): string
 /** Ids de vocación de cada clase (base y promoción). */
 function otmmo_vocaciones_de_clase(string $clave): array
 {
-	return ['guardian' => [4, 8], 'druida' => [2, 6], 'hechicero' => [1, 5], 'cazador' => [3, 7], 'brujo' => [11], 'bardo' => [12]][$clave] ?? [];
+	return ['guardian' => [4, 8], 'druida' => [2, 6], 'hechicero' => [1, 5], 'cazador' => [3, 7], 'brujo' => [11], 'bardo' => [12], 'gunslinger' => [13]][$clave] ?? [];
 }
 
 // --- Formato --------------------------------------------------------------------------------------------------------

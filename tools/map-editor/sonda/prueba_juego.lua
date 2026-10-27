@@ -52,6 +52,13 @@
 --      !qa canciones            qué canciones sabe el bardo y su espera
 --      !qa arma id              pone ese objeto en la mano (instrumentos 60100-60138) y dice su familia
 --      !qa bardo                diagnóstico de clase: atuendos, equipo de cuero e instrumentos (Equipo.info), escalera de botín
+--   Gunslinger (27-oct): !qa gs        diagnóstico: atuendos, cuero y armas (Equipo.info), escalera de botín, recámara
+--      !qa balas                recámara de la familia que empuña (balas, capacidad, dorada, recargando, encasquillada)
+--      !qa recargaen D|B|F|T|N  empieza a recargar y pulsa como lo haría el cliente: en medio de la zona dorada (D), de la
+--                               blanca fuera de la dorada (B), antes de la blanca (F), antes de la blanca diciendo que fue en
+--                               la dorada (T: tiempo «del futuro») o
+--                               sin pulsar (N, acaba sola)
+--      !qa vaciar               deja la recámara a 0 · !qa llenar: la llena
 
 local function log(fmt, ...)
 	logger.info("[QA] " .. fmt, ...)
@@ -68,7 +75,7 @@ do
 		return cancel(self, texto, ...)
 	end
 	function Player.sendExtendedOpcode(self, opcode, buffer, ...)
-		if opcode == 111 or opcode == 122 or opcode == 115 or opcode == 125 or opcode == 131 or opcode == 132 or (opcode >= 133 and opcode <= 137) or (opcode == 109 and tostring(buffer):sub(1, 1) == "M") then
+		if opcode == 111 or opcode == 122 or opcode == 115 or opcode == 125 or opcode == 131 or opcode == 132 or (opcode >= 133 and opcode <= 138) or (opcode == 109 and tostring(buffer):sub(1, 1) == "M") then
 			log("{} OP{} {}", self:getName(), opcode, tostring(buffer):sub(1, 900))
 		end
 		return op(self, opcode, buffer, ...)
@@ -476,7 +483,7 @@ function qa.onSay(player, words, param)
 		if viejo then viejo:remove() end
 		local r = player:addItemEx(Game.createItem(tonumber(a[2]) or 60113, 1), false, CONST_SLOT_LEFT)
 		local it = player:getSlotItem(CONST_SLOT_LEFT)
-		log("{} arma {}: {} familia {}", player:getName(), a[2], it and it:getName() or ("no (" .. tostring(r) .. ")"), tostring(Bardo.familia(player)))
+		log("{} arma {}: {} familia {} {}", player:getName(), a[2], it and it:getName() or ("no (" .. tostring(r) .. ")"), tostring((Bardo.familia(player))), tostring((Gunslinger and Gunslinger.familia(player))))
 	elseif c == "bardo" then
 		local v = player:getVocation():getBaseId()
 		local t = {}
@@ -491,6 +498,54 @@ function qa.onSay(player, words, param)
 		local l = {}
 		for _, n in ipairs({ 1, 9, 20, 45, 98, 100 }) do l[#l + 1] = n .. ":" .. Bardo.instrumento(n, Bardo.familiaRama(player) or "guerra") end
 		log("{} bardo botin: rama {} -> {}", player:getName(), tostring(Bardo.familiaRama(player)), table.concat(l, " "))
+	elseif c == "gs" then
+		local v = player:getVocation():getBaseId()
+		local t = {}
+		for _, lt in ipairs({ 128, 151, 2102, 136, 155, 2103 }) do t[#t + 1] = lt .. "=" .. tostring(player:hasOutfit(lt)) end
+		log("{} gs: voc {} atuendos {}", player:getName(), v, table.concat(t, " "))
+		local e = {}
+		for _, id in ipairs({ 3361, 34094, 7991, 60140, 60153, 60166, 60152, 60165, 60178, 3350, 3074, 60113 }) do
+			local i = Equipo.info(id, v)
+			e[#e + 1] = ("%d %s %s nv%d %s"):format(id, ItemType(id):getName(), i.tipo, i.nivel, i.deClase and "SI" or "no")
+		end
+		log("{} gs equipo: {}", player:getName(), table.concat(e, " | "))
+		local l = {}
+		for _, n in ipairs({ 1, 9, 20, 45, 98, 100 }) do l[#l + 1] = n .. ":" .. Gunslinger.arma(n, Gunslinger.familiaRama(player) or "pistolas") end
+		log("{} gs botin: rama {} -> {}", player:getName(), tostring(Gunslinger.familiaRama(player)), table.concat(l, " "))
+	elseif c == "balas" then
+		local _, fam = Gunslinger.empunada(player)
+		local e = Gunslinger.estado(player)
+		log("{} balas: {} {}/{} dorada {} recargando {} encasquillada {} danio {}-{}", player:getName(), tostring(fam),
+			fam and Gunslinger.balas(player, fam) or 0, fam and Gunslinger.capacidad(player, fam) or 0, tostring(fam and e.dorada[fam]),
+			tostring(e.recarga ~= nil), tostring(e.atasco and systemTime() < e.atasco), Gunslinger.danio(player))
+	elseif c == "llenar" then
+		local _, fam = Gunslinger.empunada(player)
+		if fam then Gunslinger.estado(player).balas[fam] = Gunslinger.capacidad(player, fam) Gunslinger.enviarEstado(player) end
+		log("{} llenar {}", player:getName(), tostring(fam))
+	elseif c == "vaciar" then
+		local _, fam = Gunslinger.empunada(player)
+		if fam then Gunslinger.balas(player, fam) Gunslinger.estado(player).balas[fam] = 0 Gunslinger.enviarEstado(player) end
+		log("{} vaciar {}", player:getName(), tostring(fam))
+	elseif c == "recargaen" then
+		local modo = a[2] or "D"
+		local ok = Gunslinger.empezarRecarga(player)
+		local r = Gunslinger.estado(player).recarga
+		log("{} recargaen {}: empieza {} zonas {}", player:getName(), modo, tostring(ok),
+			r and ("dur %d blanca %d-%d dorada %d-%d"):format(r.dur, r.ba, r.bb, r.da, r.db) or "-")
+		if r and modo ~= "N" then
+			local ms = modo == "D" and math.floor((r.da + r.db) / 2) + math.random(-3, 3) * 2
+				or modo == "B" and (r.db + 10 <= r.bb and r.db + 10 or r.ba + 2)
+				or modo == "F" and math.floor(r.ba / 2) or math.floor(r.ba / 2)
+			local pid = player:getId()
+			addEvent(function()
+				local p = Player(pid)
+				if p then
+					local dice = modo == "T" and math.floor((r.da + r.db) / 2) or ms -- T: dice que pulsó en la dorada
+					Gunslinger.pulsar(p, dice)
+					log("{} recargaen {}: pulsado a {} ms (cliente {})", p:getName(), modo, ms, dice)
+				end
+			end, ms)
+		end
 	elseif c == "mana" then
 		player:addMana((tonumber(a[2]) or 0) - player:getMana())
 		log("{} mana: {}/{}", player:getName(), player:getMana(), player:getMaxMana())

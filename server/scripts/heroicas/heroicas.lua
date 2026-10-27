@@ -73,8 +73,9 @@ H.MECANICA = { umbral = 8, extra = 1.15, tope = 35 }
 
 -- Equipo de índice 110 (scripts/generar-items.py, AJUSTES_HEROICA; nivel para equipar 100). Lo sueltan los jefes heroicos
 -- (a dados, con la calidad de Equipo) y lo vende Aurelia en Vigilia por emblemas (calidad poco común). precio en emblemas.
--- clases: 1 Hechicero, 2 Druida, 3 Cazador, 4 Guardián, 11 Brujo, 12 Bardo (cuero; sus tres instrumentos del Faro).
-local TELA, CUERO, PLACAS, TODAS = { 1, 2, 11 }, { 3, 12 }, { 4 }, { 1, 2, 3, 4, 11, 12 }
+-- clases: 1 Hechicero, 2 Druida, 3 Cazador, 4 Guardián, 11 Brujo, 12 Bardo (cuero; sus tres instrumentos del Faro),
+-- 13 Gunslinger (cuero; sus tres armas del Faro).
+local TELA, CUERO, PLACAS, TODAS = { 1, 2, 11 }, { 3, 12, 13 }, { 4 }, { 1, 2, 3, 4, 11, 12, 13 }
 H.PIEZAS = {
 	{ id = 39151, nombre = "diadema del Faro", ranura = "cabeza", tipo = "Tela", clases = TELA, precio = 30 },
 	{ id = 34096, nombre = "manto del Faro", ranura = "cuerpo", tipo = "Tela", clases = TELA, precio = 40 },
@@ -97,6 +98,10 @@ H.PIEZAS = {
 	{ id = 60112, nombre = "bandurria del Faro", ranura = "arma", tipo = "Arma", clases = { 12 }, precio = 50, familia = "guerra" },
 	{ id = 60125, nombre = "cuerno del Faro", ranura = "arma", tipo = "Arma", clases = { 12 }, precio = 50, familia = "disonancia" },
 	{ id = 60138, nombre = "arpa del Faro", ranura = "arma", tipo = "Arma", clases = { 12 }, precio = 50, familia = "himno" },
+	-- Gunslinger: un arma por familia (arte/gunslinger/armas.json, tramo 100); Aurelia vende la de su rama
+	{ id = 60152, nombre = "pistolas del Faro", ranura = "arma", tipo = "Arma", clases = { 13 }, precio = 50, familia = "pistolas" },
+	{ id = 60165, nombre = "rifle del Faro", ranura = "arma", tipo = "Arma", clases = { 13 }, precio = 50, familia = "rifle" },
+	{ id = 60178, nombre = "metralleta del Faro", ranura = "arma", tipo = "Arma", clases = { 13 }, precio = 50, familia = "metralleta" },
 	{ id = 31621, nombre = "anillo del Faro", ranura = "anillo", tipo = "Accesorio", clases = TODAS, precio = 25 },
 	{ id = 31631, nombre = "amuleto del Faro", ranura = "amuleto", tipo = "Accesorio", clases = TODAS, precio = 30 },
 }

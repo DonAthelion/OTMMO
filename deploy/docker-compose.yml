@@ -73,7 +73,7 @@ services:
       SERVER_LOCATION: MEX
       # Nombres por id de vocación para la lista de personajes (como server/xml/vocations.xml, pero con tildes: el cliente
       # pasa este texto de UTF-8 a cp1252 desde la fase 4; vocations.xml se queda sin tilde porque Canary manda bytes tal cual).
-      VOCATIONS: "Sin clase,Hechicero,Druida,Cazador,Guardián,Hechicero,Druida,Cazador,Guardián,Monje,Monje,Brujo,Bardo"
+      VOCATIONS: "Sin clase,Hechicero,Druida,Cazador,Guardián,Hechicero,Druida,Cazador,Guardián,Monje,Monje,Brujo,Bardo,Gunslinger"
       RATE_LIMITER_RATE: 2
       RATE_LIMITER_BURST: 5
     depends_on:

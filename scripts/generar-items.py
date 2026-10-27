@@ -5,7 +5,7 @@
   habilidades, velocidad). Quién puede usar cada pieza y qué bonus da lo decide la tabla otmmo_equipo, que se edita en
   el panel (server/scripts/equipo/equipo.lua). Los valores de Tibia pasan a la semilla
   server/scripts/equipo/semilla.lua, con la que se llena la tabla la primera vez.
-- Reparto por tipo de armadura, como en WoW (decisión del 21-oct): tela = Hechicero y Druida (y Brujo), cuero = Cazador (y Bardo),
+- Reparto por tipo de armadura, como en WoW (decisión del 21-oct): tela = Hechicero y Druida (y Brujo), cuero = Cazador (y Bardo y Gunslinger),
   placas = Guardián; cada clase con sus armas; anillos y amuletos para todos.
 
 Volver a correrlo cada vez que se actualice el submódulo de Canary.
@@ -21,6 +21,7 @@ ORIGEN = RAIZ / "server/canary/data/items/items.xml"
 DESTINO = RAIZ / "server/xml/items.xml"
 SEMILLA = RAIZ / "server/scripts/equipo/semilla.lua"
 OTSP = RAIZ / "arte/otsp/seleccion.json"  # objetos nuevos con arte del OpenTibia Sprite Pack (scripts/importar-otsp.py)
+ARMAS_GUNSLINGER = RAIZ / "arte/gunslinger/armas.json"  # armas del Gunslinger (arte propio, scripts/arte_propio.py)
 INSTRUMENTOS = RAIZ / "arte/bardo/instrumentos.json"  # instrumentos del Bardo (arte propio, scripts/anadir-criaturas.py)
 
 ESTACIONES = [3458, 27665, 2319, 8995, 2743, 24414, 2535]  # Refugio (yunque, alquimia, carpintero) y talleres de Vigilia
@@ -276,7 +277,7 @@ PESOS = {"5880": 50, "5901": 100, "3115": 100, "3577": 100, "5909": 50}  # miner
 
 # Vocaciones de Tibia -> id de clase de OT-MMO (server/xml/vocations.xml). El Monje no existe en el juego.
 CLASE = {"sorcerer": 1, "druid": 2, "paladin": 3, "knight": 4}
-TIPO_CLASES = {"tela": "1,2,11", "cuero": "3,12", "placas": "4", "libro": "1,2,11", "escudo": "4", "accesorio": ""}  # 11 = Brujo (tela, como los magos); 12 = Bardo (cuero, como el Cazador)
+TIPO_CLASES = {"tela": "1,2,11", "cuero": "3,12,13", "placas": "4", "libro": "1,2,11", "escudo": "4", "accesorio": ""}  # 11 = Brujo (tela, como los magos); 12 = Bardo y 13 = Gunslinger (cuero, como el Cazador)
 RANURA = {"head": "cabeza", "armor": "cuerpo", "body": "cuerpo", "legs": "piernas", "feet": "pies", "necklace": "collar",
           "ring": "anillo", "hand": "mano", "shield": "mano", "right-hand": "mano", "two-handed": "mano",
           "dualwielding": "mano", "ammo": "municion"}
@@ -868,6 +869,28 @@ def instrumentos():
     return "\t<!-- OT-MMO: instrumentos del Bardo (arte/bardo/instrumentos.json) -->\n" + "\n".join(xml) + "\n", filas
 
 
+def armas_gunslinger():
+    """Armas del Gunslinger (ids 60140-60178, arte/gunslinger/armas.json): <item> de items.xml y filas de la semilla.
+    Son «varitas» sin script de items.xml: el disparo lo hace server/scripts/clases/gunslinger.lua (Weapon con script),
+    que lee el ataque y el alcance de aquí. A dos manos: el Gunslinger no lleva escudo."""
+    if not ARMAS_GUNSLINGER.exists():
+        return "", []
+    xml, filas = [], []
+    for e in json.loads(ARMAS_GUNSLINGER.read_text(encoding="utf-8"))["armas"]:
+        peso = {"pistolas": 2400, "rifle": 4200, "metralleta": 3600}[e["familia"]]
+        xml.append(f'\t<item id="{e["id"]}" article={quoteattr(e["articulo"])} name={quoteattr(e["nombre"])} plural={quoteattr(e["plural"])}>')
+        xml += [f'\t\t<attribute key="description" value={quoteattr(e["descripcion"])}/>',
+                '\t\t<attribute key="primarytype" value="distance weapons"/>', '\t\t<attribute key="weaponType" value="wand"/>',
+                '\t\t<attribute key="slotType" value="two-handed"/>',
+                f'\t\t<attribute key="attack" value="{e["ataque"]}"/>', f'\t\t<attribute key="range" value="{e["alcance"]}"/>',
+                f'\t\t<attribute key="weight" value="{peso}"/>', "\t</item>"]
+        fila = {"id": e["id"], "nombre": e["nombre"], "ranura": "mano", "tipo": "arma", "clases": "13", "nivel": e["nivel"],
+                **dict.fromkeys(COLUMNAS, 0), "base_armadura": 0, "base_ataque": e["ataque"], "base_defensa": 0}
+        fila.update(e.get("bonus", {}))
+        filas.append(fila)
+    return "\t<!-- OT-MMO: armas del Gunslinger (arte/gunslinger/armas.json) -->\n" + "\n".join(xml) + "\n", filas
+
+
 QUITAR_EQUIPO = re.compile(r'\s*<attribute key="(vocation|level|' + "|".join(BONUS_TIBIA) + r')" value="[^"]*"\s*/>')
 
 
@@ -927,6 +950,11 @@ def main():
         corte = xml.rindex("</items>")
         xml = xml[:corte] + xml_bardo + xml[corte:]
         filas += filas_bardo
+    xml_gs, filas_gs = armas_gunslinger()
+    if xml_gs:
+        corte = xml.rindex("</items>")
+        xml = xml[:corte] + xml_gs + xml[corte:]
+        filas += filas_gs
     DESTINO.write_text(xml, encoding="utf-8")
     escribir_semilla(filas)
     tipos = {}
@@ -935,6 +963,7 @@ def main():
     print(f"{DESTINO}: {n_equipo} piezas de equipo sin vocación/nivel/bonus de Tibia, {n_est} estaciones fijas, {n_peso} pesos")
     print(f"OTSP: {len(filas_otsp)} piezas de equipo, {xml_otsp.count('<item ')} objetos en total")
     print(f"Bardo: {len(filas_bardo)} instrumentos")
+    print(f"Gunslinger: {len(filas_gs)} armas")
     print(f"{SEMILLA}: {len(filas)} piezas — " + ", ".join(f"{k} {v}" for k, v in sorted(tipos.items())))
 
 

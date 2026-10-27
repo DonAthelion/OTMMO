@@ -22,8 +22,8 @@ local oferta = {} -- [player id] = pieza que espera el «sí»
 local function piezaDe(player, ranura)
 	local voc = player:getVocation():getBaseId()
 	local primera
-	-- el Bardo tiene tres instrumentos: el de la familia de su rama (sin rama, el primero)
-	local familia = voc == 12 and Bardo and Bardo.familiaRama(player)
+	-- el Bardo tiene tres instrumentos y el Gunslinger tres armas: la de la familia de su rama (sin rama, la primera)
+	local familia = voc == 12 and Bardo and Bardo.familiaRama(player) or voc == 13 and Gunslinger and Gunslinger.familiaRama(player)
 	for _, p in ipairs(Heroica.PIEZAS) do
 		if p.ranura == ranura and table.contains(p.clases, voc) then
 			if not p.familia or p.familia == familia then

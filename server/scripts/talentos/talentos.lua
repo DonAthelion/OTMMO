@@ -11,8 +11,8 @@ Talentos = Talentos or {}
 
 local OPCODE = 109
 Talentos.NIVEL_ESPEC = 10
-local CLASE = { [1] = "hechicero", [2] = "druida", [3] = "cazador", [4] = "guardian", [11] = "brujo", [12] = "bardo" }
-local NOMBRE_CLASE = { hechicero = "Hechicero", druida = "Druida", cazador = "Cazador", guardian = "Guardi\225n", brujo = "Brujo", bardo = "Bardo" }
+local CLASE = { [1] = "hechicero", [2] = "druida", [3] = "cazador", [4] = "guardian", [11] = "brujo", [12] = "bardo", [13] = "gunslinger" }
+local NOMBRE_CLASE = { hechicero = "Hechicero", druida = "Druida", cazador = "Cazador", guardian = "Guardi\225n", brujo = "Brujo", bardo = "Bardo", gunslinger = "Gunslinger" }
 -- ponytail: precio fijo por escalones; si la economía lo pide, moverlo al panel.
 local REINICIO = { base = 50, paso = 50, tope = 500, baja = 7 * 24 * 3600 } -- 50, 100, 150... 500; un escalón menos por semana
 

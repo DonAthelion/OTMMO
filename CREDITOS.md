@@ -57,6 +57,7 @@ Conversión técnica (no cambia el arte): los cuadros del formato 10.41 se recom
 ## Otros
 
 - Tipografía Geist (Vercel), licencia SIL Open Font License 1.1 (`client/otclient/data/fonts/ttf/OFL-Geist.txt`).
+
 <!-- A mano: lo que sigue no lo genera este script. -->
 
 ## Ilustraciones de la web
@@ -147,3 +148,21 @@ Arte de las ventanas de dungeon, buscador de grupo, PvP y raid, de las escenas d
 
 Retoque técnico, no de dibujo: las ilustraciones más oscuras (archivo, cámara, ciudadela, fundición, Gorruk, palacio, santuario) llevan una curva de gamma suave por script; los 11 colores de los portales salen del mismo portal girando el tono del remolino y de las
 runas por script; el APNG y las hojas se montan por script; el marco fino se recortó a su contenido.
+
+## Gunslinger (27-oct-2026)
+
+Arte de la clase Gunslinger (`arte/gunslinger/`, en los appearances con `scripts/arte_propio.py`; registro completo en
+`arte/gunslinger/pixellab.md`). Lo de PixelLab se generó el 27-oct-2026 para VALDREN con la suscripción del proyecto y
+según sus [términos de servicio](https://pixellab.ai/termsofservice).
+
+| Archivo | Qué es | Origen |
+|---|---|---|
+| `armas/60140.png` … `60178.png` (32×32) | Las 39 armas del Gunslinger (pistolas dobles, rifles y metralletas, 13 tramos) | PixelLab Create Image (Pro), con la ballesta 3349, el arbalest 5803 y el chain bolter 8022 de Tibia como imagen de ESTILO (no se copia ningún píxel); 13 retintadas por script; solo se binarizó el alfa |
+| `atuendos/pistolero/`, `atuendos/pistolera/` (atuendos 2102 y 2103) | Pistolero y Pistolera: sombrero de forajido, guardapolvo largo, bandolera, rifle a la espalda y funda en la cadera | **Derivados de los sprites del Ciudadano (128) y la Ciudadana (136) de Tibia 15.25 (CipSoft)**: cuerpo, pasos, pose montada y máscara; los añadidos se dibujaron por script (`arte/gunslinger/fuente/pistolero.py`). Revisar la licencia antes del lanzamiento público |
+| `efectos/423-426`, `misiles/122-123` | Fogonazo, impacto de bala, recarga dorada, encasquillado; bala y bala dorada | Dibujados por script, sin PixelLab, a la escala de los de Tibia |
+| `client/otclient/modules/game_gunslinger/images/` | HUD de recámara y barra de recarga activa: balas, placa, carril, zonas, aguja, tecla, siluetas de las armas | Pixel art propio por script (`arte/gunslinger/hud.py`) |
+| `web/portada/tema/otmmo/arte/clase-gunslinger.png` (128×128) | Retrato del Gunslinger en la portada | PixelLab Create Image (Pro), 1 de 4 candidatos, con `clase-bardo.png` y `clase-brujo.png` de referencia de estilo |
+| `client/otclient/data/images/icons/icons-vocations.png` (9×9 añadido) | Pistola del Gunslinger en el marco de grupo | Pixel art propio |
+
+Gasto de PixelLab: 190 generaciones (19 llamadas a Create Image Pro); créditos en dólares sin tocar.
+

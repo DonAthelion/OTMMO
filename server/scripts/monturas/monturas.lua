@@ -202,7 +202,7 @@ do
 	spell:mana(0)
 	spell:isSelfTarget(true)
 	spell:isAggressive(false)
-	spell:vocation("hechicero;true", "druida;true", "cazador;true", "guardian;true", "brujo;true", "bardo;true")
+	spell:vocation("hechicero;true", "druida;true", "cazador;true", "guardian;true", "brujo;true", "bardo;true", "gunslinger;true")
 	spell:register()
 end
 

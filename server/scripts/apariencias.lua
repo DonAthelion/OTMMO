@@ -13,6 +13,7 @@ Apariencias.CLASE = {
 	[3] = { { 129, 137 }, { 143, 147 } }, -- Cazador: Cazador, Bárbaro
 	[11] = { { 154, 158 }, { 133, 141 } }, -- Brujo: Chamán, Invocador
 	[12] = { { 273, 270 }, { 2100, 2101 } }, -- Bardo: Bufón y Trovador (propio, arte/bardo/atuendos)
+	[13] = { { 151, 155 }, { 2102, 2103 } }, -- Gunslinger: Pirata y Pistolero (propio, arte/gunslinger/atuendos)
 }
 
 function Apariencias.desbloquear(player, looktype)

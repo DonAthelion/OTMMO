@@ -1,4 +1,4 @@
--- !clase guardian | druida | hechicero | cazador | brujo | bardo
+-- !clase guardian | druida | hechicero | cazador | brujo | bardo | gunslinger
 -- Para personajes sin clase (vocación 0), p. ej. los creados antes de que existieran las clases.
 -- Los valores base deben coincidir con CLASES en server/cuentas/cuentas.py.
 -- arma/escudo: los del kit inicial de Tibia para esa vocación (send_first_items.lua), equipados en mano.
@@ -9,6 +9,7 @@ local CLASES = {
 	cazador = { vocacion = 3, nombre = "Cazador", vida = 220, mana = 110, arma = 3350, municion = 3447 }, -- bow + 100 flechas
 	brujo = { vocacion = 11, nombre = "Brujo", vida = 180, mana = 180, arma = 3074 }, -- wand of vortex (como el Hechicero)
 	bardo = { vocacion = 12, nombre = "Bardo", vida = 200, mana = 140, arma = 60113 }, -- flauta de caña (instrumento de nivel 1)
+	gunslinger = { vocacion = 13, nombre = "Gunslinger", vida = 210, mana = 110, arma = 60140 }, -- pistolas de chispa (nivel 1)
 }
 
 local elegirClase = TalkAction("!clase")
@@ -32,7 +33,7 @@ function elegirClase.onSay(player, words, param)
 
 	local clase = CLASES[param:lower():gsub("%s+", "")]
 	if not clase then
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Elige tu clase: !clase guardian, !clase druida, !clase hechicero, !clase cazador, !clase brujo o !clase bardo.")
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Elige tu clase: !clase guardian, !clase druida, !clase hechicero, !clase cazador, !clase brujo, !clase bardo o !clase gunslinger.")
 		return true
 	end
 

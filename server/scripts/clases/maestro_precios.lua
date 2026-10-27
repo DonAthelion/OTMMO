@@ -1,7 +1,7 @@
 -- Hechizos que enseña el maestro de clase (Corvo, en el templo de Vigilia: npcs/vigilia.lua) y su PRECIO EN ORO.
 -- Este es el ÚNICO sitio donde se cambian precios y niveles: maestro.lua lo lee al hablar, no hay que tocar nada más.
 -- Diseño: vault OT-MMO/clases/hechizos-por-nivel.md. Tanda 1 (23-oct): Guardián y Cazador. Tanda 2 (23-oct): Druida,
--- Brujo, Hechicero y la Prisa de las 5 clases (nv 20; clases/prisa.lua). Bardo (27-oct): sus canciones de clase.
+-- Brujo, Hechicero y la Prisa de las 5 clases (nv 20; clases/prisa.lua). Bardo (27-oct): sus canciones de clase. Gunslinger (27-oct).
 --
 -- Cómo se eligieron los precios (economía real del servidor el 23-oct):
 --   * Botín medio por muerte (probabilidad del oro × media de 1..máximo, server/scripts/monstruos):
@@ -95,6 +95,25 @@ Maestro.HECHIZOS = {
 		{ nombre = "Sinfon\237a de Batalla", nivel = 80, precio = 1200 },
 		{ nombre = "Lamento", nivel = 90, precio = 1350 },
 		{ nombre = "Gran Final", nivel = 100, precio = 3000, mision = true },
+	},
+	-- Gunslinger (27-oct; clases/gunslinger.lua): mismos precios por nivel que el Bardo
+	gunslinger = {
+		{ nombre = "Bengala", nivel = 5, precio = 100 },
+		{ nombre = "Tiro al Pie", nivel = 8, precio = 180 },
+		{ nombre = "Recarga Veloz", nivel = 12, precio = 300 },
+		{ nombre = "Voltereta", nivel = 15, precio = 400 },
+		{ nombre = "Cartucho Incendiario", nivel = 20, precio = 550, mision = true },
+		{ nombre = "Carrera del Forajido", nivel = 20, precio = 420 },               -- Prisa del Gunslinger
+		{ nombre = "Abanico", nivel = 25, precio = 450 },
+		{ nombre = "Gran Disparo R\225pido", nivel = 30, precio = 600, reemplaza = "Disparo R\225pido" },
+		{ nombre = "Fuego de Supresi\243n", nivel = 35, precio = 525 },
+		{ nombre = "Bomba de Humo", nivel = 40, precio = 800, mision = true },
+		{ nombre = "Bala de Ceniza", nivel = 50, precio = 750 },
+		{ nombre = "Dinamita", nivel = 60, precio = 1200, mision = true },
+		{ nombre = "Lluvia de Plomo", nivel = 70, precio = 1050 },
+		{ nombre = "Ojo de la Fundici\243n", nivel = 80, precio = 1200 },
+		{ nombre = "Vaciar el Cargador", nivel = 90, precio = 1350 },
+		{ nombre = "\218ltimo Cartucho", nivel = 100, precio = 3000, mision = true },
 	},
 	hechicero = {
 		{ nombre = "Luz Arcana", nivel = 5, precio = 100 },                           -- 15 min × 7/min

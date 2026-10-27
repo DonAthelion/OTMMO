@@ -44,3 +44,5 @@ prisa({ nombre = "Zancada del Pozo", palabras = "zancada del pozo", id = 290, ma
 prisa({ nombre = "Prisa Arcana", palabras = "prisa arcana", id = 291, mana = 60, f = RAPIDA, voc = { "hechicero" } })
 -- el Bardo (27-oct), entre las dos: ya tiene Marcha Ligera para el grupo
 prisa({ nombre = "Paso de Danza", palabras = "paso de danza", id = 362, mana = 50, f = 0.5, voc = { "bardo" } })
+-- el Gunslinger (27-oct), la suave (como el Cazador): ya tiene Voltereta para salir de un apuro
+prisa({ nombre = "Carrera del Forajido", palabras = "carrera del forajido", id = 394, mana = 40, f = SUAVE, voc = { "gunslinger" } })

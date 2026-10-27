@@ -5,12 +5,13 @@
 Combate = {}
 
 -- Rol por vocación BASE (server/xml/vocations.xml): 4 Guardián, 2 Druida, 1 Hechicero, 3 Cazador.
-Combate.ROL = { [4] = "tanque", [2] = "sanador", [1] = "danio", [3] = "danio", [11] = "danio", [12] = "danio" } -- el Bardo de Himno cura, pero su rol base es daño (buscador.lua lo fija por rama)
+Combate.ROL = { [4] = "tanque", [2] = "sanador", [1] = "danio", [3] = "danio", [11] = "danio", [12] = "danio", [13] = "danio" } -- el Bardo de Himno cura, pero su rol base es daño (buscador.lua lo fija por rama)
 
 -- Rol por RAMA (talentos.lua): manda sobre la vocación. Es el mismo reparto que sugiere el buscador (buscador.lua lo
 -- lee de aquí): el Bardo de Himno y el Druida de Amparo curan, el Druida de Tormenta y el Guardián Verdugo no.
 Combate.ROL_RAMA = { protector = "tanque", centinela = "tanque", verdugo = "danio", sanacion = "sanador", amparo = "sanador",
-	tormenta = "danio", himno = "sanador", cancion_guerra = "danio", disonancia = "danio" }
+	tormenta = "danio", himno = "sanador", cancion_guerra = "danio", disonancia = "danio",
+	pistolero = "danio", tirador = "danio", rafaga = "danio" } -- Gunslinger: daño en sus tres ramas
 
 -- Rol de un jugador: el que le dio el buscador en su grupo actual (si entró por él), si no el de su rama, si no el
 -- de su vocación base. Lo usan las mecánicas de jefe que buscan al sanador o al tanque (dungeons: no comprobar

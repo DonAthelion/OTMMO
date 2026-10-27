@@ -9,7 +9,7 @@
 Equipo = {}
 EquipoFuentes = EquipoFuentes or {} -- { { "dónde se consigue", { ids } } }: lo llenan el kit, las tiendas, el crafteo y los dungeons
 
-local CLASES = { [1] = "Hechicero", [2] = "Druida", [3] = "Cazador", [4] = "Guardián", [11] = "Brujo", [12] = "Bardo" }
+local CLASES = { [1] = "Hechicero", [2] = "Druida", [3] = "Cazador", [4] = "Guardián", [11] = "Brujo", [12] = "Bardo", [13] = "Gunslinger" }
 local TIPOS = { tela = "Tela", cuero = "Cuero", placas = "Placas", arma = "Arma", escudo = "Escudo", libro = "Libro", accesorio = "Accesorio" }
 -- Bonus que da una condición, una por bonus: cambiar un anillo no toca la vida que da la armadura.
 local STATS = {
@@ -60,7 +60,7 @@ end
 
 local function listaClases(f)
 	local t = {}
-	for _, id in ipairs({ 1, 2, 3, 4, 11, 12 }) do
+	for _, id in ipairs({ 1, 2, 3, 4, 11, 12, 13 }) do
 		if f.clases[id] then
 			t[#t + 1] = CLASES[id]
 		end
@@ -233,6 +233,19 @@ local function migrarBardo()
 		WHERE `tipo` = 'cuero' AND FIND_IN_SET('3', `clases`) AND NOT FIND_IN_SET('12', `clases`)]])
 	db.query("INSERT INTO `otmmo_equipo_migraciones` (`nombre`, `filas`) VALUES ('bardo-cuero', 0)")
 	logger.info("[Equipo] migración bardo-cuero: el Bardo viste el cuero del Cazador")
+end
+
+-- El Gunslinger (27-oct) también viste el cuero del Cazador: la misma migración, una vez, con su id (13).
+local function migrarGunslinger()
+	local q = db.storeQuery("SELECT 1 FROM `otmmo_equipo_migraciones` WHERE `nombre` = 'gunslinger-cuero'")
+	if q then
+		Result.free(q)
+		return
+	end
+	db.query([[UPDATE `otmmo_equipo` SET `clases` = CONCAT(`clases`, ',13'), `actualizado` = `actualizado`
+		WHERE `tipo` = 'cuero' AND FIND_IN_SET('3', `clases`) AND NOT FIND_IN_SET('13', `clases`)]])
+	db.query("INSERT INTO `otmmo_equipo_migraciones` (`nombre`, `filas`) VALUES ('gunslinger-cuero', 0)")
+	logger.info("[Equipo] migración gunslinger-cuero: el Gunslinger viste el cuero del Cazador")
 end
 
 local function escribirFuentes()
@@ -585,6 +598,7 @@ function arranque.onStartup()
 	sembrar()
 	migrar()
 	migrarBardo()
+	migrarGunslinger()
 	escribirFuentes()
 	cargar()
 	version = leerVersion()

@@ -13,7 +13,7 @@ local A = DungeonAdmin
 
 local CACHE = 15 -- segundos entre lecturas del estado en BD
 local AVISOS_MS = 5000
-local VOCACION = { [1] = "Hechicero", [2] = "Druida", [3] = "Cazador", [4] = "Guardián", [11] = "Brujo", [12] = "Bardo" }
+local VOCACION = { [1] = "Hechicero", [2] = "Druida", [3] = "Cazador", [4] = "Guardián", [11] = "Brujo", [12] = "Bardo", [13] = "Gunslinger" }
 
 A.nombres = A.nombres or {} -- [id] = nombre de la ficha
 A.estado = A.estado or {} -- [id] = habilitada (bool), copia de la BD

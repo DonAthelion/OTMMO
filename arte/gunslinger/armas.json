@@ -1,0 +1,560 @@
+{
+ "_doc": "Armas del Gunslinger (27-oct): la ESCALERA de armas de la clase, 13 tramos x 3 familias (pistolas dobles, rifle, metralleta). Las leen scripts/generar-items.py (items.xml y semilla de otmmo_equipo: clases 13, tipo arma, nivel y bonus de distancia) y scripts/arte_propio.py (iconos arte/gunslinger/armas/<id>.png). ataque = valor de ataque de un disparo entero (como arco + flecha de Tibia del mismo nivel); el modo de cada familia lo reparte (server/scripts/clases/gunslinger.lua). Polvora de ceniza: invento de la Fundicion. Nombres sin tildes: items.xml llega al cliente tal cual.",
+ "tramos": [
+  1,
+  8,
+  13,
+  20,
+  30,
+  40,
+  50,
+  60,
+  70,
+  80,
+  90,
+  98,
+  100
+ ],
+ "armas": [
+  {
+   "id": 60140,
+   "familia": "pistolas",
+   "nivel": 1,
+   "nombre": "pistolas de chispa",
+   "plural": "pistolas de chispa",
+   "articulo": "unas",
+   "ataque": 24,
+   "alcance": 5,
+   "bonus": {},
+   "descripcion": "Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."
+  },
+  {
+   "id": 60141,
+   "familia": "pistolas",
+   "nivel": 8,
+   "nombre": "pistolas de bandido",
+   "plural": "pistolas de bandido",
+   "articulo": "unas",
+   "ataque": 27,
+   "alcance": 5,
+   "bonus": {
+    "distancia": 1
+   },
+   "descripcion": "Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."
+  },
+  {
+   "id": 60142,
+   "familia": "pistolas",
+   "nivel": 13,
+   "nombre": "pistolas de las Tierras Altas",
+   "plural": "pistolas de las Tierras Altas",
+   "articulo": "unas",
+   "ataque": 30,
+   "alcance": 5,
+   "bonus": {
+    "distancia": 1
+   },
+   "descripcion": "Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."
+  },
+  {
+   "id": 60143,
+   "familia": "pistolas",
+   "nivel": 20,
+   "nombre": "pistolas de hueso",
+   "plural": "pistolas de hueso",
+   "articulo": "unas",
+   "ataque": 33,
+   "alcance": 5,
+   "bonus": {
+    "distancia": 1
+   },
+   "descripcion": "Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."
+  },
+  {
+   "id": 60144,
+   "familia": "pistolas",
+   "nivel": 30,
+   "nombre": "pistolas del fango",
+   "plural": "pistolas del fango",
+   "articulo": "unas",
+   "ataque": 36,
+   "alcance": 5,
+   "bonus": {
+    "distancia": 2
+   },
+   "descripcion": "Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."
+  },
+  {
+   "id": 60145,
+   "familia": "pistolas",
+   "nivel": 40,
+   "nombre": "pistolas de niebla",
+   "plural": "pistolas de niebla",
+   "articulo": "unas",
+   "ataque": 40,
+   "alcance": 5,
+   "bonus": {
+    "distancia": 3
+   },
+   "descripcion": "Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."
+  },
+  {
+   "id": 60146,
+   "familia": "pistolas",
+   "nivel": 50,
+   "nombre": "pistolas de vidrio",
+   "plural": "pistolas de vidrio",
+   "articulo": "unas",
+   "ataque": 44,
+   "alcance": 5,
+   "bonus": {
+    "distancia": 5
+   },
+   "descripcion": "Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."
+  },
+  {
+   "id": 60147,
+   "familia": "pistolas",
+   "nivel": 60,
+   "nombre": "pistolas de corteza",
+   "plural": "pistolas de corteza",
+   "articulo": "unas",
+   "ataque": 48,
+   "alcance": 5,
+   "bonus": {
+    "distancia": 6
+   },
+   "descripcion": "Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."
+  },
+  {
+   "id": 60148,
+   "familia": "pistolas",
+   "nivel": 70,
+   "nombre": "pistolas de micelio",
+   "plural": "pistolas de micelio",
+   "articulo": "unas",
+   "ataque": 52,
+   "alcance": 5,
+   "bonus": {
+    "distancia": 7
+   },
+   "descripcion": "Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."
+  },
+  {
+   "id": 60149,
+   "familia": "pistolas",
+   "nivel": 80,
+   "nombre": "pistolas del viento roto",
+   "plural": "pistolas del viento roto",
+   "articulo": "unas",
+   "ataque": 56,
+   "alcance": 5,
+   "bonus": {
+    "distancia": 8
+   },
+   "descripcion": "Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."
+  },
+  {
+   "id": 60150,
+   "familia": "pistolas",
+   "nivel": 90,
+   "nombre": "pistolas de Ardamar",
+   "plural": "pistolas de Ardamar",
+   "articulo": "unas",
+   "ataque": 60,
+   "alcance": 5,
+   "bonus": {
+    "distancia": 9
+   },
+   "descripcion": "Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."
+  },
+  {
+   "id": 60151,
+   "familia": "pistolas",
+   "nivel": 98,
+   "nombre": "pistolas del Portaascuas",
+   "plural": "pistolas del Portaascuas",
+   "articulo": "unas",
+   "ataque": 64,
+   "alcance": 5,
+   "bonus": {
+    "distancia": 11
+   },
+   "descripcion": "Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."
+  },
+  {
+   "id": 60152,
+   "familia": "pistolas",
+   "nivel": 100,
+   "nombre": "pistolas del Faro",
+   "plural": "pistolas del Faro",
+   "articulo": "unas",
+   "ataque": 70,
+   "alcance": 5,
+   "bonus": {
+    "distancia": 13
+   },
+   "descripcion": "Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."
+  },
+  {
+   "id": 60153,
+   "familia": "rifle",
+   "nivel": 1,
+   "nombre": "mosquete de aprendiz",
+   "plural": "mosquetes de aprendiz",
+   "articulo": "un",
+   "ataque": 24,
+   "alcance": 8,
+   "bonus": {},
+   "descripcion": "Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."
+  },
+  {
+   "id": 60154,
+   "familia": "rifle",
+   "nivel": 8,
+   "nombre": "mosquete de bandido",
+   "plural": "mosquetes de bandido",
+   "articulo": "un",
+   "ataque": 27,
+   "alcance": 8,
+   "bonus": {
+    "distancia": 1
+   },
+   "descripcion": "Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."
+  },
+  {
+   "id": 60155,
+   "familia": "rifle",
+   "nivel": 13,
+   "nombre": "rifle de las Tierras Altas",
+   "plural": "rifles de las Tierras Altas",
+   "articulo": "un",
+   "ataque": 30,
+   "alcance": 8,
+   "bonus": {
+    "distancia": 1
+   },
+   "descripcion": "Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."
+  },
+  {
+   "id": 60156,
+   "familia": "rifle",
+   "nivel": 20,
+   "nombre": "rifle de hueso",
+   "plural": "rifles de hueso",
+   "articulo": "un",
+   "ataque": 33,
+   "alcance": 8,
+   "bonus": {
+    "distancia": 1
+   },
+   "descripcion": "Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."
+  },
+  {
+   "id": 60157,
+   "familia": "rifle",
+   "nivel": 30,
+   "nombre": "rifle de juncos",
+   "plural": "rifles de juncos",
+   "articulo": "un",
+   "ataque": 36,
+   "alcance": 9,
+   "bonus": {
+    "distancia": 2
+   },
+   "descripcion": "Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."
+  },
+  {
+   "id": 60158,
+   "familia": "rifle",
+   "nivel": 40,
+   "nombre": "rifle de las campanas",
+   "plural": "rifles de las campanas",
+   "articulo": "un",
+   "ataque": 40,
+   "alcance": 9,
+   "bonus": {
+    "distancia": 3
+   },
+   "descripcion": "Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."
+  },
+  {
+   "id": 60159,
+   "familia": "rifle",
+   "nivel": 50,
+   "nombre": "rifle de vidrio",
+   "plural": "rifles de vidrio",
+   "articulo": "un",
+   "ataque": 44,
+   "alcance": 9,
+   "bonus": {
+    "distancia": 5
+   },
+   "descripcion": "Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."
+  },
+  {
+   "id": 60160,
+   "familia": "rifle",
+   "nivel": 60,
+   "nombre": "rifle de corteza",
+   "plural": "rifles de corteza",
+   "articulo": "un",
+   "ataque": 48,
+   "alcance": 9,
+   "bonus": {
+    "distancia": 6
+   },
+   "descripcion": "Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."
+  },
+  {
+   "id": 60161,
+   "familia": "rifle",
+   "nivel": 70,
+   "nombre": "rifle de esporas",
+   "plural": "rifles de esporas",
+   "articulo": "un",
+   "ataque": 52,
+   "alcance": 9,
+   "bonus": {
+    "distancia": 7
+   },
+   "descripcion": "Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."
+  },
+  {
+   "id": 60162,
+   "familia": "rifle",
+   "nivel": 80,
+   "nombre": "rifle del viento",
+   "plural": "rifles del viento",
+   "articulo": "un",
+   "ataque": 56,
+   "alcance": 9,
+   "bonus": {
+    "distancia": 8
+   },
+   "descripcion": "Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."
+  },
+  {
+   "id": 60163,
+   "familia": "rifle",
+   "nivel": 90,
+   "nombre": "rifle de Ardamar",
+   "plural": "rifles de Ardamar",
+   "articulo": "un",
+   "ataque": 60,
+   "alcance": 9,
+   "bonus": {
+    "distancia": 9
+   },
+   "descripcion": "Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."
+  },
+  {
+   "id": 60164,
+   "familia": "rifle",
+   "nivel": 98,
+   "nombre": "rifle del Umbral",
+   "plural": "rifles del Umbral",
+   "articulo": "un",
+   "ataque": 64,
+   "alcance": 9,
+   "bonus": {
+    "distancia": 11
+   },
+   "descripcion": "Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."
+  },
+  {
+   "id": 60165,
+   "familia": "rifle",
+   "nivel": 100,
+   "nombre": "rifle del Faro",
+   "plural": "rifles del Faro",
+   "articulo": "un",
+   "ataque": 70,
+   "alcance": 9,
+   "bonus": {
+    "distancia": 13
+   },
+   "descripcion": "Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."
+  },
+  {
+   "id": 60166,
+   "familia": "metralleta",
+   "nivel": 1,
+   "nombre": "metralleta de hojalata",
+   "plural": "metralletas de hojalata",
+   "articulo": "una",
+   "ataque": 24,
+   "alcance": 4,
+   "bonus": {},
+   "descripcion": "Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."
+  },
+  {
+   "id": 60167,
+   "familia": "metralleta",
+   "nivel": 8,
+   "nombre": "metralleta de bandido",
+   "plural": "metralletas de bandido",
+   "articulo": "una",
+   "ataque": 27,
+   "alcance": 4,
+   "bonus": {
+    "distancia": 1
+   },
+   "descripcion": "Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."
+  },
+  {
+   "id": 60168,
+   "familia": "metralleta",
+   "nivel": 13,
+   "nombre": "metralleta de pino",
+   "plural": "metralletas de pino",
+   "articulo": "una",
+   "ataque": 30,
+   "alcance": 4,
+   "bonus": {
+    "distancia": 1
+   },
+   "descripcion": "Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."
+  },
+  {
+   "id": 60169,
+   "familia": "metralleta",
+   "nivel": 20,
+   "nombre": "metralleta del Rey Hueco",
+   "plural": "metralletas del Rey Hueco",
+   "articulo": "una",
+   "ataque": 33,
+   "alcance": 4,
+   "bonus": {
+    "distancia": 1
+   },
+   "descripcion": "Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."
+  },
+  {
+   "id": 60170,
+   "familia": "metralleta",
+   "nivel": 30,
+   "nombre": "metralleta del fango",
+   "plural": "metralletas del fango",
+   "articulo": "una",
+   "ataque": 36,
+   "alcance": 4,
+   "bonus": {
+    "distancia": 2
+   },
+   "descripcion": "Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."
+  },
+  {
+   "id": 60171,
+   "familia": "metralleta",
+   "nivel": 40,
+   "nombre": "metralleta de niebla",
+   "plural": "metralletas de niebla",
+   "articulo": "una",
+   "ataque": 40,
+   "alcance": 4,
+   "bonus": {
+    "distancia": 3
+   },
+   "descripcion": "Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."
+  },
+  {
+   "id": 60172,
+   "familia": "metralleta",
+   "nivel": 50,
+   "nombre": "metralleta de vidrio",
+   "plural": "metralletas de vidrio",
+   "articulo": "una",
+   "ataque": 44,
+   "alcance": 4,
+   "bonus": {
+    "distancia": 5
+   },
+   "descripcion": "Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."
+  },
+  {
+   "id": 60173,
+   "familia": "metralleta",
+   "nivel": 60,
+   "nombre": "metralleta de corteza",
+   "plural": "metralletas de corteza",
+   "articulo": "una",
+   "ataque": 48,
+   "alcance": 4,
+   "bonus": {
+    "distancia": 6
+   },
+   "descripcion": "Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."
+  },
+  {
+   "id": 60174,
+   "familia": "metralleta",
+   "nivel": 70,
+   "nombre": "metralleta de micelio",
+   "plural": "metralletas de micelio",
+   "articulo": "una",
+   "ataque": 52,
+   "alcance": 4,
+   "bonus": {
+    "distancia": 7
+   },
+   "descripcion": "Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."
+  },
+  {
+   "id": 60175,
+   "familia": "metralleta",
+   "nivel": 80,
+   "nombre": "metralleta del viento",
+   "plural": "metralletas del viento",
+   "articulo": "una",
+   "ataque": 56,
+   "alcance": 4,
+   "bonus": {
+    "distancia": 8
+   },
+   "descripcion": "Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."
+  },
+  {
+   "id": 60176,
+   "familia": "metralleta",
+   "nivel": 90,
+   "nombre": "metralleta de Ardamar",
+   "plural": "metralletas de Ardamar",
+   "articulo": "una",
+   "ataque": 60,
+   "alcance": 4,
+   "bonus": {
+    "distancia": 9
+   },
+   "descripcion": "Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."
+  },
+  {
+   "id": 60177,
+   "familia": "metralleta",
+   "nivel": 98,
+   "nombre": "metralleta del Umbral",
+   "plural": "metralletas del Umbral",
+   "articulo": "una",
+   "ataque": 64,
+   "alcance": 4,
+   "bonus": {
+    "distancia": 11
+   },
+   "descripcion": "Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."
+  },
+  {
+   "id": 60178,
+   "familia": "metralleta",
+   "nivel": 100,
+   "nombre": "metralleta del Faro",
+   "plural": "metralletas del Faro",
+   "articulo": "una",
+   "ataque": 70,
+   "alcance": 4,
+   "bonus": {
+    "distancia": 13
+   },
+   "descripcion": "Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."
+  }
+ ]
+}

@@ -37,6 +37,14 @@ local ATRIBUTOS = {
 	alma_serena = function(r) return { mana = 2 * r } end,
 	piel_coral = function(r) return { vida = ({ 3, 6, 10 })[r] } end,
 	voz_firme = function(r) return { vida = 2 * r } end,
+	-- Gunslinger (27-oct; tools/talentos/gunslinger.json)
+	mano_firme = function(r) return { [CONDITION_PARAM_SKILL_DISTANCE] = r } end,
+	ojo_entrenado = function(r) return { [CONDITION_PARAM_SKILL_DISTANCE] = r } end,
+	brazo_retroceso = function(r) return { [CONDITION_PARAM_SKILL_DISTANCE] = r } end,
+	cuero_forajido = function(r) return { vida = ({ 3, 6, 10 })[r] } end,
+	abrigo_lona = function(r) return { vida = ({ 3, 6, 10 })[r] } end,
+	mandil_fundicion = function(r) return { vida = ({ 3, 6, 10 })[r] } end,
+	temple_tirador = function(r) return { mana = 2 * r } end,
 	-- filas 3-7 (27-oct)
 	fruto_del_roble = function(r) return { vida = 2 * r } end, -- Druida Sanación
 	raiz_del_hogar = function(r) return { vida = 2 * r } end, -- Druida Amparo
@@ -72,7 +80,8 @@ function Talentos.aplicar(player)
 		end
 		player:addCondition(c)
 	end
-	local pe = Talentos.rango(player, "piel_escarchada") + Talentos.rango(player, "piel_centinela") -- «recibes 1-5 % menos daño»
+	local pe = Talentos.rango(player, "piel_escarchada") + Talentos.rango(player, "piel_centinela")
+		+ Talentos.rango(player, "chaleco_cuero") + Talentos.rango(player, "hombros_yunque") -- Gunslinger -- «recibes 1-5 % menos daño»
 	if pe > 0 then
 		local d = Condition(CONDITION_ATTRIBUTES, CONDITIONID_DEFAULT)
 		d:setParameter(CONDITION_PARAM_SUBID, SUB_DEFENSA)
@@ -189,6 +198,7 @@ end
 local function multCritico(player, ptipo)
 	local m = 1.5 * Talentos.mult(player, "ceniza_ardiente", 0.10) * Talentos.mult(player, "golpe_letal", 0.10)
 		* Talentos.mult(player, "tormenta_creciente", 0.05) * Talentos.mult(player, "mano_verdugo", 0.10)
+		* Talentos.mult(player, "bala_expansiva", 0.10) -- Bala Expansiva (Tirador)
 	if ptipo == COMBAT_FIREDAMAGE then
 		m = m * Talentos.mult(player, "calor_abrasador", 0.10) -- Calor Abrasador: solo el fuego
 	end

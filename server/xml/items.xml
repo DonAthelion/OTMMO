@@ -84248,4 +84248,356 @@ Granted by TibiaGoals.com"/>
 			<attribute key="slot" value="hand"/>
 		</attribute>
 	</item>
+	<!-- OT-MMO: armas del Gunslinger (arte/gunslinger/armas.json) -->
+	<item id="60140" article="unas" name="pistolas de chispa" plural="pistolas de chispa">
+		<attribute key="description" value="Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="24"/>
+		<attribute key="range" value="5"/>
+		<attribute key="weight" value="2400"/>
+	</item>
+	<item id="60141" article="unas" name="pistolas de bandido" plural="pistolas de bandido">
+		<attribute key="description" value="Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="27"/>
+		<attribute key="range" value="5"/>
+		<attribute key="weight" value="2400"/>
+	</item>
+	<item id="60142" article="unas" name="pistolas de las Tierras Altas" plural="pistolas de las Tierras Altas">
+		<attribute key="description" value="Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="30"/>
+		<attribute key="range" value="5"/>
+		<attribute key="weight" value="2400"/>
+	</item>
+	<item id="60143" article="unas" name="pistolas de hueso" plural="pistolas de hueso">
+		<attribute key="description" value="Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="33"/>
+		<attribute key="range" value="5"/>
+		<attribute key="weight" value="2400"/>
+	</item>
+	<item id="60144" article="unas" name="pistolas del fango" plural="pistolas del fango">
+		<attribute key="description" value="Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="36"/>
+		<attribute key="range" value="5"/>
+		<attribute key="weight" value="2400"/>
+	</item>
+	<item id="60145" article="unas" name="pistolas de niebla" plural="pistolas de niebla">
+		<attribute key="description" value="Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="40"/>
+		<attribute key="range" value="5"/>
+		<attribute key="weight" value="2400"/>
+	</item>
+	<item id="60146" article="unas" name="pistolas de vidrio" plural="pistolas de vidrio">
+		<attribute key="description" value="Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="44"/>
+		<attribute key="range" value="5"/>
+		<attribute key="weight" value="2400"/>
+	</item>
+	<item id="60147" article="unas" name="pistolas de corteza" plural="pistolas de corteza">
+		<attribute key="description" value="Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="48"/>
+		<attribute key="range" value="5"/>
+		<attribute key="weight" value="2400"/>
+	</item>
+	<item id="60148" article="unas" name="pistolas de micelio" plural="pistolas de micelio">
+		<attribute key="description" value="Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="52"/>
+		<attribute key="range" value="5"/>
+		<attribute key="weight" value="2400"/>
+	</item>
+	<item id="60149" article="unas" name="pistolas del viento roto" plural="pistolas del viento roto">
+		<attribute key="description" value="Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="56"/>
+		<attribute key="range" value="5"/>
+		<attribute key="weight" value="2400"/>
+	</item>
+	<item id="60150" article="unas" name="pistolas de Ardamar" plural="pistolas de Ardamar">
+		<attribute key="description" value="Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="60"/>
+		<attribute key="range" value="5"/>
+		<attribute key="weight" value="2400"/>
+	</item>
+	<item id="60151" article="unas" name="pistolas del Portaascuas" plural="pistolas del Portaascuas">
+		<attribute key="description" value="Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="64"/>
+		<attribute key="range" value="5"/>
+		<attribute key="weight" value="2400"/>
+	</item>
+	<item id="60152" article="unas" name="pistolas del Faro" plural="pistolas del Faro">
+		<attribute key="description" value="Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="70"/>
+		<attribute key="range" value="5"/>
+		<attribute key="weight" value="2400"/>
+	</item>
+	<item id="60153" article="un" name="mosquete de aprendiz" plural="mosquetes de aprendiz">
+		<attribute key="description" value="Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="24"/>
+		<attribute key="range" value="8"/>
+		<attribute key="weight" value="4200"/>
+	</item>
+	<item id="60154" article="un" name="mosquete de bandido" plural="mosquetes de bandido">
+		<attribute key="description" value="Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="27"/>
+		<attribute key="range" value="8"/>
+		<attribute key="weight" value="4200"/>
+	</item>
+	<item id="60155" article="un" name="rifle de las Tierras Altas" plural="rifles de las Tierras Altas">
+		<attribute key="description" value="Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="30"/>
+		<attribute key="range" value="8"/>
+		<attribute key="weight" value="4200"/>
+	</item>
+	<item id="60156" article="un" name="rifle de hueso" plural="rifles de hueso">
+		<attribute key="description" value="Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="33"/>
+		<attribute key="range" value="8"/>
+		<attribute key="weight" value="4200"/>
+	</item>
+	<item id="60157" article="un" name="rifle de juncos" plural="rifles de juncos">
+		<attribute key="description" value="Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="36"/>
+		<attribute key="range" value="9"/>
+		<attribute key="weight" value="4200"/>
+	</item>
+	<item id="60158" article="un" name="rifle de las campanas" plural="rifles de las campanas">
+		<attribute key="description" value="Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="40"/>
+		<attribute key="range" value="9"/>
+		<attribute key="weight" value="4200"/>
+	</item>
+	<item id="60159" article="un" name="rifle de vidrio" plural="rifles de vidrio">
+		<attribute key="description" value="Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="44"/>
+		<attribute key="range" value="9"/>
+		<attribute key="weight" value="4200"/>
+	</item>
+	<item id="60160" article="un" name="rifle de corteza" plural="rifles de corteza">
+		<attribute key="description" value="Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="48"/>
+		<attribute key="range" value="9"/>
+		<attribute key="weight" value="4200"/>
+	</item>
+	<item id="60161" article="un" name="rifle de esporas" plural="rifles de esporas">
+		<attribute key="description" value="Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="52"/>
+		<attribute key="range" value="9"/>
+		<attribute key="weight" value="4200"/>
+	</item>
+	<item id="60162" article="un" name="rifle del viento" plural="rifles del viento">
+		<attribute key="description" value="Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="56"/>
+		<attribute key="range" value="9"/>
+		<attribute key="weight" value="4200"/>
+	</item>
+	<item id="60163" article="un" name="rifle de Ardamar" plural="rifles de Ardamar">
+		<attribute key="description" value="Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="60"/>
+		<attribute key="range" value="9"/>
+		<attribute key="weight" value="4200"/>
+	</item>
+	<item id="60164" article="un" name="rifle del Umbral" plural="rifles del Umbral">
+		<attribute key="description" value="Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="64"/>
+		<attribute key="range" value="9"/>
+		<attribute key="weight" value="4200"/>
+	</item>
+	<item id="60165" article="un" name="rifle del Faro" plural="rifles del Faro">
+		<attribute key="description" value="Rifle de polvora de ceniza (Gunslinger): lento y certero, critico a maxima distancia. Recamara de 5 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="70"/>
+		<attribute key="range" value="9"/>
+		<attribute key="weight" value="4200"/>
+	</item>
+	<item id="60166" article="una" name="metralleta de hojalata" plural="metralletas de hojalata">
+		<attribute key="description" value="Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="24"/>
+		<attribute key="range" value="4"/>
+		<attribute key="weight" value="3600"/>
+	</item>
+	<item id="60167" article="una" name="metralleta de bandido" plural="metralletas de bandido">
+		<attribute key="description" value="Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="27"/>
+		<attribute key="range" value="4"/>
+		<attribute key="weight" value="3600"/>
+	</item>
+	<item id="60168" article="una" name="metralleta de pino" plural="metralletas de pino">
+		<attribute key="description" value="Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="30"/>
+		<attribute key="range" value="4"/>
+		<attribute key="weight" value="3600"/>
+	</item>
+	<item id="60169" article="una" name="metralleta del Rey Hueco" plural="metralletas del Rey Hueco">
+		<attribute key="description" value="Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="33"/>
+		<attribute key="range" value="4"/>
+		<attribute key="weight" value="3600"/>
+	</item>
+	<item id="60170" article="una" name="metralleta del fango" plural="metralletas del fango">
+		<attribute key="description" value="Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="36"/>
+		<attribute key="range" value="4"/>
+		<attribute key="weight" value="3600"/>
+	</item>
+	<item id="60171" article="una" name="metralleta de niebla" plural="metralletas de niebla">
+		<attribute key="description" value="Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="40"/>
+		<attribute key="range" value="4"/>
+		<attribute key="weight" value="3600"/>
+	</item>
+	<item id="60172" article="una" name="metralleta de vidrio" plural="metralletas de vidrio">
+		<attribute key="description" value="Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="44"/>
+		<attribute key="range" value="4"/>
+		<attribute key="weight" value="3600"/>
+	</item>
+	<item id="60173" article="una" name="metralleta de corteza" plural="metralletas de corteza">
+		<attribute key="description" value="Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="48"/>
+		<attribute key="range" value="4"/>
+		<attribute key="weight" value="3600"/>
+	</item>
+	<item id="60174" article="una" name="metralleta de micelio" plural="metralletas de micelio">
+		<attribute key="description" value="Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="52"/>
+		<attribute key="range" value="4"/>
+		<attribute key="weight" value="3600"/>
+	</item>
+	<item id="60175" article="una" name="metralleta del viento" plural="metralletas del viento">
+		<attribute key="description" value="Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="56"/>
+		<attribute key="range" value="4"/>
+		<attribute key="weight" value="3600"/>
+	</item>
+	<item id="60176" article="una" name="metralleta de Ardamar" plural="metralletas de Ardamar">
+		<attribute key="description" value="Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="60"/>
+		<attribute key="range" value="4"/>
+		<attribute key="weight" value="3600"/>
+	</item>
+	<item id="60177" article="una" name="metralleta del Umbral" plural="metralletas del Umbral">
+		<attribute key="description" value="Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="64"/>
+		<attribute key="range" value="4"/>
+		<attribute key="weight" value="3600"/>
+	</item>
+	<item id="60178" article="una" name="metralleta del Faro" plural="metralletas del Faro">
+		<attribute key="description" value="Metralleta de polvora de ceniza (Gunslinger): rafagas de 4 o 5 disparos. Recamara de 30 balas."/>
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="attack" value="70"/>
+		<attribute key="range" value="4"/>
+		<attribute key="weight" value="3600"/>
+	</item>
 </items>

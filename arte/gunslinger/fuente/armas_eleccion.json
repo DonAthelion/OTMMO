@@ -1,0 +1,198 @@
+{
+ "_doc": "id: [carpeta de candidatos, índice, retinte]. Carpetas = una llamada de create_image_pro cada una (ver pixellab.md).",
+ "60140": [
+  "pist1",
+  0,
+  null
+ ],
+ "60141": [
+  "pist1",
+  9,
+  "bandido"
+ ],
+ "60142": [
+  "pist1",
+  13,
+  null
+ ],
+ "60143": [
+  "pist_hueso",
+  0,
+  null
+ ],
+ "60144": [
+  "pist1",
+  17,
+  "fango"
+ ],
+ "60145": [
+  "pist1",
+  23,
+  "niebla"
+ ],
+ "60146": [
+  "pist_vidrio",
+  16,
+  null
+ ],
+ "60147": [
+  "pist_organico",
+  0,
+  null
+ ],
+ "60148": [
+  "pist_organico",
+  28,
+  null
+ ],
+ "60149": [
+  "pist_oro",
+  0,
+  "viento"
+ ],
+ "60150": [
+  "pist_oro",
+  13,
+  "ardamar"
+ ],
+ "60151": [
+  "pist_ascua",
+  17,
+  null
+ ],
+ "60152": [
+  "pist_oro",
+  30,
+  null
+ ],
+ "60153": [
+  "rif1",
+  1,
+  null
+ ],
+ "60154": [
+  "rif1",
+  8,
+  null
+ ],
+ "60155": [
+  "rif1",
+  14,
+  null
+ ],
+ "60156": [
+  "rif_hueso",
+  0,
+  null
+ ],
+ "60157": [
+  "rif1",
+  3,
+  "fango"
+ ],
+ "60158": [
+  "rif1",
+  15,
+  "niebla"
+ ],
+ "60159": [
+  "rif_vidrio",
+  0,
+  null
+ ],
+ "60160": [
+  "rif_organico",
+  8,
+  null
+ ],
+ "60161": [
+  "rif_organico",
+  5,
+  null
+ ],
+ "60162": [
+  "rif_oro",
+  0,
+  "viento"
+ ],
+ "60163": [
+  "rif_oro",
+  10,
+  "ardamar"
+ ],
+ "60164": [
+  "rif_ascua",
+  3,
+  null
+ ],
+ "60165": [
+  "rif_oro",
+  5,
+  null
+ ],
+ "60166": [
+  "smg1",
+  8,
+  "hojalata"
+ ],
+ "60167": [
+  "smg1",
+  9,
+  "bandido"
+ ],
+ "60168": [
+  "smg1",
+  14,
+  "pino"
+ ],
+ "60169": [
+  "smg_hueso",
+  9,
+  null
+ ],
+ "60170": [
+  "smg1",
+  10,
+  "fango"
+ ],
+ "60171": [
+  "smg1",
+  16,
+  "niebla"
+ ],
+ "60172": [
+  "smg_vidrio",
+  1,
+  null
+ ],
+ "60173": [
+  "smg_organico",
+  0,
+  null
+ ],
+ "60174": [
+  "smg_organico",
+  15,
+  null
+ ],
+ "60175": [
+  "smg_oro",
+  0,
+  "viento"
+ ],
+ "60176": [
+  "smg_oro",
+  4,
+  "ardamar"
+ ],
+ "60177": [
+  "smg_ascua",
+  7,
+  null
+ ],
+ "60178": [
+  "smg_oro",
+  18,
+  null
+ ]
+}

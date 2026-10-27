@@ -211,10 +211,11 @@ end
 
 -- Recompensas por clase: el Brujo (11) viste tela y usa varita, así que recibe las del Hechicero (1). El Bardo (12) viste
 -- cuero: recibe las del Cazador (3), con el ARMA cambiada por el instrumento de su tramo y de la familia de su rama
--- (Bardo.instrumento, clases/bardo.lua).
+-- (Bardo.instrumento, clases/bardo.lua). El Gunslinger (13), igual: las del Cazador con el arma de fuego de su tramo y de su
+-- rama (Gunslinger.arma, clases/gunslinger.lua).
 local function claseDe(player)
 	local b = player:getVocation():getBaseId()
-	return b == 11 and 1 or b == 12 and 3 or b
+	return b == 11 and 1 or (b == 12 or b == 13) and 3 or b
 end
 
 local ARMAS -- armas que se cambian por instrumento; se arma al usarse (al cargar el archivo las constantes pueden faltar)
@@ -226,6 +227,11 @@ local function paraClase(player, o)
 	if o and Bardo and Bardo.es(player) and esArma(o[1]) then
 		local f = Equipo and Equipo.info and Equipo.info(o[1], 3)
 		local id = Bardo.instrumento(f and f.nivel > 0 and f.nivel or player:getLevel(), Bardo.familiaRama(player))
+		return { id, ItemType(id):getName(), o[3] }
+	end
+	if o and Gunslinger and Gunslinger.es(player) and esArma(o[1]) then
+		local f = Equipo and Equipo.info and Equipo.info(o[1], 3)
+		local id = Gunslinger.arma(f and f.nivel > 0 and f.nivel or player:getLevel(), Gunslinger.familiaRama(player))
 		return { id, ItemType(id):getName(), o[3] }
 	end
 	return o
@@ -256,7 +262,7 @@ local function opcionesDe(player, m)
 		return nil
 	end
 	local l = e[claseDe(player)] or (e[1] and type(e[1][1]) == "number" and e) or nil
-	if l and Bardo and Bardo.es(player) then
+	if l and ((Bardo and Bardo.es(player)) or (Gunslinger and Gunslinger.es(player))) then
 		local c = {}
 		for i, o in ipairs(l) do
 			c[i] = paraClase(player, o)

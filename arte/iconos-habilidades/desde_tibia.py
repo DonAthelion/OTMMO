@@ -212,10 +212,45 @@ RAMAS3 = [
     ('Estampida', 173),  # 172
     ('Disparo Perforante', 58),  # 173
 ]
+# Detrás de RAMAS3: el Gunslinger (27-oct, server/scripts/clases/gunslinger.lua), clientId 174-205, por id de hechizo (382-413).
+GUNSLINGER = [
+    ('Disparo Rápido', 140),  # 174
+    ('Granada de Ceniza', 26),  # 175
+    ('Culatazo', 22),  # 176
+    ('Recargar', 106),  # 177
+    ('Doble Tiro', 141),  # 178
+    ('Disparo de Precisión', 137),  # 179
+    ('Barrido', 108),  # 180
+    ('Bengala', 116),  # 181
+    ('Tiro al Pie', 118),  # 182
+    ('Recarga Veloz', 101),  # 183
+    ('Voltereta', 100),  # 184
+    ('Cartucho Incendiario', 25),  # 185
+    ('Carrera del Forajido', 105),  # 186
+    ('Abanico', 107),  # 187
+    ('Gran Disparo Rápido', 139),  # 188
+    ('Fuego de Supresión', 179),  # 189
+    ('Bomba de Humo', 147),  # 190
+    ('Bala de Ceniza', 27),  # 191
+    ('Dinamita', 133),  # 192
+    ('Lluvia de Plomo', 24),  # 193
+    ('Ojo de la Fundición', 146),  # 194
+    ('Vaciar el Cargador', 119),  # 195
+    ('Último Cartucho', 102),  # 196
+    ('Danza de Balas', 18),  # 197
+    ('Gatillo Rápido', 104),  # 198
+    ('Duelo al Sol', 114),  # 199
+    ('Tiro a la Rodilla', 99),  # 200
+    ('Posición de Tirador', 121),  # 201
+    ('Bala del Faro', 178),  # 202
+    ('Granada de Fragmentación', 50),  # 203
+    ('Cortina de Plomo', 173),  # 204
+    ('Tormenta de Plomo', 177),  # 205
+]
 if __name__ == "__main__":
     for tam in (32, 20):
         hoja = Image.open(SP / f"spell-icons-{tam}x{tam}.png").convert("RGBA")
-        tira = Image.new("RGBA", (tam * (len(ELEGIDOS) + len(PROPIOS) + len(BRUJO) + len(NUEVOS) + len(TANDA2) + len(RAZAS) + len(BARDO) + len(RAMAS3)), tam))
+        tira = Image.new("RGBA", (tam * (len(ELEGIDOS) + len(PROPIOS) + len(BRUJO) + len(NUEVOS) + len(TANDA2) + len(RAZAS) + len(BARDO) + len(RAMAS3) + len(GUNSLINGER)), tam))
         for i, (_, _, c) in enumerate(ELEGIDOS):
             tira.paste(hoja.crop((c * tam, 0, c * tam + tam, tam)), (i * tam, 0))
         for j, (_, ruta) in enumerate(PROPIOS):
@@ -235,6 +270,9 @@ if __name__ == "__main__":
             tira.paste(hoja.crop((c * tam, 0, c * tam + tam, tam)), ((base + k) * tam, 0))
         base += len(BARDO)
         for k, (_, c) in enumerate(RAMAS3):
+            tira.paste(hoja.crop((c * tam, 0, c * tam + tam, tam)), ((base + k) * tam, 0))
+        base += len(RAMAS3)
+        for k, (_, c) in enumerate(GUNSLINGER):
             tira.paste(hoja.crop((c * tam, 0, c * tam + tam, tam)), ((base + k) * tam, 0))
         tira.save(SP / f"otmmo-{tam}x{tam}.png")
     t = Image.open(SP / "otmmo-32x32.png")

@@ -28,6 +28,7 @@ CLASES = [  # clave, archivo, vocación, nombre visible (lib.php: otmmo_clases)
     ("cazador", "cazador.lua", 3, "Cazador"),
     ("brujo", "brujo.lua", 11, "Brujo"),
     ("bardo", "bardo.lua", 12, "Bardo"),
+    ("gunslinger", "gunslinger.lua", 13, "Gunslinger"),
 ]
 # Ramas de talento de cada clase (Biblia §11; server/scripts/talentos).
 RAMAS = {
@@ -37,6 +38,7 @@ RAMAS = {
     "cazador": ["Bestias", "Puntería"],
     "brujo": ["Marchitez", "Vínculo", "Brasa"],
     "bardo": ["Canción de Guerra", "Disonancia", "Himno"],
+    "gunslinger": ["Pistolero", "Tirador", "Ráfaga"],
 }
 # Dungeon -> región (comentarios de buscador.lua; la Cripta está bajo el puerto de Vigilia).
 DUNGEONS = [
@@ -204,6 +206,29 @@ def hechizos_bardo():
                     "mision": bool(pr and pr["mision"]) if fuente == "maestro" else False,
                     "secuencia": [FLECHA[x] for x in seq],
                     "texto": lua_texto(g("texto")) + " Canción (Ctrl + flechas): " + ", ".join(FLECHA[x] for x in seq) + "."})
+    res.sort(key=lambda h: ({"inicial": 0, "maestro": 1}[h["fuente"]], h["nivel"]))
+    return res
+
+
+def hechizos_gunslinger():
+    """gunslinger.lua: las habilidades son una tabla por llamada habilidad({ id, nombre, palabras, nivel, mana, espera,
+    ..., texto }), como las canciones del Bardo. Las firmas y activas de rama las pone talentos()."""
+    global PRECIOS
+    PRECIOS = PRECIOS if PRECIOS is not None else precios()
+    txt = leer(SCRIPTS / "clases" / "gunslinger.lua")
+    res = []
+    for m in re.finditer(r"habilidad\(\{(.*?)\n\tf = function", txt, re.S):
+        c = m.group(1)
+        g = lambda k, pat=r'"([^"]*)"': (re.search(r"\b" + k + r"\s*=\s*" + pat, c) or [None, None])[1]
+        if "firma = true" in c or "talento =" in c:
+            continue
+        nombre = lua_texto(g("nombre"))
+        fuente = "maestro" if "aprende = true" in c else "inicial"
+        pr = PRECIOS.get(norm(nombre))
+        res.append({"nombre": nombre, "palabras": lua_texto(g("palabras")), "nivel": int(g("nivel", r"(\d+)")),
+                    "mana": int(g("mana", r"(\d+)")), "espera": int(g("espera", r"(\d+)")), "rama": None, "fuente": fuente,
+                    "id": int(g("id", r"(\d+)")), "precio": pr["precio"] if pr and fuente == "maestro" else None,
+                    "mision": bool(pr and pr["mision"]) if fuente == "maestro" else False, "texto": lua_texto(g("texto"))})
     res.sort(key=lambda h: ({"inicial": 0, "maestro": 1}[h["fuente"]], h["nivel"]))
     return res
 
@@ -401,7 +426,7 @@ def main():
         resumen = re.sub(r"^--\s*[^:]+:\s*", "", primera).split(" (Biblia")[0].strip()
         clases.append({"clave": clave, "nombre": nombre, "vocacion": voc, "resumen": resumen,
                        "ramas": ramas.get(clave, []), "nivel_rama": nivel_espec,
-                       "hechizos": [h for h in (hechizos_bardo() if clave == "bardo" else hechizos_de(archivo, clave)) if h["fuente"] != "talento"
+                       "hechizos": [h for h in (hechizos_bardo() if clave == "bardo" else hechizos_gunslinger() if clave == "gunslinger" else hechizos_de(archivo, clave)) if h["fuente"] != "talento"
                                     and h["nombre"] not in {r["firma"]["nombre"] for r in ramas.get(clave, [])}
                                     and h["nombre"] not in {a["nombre"] for r in ramas.get(clave, []) for a in r["activas"]}]})
     # los Lua registran los monstruos con su clave ASCII («Capitan Osario»); la wiki muestra el nombre visible

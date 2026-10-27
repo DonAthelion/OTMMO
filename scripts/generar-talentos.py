@@ -17,7 +17,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 ORIGEN = RAIZ / "tools/talentos"
 DESTINO = RAIZ / "server/scripts/talentos/datos.lua"
-CLASES = ["guardian", "cazador", "druida", "hechicero", "brujo", "bardo"]  # bardo: firmas con spellId fijo (354-356)
+CLASES = ["guardian", "cazador", "druida", "hechicero", "brujo", "bardo", "gunslinger"]  # bardo y gunslinger: firmas con spellId fijo (354-356, 386-388)
 SPELL_ID_CLASE = {"brujo": 213}  # 211 Crear Flechas y 212 Montar ya estaban: el Brujo empieza en 213
 SPELL_ID = 201  # ids de hechizo de las firmas: 201.. (libres en Canary; el cliente los usa para la recarga)
 # Una rama nueva lleva su id fijo en firma.spellId (Centinela 222, Trampero 223, 23-oct): si se numerara en orden, las

@@ -40,7 +40,7 @@ $cliente = (string)config('otmmo_url_cliente');
 	<ul class="rumbos">
 		<li><a href="<?= oe(getLink('wiki/regiones')) ?>"><span class="rumbo-cifra cifra"><?= count($w['regiones']) ?></span><span class="rumbo-nombre">Regiones</span><span class="rumbo-texto">Del nivel 1 al 100, de los bosques de Vigilia al Umbral de Brasa.</span></a></li>
 		<li><a href="<?= oe(getLink('wiki/dungeons')) ?>"><span class="rumbo-cifra cifra"><?= $nDungeons ?></span><span class="rumbo-nombre">Dungeons</span><span class="rumbo-texto">Para grupos de 4, con buscador de grupo y botín a dados<?= $nHeroicas ? '; ' . ($nHeroicas === $nDungeons ? 'todas' : $nHeroicas) . ' con versión heroica' : '' ?>.</span></a></li>
-		<li><a href="<?= oe(getLink('wiki/clases')) ?>"><span class="rumbo-cifra cifra"><?= count($clases) ?></span><span class="rumbo-nombre">Clases</span><span class="rumbo-texto">Guardián, Druida, Hechicero, Cazador, Brujo y Bardo, con ramas de talento en cada una.</span></a></li>
+		<li><a href="<?= oe(getLink('wiki/clases')) ?>"><span class="rumbo-cifra cifra"><?= count($clases) ?></span><span class="rumbo-nombre">Clases</span><span class="rumbo-texto">Guardián, Druida, Hechicero, Cazador, Brujo, Bardo y Gunslinger, con ramas de talento en cada una.</span></a></li>
 	</ul>
 </section>
 

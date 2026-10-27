@@ -132,6 +132,10 @@ local PIEZAS_110 = { -- id, prof, nombre, resultado, ranura, refinado, extra (ot
 	{ 78, "carpinteria", "Bandurria del Crisol", 60112, "arma", M.ahumada, M.templado }, -- Canción de Guerra
 	{ 79, "carpinteria", "Cuerno del Crisol", 60125, "arma", M.ahumada, M.basalto },     -- Disonancia
 	{ 80, "carpinteria", "Arpa del Crisol", 60138, "arma", M.ahumada, M.templado },      -- Himno
+	-- Gunslinger: sus armas del Faro (mismo objeto que el de las heroicas, con el nombre del Crisol)
+	{ 81, "carpinteria", "Pistolas del Crisol", 60152, "arma", M.ahumada, M.basalto },   -- Pistolero
+	{ 82, "carpinteria", "Rifle del Crisol", 60165, "arma", M.ahumada, M.templado },     -- Tirador
+	{ 83, "carpinteria", "Metralleta del Crisol", 60178, "arma", M.ahumada, M.basalto }, -- Ráfaga
 }
 for _, p in ipairs(PIEZAS_110) do
 	local c = COSTE[p[5]]
@@ -148,7 +152,7 @@ end
 -- Tramos 20-90 (27-oct; vault OT-MMO/equipo/crafteo-tramos.md): uno por región (2 a 9), oficio 9-14 y el nivel de
 -- personaje de la región. Cada uno: 3 refinados (Herrería, Sastrería, Alquimia) con los materiales que sueltan sus
 -- monstruos, 2 pociones, 1 plato (comida.lua, regeneración) y el equipo: túnica (tela), jubón (cuero), coraza (placas),
--- arma del Guardián, arco, vara, varita y los 3 instrumentos del Bardo de ese nivel. El equipo vale el de misión «rara» de
+-- arma del Guardián, arco, vara, varita, los 3 instrumentos del Bardo y las 3 armas del Gunslinger de ese nivel. El equipo vale el de misión «rara» de
 -- la región al 90 % (scripts/generar-items.py, PAREJAS_TRAMOS): compite sin superar al de misión ni al épico del dungeon.
 local TRAMOS = {
 	{ clave = "ta", tramo = "Tierras Altas · personaje 13", oficio = 9, pj = 13, raro = 10196, esencia = 11680,
@@ -165,7 +169,10 @@ local TRAMOS = {
 			{ "carpinteria", "Varita del Norte", 21348, "carp", M.madera, 5892 },
 			{ "carpinteria", "Tambor del Norte", 60102, "carp", M.madera, 5892 },
 			{ "carpinteria", "Flauta del Norte", 60115, "carp", M.madera, 5892 },
-			{ "carpinteria", "Arpa del Norte", 60128, "carp", M.madera, 5892 } } },
+			{ "carpinteria", "Arpa del Norte", 60128, "carp", M.madera, 5892 },
+			{ "carpinteria", "Pistolas del Norte", 60142, "carp", M.madera, 5892 },
+			{ "carpinteria", "Rifle del Norte", 60155, "carp", M.madera, 5892 },
+			{ "carpinteria", "Metralleta del Norte", 60168, "carp", M.madera, 5892 } } },
 	{ clave = "cenagal", tramo = "Cenagal · personaje 20", oficio = 10, pj = 20, raro = 9106, esencia = 11466,
 		mats = { [5876] = "Piel de caimán", [3578] = "Anguila", [17858] = "Sanguijuela", [9106] = "Cera", [31489] = "Red" },
 		refinados = { { "herreria", "Hierro de turbera", 16135, { { 3110, 2 }, { 9106, 1 } } }, { "sastreria", "Piel de caimán curtida", 10279, { { 5876, 2 }, { 5878, 1 } } }, { "alquimia", "Extracto de sanguijuela", 11466, { { 17858, 1 }, { 3736, 2 } } } },
@@ -180,7 +187,10 @@ local TRAMOS = {
 			{ "carpinteria", "Varita de Turbera", 21350, "carp", M.madera, 16135 },
 			{ "carpinteria", "Bandurria de Turbera", 60103, "carp", M.madera, 16135 },
 			{ "carpinteria", "Cuerno de Turbera", 60116, "carp", M.madera, 16135 },
-			{ "carpinteria", "Lira de Turbera", 60129, "carp", M.madera, 16135 } } },
+			{ "carpinteria", "Lira de Turbera", 60129, "carp", M.madera, 16135 },
+			{ "carpinteria", "Pistolas de Turbera", 60143, "carp", M.madera, 16135 },
+			{ "carpinteria", "Rifle de Turbera", 60156, "carp", M.madera, 16135 },
+			{ "carpinteria", "Metralleta de Turbera", 60169, "carp", M.madera, 16135 } } },
 	{ clave = "costa", tramo = "Costa · personaje 30", oficio = 10, pj = 30, raro = 10275, esencia = 11512,
 		mats = { [9666] = "Escama de serpiente", [9644] = "Glándula", [5899] = "Caparazón", [10275] = "Colmillo de gusano", [5895] = "Aleta", [3578] = "Pescado" },
 		refinados = { { "herreria", "Placa de caparazón", 10404, { { 3110, 2 }, { 5899, 1 } } }, { "sastreria", "Escama curtida", 21800, { { 5878, 1 }, { 9666, 2 } } }, { "alquimia", "Aceite de glándula", 11512, { { 9644, 1 }, { 3736, 2 } } } },
@@ -195,7 +205,10 @@ local TRAMOS = {
 			{ "carpinteria", "Varita de Salmuera", 22183, "carp", M.madera, 10404 },
 			{ "carpinteria", "Tambor de Salmuera", 60104, "carp", M.madera, 10404 },
 			{ "carpinteria", "Flauta de Salmuera", 60117, "carp", M.madera, 10404 },
-			{ "carpinteria", "Arpa de Salmuera", 60130, "carp", M.madera, 10404 } } },
+			{ "carpinteria", "Arpa de Salmuera", 60130, "carp", M.madera, 10404 },
+			{ "carpinteria", "Pistolas de Salmuera", 60144, "carp", M.madera, 10404 },
+			{ "carpinteria", "Rifle de Salmuera", 60157, "carp", M.madera, 10404 },
+			{ "carpinteria", "Metralleta de Salmuera", 60170, "carp", M.madera, 10404 } } },
 	{ clave = "cicatriz", tramo = "Cicatriz · personaje 40", oficio = 11, pj = 40, raro = 16121, esencia = 14054,
 		mats = { [16121] = "Élitro", [5879] = "Glándula de seda", [9636] = "Brasa viva", [8775] = "Fuelle", [16119] = "Esquirla", [16130] = "Aceite de fundir" },
 		refinados = { { "herreria", "Lingote de hollín", 16133, { { 3110, 2 }, { 16130, 1 } } }, { "sastreria", "Seda de vidrio", 5912, { { 5909, 1 }, { 5879, 2 } } }, { "alquimia", "Tintura de esquirla", 14054, { { 16119, 1 }, { 3736, 2 } } } },
@@ -210,7 +223,10 @@ local TRAMOS = {
 			{ "carpinteria", "Varita de Hollín", 22765, "carp", M.madera, 16133 },
 			{ "carpinteria", "Bandurria de Hollín", 60105, "carp", M.madera, 16133 },
 			{ "carpinteria", "Cuerno de Hollín", 60118, "carp", M.madera, 16133 },
-			{ "carpinteria", "Lira de Hollín", 60131, "carp", M.madera, 16133 } } },
+			{ "carpinteria", "Lira de Hollín", 60131, "carp", M.madera, 16133 },
+			{ "carpinteria", "Pistolas de Hollín", 60145, "carp", M.madera, 16133 },
+			{ "carpinteria", "Rifle de Hollín", 60158, "carp", M.madera, 16133 },
+			{ "carpinteria", "Metralleta de Hollín", 60171, "carp", M.madera, 16133 } } },
 	{ clave = "raiz", tramo = "Raíz Antigua · personaje 50", oficio = 12, pj = 50, raro = 5922, esencia = 31335,
 		mats = { [120] = "Hojas de plata", [5896] = "Corteza dura", [5879] = "Hilo de seda", [5922] = "Pétalo de orquídea", [4827] = "Musgo de savia" },
 		refinados = { { "herreria", "Plata de raíz", 32725, { { 3110, 2 }, { 5896, 1 } } }, { "sastreria", "Tela de hoja de plata", 5910, { { 5909, 1 }, { 120, 1 }, { 5879, 1 } } }, { "alquimia", "Savia de musgo", 31335, { { 4827, 1 }, { 5922, 1 }, { 3736, 1 } } } },
@@ -225,7 +241,10 @@ local TRAMOS = {
 			{ "carpinteria", "Varita de Savia", 25700, "carp", M.madera, 32725 },
 			{ "carpinteria", "Tambor de Savia", 60106, "carp", M.madera, 32725 },
 			{ "carpinteria", "Flauta de Savia", 60119, "carp", M.madera, 32725 },
-			{ "carpinteria", "Arpa de Savia", 60132, "carp", M.madera, 32725 } } },
+			{ "carpinteria", "Arpa de Savia", 60132, "carp", M.madera, 32725 },
+			{ "carpinteria", "Pistolas de Savia", 60146, "carp", M.madera, 32725 },
+			{ "carpinteria", "Rifle de Savia", 60159, "carp", M.madera, 32725 },
+			{ "carpinteria", "Metralleta de Savia", 60172, "carp", M.madera, 32725 } } },
 	{ clave = "micelio", tramo = "Micelio · personaje 60", oficio = 12, pj = 60, raro = 16139, esencia = 35596,
 		mats = { [24381] = "Chitina", [10426] = "Piedra pálida", [16139] = "Micelio vivo" },
 		refinados = { { "herreria", "Placa de chitina", 39375, { { 3110, 2 }, { 24381, 1 } } }, { "sastreria", "Fieltro de micelio", 5913, { { 5909, 2 }, { 16139, 1 } } }, { "alquimia", "Polvo de espora", 35596, { { 10426, 1 }, { 3736, 2 } } } },
@@ -240,7 +259,10 @@ local TRAMOS = {
 			{ "carpinteria", "Varita de Chitina", 28825, "carp", M.madera, 39375 },
 			{ "carpinteria", "Bandurria de Chitina", 60107, "carp", M.madera, 39375 },
 			{ "carpinteria", "Flauta de Chitina", 60120, "carp", M.madera, 39375 },
-			{ "carpinteria", "Lira de Chitina", 60133, "carp", M.madera, 39375 } } },
+			{ "carpinteria", "Lira de Chitina", 60133, "carp", M.madera, 39375 },
+			{ "carpinteria", "Pistolas de Chitina", 60147, "carp", M.madera, 39375 },
+			{ "carpinteria", "Rifle de Chitina", 60160, "carp", M.madera, 39375 },
+			{ "carpinteria", "Metralleta de Chitina", 60173, "carp", M.madera, 39375 } } },
 	{ clave = "mesetas", tramo = "Mesetas · personaje 70", oficio = 13, pj = 70, raro = 24389, esencia = 9654,
 		mats = { [40585] = "Pluma de grifo", [24389] = "Cuerno de rinoceronte", [7290] = "Cristal de trueno" },
 		refinados = { { "herreria", "Acero de cuerno", 10298, { { 3110, 2 }, { 24389, 1 } } }, { "sastreria", "Plumón de grifo", 11684, { { 5909, 1 }, { 5878, 1 }, { 40585, 1 } } }, { "alquimia", "Cristal molido", 9654, { { 7290, 1 }, { 3736, 2 } } } },
@@ -255,7 +277,10 @@ local TRAMOS = {
 			{ "carpinteria", "Varita del Vendaval", 29425, "carp", M.madera, 10298 },
 			{ "carpinteria", "Tambor del Vendaval", 60108, "carp", M.madera, 10298 },
 			{ "carpinteria", "Cuerno del Vendaval", 60121, "carp", M.madera, 10298 },
-			{ "carpinteria", "Arpa del Vendaval", 60134, "carp", M.madera, 10298 } } },
+			{ "carpinteria", "Arpa del Vendaval", 60134, "carp", M.madera, 10298 },
+			{ "carpinteria", "Pistolas del Vendaval", 60148, "carp", M.madera, 10298 },
+			{ "carpinteria", "Rifle del Vendaval", 60161, "carp", M.madera, 10298 },
+			{ "carpinteria", "Metralleta del Vendaval", 60174, "carp", M.madera, 10298 } } },
 	{ clave = "ardamar", tramo = "Ardamar · personaje 80", oficio = 14, pj = 80, raro = 3012, esencia = 39376,
 		mats = { [3012] = "Collar de colmillos", [3044] = "Colmillo de jabalí", [11484] = "Polvo de hueso" },
 		refinados = { { "herreria", "Lingote de la Puerta", 9058, { { 3110, 2 }, { 3044, 1 } } }, { "sastreria", "Piel de lobo sombrío", 22007, { { 5878, 2 }, { 3012, 1 } } }, { "alquimia", "Ceniza de hueso", 39376, { { 11484, 2 }, { 3736, 1 } } } },
@@ -270,7 +295,10 @@ local TRAMOS = {
 			{ "carpinteria", "Varita de la Puerta", 28826, "carp", M.madera, 9058 },
 			{ "carpinteria", "Bandurria de la Puerta", 60109, "carp", M.madera, 9058 },
 			{ "carpinteria", "Cuerno de la Puerta", 60122, "carp", M.madera, 9058 },
-			{ "carpinteria", "Lira de la Puerta", 60135, "carp", M.madera, 9058 } } },
+			{ "carpinteria", "Lira de la Puerta", 60135, "carp", M.madera, 9058 },
+			{ "carpinteria", "Pistolas de la Puerta", 60149, "carp", M.madera, 9058 },
+			{ "carpinteria", "Rifle de la Puerta", 60162, "carp", M.madera, 9058 },
+			{ "carpinteria", "Metralleta de la Puerta", 60175, "carp", M.madera, 9058 } } },
 }
 -- Coste del equipo de un tramo: n.º de refinado, de esencia (el refinado de Alquimia) y del material raro de la región.
 local COSTE_TRAMO = { cuerpo = { 5, 2, 2 }, arma = { 4, 2, 1 }, carp = { 6, 2, 1 } } -- carp: madera + 2 del refinado de Herrería

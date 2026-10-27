@@ -47,7 +47,7 @@ end
 -- Lista de botín por clase de cada dungeon ({ [voc] = { { id, nombre } } }) -> lista única por objeto.
 local function unir(pool)
 	local vistos, lista = {}, {}
-	for _, voc in ipairs({ 1, 2, 3, 4, 11, 12 }) do
+	for _, voc in ipairs({ 1, 2, 3, 4, 11, 12, 13 }) do
 		for _, pieza in ipairs(pool[voc] or {}) do
 			if not vistos[pieza[1]] then
 				vistos[pieza[1]] = true
@@ -66,18 +66,20 @@ local function esArma(id)
 	ARMAS = ARMAS or { [WEAPON_SWORD] = true, [WEAPON_CLUB] = true, [WEAPON_AXE] = true, [WEAPON_DISTANCE] = true, [WEAPON_WAND] = true }
 	return ARMAS[ItemType(id):getWeaponType()] == true
 end
-local function conBardo(pool, jugadores)
-	if pool[12] or not Bardo or not pool[3] then
+-- Igual para el Gunslinger (13, 27-oct): el cuero del Cazador y, en lugar del arco (y de las flechas), el arma de fuego
+-- del mismo tramo de la familia de su rama (Gunslinger.arma).
+local function conClaseDeCuero(pool, jugadores, voc, clase, armaDe)
+	if pool[voc] or not clase or not pool[3] then
 		return pool
 	end
-	local bardo
+	local quien
 	for _, p in ipairs(jugadores) do
-		if Bardo.es(p) then
-			bardo = p
+		if clase.es(p) then
+			quien = p
 			break
 		end
 	end
-	if not bardo then
+	if not quien then
 		return pool
 	end
 	local suya, nivel = {}, nil
@@ -85,20 +87,24 @@ local function conBardo(pool, jugadores)
 		if esArma(pieza[1]) then
 			local f = Equipo.info(pieza[1], 3)
 			nivel = math.max(nivel or 0, f.nivel or 0)
-		else
+		elseif voc ~= 13 or ItemType(pieza[1]):getWeaponType() ~= WEAPON_AMMO then
 			suya[#suya + 1] = pieza
 		end
 	end
 	if nivel then
-		local id = Bardo.instrumento(nivel > 0 and nivel or bardo:getLevel(), Bardo.familiaRama(bardo))
+		local id = armaDe(nivel > 0 and nivel or quien:getLevel(), clase.familiaRama(quien))
 		suya[#suya + 1] = { id, ItemType(id):getName() }
 	end
 	local copia = {}
 	for k, v in pairs(pool) do
 		copia[k] = v
 	end
-	copia[12] = suya
+	copia[voc] = suya
 	return copia
+end
+local function conBardo(pool, jugadores)
+	pool = conClaseDeCuero(pool, jugadores, 12, Bardo, Bardo and Bardo.instrumento)
+	return conClaseDeCuero(pool, jugadores, 13, Gunslinger, Gunslinger and Gunslinger.arma)
 end
 
 -- La primera pieza es de la clase de alguien del grupo (elegido al azar; Equipo.info decide): siempre hay al menos una

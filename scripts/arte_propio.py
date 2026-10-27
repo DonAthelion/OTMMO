@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Arte PROPIO (no del OpenTibia Sprite Pack) en los appearances del cliente y del servidor: hoy, el del Bardo
-(arte/bardo, 27-oct; parte hecha con PixelLab, ver arte/bardo/pixellab.md y CREDITOS.md).
+"""Arte PROPIO (no del OpenTibia Sprite Pack) en los appearances del cliente y del servidor: el del Bardo
+(arte/bardo, 27-oct) y el del Gunslinger (arte/gunslinger, 27-oct: armas 60140-60178 con los flags de la ballesta 3349,
+efectos 423-426, misiles 122-123, atuendos 2102/2103; parte hecha con PixelLab, ver arte/bardo/pixellab.md y CREDITOS.md).
 
 No se corre solo: lo llama scripts/anadir-criaturas.py (el ÚNICO camino que escribe los appearances), detrás de las
 criaturas y del OTSP, siempre desde el respaldo. Qué añade:
@@ -28,6 +29,11 @@ MARCA = "otmmo-propio"
 EFECTOS = {420: "Destello afinado", 421: "Onda de sonido", 422: "Himno"}
 MISILES = {120: "Nota disonante", 121: "Nota dorada"}
 ATUENDOS = [("trovador", 2100, 128), ("trovadora", 2101, 136)]  # carpeta, id nuevo, atuendo de Tibia que da la estructura
+# Gunslinger (27-oct, arte/gunslinger): armas 60140-60178, efectos 423-426, misiles 122-123, atuendos 2102/2103
+ARTE_G = RAIZ / "arte/gunslinger"
+EFECTOS_G = {423: "Fogonazo", 424: "Impacto de bala", 425: "Recarga dorada", 426: "Encasquillado"}
+MISILES_G = {122: "Bala", 123: "Bala dorada"}
+ATUENDOS_G = [("pistolero", 2102, 128), ("pistolera", 2103, 136)]
 LAYOUT = {(32, 32): 0, (32, 64): 1, (64, 32): 2, (64, 64): 3}
 
 
@@ -96,26 +102,39 @@ def construir(AC, base, siguiente, things):
             sys.exit(f"{png}: debe medir 32×32")
         fl = _flags_objeto(AC, OT, mazo if e["familia"] == "guerra" else varita, e["id"], e["nombre"])
         piezas.append(("objeto", e["id"], {"frames": 1, "px": 1, "py": 1, "pz": 1, "layers": 1}, [im], fl, e["nombre"]))
+    # armas del Gunslinger: flags de la ballesta de Tibia (3349): ranura de mano, arma a distancia, marco de rareza
+    ballesta = _flags_de(AC, _cosa(AC, base, 1, 3349))
+    armas_g = ARTE_G / "armas.json"
+    for e in (json.loads(armas_g.read_text(encoding="utf-8"))["armas"] if armas_g.exists() else []):
+        png = ARTE_G / "armas" / f"{e['id']}.png"
+        if not png.exists():
+            faltan.append(e["id"])
+            continue
+        im = Image.open(png).convert("RGBA")
+        if im.size != (32, 32):
+            sys.exit(f"{png}: debe medir 32×32")
+        fl = _flags_objeto(AC, OT, ballesta, e["id"], e["nombre"])
+        piezas.append(("objeto", e["id"], {"frames": 1, "px": 1, "py": 1, "pz": 1, "layers": 1}, [im], fl, e["nombre"]))
     if faltan:
         print(f"arte propio: sin ícono (se saltan) {faltan}")
-    for eid, nombre in EFECTOS.items():
-        d = ARTE / "efectos" / str(eid)
+    for eid, nombre, raiz in [(k, v, ARTE) for k, v in EFECTOS.items()] + [(k, v, ARTE_G) for k, v in EFECTOS_G.items()]:
+        d = raiz / "efectos" / str(eid)
         cuadros = sorted(d.glob("*.png")) if d.exists() else []
         if not cuadros:
             print(f"arte propio: efecto {eid} sin cuadros (se salta)")
             continue
         ims = [Image.open(c).convert("RGBA") for c in cuadros]
         piezas.append(("efecto", eid, {"frames": len(ims), "px": 1, "py": 1, "pz": 1, "layers": 1}, ims, b"", None))
-    for mid, nombre in MISILES.items():
-        d = ARTE / "misiles" / str(mid)
+    for mid, nombre, raiz in [(k, v, ARTE) for k, v in MISILES.items()] + [(k, v, ARTE_G) for k, v in MISILES_G.items()]:
+        d = raiz / "misiles" / str(mid)
         if not all((d / f"{k}.png").exists() for k in range(9)):
             print(f"arte propio: misil {mid} incompleto (se salta)")
             continue
         ims = [Image.open(d / f"{k}.png").convert("RGBA") for k in range(9)]
         piezas.append(("misil", mid, {"frames": 1, "px": 3, "py": 3, "pz": 1, "layers": 1}, ims, b"", None))
     atuendos = []
-    for carpeta, oid, base_id in ATUENDOS:
-        d = ARTE / "atuendos" / carpeta
+    for carpeta, oid, base_id, raiz in [(*a, ARTE) for a in ATUENDOS] + [(*a, ARTE_G) for a in ATUENDOS_G]:
+        d = raiz / "atuendos" / carpeta
         hojas = {k: d / f"{k}.png" for k in ("base", "mascara", "montado", "montado_mascara")}
         if not all(h.exists() for h in hojas.values()):
             print(f"arte propio: atuendo {carpeta} incompleto (se salta)")
