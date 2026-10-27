@@ -536,9 +536,8 @@ local function tic()
     if not hud then return end
     if hud:isVisible() then pintarAro() end
     if not marca and not esperando and conectado and esBardo() and not g_keyboard.escribiendo() then
-        if ctrlPulsado() then
-            preparar()
-        elseif preparado then
+        -- 27-oct (pedido del usuario): Ctrl solo ya NO abre la tira; sale con la primera flecha (flecha()).
+        if preparado and not ctrlPulsado() then
             preparado = false
             ocultarEn = ahora()
         end
