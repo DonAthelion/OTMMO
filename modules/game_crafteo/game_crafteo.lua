@@ -1,7 +1,7 @@
 -- OT-MMO: ventana de crafteo de las estaciones de Refugio. Solo muestra y pide: el servidor
 -- (server/scripts/crafteo/crafteo.lua) valida, quita materiales y crea el objeto. Opcode extendido 103:
 --   «R|profesion|nombre|nivel|xp|xpNivel|xpSiguiente|r1~r2~...»
---   receta: id^nombre^nivel^resultado^cantidad^ingredientes^xp^equipo^nivelPj^calidadMin^indice (los tres últimos y el
+--   receta: id^nombre^nivel^resultado^cantidad^ingredientes^xp^equipo^nivelPj^calidadMin^indice^tramo (los cuatro últimos y el
 --   nombre de cada ingrediente «id:necesita:tiene:nombre», desde el 27-oct; con un servidor viejo faltan y no pasa nada)
 --   El cliente envía «F|receta|veces».
 local OPCODE = 103
@@ -23,7 +23,9 @@ end
 
 -- Rótulo del tramo de una receta (la lista va agrupada).
 local function tramo(r)
-    if r.indice >= 110 then
+    if r.tramo ~= '' then
+        return r.tramo
+    elseif r.indice >= 110 then
         return 'Índice 110 · personaje 100'
     elseif r.pj >= 90 then
         return 'Umbral de Brasa · personaje 90'
@@ -102,7 +104,7 @@ local function abrir(partes)
         if #f >= 8 then
             local r = { id = tonumber(f[1]), nombre = f[2], nivel = tonumber(f[3]), resultado = tonumber(f[4]),
                         cantidad = tonumber(f[5]), xp = tonumber(f[7]), equipo = f[8] == '1', pj = tonumber(f[9]) or 0,
-                        calidadMin = tonumber(f[10]) or 1, indice = tonumber(f[11]) or 0, ing = {} }
+                        calidadMin = tonumber(f[10]) or 1, indice = tonumber(f[11]) or 0, tramo = f[12] or '', ing = {} }
             for _, par in ipairs(f[6]:split(',')) do
                 local id, necesita, tiene, nombre = par:match('^(%d+):(%d+):(%d+):?(.*)$')
                 if id then
