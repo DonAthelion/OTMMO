@@ -108,6 +108,22 @@ BardoHud < UIWidget
     phantom: true
     visible: false
 
+  UIWidget
+    id: aro
+    size: 72 72
+    image-source: /modules/game_bardo/images/aro
+    image-clip: 0 0 72 72
+    phantom: true
+    visible: false
+
+  Label
+    id: juicio
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-md
+    text-auto-resize: true
+    phantom: true
+    visible: false
+
 // Libro de canciones (J). Lista por grupos a la izquierda; a la derecha, la canción elegida con su secuencia grande.
 BardoGrupo < Label
   height: 28

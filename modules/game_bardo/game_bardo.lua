@@ -95,6 +95,26 @@ local function pintarCasilla(i, estado, dir)
     end
 end
 
+-- Juicio de cada nota (27-oct): «¡A tiempo!», «Pronto» o «Tarde» sube sobre su casilla y se desvanece.
+local juicioHasta, juicioY
+local function mostrarJuicio(i, err)
+    if i == 1 then return end -- la primera marca el compás: siempre a tiempo
+    local txt, col = 'Tarde', C.text
+    if math.abs(err) <= tolerancia then
+        txt, col = '¡A tiempo!', ORO
+    elseif err < 0 then
+        txt = 'Pronto'
+    end
+    local p = casilla(i):getPosition()
+    hud.juicio:setText(txt)
+    hud.juicio:setColor(col)
+    hud.juicio:setOpacity(1)
+    hud.juicio:setVisible(true)
+    juicioY = p.y - 18
+    hud.juicio:setPosition({ x = p.x + 17 - math.floor(hud.juicio:getWidth() / 2), y = juicioY })
+    juicioHasta = ahora() + 600
+end
+
 local BARRA = { vacia = 0, siguiente = 6, late = 12, atiempo = 18, fuera = 24 }
 local estadoDe
 local function pintarPulso(encendido, cuantas)
@@ -138,7 +158,7 @@ local function pintarTitulo()
         end
         hud.titulo:setText(n == 1 and 'Una canción empieza así' or string.format('%d canciones empiezan así', n))
         hud.titulo:setColor(C.text2)
-        hud.detalle:setText('Una flecha por latido.')
+        hud.detalle:setText('Marca la siguiente cuando el aro se cierre.')
         hud.detalle:setColor(C.text2)
     else
         hud.titulo:setText('Ninguna canción')
@@ -211,6 +231,7 @@ local function flecha(dir)
     enviar(string.format('F|%s|%d', dir, ms))
     local i = #marca.flechas
     pintarCasilla(i, estadoDe(i), dir)
+    mostrarJuicio(i, ms - pulso * (i - 1))
     pintarTitulo()
     pintarPulso(false)
 end
@@ -445,15 +466,52 @@ local function preparar()
     hud.pulsos:getChildByIndex(1):setImageClip({ x = 0, y = BARRA.siguiente, width = 34, height = 6 })
     hud.titulo:setText('Toca una canción')
     hud.titulo:setColor(ORO)
-    hud.detalle:setText('Marca las flechas con Ctrl pulsado. J: libro de canciones.')
+    hud.detalle:setText('Con Ctrl pulsado, una flecha cada vez que el aro se cierra. J: libro.')
     hud.detalle:setColor(C.text2)
     mostrarHud()
     hud:setImageClip({ x = 0, y = 32, width = 32, height = 32 }) -- placa en oro: se ve de reojo
 end
 
+-- Aro del ritmo (27-oct): se cierra sobre la casilla siguiente y llega a su tamaño justo en el latido; en oro mientras
+-- la nota cae dentro de la tolerancia. Si se pasa el latido, desaparece. Arte: arte/bardo/fuente/aro.py.
+local ARO_N = 12
+local function ponerAro(i, k, oro)
+    local p = casilla(i):getPosition()
+    hud.aro:setPosition({ x = p.x + 17 - 36, y = p.y + 17 - 36 })
+    hud.aro:setImageClip({ x = k * 72, y = oro and 72 or 0, width = 72, height = 72 })
+    hud.aro:setVisible(true)
+end
+
+local function pintarAro()
+    if marca and not marca.exceso and #marca.flechas < MAX then
+        local n = #marca.flechas
+        local resta = pulso * n - (ahora() - marca.t0)
+        if resta < -tolerancia then
+            return hud.aro:setVisible(false)
+        end
+        local p = math.max(0, math.min(1, 1 - resta / pulso))
+        ponerAro(n + 1, math.floor(p * (ARO_N - 1) + 0.5), math.abs(resta) <= tolerancia)
+    elseif preparado then
+        ponerAro(1, ARO_N - 1, true) -- la primera nota marca el compás: cuando quieras
+    else
+        hud.aro:setVisible(false)
+    end
+    if juicioHasta then
+        local r = (juicioHasta - ahora()) / 600
+        if r <= 0 then
+            juicioHasta = nil
+            hud.juicio:setVisible(false)
+        else
+            hud.juicio:setOpacity(math.min(1, r * 2))
+            hud.juicio:setY(juicioY - math.floor((1 - r) * 10))
+        end
+    end
+end
+
 -- Ciclo: pulso, fin de la muestra del resultado y Ctrl soltado -------------------------------------------------------
 local function tic()
     if not hud then return end
+    if hud:isVisible() then pintarAro() end
     if not marca and not esperando and conectado and esBardo() and not g_keyboard.escribiendo() then
         if ctrlPulsado() then
             preparar()
