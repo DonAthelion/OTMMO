@@ -139,6 +139,7 @@ ValdrenVentana
     margin-top: 6
     margin-left: 12
     color: #E8D3A2
+    ttf-stroke: 1 #10161C
 
   Label
     id: lema
@@ -148,6 +149,7 @@ ValdrenVentana
     margin-top: 3
     margin-left: 12
     height: 16
+    ttf-stroke: 1 #10161C
     ttf-font: geist
     ttf-font-size: 13
     color: $otmmo-text

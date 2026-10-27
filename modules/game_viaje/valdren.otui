@@ -35,7 +35,7 @@ ValdrenArte < UIWidget
 
 // Franja oscura sobre la parte de abajo de una ilustración, para poner texto encima.
 ValdrenVelo < UIWidget
-  background-color: #10161CC0
+  background-color: #10161C80
   phantom: true
 
 ValdrenTitulo < Label

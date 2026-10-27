@@ -109,6 +109,7 @@ local function pintar()
         w.nombre:setColor(puede and BLANCO or OtmmoTheme.color.textDisabled)
         w.meta:setText(a.tipo .. '  ·  ' .. (a.max >= 99 and ('nivel ' .. a.min .. '+') or ('nivel ' .. a.min .. '-' .. a.max)))
         w.motivo:setText(a.motivo)
+        w.motivo:setWidth(a.motivo == '' and 1 or 90) -- sin motivo, el nombre usa todo el ancho
         w.casilla:setBackgroundColor(marcada and ORO or 'alpha')
         w.casilla:setBorderColor(marcada and ORO or OtmmoTheme.color.borderHover)
         w:setChecked(marcada)

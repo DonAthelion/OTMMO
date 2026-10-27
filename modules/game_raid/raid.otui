@@ -97,7 +97,8 @@ ValdrenVentana
     margin-top: 2
     ttf-font: geist
     ttf-font-size: 12
-    color: #C7A86B
+    ttf-stroke: 1 #10161C
+    color: #E8D3A2
     text-auto-resize: true
 
   Panel
