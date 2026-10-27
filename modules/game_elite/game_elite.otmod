@@ -1,0 +1,9 @@
+Module
+  name: game_elite
+  description: OT-MMO - marca de los monstruos elite de las dungeons (marco dorado en la barra y en el objetivo)
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_elite ]
+  @onLoad: eliteController:init()
+  @onUnload: eliteController:terminate()

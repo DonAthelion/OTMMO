@@ -242,6 +242,8 @@ void Creature::drawInformation(const MapPosInfo& mapRect, const Point& dest, con
     healthRect.setWidth((m_healthPercent / 100.0) * 29);
 
     Rect barsRect = backgroundRect;
+    const Rect healthBarRect = backgroundRect; // OT-MMO: para el marco de setHealthBarFrame
+    const bool drawsHealthBar = (drawFlags & Otc::DrawBars) && (g_game.getClientVersion() >= 1100 ? !isNpc() : true);
 
     g_drawPool.select(DrawPoolType::CREATURE_INFORMATION);
     if (isScaled)
@@ -329,6 +331,12 @@ void Creature::drawInformation(const MapPosInfo& mapRect, const Point& dest, con
             Rect extraTextRect = Rect(p.x - extraTextSize.width() / 2.0, p.y + 15, extraTextSize);
             m_text->drawText(extraTextRect.center(), extraTextRect);
         }
+    }
+
+    // OT-MMO: marco de la barra (élite), centrado sobre ella y por encima
+    if (drawsHealthBar && m_healthBarFrame) {
+        const auto& sz = m_healthBarFrame->getSize();
+        g_drawPool.addTexturedPos(m_healthBarFrame, healthBarRect.center().x - sz.width() / 2, healthBarRect.center().y - sz.height() / 2 + 1);
     }
 
     if (m_skull != Otc::SkullNone && m_skullTexture)
@@ -1289,6 +1297,11 @@ void Creature::setMountShader(const std::string_view name) {
 void Creature::setTypingIconTexture(const std::string& filename)
 {
     m_typingIconTexture = g_textures.getTexture(filename);
+}
+
+void Creature::setHealthBarFrame(const std::string& filename)
+{
+    m_healthBarFrame = filename.empty() ? nullptr : g_textures.getTexture(filename);
 }
 
 void Creature::setTyping(const bool typing)

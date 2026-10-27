@@ -214,7 +214,7 @@ function objetivoController:onGameStart()
     panel = g_ui.loadUI('objetivo', modules.game_interface.getRootPanel())
     panel:addAnchor(AnchorTop, 'parent', AnchorTop)
     panel:addAnchor(AnchorRight, 'parent', AnchorHorizontalCenter)
-    panel:setMarginTop(2) -- el contenedor sube 10 px por el dragon de los elite: el marco queda donde estaba
+    panel:setMarginTop(0) -- el contenedor sube 12 px (y crece 36 a la izquierda) por el dragon de los elite
     panel:setMarginRight(216)
     panel:hide()
     actualizar()

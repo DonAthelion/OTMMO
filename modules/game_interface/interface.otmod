@@ -39,6 +39,7 @@ Module
     - game_maestro
     - game_mercado
     - game_avisos
+    - game_elite
     - game_objetivo
     - game_estados
     - game_botin

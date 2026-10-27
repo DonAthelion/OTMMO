@@ -171,6 +171,8 @@ public:
     void sendTyping();
     bool getTyping() { return m_typing; }
     void setTypingIconTexture(const std::string& filename);
+    // OT-MMO: marco propio alrededor de la barra de vida (élite de las dungeons); "" lo quita
+    void setHealthBarFrame(const std::string& filename);
     void setBounce(const uint8_t minHeight, const uint8_t height, const uint16_t speed) {
         m_bounce = { .minHeight =
 minHeight,
@@ -292,6 +294,7 @@ private:
     TexturePtr m_typeTexture;
     TexturePtr m_iconTexture;
     TexturePtr m_typingIconTexture;
+    TexturePtr m_healthBarFrame; // OT-MMO: centrado sobre la barra de vida (setHealthBarFrame)
 
     EventPtr m_walkUpdateEvent;
     ScheduledEventPtr m_walkFinishAnimEvent;

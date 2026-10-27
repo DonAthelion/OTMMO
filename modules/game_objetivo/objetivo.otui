@@ -2,7 +2,7 @@
 // Un contenedor transparente con el marco y, debajo, la barra de carga: los hijos fuera del padre no se dibujan.
 UIWidget
   id: objetivo
-  size: 268 98
+  size: 304 110
   phantom: true
   focusable: false
 
@@ -11,6 +11,7 @@ UIWidget
     anchors.top: parent.top
     anchors.left: parent.left
     anchors.right: parent.right
+    margin: 12 0 0 36
     height: 64
     background-color: #192127F5
     border-width: 1
@@ -97,6 +98,18 @@ UIWidget
         text-align: center
         phantom: true
 
+  // elite (game_elite): dragon dorado enroscado en el retrato, encima del marco; asoma a la izquierda del retrato
+  UIWidget
+    id: dragon
+    anchors.top: marco.top
+    anchors.left: marco.left
+    margin: -12 0 0 -36
+    size: 104 88
+    image-source: /game_elite/images/elite-retrato
+    image-smooth: false
+    visible: false
+    phantom: true
+
   // amenaza (opcode 119): tu % frente al que va en cabeza, en la esquina del marco como el «%» de WoW
   Label
     id: amenaza
@@ -116,7 +129,7 @@ UIWidget
     anchors.top: marco.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin: 4 0 0 64
+    margin: 4 0 0 100
     height: 22
     background-color: #192127F5
     border-width: 1
