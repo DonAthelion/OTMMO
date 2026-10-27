@@ -5487,5 +5487,2102 @@
     "canon": true
    }
   ]
+ },
+ "bestiario": {
+  "_secretos": "scripts/generar-wiki.py, SECRETOS",
+  "elite_habilidades": {
+   "cuerpo": {
+    "nombre": "Furia",
+    "texto": "Bajo el 30 %, una vez, +50 % de daño y más velocidad (su objetivo ve ¡DEFIÉNDETE!)."
+   },
+   "distancia": {
+    "nombre": "Golpe cargado",
+    "texto": "Cada 14 s, zona roja en cruz sobre su objetivo (2 s); quien siga dentro recibe el golpe."
+   },
+   "sanador": {
+    "nombre": "Sanar aliado",
+    "texto": "Cada 12 s, si un élite cercano está bajo el 70 %, canaliza 2 s (INTERRUMPE) y le cura un 30 %."
+   },
+   "bestia": {
+    "nombre": "Aullido",
+    "texto": "Al entrar en combate, una vez, llama a la pelea al élite quieto más cercano (≤ 5 casillas)."
+   }
+  },
+  "heroica_secreta": true,
+  "dungeons": [
+   {
+    "id": "fortaleza",
+    "elite": {
+     "vida": 1.5,
+     "danio": 1.4
+    },
+    "elites": [
+     {
+      "nombre": "Bandido",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 368
+     },
+     {
+      "nombre": "Arquero Bandido",
+      "tipo": "distancia",
+      "propia": null,
+      "vida": 240
+     },
+     {
+      "nombre": "Perro de Guerra",
+      "tipo": "bestia",
+      "propia": null,
+      "vida": 270
+     },
+     {
+      "nombre": "Bandido Veterano",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 390
+     },
+     {
+      "nombre": "Carcelero",
+      "tipo": "cuerpo",
+      "propia": "Cadena del Carcelero: golpe fuerte al marcado: defensa a tiempo o cura por delante.",
+      "vida": 345,
+      "aviso": "¡DEFIÉNDETE!"
+     },
+     {
+      "nombre": "Matón",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 420
+     },
+     {
+      "nombre": "Contable",
+      "tipo": "distancia",
+      "propia": null,
+      "vida": 480
+     }
+    ],
+    "camino": [],
+    "jefes": [
+     {
+      "orden": 1,
+      "nombre": "Sargento Garra",
+      "final": false,
+      "lugar": "Patio de Armas",
+      "vida": 800,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«¡Andanada!» (círculo de 3 × 3 bajo cada jugador, 2 s)."
+       },
+       {
+        "titulo": "Al 50 %",
+        "texto": "«¡A la puerta!» (2 veteranos entran por el portón)."
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "SEPARENSE",
+        "titulo": "¡SEPÁRENSE!",
+        "habilidad": "Andanada",
+        "consejo": "Cada uno lleva su marca: sepárense para no sumar golpes."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Lluvia de flechas"
+       },
+       {
+        "nombre": "Garra se enfurece"
+       }
+      ],
+      "secreto": false
+     },
+     {
+      "orden": 2,
+      "nombre": "Domador de Perros",
+      "final": false,
+      "lugar": "Foso",
+      "vida": 600,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«Silbido» (¡INTERRUMPE!; si termina, salen 2 perros de las jaulas y corren al sanador)."
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "INTERRUMPE",
+        "titulo": "¡INTERRUMPE!",
+        "habilidad": "Silbido del Domador",
+        "consejo": "Está canalizando: córtalo antes de que se llene la barra."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Suelta la jauría"
+       },
+       {
+        "nombre": "Látigo en círculo"
+       }
+      ],
+      "secreto": false
+     },
+     {
+      "orden": 3,
+      "nombre": "Varg el Tuerto",
+      "final": true,
+      "lugar": null,
+      "vida": 3500,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«Hacha giratoria» (5 × 5)."
+       },
+       {
+        "titulo": "Al 50 %",
+        "secreto": true
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "MUEVETE",
+        "titulo": "¡MUÉVETE!",
+        "habilidad": "Hacha Giratoria",
+        "consejo": "Se marca el suelo: sal de la zona roja antes de que se llene."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Pellejo de hierro"
+       },
+       {
+        "nombre": "Hachazo al suelo"
+       },
+       {
+        "nombre": "Varg pierde la cabeza"
+       }
+      ],
+      "secreto": false
+     }
+    ]
+   },
+   {
+    "id": "gorruk",
+    "elite": {
+     "vida": 2.5,
+     "danio": 1.7
+    },
+    "elites": [
+     {
+      "nombre": "Orco Minero",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 375
+     },
+     {
+      "nombre": "Orco Berserker",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 600
+     },
+     {
+      "nombre": "Chamán Orco",
+      "tipo": "ninguna",
+      "propia": "Canaliza la cura del pack (INTERRUMPE)",
+      "vida": 350
+     },
+     {
+      "nombre": "Orco Guerrero",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 450
+     },
+     {
+      "nombre": "Orco Lancero",
+      "tipo": "distancia",
+      "propia": null,
+      "vida": 325
+     },
+     {
+      "nombre": "Troll de Escarcha",
+      "tipo": "bestia",
+      "propia": null,
+      "vida": 375
+     }
+    ],
+    "camino": [],
+    "jefes": [
+     {
+      "orden": 1,
+      "nombre": "Capataz Skarn",
+      "final": false,
+      "lugar": null,
+      "vida": 1700,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«¡Vagonetas!» (carriles de 3 marcados de norte a sur, 2,5 s)."
+       },
+       {
+        "titulo": "Al 50 %",
+        "texto": "«¡A picar!» (dos mineros por las bocas de la mina)."
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "MUEVETE",
+        "titulo": "¡MUÉVETE!",
+        "habilidad": "Vagonetas",
+        "consejo": "Se marca el suelo: sal de la zona roja antes de que se llene."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Vagonetas desbocadas"
+       },
+       {
+        "nombre": "Skarn se enfurece"
+       }
+      ],
+      "secreto": false
+     },
+     {
+      "orden": 2,
+      "nombre": "Rompehielo",
+      "final": false,
+      "lugar": "Isla",
+      "vida": 1600,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«Aullido helado» (¡INTERRUMPE!; si termina, dos trolls salen de las grietas, hasta 4)."
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "INTERRUMPE",
+        "titulo": "¡INTERRUMPE!",
+        "habilidad": "Aullido helado",
+        "consejo": "Está canalizando: córtalo antes de que se llene la barra."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Estalactitas"
+       },
+       {
+        "nombre": "Rompehielo se enfurece"
+       }
+      ],
+      "secreto": false
+     },
+     {
+      "orden": 3,
+      "nombre": "Gorruk Rompehielos",
+      "final": true,
+      "lugar": null,
+      "vida": 5200,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«Pisotón» en cruz, «Estalactitas» bajo los jugadores."
+       },
+       {
+        "titulo": "Al 50 %",
+        "secreto": true
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "MUEVETE",
+        "titulo": "¡MUÉVETE!",
+        "habilidad": "Pisotón",
+        "consejo": "Se marca el suelo: sal de la zona roja antes de que se llene."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Llama a su guardia"
+       },
+       {
+        "nombre": "Escudo de hielo"
+       },
+       {
+        "nombre": "Grietas en el hielo"
+       },
+       {
+        "nombre": "Furia del caudillo"
+       }
+      ],
+      "secreto": false
+     }
+    ]
+   },
+   {
+    "id": "cripta",
+    "elite": {
+     "vida": 4.0,
+     "danio": 2.2
+    },
+    "elites": [
+     {
+      "nombre": "Esqueleto Errante",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 1040
+     },
+     {
+      "nombre": "Espectro Juramentado",
+      "tipo": "distancia",
+      "propia": null,
+      "vida": 880
+     },
+     {
+      "nombre": "Guardia Hueco",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 1520
+     },
+     {
+      "nombre": "Necrófago del Osario",
+      "tipo": "bestia",
+      "propia": null,
+      "vida": 1200
+     },
+     {
+      "nombre": "Doliente",
+      "tipo": "sanador",
+      "propia": null,
+      "vida": 1120
+     }
+    ],
+    "camino": [],
+    "jefes": [
+     {
+      "orden": 1,
+      "nombre": "Capitán Osario",
+      "final": false,
+      "lugar": null,
+      "vida": 1600,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«Barrido»"
+       },
+       {
+        "titulo": "Al 66 % y al 33 %",
+        "texto": "«¡Formen filas!»"
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "MUEVETE",
+        "titulo": "¡MUÉVETE!",
+        "habilidad": "Barrido del Capitán",
+        "consejo": "Se marca el suelo: sal de la zona roja antes de que se llene."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Huesos que estallan"
+       },
+       {
+        "nombre": "El Capitán se enfurece"
+       }
+      ],
+      "secreto": false
+     },
+     {
+      "orden": 2,
+      "nombre": "Campeón Caído",
+      "final": false,
+      "lugar": "Fosa",
+      "vida": 2200,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«Carga» en línea (2 s)."
+       },
+       {
+        "titulo": "Al 50 %",
+        "texto": "«Juramento roto»: cada carga deja un rastro de ceniza que quema 6 s."
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "MUEVETE",
+        "titulo": "¡MUÉVETE!",
+        "habilidad": "Carga del Campeón",
+        "consejo": "Se marca el suelo: sal de la zona roja antes de que se llene."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Siervos del osario"
+       },
+       {
+        "nombre": "Barrido del Campeón"
+       }
+      ],
+      "secreto": false
+     },
+     {
+      "orden": 3,
+      "nombre": "Rey Hueco",
+      "final": true,
+      "lugar": null,
+      "vida": 7500,
+      "fases": [
+       {
+        "titulo": "Fase 1",
+        "texto": "Golpe y Mazazo."
+       },
+       {
+        "titulo": "Fase 2",
+        "texto": "Grito con columnas, siervos y Maldición."
+       },
+       {
+        "titulo": "Fase 3",
+        "secreto": true
+       }
+      ],
+      "habilidades": [
+       {
+        "nombre": "Golpe del Monarca",
+        "tipo": null,
+        "texto": "Cono delante del rey; se evita apartándose del frente."
+       },
+       {
+        "nombre": "Mazazo del Monarca",
+        "tipo": "DEFIENDETE",
+        "texto": "Al objetivo; ¡DEFIÉNDETE! (Muro de Escudos lo reduce)."
+       },
+       {
+        "nombre": "Grito Sepulcral",
+        "tipo": "ESCONDETE",
+        "texto": "Desde el trono; ¡ESCÓNDETE! tras una columna."
+       },
+       {
+        "nombre": "Llamado de los Muertos",
+        "tipo": null,
+        "texto": "Dos siervos; mientras vivan, el rey recibe la mitad de daño."
+       },
+       {
+        "nombre": "Maldición del Sepulcro",
+        "tipo": "INTERRUMPE",
+        "texto": "¡INTERRUMPE! (Golpe Aturdidor); si no, daña a todos."
+       }
+      ],
+      "avisos": [],
+      "heroica": [
+       {
+        "nombre": "Corona de ceniza"
+       },
+       {
+        "nombre": "Ceniza que cae"
+       },
+       {
+        "nombre": "El Rey olvida la piedad"
+       }
+      ],
+      "secreto": false
+     }
+    ]
+   },
+   {
+    "id": "abadia",
+    "elite": {
+     "vida": 3.0,
+     "danio": 1.8
+    },
+    "elites": [
+     {
+      "nombre": "Penitente de la Abadía",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 1800
+     },
+     {
+      "nombre": "Hermana de la Abadía",
+      "tipo": "sanador",
+      "propia": null,
+      "vida": 1350
+     },
+     {
+      "nombre": "Ahogado de la Nave",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 2100
+     }
+    ],
+    "camino": [],
+    "jefes": [
+     {
+      "orden": 1,
+      "nombre": "El Sacristán",
+      "final": false,
+      "lugar": null,
+      "vida": 3200,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "Apaga un candelabro de las esquinas cada 20 s y junto a cada candelabro apagado sale un Eco de Ceniza cada 8 s; se vuelve a encender USÁNDOLO (2 s). Enseña la regla de la región: donde hay luz, no hay ceniza."
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "LUZ",
+        "titulo": "¡LUZ!",
+        "habilidad": null,
+        "consejo": "Vuelve a encender el candelabro."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Agua hirviendo"
+       },
+       {
+        "nombre": "El Sacristán se enfurece"
+       }
+      ],
+      "secreto": false
+     },
+     {
+      "orden": 2,
+      "nombre": "El Campanero",
+      "final": false,
+      "lugar": "Crucero",
+      "vida": 4500,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "Badajo (cono) cada 10 s y Tañido cada 12 s (8 s bajo el 40 %): 3 franjas en PELIGRO y 1 SEGURA, 2,5 s, orden fijo 1-2-3-4-3-2-1."
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "MUEVETE",
+        "titulo": "¡MUÉVETE!",
+        "habilidad": "Badajo",
+        "consejo": "Se marca el suelo: sal de la zona roja antes de que se llene."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Penitentes"
+       },
+       {
+        "nombre": "Tañido"
+       }
+      ],
+      "secreto": false
+     },
+     {
+      "orden": 3,
+      "nombre": "Madre Sorda",
+      "final": true,
+      "lugar": "Sala capitular",
+      "vida": 12000,
+      "fases": [
+       {
+        "titulo": "Fase 1",
+        "texto": "Golpe de báculo, Ceniza que cae, Salmodia de Ceniza con lámparas que hay que ocupar (rotando por el Deslumbrado)."
+       },
+       {
+        "titulo": "Al 65 %",
+        "texto": "El agua sube una fila y salen Ahogados (−30 % de daño a la jefa mientras vivan)."
+       },
+       {
+        "titulo": "Bajo el 30 %",
+        "secreto": true
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "MUEVETE",
+        "titulo": "¡MUÉVETE!",
+        "habilidad": "Silencio",
+        "consejo": "El agua sube."
+       },
+       {
+        "tipo": "DEFIENDETE",
+        "titulo": "¡DEFIÉNDETE!",
+        "habilidad": "Golpe de báculo",
+        "consejo": "Golpe fuerte al marcado: defensa a tiempo o cura por delante."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Silencio"
+       },
+       {
+        "nombre": "Marea negra"
+       },
+       {
+        "nombre": "La Madre grita"
+       }
+      ],
+      "secreto": false
+     }
+    ]
+   },
+   {
+    "id": "bastion",
+    "elite": {
+     "vida": 3.0,
+     "danio": 1.8
+    },
+    "elites": [
+     {
+      "nombre": "Raquero del Bastión",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 2700
+     },
+     {
+      "nombre": "Raquero de Garfio del Bastión",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 2550
+     },
+     {
+      "nombre": "Farolero del Bastión",
+      "tipo": "ninguna",
+      "propia": "Su propia canalización interrumpible",
+      "vida": 2400
+     },
+     {
+      "nombre": "Eco de la Guarnición del Bastión",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 2100
+     },
+     {
+      "nombre": "Amortajado del Bastión",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 3300
+     },
+     {
+      "nombre": "Contramaestre del Bastión",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 3900
+     },
+     {
+      "nombre": "Gárgola del Bastión",
+      "tipo": "bestia",
+      "propia": null,
+      "vida": 3000
+     }
+    ],
+    "camino": [],
+    "jefes": [
+     {
+      "orden": 1,
+      "nombre": "Brea",
+      "final": false,
+      "lugar": "La Dársena",
+      "vida": 6000,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«Barriles de brea» por carriles (marca el carril 1,5 s y el barril baja una fila cada 0,8 s; deja brea que frena 8 s) y Garfio al más lejano (lo arrastra y 2 s después 45 %)."
+       },
+       {
+        "titulo": "Al 50 %",
+        "texto": "¡Abordaje! (2 raqueros)."
+       },
+       {
+        "titulo": "Bajo el 50 %",
+        "texto": "Dos carriles cada 12 s."
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "MUEVETE",
+        "titulo": "¡MUÉVETE!",
+        "habilidad": "Abordaje",
+        "consejo": "Raqueros por el este."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Charcos de brea"
+       },
+       {
+        "nombre": "Brea se enfurece"
+       }
+      ],
+      "secreto": false
+     },
+     {
+      "orden": 2,
+      "nombre": "El Archivero",
+      "final": false,
+      "lugar": "La Sala de las Cartas",
+      "vida": 8000,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«Rumbos» (dicta 3 rumbos, uno por segundo; luego 3 golpes de tinta cada 4,5 s: toda la sala recibe 40 % salvo la franja dictada en ese turno; nunca dos rumbos opuestos seguidos) y Sello de lacre (SEPÁRENSE)."
+       },
+       {
+        "titulo": "Al 50 %",
+        "texto": "2 Ecos."
+       },
+       {
+        "titulo": "Bajo el 50 %",
+        "texto": "4 rumbos, solo de palabra."
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "MUEVETE",
+        "titulo": "¡MUÉVETE!",
+        "habilidad": null,
+        "consejo": "Salen los ecos de la guarnición."
+       },
+       {
+        "tipo": "SEPARENSE",
+        "titulo": "¡SEPÁRENSE!",
+        "habilidad": "Sello de lacre",
+        "consejo": "Cada uno lleva su marca: sepárense para no sumar golpes."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Raqueros"
+       },
+       {
+        "nombre": "Onda de tinta"
+       }
+      ],
+      "secreto": false
+     },
+     {
+      "orden": 3,
+      "nombre": "Capitán Neral",
+      "final": true,
+      "lugar": "La Cámara de la Campana",
+      "vida": 18000,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«Luces falsas» cada 30 s con la barra Rompiente: quien no está en el cuarto del farol verdadero recibe 45 % y es empujado 2 casillas a la brecha (caer = foso del piso 10 y escala de vuelta); quien está con un farol falso, 60 % y Encallado 3 s."
+       },
+       {
+        "titulo": "Fase 1 (100-60)",
+        "texto": "El verdadero es blanco."
+       },
+       {
+        "titulo": "Fase 2 (60-30)",
+        "texto": "Iguales; la campana toca sola «tres y uno» y solo el verdadero late con cada golpe."
+       },
+       {
+        "titulo": "Fase 3 (< 30)",
+        "secreto": true
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "A_LA_LUZ",
+        "titulo": "¡A LA LUZ!",
+        "habilidad": "Rompiente",
+        "consejo": "Al cuarto del farol verdadero."
+       },
+       {
+        "tipo": "MUEVETE",
+        "titulo": "¡MUÉVETE!",
+        "habilidad": "Abordaje",
+        "consejo": "Bajan por las cuerdas."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Coraza de coral"
+       },
+       {
+        "nombre": "Cañonazos"
+       },
+       {
+        "nombre": "Neral hunde el barco"
+       }
+      ],
+      "secreto": false
+     }
+    ]
+   },
+   {
+    "id": "fundicion",
+    "elite": {
+     "vida": 3.0,
+     "danio": 1.8
+    },
+    "elites": [
+     {
+      "nombre": "Cíclope de Carga de la Fundición",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 3600
+     },
+     {
+      "nombre": "Guardia Colmillo de la Fundición",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 3900
+     },
+     {
+      "nombre": "Contrabandista de la Fundición",
+      "tipo": "distancia",
+      "propia": null,
+      "vida": 3000
+     },
+     {
+      "nombre": "Araña de Cristal de la Fundición",
+      "tipo": "bestia",
+      "propia": null,
+      "vida": 3300
+     },
+     {
+      "nombre": "Gusano de Fulgurita de la Fundición",
+      "tipo": "bestia",
+      "propia": null,
+      "vida": 4200
+     },
+     {
+      "nombre": "Elemental de Destello de la Fundición",
+      "tipo": "distancia",
+      "propia": null,
+      "vida": 3300
+     },
+     {
+      "nombre": "Golem de Vidrio de la Fundición",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 5400
+     },
+     {
+      "nombre": "Cíclope Fundidor de la Fundición",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 4500
+     }
+    ],
+    "camino": [],
+    "jefes": [
+     {
+      "orden": 1,
+      "nombre": "Hurgón",
+      "final": false,
+      "lugar": "La Sala de la Carga",
+      "vida": 9000,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«Fuelle» cada 18 s (barra de 2 s; viento de oeste a este: 35 % y empuja 3 a quien no tenga un yunque entre él y el fuelle; el yunque que para el viento se rompe y vuelve a los 30 s) y «Látigo» al más lejano que no es el tanque."
+       },
+       {
+        "titulo": "Al 50 %",
+        "texto": "¡A la carga!: 2 cautivos (1 con dos jugadores) en la cinta, que los lleva al horno en 20 s; usarlos (2 s) los salva («Agradecido»: el grupo se cura un 15 %); perder uno = «Horno vivo», +15 % al daño de Hurgón."
+       },
+       {
+        "titulo": "Fase 2",
+        "texto": "El fuelle sopla dos veces (oeste → este y norte → sur) y los yunques se rompen de un golpe."
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "ESCONDETE",
+        "titulo": "¡ESCÓNDETE!",
+        "habilidad": null,
+        "consejo": "Cúbrete detrás de algo sólido: lo que no te ve no te alcanza."
+       },
+       {
+        "tipo": "LIBERA",
+        "titulo": "¡LIBERA!",
+        "habilidad": "A la carga",
+        "consejo": "Libera a los cautivos de la cinta (úsalos, 2 s)."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Escoria fundida"
+       },
+       {
+        "nombre": "Hurgón se enfurece"
+       }
+      ],
+      "secreto": false
+     },
+     {
+      "orden": 2,
+      "nombre": "Vitra",
+      "final": false,
+      "lugar": "La Sala de los Soplos",
+      "vida": 11000,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«Burbuja» cada 14 s que va hacia el más lejano y estalla (3 × 3, 40 %) si le llega; un golpe la revienta."
+       },
+       {
+        "titulo": "Al 50 %",
+        "texto": "«Jaula de vidrio» cada 22 s sobre el sanador (inmóvil 5 s; si no se rompe en 8 s, estalla un 50 % a todos)."
+       },
+       {
+        "titulo": "Fase 2",
+        "texto": "Burbujas cada 11 s, dos a la vez."
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "ROMPE",
+        "titulo": "ROMPE",
+        "habilidad": "Burbuja de vidrio",
+        "consejo": null
+       },
+       {
+        "tipo": "ROMPE",
+        "titulo": "ROMPE",
+        "habilidad": "Jaula de vidrio",
+        "consejo": null
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Guardias Colmillo"
+       },
+       {
+        "nombre": "Estallido de vidrio"
+       }
+      ],
+      "secreto": false
+     },
+     {
+      "orden": 3,
+      "nombre": "Maese Urd",
+      "final": true,
+      "lugar": "La Cámara del Sol Roto",
+      "vida": 26000,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«Calor» (cada golpe al tanque, charcos y haz), «Colada» (3 charcos 2 × 2, 25 % y +2 Calor), «Temple» (barra de 8 s: quien tenga ≥ 3 de Calor queda encerrado en vidrio 4 s y recibe 60 %), pilas de agua (usar 1 s: Calor a 0; se vacían 6 s)."
+       },
+       {
+        "titulo": "Al 65 %",
+        "texto": "Salen Fundidores por las bocas."
+       },
+       {
+        "titulo": "Fase 2 (65-30)",
+        "texto": "La Lente Madre lanza un HAZ que barre la sala de oeste a este y los pilares de vidrio lo paran (y se parten)."
+       },
+       {
+        "titulo": "Fase 3 (< 30)",
+        "secreto": true
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "MUEVETE",
+        "titulo": "¡MUÉVETE!",
+        "habilidad": "Colada",
+        "consejo": "Se marca el suelo: sal de la zona roja antes de que se llene."
+       },
+       {
+        "tipo": "ENFRIATE",
+        "titulo": "¡ENFRÍATE!",
+        "habilidad": "Temple",
+        "consejo": "Con 3 de Calor o más, a una pila de agua."
+       },
+       {
+        "tipo": "AL_PILAR",
+        "titulo": "¡AL PILAR!",
+        "habilidad": "Haz de la Lente Madre",
+        "consejo": "Detrás de un pilar."
+       },
+       {
+        "tipo": "MUEVETE",
+        "titulo": "¡MUÉVETE!",
+        "habilidad": "Fundidores",
+        "consejo": "Salen de las bocas del horno."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Vidrio templado"
+       },
+       {
+        "nombre": "Colada"
+       },
+       {
+        "nombre": "Urd abre el horno"
+       }
+      ],
+      "secreto": false
+     }
+    ]
+   },
+   {
+    "id": "santuario",
+    "elite": {
+     "vida": 3.0,
+     "danio": 1.8
+    },
+    "elites": [
+     {
+      "nombre": "Retoño Arraigado del Santuario",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 4500
+     },
+     {
+      "nombre": "Zarcillo Errante del Santuario",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 4200
+     },
+     {
+      "nombre": "Oso de Musgo del Santuario",
+      "tipo": "bestia",
+      "propia": null,
+      "vida": 6300
+     },
+     {
+      "nombre": "Olvidado del Santuario",
+      "tipo": "distancia",
+      "propia": null,
+      "vida": 4500
+     },
+     {
+      "nombre": "Dríada Marchita del Santuario",
+      "tipo": "sanador",
+      "propia": null,
+      "vida": 3900
+     },
+     {
+      "nombre": "Lobo de Corteza del Santuario",
+      "tipo": "bestia",
+      "propia": null,
+      "vida": 4500
+     },
+     {
+      "nombre": "Ent de Raíz del Santuario",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 7200
+     },
+     {
+      "nombre": "Eco de Juramento del Santuario",
+      "tipo": "distancia",
+      "propia": null,
+      "vida": 5100
+     }
+    ],
+    "camino": [],
+    "jefes": [
+     {
+      "orden": 1,
+      "nombre": "Cardo el Podador",
+      "final": false,
+      "lugar": "El Jardín Podado",
+      "vida": 12000,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«Siembra» cada 20 s (3 semillas marcadas 3 × 3; a los 4 s brotan Zarcillos que sujetan 3 s a quien siga dentro; con 2 jugadores, 2 semillas)."
+       },
+       {
+        "titulo": "Al 55 %",
+        "texto": "«Poda» (¡JUNTOS!): ata con un hilo a dos jugadores (nunca el tanque, salvo con 2) y a los 6 s estalla: a ≤ 2 casillas, un 10 % a cada uno; si no, un 40 %."
+       },
+       {
+        "titulo": "Fase 2",
+        "texto": "4 semillas y la Poda cada 25 s."
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "MUEVETE",
+        "titulo": "¡MUÉVETE!",
+        "habilidad": "Siembra",
+        "consejo": "Sal de las marcas."
+       },
+       {
+        "tipo": "JUNTOS",
+        "titulo": "¡JUNTOS!",
+        "habilidad": "Poda",
+        "consejo": null
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Espinas"
+       },
+       {
+        "nombre": "Cardo se enfurece"
+       }
+      ],
+      "secreto": false
+     },
+     {
+      "orden": 2,
+      "nombre": "Mirra la Tejedora",
+      "final": false,
+      "lugar": "La Sala del Telar",
+      "vida": 15000,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "Cada 15 s «tiende un hilo» entre dos husos (la línea brilla 1,5 s y quema un 30 % al tocarla durante 10 s)."
+       },
+       {
+        "titulo": "Al 50 % (y al 25 %, con cuatro)",
+        "texto": "«Tres palabras» (RECUERDA): tres símbolos y tres pedestales; pisarlos en orden en 10 s da Hilo dorado (el grupo se cura un 10 %); equivocarse levanta un Eco y da a Mirra +25 % de daño 10 s."
+       },
+       {
+        "titulo": "Fase 2",
+        "texto": "Dos hilos a la vez."
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "MUEVETE",
+        "titulo": "¡MUÉVETE!",
+        "habilidad": null,
+        "consejo": "Se marca el suelo: sal de la zona roja antes de que se llene."
+       },
+       {
+        "tipo": "RECUERDA",
+        "titulo": "RECUERDA",
+        "habilidad": "Recuerda",
+        "consejo": null
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Zarcillos"
+       },
+       {
+        "nombre": "Red tensa"
+       }
+      ],
+      "secreto": false
+     },
+     {
+      "orden": 3,
+      "nombre": "Guardián de Corteza",
+      "final": true,
+      "lugar": "La Cámara del Corazón",
+      "vida": 35000,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«Golpe de la Raíz» cada 25 s (barra de 3 s, JURA): un golpe del 160 % de la vida del tanque que se reparte a partes iguales entre los Ligados a un mismo pilar a ≤ 10 casillas (usar un pilar, 2 s; dura 60 s); quien no está en el reparto lo recibe entero."
+       },
+       {
+        "titulo": "Fase 2 (65-35)",
+        "texto": "«Muda de corteza» cada 35 s (-95 % de daño hasta matar 3 retoños o 15 s) y «Gemido» cada 20 s (8 % a cada no Ligado)."
+       },
+       {
+        "titulo": "Fase 3 (< 35)",
+        "secreto": true
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "JURA",
+        "titulo": "JURA",
+        "habilidad": "Golpe de la Raíz",
+        "consejo": "Juren todos en el mismo pilar."
+       },
+       {
+        "tipo": "ROMPE",
+        "titulo": "ROMPE",
+        "habilidad": "Muda de corteza",
+        "consejo": "Maten los tres retoños."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Corteza"
+       },
+       {
+        "nombre": "Raíces"
+       },
+       {
+        "nombre": "El bosque despierta"
+       }
+      ],
+      "secreto": false
+     }
+    ]
+   },
+   {
+    "id": "archivo",
+    "elite": {
+     "vida": 3.0,
+     "danio": 1.8
+    },
+    "elites": [
+     {
+      "nombre": "Escultor Sordo del Archivo",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 6600
+     },
+     {
+      "nombre": "Ojo de Eco del Archivo",
+      "tipo": "distancia",
+      "propia": null,
+      "vida": 5100
+     },
+     {
+      "nombre": "Fantasma de Moho del Archivo",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 5700
+     },
+     {
+      "nombre": "Escarabajo Micobionte del Archivo",
+      "tipo": "bestia",
+      "propia": null,
+      "vida": 5700
+     },
+     {
+      "nombre": "Cobrador Menor del Archivo",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 6000
+     },
+     {
+      "nombre": "Fungosaurio del Archivo",
+      "tipo": "bestia",
+      "propia": null,
+      "vida": 8400
+     },
+     {
+      "nombre": "Hongo Hediondo del Archivo",
+      "tipo": "sanador",
+      "propia": null,
+      "vida": 6900
+     }
+    ],
+    "camino": [],
+    "jefes": [
+     {
+      "orden": 1,
+      "nombre": "Hifa la Archivera",
+      "final": false,
+      "lugar": "La Sala de las Fichas",
+      "vida": 22000,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«Cotejo» cada 22 s (barra de 6 s): cada jugador recibe un número 1-4 (con 3, 1-3; con 2, 1-2; los demás pedestales se apagan) y al terminar, quien no esté en el pedestal de su número recibe un 45 % y 2 s de aturdimiento. Cada 40 s, «Reclasificación» a mitad de barra: los números pasan +1 y hay 2 s para moverse (¡CAMBIAN!). Las Esporas Lectoras curan a Hifa hasta que se matan."
+       }
+      ],
+      "habilidades": [],
+      "avisos": [],
+      "heroica": [
+       {
+        "nombre": "Esporas"
+       },
+       {
+        "nombre": "Hifa se enfurece"
+       }
+      ],
+      "secreto": false
+     },
+     {
+      "orden": 2,
+      "nombre": "El Fiel de la Balanza",
+      "final": false,
+      "lugar": "La Sala del Pesaje",
+      "vida": 30000,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«Pesaje» cada 18 s (barra de 7 s): al terminar, el plato con MÁS peso se hunde y todos en él reciben un 70 % (el fiel central es neutro; empate, nadie)."
+       },
+       {
+        "titulo": "Fase 2 (65-30 %)",
+        "texto": "«Contrapesos», 3 Contrapesos salen a un plato y CUENTAN como peso: se matan o se cambia de plato."
+       },
+       {
+        "titulo": "Fase 3 (< 30 %)",
+        "texto": "El fiel se llena de Recargo: quien lo pise al terminar queda marcado 20 s (+20 % de daño recibido) pero absorbe el Pesaje: el plato hundido recibe la mitad."
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "PESAJE",
+        "titulo": "PESAJE",
+        "habilidad": "Pesaje",
+        "consejo": "Repártanse entre los dos platos."
+       },
+       {
+        "tipo": "INTERRUMPE",
+        "titulo": "¡INTERRUMPE!",
+        "habilidad": "Contrapesos en el plato",
+        "consejo": "Está canalizando: córtalo antes de que se llene la barra."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Fantasmas de moho"
+       },
+       {
+        "nombre": "Golpe de balanza"
+       }
+      ],
+      "secreto": false
+     },
+     {
+      "orden": 3,
+      "nombre": "El Tasador",
+      "final": true,
+      "lugar": "La Cámara de la Tasación",
+      "vida": 52000,
+      "fases": [
+       {
+        "titulo": "Fase 1 (100-65 %)",
+        "texto": "«Tasación» cada 25 s (barra de 6 s, nunca al tanque si hay otro): se levanta el Recibo del tasado (su copia hostil, 50 % de su vida); si no muere en 15 s, el tasado recibe un 60 % y el Tasador se cura un 5 %."
+       },
+       {
+        "titulo": "Transición (3 s, inmune)",
+        "texto": "Se vuelve inmune un momento y en pantalla aparece ¡LÁMPARAS!"
+       },
+       {
+        "titulo": "Fase 2 (65-30 %)",
+        "texto": "Inmune mientras quede alguna lámpara ENCENDIDA; enciende una cada 20 s; apagar una (usarla, 1 s) le quita un 3 %; si están todas apagadas a la vez, 6 s de daño doble."
+       },
+       {
+        "titulo": "Fase 3 (< 30 %)",
+        "secreto": true
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "TASACION",
+        "titulo": "TASACIÓN",
+        "habilidad": "Tasación",
+        "consejo": null
+       },
+       {
+        "tipo": "TU_RECIBO",
+        "titulo": "¡TU RECIBO!",
+        "habilidad": "Tu recibo",
+        "consejo": "Mátenlo en 15 s."
+       },
+       {
+        "tipo": "APAGUEN",
+        "titulo": "¡APAGUEN!",
+        "habilidad": "Apaguen",
+        "consejo": "Una lámpara encendida."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Sello del Tasador"
+       },
+       {
+        "nombre": "Tasación"
+       },
+       {
+        "nombre": "El Tasador cobra todo"
+       }
+      ],
+      "secreto": false
+     }
+    ]
+   },
+   {
+    "id": "bateria",
+    "elite": {
+     "vida": 3.0,
+     "danio": 1.8
+    },
+    "elites": [
+     {
+      "nombre": "Centinela de la Batería",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 7800
+     },
+     {
+      "nombre": "Chispa de la Batería",
+      "tipo": "distancia",
+      "propia": null,
+      "vida": 5400
+     },
+     {
+      "nombre": "Grifo de la Batería",
+      "tipo": "bestia",
+      "propia": null,
+      "vida": 6300
+     },
+     {
+      "nombre": "Rinoceronte de la Batería",
+      "tipo": "bestia",
+      "propia": null,
+      "vida": 7500
+     },
+     {
+      "nombre": "Buscador de la Batería",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 6600
+     },
+     {
+      "nombre": "Elemental de la Batería",
+      "tipo": "distancia",
+      "propia": null,
+      "vida": 6600
+     },
+     {
+      "nombre": "Behemot de la Batería",
+      "tipo": "bestia",
+      "propia": null,
+      "vida": 9900
+     },
+     {
+      "nombre": "Arpía de la Batería",
+      "tipo": "bestia",
+      "propia": null,
+      "vida": 5700
+     }
+    ],
+    "camino": [],
+    "jefes": [
+     {
+      "orden": 1,
+      "nombre": "La Veleta",
+      "final": false,
+      "lugar": "El Patio de Armas",
+      "vida": 27000,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«Rumbo» cada 20 s (barra de 6 s): anuncia de dónde sopla (norte, este, sur u oeste); al terminar, una ráfaga barre el patio y quien no esté A SOTAVENTO de un parapeto (la casilla justo detrás, mirando desde el viento) recibe un 45 % y sale empujado 2 casillas. Cada 40 s, «Contragiro» a mitad de barra: el viento gira y hay 2 s para cambiar de lado. Remolinos (adds) que empujan."
+       }
+      ],
+      "habilidades": [],
+      "avisos": [],
+      "heroica": [
+       {
+        "nombre": "Rayos"
+       },
+       {
+        "nombre": "La Veleta se enfurece"
+       }
+      ],
+      "secreto": false
+     },
+     {
+      "orden": 2,
+      "nombre": "El Condensador",
+      "final": false,
+      "lugar": "La Sala de las Bobinas",
+      "vida": 36000,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«Polaridad» cada 18 s (barra de 7 s): cada jugador recibe + o − (mitad y mitad); al terminar, quien tenga a ≤ 2 a otro de su MISMO signo recibe un 60 %."
+       },
+       {
+        "titulo": "Fase 2 (65-30 %)",
+        "texto": "Dos Bobinas se encienden en los extremos de la sala y lo curan hasta que se matan."
+       },
+       {
+        "titulo": "Fase 3 (< 30 %)",
+        "texto": "La polaridad se invierte a mitad de barra (2 s para recolocarse)."
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "INTERRUMPE",
+        "titulo": "¡INTERRUMPE!",
+        "habilidad": "Bobinas",
+        "consejo": "Mátenlas, cargan al Condensador."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Elementales"
+       },
+       {
+        "nombre": "Descarga"
+       }
+      ],
+      "secreto": false
+     },
+     {
+      "orden": 3,
+      "nombre": "El Mariscal Lorre",
+      "final": true,
+      "lugar": "El Puesto de Mando",
+      "vida": 62000,
+      "fases": [
+       {
+        "titulo": "Fase 1 (100-65 %)",
+        "texto": "«Salva» cada 20 s (2 filas y 2 columnas marcadas 2,5 s; con 2 jugadores, 1 y 1): 55 %."
+       },
+       {
+        "titulo": "Transición (3 s, inmune)",
+        "texto": "Se vuelve inmune un momento y en pantalla aparece ¡ESCUDO!"
+       },
+       {
+        "titulo": "Fase 2 (65-30 %)",
+        "texto": "Inmune tras el escudo de tormenta; cuatro palancas en las esquinas (con 2 jugadores, 2; con 3, 3): si DOS se bajan con menos de 2 s de diferencia, el escudo cae 8 s (daño doble los 4 primeros). Salva cada 25 s."
+       },
+       {
+        "titulo": "Fase 3 (< 30 %)",
+        "secreto": true
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "SALVA",
+        "titulo": "SALVA",
+        "habilidad": "Salva",
+        "consejo": "Sal de las filas y columnas marcadas."
+       },
+       {
+        "tipo": "ESCUDO",
+        "titulo": "¡ESCUDO!",
+        "habilidad": "Escudo",
+        "consejo": "Bajen dos palancas a la vez."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Pararrayos"
+       },
+       {
+        "nombre": "Tormenta"
+       },
+       {
+        "nombre": "Lorre desata el cielo"
+       }
+      ],
+      "secreto": false
+     }
+    ]
+   },
+   {
+    "id": "palacio",
+    "elite": {
+     "vida": 3.0,
+     "danio": 1.8
+    },
+    "elites": [
+     {
+      "nombre": "Caballero del Palacio",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 9300
+     },
+     {
+      "nombre": "Eco del Palacio",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 7500
+     },
+     {
+      "nombre": "Estatua del Palacio",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 10800
+     },
+     {
+      "nombre": "Penitente del Palacio",
+      "tipo": "sanador",
+      "propia": null,
+      "vida": 7800
+     },
+     {
+      "nombre": "Ánima del Palacio",
+      "tipo": "distancia",
+      "propia": null,
+      "vida": 7800
+     },
+     {
+      "nombre": "Guardián del Palacio",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 11700
+     }
+    ],
+    "camino": [],
+    "jefes": [
+     {
+      "orden": 1,
+      "nombre": "El Heraldo de la Regencia",
+      "final": false,
+      "lugar": "El Salón del Pregón",
+      "vida": 32000,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«Proclama» cada 20 s (barra de 5 s), uno de los tres decretos de la región: QUIETUD (al terminar, quien se movió más de 1 casilla desde que empezó: 45 %), SÉQUITO (quien no tiene a otro jugador a ≤ 2: 45 %) o LUTO (quien le golpeó durante la barra: 45 %). Nunca el mismo dos veces seguidas. Pregoneros (adds) que empujan."
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "PROCLAMA",
+        "titulo": "PROCLAMA",
+        "habilidad": "Proclama",
+        "consejo": null
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Decretos"
+       },
+       {
+        "nombre": "El Heraldo se enfurece"
+       }
+      ],
+      "secreto": false
+     },
+     {
+      "orden": 2,
+      "nombre": "La Jurada Mayor",
+      "final": false,
+      "lugar": "La Sala del Veredicto",
+      "vida": 43000,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«Veredicto» cada 22 s (barra de 7 s): un Acusado (no el tanque si hay más); al terminar, si hay al menos dos losas del voto ocupadas por OTROS jugadores (con 2 jugadores, una), queda absuelto y la Jurada pierde un 4 %; si no, el Acusado recibe un 70 %."
+       },
+       {
+        "titulo": "Fase 2 (60-30 %)",
+        "texto": "Dos Jurados que la curan hasta que se matan."
+       },
+       {
+        "titulo": "Fase 3 (< 30 %)",
+        "texto": "Dos Acusados a la vez (con 3 o más)."
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "VEREDICTO",
+        "titulo": "VEREDICTO",
+        "habilidad": "Veredicto",
+        "consejo": "Los demás, a las losas negras del voto."
+       },
+       {
+        "tipo": "INTERRUMPE",
+        "titulo": "¡INTERRUMPE!",
+        "habilidad": "Jurados",
+        "consejo": "Mátenlos, votan con ella."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Ecos del jurado"
+       },
+       {
+        "nombre": "Veredicto"
+       }
+      ],
+      "secreto": false
+     },
+     {
+      "orden": 3,
+      "nombre": "El Regente de los Ecos",
+      "final": true,
+      "lugar": "El Salón del Trono",
+      "vida": 74000,
+      "fases": [
+       {
+        "titulo": "Fase 1 (100-65 %)",
+        "texto": "«Eco» cada 16 s (3 × 3 bajo dos jugadores, aviso 2 s, 50 %; 3 s después se repite en las mismas casillas)."
+       },
+       {
+        "titulo": "Transición (3 s, inmune)",
+        "texto": "Se vuelve inmune un momento y en pantalla aparece ¡VOCES!"
+       },
+       {
+        "titulo": "Fase 2 (65-30 %)",
+        "texto": "«Las Voces» cada 25 s: tres Ecos del Regente; solo uno HABLA; mientras viva alguno, el Regente es inmune; matar al que habla calla a los otros; matar a uno que no habla: grito, 15 % a todos."
+       },
+       {
+        "titulo": "Fase 3 (< 30 %)",
+        "secreto": true
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "MUEVETE",
+        "titulo": "¡MUÉVETE!",
+        "habilidad": "Eco",
+        "consejo": "Sal y no vuelvas (se repite)."
+       },
+       {
+        "tipo": "VOCES",
+        "titulo": "¡VOCES!",
+        "habilidad": "Voces",
+        "consejo": "Maten al eco que HABLA."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Voz del trono"
+       },
+       {
+        "nombre": "Pendones"
+       },
+       {
+        "nombre": "El Regente ordena"
+       }
+      ],
+      "secreto": false
+     }
+    ]
+   },
+   {
+    "id": "camara",
+    "elite": {
+     "vida": 3.0,
+     "danio": 1.8
+    },
+    "elites": [
+     {
+      "nombre": "Custodio de la Cámara",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 11100
+     },
+     {
+      "nombre": "Elector de la Cámara",
+      "tipo": "sanador",
+      "propia": null,
+      "vida": 8700
+     },
+     {
+      "nombre": "Ígneo de la Cámara",
+      "tipo": "distancia",
+      "propia": null,
+      "vida": 8400
+     },
+     {
+      "nombre": "Golem de la Cámara",
+      "tipo": "cuerpo",
+      "propia": null,
+      "vida": 11700
+     },
+     {
+      "nombre": "Portaantorchas de la Cámara",
+      "tipo": "distancia",
+      "propia": null,
+      "vida": 8700
+     },
+     {
+      "nombre": "Acechador de la Cámara",
+      "tipo": "bestia",
+      "propia": null,
+      "vida": 9300
+     }
+    ],
+    "camino": [],
+    "jefes": [
+     {
+      "orden": 1,
+      "nombre": "El Carcelero de Ascuas",
+      "final": false,
+      "lugar": "La Sala de los Grilletes",
+      "vida": 38000,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«Grilletes» cada 20 s (8 s): encadena a dos jugadores (no al tanque si hay otro); cada segundo que estén a más de 3 casillas, un 8 % a los dos. Con 2 jugadores, los dos. «Chispas» cada 25 s: persiguen a alguien y estallan al alcanzarlo (25 %): hay que correr o matarlas."
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "GRILLETES",
+        "titulo": "GRILLETES",
+        "habilidad": "Grilletes",
+        "consejo": null
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Brasas"
+       },
+       {
+        "nombre": "El Carcelero se enfurece"
+       }
+      ],
+      "secreto": false
+     },
+     {
+      "orden": 2,
+      "nombre": "La Lectora de Cadencias",
+      "final": false,
+      "lugar": "La Sala de las Cadencias",
+      "vida": 51000,
+      "fases": [
+       {
+        "titulo": "Desde el primer golpe",
+        "texto": "«Cadencia» cada 22 s: lee la cadencia de uno de los ocho faros apagados (p. ej. «dos y dos») y golpea una mitad de la sala (oeste o este, la raya de basalto cuenta para las dos) tantas veces como el primer número, luego la otra mitad tantas como el segundo… (12 % por golpe, 1,5 s entre golpes). Hay que cambiar de mitad al compás."
+       },
+       {
+        "titulo": "Fase 2 (< 50 %)",
+        "texto": "Dos Lentes Rotas que mientras vivan suben el golpe al 18 % y acortan el compás a 1,1 s."
+       }
+      ],
+      "habilidades": [],
+      "avisos": [
+       {
+        "tipo": "CADENCIA",
+        "titulo": "CADENCIA",
+        "habilidad": "Cadencia",
+        "consejo": null
+       },
+       {
+        "tipo": "INTERRUMPE",
+        "titulo": "¡INTERRUMPE!",
+        "habilidad": "Lentes Rotas",
+        "consejo": "Rómpanlas, afinan la cadencia."
+       }
+      ],
+      "heroica": [
+       {
+        "nombre": "Ígneos"
+       },
+       {
+        "nombre": "Cadencia rota"
+       }
+      ],
+      "secreto": false
+     },
+     {
+      "orden": 3,
+      "nombre": "El Portaascuas",
+      "final": true,
+      "lugar": "El Salón del Sello",
+      "vida": 89000,
+      "fases": [
+       {
+        "titulo": "Todo",
+        "secreto": true
+       }
+      ],
+      "habilidades": [],
+      "avisos": [],
+      "heroica": [
+       {
+        "secreto": true
+       },
+       {
+        "secreto": true
+       },
+       {
+        "secreto": true
+       }
+      ],
+      "secreto": true
+     }
+    ]
+   }
+  ],
+  "raids": [
+   {
+    "id": "r1",
+    "nombre": "El Primer Farero",
+    "jugadores": 10,
+    "nivel": "100",
+    "donde": "Bajo el faro de Vigilia: sótano de la torre, la cámara donde se hizo el primer sacrificio.",
+    "duracion": "75-90",
+    "tema": "braseros y posiciones por casillas",
+    "jefes": [
+     {
+      "nombre": "Los Guardianes de Brasa",
+      "pista": "dos objetivos"
+     },
+     {
+      "secreto": true,
+      "final": false
+     },
+     {
+      "secreto": true,
+      "final": false
+     },
+     {
+      "secreto": true,
+      "final": true
+     }
+    ]
+   },
+   {
+    "id": "r2",
+    "nombre": "La Voz del Pozo",
+    "jugadores": 20,
+    "nivel": "100",
+    "donde": "Profundidad bajo la grieta del Faro del Umbral (región 10), tras el final de campaña.",
+    "duracion": "110-140",
+    "tema": "deuda de memoria, refugios y sincronización de sellos",
+    "jefes": [
+     {
+      "secreto": true,
+      "final": false
+     },
+     {
+      "secreto": true,
+      "final": false
+     },
+     {
+      "secreto": true,
+      "final": false
+     },
+     {
+      "secreto": true,
+      "final": false
+     },
+     {
+      "secreto": true,
+      "final": true
+     }
+    ]
+   },
+   {
+    "id": "ciudadela",
+    "nombre": "La Ciudadela del Faro Muerto",
+    "jugadores": "10 o 20",
+    "nivel": "100",
+    "donde": "Más allá del Umbral de Brasa: el cierre de la expansión.",
+    "duracion": null,
+    "tema": null,
+    "alas": [
+     {
+      "nombre": "La Escollera",
+      "jefes": [
+       {
+        "secreto": true
+       },
+       {
+        "secreto": true
+       },
+       {
+        "secreto": true
+       }
+      ]
+     },
+     {
+      "nombre": "El Claustro de Ceniza",
+      "jefes": [
+       {
+        "secreto": true
+       },
+       {
+        "secreto": true
+       },
+       {
+        "secreto": true
+       }
+      ]
+     },
+     {
+      "nombre": "La Torre de las Nueve Voces",
+      "jefes": [
+       {
+        "secreto": true
+       },
+       {
+        "secreto": true
+       },
+       {
+        "secreto": true
+       }
+      ]
+     },
+     {
+      "nombre": "La Linterna Apagada",
+      "jefes": [
+       {
+        "secreto": true
+       },
+       {
+        "secreto": true
+       },
+       {
+        "secreto": true
+       }
+      ]
+     }
+    ],
+    "jefes": [
+     {
+      "secreto": true
+     },
+     {
+      "secreto": true
+     },
+     {
+      "secreto": true
+     },
+     {
+      "secreto": true
+     },
+     {
+      "secreto": true
+     },
+     {
+      "secreto": true
+     },
+     {
+      "secreto": true
+     },
+     {
+      "secreto": true
+     },
+     {
+      "secreto": true
+     },
+     {
+      "secreto": true
+     },
+     {
+      "secreto": true
+     },
+     {
+      "secreto": true
+     }
+    ]
+   }
+  ]
  }
 }

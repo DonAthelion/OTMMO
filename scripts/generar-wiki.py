@@ -7,6 +7,9 @@ Genera web/portada/plugin/otmmo/wiki.json (la wiki de la portada) desde los dato
   monstruos           definir({...}) de server/scripts/monstruos/*.lua y <dungeon>/monstruos.lua
   regiones            server/scripts/zonas.lua (lo que está en el mapa) + tabla §6 de la Biblia del mundo (vault)
   raids               vault OT-MMO/raids/plan-raids.md (solo diseño: se marcan como «en diseño»)
+  bestiario           por dungeon: élites (<id>/plano.lua, dungeon_elite.lua, dungeon_balance.lua), jefes (cabecera y
+                      secciones «J1 · …» de <id>/<id>.lua con sus Avisos), heroica (heroicas/mecanicas.lua); raids del
+                      vault y la plantilla del cliente (modules/game_raid). Qué se guarda en secreto: SECRETOS, abajo.
 
 No inventa nada: lo que no se encuentra no sale. Volver a correrlo cuando cambien los scripts:
     python3 scripts/generar-wiki.py
@@ -48,6 +51,15 @@ DUNGEONS = [
     ("palacio", "Ruinas de Ardamar"), ("camara", "Umbral de Brasa"),
 ]
 # Archivo de monstruos -> región.
+# Bestiario: lo que la wiki NO cuenta todavía (decisión del usuario, 27-oct: «si quieres dejar algunos como desconocidos,
+# hazlo»). Único sitio que lo decide; lo secreto no se escribe en wiki.json (que se sirve tal cual), solo su marca.
+# Para destaparlo: cambiar aquí y volver a correr este script (y luego scripts/generar-atlas.py).
+SECRETOS = {
+    "ultima_fase_jefe_final": True,     # la última fase (o lo que pasa al bajarle la vida) del jefe final de cada dungeon
+    "heroica_efectos": True,            # en heroica se ven los NOMBRES de las mecánicas nuevas, no qué hacen
+    "jefes_enteros": {"El Portaascuas"},  # jefes de los que no se cuenta nada (el final de la campaña)
+    "raid_jefes_visibles": {"R1": 1, "R2": 0, "ciudadela": 0},  # cuántos jefes de cada raid se nombran, por orden
+}
 MONSTRUOS_REGION = {
     "bosque": "Bosque del Tuerto", "tierras_altas": "Tierras Altas", "cenagal": "Marismas de Cenagal",
     "costa": "Costa de las Campanas", "cicatriz": "Cicatriz de Vidrio", "raiz": "Isla de la Raíz Antigua",
@@ -389,6 +401,424 @@ def raids():
     return {"estado": estado.group(1) if estado else "solo diseño", "lista": out}
 
 
+# --- Bestiario -----------------------------------------------------------------------------------------------------
+# Lo que pinta el cliente (modules/game_avisos) en el aviso grande de cada tipo, y qué hacer cuando el propio aviso no lo
+# dice. Solo los tipos de siempre (combate/avisos.lua, Avisos.TIPOS); los nuevos de cada jefe traen su instrucción.
+AVISO_TITULO = {
+    "MUEVETE": "¡MUÉVETE!", "SEPARENSE": "¡SEPÁRENSE!", "AGRUPENSE": "¡AGRÚPENSE!", "INTERRUMPE": "¡INTERRUMPE!",
+    "DEFIENDETE": "¡DEFIÉNDETE!", "ESCONDETE": "¡ESCÓNDETE!", "AL_VERDE": "¡AL VERDE!", "TASACION": "TASACIÓN",
+    "LIQUIDACION": "LIQUIDACIÓN", "ENFRIATE": "¡ENFRÍATE!", "AL_PILAR": "¡AL PILAR!", "LIBERALO": "¡LIBÉRALO!",
+    "TU_RECIBO": "¡TU RECIBO!", "LAMPARAS": "¡LÁMPARAS!", "APAGUEN": "¡APAGUEN!", "CAMBIAN": "¡CAMBIAN!",
+    "JUNTOS": "¡JUNTOS!", "TOCA": "¡TOCA!", "ESCUDO": "¡ESCUDO!", "PALANCAS": "¡PALANCAS!", "VOCES": "¡VOCES!",
+    "LUZ": "¡LUZ!", "A_LA_LUZ": "¡A LA LUZ!", "LIBERA": "¡LIBERA!",
+}
+AVISO_CONTRA = {
+    "MUEVETE": "Se marca el suelo: sal de la zona roja antes de que se llene.",
+    "SEPARENSE": "Cada uno lleva su marca: sepárense para no sumar golpes.",
+    "AGRUPENSE": "Júntense: el golpe se reparte entre los que están cerca.",
+    "INTERRUMPE": "Está canalizando: córtalo antes de que se llene la barra.",
+    "DEFIENDETE": "Golpe fuerte al marcado: defensa a tiempo o cura por delante.",
+    "ESCONDETE": "Cúbrete detrás de algo sólido: lo que no te ve no te alcanza.",
+}
+# Los avisos del servidor a veces hablan de vosotros; la wiki, en español neutro.
+NEUTRO = {"jurad": "juren", "matad": "maten", "matadlas": "mátenlas", "matadlo": "mátenlo", "matadla": "mátenla",
+          "apagadlas": "apáguenlas", "repartíos": "repártanse", "bajad": "bajen", "sostened": "sostengan",
+          "rompedlas": "rómpanlas", "matadlos": "mátenlos", "apagadla": "apáguenla", "usadla": "úsenla", "usadlos": "úsenlos", "id": "vayan"}
+COLGANTES = {"a", "al", "de", "del", "hacia", "sobre", "junto", "en", "con", "y"}
+
+
+def neutro(t):
+    def f(m):
+        w = m.group(0)
+        r = NEUTRO.get(w.lower())
+        if not r:
+            return w
+        return r[0].upper() + r[1:] if w[0].isupper() else r
+    return re.sub(r"\b[\wáéíóúñ]+\b", f, t)
+
+
+def punto(t):
+    t = t.strip().replace(" — ", ": ").replace("—", ", ")  # sin rayas largas en la web
+    return t if not t or t[-1] in ".!?»…" or t.endswith(".»") else t.rstrip(".;,") + "."
+
+
+def mayus(t):
+    return t[0:1].upper() + t[1:] if t else t
+
+
+def cabecera_lua(txt):
+    out = []
+    for l in txt.split("\n"):
+        if not l.startswith("--"):
+            break
+        out.append(l)
+    return out
+
+
+def bloques_recorrido(txt):
+    """«--   1. z7 · …» y sus líneas de continuación (cabecera de cada dungeon): un texto por sección."""
+    bloques, actual = {}, None
+    for l in cabecera_lua(txt):
+        m = re.match(r"^--\s{2,}(\d)\. (.*)$", l)
+        if m:
+            actual = int(m.group(1))
+            bloques[actual] = m.group(2).strip()
+        elif actual and re.match(r"^--\s{4,}\S", l):
+            bloques[actual] += " " + l[2:].strip()
+        else:
+            actual = None
+    return bloques
+
+
+def dos_puntos_libres(t, desde):
+    """Primer «:» fuera de paréntesis a partir de `desde`."""
+    prof = 0
+    for i in range(desde, len(t)):
+        c = t[i]
+        if c == "(":
+            prof += 1
+        elif c == ")":
+            prof = max(0, prof - 1)
+        elif c == ":" and prof == 0:
+            return i
+    return -1
+
+
+def texto_jefe(bloque, orden, nombres):
+    """La pelea de un jefe tal como la cuenta la cabecera: de «J1 Nombre…:» hasta «Al morir»."""
+    i = bloque.find(f"J{orden} ")
+    if i < 0:
+        for n in nombres:
+            i = bloque.find(n)
+            if i >= 0:
+                break
+    if i < 0:
+        return "", None
+    resto = bloque[i:]
+    corte = re.search(r"\s(?:Al morir|\[)", resto)
+    cuerpo = resto[:corte.start()] if corte else resto
+    c = dos_puntos_libres(cuerpo, 0)
+    lugar = None
+    if c >= 0:
+        t = cuerpo[c + 1:]
+        m = re.search(r" en (?:su |el |la |los |las )?((?:[A-ZÁÉÍÓÚ]|fosa|isla)[^(:]*?)(?:\s*\([^)]*\))?$", cuerpo[:c])
+        lugar = mayus(m.group(1).strip()) if m else None
+    else:  # «J3 Rey Hueco (las tres fases de siempre: A; B; C).»
+        m = re.search(r"\(([^()]*)\)", cuerpo)
+        t = m.group(1) if m else ""
+        t = re.sub(r"^[^:]*:\s*", "", t)
+    t = re.sub(r"\s*\([^()]*presenta[^()]*\)", "", t)  # notas de diseño («presenta el Golpe del Monarca»)
+    t = re.sub(r"\s*→[^)]*$", "", t)
+    return t.strip().rstrip(".").strip(), lugar
+
+
+FASE = re.compile(r"(?:^|(?<=[.;!] ))(?=(?:[Ff]ase \d|Transición|Al \d+ %|Bajo (?:el )?\d+ %|Bajo el \d+ %))")
+
+
+def fases_de(t):
+    """Parte el texto de la pelea en fases: «Fase 2 (65-30 %): …», «Al 50 %: …», «Transición (3 s, inmune): …»."""
+    if not t:
+        return []
+    t = re.sub(r",? y,? al (\d+) %(?: y al (\d+) %)?,\s*",
+               lambda m: ". Al " + m.group(1) + " %" + (" y al " + m.group(2) + " %" if m.group(2) else "") + ": ", t)
+    t = re.sub(r";\s*al (\d+) %:?\s*", r". Al \1 %: ", t)
+    t = re.sub(r";\s*bajo el (\d+) %:?\s*", r". Bajo el \1 %: ", t)
+    if ";" in t and "fase" not in t.lower() and t.count(";") >= 2 and len(t) < 160:  # «Golpe y Mazazo; Grito…; Furia…»
+        partes = [p.strip() for p in t.split(";")]
+        return [{"titulo": f"Fase {k + 1}", "texto": punto(mayus(p))} for k, p in enumerate(partes)]
+    out = []
+    for trozo in [x.strip() for x in FASE.split(t) if x.strip()]:
+        m = re.match(r"^([Ff]ase \d(?: \([^)]*\))?|Transición(?: \([^)]*\))?|Al \d+ %(?: y al \d+ %)?(?: \([^)]*\))?|Bajo (?:el )?\d+ %)[:,]?\s*(.*)$", trozo, re.S)
+        if m:
+            titulo, texto = mayus(m.group(1)), m.group(2)
+        else:
+            titulo, texto = ("Desde el primer golpe" if not out else "Después"), trozo
+        texto = mayus(texto.strip().rstrip(".;").strip())
+        if texto:
+            out.append({"titulo": titulo, "texto": punto(texto)})
+        if titulo.startswith("Transición") and re.fullmatch(r"¡[^!]+!\.?", texto or ""):
+            out[-1]["texto"] = "Se vuelve inmune un momento y en pantalla aparece " + texto.rstrip(".")
+        elif not texto and titulo.startswith("Transición"):
+            out.append({"titulo": titulo, "texto": "El jefe se vuelve inmune un momento: prepárense para lo que viene."})
+    return out
+
+
+def secciones_codigo(txt):
+    """Trozos de código «-- J1 · Nombre (lugar) ----» hasta la siguiente sección: { orden: (lugar, texto) }."""
+    out = {}
+    marcas = list(re.finditer(r"^-- (?:── )?(?:J(\d) · )?([^\n]*?)\s*[─-]{6,}\s*$", txt, re.M))
+    for k, m in enumerate(marcas):
+        if not m.group(1):
+            continue
+        fin = marcas[k + 1].start() if k + 1 < len(marcas) else len(txt)
+        lugar = re.search(r"\(([^)]*)\)\s*$", m.group(2))
+        out[int(m.group(1))] = (mayus(lugar.group(1)) if lugar and not lugar.group(1).startswith("la de") else None,
+                                txt[m.start():fin])
+    return out
+
+
+def avisos_de(codigo):
+    """Avisos.anunciar/zona/temporizador con su tipo (tipo("NUEVO", "VIEJO") → el nuevo) y su primer texto literal."""
+    out = []
+    for m in re.finditer(r"Avisos\.(?:anunciar|zona|temporizador)\(\{([^\n]*)", codigo):
+        c = m.group(1)
+        tp = re.search(r'tipo = (?:tipo\()?"(\w+)"', c)
+        hb = re.search(r'habilidad = "((?:[^"\\]|\\.)*)"', c)
+        out.append((tp.group(1) if tp else None, lua_texto(hb.group(1)) if hb else None))
+    return out
+
+
+def aviso_jugador(tipo, texto):
+    """(tipo, texto del aviso) → { titulo, habilidad, consejo } en lenguaje de jugador."""
+    habilidad, consejo = None, None
+    if texto:
+        colgante = texto.endswith(" ")
+        t = neutro(texto.strip())
+        m = re.match(r"^(¡?[^:!]+?!?)(?::\s*|!\s+)(.*)$", t)
+        if m:
+            habilidad, consejo = m.group(1).strip("¡! "), m.group(2).strip()
+        elif len(t.split()) >= 5:  # «¡Vuelve a encender el candelabro!»: es la instrucción, no el nombre
+            consejo = t.strip("¡! ")
+        else:
+            habilidad = t.strip("¡! ")
+        if colgante:  # «Burbuja de vidrio hacia » .. nombre: se queda lo que se entiende solo
+            if consejo:
+                consejo = None
+            else:
+                palabras = habilidad.split()
+                while palabras and palabras[-1].lower() in COLGANTES:
+                    palabras.pop()
+                habilidad = " ".join(palabras)
+        if consejo:
+            consejo = punto(mayus(consejo))
+    if not consejo:
+        consejo = AVISO_CONTRA.get(tipo)
+    return {"tipo": tipo, "titulo": AVISO_TITULO.get(tipo, (tipo or "").replace("_", " ")),
+            "habilidad": habilidad or None, "consejo": consejo}
+
+
+def habilidades_hab(codigo):
+    """Tablas HAB.x = { -- Nombre: qué hace (la máquina de estados del Rey Hueco)."""
+    out = []
+    for m in re.finditer(r"^HAB\.\w+ = \{ -- ([^\n]+)\n\s*nombre = \"([^\"]+)\"(?:, tipo = \"(\w+)\")?", codigo, re.M):
+        com = m.group(1)
+        texto = com.split(":", 1)[1].strip() if ":" in com else ""
+        out.append({"nombre": lua_texto(m.group(2)), "tipo": m.group(3), "texto": punto(mayus(neutro(texto)))})
+    return out
+
+
+def elite_info():
+    txt = leer(SCRIPTS / "dungeon_elite.lua")
+    habil = {}
+    for l in cabecera_lua(txt):
+        m = re.match(r"^--\s{5,}(cuerpo|distancia|sanador|bestia)\s+([^:]+):\s*(.+)$", l)
+        if m:
+            t = m.group(3).strip()
+            t = re.sub(r"\(aviso (\w+) a su objetivo\)", lambda x: "(su objetivo ve ¡" + x.group(1) + "!)", t)
+            habil[m.group(1)] = {"nombre": m.group(2).strip(), "texto": mayus(t).rstrip(".") + "."}
+    tipos = {}
+    for k, v, com in re.findall(r'\["([^"]+)"\] = "(\w+)",?(?: -- ([^\n]*))?', re.search(r"E\.TIPOS = \{(.*?)\n\}", txt, re.S).group(1)):
+        tipos[k] = (v, re.sub(r"^[\w/]+\.lua:\s*", "", com or "").strip())
+    bal = leer(SCRIPTS / "dungeon_balance.lua")
+    general = re.search(r"DB\.ELITE = \{ vida = ([\d.]+), danio = ([\d.]+) \}", bal)
+    por = {d: (float(v), float(x)) for d, v, x in re.findall(r"^\t(\w+) = \{[^\n]*elite = \{ vida = ([\d.]+), danio = ([\d.]+) \}", bal, re.M)}
+    return habil, tipos, (float(general.group(1)), float(general.group(2))), por
+
+
+def fichas_monstruo():
+    """Clave ASCII → { vida, distancia } de todas las definiciones (monstruos/*.lua y <dungeon>/monstruos.lua)."""
+    out = {}
+    archivos = sorted((SCRIPTS / "monstruos").glob("*.lua")) + [SCRIPTS / d / "monstruos.lua" for d, _ in DUNGEONS]
+    for p in archivos:
+        if not p.exists():
+            continue
+        txt = leer(p)
+        trozos = list(re.finditer(r'\bnombre\s*=\s*"([^"]+)"', txt))
+        for k, m in enumerate(trozos):
+            cuerpo = txt[m.start():trozos[k + 1].start() if k + 1 < len(trozos) else len(txt)]
+            vida = re.search(r"\bvida\s*=\s*(\d+)", cuerpo)
+            if not vida:
+                continue
+            dist = re.search(r"\bdistancia\s*=\s*(\d+)", cuerpo)
+            out.setdefault(m.group(1), {"vida": int(vida.group(1)), "distancia": int(dist.group(1)) if dist else 1})
+    return out
+
+
+def mecanicas_heroicas():
+    txt = leer(SCRIPTS / "heroicas" / "mecanicas.lua")
+    cfg = {}
+    for t, cuerpo in re.findall(r"^\t(\w+) = \{ ([^\n]*) \},$", re.search(r"H\.MEC_TIPOS = \{(.*?)\n\}", txt, re.S).group(1), re.M):
+        cfg[t] = dict(re.findall(r"(\w+) = ([\d.]+)", cuerpo))
+    textos, actual = {}, None
+    for l in cabecera_lua(txt):
+        m = re.match(r"^--\s{3}(\w+)\s{2,}(.+)$", l)
+        if m and m.group(1) in cfg:
+            actual = m.group(1)
+            textos[actual] = m.group(2).strip()
+        elif actual and re.match(r"^--\s{8,}\S", l):
+            textos[actual] += " " + l[2:].strip()
+        else:
+            actual = None
+    for t, x in textos.items():  # «cada N s», «pct %», «los N s» → los números de H.MEC_TIPOS
+        c = cfg[t]
+        x = x.replace("cada N s", f"cada {int(float(c.get('cada', 0)) / 1000)} s").replace("pct %", f"{c.get('pct', '')} %")
+        x = x.replace("a los N s", f"a los {c.get('s', '')} s").replace("1-2 jugadores", "uno o dos jugadores")
+        x = re.sub(r"\(\d+ con 2 jugadores\)", "", x)
+        x = x.replace("pct % de la vida máxima", f"{c.get('pct', '')} % de la vida máxima")
+        textos[t] = mayus(x.strip()).rstrip(".") + "."
+    ayudantes = {}
+    for nombre, params, cuerpo in re.findall(r"local function (\w+)\(([^)]*)\) return \{(.*?)\} end", txt):
+        ps = [p.strip() for p in params.split(",")]
+        ayudantes[nombre] = [(t, ps.index(v)) for t, v in re.findall(r'\{ "(\w+)", (\w+) \}', cuerpo)]
+    jefes = {}
+    bloque = re.search(r"H\.MECANICAS = \{(.*?)\n\}", txt, re.S).group(1)
+    for jefe, resto in re.findall(r'^\t\["([^"]+)"\] = (.*),$', bloque, re.M):
+        m = re.match(r"(\w+)\((.*)\)$", resto)
+        if m and m.group(1) in ayudantes:
+            args = re.findall(r'"([^"]*)"', m.group(2))
+            jefes[jefe] = [(t, lua_texto(args[i])) for t, i in ayudantes[m.group(1)]]
+        else:
+            jefes[jefe] = [(t, lua_texto(n)) for t, n in re.findall(r'\{ "(\w+)", "([^"]*)" \}', resto)]
+    return jefes, textos
+
+
+def raids_bestiario(lista_raids):
+    p = VAULT / "raids" / "plan-raids.md"
+    txt = leer(p) if p.exists() else ""
+    out = []
+    for r in lista_raids:
+        if not r.get("canon"):
+            continue
+        sec = re.search(r"^### 1\.\d " + r["id"] + r" · [^\n]*\((\d+) jugadores, (\d+) jefes, ~([\d-]+) min\)\n(.*?)(?=^### |\Z)", txt, re.S | re.M)
+        cuerpo = sec.group(4) if sec else ""
+        tema = re.search(r"Tema: \*\*([^*]+)\*\*", cuerpo)
+        filas = re.findall(r"^\| \*\*\d · ([^*]+)\*\*[^|]*\|([^|]*)\|", cuerpo, re.M)
+        visibles = SECRETOS["raid_jefes_visibles"].get(r["id"], 0)
+        jefes = []
+        for k, (nombre, segunda) in enumerate(filas):
+            if k < visibles:
+                pista = re.search(r"«([^»]+)»", segunda)
+                jefes.append({"nombre": nombre.strip(), "pista": pista.group(1) if pista else None})
+            else:
+                jefes.append({"secreto": True, "final": k == len(filas) - 1})
+        out.append({"id": r["id"].lower(), "nombre": r["nombre"], "jugadores": r["jugadores"], "nivel": r["nivel"],
+                    "donde": re.split(r"(?<=\.)\s", r["donde"])[0], "duracion": sec.group(3) if sec else None,
+                    "tema": tema.group(1).replace("tiles", "casillas") if tema else None, "jefes": jefes})
+    # La raid final de la expansión: solo la plantilla del cliente (modules/game_raid, «propuesta de diseño»)
+    g = RAIZ / "client" / "otclient" / "modules" / "game_raid" / "game_raid.lua"
+    if g.exists():
+        t = g.read_bytes().decode("cp1252", errors="replace")
+        nombre = re.search(r"nombre = '([^']+)'", t)
+        alas = re.findall(r"^\s*\{ '([^']+)', \{ (.*?) \} \},$", t, re.M)
+        tam = re.search(r"(\d+ o \d+) aventureros", t)
+        visibles = SECRETOS["raid_jefes_visibles"].get("ciudadela", 0)
+        n = 0
+        lista = []
+        for ala, js in alas:
+            jj = []
+            for jn in re.findall(r"\{ '([^']+)', (?:true|false) \}", js):
+                jj.append({"nombre": jn} if n < visibles else {"secreto": True})
+                n += 1
+            lista.append({"nombre": ala, "jefes": jj})
+        if nombre:
+            out.append({"id": "ciudadela", "nombre": nombre.group(1), "jugadores": tam.group(1) if tam else None, "nivel": "100",
+                        "donde": "Más allá del Umbral de Brasa: el cierre de la expansión.", "duracion": None, "tema": None,
+                        "alas": lista, "jefes": [j for a in lista for j in a["jefes"]]})
+    return out
+
+
+def bestiario(dg, mons, ver, heroica_jefes, lista_raids):
+    habil, tipos, elite_gen, elite_por = elite_info()
+    fichas = fichas_monstruo()
+    mec_jefes, mec_textos = mecanicas_heroicas()
+    vida_vis = {}
+    for m in mons:
+        vida_vis.setdefault((m["dungeon"], m["nombre"]), m["vida"])
+    salida = []
+    for d in dg:
+        did = d["id"]
+        txt = leer(SCRIPTS / did / f"{did}.lua")
+        plano = leer(SCRIPTS / did / "plano.lua") if (SCRIPTS / did / "plano.lua").exists() else ""
+        ev, ed = elite_por.get(did, elite_gen)
+        elites, vistos = [], set()
+        for clave in re.findall(r'\bm = "([^"]+)"', plano):
+            if clave in vistos:
+                continue
+            vistos.add(clave)
+            f = fichas.get(clave, {"vida": 0, "distancia": 1})
+            tipo, nota = tipos.get(clave, ("distancia" if f["distancia"] > 1 else "cuerpo", ""))
+            elites.append({"nombre": ver.get(clave, clave), "tipo": tipo,
+                           "propia": mayus(nota) if tipo == "ninguna" and nota else None,
+                           "vida": int(round(f["vida"] * ev))})
+        bloques = bloques_recorrido(txt)
+        codigo = secciones_codigo(txt)
+        dentro = "".join(c for _, c in codigo.values())
+        camino = []
+        for tp, hb in avisos_de(txt.replace(dentro, "")):
+            if hb and tp:
+                a = aviso_jugador(tp, hb)
+                if a["habilidad"] and a not in camino:
+                    camino.append(a)
+        textos_jefes = " ".join(bloques.values()).lower()
+        quedan = []
+        for a in camino:
+            palabras = [w for w in re.findall(r"[\wáéíóúñ]+", (a["habilidad"] or "").lower()) if len(w) >= 5]
+            dueño = next((e for e in elites if any(w in e["nombre"].lower() for w in palabras)), None)
+            if dueño and not dueño["propia"]:
+                dueño["propia"] = a["habilidad"] + ": " + (a["consejo"] or "").rstrip(".").lower() + "."
+                dueño["aviso"] = a["titulo"]
+            elif not any(w in textos_jefes for w in palabras):
+                quedan.append(a)
+        camino = quedan
+        jefes = []
+        claves = heroica_jefes.get(did, [])
+        for k, clave in enumerate(claves, start=1):
+            nombre = ver.get(clave, clave)
+            final = k == len(claves)
+            lugar, cod = codigo.get(k, (None, ""))
+            nombres = [nombre, re.sub(r"^(El|La) ", "", nombre), clave]
+            texto, lugar2 = texto_jefe(bloques.get(k, ""), k, nombres)
+            fases = fases_de(texto)
+            lugar = lugar or lugar2
+            hab = habilidades_hab(cod)
+            avisos = []
+            for tp, hb in avisos_de(cod):
+                if tp in (None, "PELIGRO", "SEGURO"):
+                    continue
+                a = aviso_jugador(tp, hb)
+                if not (a["habilidad"] or a["consejo"]):
+                    continue
+                if not a["habilidad"] and (hab or any(x["tipo"] == tp for x in avisos)):
+                    continue  # el mismo aviso sin nombre: ya lo cuentan las habilidades o el aviso con nombre
+                if a not in avisos:
+                    avisos.append(a)
+            oculto = None
+            if nombre in SECRETOS["jefes_enteros"]:
+                fases, hab, avisos = [{"titulo": "Todo", "secreto": True}], [], []
+            elif final and SECRETOS["ultima_fase_jefe_final"] and len(fases) > 1:
+                oculto = fases[-1]["texto"].lower()
+                fases[-1] = {"titulo": fases[-1]["titulo"], "secreto": True}
+                def sale(n):  # la habilidad se nombra en la fase que se guarda
+                    return bool(n) and n.lower().split()[0] in oculto
+                hab = [h for h in hab if not sale(h["nombre"])]
+                avisos = [a for a in avisos if not sale(a["habilidad"])]
+            heroica = []
+            for t, n in mec_jefes.get(clave, []):
+                x = {"nombre": n}  # el tipo (zonas, pulso…) ya dice lo que hace: solo sale si se cuenta el efecto
+                if not SECRETOS["heroica_efectos"] and nombre not in SECRETOS["jefes_enteros"]:
+                    x.update({"tipo": t, "texto": mec_textos.get(t)})
+                if nombre in SECRETOS["jefes_enteros"]:
+                    x = {"secreto": True}
+                heroica.append(x)
+            jefes.append({"orden": k, "nombre": nombre, "final": final, "lugar": lugar,
+                          "vida": vida_vis.get((did, nombre)), "fases": fases, "habilidades": hab,
+                          "avisos": avisos, "heroica": heroica, "secreto": nombre in SECRETOS["jefes_enteros"]})
+        salida.append({"id": did, "elite": {"vida": ev, "danio": ed}, "elites": elites, "camino": camino, "jefes": jefes})
+    return {"_secretos": "scripts/generar-wiki.py, SECRETOS", "elite_habilidades": habil,
+            "heroica_secreta": bool(SECRETOS["heroica_efectos"]),
+            "dungeons": salida, "raids": raids_bestiario(lista_raids)}
+
+
 def talentos():
     """Ramas de cada clase desde talentos/datos.lua (Talentos.JSON.<clase>, el mismo JSON que recibe el cliente)."""
     txt = leer(SCRIPTS / "talentos" / "datos.lua")
@@ -443,6 +873,7 @@ def main():
         "dungeons": dg, "heroica": heroica, "monstruos": mons,
         "regiones": regiones(), "raids": raids(),
     }
+    datos["bestiario"] = bestiario(dg, mons, ver, jefes_h, datos["raids"].get("lista", []))
     SALIDA.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     n = sum(len(c["hechizos"]) for c in clases)
     print(f"{SALIDA.relative_to(RAIZ)}: {len(clases)} clases, {n} hechizos, {len(dg)} dungeons, "

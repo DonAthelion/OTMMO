@@ -17,6 +17,7 @@ $secciones = [
 	'regiones' => ['Regiones', 'Diez regiones, del nivel 1 al 100.'],
 	'dungeons' => ['Dungeons', 'Once dungeons para grupos de 4, todas con versión heroica.'],
 	'raids' => ['Raids', 'Incursiones de nivel 100: todavía en diseño.'],
+	'bestiario' => ['Bestiario', 'Élites, jefes y sus habilidades, dungeon por dungeon. Algunas páginas siguen en blanco.'],
 	'monstruos' => ['Monstruos', 'Lo que te vas a encontrar en cada región y en cada dungeon.'],
 ];
 $miga = '<a href="' . oe(getLink('wiki')) . '">Wiki</a>';
@@ -48,10 +49,12 @@ if ($seccion === '') {
 		'dungeons' => count($w['dungeons']) . ' dungeons y ' . count(array_filter($w['dungeons'], fn($d) => $d['heroica'])) . ' heroicas',
 		'raids' => count($w['raids']['lista']) . ' en diseño',
 		'monstruos' => count($w['monstruos']) . ' criaturas',
+		'bestiario' => array_sum(array_map(fn($d) => count($d['jefes']), $w['bestiario']['dungeons'] ?? [])) . ' jefes',
 	];
 	// La misma ilustración que la cabecera de cada sección.
 	$artes = ['clases' => 'region-isla-de-la-raiz-antigua.png', 'hechizos' => 'region-bovedas-de-micelio.png', 'regiones' => 'region-tierras-altas.png',
-		'dungeons' => 'region-marismas-de-cenagal.png', 'raids' => 'region-umbral-de-brasa.png', 'monstruos' => 'region-bosque-del-tuerto.png'];
+		'dungeons' => 'region-marismas-de-cenagal.png', 'raids' => 'region-umbral-de-brasa.png', 'monstruos' => 'region-bosque-del-tuerto.png',
+		'bestiario' => 'region-ruinas-de-ardamar.png'];
 	?>
 <ol class="indice-wiki">
 	<?php foreach ($secciones as $k => [$nombre, $texto]): ?>
@@ -247,6 +250,7 @@ if ($seccion === 'dungeons') {
 		</ol>
 		<?php endif; ?>
 		<?php if ($d['jefe']): ?><p class="dungeon-jefe"><span class="fuerte"><?= oe($d['jefe']) ?></span><?php if ($d['mecanicas']): ?> <span class="tenue">— <?= oe($d['mecanicas']) ?></span><?php endif; ?></p><?php endif; ?>
+		<?php if (isset($w['bestiario']['dungeons'])): ?><p class="dungeon-mas"><a href="<?= oe(getLink('wiki/bestiario/' . $d['id'])) ?>">Élites y jefes en el Bestiario</a></p><?php endif; ?>
 	</li>
 	<?php endforeach; ?>
 </ol>
@@ -259,7 +263,7 @@ if ($seccion === 'raids') {
 	$title = 'Raids';
 	otmmo_cabecera('Raids', 'Incursiones de nivel 100 para grupos grandes. Están en diseño: todavía no se pueden jugar.', otmmo_arte('region-umbral-de-brasa.png'), $miga);
 	?>
-<p class="aviso">Estado: <span class="fuerte">en diseño</span>. Nada de esto está en el juego todavía; los números pueden cambiar.</p>
+<p class="aviso">Estado: <span class="fuerte">en diseño</span>. Nada de esto está en el juego todavía; los números pueden cambiar. Lo poco que se sabe de sus jefes está en el <a href="<?= oe(getLink('wiki/bestiario/raids')) ?>">Bestiario</a>.</p>
 <ol class="dungeons">
 	<?php foreach ($w['raids']['lista'] as $r): ?>
 	<li class="dungeon">
@@ -268,6 +272,188 @@ if ($seccion === 'raids') {
 			<h2><?= oe($r['nombre']) ?></h2>
 		</div>
 		<p class="tenue"><?= oe($r['donde']) ?></p>
+	</li>
+	<?php endforeach; ?>
+</ol>
+	<?php
+	return;
+}
+
+// --- Bestiario ------------------------------------------------------------------------------------------------------
+// Todo sale de wiki.json → bestiario. Lo que se guarda en secreto lo decide SECRETOS en scripts/generar-wiki.py: aquí
+// solo llega la marca («secreto»), nunca el texto, así que esta página no puede destapar nada por error.
+if ($seccion === 'bestiario') {
+	$b = $w['bestiario'] ?? [];
+	$bdg = $b['dungeons'] ?? [];
+	$porId = array_column($w['dungeons'], null, 'id');
+	$elegida = $clave !== '' ? $clave : ($bdg[0]['id'] ?? '');
+	$vista = null;
+	foreach ($bdg as $x) {
+		if ($x['id'] === $elegida) $vista = $x;
+	}
+	if ($elegida !== 'raids' && !$vista) {
+		otmmo_no_encontrado('Esa página del bestiario no existe.');
+		return;
+	}
+	$title = 'Bestiario';
+	otmmo_cabecera('Bestiario', 'Lo que guarda cada dungeon y cómo sobrevivirle. Hay páginas en blanco a propósito: nadie volvió para escribirlas.', otmmo_arte('region-ruinas-de-ardamar.png'), $miga);
+
+	$hab = $b['elite_habilidades'] ?? [];
+	$tipoNombre = ['cuerpo' => 'Cuerpo a cuerpo', 'distancia' => 'A distancia', 'sanador' => 'Sanador', 'bestia' => 'Bestia', 'ninguna' => 'Propia'];
+	$romano = [1 => 'I', 2 => 'II', 3 => 'III', 4 => 'IV', 5 => 'V'];
+	$epitafios = ['Nadie ha vuelto para contarlo.', 'Las páginas de esta parte están quemadas.', 'Quien lo vio no supo escribirlo.', 'Aquí la tinta se corre.', 'El cronista dejó de escribir en esta línea.'];
+	$epitafio = fn(string $semilla): string => $epitafios[crc32($semilla) % count($epitafios)];
+	$mult = fn(float $x): string => '×' . rtrim(rtrim(number_format($x, 1, ',', ''), '0'), ',');
+	/** «Andanada» y los avisos en mayúsculas se leen como lo que verás en pantalla. */
+	$rico = function (string $t): string {
+		$h = oe($t);
+		$h = preg_replace('/«([^»]+)»/u', '<b class="bst-hab">$1</b>', $h);
+		return preg_replace('/(¡[A-ZÁÉÍÓÚÑ ]{3,}!|\b[A-ZÁÉÍÓÚÑ]{4,}(?: [A-ZÁÉÍÓÚÑ]{2,})?\b)/u', '<span class="bst-grito">$1</span>', $h);
+	};
+	/** Silueta de lo que no se conoce (pixel art dibujado aquí, sin imagen: a = cuerpo, e = brasa de los ojos). */
+	$silueta = function (string $clase = ''): string {
+		static $px = ['....aaa....', '...aaaaa...', '..aaaaaaa..', '..aa...aa..', '..a.e.e.a..', '..aa...aa..', '.aaaa.aaaa.',
+			'aaaaaaaaaaa', 'aaaaaaaaaaa', 'aaaaaaaaaaa', '.aaaaaaaaa.', '.aaaaaaaaa.', '..aaaaaaa..'];
+		$r = '';
+		foreach ($px as $y => $fila) {
+			for ($x = 0; $x < strlen($fila); $x++) {
+				if ($fila[$x] !== '.') $r .= '<rect x="' . $x . '" y="' . $y . '" width="1" height="1"' . ($fila[$x] === 'e' ? ' class="ojo"' : '') . '/>';
+			}
+		}
+		return '<svg class="bst-silueta ' . $clase . '" viewBox="0 0 11 13" aria-hidden="true" shape-rendering="crispEdges">' . $r . '</svg>';
+	};
+	?>
+<nav class="pestanas bst-pestanas" aria-label="Dungeon">
+	<?php foreach ($bdg as $x): $d = $porId[$x['id']] ?? null; ?>
+	<a href="<?= oe(getLink('wiki/bestiario/' . $x['id'])) ?>"<?= $x['id'] === $elegida ? ' aria-current="page"' : '' ?>><?= oe($d['nombre'] ?? $x['id']) ?> <span class="cifra tenue"><?= oe(otmmo_rango_nivel($d['nivel'] ?? null)) ?></span></a>
+	<?php endforeach; ?>
+	<a class="bst-pestana-raids" href="<?= oe(getLink('wiki/bestiario/raids')) ?>"<?= $elegida === 'raids' ? ' aria-current="page"' : '' ?>>Raids</a>
+</nav>
+	<?php
+	if ($vista) {
+		$d = $porId[$vista['id']];
+		?>
+<header class="bst-cab">
+	<p class="cifra dungeon-nivel">Niveles <?= oe(otmmo_rango_nivel($d['nivel'])) ?> · <?= oe($d['region']) ?> · hasta <?= (int)$d['jugadores'] ?> jugadores</p>
+	<h2><?= oe($d['nombre']) ?></h2>
+	<?php if ($d['lema']): ?><p class="dungeon-lema"><?= oe(preg_replace('/\s*(Tres secciones|Si caes)[^.]*\./u', '', $d['lema'])) ?></p><?php endif; ?>
+</header>
+
+<section class="bloque bst-pasillos" aria-labelledby="t-elites">
+	<header class="bloque-cab"><h2 id="t-elites">En los pasillos</h2><span class="bloque-nota">todos élite · vida <span class="cifra"><?= $mult($vista['elite']['vida']) ?></span> · daño <span class="cifra"><?= $mult($vista['elite']['danio']) ?></span></span></header>
+	<p class="bst-intro">Dentro de una dungeon cada enemigo de los pasillos es <span class="bst-elite">élite</span>: marco dorado en su barra, más vida, golpes que atraviesan mejor la armadura y una habilidad según cómo pelea.</p>
+	<div class="tabla-desliza">
+	<table class="tabla bst-tabla">
+		<thead><tr><th scope="col">Enemigo</th><th scope="col">Pelea</th><th scope="col" class="col-texto">Su habilidad</th><th scope="col" class="num">Vida</th></tr></thead>
+		<tbody>
+		<?php foreach ($vista['elites'] as $e): $h = $hab[$e['tipo']] ?? null; ?>
+			<tr>
+				<th scope="row"><?= oe($e['nombre']) ?></th>
+				<td class="bst-col-tipo"><span class="bst-tipo bst-tipo-<?= oe($e['tipo']) ?>"><?= oe($tipoNombre[$e['tipo']] ?? $e['tipo']) ?></span></td>
+				<td class="col-texto bst-col-hab">
+					<?php if ($e['propia'] && $e['tipo'] === 'ninguna'): ?><span class="fuerte">Su propio ritual</span> <span class="tenue">· <?= $rico($e['propia']) ?></span>
+					<?php elseif ($h): ?><span class="fuerte"><?= oe($h['nombre']) ?></span> <span class="tenue">· <?= $rico($h['texto']) ?></span><?php endif; ?>
+					<?php if ($e['propia'] && $e['tipo'] !== 'ninguna'): ?><span class="sub">Además, <?= !empty($e['aviso']) ? '<span class="bst-grito">' . oe($e['aviso']) . '</span> ' : '' ?><?= oe($e['propia']) ?></span><?php endif; ?>
+				</td>
+				<td class="num cifra bst-col-vida"><?= $e['vida'] ? otmmo_num((int)$e['vida']) : '—' ?><span class="bst-vida-rotulo"> de vida</span></td>
+			</tr>
+		<?php endforeach; ?>
+		</tbody>
+	</table>
+	</div>
+	<?php if ($vista['camino']): ?>
+	<ul class="bst-camino">
+		<?php foreach ($vista['camino'] as $a): ?><li><span class="bst-aviso"><?= oe($a['titulo']) ?></span> <span class="fuerte"><?= oe($a['habilidad'] ?? '') ?></span> <span class="tenue"><?= oe($a['consejo'] ?? '') ?></span></li><?php endforeach; ?>
+	</ul>
+	<?php endif; ?>
+</section>
+
+<section class="bloque" aria-labelledby="t-jefes">
+	<header class="bloque-cab"><h2 id="t-jefes">Jefes</h2><span class="bloque-nota">duermen hasta el primer golpe</span></header>
+	<ol class="bst-jefes">
+	<?php foreach ($vista['jefes'] as $j): ?>
+		<li class="bst-jefe<?= $j['final'] ? ' es-final' : '' ?><?= $j['secreto'] ? ' es-secreto' : '' ?>" id="<?= oe(otmmo_slug($j['nombre'])) ?>">
+			<div class="bst-jefe-cab">
+				<span class="bst-num" aria-hidden="true"><?= $romano[$j['orden']] ?? $j['orden'] ?></span>
+				<div>
+					<p class="bst-jefe-rol"><?= $j['final'] ? 'Jefe final' : ($j['orden'] === 1 ? 'Primer jefe' : 'Segundo jefe') ?><?= $j['lugar'] ? ' · ' . oe($j['lugar']) : '' ?></p>
+					<h3><?= oe($j['nombre']) ?></h3>
+					<?php if ($j['vida']): ?><p class="bst-jefe-vida tenue">Vida de ficha <span class="cifra"><?= otmmo_num((int)$j['vida']) ?></span><span class="bst-sep"> · </span>se ajusta al grupo</p><?php endif; ?>
+				</div>
+				<?php if ($j['secreto']): ?><?= $silueta('bst-silueta-jefe') ?><?php endif; ?>
+			</div>
+			<div class="bst-jefe-cuerpo">
+				<?php if ($j['fases']): ?>
+				<dl class="bst-fases">
+					<?php foreach ($j['fases'] as $f): ?>
+					<div class="bst-fase<?= !empty($f['secreto']) ? ' es-secreta' : '' ?>">
+						<dt><?= !empty($f['secreto']) && $j['secreto'] ? '???' : oe($f['titulo']) ?></dt>
+						<dd><?php if (!empty($f['secreto'])): ?><span class="bst-niebla" aria-hidden="true">??? </span><?= oe($epitafio($j['nombre'] . $f['titulo'])) ?><?php else: ?><?= $rico($f['texto']) ?><?php endif; ?></dd>
+					</div>
+					<?php endforeach; ?>
+				</dl>
+				<?php endif; ?>
+				<?php if ($j['habilidades']): ?>
+				<ul class="bst-habilidades">
+					<?php foreach ($j['habilidades'] as $hh): ?><li><span class="fuerte"><?= oe($hh['nombre']) ?></span> <span class="tenue"><?= $rico($hh['texto']) ?></span></li><?php endforeach; ?>
+				</ul>
+				<?php endif; ?>
+				<?php if ($j['avisos']): ?>
+				<div class="bst-pantalla">
+					<p class="bst-rotulo">Lo que verás en pantalla</p>
+					<ul>
+						<?php foreach ($j['avisos'] as $a): ?>
+						<li><span class="bst-aviso bst-aviso-<?= oe(strtolower((string)$a['tipo'])) ?>"><?= oe($a['titulo']) ?></span><span class="bst-aviso-texto"><?php if ($a['habilidad']): ?><span class="fuerte"><?= oe($a['habilidad']) ?></span><?php endif; ?><?php if ($a['habilidad'] && $a['consejo']): ?><span class="bst-sep"> · </span><?php endif; ?><?php if ($a['consejo']): ?><span class="tenue"><?= oe($a['consejo']) ?></span><?php endif; ?></span></li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+				<?php endif; ?>
+				<?php if ($j['heroica']): ?>
+				<p class="bst-heroica"><span class="marca-heroica">Heroica</span>
+					<?php if ($j['secreto']): ?><span class="tenue"><?= count($j['heroica']) ?> mecánicas más. <?= oe($epitafio($j['nombre'])) ?></span>
+					<?php else: ?><span><?= implode('<span class="bst-sep" aria-hidden="true"> · </span>', array_map(fn($m) => '<span class="fuerte">' . oe($m['nombre']) . '</span>' . (!empty($m['texto']) ? ' <span class="tenue">' . oe($m['texto']) . '</span>' : ''), $j['heroica'])) ?></span><?php if (!empty($b['heroica_secreta'])): ?><span class="bst-heroica-nota tenue">Lo que hacen se aprende dentro.</span><?php endif; ?><?php endif; ?>
+				</p>
+				<?php endif; ?>
+			</div>
+		</li>
+	<?php endforeach; ?>
+	</ol>
+	<p class="nota">Los nombres de las habilidades son los que salen en el aviso grande del juego. Los porcentajes son de tu vida máxima. En heroica todo se reescala a nivel <?= (int)($w['heroica']['nivel'] ?? 100) ?> y cada jefe suma mecánicas nuevas, siempre avisadas en pantalla. <a href="<?= oe(getLink('wiki/dungeons') . '#' . $vista['id']) ?>">La dungeon en la Wiki</a> · <a href="<?= oe(getLink('wiki/monstruos') . '?region=' . otmmo_slug($d['region'])) ?>">Vida y experiencia de cada criatura</a></p>
+</section>
+		<?php
+		return;
+	}
+
+	// Raids: casi todo en blanco, a propósito.
+	?>
+<p class="bst-intro bst-intro-raids">Más allá del nivel <span class="cifra">100</span> esperan incursiones para grupos grandes. Todavía no se pueden jugar, y de lo que hay dentro se sabe muy poco.</p>
+<ol class="bst-raids">
+	<?php foreach ($b['raids'] ?? [] as $r): ?>
+	<li class="bst-raid" id="<?= oe($r['id']) ?>">
+		<div class="bst-raid-cab">
+			<p class="cifra dungeon-nivel">Nivel <?= oe($r['nivel']) ?><?= $r['jugadores'] ? ' · ' . oe((string)$r['jugadores']) . ' jugadores' : '' ?><?= $r['duracion'] ? ' · ' . oe($r['duracion']) . ' min' : '' ?></p>
+			<h2><?= oe($r['nombre']) ?></h2>
+			<p class="tenue"><?= oe($r['donde']) ?></p>
+			<?php if ($r['tema']): ?><p class="bst-raid-tema">Dicen que allí se pelea con <span class="fuerte"><?= oe($r['tema']) ?></span>.</p><?php endif; ?>
+			<p class="etiqueta-estado">En preparación</p>
+		</div>
+		<?php $grupos = !empty($r['alas']) ? $r['alas'] : [['nombre' => null, 'jefes' => $r['jefes']]]; ?>
+		<div class="bst-raid-alas">
+		<?php foreach ($grupos as $g): ?>
+			<div class="bst-ala">
+				<?php if ($g['nombre']): ?><p class="bst-rotulo"><?= oe($g['nombre']) ?></p><?php endif; ?>
+				<ol class="bst-sellos">
+					<?php foreach ($g['jefes'] as $j): ?>
+					<li class="bst-sello<?= !empty($j['secreto']) ? ' es-secreto' : '' ?><?= !empty($j['final']) ? ' es-final' : '' ?>">
+						<?php if (!empty($j['secreto'])): ?><?= $silueta() ?><span class="bst-sello-nombre">???</span>
+						<?php else: ?><span class="bst-sello-nombre fuerte"><?= oe($j['nombre']) ?></span><?php if (!empty($j['pista'])): ?><span class="tenue">«<?= oe($j['pista']) ?>»</span><?php endif; ?><?php endif; ?>
+					</li>
+					<?php endforeach; ?>
+				</ol>
+			</div>
+		<?php endforeach; ?>
+		</div>
+		<p class="bst-raid-pie tenue"><?= oe($epitafio($r['nombre'])) ?></p>
 	</li>
 	<?php endforeach; ?>
 </ol>

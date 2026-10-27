@@ -158,11 +158,11 @@ $marca = function (array $m, string $capa, string $tipo, string $etiqueta, strin
 				<?php if ($c['faros']): ?><div><dt><?= otmmo_atlas_icono('faro') ?>Faros</dt><dd><?= oe(implode(' · ', $c['faros'])) ?></dd></div><?php endif; ?>
 				<?php if ($c['dungeons']): ?><div><dt><?= otmmo_atlas_icono('dungeon') ?>Dungeons</dt><dd><ul class="ficha-dungeons">
 					<?php foreach ($c['dungeons'] as $id): $d = $dungeonsPorId[$id]; ?>
-					<li><a href="<?= oe(getLink('wiki/dungeons') . '#' . $id) ?>"><?= oe($d['nombre']) ?></a> <span class="cifra tenue"><?= oe(otmmo_rango_nivel($d['nivel'])) ?></span><?php if ($d['heroica']): ?> <span class="tenue">· heroica a 100</span><?php endif; ?></li>
+					<li><a href="<?= oe(getLink('wiki/dungeons') . '#' . $id) ?>"><?= oe($d['nombre']) ?></a> <span class="cifra tenue"><?= oe(otmmo_rango_nivel($d['nivel'])) ?></span><?php if ($d['heroica']): ?> <span class="tenue">· heroica a 100</span><?php endif; ?> <span class="tenue">·</span> <a class="tenue" href="<?= oe(getLink('wiki/bestiario/' . $id)) ?>">sus jefes</a></li>
 					<?php endforeach; ?>
 				</ul></dd></div><?php endif; ?>
 				<?php if ($r['cueva']): ?><div><dt><?= otmmo_atlas_icono('cueva') ?>Cueva</dt><dd><?= oe($r['cueva']) ?></dd></div><?php endif; ?>
-				<?php if ($c['raids']): ?><div><dt><?= otmmo_atlas_icono('raid') ?>Raid</dt><dd><?php foreach ($c['raids'] as $id): $x = $raidsPorId[$id]; ?><a href="<?= oe(getLink('wiki/raids')) ?>"><?= oe($x['nombre']) ?></a> <span class="tenue">· nivel <?= oe($x['nivel']) ?>, <?= (int)$x['jugadores'] ?> jugadores, en diseño</span><?php endforeach; ?></dd></div><?php endif; ?>
+				<?php if ($c['raids']): ?><div><dt><?= otmmo_atlas_icono('raid') ?>Raid</dt><dd><?php foreach ($c['raids'] as $id): $x = $raidsPorId[$id]; ?><a href="<?= oe(getLink('wiki/bestiario/raids') . '#' . strtolower($id)) ?>"><?= oe($x['nombre']) ?></a> <span class="tenue">· nivel <?= oe($x['nivel']) ?>, <?= (int)$x['jugadores'] ?> jugadores, en diseño</span><?php endforeach; ?></dd></div><?php endif; ?>
 			</dl>
 			<p class="ficha-mas"><a href="<?= oe(getLink('wiki/regiones') . '#' . $r['id']) ?>">La región en la Wiki</a><a href="<?= oe(getLink('wiki/monstruos') . '?region=' . $r['id']) ?>">Monstruos de la región</a></p>
 		</article>

@@ -936,3 +936,121 @@ html:not(.js) .ficha-region, .atlas:not(.con-vida) .ficha-region { margin-top: 4
 @media (prefers-reduced-motion: reduce) {
 	.atlas-lienzo.anima { transition: none; }
 }
+
+/* --- Bestiario (wiki/bestiario) --------------------------------------------------------------------------------------
+ * Élites, jefes y avisos de cada dungeon; raids casi en blanco. Lo secreto se pinta como página quemada (rayado tenue y
+ * un epitafio), nunca como hueco: la silueta de pixel art la dibuja wiki.php con rectángulos (sin imagen). */
+.bst-pestanas { display: grid; grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); gap: 4px; }
+.bst-pestanas a { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; min-width: 0; }
+.bst-pestanas .cifra { font-size: 11px; flex: none; }
+.bst-pestanas .bst-pestana-raids { color: var(--warn); border-style: dashed; }
+.bst-pestanas .bst-pestana-raids[aria-current="page"] { border-style: solid; }
+.bst-cab { margin-top: 28px; }
+.bst-cab h2 { font: 600 clamp(24px, 2.6vw, 30px)/1.15 var(--fantasia); letter-spacing: 0.04em; color: var(--titulo); margin: 6px 0 0; }
+.bst-intro { max-width: 70ch; margin: 14px 0 12px; color: var(--text-2); }
+.bst-elite { color: var(--accent); font-weight: 600; }
+.bst-tabla .col-texto { font-size: 13px; min-width: 300px; }
+.bst-tabla th[scope="row"] { min-width: 170px; }
+.bst-tipo { font-size: 12px; color: var(--text-2); white-space: nowrap; }
+.bst-tipo::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; vertical-align: 1px; border: 1px solid currentColor; }
+.bst-tipo-distancia::before { border-radius: 50%; }
+.bst-tipo-sanador { color: var(--ok-text); }
+.bst-tipo-sanador::before { transform: rotate(45deg); }
+.bst-tipo-bestia { color: var(--warn); }
+.bst-tipo-ninguna { color: var(--accent); }
+.bst-hab { font-weight: 600; color: var(--text); }
+.bst-grito { font-family: var(--mono); font-size: 0.86em; letter-spacing: 0.02em; color: var(--titulo); }
+.bst-sep { color: var(--border); }
+.bst-camino { margin-top: 12px; display: grid; gap: 6px; font-size: 13px; }
+
+.bst-jefes { border-top: 1px solid var(--border); margin-top: 4px; counter-reset: jefe; }
+.bst-jefe { display: grid; grid-template-columns: minmax(200px, 260px) minmax(0, 1fr); gap: 12px 40px; padding: 28px 0; border-bottom: 1px solid var(--divider); scroll-margin-top: 16px; }
+.bst-jefe-cab { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 4px 14px; position: relative; }
+.bst-num { font: 600 34px/1 var(--fantasia); color: color-mix(in oklab, var(--accent) 55%, var(--bg)); min-width: 1.6ch; padding-top: 2px; }
+.bst-jefe-rol { font-size: 12px; color: var(--text-2); }
+.es-final .bst-jefe-rol { color: var(--warn); }
+.bst-jefe h3 { font: 600 21px/1.2 var(--fantasia); letter-spacing: 0.03em; color: var(--titulo); margin: 2px 0 4px; text-wrap: balance; }
+.bst-jefe-vida { font-size: 12px; }
+.bst-jefe-cuerpo { min-width: 0; display: grid; gap: 18px; align-content: start; }
+.bst-fases { display: grid; gap: 0; max-width: 78ch; }
+.bst-fase { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 16px; padding: 9px 0; border-top: 1px solid var(--divider); }
+.bst-fase:first-child { border-top: 0; padding-top: 0; }
+.bst-fase dt { font-size: 12px; color: var(--accent); padding-top: 2px; }
+.bst-fase dd { font-size: 14px; }
+.bst-fase.es-secreta dd, .bst-fase.es-secreta dt { color: var(--text-2); }
+.bst-fase.es-secreta dd {
+	font-style: italic; padding: 8px 12px; border: 1px dashed color-mix(in oklab, var(--border) 85%, var(--text-2)); border-radius: var(--r-2);
+	background: repeating-linear-gradient(-38deg, rgb(163 172 178 / 0.045) 0 1px, transparent 1px 7px), var(--bg-2);
+}
+.bst-niebla { font: 600 15px/1 var(--fantasia); font-style: normal; letter-spacing: 0.12em; color: color-mix(in oklab, var(--warn) 70%, var(--text-2)); }
+.bst-habilidades { display: grid; gap: 6px; font-size: 13px; max-width: 78ch; }
+.bst-habilidades li { padding-left: 14px; border-left: 1px solid var(--border); }
+.bst-rotulo { font-size: 12px; color: var(--text-2); margin-bottom: 8px; }
+.bst-pantalla ul { display: grid; gap: 6px; }
+.bst-pantalla li { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: 13px; }
+.bst-aviso {
+	display: inline-block; justify-self: start; font: 600 11px/1.5 var(--mono); letter-spacing: 0.03em; white-space: nowrap;
+	color: var(--titulo); padding: 1px 7px; border: 1px solid var(--border); border-radius: var(--r-1); background: var(--surface);
+}
+.bst-aviso-muevete, .bst-aviso-al_verde { color: color-mix(in oklab, var(--hp) 55%, var(--text)); border-color: color-mix(in oklab, var(--hp) 50%, var(--border)); }
+.bst-aviso-interrumpe { color: color-mix(in oklab, var(--mana) 55%, var(--text)); border-color: color-mix(in oklab, var(--mana) 50%, var(--border)); }
+.bst-aviso-defiendete, .bst-aviso-escondete { color: var(--warn); border-color: color-mix(in oklab, var(--warn) 45%, var(--border)); }
+.bst-aviso-separense, .bst-aviso-agrupense, .bst-aviso-juntos, .bst-aviso-jura { color: var(--accent); border-color: color-mix(in oklab, var(--accent) 45%, var(--border)); }
+.bst-heroica { font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding-top: 14px; border-top: 1px solid var(--divider); }
+.bst-heroica-nota { flex-basis: 100%; font-size: 12px; font-style: italic; }
+.bst-vida-rotulo { display: none; }
+
+.bst-silueta { display: block; width: 44px; height: 52px; fill: color-mix(in oklab, var(--border) 75%, var(--text-2)); }
+.bst-silueta .ojo { fill: var(--warn); animation: bst-brasa 3.2s var(--salida-suave) infinite alternate; }
+.bst-silueta-jefe { grid-column: 2; width: 66px; height: 78px; margin-top: 14px; }
+@keyframes bst-brasa { from { opacity: 0.35; } to { opacity: 1; } }
+
+.bst-intro-raids { margin-top: 28px; }
+.bst-raids { border-top: 1px solid var(--border); }
+.bst-raid { display: grid; gap: 20px; padding: 32px 0; border-bottom: 1px solid var(--divider); scroll-margin-top: 16px; }
+.bst-raid-cab { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 24px; align-items: end; }
+.bst-raid-cab > :not(.etiqueta-estado) { grid-column: 1; }
+.bst-raid-cab .etiqueta-estado { grid-column: 2; grid-row: 1 / span 4; align-self: start; margin-top: 0; }
+.bst-raid h2 { font: 600 24px/1.2 var(--fantasia); letter-spacing: 0.04em; color: var(--titulo); margin: 4px 0 6px; }
+.bst-raid-tema { margin-top: 10px; font-size: 14px; max-width: 46ch; }
+.bst-raid-alas { display: grid; gap: 18px 24px; align-content: start; }
+.bst-raid-alas:has(.bst-rotulo) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bst-sellos { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+.bst-raid-alas:has(.bst-rotulo) .bst-sellos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bst-sello { display: grid; justify-items: center; align-content: center; gap: 6px; min-width: 112px; min-height: 108px; padding: 12px 10px; text-align: center; font-size: 13px; border: 1px solid var(--border); border-radius: var(--r-2); background: var(--bg-2); }
+.bst-sello.es-secreto { border-style: dashed; background: repeating-linear-gradient(-38deg, rgb(163 172 178 / 0.04) 0 1px, transparent 1px 7px), var(--bg-2); }
+.bst-sello.es-final { border-color: color-mix(in oklab, var(--warn) 45%, var(--border)); }
+.bst-sello.es-final .bst-silueta { width: 56px; height: 66px; }
+.bst-sello-nombre { font: 600 14px/1.2 var(--fantasia); letter-spacing: 0.1em; color: var(--text-2); }
+.bst-sello:not(.es-secreto) .bst-sello-nombre { letter-spacing: 0.03em; color: var(--titulo); max-width: 16ch; }
+.bst-raid-pie { font-size: 13px; font-style: italic; }
+.dungeon-mas { margin-top: 8px; font-size: 13px; }
+
+@media (max-width: 959px) {
+	.bst-jefe, .bst-raid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+	.bst-silueta-jefe { position: absolute; right: 0; top: 0; margin: 0; width: 48px; height: 57px; }
+}
+@media (max-width: 759px) {
+	.bst-pestanas { display: flex; flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 0 16px 4px; scrollbar-width: none; }
+	.bst-pestanas::-webkit-scrollbar { display: none; }
+	.bst-pestanas a { flex: none; }
+	.bst-tabla thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+	.bst-tabla, .bst-tabla tbody { display: block; }
+	.bst-tabla tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid var(--divider); }
+	.bst-tabla th, .bst-tabla td { border: 0; padding: 0; }
+	.bst-tabla th[scope="row"] { min-width: 0; }
+	.bst-tabla .bst-col-vida { grid-column: 2; grid-row: 1; font-size: 12px; color: var(--text-2); }
+	.bst-vida-rotulo { display: inline; font-family: var(--sans); }
+	.bst-tabla .bst-col-tipo { grid-column: 1 / -1; }
+	.bst-tabla .bst-col-hab { grid-column: 1 / -1; min-width: 0; margin-top: 4px; }
+	.bst-raid-cab { grid-template-columns: minmax(0, 1fr); }
+	.bst-raid-cab .etiqueta-estado { grid-column: 1; grid-row: auto; margin-top: 12px; justify-self: start; }
+	.bst-raid-alas:has(.bst-rotulo) { grid-template-columns: minmax(0, 1fr); }
+	.bst-fase { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+	.bst-pantalla li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+	.bst-sellos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.bst-sello { min-width: 0; min-height: 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.bst-silueta .ojo { animation: none; opacity: 0.8; }
+}
