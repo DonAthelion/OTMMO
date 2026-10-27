@@ -16,7 +16,9 @@
 
 -- materiales de Tibia que sirven de trofeo hasta que haya recetas 50-60 (plano §10): hojas de plata (some special
 -- leaves), corteza dura (bear paw), hilo de seda (spider silk), pétalo de orquídea (frog leaf), musgo de savia (whisper moss)
-local ORO, HOJAS, CORTEZA, SEDA, PETALO, MUSGO = 3031, 120, 5896, 5879, 3693, 4827
+-- el pétalo era el «frog leaf» 3693, una planta del suelo que no se puede recoger: desde el 27-oct, la «holy orchid» 5922
+-- (items.xml propio «petalo de orquidea»), para que se pueda saquear y sirva al crafteo 50-60.
+local ORO, HOJAS, CORTEZA, SEDA, PETALO, MUSGO = 3031, 120, 5896, 5879, 5922, 4827
 
 local CP = { ["á"] = "\225", ["é"] = "\233", ["í"] = "\237", ["ó"] = "\243", ["ú"] = "\250", ["ñ"] = "\241",
 	["Á"] = "\193", ["É"] = "\201", ["Í"] = "\205", ["Ó"] = "\211", ["Ú"] = "\218", ["¡"] = "\161", ["¿"] = "\191", ["«"] = "\171", ["»"] = "\187" }

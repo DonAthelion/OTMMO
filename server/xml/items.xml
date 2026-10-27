@@ -15583,8 +15583,10 @@
 		<attribute key="description" value="It is said to make your feet fly"/>
 		<attribute key="weight" value="1000"/>
 	</item>
-	<item id="5892" article="a" name="huge chunk of crude iron">
-		<attribute key="weight" value="5000"/>
+	<item id="5892" article="un" name="hierro del norte" plural="hierros del norte">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Herreria con materiales de Tierras Altas. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="5893" article="a" name="perfect behemoth fang">
 		<attribute key="primarytype" value="creature products"/>
@@ -15672,19 +15674,25 @@
 	<item id="5909" article="a" name="white piece of cloth" plural="white pieces of cloth">
 		<attribute key="weight" value="50"/>
 	</item>
-	<item id="5910" article="a" name="green piece of cloth" plural="green pieces of cloth">
-		<attribute key="weight" value="500"/>
+	<item id="5910" article="una" name="tela de hoja de plata" plural="telas de hoja de plata">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Sastreria con materiales de Isla de la Raiz Antigua. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="5911" article="una" name="tela ignifuga" plural="telas ignifugas">
 		<attribute key="primarytype" value="creature products"/>
 		<attribute key="description" value="Tela empapada en baba de sabueso: no prende. La hace la Sastreria; sirve para el equipo de indice 110."/>
 		<attribute key="weight" value="50"/>
 	</item>
-	<item id="5912" article="a" name="blue piece of cloth" plural="blue pieces of cloth">
-		<attribute key="weight" value="500"/>
+	<item id="5912" article="una" name="seda de vidrio" plural="sedas de vidrio">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Sastreria con materiales de Cicatriz de Vidrio. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
 	</item>
-	<item id="5913" article="a" name="brown piece of cloth" plural="brown pieces of cloth">
-		<attribute key="weight" value="500"/>
+	<item id="5913" article="un" name="fieltro de micelio" plural="fieltros de micelio">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Sastreria con materiales de Bovedas de Micelio. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="5914" article="a" name="yellow piece of cloth" plural="yellow pieces of cloth">
 		<attribute key="weight" value="500"/>
@@ -15722,9 +15730,10 @@
 		<attribute key="primarytype" value="creature products"/>
 		<attribute key="weight" value="210"/>
 	</item>
-	<item id="5922" article="a" name="holy orchid">
+	<item id="5922" article="un" name="petalo de orquidea" plural="petalos de orquidea">
 		<attribute key="primarytype" value="creature products"/>
-		<attribute key="weight" value="250"/>
+		<attribute key="description" value="Lo sueltan las driadas de la Raiz Antigua."/>
+		<attribute key="weight" value="20"/>
 	</item>
 	<item id="5924" article="a" name="damaged steel helmet">
 		<attribute key="primarytype" value="quest items"/>
@@ -23667,9 +23676,10 @@
 		<attribute key="primarytype" value="valuables"/>
 		<attribute key="weight" value="10"/>
 	</item>
-	<item id="9058" article="a" name="gold ingot" plural="gold ingots">
-		<attribute key="primarytype" value="valuables"/>
-		<attribute key="weight" value="1800"/>
+	<item id="9058" article="un" name="lingote de la Puerta" plural="lingotes de la Puerta">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Herreria con materiales de Ruinas de Ardamar. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="9059" article="a" name="small lamp">
 		<attribute key="primarytype" value="light sources"/>
@@ -25506,9 +25516,10 @@
 			<attribute key="slot" value="head"/>
 		</attribute>
 	</item>
-	<item id="9654" article="a" name="war crystal" plural="war crystals">
+	<item id="9654" article="un" name="cristal molido" plural="cristales molidos">
 		<attribute key="primarytype" value="creature products"/>
-		<attribute key="weight" value="145"/>
+		<attribute key="description" value="Lo hace la Alquimia con materiales de Mesetas del Viento Roto. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="9655" article="a" name="gear crystal">
 		<attribute key="primarytype" value="creature products"/>
@@ -26222,8 +26233,10 @@
 		<attribute key="primarytype" value="creature products"/>
 		<attribute key="weight" value="153"/>
 	</item>
-	<item id="10279" article="a" name="piece of crocodile leather" plural="pieces of crocodile leather">
-		<attribute key="weight" value="104"/>
+	<item id="10279" article="una" name="piel de caiman curtida" plural="pieles de caiman curtidas">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Sastreria con materiales de Marismas de Cenagal. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="10280" article="a" name="giant eye">
 		<attribute key="primarytype" value="creature products"/>
@@ -26282,10 +26295,10 @@
 		<attribute key="primarytype" value="dolls and bears"/>
 		<attribute key="weight" value="450"/>
 	</item>
-	<item id="10295" name="winter wolf fur" plural="winter wolf furs">
+	<item id="10295" article="un" name="cuero de lobo" plural="cueros de lobo">
 		<attribute key="primarytype" value="creature products"/>
-		<attribute key="showCount" value="0"/>
-		<attribute key="weight" value="110"/>
+		<attribute key="description" value="Lo hace la Sastreria con materiales de Tierras Altas. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="10296" article="an" name="acorn" plural="acorns">
 		<attribute key="primarytype" value="creature products"/>
@@ -26296,8 +26309,9 @@
 		<attribute key="description" value="Las llevaba el Regente de los Ecos sobre el trono. Sirven para domar un ciervo emperador (nivel 30). Usalas."/>
 		<attribute key="weight" value="150"/>
 	</item>
-	<item id="10298" article="a" name="metal spike">
+	<item id="10298" article="un" name="acero de cuerno" plural="aceros de cuerno">
 		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Herreria con materiales de Mesetas del Viento Roto. Sirve para el equipo crafteado de ese tramo."/>
 		<attribute key="weight" value="50"/>
 	</item>
 	<item id="10299" name="badger fur" plural="badger fur">
@@ -26851,9 +26865,10 @@
 		<attribute key="duration" value="3"/>
 		<attribute key="decayTo" value="0"/>
 	</item>
-	<item id="10404" article="a" name="bone shoulderplate">
+	<item id="10404" article="una" name="placa de caparazon" plural="placas de caparazon">
 		<attribute key="primarytype" value="creature products"/>
-		<attribute key="weight" value="220"/>
+		<attribute key="description" value="Lo hace la Herreria con materiales de Costa de las Campanas. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="10405" name="warmaster's wristguards" plural="warmaster's wristguards">
 		<attribute key="showCount" value="0"/>
@@ -27803,8 +27818,10 @@
 		<attribute key="primarytype" value="creature products"/>
 		<attribute key="weight" value="112"/>
 	</item>
-	<item id="11466" article="a" name="flask of embalming fluid" plural="flasks of embalming fluid">
-		<attribute key="weight" value="75"/>
+	<item id="11466" article="un" name="extracto de sanguijuela" plural="extractos de sanguijuela">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Alquimia con materiales de Marismas de Cenagal. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="11467" article="a" name="ghoul snack">
 		<attribute key="primarytype" value="creature products"/>
@@ -27929,7 +27946,9 @@
 		<attribute key="primarytype" value="creature products"/>
 		<attribute key="weight" value="68"/>
 	</item>
-	<item id="11512" article="a" name="small flask of eyedrops" plural="small flasks of eyedrops">
+	<item id="11512" article="un" name="aceite de glandula" plural="aceites de glandula">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Alquimia con materiales de Costa de las Campanas. Sirve para el equipo crafteado de ese tramo."/>
 		<attribute key="weight" value="50"/>
 	</item>
 	<item id="11513" article="a" name="small pitchfork">
@@ -28472,9 +28491,10 @@
 		<attribute key="primarytype" value="trophies"/>
 		<attribute key="weight" value="500"/>
 	</item>
-	<item id="11680" name="lizard essence">
+	<item id="11680" article="un" name="unto de oso" plural="untos de oso">
 		<attribute key="primarytype" value="creature products"/>
-		<attribute key="weight" value="150"/>
+		<attribute key="description" value="Lo hace la Alquimia con materiales de Tierras Altas. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="11681" name="ectoplasmic sushi" plural="ectoplasmic sushi">
 		<attribute key="primarytype" value="food"/>
@@ -28490,9 +28510,10 @@
 		<attribute key="showCount" value="0"/>
 		<attribute key="weight" value="80"/>
 	</item>
-	<item id="11684" article="a" name="downy feather">
+	<item id="11684" article="un" name="plumon de grifo" plural="plumones de grifo">
 		<attribute key="primarytype" value="creature products"/>
-		<attribute key="weight" value="32"/>
+		<attribute key="description" value="Lo hace la Sastreria con materiales de Mesetas del Viento Roto. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="11685" article="a" name="cheese cookie">
 		<attribute key="primarytype" value="food"/>
@@ -31752,9 +31773,10 @@
 	<item id="14053" article="a" name="flask of dissolved chitin">
 		<attribute key="weight" value="155"/>
 	</item>
-	<item id="14054" article="a" name="reagent flask">
-		<attribute key="primarytype" value="quest items"/>
-		<attribute key="weight" value="150"/>
+	<item id="14054" article="una" name="tintura de esquirla" plural="tinturas de esquirla">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Alquimia con materiales de Cicatriz de Vidrio. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="14055" article="an" name="aggressive fluid">
 		<attribute key="primarytype" value="quest items"/>
@@ -33768,16 +33790,19 @@
 	<item id="16132" article="an" name="eye of a weeper">
 		<attribute key="weight" value="90"/>
 	</item>
-	<item id="16133" article="a" name="pulverized ore">
+	<item id="16133" article="un" name="lingote de hollin" plural="lingotes de hollin">
 		<attribute key="primarytype" value="creature products"/>
-		<attribute key="weight" value="170"/>
+		<attribute key="description" value="Lo hace la Herreria con materiales de Cicatriz de Vidrio. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="16134" article="a" name="cliff strider claw">
 		<attribute key="primarytype" value="creature products"/>
 		<attribute key="weight" value="220"/>
 	</item>
-	<item id="16135" article="a" name="vein of ore">
-		<attribute key="weight" value="360"/>
+	<item id="16135" article="un" name="hierro de turbera" plural="hierros de turbera">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Herreria con materiales de Marismas de Cenagal. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="16136" name="Deathstrike's snippet">
 		<attribute key="weight" value="380"/>
@@ -34450,8 +34475,8 @@
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="2"/>
-			<attribute key="fromDamage" value="8"/>
-			<attribute key="toDamage" value="18"/>
+			<attribute key="fromDamage" value="21"/>
+			<attribute key="toDamage" value="33"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="energy"/>
 			<attribute key="slot" value="hand"/>
@@ -41564,8 +41589,8 @@
 		<attribute key="weight" value="1500"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="1"/>
-			<attribute key="fromDamage" value="4"/>
-			<attribute key="toDamage" value="8"/>
+			<attribute key="fromDamage" value="21"/>
+			<attribute key="toDamage" value="33"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="fire"/>
 			<attribute key="slot" value="hand"/>
@@ -41580,8 +41605,8 @@
 		<attribute key="weight" value="1500"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="1"/>
-			<attribute key="fromDamage" value="4"/>
-			<attribute key="toDamage" value="8"/>
+			<attribute key="fromDamage" value="33"/>
+			<attribute key="toDamage" value="48"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="ice"/>
 			<attribute key="slot" value="hand"/>
@@ -42205,9 +42230,10 @@ My sad story is told by few living humans but many dead warriors"/>
 	<item id="21799" article="a" name="large seashell">
 		<attribute key="description" value="It is empty."/>
 	</item>
-	<item id="21800" article="a" name="seacrest scale">
+	<item id="21800" article="una" name="escama curtida" plural="escamas curtidas">
 		<attribute key="primarytype" value="creature products"/>
-		<attribute key="weight" value="180"/>
+		<attribute key="description" value="Lo hace la Sastreria con materiales de Costa de las Campanas. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="21801" article="a" name="seacrest hair">
 		<attribute key="primarytype" value="creature products"/>
@@ -42897,9 +42923,10 @@ Awarded by TibiaMagazine.com.ve"/>
 		<attribute key="duration" value="60"/>
 		<attribute key="decayTo" value="0"/>
 	</item>
-	<item id="22007" article="a" name="gloom wolf fur">
+	<item id="22007" article="una" name="piel de lobo sombrio" plural="pieles de lobo sombrio">
 		<attribute key="primarytype" value="creature products"/>
-		<attribute key="weight" value="120"/>
+		<attribute key="description" value="Lo hace la Sastreria con materiales de Ruinas de Ardamar. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="22008" article="an" name="antler talisman">
 		<attribute key="primarytype" value="quest items"/>
@@ -43585,8 +43612,8 @@ Awarded by TibiaMisterios.com.br"/>
 		</attribute>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="13"/>
-			<attribute key="fromDamage" value="56"/>
-			<attribute key="toDamage" value="74"/>
+			<attribute key="fromDamage" value="50"/>
+			<attribute key="toDamage" value="67"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="earth"/>
 			<attribute key="slot" value="hand"/>
@@ -44588,8 +44615,8 @@ Awarded by TibiaMisterios.com.br"/>
 		<attribute key="weight" value="2900"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="17"/>
-			<attribute key="fromDamage" value="65"/>
-			<attribute key="toDamage" value="95"/>
+			<attribute key="fromDamage" value="50"/>
+			<attribute key="toDamage" value="67"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="energy"/>
 			<attribute key="slot" value="hand"/>
@@ -47902,8 +47929,8 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		</attribute>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="18"/>
-			<attribute key="fromDamage" value="63"/>
-			<attribute key="toDamage" value="77"/>
+			<attribute key="fromDamage" value="68"/>
+			<attribute key="toDamage" value="86"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="energy"/>
 			<attribute key="slot" value="hand"/>
@@ -53187,8 +53214,8 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		</attribute>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="20"/>
-			<attribute key="fromDamage" value="87"/>
-			<attribute key="toDamage" value="101"/>
+			<attribute key="fromDamage" value="50"/>
+			<attribute key="toDamage" value="67"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="earth"/>
 			<attribute key="slot" value="hand"/>
@@ -53759,8 +53786,8 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		</attribute>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="23"/>
-			<attribute key="fromDamage" value="86"/>
-			<attribute key="toDamage" value="98"/>
+			<attribute key="fromDamage" value="72"/>
+			<attribute key="toDamage" value="90"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="ice"/>
 			<attribute key="slot" value="hand"/>
@@ -53783,8 +53810,8 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		</attribute>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="23"/>
-			<attribute key="fromDamage" value="80"/>
-			<attribute key="toDamage" value="120"/>
+			<attribute key="fromDamage" value="72"/>
+			<attribute key="toDamage" value="90"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="ice"/>
 			<attribute key="slot" value="hand"/>
@@ -54606,8 +54633,8 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		</attribute>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="24"/>
-			<attribute key="fromDamage" value="88"/>
-			<attribute key="toDamage" value="108"/>
+			<attribute key="fromDamage" value="85"/>
+			<attribute key="toDamage" value="90"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="fire"/>
 			<attribute key="slot" value="hand"/>
@@ -57183,8 +57210,10 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="primarytype" value="tools"/>
 		<attribute key="weight" value="1000"/>
 	</item>
-	<item id="31335" article="a" name="vial of cactus milk">
-		<attribute key="weight" value="240"/>
+	<item id="31335" article="una" name="savia de musgo" plural="savias de musgo">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Alquimia con materiales de Isla de la Raiz Antigua. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="31336" article="a" name="snake maw">
 		<attribute key="primarytype" value="plants and herbs"/>
@@ -60852,10 +60881,10 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="showCount" value="1"/>
 		<attribute key="weight" value="135"/>
 	</item>
-	<item id="32725" article="a" name="spectral silver nugget">
+	<item id="32725" article="una" name="plata de raiz" plural="platas de raiz">
 		<attribute key="primarytype" value="creature products"/>
-		<attribute key="showCount" value="1"/>
-		<attribute key="weight" value="135"/>
+		<attribute key="description" value="Lo hace la Herreria con materiales de Isla de la Raiz Antigua. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="32726" article="a" name="a weak spot">
 		<attribute key="weight" value="4"/>
@@ -64953,9 +64982,10 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 		<attribute key="primarytype" value="valuables"/>
 		<attribute key="weight" value="180"/>
 	</item>
-	<item id="35596" name="mouldy powder">
+	<item id="35596" article="un" name="polvo de espora" plural="polvos de espora">
 		<attribute key="primarytype" value="creature products"/>
-		<attribute key="weight" value="170"/>
+		<attribute key="description" value="Lo hace la Alquimia con materiales de Bovedas de Micelio. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="35599" name="hammerhead trophy">
 		<attribute key="primarytype" value="trophies"/>
@@ -66477,8 +66507,8 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="22"/>
 			<attribute key="unproperly" value="true"/>
-			<attribute key="fromDamage" value="85"/>
-			<attribute key="toDamage" value="105"/>
+			<attribute key="fromDamage" value="33"/>
+			<attribute key="toDamage" value="48"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="ice"/>
 			<attribute key="slot" value="hand"/>
@@ -66504,8 +66534,8 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="22"/>
 			<attribute key="unproperly" value="true"/>
-			<attribute key="fromDamage" value="85"/>
-			<attribute key="toDamage" value="105"/>
+			<attribute key="fromDamage" value="50"/>
+			<attribute key="toDamage" value="67"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="ice"/>
 			<attribute key="slot" value="hand"/>
@@ -71209,13 +71239,15 @@ Granted by TibiaGoals.com"/>
 		<attribute key="fluidSource" value="blood"/>
 	</item>
 	<item fromid="39369" toid="39371" name="mossy floor"/>
-	<item id="39375" article="a" name="sulphider shell">
+	<item id="39375" article="una" name="placa de chitina" plural="placas de chitina">
 		<attribute key="primarytype" value="creature products"/>
-		<attribute key="weight" value="150"/>
+		<attribute key="description" value="Lo hace la Herreria con materiales de Bovedas de Micelio. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
 	</item>
-	<item id="39376" article="a" name="sulphur powder">
+	<item id="39376" article="una" name="ceniza de hueso" plural="cenizas de hueso">
 		<attribute key="primarytype" value="creature products"/>
-		<attribute key="weight" value="100"/>
+		<attribute key="description" value="Lo hace la Alquimia con materiales de Ruinas de Ardamar. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="39377" article="a" name="gore horn">
 		<attribute key="primarytype" value="ungulates"/>
@@ -74832,8 +74864,8 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="20"/>
 			<attribute key="unproperly" value="true"/>
-			<attribute key="fromDamage" value="100"/>
-			<attribute key="toDamage" value="124"/>
+			<attribute key="fromDamage" value="72"/>
+			<attribute key="toDamage" value="90"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="earth"/>
 			<attribute key="slot" value="hand"/>
@@ -76068,8 +76100,8 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="20"/>
 			<attribute key="unproperly" value="true"/>
-			<attribute key="fromDamage" value="80"/>
-			<attribute key="toDamage" value="95"/>
+			<attribute key="fromDamage" value="63"/>
+			<attribute key="toDamage" value="99"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="ice"/>
 			<attribute key="slot" value="hand"/>
@@ -80966,8 +80998,8 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="20"/>
 			<attribute key="unproperly" value="true"/>
-			<attribute key="fromDamage" value="90"/>
-			<attribute key="toDamage" value="110"/>
+			<attribute key="fromDamage" value="68"/>
+			<attribute key="toDamage" value="86"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="earth"/>
 			<attribute key="slot" value="hand"/>
@@ -80989,8 +81021,8 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="20"/>
 			<attribute key="unproperly" value="true"/>
-			<attribute key="fromDamage" value="90"/>
-			<attribute key="toDamage" value="110"/>
+			<attribute key="fromDamage" value="21"/>
+			<attribute key="toDamage" value="33"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="earth"/>
 			<attribute key="slot" value="hand"/>

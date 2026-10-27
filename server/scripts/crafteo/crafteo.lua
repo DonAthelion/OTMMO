@@ -4,9 +4,10 @@
 -- banco de carpintero (Carpintería). Usarlas abre la ventana de crafteo del cliente (modules/game_crafteo).
 -- El servidor manda; el cliente solo pide. Opcode extendido 103:
 --   servidor -> cliente  «R|profesion|nombre|nivel|xp|xpNivel|xpSiguiente|r1~r2~...»   recetas de una estación
---                        receta: id^nombre^nivel^resultado^cantidad^ingredientes^xp^equipo^nivelPj^calidadMin^indice
+--                        receta: id^nombre^nivel^resultado^cantidad^ingredientes^xp^equipo^nivelPj^calidadMin^indice^tramo
 --                        ingredientes: «id:necesita:tiene:nombre,...» (el nombre, desde el 27-oct; el cliente viejo lo ignora)
 --                        nivelPj: nivel de personaje que pide (0 = ninguno); calidadMin: 2 = sale como mínimo poco común
+--                        tramo (desde el 27-oct): rótulo del grupo en la lista («Cenagal · personaje 20»)
 --   cliente -> servidor  «F|receta|veces»  fabricar (cada una es una carga de 2 s que moverse interrumpe)
 -- Antiduplicación: se quitan los ingredientes ANTES de crear el resultado; si no cabe, va al buzón.
 --
@@ -15,7 +16,7 @@
 -- 20, personaje 100), la tercera vía hacia la raid junto a las heroicas y Aurelia: mismas piezas de valor que las
 -- heroicas (scripts/generar-items.py, PAREJAS_CRAFTEO), calidad mínima poco común, y piden lo refinado del 90-100,
 -- corazones ardientes (el Portaascuas), cristales del Faro (jefes heroicos) y Emblemas del Faro (saldo, Heroica.saldo).
--- Los tramos 20-90 todavía no existen (oficio 9-14 libre para ellos).
+-- Tramos 20-90 (oficio 9-14, una región cada uno): TRAMOS, más abajo.
 
 Crafteo = {}
 
@@ -144,6 +145,178 @@ for _, p in ipairs(PIEZAS_110) do
 	RECETAS[#RECETAS + 1] = { id = p[1], prof = p[2], nombre = p[3], nivel = 20, pj = 100, resultado = p[4], cantidad = 1, xp = c[6],
 		equipo = p[5] == "escudo" and "escudo" or (p[5] == "arma" and "arma" or "armadura"), calidadMin = 2, indice = 110, ing = ing }
 end
+-- Tramos 20-90 (27-oct; vault OT-MMO/equipo/crafteo-tramos.md): uno por región (2 a 9), oficio 9-14 y el nivel de
+-- personaje de la región. Cada uno: 3 refinados (Herrería, Sastrería, Alquimia) con los materiales que sueltan sus
+-- monstruos, 2 pociones, 1 plato (comida.lua, regeneración) y el equipo: túnica (tela), jubón (cuero), coraza (placas),
+-- arma del Guardián, arco, vara, varita y los 3 instrumentos del Bardo de ese nivel. El equipo vale el de misión «rara» de
+-- la región al 90 % (scripts/generar-items.py, PAREJAS_TRAMOS): compite sin superar al de misión ni al épico del dungeon.
+local TRAMOS = {
+	{ clave = "ta", tramo = "Tierras Altas · personaje 13", oficio = 9, pj = 13, raro = 10196, esencia = 11680,
+		mats = { [10196] = "Diente de orco", [5897] = "Pata de lobo", [5896] = "Pata de oso" },
+		refinados = { { "herreria", "Hierro del norte", 5892, { { 3110, 2 }, { 10196, 1 } } }, { "sastreria", "Cuero de lobo", 10295, { { 5878, 2 }, { 5897, 1 } } }, { "alquimia", "Unto de oso", 11680, { { 5896, 1 }, { 3736, 2 } } } },
+		pociones = { { 266, "Poción de vida", 3 }, { 268, "Poción de maná", 3 } }, comida = { 3602, "Hogaza del norte", { { 3577, 2 }, { 3736, 2 } }, 10 },
+		equipo = {
+			{ "sastreria", "Túnica del Norte", 3562, "cuerpo", 10295, nil },
+			{ "sastreria", "Jubón del Norte", 6095, "cuerpo", 10295, nil },
+			{ "herreria", "Coraza del Norte", 3397, "cuerpo", 5892, nil },
+			{ "herreria", "Espada del Norte", 7385, "arma", 5892, 10295 },
+			{ "carpinteria", "Arco del Norte", 8029, "carp", M.madera, 5892 },
+			{ "carpinteria", "Vara del Norte", 17111, "carp", M.madera, 5892 },
+			{ "carpinteria", "Varita del Norte", 21348, "carp", M.madera, 5892 },
+			{ "carpinteria", "Tambor del Norte", 60102, "carp", M.madera, 5892 },
+			{ "carpinteria", "Flauta del Norte", 60115, "carp", M.madera, 5892 },
+			{ "carpinteria", "Arpa del Norte", 60128, "carp", M.madera, 5892 } } },
+	{ clave = "cenagal", tramo = "Cenagal · personaje 20", oficio = 10, pj = 20, raro = 9106, esencia = 11466,
+		mats = { [5876] = "Piel de caimán", [3578] = "Anguila", [17858] = "Sanguijuela", [9106] = "Cera", [31489] = "Red" },
+		refinados = { { "herreria", "Hierro de turbera", 16135, { { 3110, 2 }, { 9106, 1 } } }, { "sastreria", "Piel de caimán curtida", 10279, { { 5876, 2 }, { 5878, 1 } } }, { "alquimia", "Extracto de sanguijuela", 11466, { { 17858, 1 }, { 3736, 2 } } } },
+		pociones = { { 266, "Poción de vida", 3 }, { 268, "Poción de maná", 3 } }, comida = { 10219, "Filete de anguila", { { 3578, 2 }, { 3736, 1 } }, 15 },
+		equipo = {
+			{ "sastreria", "Túnica de Turbera", 21164, "cuerpo", 10279, nil },
+			{ "sastreria", "Jubón de Turbera", 8059, "cuerpo", 10279, nil },
+			{ "herreria", "Coraza de Turbera", 3380, "cuerpo", 16135, nil },
+			{ "herreria", "Hacha de Turbera", 3318, "arma", 16135, 10279 },
+			{ "carpinteria", "Arco de Turbera", 12733, "carp", M.madera, 16135 },
+			{ "carpinteria", "Vara de Turbera", 36674, "carp", M.madera, 16135 },
+			{ "carpinteria", "Varita de Turbera", 21350, "carp", M.madera, 16135 },
+			{ "carpinteria", "Bandurria de Turbera", 60103, "carp", M.madera, 16135 },
+			{ "carpinteria", "Cuerno de Turbera", 60116, "carp", M.madera, 16135 },
+			{ "carpinteria", "Lira de Turbera", 60129, "carp", M.madera, 16135 } } },
+	{ clave = "costa", tramo = "Costa · personaje 30", oficio = 10, pj = 30, raro = 10275, esencia = 11512,
+		mats = { [9666] = "Escama de serpiente", [9644] = "Glándula", [5899] = "Caparazón", [10275] = "Colmillo de gusano", [5895] = "Aleta", [3578] = "Pescado" },
+		refinados = { { "herreria", "Placa de caparazón", 10404, { { 3110, 2 }, { 5899, 1 } } }, { "sastreria", "Escama curtida", 21800, { { 5878, 1 }, { 9666, 2 } } }, { "alquimia", "Aceite de glándula", 11512, { { 9644, 1 }, { 3736, 2 } } } },
+		pociones = { { 266, "Poción de vida", 3 }, { 268, "Poción de maná", 3 } }, comida = { 3579, "Salmón ahumado", { { 3578, 2 }, { 5895, 1 } }, 20 },
+		equipo = {
+			{ "sastreria", "Túnica de Salmuera", 8038, "cuerpo", 21800, nil },
+			{ "sastreria", "Jubón de Salmuera", 8057, "cuerpo", 21800, nil },
+			{ "herreria", "Coraza de Salmuera", 19358, "cuerpo", 10404, nil },
+			{ "herreria", "Maza de Salmuera", 3333, "arma", 10404, 21800 },
+			{ "carpinteria", "Ballesta de Salmuera", 8021, "carp", M.madera, 10404 },
+			{ "carpinteria", "Vara de Salmuera", 28716, "carp", M.madera, 10404 },
+			{ "carpinteria", "Varita de Salmuera", 22183, "carp", M.madera, 10404 },
+			{ "carpinteria", "Tambor de Salmuera", 60104, "carp", M.madera, 10404 },
+			{ "carpinteria", "Flauta de Salmuera", 60117, "carp", M.madera, 10404 },
+			{ "carpinteria", "Arpa de Salmuera", 60130, "carp", M.madera, 10404 } } },
+	{ clave = "cicatriz", tramo = "Cicatriz · personaje 40", oficio = 11, pj = 40, raro = 16121, esencia = 14054,
+		mats = { [16121] = "Élitro", [5879] = "Glándula de seda", [9636] = "Brasa viva", [8775] = "Fuelle", [16119] = "Esquirla", [16130] = "Aceite de fundir" },
+		refinados = { { "herreria", "Lingote de hollín", 16133, { { 3110, 2 }, { 16130, 1 } } }, { "sastreria", "Seda de vidrio", 5912, { { 5909, 1 }, { 5879, 2 } } }, { "alquimia", "Tintura de esquirla", 14054, { { 16119, 1 }, { 3736, 2 } } } },
+		pociones = { { 236, "Poción de vida fuerte", 2 }, { 237, "Poción de maná fuerte", 2 } }, comida = { 3601, "Panecillo de hollín", { { 3577, 2 }, { 3736, 2 } }, 26 },
+		equipo = {
+			{ "sastreria", "Túnica de Hollín", 14086, "cuerpo", 5912, nil },
+			{ "sastreria", "Jubón de Hollín", 22531, "cuerpo", 5912, nil },
+			{ "herreria", "Coraza de Hollín", 8054, "cuerpo", 16133, nil },
+			{ "herreria", "Espada de Hollín", 3334, "arma", 16133, 5912 },
+			{ "carpinteria", "Ballesta de Hollín", 14247, "carp", M.madera, 16133 },
+			{ "carpinteria", "Vara de Hollín", 36675, "carp", M.madera, 16133 },
+			{ "carpinteria", "Varita de Hollín", 22765, "carp", M.madera, 16133 },
+			{ "carpinteria", "Bandurria de Hollín", 60105, "carp", M.madera, 16133 },
+			{ "carpinteria", "Cuerno de Hollín", 60118, "carp", M.madera, 16133 },
+			{ "carpinteria", "Lira de Hollín", 60131, "carp", M.madera, 16133 } } },
+	{ clave = "raiz", tramo = "Raíz Antigua · personaje 50", oficio = 12, pj = 50, raro = 5922, esencia = 31335,
+		mats = { [120] = "Hojas de plata", [5896] = "Corteza dura", [5879] = "Hilo de seda", [5922] = "Pétalo de orquídea", [4827] = "Musgo de savia" },
+		refinados = { { "herreria", "Plata de raíz", 32725, { { 3110, 2 }, { 5896, 1 } } }, { "sastreria", "Tela de hoja de plata", 5910, { { 5909, 1 }, { 120, 1 }, { 5879, 1 } } }, { "alquimia", "Savia de musgo", 31335, { { 4827, 1 }, { 5922, 1 }, { 3736, 1 } } } },
+		pociones = { { 236, "Poción de vida fuerte", 2 }, { 237, "Poción de maná fuerte", 2 } }, comida = { 6277, "Pastel de raíces", { { 120, 1 }, { 3736, 2 }, { 3577, 1 } }, 32 },
+		equipo = {
+			{ "sastreria", "Túnica de Savia", 19391, "cuerpo", 5910, nil },
+			{ "sastreria", "Jubón de Savia", 22533, "cuerpo", 5910, nil },
+			{ "herreria", "Coraza de Savia", 8055, "cuerpo", 32725, nil },
+			{ "herreria", "Hacha de Savia", 7389, "arma", 32725, 5910 },
+			{ "carpinteria", "Arco de Savia", 8030, "carp", M.madera, 32725 },
+			{ "carpinteria", "Vara de Savia", 49886, "carp", M.madera, 32725 },
+			{ "carpinteria", "Varita de Savia", 25700, "carp", M.madera, 32725 },
+			{ "carpinteria", "Tambor de Savia", 60106, "carp", M.madera, 32725 },
+			{ "carpinteria", "Flauta de Savia", 60119, "carp", M.madera, 32725 },
+			{ "carpinteria", "Arpa de Savia", 60132, "carp", M.madera, 32725 } } },
+	{ clave = "micelio", tramo = "Micelio · personaje 60", oficio = 12, pj = 60, raro = 16139, esencia = 35596,
+		mats = { [24381] = "Chitina", [10426] = "Piedra pálida", [16139] = "Micelio vivo" },
+		refinados = { { "herreria", "Placa de chitina", 39375, { { 3110, 2 }, { 24381, 1 } } }, { "sastreria", "Fieltro de micelio", 5913, { { 5909, 2 }, { 16139, 1 } } }, { "alquimia", "Polvo de espora", 35596, { { 10426, 1 }, { 3736, 2 } } } },
+		pociones = { { 236, "Poción de vida fuerte", 2 }, { 237, "Poción de maná fuerte", 2 } }, comida = { 16103, "Pastel de setas", { { 3577, 2 }, { 24381, 1 } }, 38 },
+		equipo = {
+			{ "sastreria", "Túnica de Chitina", 29418, "cuerpo", 5913, nil },
+			{ "sastreria", "Jubón de Chitina", 27648, "cuerpo", 5913, nil },
+			{ "herreria", "Coraza de Chitina", 8056, "cuerpo", 39375, nil },
+			{ "herreria", "Martillo de Chitina", 7422, "arma", 39375, 5913 },
+			{ "carpinteria", "Arco de Chitina", 14246, "carp", M.madera, 39375 },
+			{ "carpinteria", "Vara de Chitina", 49887, "carp", M.madera, 39375 },
+			{ "carpinteria", "Varita de Chitina", 28825, "carp", M.madera, 39375 },
+			{ "carpinteria", "Bandurria de Chitina", 60107, "carp", M.madera, 39375 },
+			{ "carpinteria", "Flauta de Chitina", 60120, "carp", M.madera, 39375 },
+			{ "carpinteria", "Lira de Chitina", 60133, "carp", M.madera, 39375 } } },
+	{ clave = "mesetas", tramo = "Mesetas · personaje 70", oficio = 13, pj = 70, raro = 24389, esencia = 9654,
+		mats = { [40585] = "Pluma de grifo", [24389] = "Cuerno de rinoceronte", [7290] = "Cristal de trueno" },
+		refinados = { { "herreria", "Acero de cuerno", 10298, { { 3110, 2 }, { 24389, 1 } } }, { "sastreria", "Plumón de grifo", 11684, { { 5909, 1 }, { 5878, 1 }, { 40585, 1 } } }, { "alquimia", "Cristal molido", 9654, { { 7290, 1 }, { 3736, 2 } } } },
+		pociones = { { 239, "Gran poción de vida", 2 }, { 238, "Gran poción de maná", 2 } }, comida = { 21146, "Filete del vendaval", { { 3577, 3 }, { 40585, 1 } }, 45 },
+		equipo = {
+			{ "sastreria", "Túnica del Vendaval", 22535, "cuerpo", 11684, nil },
+			{ "sastreria", "Jubón del Vendaval", 32628, "cuerpo", 11684, nil },
+			{ "herreria", "Coraza del Vendaval", 3388, "cuerpo", 10298, nil },
+			{ "herreria", "Espada del Vendaval", 3288, "arma", 10298, 11684 },
+			{ "carpinteria", "Arco del Vendaval", 22866, "carp", M.madera, 10298 },
+			{ "carpinteria", "Vara del Vendaval", 47373, "carp", M.madera, 10298 },
+			{ "carpinteria", "Varita del Vendaval", 29425, "carp", M.madera, 10298 },
+			{ "carpinteria", "Tambor del Vendaval", 60108, "carp", M.madera, 10298 },
+			{ "carpinteria", "Cuerno del Vendaval", 60121, "carp", M.madera, 10298 },
+			{ "carpinteria", "Arpa del Vendaval", 60134, "carp", M.madera, 10298 } } },
+	{ clave = "ardamar", tramo = "Ardamar · personaje 80", oficio = 14, pj = 80, raro = 3012, esencia = 39376,
+		mats = { [3012] = "Collar de colmillos", [3044] = "Colmillo de jabalí", [11484] = "Polvo de hueso" },
+		refinados = { { "herreria", "Lingote de la Puerta", 9058, { { 3110, 2 }, { 3044, 1 } } }, { "sastreria", "Piel de lobo sombrío", 22007, { { 5878, 2 }, { 3012, 1 } } }, { "alquimia", "Ceniza de hueso", 39376, { { 11484, 2 }, { 3736, 1 } } } },
+		pociones = { { 239, "Gran poción de vida", 2 }, { 238, "Gran poción de maná", 2 } }, comida = { 3607, "Queso de los Viñedos", { { 3577, 2 }, { 3736, 2 } }, 52 },
+		equipo = {
+			{ "sastreria", "Túnica de la Puerta", 22537, "cuerpo", 22007, nil },
+			{ "sastreria", "Jubón de la Puerta", 40591, "cuerpo", 22007, nil },
+			{ "herreria", "Coraza de la Puerta", 22520, "cuerpo", 9058, nil },
+			{ "herreria", "Hacha de la Puerta", 7455, "arma", 9058, 22007 },
+			{ "carpinteria", "Ballesta de la Puerta", 22867, "carp", M.madera, 9058 },
+			{ "carpinteria", "Vara de la Puerta", 43886, "carp", M.madera, 9058 },
+			{ "carpinteria", "Varita de la Puerta", 28826, "carp", M.madera, 9058 },
+			{ "carpinteria", "Bandurria de la Puerta", 60109, "carp", M.madera, 9058 },
+			{ "carpinteria", "Cuerno de la Puerta", 60122, "carp", M.madera, 9058 },
+			{ "carpinteria", "Lira de la Puerta", 60135, "carp", M.madera, 9058 } } },
+}
+-- Coste del equipo de un tramo: n.º de refinado, de esencia (el refinado de Alquimia) y del material raro de la región.
+local COSTE_TRAMO = { cuerpo = { 5, 2, 2 }, arma = { 4, 2, 1 }, carp = { 6, 2, 1 } } -- carp: madera + 2 del refinado de Herrería
+for n, t in ipairs(TRAMOS) do
+	local base = 100 + (n - 1) * 20 -- ids de receta: 100-119 Tierras Altas, 120-139 Cenagal, ...
+	local xp = 25 + n * 5
+	for i, r in ipairs(t.refinados) do
+		RECETAS[#RECETAS + 1] = { id = base + i - 1, prof = r[1], nombre = r[2], nivel = t.oficio, pj = t.pj, resultado = r[3], cantidad = 1,
+			xp = xp, ing = r[4], tramo = t.tramo }
+	end
+	for i, p in ipairs(t.pociones) do
+		RECETAS[#RECETAS + 1] = { id = base + 2 + i, prof = "alquimia", nombre = p[2], nivel = t.oficio, pj = t.pj, resultado = p[1],
+			cantidad = p[3], xp = xp - 5, ing = { { M.hierba, 3 }, { t.esencia, 1 } }, tramo = t.tramo }
+	end
+	RECETAS[#RECETAS + 1] = { id = base + 5, prof = "cocina", nombre = t.comida[2], nivel = t.oficio, pj = t.pj, resultado = t.comida[1],
+		cantidad = 1, xp = xp - 5, comida = 46310 + n - 1, ing = t.comida[3], tramo = t.tramo }
+	for i, e in ipairs(t.equipo) do
+		local c = COSTE_TRAMO[e[4]]
+		local ing = e[4] == "carp" and { { M.madera, c[1] }, { e[6], 2 } } or { { e[5], c[1] } }
+		if e[4] == "arma" and e[6] then
+			ing[#ing + 1] = { e[6], 2 }
+		end
+		ing[#ing + 1] = { t.esencia, c[2] }
+		ing[#ing + 1] = { t.raro, c[3] }
+		RECETAS[#RECETAS + 1] = { id = base + 5 + i, prof = e[1], nombre = e[2], nivel = t.oficio, pj = t.pj, resultado = e[3], cantidad = 1,
+			xp = xp * 2, equipo = e[4] == "cuerpo" and "armadura" or "arma", ing = ing, tramo = t.tramo }
+	end
+	for id, nombre in pairs(t.mats) do
+		NOMBRE_MAT[id] = NOMBRE_MAT[id] or nombre
+	end
+	for _, r in ipairs(t.refinados) do
+		NOMBRE_MAT[r[3]] = r[2]
+	end
+end
+
+-- Orden de la ventana: por tramo (nivel de personaje) y, dentro, como están escritas. Rótulo del tramo (va en el opcode).
+for i, r in ipairs(RECETAS) do
+	r.orden = i
+	r.tramo = r.tramo or (r.indice and "Índice 110 · personaje 100") or (r.pj == 90 and "Umbral de Brasa · personaje 90") or "Oficio 1-20"
+end
+table.sort(RECETAS, function(a, b)
+	if (a.pj or 0) ~= (b.pj or 0) then
+		return (a.pj or 0) < (b.pj or 0)
+	end
+	return a.orden < b.orden
+end)
 local POR_ID = {}
 for _, r in ipairs(RECETAS) do
 	POR_ID[r.id] = r
@@ -197,7 +370,7 @@ local function enviarRecetas(player, prof)
 				ing[#ing + 1] = ("%d:%d:%d:%s"):format(i[1], i[2], cuenta(player, i[1]), NOMBRE_MAT[i[1]] or "")
 			end
 			filas[#filas + 1] = table.concat({ r.id, r.nombre, r.nivel, r.resultado, r.cantidad, table.concat(ing, ","), r.xp, r.equipo and 1 or 0,
-				r.pj or 0, r.calidadMin or 1, r.indice or 0 }, "^")
+				r.pj or 0, r.calidadMin or 1, r.indice or 0, r.tramo }, "^")
 		end
 	end
 	player:sendExtendedOpcode(OPCODE, cp(("R|%s|%s|%d|%d|%d|%d|%s"):format(prof, p.nombre, n, xp, xpParaNivel(n),

@@ -34,6 +34,20 @@ vigorBrasa:setParameter(CONDITION_PARAM_TICKS, 20 * 60 * 1000)
 vigorBrasa:setParameter(CONDITION_PARAM_STAT_MAXHITPOINTSPERCENT, 115)
 vigorBrasa:setParameter(CONDITION_PARAM_BUFF_SPELL, true)
 
+-- Platos de los tramos 20-90 (crafteo.lua, TRAMOS; actionid 46310-46317, una región cada uno): regeneran vida cada 2 s
+-- durante 2 min, más cuanto más alto el tramo. Mismo subid que el Caldo de huesos: un plato de regeneración sustituye al otro.
+local REGEN_TRAMOS = { 10, 15, 20, 26, 32, 38, 45, 52 } -- Tierras Altas, Cenagal, Costa, Cicatriz, Raíz, Micelio, Mesetas, Ardamar
+local regenTramo = {}
+for i, n in ipairs(REGEN_TRAMOS) do
+	local c = Condition(CONDITION_REGENERATION, CONDITIONID_DEFAULT)
+	c:setParameter(CONDITION_PARAM_SUBID, 46302)
+	c:setParameter(CONDITION_PARAM_TICKS, 120000)
+	c:setParameter(CONDITION_PARAM_HEALTHGAIN, n)
+	c:setParameter(CONDITION_PARAM_HEALTHTICKS, 2000)
+	c:setParameter(CONDITION_PARAM_BUFF_SPELL, true)
+	regenTramo[i] = c
+end
+
 local PLATOS = {
 	[46301] = { texto = "Cura 60 de vida al comerlo.", comer = function(p)
 		p:addHealth(60)
@@ -71,5 +85,11 @@ function comer.onUse(player, item)
 	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
 	return true
 end
-comer:aid(46301, 46302, 46303, 46304)
+for i, n in ipairs(REGEN_TRAMOS) do
+	PLATOS[46309 + i] = { texto = ("Regenera %d de vida cada 2 s durante 2 minutos."):format(n), comer = function(p)
+		p:addCondition(regenTramo[i])
+	end }
+end
+
+comer:aid(46301, 46302, 46303, 46304, 46310, 46311, 46312, 46313, 46314, 46315, 46316, 46317)
 comer:register()

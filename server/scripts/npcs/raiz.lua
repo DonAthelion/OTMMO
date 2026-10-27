@@ -211,7 +211,7 @@ local NPCS = {
 			{ itemName = cp("poción de vida fuerte"), clientId = 236, buy = 100 },
 			{ itemName = cp("gran poción de vida"), clientId = 239, buy = 190 },
 			{ itemName = "some special leaves", clientId = 120, sell = 60 },
-			{ itemName = "frog leaf", clientId = 3693, sell = 90 },
+			{ itemName = cp("pétalo de orquídea"), clientId = 5922, sell = 90 }, -- antes «frog leaf» 3693 (no se podía recoger)
 			{ itemName = "whisper moss", clientId = 4827, sell = 110 },
 		},
 		responder = function(npc, player, msg, h)

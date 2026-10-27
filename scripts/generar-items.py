@@ -144,6 +144,133 @@ PROPIOS = {
 		<attribute key="description" value="Astilla de la lente de un faro. La sueltan los jefes de las dungeons heroicas; sirve para el equipo de indice 110."/>
 		<attribute key="weight" value="10"/>
 	</item>""",  # era «prismatic quartz»; server/scripts/heroicas/heroicas.lua (muerte de un jefe heroico)
+    5922: """<item id="5922" article="un" name="petalo de orquidea" plural="petalos de orquidea">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo sueltan las driadas de la Raiz Antigua."/>
+		<attribute key="weight" value="20"/>
+	</item>""",  # era «holy orchid»; sustituye al «frog leaf» 3693 (planta del suelo, no se podía recoger) en monstruos/raiz.lua
+    # Crafteo de los tramos 20-90 (27-oct; vault OT-MMO/equipo/crafteo-tramos.md): un refinado por oficio y región, con los
+    # materiales que sueltan sus monstruos (server/scripts/crafteo/crafteo.lua, TRAMOS).
+    5892: """<item id="5892" article="un" name="hierro del norte" plural="hierros del norte">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Herreria con materiales de Tierras Altas. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
+    10295: """<item id="10295" article="un" name="cuero de lobo" plural="cueros de lobo">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Sastreria con materiales de Tierras Altas. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
+    11680: """<item id="11680" article="un" name="unto de oso" plural="untos de oso">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Alquimia con materiales de Tierras Altas. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
+    16135: """<item id="16135" article="un" name="hierro de turbera" plural="hierros de turbera">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Herreria con materiales de Marismas de Cenagal. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
+    10279: """<item id="10279" article="una" name="piel de caiman curtida" plural="pieles de caiman curtidas">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Sastreria con materiales de Marismas de Cenagal. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
+    11466: """<item id="11466" article="un" name="extracto de sanguijuela" plural="extractos de sanguijuela">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Alquimia con materiales de Marismas de Cenagal. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
+    10404: """<item id="10404" article="una" name="placa de caparazon" plural="placas de caparazon">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Herreria con materiales de Costa de las Campanas. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
+    21800: """<item id="21800" article="una" name="escama curtida" plural="escamas curtidas">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Sastreria con materiales de Costa de las Campanas. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
+    11512: """<item id="11512" article="un" name="aceite de glandula" plural="aceites de glandula">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Alquimia con materiales de Costa de las Campanas. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
+    16133: """<item id="16133" article="un" name="lingote de hollin" plural="lingotes de hollin">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Herreria con materiales de Cicatriz de Vidrio. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
+    5912: """<item id="5912" article="una" name="seda de vidrio" plural="sedas de vidrio">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Sastreria con materiales de Cicatriz de Vidrio. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
+    14054: """<item id="14054" article="una" name="tintura de esquirla" plural="tinturas de esquirla">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Alquimia con materiales de Cicatriz de Vidrio. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
+    32725: """<item id="32725" article="una" name="plata de raiz" plural="platas de raiz">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Herreria con materiales de Isla de la Raiz Antigua. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
+    5910: """<item id="5910" article="una" name="tela de hoja de plata" plural="telas de hoja de plata">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Sastreria con materiales de Isla de la Raiz Antigua. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
+    31335: """<item id="31335" article="una" name="savia de musgo" plural="savias de musgo">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Alquimia con materiales de Isla de la Raiz Antigua. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
+    39375: """<item id="39375" article="una" name="placa de chitina" plural="placas de chitina">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Herreria con materiales de Bovedas de Micelio. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
+    5913: """<item id="5913" article="un" name="fieltro de micelio" plural="fieltros de micelio">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Sastreria con materiales de Bovedas de Micelio. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
+    35596: """<item id="35596" article="un" name="polvo de espora" plural="polvos de espora">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Alquimia con materiales de Bovedas de Micelio. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
+    10298: """<item id="10298" article="un" name="acero de cuerno" plural="aceros de cuerno">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Herreria con materiales de Mesetas del Viento Roto. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
+    11684: """<item id="11684" article="un" name="plumon de grifo" plural="plumones de grifo">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Sastreria con materiales de Mesetas del Viento Roto. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
+    9654: """<item id="9654" article="un" name="cristal molido" plural="cristales molidos">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Alquimia con materiales de Mesetas del Viento Roto. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
+    9058: """<item id="9058" article="un" name="lingote de la Puerta" plural="lingotes de la Puerta">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Herreria con materiales de Ruinas de Ardamar. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
+    22007: """<item id="22007" article="una" name="piel de lobo sombrio" plural="pieles de lobo sombrio">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Sastreria con materiales de Ruinas de Ardamar. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
+    39376: """<item id="39376" article="una" name="ceniza de hueso" plural="cenizas de hueso">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Lo hace la Alquimia con materiales de Ruinas de Ardamar. Sirve para el equipo crafteado de ese tramo."/>
+		<attribute key="weight" value="50"/>
+	</item>""",
 }
 PESOS = {"5880": 50, "5901": 100, "3115": 100, "3577": 100, "5909": 50}  # mineral de hierro, madera, hueso, carne, tela
 
@@ -486,14 +613,89 @@ for _c, _h in PAREJAS_CRAFTEO.items():
         AJUSTES[_c]["clases"] = {39162: "1,11", 39163: "2", 28718: "3", 34155: "4"}[_c]
     elif _c == 28721:
         AJUSTES[_c]["tipo"] = "escudo"
-MIGRACION = "crafteo-110"
+# Crafteo de los tramos 20-90 (27-oct; vault OT-MMO/equipo/crafteo-tramos.md): pieza crafteada -> (pieza de misión «rara» de su
+# región, tipo, clases, nivel). Compite sin superarla: bonus al FACTOR_TRAMOS de los de su pareja y el mismo total de armadura,
+# defensa y ataque (el ataque del arco solo si la pareja también es arco o ballesta); las varitas, el daño de la pareja al factor.
+FACTOR_TRAMOS = 0.9
+NIVEL_ARMAS_TA = 17  # en las Tierras Altas no hay armas de misión: pareja = las de la Cripta (20), a nivel 17
+PAREJAS_TRAMOS = {
+    # Tierras Altas (oficio 9, personaje 13)
+    3562: (8042, "tela", None, None),   # Túnica del Norte
+    6095: (3402, "cuero", None, None),   # Jubón del Norte
+    3397: (3377, "placas", None, None),   # Coraza del Norte
+    7385: (3324, "arma", '4', NIVEL_ARMAS_TA),   # Espada del Norte
+    8029: (7378, "arma", '3', NIVEL_ARMAS_TA),   # Arco del Norte
+    17111: (8083, "arma", '2', NIVEL_ARMAS_TA),   # Vara del Norte
+    21348: (8093, "arma", '1,11', NIVEL_ARMAS_TA),   # Varita del Norte
+    # Marismas de Cenagal (oficio 10, personaje 20)
+    21164: (8064, "tela", None, None),   # Túnica de Turbera
+    8059: (8044, "cuero", None, None),   # Jubón de Turbera
+    3380: (3370, "placas", None, None),   # Coraza de Turbera
+    3318: (7449, "arma", '4', None),   # Hacha de Turbera
+    12733: (9378, "arma", '3', None),   # Arco de Turbera
+    36674: (3065, "arma", '2', None),   # Vara de Turbera
+    21350: (3073, "arma", '1,11', None),   # Varita de Turbera
+    # Costa de las Campanas (oficio 10, personaje 30)
+    8038: (10439, "tela", None, None),   # Túnica de Salmuera
+    8057: (8041, "cuero", None, None),   # Jubón de Salmuera
+    19358: (3386, "placas", None, None),   # Coraza de Salmuera
+    3333: (3295, "arma", '4', None),   # Maza de Salmuera
+    8021: (3349, "arma", '3', None),   # Ballesta de Salmuera
+    28716: (3067, "arma", '2', None),   # Vara de Salmuera
+    22183: (3071, "arma", '1,11', None),   # Varita de Salmuera
+    # Cicatriz de Vidrio (oficio 11, personaje 40)
+    14086: (826, "tela", None, None),   # Túnica de Hollín
+    22531: (7993, "cuero", None, None),   # Jubón de Hollín
+    8054: (8051, "placas", None, None),   # Coraza de Hollín
+    3334: (3320, "arma", '4', None),   # Espada de Hollín
+    14247: (16163, "arma", '3', None),   # Ballesta de Hollín
+    36675: (8082, "arma", '2', None),   # Vara de Hollín
+    22765: (12741, "arma", '1,11', None),   # Varita de Hollín
+    # Isla de la Raíz Antigua (oficio 12, personaje 50)
+    19391: (825, "tela", None, None),   # Túnica de Savia
+    22533: (22085, "cuero", None, None),   # Jubón de Savia
+    8055: (3399, "placas", None, None),   # Coraza de Savia
+    7389: (7391, "arma", '4', None),   # Hacha de Savia
+    8030: (25735, "arma", '3', None),   # Arco de Savia
+    49886: (16117, "arma", '2', None),   # Vara de Savia
+    25700: (16096, "arma", '1,11', None),   # Varita de Savia
+    # Bóvedas de Micelio (oficio 12, personaje 60)
+    29418: (8040, "tela", None, None),   # Túnica de Chitina
+    27648: (3571, "cuero", None, None),   # Jubón de Chitina
+    8056: (8862, "placas", None, None),   # Coraza de Chitina
+    7422: (16162, "arma", '4', None),   # Martillo de Chitina
+    14246: (7367, "arma", '3', None),   # Arco de Chitina
+    49887: (3069, "arma", '2', None),   # Vara de Chitina
+    28825: (25760, "arma", '1,11', None),   # Varita de Chitina
+    # Mesetas del Viento Roto (oficio 13, personaje 70)
+    22535: (11687, "tela", None, None),   # Túnica del Vendaval
+    32628: (16105, "cuero", None, None),   # Jubón del Vendaval
+    3388: (11651, "placas", None, None),   # Coraza del Vendaval
+    3288: (3319, "arma", '4', None),   # Espada del Vendaval
+    22866: (8023, "arma", '3', None),   # Arco del Vendaval
+    47373: (30400, "arma", '2', None),   # Vara del Vendaval
+    29425: (30399, "arma", '1,11', None),   # Varita del Vendaval
+    # Ruinas de Ardamar (oficio 14, personaje 80)
+    22537: (8062, "tela", None, None),   # Túnica de la Puerta
+    40591: (22532, "cuero", None, None),   # Jubón de la Puerta
+    22520: (11686, "placas", None, None),   # Coraza de la Puerta
+    7455: (3296, "arma", '4', None),   # Hacha de la Puerta
+    22867: (20086, "arma", '3', None),   # Ballesta de la Puerta
+    43886: (35521, "arma", '2', None),   # Vara de la Puerta
+    28826: (35522, "arma", '1,11', None),   # Varita de la Puerta
+}
+for _c, (_p, _t, _cl, _n) in PAREJAS_TRAMOS.items():
+    AJUSTES[_c] = {"tipo": _t, "nivel": _n or AJUSTES[_p]["nivel"]}
+    if _cl:
+        AJUSTES[_c]["clases"] = _cl
+MIGRACION = "crafteo-tramos"
 # semilla.lua tiene UNA sola EquipoMigracion: lleva las piezas de la Costa, la Cicatriz, la Raíz, el Micelio, las Mesetas y
 # Ardamar además de las del Umbral, para que una base que aún no aplicó «costa-30-40», «cicatriz-40-50», «raiz-50-60»,
 # «micelio-60-70», «mesetas-70-80» o «ardamar-80-90» las reciba igual (equipo.lua solo toca las filas que nadie ha editado:
 # en una base que ya las aplicó, esas filas tienen actualizado_por y no se repiten)
 # (desde «heroicas-110» también las del Umbral, «umbral-90-100», por la misma razón; desde «crafteo-110», las heroicas)
 MIGRACION_FILAS = {**AJUSTES_COSTA, **AJUSTES_CICATRIZ, **AJUSTES_RAIZ, **AJUSTES_MICELIO, **AJUSTES_MESETAS, **AJUSTES_ARDAMAR, **AJUSTES_UMBRAL,
-                   **AJUSTES_HEROICA, **dict.fromkeys(PAREJAS_CRAFTEO)}
+                   **AJUSTES_HEROICA, **dict.fromkeys(PAREJAS_CRAFTEO), **dict.fromkeys(PAREJAS_TRAMOS)}
 
 
 def clases_de(voc):
@@ -577,6 +779,16 @@ def igualar_crafteo(filas):
         for col in COLUMNAS:
             fc[col] = fh[col]
         for col in ("armadura", "defensa", "ataque"):
+            fc[col] = fh[col] + fh["base_" + col] - fc["base_" + col]
+    for c, (h, _t, _cl, _n) in PAREJAS_TRAMOS.items():
+        fc, fh = por_id[c], por_id[h]
+        for col in COLUMNAS:
+            if col not in ("armadura", "defensa", "ataque"):
+                fc[col] = int(fh[col] * FACTOR_TRAMOS + 0.5) if fh[col] > 0 else fh[col]
+        for col in ("armadura", "defensa", "ataque"):
+            if col == "ataque" and _t == "arma" and _cl == "3" and not re.search(r"bow", fh["nombre"]):
+                fc[col] = 0  # pareja lanza o estrella: el arco se queda con su ataque de Tibia
+                continue
             fc[col] = fh[col] + fh["base_" + col] - fc["base_" + col]
 
 
@@ -687,7 +899,13 @@ def main():
     for item_id, peso in PESOS.items():
         xml, n = re.subn(rf'(<item id="{item_id}"[^>]*(?<!/)>.*?<attribute key="weight" value=")\d+(")', rf"\g<1>{peso}\2", xml, count=1, flags=re.S)
         n_peso += n
-    for item_id, attrs in DANIO_CRAFTEO.items():
+    danio_tramos = {}
+    for c, (h, _t, _cl, _n) in PAREJAS_TRAMOS.items():
+        m = re.search(rf'<item id="{h}"[^>]*(?<!/)>.*?</item>', xml, flags=re.S)
+        d = dict(re.findall(r'key="(fromDamage|toDamage)" value="(\d+)"', m.group(0))) if m else {}
+        if len(d) == 2:
+            danio_tramos[c] = {k: max(1, int(int(v) * FACTOR_TRAMOS + 0.5)) for k, v in d.items()}
+    for item_id, attrs in {**DANIO_CRAFTEO, **danio_tramos}.items():
         def danio(m, attrs=attrs):
             s = m.group(0)
             for k, v in attrs.items():
