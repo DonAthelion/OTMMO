@@ -1,20 +1,20 @@
-// OT-MMO (22-oct): lista de personajes con los tokens (guía A.2/A.5). Columnas Personaje · Nivel · Clase · Mundo;
-// la de Estado (recompensa diaria, ocultos) era de Tibia y queda oculta. Fila elegida: fondo surface + borde
-// acento de 1 px en los cuatro lados (nada de franja lateral). characterlist.lua usa estos ids: no renombrar.
+// OT-MMO: elegir personaje. 27-oct: estilo VALDREN (marco de hierro, oro #C7A86B) sobre la escena del faro.
+// Lista a la izquierda (icono de clase, nombre, nivel y clase; ordenar por nombre, nivel o clase) y a la derecha el
+// personaje elegido en grande, con su atuendo animado delante del mar de noche. «Entrar» en oro, «Borrar» discreto.
+// characterlist.lua usa estos ids (también los de los bloques ocultos de Tibia del final): no renombrar.
 CLColumna < UIButton
-  height: 28
+  height: 20
   anchors.top: parent.top
-  anchors.left: parent.left
   text-align: left
   ttf-font: $otmmo-font-strong
   ttf-font-size: $otmmo-size-sm
-  color: $otmmo-text-2
+  color: #9AA7AE
   image-source: /images/game/entergame/sort-button
   image-clip: 0 0 7 4
   image-size: 7 4
-  image-color: $otmmo-text-2
+  image-color: #C7A86B
   $hover:
-    color: $otmmo-text
+    color: #E8D3A2
   $pressed:
     image-clip: 0 4 7 4
   $checked:
@@ -22,23 +22,24 @@ CLColumna < UIButton
   $!on:
     image-source:
   $on:
-    color: $otmmo-text
+    color: #E8D3A2
     image-source: /images/game/entergame/sort-button
 
 CLDato < Label
   anchors.top: parent.top
-  anchors.left: parent.left
-  margin-top: 24
+  margin-top: 29
   text-auto-resize: true
-  color: $otmmo-text-2
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-sm
+  color: #9AA7AE
   $on:
-    color: $otmmo-text
+    color: #CDBB95
 
 CharacterWidget < UIWidget
-  height: 64
+  height: 56
   background-color: alpha
   border-width-bottom: 1
-  border-color-bottom: $otmmo-border
+  border-color-bottom: #8A734833
   &updateOnStates: |
     function(self)
       local focused = self:isFocused()
@@ -46,14 +47,14 @@ CharacterWidget < UIWidget
         child:setOn(focused)
       end
       if focused then
-        self:setBackgroundColor('#232C32')
+        self:setBackgroundColor('#C7A86B1F')
         self:setBorderWidth(1)
-        self:setBorderColor('#C1A16B')
+        self:setBorderColor('#C7A86B')
       else
         self:setBackgroundColor(self.rowColor or 'alpha')
         self:setBorderWidth(0)
         self:setBorderWidthBottom(1)
-        self:setBorderColorBottom('#39444C')
+        self:setBorderColorBottom('#8A734833')
       end
       local pin = self:getChildById('pin')
       if pin then
@@ -63,29 +64,50 @@ CharacterWidget < UIWidget
   @onFocusChange: self:updateOnStates()
   @onSetup: self:updateOnStates()
   $hover !focus:
-    background-color: $otmmo-surface
+    background-color: #C7A86B0F
 
-  UICreature
-    id: outfitCreatureBox
-    size: 64 64
-    anchors.top: parent.top
+  // Casilla del icono de clase: hierro con borde de oro apagado; se enciende con la fila
+  UIWidget
+    id: marcoClase
+    size: 40 40
+    anchors.verticalCenter: parent.verticalCenter
     anchors.left: parent.left
     margin-left: 8
-    fixed-creature-size: true
+    background-color: #10161C99
+    border-width: 1
+    border-color: #6E5B37
+    phantom: true
+    $on:
+      border-color: #C7A86B
+
+  UIWidget
+    id: iconoClase
+    size: 32 32
+    anchors.centerIn: marcoClase
+    image-smooth: false
+    phantom: true
+
+  // El atuendo de la fila ya no se dibuja aquí (va en grande a la derecha): el widget se queda para la lógica.
+  UICreature
+    id: outfitCreatureBox
+    size: 0 0
+    visible: false
+    anchors.top: parent.top
+    anchors.left: parent.left
     phantom: true
 
   Label
     id: name
     anchors.top: parent.top
-    anchors.left: parent.left
-    margin-top: 22
-    margin-left: 80
+    anchors.left: marcoClase.right
+    margin-top: 9
+    margin-left: 12
     text-auto-resize: true
     ttf-font: $otmmo-font-strong
     ttf-font-size: $otmmo-size-md
-    color: $otmmo-text
+    color: #E2E5E6
     $on:
-      color: $otmmo-text
+      color: #F3E6C4
 
   Label
     id: mainCharacter
@@ -101,8 +123,8 @@ CharacterWidget < UIWidget
     id: pin
     size: 12 12
     anchors.verticalCenter: name.verticalCenter
-    anchors.left: parent.left
-    margin-left: 248
+    anchors.right: parent.right
+    margin-right: 10
     visible: false
     !tooltip: tr('Fijar arriba de la lista')
     icon-source: /game_questlog/images/icon-pin
@@ -127,23 +149,46 @@ CharacterWidget < UIWidget
 
   CLDato
     id: level
-    margin-left: 280
-    ttf-font: $otmmo-font-num
-    ttf-font-size: $otmmo-size-md
+    anchors.left: name.left
+    &baseText: 'Nivel %s'
+
+  CLDato
+    id: puntoClase
+    !text: '·'
+    anchors.left: level.right
+    margin-left: 6
 
   CLDato
     id: vocation
-    margin-left: 360
+    anchors.left: puntoClase.right
+    margin-left: 6
 
   CLDato
     id: worldName
-    margin-left: 470
+    visible: false
+    anchors.left: parent.left
     &baseText: '%s'
 
-MainWindow
+// Hueco libre del cupo: se ve que aún cabe un personaje y lleva a «Nuevo personaje».
+CLHueco < UIButton
+  height: 56
+  focusable: false
+  border-width-bottom: 1
+  border-color-bottom: #8A734833
+  !text: tr('+  Espacio libre')
+  text-align: left
+  text-offset: 60 0
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-sm
+  color: #9AA7AE99
+  $hover:
+    color: #E8D3A2
+    background-color: #C7A86B0F
+
+ValdrenVentana
   id: charactersWindow
   !text: tr('Elige tu personaje')
-  size: 680 384
+  size: 824 460
   visible: false
   @onEnter: CharacterList.doLogin()
   @onEscape: CharacterList.hide(true)
@@ -151,52 +196,63 @@ MainWindow
     g_keyboard.bindKeyPress('Up', function() self:getChildById('characters'):focusPreviousChild(KeyboardFocusReason) end, self)
     g_keyboard.bindKeyPress('Down', function() self:getChildById('characters'):focusNextChild(KeyboardFocusReason) end, self)
 
+  // ---- Columna izquierda: ordenar, lista, nuevo personaje y cupo
   UIWidget
     id: characterTable
     anchors.left: parent.left
-    anchors.right: characterListScrollBar.left
     anchors.top: parent.top
-    height: 28
-    border-width-bottom: 1
-    border-color-bottom: $otmmo-border
+    width: 300
+    height: 20
+
+    Label
+      id: ordenarPor
+      !text: tr('Ordenar por')
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      text-auto-resize: true
+      ttf-font: $otmmo-font
+      ttf-font-size: $otmmo-size-sm
+      color: #9AA7AE
 
     CLColumna
       id: characterSort
-      width: 270
-      margin-left: 0
-      text-offset: 80 0
-      image-offset: 150 12
-      !text: tr('Personaje')
+      width: 64
+      anchors.left: ordenarPor.right
+      margin-left: 12
+      image-offset: 54 8
+      !text: tr('Nombre')
       @onClick: onSortButtonClick(self, 1)
 
     CLColumna
       id: statusSort
       visible: false
       width: 1
+      anchors.left: parent.left
       @onClick: onSortButtonClick(self, 2)
 
     CLColumna
       id: levelSort
-      width: 72
-      margin-left: 280
-      image-offset: 44 12
+      width: 46
+      anchors.left: characterSort.right
+      margin-left: 12
+      image-offset: 34 8
       !text: tr('Nivel')
       @onClick: onSortButtonClick(self, 3)
 
     CLColumna
       id: vocationSort
-      width: 100
-      margin-left: 360
-      image-offset: 42 12
+      width: 50
+      anchors.left: levelSort.right
+      margin-left: 12
+      image-offset: 38 8
       !text: tr('Clase')
       @onClick: onSortButtonClick(self, 4)
 
     CLColumna
       id: worldSort
-      width: 150
-      margin-left: 470
-      image-offset: 48 12
-      !text: tr('Mundo')
+      visible: false
+      width: 1
+      anchors.left: parent.left
       @onClick: onSortButtonClick(self, 5)
 
   TextList
@@ -205,21 +261,197 @@ MainWindow
     anchors.left: parent.left
     anchors.right: characterListScrollBar.left
     anchors.bottom: buttonNuevo.top
-    margin-bottom: 16
+    margin-top: 8
+    margin-bottom: 20
     background-color: alpha
+    border-width-top: 1
+    border-color-top: #8A734833
     focusable: false
     vertical-scrollbar: characterListScrollBar
     auto-focus: first
 
   VerticalScrollBar
     id: characterListScrollBar
-    anchors.top: parent.top
+    anchors.top: characterTable.bottom
     anchors.bottom: buttonNuevo.top
-    anchors.right: parent.right
-    margin-top: 28
-    margin-bottom: 16
+    anchors.left: characterTable.right
+    margin-top: 8
+    margin-bottom: 20
+    margin-left: -12
     step: 16
     pixels-scroll: true
+
+  ValdrenBotonSec
+    id: buttonNuevo
+    !text: tr('Nuevo personaje')
+    size: 156 36
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    @onClick: CharacterList.nuevoPersonaje()
+
+  Label
+    id: cupo
+    anchors.left: buttonNuevo.right
+    anchors.verticalCenter: buttonNuevo.verticalCenter
+    margin-left: 12
+    text-auto-resize: true
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-sm
+    color: #B4BEC4
+
+  // ---- Columna derecha: el personaje elegido
+  UIWidget
+    id: detalle
+    anchors.top: parent.top
+    anchors.left: characterTable.right
+    anchors.right: parent.right
+    anchors.bottom: buttonOk.top
+    margin-left: 20
+    margin-bottom: 16
+    phantom: true
+
+    // Escena: recorte del mar de noche del login (x2 exacto: 228x170 del arte en 456x340); detalle.lua la coloca
+    ValdrenArte
+      id: escena
+      anchors.top: parent.top
+      anchors.left: parent.left
+      size: 456 340
+      image-source: /images/login/noche-cielo
+      image-clip: 52 30 228 170
+
+    UIWidget
+      id: suelo
+      anchors.bottom: escena.bottom
+      anchors.left: escena.left
+      anchors.right: escena.right
+      height: 120
+      margin-left: 1
+      margin-right: 1
+      margin-bottom: 1
+      background-color: #10161CB3
+      phantom: true
+
+    UIWidget
+      id: sombra
+      size: 96 24
+      anchors.horizontalCenter: escena.horizontalCenter
+      anchors.bottom: suelo.top
+      margin-bottom: -12
+      image-source: /images/login/noche-sombra
+      image-smooth: false
+      phantom: true
+
+    UICreature
+      id: figura
+      size: 192 192
+      anchors.horizontalCenter: escena.horizontalCenter
+      anchors.bottom: suelo.top
+      margin-bottom: -12
+      margin-left: -24
+      fixed-creature-size: true
+      phantom: true
+
+    UIWidget
+      id: figuraClase
+      size: 96 96
+      anchors.horizontalCenter: escena.horizontalCenter
+      anchors.bottom: suelo.top
+      margin-bottom: 8
+      image-smooth: false
+      visible: false
+      phantom: true
+
+    Label
+      id: detalleNombre
+      anchors.top: suelo.top
+      anchors.horizontalCenter: suelo.horizontalCenter
+      margin-top: 18
+      text-auto-resize: true
+      ttf-font: geistsemibold
+      ttf-font-size: 24
+      color: #F3E6C4
+      phantom: true
+
+    UIWidget
+      id: detalleFila
+      anchors.top: detalleNombre.bottom
+      anchors.horizontalCenter: suelo.horizontalCenter
+      margin-top: 10
+      height: 32
+      width: 200
+      phantom: true
+
+      UIWidget
+        id: detalleIcono
+        size: 32 32
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        image-smooth: false
+        phantom: true
+
+      Label
+        id: detalleInfo
+        anchors.left: detalleIcono.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 10
+        text-auto-resize: true
+        ttf-font: $otmmo-font
+        ttf-font-size: $otmmo-size-md
+        color: #E8D3A2
+        phantom: true
+
+    Label
+      id: detalleMundo
+      anchors.top: detalleFila.bottom
+      anchors.horizontalCenter: suelo.horizontalCenter
+      margin-top: 6
+      text-auto-resize: true
+      ttf-font: $otmmo-font
+      ttf-font-size: $otmmo-size-sm
+      color: #B4BEC4
+      phantom: true
+
+    Label
+      id: detalleVacio
+      visible: false
+      anchors.bottom: escena.bottom
+      anchors.horizontalCenter: escena.horizontalCenter
+      margin-bottom: 40
+      width: 340
+      text-wrap: true
+      text-auto-resize: true
+      text-align: center
+      ttf-font: $otmmo-font
+      ttf-font-size: $otmmo-size-md
+      color: #F3E6C4
+      !text: tr('Aún no tienes personajes.\nCrea el primero con «Nuevo personaje».')
+      phantom: true
+
+  // ---- Acciones del personaje elegido (abajo a la derecha): Borrar discreto, Volver y Entrar en oro
+  ValdrenBoton
+    id: buttonOk
+    !text: tr('Entrar')
+    size: 156 36
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    ttf-font-size: 15
+    @onClick: CharacterList.doLogin()
+
+  ValdrenBotonSec
+    id: buttonCancel
+    !text: tr('Volver')
+    size: 96 36
+    anchors.right: buttonOk.left
+    anchors.bottom: parent.bottom
+    margin-right: 10
+    @onClick: CharacterList.hide(true)
+
+  ValdrenBotonDiscreto
+    id: buttonBorrar
+    !text: tr('Borrar personaje')
+    anchors.left: detalle.left
+    anchors.verticalCenter: buttonOk.verticalCenter
+    @onClick: CharacterList.borrarPersonaje()
 
   Label
     id: accountStatusCaption
@@ -492,44 +724,3 @@ MainWindow
     anchors.left: parent.left
     anchors.bottom: parent.bottom
 
-  Button
-    id: buttonNuevo
-    !text: tr('Nuevo personaje')
-    size: 132 28
-    anchors.left: parent.left
-    anchors.bottom: parent.bottom
-    @onClick: CharacterList.nuevoPersonaje()
-
-  Label
-    id: cupo
-    anchors.left: buttonNuevo.right
-    anchors.verticalCenter: buttonNuevo.verticalCenter
-    margin-left: 12
-    text-auto-resize: true
-    color: $otmmo-text-2
-
-  PrimaryButton
-    id: buttonOk
-    !text: tr('Entrar')
-    size: 96 28
-    anchors.right: parent.right
-    anchors.bottom: parent.bottom
-    @onClick: CharacterList.doLogin()
-
-  Button
-    id: buttonBorrar
-    !text: tr('Borrar personaje')
-    size: 132 28
-    anchors.right: buttonCancel.left
-    anchors.bottom: parent.bottom
-    margin-right: 8
-    @onClick: CharacterList.borrarPersonaje()
-
-  Button
-    id: buttonCancel
-    !text: tr('Volver')
-    size: 88 28
-    anchors.right: buttonOk.left
-    anchors.bottom: parent.bottom
-    margin-right: 8
-    @onClick: CharacterList.hide(true)

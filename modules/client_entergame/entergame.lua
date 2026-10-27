@@ -166,6 +166,9 @@ end
 
 -- public functions
 function EnterGame.init()
+    -- VALDREN (27-oct): marco de hierro y botones de oro (estilo compartido de game_viaje) en login y personajes.
+    g_ui.importStyle('/game_viaje/valdren')
+    g_ui.importStyle('/client_entergame/valdren-entrada')
     enterGame = g_ui.displayUI('entergame')
     Keybind.new("Misc.", "Change Character", "Ctrl+G", "")
     Keybind.bind("Misc.", "Change Character", {

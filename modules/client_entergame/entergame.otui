@@ -1,9 +1,10 @@
-// OT-MMO (22-oct): ventana de entrada con los componentes base (guía A.5). Columna única con layout vertical:
+// OT-MMO (22-oct): ventana de entrada con los componentes base (guía A.5). 27-oct: marco VALDREN (ValdrenVentana),
+// «Ingresar» en oro como acción principal y «Crear cuenta» secundaria (sin relleno), sobre la escena del faro. Columna única con layout vertical:
 // los campos de servidor/versión/puerto siguen existiendo (entergame.lua los usa por id) pero ocultos, y el
 // layout salta los ocultos. Todos los hijos deben ser hijos directos (entergame.lua usa getChildById).
-EnterGameWindow < MainWindow
+EnterGameWindow < ValdrenVentana
   !text: tr('Iniciar sesión')
-  width: 352
+  width: 368
   layout:
     type: verticalBox
     fit-children: true
@@ -33,7 +34,7 @@ EnterGameWindow
   &stayLoggedBoxHeight: 24
   @onEnter: EnterGame.doLogin()
 
-  FieldLabel
+  ValdrenEtiqueta
     id: emailLabel
     !text: tr('Email')
 
@@ -41,7 +42,7 @@ EnterGameWindow
     id: accountNameTextEdit
     margin-top: 4
 
-  FieldLabel
+  ValdrenEtiqueta
     id: passwordLabel
     !text: tr('Contraseña')
     margin-top: 12
@@ -148,29 +149,30 @@ EnterGameWindow
     margin-top: 8
     color: $otmmo-text-2
 
-  PrimaryButton
+  ValdrenBoton
     id: botonIngresar
     !text: tr('Ingresar')
-    height: 32
-    margin-top: 16
-    ttf-font-size: $otmmo-size-md
+    height: 36
+    margin-top: 20
+    ttf-font-size: 15
     @onClick: EnterGame.doLogin()
 
-  HorizontalSeparator
+  ValdrenLinea
     id: sepCuenta
-    margin-top: 16
+    margin-top: 20
 
-  FieldLabel
+  ValdrenEtiqueta
     id: sinCuenta
     !text: tr('¿Primera vez en Valdren?')
-    margin-top: 12
+    text-align: center
+    margin-top: 14
     @onSetup: |
       self:setVisible(Services and Services.createAccount and true or false)
 
-  Button
+  ValdrenBotonSec
     id: btnCreateNewAccount
     !text: tr('Crear cuenta')
-    height: 28
+    height: 30
     margin-top: 8
     @onClick: |
       self:disable()

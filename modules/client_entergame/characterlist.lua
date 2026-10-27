@@ -366,6 +366,94 @@ local function buildCharacters(pinnedLookup)
     return characters
 end
 
+-- VALDREN (27-oct): icono de clase por el NOMBRE de la vocación que manda el login-server (server/xml/vocations.xml:
+-- Guardian, Druida, Hechicero, Cazador, Brujo, Bardo, Gunslinger; las promociones de Tibia caen en su clase base).
+local ICONOS_CLASE = {
+    { 'guard', 'guardian' }, { 'knight', 'guardian' },
+    { 'druid', 'druida' },
+    { 'hechic', 'hechicero' }, { 'sorcer', 'hechicero' },
+    { 'caza', 'cazador' }, { 'paladin', 'cazador' },
+    { 'bruj', 'brujo' },
+    { 'bard', 'bardo' },
+    { 'gunsl', 'gunslinger' },
+}
+
+local NOMBRE_CLASE = { Guardian = 'Guardián' }
+local function nombreDeClase(vocacion)
+    return NOMBRE_CLASE[vocacion] or vocacion
+end
+
+local function iconoDeClase(vocacion)
+    local v = tostring(vocacion or ''):lower()
+    for _, par in ipairs(ICONOS_CLASE) do
+        if v:find(par[1], 1, true) then
+            return '/images/login/clases/' .. par[2]
+        end
+    end
+    return nil
+end
+
+-- Panel de la derecha: el personaje elegido en grande (atuendo animado), nombre, nivel, clase y mundo.
+local function pintarDetalle(fila)
+    if not charactersWindow then return end
+    local detalle = charactersWindow:getChildById('detalle')
+    if not detalle then return end
+    local info = fila and fila.characterInfo
+    local figura, figuraClase = detalle:getChildById('figura'), detalle:getChildById('figuraClase')
+    local vacio = detalle:getChildById('detalleVacio')
+    local hay = info ~= nil
+    for _, id in ipairs({ 'detalleNombre', 'detalleFila', 'detalleMundo', 'sombra' }) do
+        detalle:getChildById(id):setVisible(hay)
+    end
+    vacio:setVisible(not hay)
+    charactersWindow:getChildById('buttonOk'):setEnabled(hay)
+    charactersWindow:getChildById('buttonBorrar'):setVisible(hay)
+    if not hay then
+        figura:hide(); figuraClase:hide()
+        return
+    end
+    local icono = iconoDeClase(info.vocation)
+    detalle:getChildById('detalleNombre'):setText(info.name or '')
+    detalle:recursiveGetChildById('detalleIcono'):setImageSource(icono or '')
+    detalle:recursiveGetChildById('detalleIcono'):setVisible(icono ~= nil)
+    local texto = ('Nivel %s'):format(tostring(info.level or '?'))
+    if info.vocation and info.vocation ~= '' then
+        texto = texto .. '  ·  ' .. nombreDeClase(info.vocation)
+    end
+    local etiqueta = detalle:recursiveGetChildById('detalleInfo')
+    etiqueta:setText(texto)
+    etiqueta:setMarginLeft(icono and 10 or 0)
+    local filaInfo = detalle:getChildById('detalleFila')
+    filaInfo:setWidth((icono and 42 or 0) + etiqueta:getTextSize().width)
+    detalle:getChildById('detalleMundo'):setText(info.worldName and ('Mundo ' .. info.worldName) or '')
+
+    local tipo = tonumber(info.outfitid or 0) or 0
+    if shouldShowAppearance() and tipo > 0 then
+        local criatura = fila.figuraCriatura
+        if not criatura then
+            criatura = Creature.create()
+            fila.figuraCriatura = criatura
+        end
+        criatura:setOutfit({
+            type = tipo,
+            head = info.headcolor or 0,
+            body = info.torsocolor or 0,
+            legs = info.legscolor or 0,
+            feet = info.detailcolor or 0,
+            addons = info.addonsflags or 0
+        })
+        criatura:setDirection(2)
+        criatura:setStaticWalking(1000)          -- camina en el sitio: el atuendo se ve animado
+        figura:setCreature(criatura)
+        figura:setPadding(0)
+        figura:show(); figuraClase:hide()
+    else
+        figura:hide()
+        figuraClase:setImageSource(icono or '')
+        figuraClase:setVisible(icono ~= nil)
+    end
+end
+
 -- private functions
 local function tryLogin(charInfo, tries)
     tries = tries or 1
@@ -770,6 +858,7 @@ function CharacterList.create(characters, account, otui)
             focusedChild:updateOnStates()
             self:ensureChildVisible(focusedChild)
         end
+        pintarDetalle(focusedChild)
     end
 
     -- characters
@@ -893,6 +982,10 @@ function CharacterList.rebuildCharactersList()
         if showAppearance then
             CharacterList.updateCharactersAppearance(widget, characterInfo, showOutfits)
         end
+        local icono = iconoDeClase(characterInfo.vocation)
+        widget:getChildById('iconoClase'):setImageSource(icono or '')
+        widget:getChildById('vocation'):setText(nombreDeClase(characterInfo.vocation or ''))
+        widget:getChildById('puntoClase'):setVisible((characterInfo.vocation or '') ~= '')
 
         -- these are used by login
         widget.characterName = characterInfo.name
@@ -925,6 +1018,20 @@ function CharacterList.rebuildCharactersList()
             characterList:ensureChildVisible(focusLabel)
         end)
     end
+    -- VALDREN: huecos libres del cupo (clic = nuevo personaje) y barra de desplazamiento solo si la lista no cabe
+    for _ = 1, math.max(0, cupo.maximo - #characters) do
+        local hueco = g_ui.createWidget('CLHueco', characterList)
+        hueco.onClick = function() CharacterList.nuevoPersonaje() end
+    end
+    local barra = charactersWindow:getChildById('characterListScrollBar')
+    addEvent(function()
+        if barra and not barra:isDestroyed() and characterList then
+            local alto = 0
+            for _, hijo in ipairs(characterList:getChildren()) do alto = alto + hijo:getHeight() end
+            barra:setVisible(alto > characterList:getHeight())
+        end
+    end)
+    pintarDetalle(focusLabel)
     updateSortButtons()
 end
 
@@ -1053,35 +1160,11 @@ function CharacterList.updateCharactersAppearance(widget, characterInfo, showOut
     local statusDailyReward = widget:getChildById('statusDailyReward')
     local statusHidden = widget:getChildById('statusHidden')
 
+    -- VALDREN (27-oct): la fila ya no dibuja el atuendo ni cambia de alto; el atuendo va en grande en el detalle
+    -- (pintarDetalle). creatureDisplay y nameLabel siguen existiendo por compatibilidad.
     if creatureDisplay then
-        creatureDisplay:setVisible(showOutfits)
-        if showOutfits then
-            creatureDisplay:setSize('64 64')
-            local creature = widget.cachedOutfitCreature
-            if not creature then
-                creature = Creature.create()
-                widget.cachedOutfitCreature = creature
-            end
-            local outfit = {
-                type = characterInfo.outfitid or 0,
-                head = characterInfo.headcolor or 0,
-                body = characterInfo.torsocolor or 0,
-                legs = characterInfo.legscolor or 0,
-                feet = characterInfo.detailcolor or 0,
-                addons = characterInfo.addonsflags or 0
-            }
-            creature:setOutfit(outfit)
-            creature:setDirection(2)
-            creatureDisplay:setCreature(creature)
-            creatureDisplay:setPadding(0)
-        end
+        creatureDisplay:hide()
     end
-
-    if nameLabel then
-        nameLabel:setMarginLeft(showOutfits and 80 or 12) -- OT-MMO: columnas de characterlist.otui
-    end
-
-    widget:setHeight(showOutfits and 64 or 40)
 
     if mainCharacter then
         mainCharacter:setImageSource(characterInfo.main and '/images/game/entergame/maincharacter' or '')
