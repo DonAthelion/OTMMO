@@ -854,9 +854,10 @@ def instrumentos():
                     '\t\t<attribute key="weight" value="2600"/>', '\t\t<attribute key="script" value="moveevent;weapon">',
                     '\t\t\t<attribute key="weaponType" value="club"/>', '\t\t\t<attribute key="slot" value="hand"/>', '\t\t</attribute>']
         else:
-            elem, tiro = ("energy", "energy") if e["familia"] == "disonancia" else ("holy", "smallholy")
+            # sin shootType (27-oct): la nota que vuela la pone clases/bardo.lua (BardoGolpeNotas), no el rayo del motor
+            elem = "energy" if e["familia"] == "disonancia" else "holy"
             xml += ['\t\t<attribute key="primarytype" value="wands"/>', '\t\t<attribute key="weaponType" value="wand"/>',
-                    f'\t\t<attribute key="shootType" value="{tiro}"/>', f'\t\t<attribute key="range" value="{e["alcance"]}"/>',
+                    f'\t\t<attribute key="range" value="{e["alcance"]}"/>',
                     '\t\t<attribute key="weight" value="1900"/>', '\t\t<attribute key="script" value="moveevent;weapon">',
                     f'\t\t\t<attribute key="mana" value="{e["mana"]}"/>', f'\t\t\t<attribute key="fromDamage" value="{e["danio"][0]}"/>',
                     f'\t\t\t<attribute key="toDamage" value="{e["danio"][1]}"/>', '\t\t\t<attribute key="weaponType" value="wand"/>',

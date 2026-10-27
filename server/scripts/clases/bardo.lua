@@ -1009,9 +1009,8 @@ local function soltar(p, tiempos)
 		return
 	end
 	fin(true, d.nombre, afinada)
-	if afinada then
-		p:say("\161Afinada!", TALKTYPE_MONSTER_SAY)
-	end
+	-- 27-oct: el nombre de la canción sobre el bardo, para que se note que sonó (antes solo «¡Afinada!»).
+	p:say(afinada and (d.nombre .. " \161Afinada!") or d.nombre, TALKTYPE_MONSTER_SAY)
 end
 
 local function flecha(p, dir, ms)
@@ -1172,3 +1171,24 @@ function entrarAvance.onLogin(player)
 	return true
 end
 entrarAvance:register()
+
+-- Golpe normal con notas (27-oct): cada golpe del Bardo deja una nota de color sobre el enemigo; con flauta o lira
+-- (varitas sin shootType en items.xml) la nota además vuela hasta él. Solo visual: el daño lo pone el motor.
+local NOTAS_GOLPE = { NOTA.U, NOTA.R, NOTA.D, NOTA.L, CONST_ME_SOUND_WHITE }
+local golpeNotas = EventCallback("BardoGolpeNotas")
+function golpeNotas.creatureOnCombat(caster, target, damage)
+	if not (caster and target and damage) or damage.origin ~= ORIGIN_MELEE or not esBardo(caster) then
+		return
+	end
+	local arma = caster:getSlotItem(CONST_SLOT_LEFT) or caster:getSlotItem(CONST_SLOT_RIGHT)
+	local fam = arma and Bardo.FAMILIA_ID[arma:getId()]
+	if not fam then
+		return
+	end
+	local b = target:getPosition()
+	if fam ~= "guerra" then
+		caster:getPosition():sendDistanceEffect(b, fam == "himno" and Bardo.MIS.dorada or Bardo.MIS.nota)
+	end
+	b:sendMagicEffect(NOTAS_GOLPE[math.random(#NOTAS_GOLPE)])
+end
+golpeNotas:register()

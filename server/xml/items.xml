@@ -83836,7 +83836,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="energy"/>
 		<attribute key="range" value="3"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -83852,7 +83851,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="energy"/>
 		<attribute key="range" value="3"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -83868,7 +83866,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="energy"/>
 		<attribute key="range" value="3"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -83884,7 +83881,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="energy"/>
 		<attribute key="range" value="3"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -83900,7 +83896,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="energy"/>
 		<attribute key="range" value="3"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -83916,7 +83911,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="energy"/>
 		<attribute key="range" value="3"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -83932,7 +83926,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="energy"/>
 		<attribute key="range" value="4"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -83948,7 +83941,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="energy"/>
 		<attribute key="range" value="4"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -83964,7 +83956,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="energy"/>
 		<attribute key="range" value="4"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -83980,7 +83971,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="energy"/>
 		<attribute key="range" value="5"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -83996,7 +83986,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="energy"/>
 		<attribute key="range" value="5"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -84012,7 +84001,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="energy"/>
 		<attribute key="range" value="5"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -84028,7 +84016,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="energy"/>
 		<attribute key="range" value="6"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -84044,7 +84031,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="smallholy"/>
 		<attribute key="range" value="3"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -84060,7 +84046,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="smallholy"/>
 		<attribute key="range" value="3"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -84076,7 +84061,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="smallholy"/>
 		<attribute key="range" value="3"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -84092,7 +84076,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="smallholy"/>
 		<attribute key="range" value="3"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -84108,7 +84091,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="smallholy"/>
 		<attribute key="range" value="3"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -84124,7 +84106,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="smallholy"/>
 		<attribute key="range" value="3"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -84140,7 +84121,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="smallholy"/>
 		<attribute key="range" value="4"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -84156,7 +84136,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="smallholy"/>
 		<attribute key="range" value="4"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -84172,7 +84151,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="smallholy"/>
 		<attribute key="range" value="4"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -84188,7 +84166,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="smallholy"/>
 		<attribute key="range" value="5"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -84204,7 +84181,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="smallholy"/>
 		<attribute key="range" value="5"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -84220,7 +84196,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="smallholy"/>
 		<attribute key="range" value="5"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -84236,7 +84211,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
-		<attribute key="shootType" value="smallholy"/>
 		<attribute key="range" value="6"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
