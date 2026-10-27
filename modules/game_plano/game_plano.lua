@@ -21,7 +21,7 @@ local ICONO = {
     E = { 'entrada', 'entrada' }, H = { 'hoguera', 'hoguera-on' }, J = { 'jefe', 'jefe-muerto' }, X = { 'salida', 'salida-on' },
 }
 local TEXTO = {
-    H = { 'apagada', 'encendida: aqui reapareces' }, J = { '', 'derrotado' }, X = { 'se abre al vencer al jefe final', 'portal abierto' },
+    H = { 'apagada', 'encendida: aquí reapareces' }, J = { '', 'derrotado' }, X = { 'se abre al vencer al jefe final', 'portal abierto' },
 }
 
 planoController = Controller:new()

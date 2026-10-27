@@ -192,7 +192,7 @@ function invitacionGrupo(creature, shield)
         cerrarInvitacion(id)
     end
     local function rechazar() cerrarInvitacion(id) end
-    invitaciones[id] = displayGeneralBox('Invitacion de grupo', creature:getName() .. ' te invita a su party.',
+    invitaciones[id] = displayGeneralBox('Invitación de grupo', creature:getName() .. ' te invita a su party.',
         {{text='Aceptar',callback=aceptar},{text='Rechazar',callback=rechazar}},aceptar,rechazar)
 end
 
