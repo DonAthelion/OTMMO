@@ -127,7 +127,8 @@ def pieza_sombrero(d, prm):
     for q in contorno(pix):
         pix[q] = (CONTORNO, True)
     # pluma: curva de Bézier con grosor que crece y se afina; luz arriba-izq, sombra abajo-der
-    P0, P1, P2 = PLUMA[d]
+    k = prm.get('pluma_escala', 1.0)  # 27-oct: pluma más corta (0,6) para que no se lea como pieza suelta
+    P0, P1, P2 = [(px * k, py * k) for px, py in PLUMA[d]]
     pl = {}
     cen = set()
     N = 80
@@ -139,7 +140,7 @@ def pieza_sombrero(d, prm):
         ty = 2 * (1 - t) * (P1[1] - P0[1]) + 2 * t * (P2[1] - P1[1])
         n = (tx * tx + ty * ty) ** 0.5 or 1
         nx, ny = -ty / n, tx / n
-        w = 0.15 + 0.75 * math.sin(math.pi * min(1.0, t ** 0.7))
+        w = (0.15 + 0.75 * math.sin(math.pi * min(1.0, t ** 0.7))) * prm.get('pluma_ancho', 1.0)
         for k in range(-8, 9):
             s = k / 8 * w
             X, Y = int(round(x + nx * s)), int(round(y + ny * s))
