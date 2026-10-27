@@ -20,6 +20,7 @@ $otmmoNombre = config('otmmo_nombre');
 $otmmoTitulo = (isset($title) && $title !== '' ? $title . ' · ' : '') . $otmmoNombre . (isset($title) && $title !== '' ? '' : ' · El Último Faro');
 $otmmoPagina = (string)PAGE;
 $otmmoEsPortada = !empty($otmmoPortada);
+$otmmoEsAncha = !$otmmoEsPortada && !empty($otmmoAncho); // página interior a todo el ancho, sin columna (el Atlas)
 $otmmoEnCuenta = str_starts_with($otmmoPagina, 'account');
 $otmmoEnWiki = str_starts_with($otmmoPagina, 'wiki');
 $otmmoActual = function (string ...$prefijos) use ($otmmoPagina): string {
@@ -46,6 +47,7 @@ $otmmoNav = [
 	['novedades', 'Noticias', $otmmoEsPortada ? ['novedades', 'cambios'] : ['novedades', 'news', 'cambios']],
 	['wiki', 'Wiki', ['wiki']],
 	['lore', 'Lore', ['lore']],
+	['atlas', 'Atlas', ['atlas']],
 	['clasificacion', 'Clasificación', ['clasificacion', 'highscores']],
 	['personajes', 'Personajes', ['personajes', 'characters']],
 	['gremios', 'Gremios', ['gremios', 'guilds']],
@@ -80,7 +82,7 @@ $otmmoHeroe = otmmo_arte('faro-vigilia.png');
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="<?= oe(BASE_URL . $template_path) ?>/style.css?v=5">
+	<link rel="stylesheet" href="<?= oe(BASE_URL . $template_path) ?>/style.css?v=6">
 	<script>document.documentElement.classList.add('js');window.__otmmoVida=setTimeout(function(){document.documentElement.classList.add('sin-vida');},2500);</script>
 	<script src="<?= oe(BASE_URL . $template_path) ?>/vida.js?v=1" defer></script>
 	<?php if ($otmmoHeroe && $otmmoEsPortada): ?><link rel="preload" as="image" href="<?= oe($otmmoHeroe) ?>"><?php endif; ?>
@@ -143,12 +145,12 @@ $otmmoHeroe = otmmo_arte('faro-vigilia.png');
 	<?php endif; ?>
 
 	<?php if (!$otmmoEsPortada && $otmmoHeroe): ?><div class="ambiente" aria-hidden="true" style="--arte: url('<?= oe($otmmoHeroe) ?>')"></div><?php endif; ?>
-	<div class="portal<?= $otmmoEsPortada ? ' portal-ancho' : '' ?>">
+	<div class="portal<?= $otmmoEsPortada ? ' portal-ancho' : ($otmmoEsAncha ? ' portal-pleno' : '') ?>">
 		<main id="contenido" class="contenido">
 			<?= $content ?>
 		</main>
 
-		<?php if (!$otmmoEsPortada): ?>
+		<?php if (!$otmmoEsPortada && !$otmmoEsAncha): ?>
 		<aside class="lateral" aria-label="<?= $otmmoEnWiki ? 'Wiki' : 'El mundo' ?>">
 			<?php if ($otmmoEnWiki): ?>
 			<nav class="caja" aria-labelledby="t-wiki">
@@ -158,6 +160,7 @@ $otmmoHeroe = otmmo_arte('faro-vigilia.png');
 					<li><a href="<?= oe(getLink('wiki/' . $k)) ?>"<?= $otmmoActual('wiki/' . $k) ?>><?= oe($t) ?></a></li>
 					<?php endforeach; ?>
 					<li><a href="<?= oe(getLink('lore')) ?>">Lore</a></li>
+					<li><a href="<?= oe(getLink('atlas')) ?>">Atlas</a></li>
 				</ul>
 			</nav>
 			<?php endif; ?>
@@ -248,6 +251,7 @@ $otmmoHeroe = otmmo_arte('faro-vigilia.png');
 					<li><a href="<?= oe(getLink('jugar')) ?>">Jugar y descargas</a></li>
 					<li><a href="<?= oe(getLink('wiki')) ?>">Wiki</a></li>
 					<li><a href="<?= oe(getLink('lore')) ?>">Lore</a></li>
+					<li><a href="<?= oe(getLink('atlas')) ?>">Atlas</a></li>
 				</ul></div>
 				<div><h2>Comunidad</h2><ul>
 					<li><a href="<?= oe(getLink('clasificacion')) ?>">Clasificación</a></li>

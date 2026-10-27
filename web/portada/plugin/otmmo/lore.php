@@ -68,6 +68,6 @@ otmmo_cabecera('El Último Faro', 'Primera campaña de ' . config('otmmo_nombre'
 			<li><span class="cifra tenue"><?= oe(otmmo_rango_nivel($r['nivel'])) ?></span><a href="<?= oe(getLink('wiki/regiones') . '#' . otmmo_slug($r['nombre'])) ?>"><?= oe($r['nombre']) ?></a><span class="tenue"><?= oe($r['ambiente']) ?></span></li>
 			<?php endforeach; ?>
 		</ol>
-		<p class="nota">Las cinco primeras regiones están en la isla; la sexta y la séptima, en islas exteriores; las tres últimas, en la costa del continente.</p>
+		<p class="nota">Las cinco primeras regiones están en la isla; la sexta y la séptima, en islas exteriores; las tres últimas, en la costa del continente. <a href="<?= oe(getLink('atlas')) ?>">Verlas en el atlas</a>.</p>
 	</section>
 </div>

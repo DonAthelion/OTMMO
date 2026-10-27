@@ -1,6 +1,6 @@
 {
 	"name": "VALDREN",
-	"description": "Portada, wiki, lore, cambios, cuentas, personajes, clasificación y gremios de VALDREN con las reglas del juego (mismas que server/cuentas/cuentas.py). Sustituye a las páginas de MyAAC que ve un jugador; las que no tienen versión propia dan «no disponible».",
+	"description": "Portada, wiki, lore, atlas, cambios, cuentas, personajes, clasificación y gremios de VALDREN con las reglas del juego (mismas que server/cuentas/cuentas.py). Sustituye a las páginas de MyAAC que ve un jugador; las que no tienen versión propia dan «no disponible».",
 	"version": "3.0",
 	"author": "Equipo VALDREN",
 	"contact": "",
@@ -21,6 +21,8 @@
 		"Descargas": { "redirect_from": "/descargas", "redirect_to": "jugar" },
 		"Descargas (MyAAC)": { "redirect_from": "/downloads", "redirect_to": "jugar" },
 		"Lore": { "pattern": "/lore", "file": "plugins/otmmo/lore.php", "method": "GET" },
+		"Atlas": { "pattern": "/atlas", "file": "plugins/otmmo/atlas.php", "method": "GET" },
+		"Atlas (mapa)": { "redirect_from": "/mapa", "redirect_to": "atlas" },
 		"Wiki": { "pattern": "/wiki", "file": "plugins/otmmo/wiki.php", "method": "GET" },
 		"Wiki: sección": { "pattern": "/wiki/{seccion:[a-z]+}", "file": "plugins/otmmo/wiki.php", "method": "GET" },
 		"Wiki: ficha": { "pattern": "/wiki/{seccion:[a-z]+}/{clave:[a-z0-9-]+}", "file": "plugins/otmmo/wiki.php", "method": "GET" },

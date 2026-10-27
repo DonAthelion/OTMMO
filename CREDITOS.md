@@ -196,3 +196,19 @@ Retoque técnico, no de dibujo (`scripts/login-faro-noche.py`): luz de las sombr
 noche no se lea como un fondo negro), tiras de nubes y olas hechas continuas y con el borde de arriba fundido, y el logo
 del kit reducido a 112 px con contorno oscuro de 1 px (`noche-logo.png`). El haz del faro (`noche-haz*.png`), el brillo de
 la linterna, la sombra bajo el personaje y la ceniza son dibujo por script. Gasto: unas 160 generaciones.
+
+## Atlas de la web (27-oct-2026)
+
+Mapa ilustrado de la página «Atlas» de la portada web (`web/portada/tema/otmmo/arte/atlas-valdren.png`, 462×512; fuente sin
+retocar y boceto en `arte/atlas/fuente/`), generado con [PixelLab](https://pixellab.ai) el 27-oct-2026 para VALDREN, con la
+suscripción del proyecto y según sus [términos de servicio](https://pixellab.ai/termsofservice). Sin sprites ni arte de
+Tibia/CipSoft. No se retocó a mano.
+
+| Archivo | Qué es | Herramienta |
+|---|---|---|
+| `atlas-valdren.png` (= `arte/atlas/fuente/atlas-pixellab-pro-semilla23.png`) | Las diez regiones de Valdren vistas desde arriba: la isla de Vigilia, las dos islas exteriores y la costa del continente, con su mar, cordilleras, la Grieta del Umbral y la rosa de los vientos | PixelLab Create Image (Pro), semilla 23, paleta de 32 colores de VALDREN, con el boceto como referencia de composición |
+| `arte/atlas/fuente/guia.png` (936×1037) | Boceto de referencia (no se publica): la forma real de las islas sacada de `maps/atlas/isla.json` y `construido.png`, en colores de pergamino | Dibujo por script, `scripts/generar-atlas.py --guia` |
+
+Los iconos de las marcas (ciudad, pueblo, faro, dungeon, cueva, raid, barco, carreta) son SVG de 9×9 casillas dibujados en
+`web/portada/plugin/otmmo/atlas.php`. Gasto: unas 225 generaciones (dos mapas candidatos de 25, pruebas de conversión
+y texturas de terreno descartadas).
