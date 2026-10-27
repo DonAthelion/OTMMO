@@ -493,6 +493,53 @@ function arranque.onStartup()
 end
 arranque:register()
 
+-- -- Escenas de entrada y salida (dungeons y arenas) y portales del mundo ---------------------------------------
+-- "E|titulo^ms^clave^verbo": el cliente tapa el salto con la escena de esa dungeon o arena (clave = nombre de su
+-- ilustracion en modules/game_viaje/images/dungeons/). Lo llaman dungeon.lua (meter, salir, cerrar),
+-- cripta/cripta.lua y pvp/arena.lua justo antes de teleportar. El buscador entra por Dungeon.entrar: tambien la ve.
+-- "Q|clave^x^y^z~...": portales de entrada de las dungeons; el cliente les pinta encima su portal animado.
+V.ESCENA_MS = 2600
+V.PORTALES = {
+	{ "fortaleza", 1178, 1400, 7 }, { "gorruk", 1640, 1121, 10 }, { "cripta", 1556, 1432, 7 }, { "abadia", 1402, 2174, 7 },
+	{ "bastion", 870, 2163, 7 }, { "fundicion", 1330, 2868, 7 }, { "santuario", 178, 2792, 7 }, { "archivo", 2410, 1338, 7 },
+	{ "bateria", 1502, 316, 6 }, { "palacio", 906, 360, 6 }, { "camara", 2230, 472, 6 },
+}
+
+function V.escena(jugadores, verbo, titulo, clave)
+	local t = Cine and Cine.limpio and Cine.limpio(titulo or "") or limpio(titulo or "")
+	for _, p in ipairs(jugadores) do
+		if p and p:isPlayer() then
+			p:sendExtendedOpcode(V.OPCODE, ("E|%s^%d^%s^%s"):format(t, V.ESCENA_MS, limpio(clave or ""), limpio(verbo or "Entrando en")))
+		end
+	end
+end
+
+local function mensajePortales()
+	local l = {}
+	for _, q in ipairs(V.PORTALES) do
+		l[#l + 1] = table.concat(q, "^")
+	end
+	return "Q|" .. table.concat(l, "~")
+end
+
+local revisarPortales = GlobalEvent("ViajePortales")
+function revisarPortales.onStartup()
+	addEvent(function()
+		local faltan = {}
+		for _, q in ipairs(V.PORTALES) do
+			local t = Tile(Position(q[2], q[3], q[4]))
+			if not (t and t:getItemById(1949)) then faltan[#faltan + 1] = q[1] end
+		end
+		if #faltan > 0 then
+			logger.warn("[Viaje] portales sin el objeto 1949 en su casilla: {}", table.concat(faltan, ", "))
+		else
+			log("{} portales de dungeon con su portal animado", #V.PORTALES)
+		end
+	end, 15000)
+	return true
+end
+revisarPortales:register()
+
 -- -- PvP reciente, opcode y entrada -------------------------------------------------------------------------------
 local function jugadorDe(c)
 	if not c then return nil end
@@ -532,6 +579,8 @@ local entrar = CreatureEvent("ViajeLogin")
 function entrar.onLogin(player)
 	player:registerEvent("ViajeOpcode")
 	player:registerEvent("ViajePvp")
+	local pid = player:getId()
+	addEvent(function() local p = Player(pid) if p then enviar(p, mensajePortales()) end end, 2000)
 	return true
 end
 entrar:register()

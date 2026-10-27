@@ -377,6 +377,7 @@ end
 
 local function meter(inst, player, primeraVez)
 	local destino = primeraVez and inst:pos(inst.def.llegada) or inst:reaparicion()
+	if Viaje and Viaje.escena then Viaje.escena({ player }, "Entrando en", inst.def.titulo or inst.tipo, inst.tipo) end -- viaje.lua
 	player:teleportTo(destino)
 	destino:sendMagicEffect(CONST_ME_TELEPORT)
 	local pid = player:getId()
@@ -461,6 +462,7 @@ function D.salir(player)
 	if not inst then
 		return false
 	end
+	if Viaje and Viaje.escena then Viaje.escena({ player }, "Saliendo de", inst.def.titulo or inst.tipo, inst.tipo) end -- viaje.lua
 	player:teleportTo(inst.def.salida or templo(player))
 	return true
 end
@@ -484,6 +486,7 @@ function D.cerrar(inst, motivo)
 	end
 	local duracion = math.floor((ahora() - inst.inicio) / 1000)
 	log("{} copia {} cerrada tras {} s ({} caídas)", inst.tipo, inst.id, duracion, inst.muertes)
+	if Viaje and Viaje.escena then Viaje.escena(inst:dentro(), "Saliendo de", inst.def.titulo or inst.tipo, inst.tipo) end -- viaje.lua
 	Instancias.cerrar(inst.copia, inst.def.salida)
 end
 

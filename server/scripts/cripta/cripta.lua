@@ -997,6 +997,7 @@ registroMuerte:register()
 
 local function meter(inst, player)
 	inst.miembros[player:getGuid()] = player:getName()
+	if Viaje and Viaje.escena then Viaje.escena({ player }, "Entrando en", "La Cripta del Rey Hueco", "cripta") end -- viaje.lua
 	player:teleportTo(pos(inst.copia, P.entrada))
 	player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 	local yo = player:getId()

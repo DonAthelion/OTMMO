@@ -129,3 +129,21 @@ sus [términos de servicio](https://pixellab.ai/termsofservice).
 | `client/otclient/data/images/icons/icons-vocations.png` (9×9 añadido) | Laúd del Bardo en el marco de grupo | Pixel art propio |
 
 Gasto de PixelLab: unas 236 generaciones (2 de Edit Image, 1 de PixFlux, 41 de Pro Flash, 1 de Pro); créditos en dólares sin tocar.
+
+## Dungeons, arenas, raids y portales (cliente)
+
+Arte de las ventanas de dungeon, buscador de grupo, PvP y raid, de las escenas de entrada y de los portales del mapa
+(`client/otclient/modules/game_viaje/images/dungeons/`, `images/portales/`, `images/marco-fino.png`), generado con
+[PixelLab](https://pixellab.ai) el 27-oct-2026 para VALDREN, con la suscripción del proyecto y según sus
+[términos de servicio](https://pixellab.ai/termsofservice). Sin sprites ni arte de Tibia/CipSoft.
+
+| Archivo | Qué es | Herramienta |
+|---|---|---|
+| `dungeons/fortaleza.png`, `gorruk.png`, `cripta.png`, `abadia.png`, `bastion.png`, `fundicion.png`, `santuario.png`, `archivo.png`, `bateria.png`, `palacio.png`, `camara.png` (320×180) | Una ilustración por cada una de las 11 dungeons | PixelLab Create Image (Pro), con `faro-vigilia.png` como referencia de trazo y sombreado |
+| `dungeons/arena_patio.png`, `dungeons/arena_cantera.png` (320×180) | Las arenas Patio del Faro y Cantera de Basalto | PixelLab Create Image (Pro), ídem |
+| `dungeons/ciudadela.png` (320×180) | La Ciudadela del Faro Muerto (plantilla de raid) | PixelLab Create Image (Pro), ídem |
+| `portales/<dungeon>.png` (APNG 64×64, 8 fotogramas) y `portales/<dungeon>-hoja.png` | Portal de entrada animado (arco de runas con remolino), uno por dungeon | PixelLab Create Image (Pro), 1 de 16 candidatos; animado con PixelLab Animate Image (8 fotogramas) |
+| `marco-fino.png` | Marco fino de hierro y oro de las ventanas densas (9-slice) | PixelLab UI asset |
+
+Retoque técnico, no de dibujo: los 11 colores de los portales salen del mismo portal girando el tono del remolino y de las
+runas por script; el APNG y las hojas se montan por script; el marco fino se recortó a su contenido.

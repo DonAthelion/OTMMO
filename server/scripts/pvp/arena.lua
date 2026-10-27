@@ -198,6 +198,7 @@ local function devolver(m, guid)
 	p:sendExtendedOpcode(A.OP_FIN, "X")
 	if m.copia:contiene(p:getPosition()) then
 		local destino = j.origen or p:getTown():getTemplePosition()
+		if Viaje and Viaje.escena then Viaje.escena({ p }, "Saliendo de", ArenasPlano[m.mapa] and ArenasPlano[m.mapa].nombre or "la arena", m.mapa) end -- viaje.lua
 		p:teleportTo(destino)
 		destino:sendMagicEffect(CONST_ME_TELEPORT)
 	end
@@ -382,6 +383,7 @@ function A.iniciar(modo, equipoA, equipoB)
 					p:registerEvent("PvpArenaOpcode")
 					local s = (equipo == "A" and plano.salidaA or plano.salidaB)
 					local destino = rel(m, s[(i - 1) % #s + 1])
+					if Viaje and Viaje.escena then Viaje.escena({ p }, "Entrando en", plano.nombre, mapa) end -- viaje.lua
 					p:teleportTo(destino)
 					destino:sendMagicEffect(CONST_ME_TELEPORT)
 					sanar(p)
