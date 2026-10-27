@@ -165,14 +165,14 @@ local function radioCorto(m)
 	return ok
 end
 
-function Inst:crear(nombre, r, corto)
+function Inst:crear(nombre, r, corto, elite)
 	local m = Game.createMonster(nombre, self:pos(r), false, true)
 	if not m then
 		log("{}: no se pudo crear {} en {}", self:encuentro(), nombre, self:pos(r):toString())
 		return nil
 	end
-	if DungeonBalance then
-		DungeonBalance.aplicar(m, self.tipo) -- dungeon_balance.lua: vida y daño por dungeon
+	if DungeonBalance then -- dungeon_balance.lua: vida y daño por dungeon; los de pack son élite
+		DungeonBalance.aplicar(m, self.tipo, elite and { elite = true, inst = self } or nil)
 	end
 	if corto then
 		self.aggroCorto = radioCorto(m) and true or false
@@ -181,11 +181,12 @@ function Inst:crear(nombre, r, corto)
 end
 
 --- Crea un pack: lista { { m = nombre, x, y, z } } (los de plano.lua). Con 2 jugadores el primero no sale (D7).
+--- Todos sus monstruos son élite (dungeon_balance.lua, dungeon_elite.lua).
 function Inst:pack(nombre, lista)
 	local ids = {}
 	for i, d in ipairs(lista) do
 		if not (i == 1 and (self.tamano or 4) <= 2) then
-			local m = self:crear(d.m, d, true)
+			local m = self:crear(d.m, d, true, true)
 			if m then
 				ids[#ids + 1] = m:getId()
 			end
@@ -531,6 +532,9 @@ local function tickInst(inst)
 		inst.vaciaDesde = nil
 	end
 	enlazar(inst)
+	if DungeonElite then -- dungeon_elite.lua: habilidades de los élite y su marca en el cliente
+		DungeonElite.tick(inst)
+	end
 	if def.tick then
 		def.tick(inst)
 	end

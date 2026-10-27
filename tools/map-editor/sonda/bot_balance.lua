@@ -5,7 +5,7 @@
 -- onCastSpell (capturado por sonda/bot_cabecera.lua); maná, esperas y espera global los lleva el bot.
 -- Mide por paso: tiempo de pelea, daño recibido por el tanque, curación, maná del sanador, caídas; y el total.
 --   !bot equipar N       equipo de misiones/botín del tramo del nivel N (lo llama el escenario por cada Qa)
---   !bot iniciar DUNGEON  mete a los Qa en la dungeon y la recorre (fortaleza | gorruk | cripta | abadia)
+--   !bot iniciar DUNGEON  mete a los Qa en la dungeon y la recorre (fortaleza | gorruk | cripta | abadia | archivo)
 --   !bot parar
 
 Bot = Bot or {}
@@ -65,6 +65,38 @@ local SLOTP = { -- bit de ItemType:getSlotPosition() -> ranura
 	{ 128, CONST_SLOT_FEET }, { 256, CONST_SLOT_RING },
 }
 
+-- Por encima del nivel 28 (Archivo, Cámara…): el mejor objeto de cada ranura de equipo/semilla.lua (EquipoSemilla) que
+-- su clase puede llevar con nivel ≤ N (lo que traería quien llega a ese nivel con misiones y crafteo del tramo).
+local TELA = { [1] = "tela", [2] = "tela", [3] = "cuero", [4] = "placas" }
+local function kitSemilla(voc, nivel)
+	local mejor = {}
+	local function puede(f)
+		local cl = f[5]
+		return cl == "" or (("," .. cl .. ","):find("," .. voc .. ",", 1, true) ~= nil)
+	end
+	for _, f in ipairs(EquipoSemilla or {}) do
+		local ranura, tipo, nv = f[3], f[4], f[6]
+		local clave = ranura
+		if ranura == "mano" then
+			clave = tipo == "arma" and "arma" or ((tipo == "escudo" or tipo == "libro") and "mano2" or nil)
+			if clave == "mano2" and not ((voc == 4 and tipo == "escudo") or ((voc == 1 or voc == 2) and tipo == "libro")) then clave = nil end
+		elseif ranura == "municion" then
+			clave = nil
+		elseif tipo ~= "accesorio" and tipo ~= "" and TELA[voc] ~= tipo then
+			clave = nil
+		end
+		if clave and nv <= nivel and puede(f) then
+			local valor = nv * 1000 + f[17] + f[18] + f[19] + f[11]
+			if not mejor[clave] or valor > mejor[clave][2] then
+				mejor[clave] = { f[1], valor }
+			end
+		end
+	end
+	local l = {}
+	for _, v in pairs(mejor) do l[#l + 1] = v[1] end
+	return l
+end
+
 local function equipar(p, nivel)
 	local voc = p:getVocation():getBaseId()
 	local kit
@@ -72,6 +104,9 @@ local function equipar(p, nivel)
 		if nivel >= k[1] then
 			kit = k[2]
 		end
+	end
+	if nivel > 30 then
+		kit = kitSemilla(voc, nivel)
 	end
 	local puestos = {}
 	for _, id in ipairs(kit or {}) do
@@ -178,13 +213,45 @@ RUTAS.gorruk = function()
 		{ ir = r(46, 15), jefe = "Gorruk Rompehielos", nombre = "JEFE Gorruk" },
 	}
 end
+-- Cripta v2 (instanciada desde el 27-oct): tres pisos.
 RUTAS.cripta = function()
-	local function r(x, y) return { x = x, y = y } end
+	local C = CriptaPlano
+	local P = C.P
 	return {
-		{ ir = r(12, 11), jefe = "Capitan Osario", nombre = "JEFE Capitán Osario (con los esqueletos)" },
-		{ ir = r(17, 11), limpiar = 8, nombre = "Esqueletos que quedan" },
-		{ ir = r(46, 11), jefe = "Campeon Caido", nombre = "JEFE Campeón Caído" },
-		{ ir = r(66, 11), jefe = "Rey Hueco", nombre = "JEFE Rey Hueco" },
+		{ ir = P.P1, pack = "P1", nombre = "P1 galería" },
+		{ ir = P.P2, pack = "P2", nombre = "P2 capilla" },
+		{ ir = { x = 41, y = 27, z = 8 }, nombre = "entrar a la guardia" },
+		{ ir = P.capitan, jefe = "Capitan Osario", nombre = "JEFE Capitán Osario" },
+		{ ir = P.agujero, nombre = "al suelo roto" },
+		{ tp = P.llegadaOsario, nombre = "baja al osario" },
+		{ ir = P.P3, pack = "P3", nombre = "P3 osario" },
+		{ ir = P.P4, pack = "P4", nombre = "P4 osario" },
+		{ ir = P.campeon, jefe = "Campeon Caido", nombre = "JEFE Campeón Caído" },
+		{ ir = P.escaleraArriba, nombre = "a la escalinata" },
+		{ tp = P.llegadaCamara, nombre = "baja a la cámara" },
+		{ ir = P.P5, pack = "P5", nombre = "P5 cámara" },
+		{ ir = P.P6, pack = "P6", nombre = "P6 cámara" },
+		{ ir = P.rey, jefe = "Rey Hueco", nombre = "JEFE Rey Hueco" },
+	}
+end
+-- Archivo (66-70): solo el trash con bots; los jefes (pedestales, platos, lámparas: mecánicas que el bot no sabe) se
+-- matan al llegar («matar») para abrir el paso. Mide packs, no jefes.
+RUTAS.archivo = function()
+	local P = ArchivoPlano.P
+	return {
+		{ ir = P.P1, pack = "P1", nombre = "P1 estantes" },
+		{ ir = P.P2, pack = "P2", nombre = "P2 estantes" },
+		{ ir = { x = 9, y = 16, z = 7 }, matar = "Hifa la Archivera", centro = P.hifa, nombre = "(Hifa: se mata)" },
+		{ ir = P.bajada7, nombre = "a la bajada" },
+		{ tp = P.llegada8, nombre = "baja al pesaje" },
+		{ ir = P.P3, pack = "P3", nombre = "P3 pesaje" },
+		{ ir = P.P4, pack = "P4", nombre = "P4 pesaje" },
+		{ ir = { x = 47, y = 30, z = 8 }, matar = "El Fiel de la Balanza", centro = P.fiel, nombre = "(Fiel: se mata)" },
+		{ ir = P.agujero8, nombre = "al agujero" },
+		{ tp = P.llegada9, nombre = "baja a la tasación" },
+		{ ir = P.P5, pack = "P5", nombre = "P5 tasación" },
+		{ ir = P.P6, pack = "P6", nombre = "P6 tasación" },
+		{ ir = { x = 15, y = 5, z = 9 }, matar = "El Tasador", centro = P.tasador, nombre = "(Tasador: se mata)" },
 	}
 end
 local ENTRADA_V1 = { gorruk = { x = 3, y = 15 }, cripta = { x = 3, y = 11 } }
@@ -1114,6 +1181,21 @@ local function tick()
 			local hecho
 			if paso_.tp then
 				hecho = true
+			elseif paso_.matar then
+				local j = jefeVivo(run, paso_.matar, relPos(run, paso_.centro or paso_.ir))
+				if j then
+					local v = j:getHealth() + 1000000
+					doTargetCombatHealth(tq:getId(), j, COMBAT_PHYSICALDAMAGE, -v, -v, CONST_ME_NONE)
+				end
+				hecho = not jefeVivo(run, paso_.matar, relPos(run, paso_.centro or paso_.ir))
+				if not hecho and j then
+					paso_.intentos = (paso_.intentos or 0) + 1
+					if paso_.intentos > 20 then
+						log("MATAR {}: no muere; se quita", paso_.matar)
+						j:remove()
+						hecho = true
+					end
+				end
 			elseif paso_.jefe then
 				hecho = not jefe
 			elseif paso_.pack then
@@ -1260,7 +1342,7 @@ function B.iniciar(lider, dungeon, nivel, desde)
 			grupo[#grupo + 1] = p
 		end
 	end
-	local d = ({ fortaleza = Fortaleza, gorruk = Gorruk, cripta = Cripta, abadia = Abadia })[dungeon]
+	local d = ({ fortaleza = Fortaleza, gorruk = Gorruk, cripta = Cripta, abadia = Abadia, archivo = Archivo, camara = Camara })[dungeon]
 	if not d or not RUTAS[dungeon] then
 		log("dungeon desconocida {}", tostring(dungeon))
 		return

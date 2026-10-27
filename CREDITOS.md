@@ -166,3 +166,14 @@ según sus [términos de servicio](https://pixellab.ai/termsofservice).
 
 Gasto de PixelLab: 190 generaciones (19 llamadas a Create Image Pro); créditos en dólares sin tocar.
 
+## Élite de las dungeons (27-oct-2026)
+
+Marcas de los monstruos élite en el cliente (`client/otclient/modules/game_elite/images/`).
+
+| Archivo | Qué es | Origen |
+|---|---|---|
+| `elite-retrato.png` (104×88) | Dragón dorado que guarda el retrato del marco de objetivo, con el aro de oro del retrato | PixelLab Create Image (Pro), 1 de 25 candidatos (40×48, paleta de 7 colores del marco fino de VALDREN), reflejado y montado sobre el aro por script (`arte/elite/retrato.py`, fuente en `arte/elite/dragon-pixellab.png`) |
+| `elite-barra.png` (49×12) | Marco de oro y hierro con dos alas alrededor de la barra de vida sobre la criatura | Pixel art propio por script (`arte/elite/barra.py`) |
+
+Generado el 27-oct-2026 para VALDREN con la suscripción del proyecto y según los
+[términos de servicio](https://pixellab.ai/termsofservice) de PixelLab. Gasto: 10 generaciones (1 llamada).
