@@ -69,8 +69,8 @@ H.MECANICA = { umbral = 8, extra = 1.15, tope = 35 }
 
 -- Equipo de índice 110 (scripts/generar-items.py, AJUSTES_HEROICA; nivel para equipar 100). Lo sueltan los jefes heroicos
 -- (a dados, con la calidad de Equipo) y lo vende Aurelia en Vigilia por emblemas (calidad poco común). precio en emblemas.
--- clases: 1 Hechicero, 2 Druida, 3 Cazador, 4 Guardián, 11 Brujo.
-local TELA, CUERO, PLACAS, TODAS = { 1, 2, 11 }, { 3 }, { 4 }, { 1, 2, 3, 4, 11 }
+-- clases: 1 Hechicero, 2 Druida, 3 Cazador, 4 Guardián, 11 Brujo, 12 Bardo (cuero; sus tres instrumentos del Faro).
+local TELA, CUERO, PLACAS, TODAS = { 1, 2, 11 }, { 3, 12 }, { 4 }, { 1, 2, 3, 4, 11, 12 }
 H.PIEZAS = {
 	{ id = 39151, nombre = "diadema del Faro", ranura = "cabeza", tipo = "Tela", clases = TELA, precio = 30 },
 	{ id = 34096, nombre = "manto del Faro", ranura = "cuerpo", tipo = "Tela", clases = TELA, precio = 40 },
@@ -89,6 +89,10 @@ H.PIEZAS = {
 	{ id = 43877, nombre = "arco del Faro", ranura = "arma", tipo = "Arma", clases = { 3 }, precio = 50 },
 	{ id = 43864, nombre = "espada del Faro", ranura = "arma", tipo = "Arma", clases = { 4 }, precio = 50 },
 	{ id = 34099, nombre = "escudo del Faro", ranura = "escudo", tipo = "Escudo", clases = { 4 }, precio = 35 },
+	-- Bardo: un instrumento por familia (arte/bardo/instrumentos.json, tramo 100); Aurelia vende el de su rama
+	{ id = 60112, nombre = "bandurria del Faro", ranura = "arma", tipo = "Arma", clases = { 12 }, precio = 50, familia = "guerra" },
+	{ id = 60125, nombre = "cuerno del Faro", ranura = "arma", tipo = "Arma", clases = { 12 }, precio = 50, familia = "disonancia" },
+	{ id = 60138, nombre = "arpa del Faro", ranura = "arma", tipo = "Arma", clases = { 12 }, precio = 50, familia = "himno" },
 	{ id = 31621, nombre = "anillo del Faro", ranura = "anillo", tipo = "Accesorio", clases = TODAS, precio = 25 },
 	{ id = 31631, nombre = "amuleto del Faro", ranura = "amuleto", tipo = "Accesorio", clases = TODAS, precio = 30 },
 }

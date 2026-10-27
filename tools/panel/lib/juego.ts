@@ -1,7 +1,7 @@
 import { leer, transaccion } from "./db";
 import { estadoJuego } from "./estado";
 
-export const VOCACIONES: Record<number, string> = { 0: "Sin clase", 1: "Hechicero", 2: "Druida", 3: "Cazador", 4: "Guardián", 11: "Brujo" }; // server/xml/vocations.xml
+export const VOCACIONES: Record<number, string> = { 0: "Sin clase", 1: "Hechicero", 2: "Druida", 3: "Cazador", 4: "Guardián", 11: "Brujo", 12: "Bardo" }; // server/xml/vocations.xml
 export const GRUPOS: Record<number, string> = { 1: "Jugador", 2: "Tutor", 3: "Tutor sénior", 4: "Gamemaster", 5: "Community manager", 6: "Dios" };
 export const TEMPLO_VIGILIA = { x: 1512, y: 1397, z: 7 }; // towns.id = 1 (Vigilia; templo nuevo de rehacer_vigilia.mts)
 

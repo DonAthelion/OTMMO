@@ -24,6 +24,17 @@ local ATRIBUTOS = {
 	temple = function(r) return { mana = 2 * r } end,
 	pulso_firme = function(r) return { [CONDITION_PARAM_SKILL_DISTANCE] = r } end,
 	piel_rastreador = function(r) return { vida = 2 * r } end,
+	-- Bardo (27-oct; tools/talentos/bardo.json)
+	brazo_ritmico = function(r) return { [CONDITION_PARAM_SKILL_CLUB] = r } end,
+	cuero_tensado = function(r) return { vida = ({ 3, 6, 10 })[r] } end,
+	aguante_coral = function(r) return { vida = 2 * r } end,
+	tension = function(r) return { [CONDITION_PARAM_SKILL_SHIELD] = r } end,
+	voz_templada = function(r) return { mana = 2 * r } end,
+	garganta_hierro = function(r) return { vida = 2 * r } end,
+	cuerdas_tensas = function(r) return { mana = 2 * r } end,
+	alma_serena = function(r) return { mana = 2 * r } end,
+	piel_coral = function(r) return { vida = ({ 3, 6, 10 })[r] } end,
+	voz_firme = function(r) return { vida = 2 * r } end,
 }
 
 function Talentos.aplicar(player)
@@ -104,7 +115,7 @@ end
 local function critico(player)
 	return Talentos.rango(player, "instinto_caza") + Talentos.rango(player, "ojo_del_depredador")
 		+ Talentos.rango(player, "mente_ignea") + Talentos.rango(player, "ojo_del_pozo") + Talentos.rango(player, "ojo_trampero"),
-		Talentos.rango(player, "ojo_de_la_tormenta") * 2
+		Talentos.rango(player, "ojo_de_la_tormenta") * 2 + Talentos.rango(player, "timbre_agrio") -- Timbre Agrio: Bardo
 end
 
 local MAGIA = { [COMBAT_FIREDAMAGE] = true, [COMBAT_ICEDAMAGE] = true, [COMBAT_ENERGYDAMAGE] = true, [COMBAT_EARTHDAMAGE] = true, [COMBAT_DEATHDAMAGE] = true }
@@ -127,8 +138,11 @@ function Talentos.alGolpear(player, target, primary, ptipo, secondary, stipo, or
 	if Control then -- Marca del Cazador, Grilletes (Guardia Inamovible), trampas (Presa Atrapada): clases/control.lua
 		m = m * Control.multMarcas(player, target)
 	end
-	if Magia then -- Pacto de Sangre, Despertar del Pozo (clases/magia.lua)
+	if Magia then -- Pacto de Sangre, Despertar del Pozo (clases/magia.lua); canciones del Bardo
 		m = m * Magia.multAtacante(player)
+	end
+	if Bardo and Bardo.alGolpear then -- Golpe Sonoro (clases/bardo.lua)
+		Bardo.alGolpear(player, target, ptipo, origin)
 	end
 	local fisico, magico = critico(player)
 	local prob = MAGIA[ptipo] and (fisico + magico) or fisico

@@ -22,7 +22,8 @@ Qué escribe:
 Siempre parte del respaldo que guarda la primera vez (tools/map-editor/data/respaldos/criaturas/), así que se puede
 correr las veces que haga falta. Después: reiniciar el servidor y recompilar el cliente web (build-web.sh).
 También añade, detrás de las criaturas, los objetos/efectos/misiles del OpenTibia Sprite Pack de arte/otsp/seleccion.json
-(scripts/importar-otsp.py): es el único camino que escribe los appearances, para que ninguno borre lo del otro.
+(scripts/importar-otsp.py) y, detrás, el arte propio (scripts/arte_propio.py: el Bardo): es el único camino que escribe
+los appearances, para que ninguno borre lo del otro.
 """
 import hashlib
 import io
@@ -45,6 +46,7 @@ RESPALDO = RAIZ / "tools/map-editor/data/respaldos/criaturas"
 SPRITES_PNG = RAIZ / "tools/map-editor/data/sprites-png"  # hojas de Tibia ya decodificadas (para --exportar)
 MARCA = "otmmo-criatura"  # en el catálogo: así se reconocen (y se quitan) las hojas propias al reconstruir
 MARCA_OTSP = "otmmo-otsp"  # hojas de importar-otsp.py
+MARCA_PROPIO = "otmmo-propio"  # hojas de arte_propio.py (Bardo: instrumentos, efectos, misiles y atuendos)
 SELECCION_OTSP = RAIZ / "arte/otsp/seleccion.json"
 N, TAM = 36, 64
 
@@ -265,7 +267,7 @@ def main():
         print(f"instaladas: {[e[MARCA] for e in actual if e.get(MARCA)]}; en arte/criaturas: {[c.name for c in criaturas]}")
         return
     extra = b""
-    viejas = {e["file"] for e in json.load(open(CATALOGO)) if e.get(MARCA) or e.get(MARCA_OTSP)}
+    viejas = {e["file"] for e in json.load(open(CATALOGO)) if e.get(MARCA) or e.get(MARCA_OTSP) or e.get(MARCA_PROPIO)}
     for fich in viejas:
         (THINGS / fich).unlink(missing_ok=True)
     for carpeta in criaturas:
@@ -298,12 +300,20 @@ def main():
         extra_otsp, hojas_otsp, siguiente = otsp.construir(data_srv, siguiente, THINGS)
         extra += extra_otsp
         cat += hojas_otsp
+    # arte propio (scripts/arte_propio.py): detrás del OTSP
+    import importlib.util as _iu
+    _spec = _iu.spec_from_file_location("arte_propio", RAIZ / "scripts/arte_propio.py")
+    propio = _iu.module_from_spec(_spec)
+    _spec.loader.exec_module(propio)
+    extra_p, hojas_p, siguiente = propio.construir(sys.modules[__name__], data_srv, siguiente, THINGS)
+    extra += extra_p
+    cat += hojas_p
     nuevo = data_srv + extra
     SERVIDOR.write_bytes(nuevo)
     CLIENTE.write_bytes(nuevo)
     # el catálogo se escribe con el mismo formato que el de CipSoft: sin criaturas queda idéntico al respaldo
     texto = (RESPALDO / "catalog-content.json").read_text()
-    nuevas = [e for e in cat if e.get(MARCA) or e.get(MARCA_OTSP)]
+    nuevas = [e for e in cat if e.get(MARCA) or e.get(MARCA_OTSP) or e.get(MARCA_PROPIO)]
     if nuevas:
         cuerpo = ", \n".join("{\n" + ",\n".join(f'  "{k}":{json.dumps(v)}' for k, v in e.items()) + "\n}" for e in nuevas)
         texto = texto.rstrip()[:-1].rstrip() + ", \n" + cuerpo + "\n]\n"

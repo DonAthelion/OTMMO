@@ -112,3 +112,20 @@ Arte de la carta de viaje y de la escena de viaje (`client/otclient/modules/game
 Retoque técnico, no de dibujo: las tiras de paralaje se hicieron continuas (fundido de los bordes) y se repiten tres
 veces; el camino se tiñó de marrón y se aclaró, las olas se pasaron a verde azulado claro y el mar de la carta a azul de pergamino (solo el agua, con relleno desde los bordes); el faro en sombra lleva un contorno claro de 1 px; los fotogramas se juntaron en una hoja; el anillo de
 selección (`anillo.png`) es un círculo de 2 colores dibujado por script.
+
+## Bardo (27-oct-2026)
+
+Arte de la clase Bardo (`arte/bardo/`, en los appearances con `scripts/arte_propio.py`; registro completo en
+`arte/bardo/pixellab.md`). Lo de PixelLab se generó el 27-oct-2026 para VALDREN con la suscripción del proyecto y según
+sus [términos de servicio](https://pixellab.ai/termsofservice).
+
+| Archivo | Qué es | Origen |
+|---|---|---|
+| `instrumentos/60100.png` … `60138.png` (32×32) | Los 39 instrumentos del Bardo (tambores, bandurrias, flautas, cuernos, liras y arpas, 13 tramos) | PixelLab Create Image (Pro Flash), con sprites de instrumentos de Tibia (laúd, tambor, lira, cuerno, flauta de Pan) como referencia de ESTILO; solo se binarizó el alfa |
+| `atuendos/trovador/`, `atuendos/trovadora/` (atuendos 2100 y 2101) | Trovador y Trovadora: sombrero de ala con pluma, capa corta, correa y laúd a la espalda | **Derivados de los sprites del Ciudadano (128) y la Ciudadana (136) de Tibia 15.25 (CipSoft)**: cuerpo, pasos de caminar, pose montada y máscara; los añadidos se dibujaron por script (`arte/bardo/fuente/`). PixelLab Edit Image solo sirvió de boceto de diseño. Como los demás atuendos de Tibia del juego, revisar la licencia antes del lanzamiento público |
+| `efectos/420-422`, `misiles/120-121` | Destello afinado, onda de sonido, himno; nota disonante y nota dorada | Dibujados por script, sin PixelLab, a la escala de las notas de Tibia (efectos 19-25) |
+| `client/otclient/modules/game_bardo/images/` | HUD de canciones y libro: flechas, casillas, pulso, placa, pentagrama, destello | Pixel art propio por script (`arte/bardo/hud.py`) |
+| `web/portada/tema/otmmo/arte/clase-bardo.png` (128×128) | Retrato del Bardo en la portada | PixelLab Create Image (Pro), 1 de 4 candidatos, con `clase-brujo.png` como referencia de estilo |
+| `client/otclient/data/images/icons/icons-vocations.png` (9×9 añadido) | Laúd del Bardo en el marco de grupo | Pixel art propio |
+
+Gasto de PixelLab: unas 236 generaciones (2 de Edit Image, 1 de PixFlux, 41 de Pro Flash, 1 de Pro); créditos en dólares sin tocar.

@@ -85,8 +85,8 @@ $ajustes = [
 	'meta_description' => 'MMORPG de fantasía oscura que se juega desde el navegador.',
 	'footer_powered_by' => 'false',
 	// Nombres en español; deben coincidir con server/xml/vocations.xml y con VOCATIONS del login-server.
-	'vocations' => 'Sin clase, Hechicero, Druida, Cazador, Guardián, Hechicero, Druida, Cazador, Guardián, Monje, Monje, Brujo',
-	'vocations_amount' => '11',
+	'vocations' => 'Sin clase, Hechicero, Druida, Cazador, Guardián, Hechicero, Druida, Cazador, Guardián, Monje, Monje, Brujo, Bardo',
+	'vocations_amount' => '12',
 	'towns' => "0=Sin ciudad\n1=Vigilia",
 	'genders' => 'Mujer, Hombre',
 	'account_types' => 'Ninguno, Normal, Tutor, Tutor sénior, Moderador, Administrador de comunidad, Dios',

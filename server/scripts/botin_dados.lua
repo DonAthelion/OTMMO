@@ -47,7 +47,7 @@ end
 -- Lista de botín por clase de cada dungeon ({ [voc] = { { id, nombre } } }) -> lista única por objeto.
 local function unir(pool)
 	local vistos, lista = {}, {}
-	for _, voc in ipairs({ 1, 2, 3, 4, 11 }) do
+	for _, voc in ipairs({ 1, 2, 3, 4, 11, 12 }) do
 		for _, pieza in ipairs(pool[voc] or {}) do
 			if not vistos[pieza[1]] then
 				vistos[pieza[1]] = true
@@ -56,6 +56,49 @@ local function unir(pool)
 		end
 	end
 	return lista
+end
+
+-- El Bardo (12, 27-oct) no tiene lista propia en cada dungeon: si hay un bardo en el grupo, su lista es el cuero del
+-- Cazador (3) y, en lugar del arco, el instrumento del mismo tramo de la familia de su rama (Bardo.instrumento). Sin
+-- bardos no se añade nada, para no restar probabilidad a las piezas de los demás.
+local ARMAS -- armas que se cambian por instrumento; se arma al usarse (al cargar el archivo las constantes pueden faltar)
+local function esArma(id)
+	ARMAS = ARMAS or { [WEAPON_SWORD] = true, [WEAPON_CLUB] = true, [WEAPON_AXE] = true, [WEAPON_DISTANCE] = true, [WEAPON_WAND] = true }
+	return ARMAS[ItemType(id):getWeaponType()] == true
+end
+local function conBardo(pool, jugadores)
+	if pool[12] or not Bardo or not pool[3] then
+		return pool
+	end
+	local bardo
+	for _, p in ipairs(jugadores) do
+		if Bardo.es(p) then
+			bardo = p
+			break
+		end
+	end
+	if not bardo then
+		return pool
+	end
+	local suya, nivel = {}, nil
+	for _, pieza in ipairs(pool[3]) do
+		if esArma(pieza[1]) then
+			local f = Equipo.info(pieza[1], 3)
+			nivel = math.max(nivel or 0, f.nivel or 0)
+		else
+			suya[#suya + 1] = pieza
+		end
+	end
+	if nivel then
+		local id = Bardo.instrumento(nivel > 0 and nivel or bardo:getLevel(), Bardo.familiaRama(bardo))
+		suya[#suya + 1] = { id, ItemType(id):getName() }
+	end
+	local copia = {}
+	for k, v in pairs(pool) do
+		copia[k] = v
+	end
+	copia[12] = suya
+	return copia
 end
 
 -- La primera pieza es de la clase de alguien del grupo (elegido al azar; Equipo.info decide): siempre hay al menos una
@@ -260,7 +303,7 @@ function BotinDados.repartir(o)
 	if #jugadores == 0 then
 		return 0
 	end
-	local piezas = elegirPiezas(o.pool, jugadores, o.piezas or 2)
+	local piezas = elegirPiezas(conBardo(o.pool, jugadores), jugadores, o.piezas or 2)
 	-- Montura de botín (monturas/monturas.lua): una tirada propia y como máximo UNA por muerte, aparte de las piezas.
 	local trofeo = Monturas and Monturas.sacarBotin and Monturas.sacarBotin(o.jefe)
 	if trofeo then

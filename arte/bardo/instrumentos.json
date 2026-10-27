@@ -1,0 +1,678 @@
+{
+ "_doc": "Instrumentos del Bardo (27-oct): la ESCALERA de armas de la clase. La leen scripts/generar-items.py (items.xml y semilla de otmmo_equipo: clases 12, tipo arma, nivel y bonus) y scripts/anadir-criaturas.py (íconos arte/bardo/instrumentos/<id>.png en los appearances). Cifras: guerra = mazas de Tibia del mismo nivel (ataque, defensa, cuerpo a cuerpo); disonancia = varitas del mismo nivel (daño de energía, maná, alcance, nivel mágico); himno = 80 % del daño de las varitas, más maná y nivel mágico. Nombres sin tildes: items.xml llega al cliente tal cual (cp1252).",
+ "tramos": [
+  1,
+  8,
+  13,
+  20,
+  30,
+  40,
+  50,
+  60,
+  70,
+  80,
+  90,
+  98,
+  100
+ ],
+ "instrumentos": [
+  {
+   "id": 60100,
+   "familia": "guerra",
+   "nivel": 1,
+   "nombre": "tambor de parche",
+   "plural": "tambores de parche",
+   "articulo": "un",
+   "ataque": 12,
+   "defensa": 8,
+   "bonus": {},
+   "descripcion": "Instrumento de combate del Bardo: se toca a golpes."
+  },
+  {
+   "id": 60101,
+   "familia": "guerra",
+   "nivel": 8,
+   "nombre": "bandurria de bandido",
+   "plural": "bandurrias de bandido",
+   "articulo": "una",
+   "ataque": 16,
+   "defensa": 10,
+   "bonus": {
+    "cuerpo": 1
+   },
+   "descripcion": "Instrumento de combate del Bardo: se toca a golpes."
+  },
+  {
+   "id": 60102,
+   "familia": "guerra",
+   "nivel": 13,
+   "nombre": "tambor de las Tierras Altas",
+   "plural": "tambores de las Tierras Altas",
+   "articulo": "un",
+   "ataque": 20,
+   "defensa": 11,
+   "bonus": {
+    "cuerpo": 1
+   },
+   "descripcion": "Instrumento de combate del Bardo: se toca a golpes."
+  },
+  {
+   "id": 60103,
+   "familia": "guerra",
+   "nivel": 20,
+   "nombre": "bandurria de hueso",
+   "plural": "bandurrias de hueso",
+   "articulo": "una",
+   "ataque": 28,
+   "defensa": 12,
+   "bonus": {
+    "cuerpo": 1
+   },
+   "descripcion": "Instrumento de combate del Bardo: se toca a golpes."
+  },
+  {
+   "id": 60104,
+   "familia": "guerra",
+   "nivel": 30,
+   "nombre": "tambor de juncos",
+   "plural": "tambores de juncos",
+   "articulo": "un",
+   "ataque": 36,
+   "defensa": 14,
+   "bonus": {
+    "cuerpo": 2
+   },
+   "descripcion": "Instrumento de combate del Bardo: se toca a golpes."
+  },
+  {
+   "id": 60105,
+   "familia": "guerra",
+   "nivel": 40,
+   "nombre": "bandurria de las campanas",
+   "plural": "bandurrias de las campanas",
+   "articulo": "una",
+   "ataque": 40,
+   "defensa": 15,
+   "bonus": {
+    "cuerpo": 3
+   },
+   "descripcion": "Instrumento de combate del Bardo: se toca a golpes."
+  },
+  {
+   "id": 60106,
+   "familia": "guerra",
+   "nivel": 50,
+   "nombre": "tambor de vidrio",
+   "plural": "tambores de vidrio",
+   "articulo": "un",
+   "ataque": 44,
+   "defensa": 16,
+   "bonus": {
+    "cuerpo": 5
+   },
+   "descripcion": "Instrumento de combate del Bardo: se toca a golpes."
+  },
+  {
+   "id": 60107,
+   "familia": "guerra",
+   "nivel": 60,
+   "nombre": "bandurria de corteza",
+   "plural": "bandurrias de corteza",
+   "articulo": "una",
+   "ataque": 46,
+   "defensa": 17,
+   "bonus": {
+    "cuerpo": 6
+   },
+   "descripcion": "Instrumento de combate del Bardo: se toca a golpes."
+  },
+  {
+   "id": 60108,
+   "familia": "guerra",
+   "nivel": 70,
+   "nombre": "tambor de micelio",
+   "plural": "tambores de micelio",
+   "articulo": "un",
+   "ataque": 48,
+   "defensa": 18,
+   "bonus": {
+    "cuerpo": 7
+   },
+   "descripcion": "Instrumento de combate del Bardo: se toca a golpes."
+  },
+  {
+   "id": 60109,
+   "familia": "guerra",
+   "nivel": 80,
+   "nombre": "bandurria del viento roto",
+   "plural": "bandurrias del viento roto",
+   "articulo": "una",
+   "ataque": 49,
+   "defensa": 18,
+   "bonus": {
+    "cuerpo": 8
+   },
+   "descripcion": "Instrumento de combate del Bardo: se toca a golpes."
+  },
+  {
+   "id": 60110,
+   "familia": "guerra",
+   "nivel": 90,
+   "nombre": "tambor de Ardamar",
+   "plural": "tambores de Ardamar",
+   "articulo": "un",
+   "ataque": 50,
+   "defensa": 19,
+   "bonus": {
+    "cuerpo": 9
+   },
+   "descripcion": "Instrumento de combate del Bardo: se toca a golpes."
+  },
+  {
+   "id": 60111,
+   "familia": "guerra",
+   "nivel": 98,
+   "nombre": "bandurria del Portaascuas",
+   "plural": "bandurrias del Portaascuas",
+   "articulo": "una",
+   "ataque": 52,
+   "defensa": 20,
+   "bonus": {
+    "cuerpo": 11
+   },
+   "descripcion": "Instrumento de combate del Bardo: se toca a golpes."
+  },
+  {
+   "id": 60112,
+   "familia": "guerra",
+   "nivel": 100,
+   "nombre": "bandurria del Faro",
+   "plural": "bandurrias del Faro",
+   "articulo": "una",
+   "ataque": 54,
+   "defensa": 20,
+   "bonus": {
+    "cuerpo": 13
+   },
+   "descripcion": "Instrumento de combate del Bardo: se toca a golpes."
+  },
+  {
+   "id": 60113,
+   "familia": "disonancia",
+   "nivel": 1,
+   "nombre": "flauta de junco",
+   "plural": "flautas de junco",
+   "articulo": "una",
+   "danio": [
+    8,
+    18
+   ],
+   "mana": 1,
+   "alcance": 3,
+   "bonus": {},
+   "descripcion": "Instrumento del Bardo: su nota hiere a distancia."
+  },
+  {
+   "id": 60114,
+   "familia": "disonancia",
+   "nivel": 8,
+   "nombre": "cuerno de cabra",
+   "plural": "cuernos de cabra",
+   "articulo": "un",
+   "danio": [
+    13,
+    25
+   ],
+   "mana": 3,
+   "alcance": 3,
+   "bonus": {
+    "nivel_magico": 1
+   },
+   "descripcion": "Instrumento del Bardo: su nota hiere a distancia."
+  },
+  {
+   "id": 60115,
+   "familia": "disonancia",
+   "nivel": 13,
+   "nombre": "flauta de pino",
+   "plural": "flautas de pino",
+   "articulo": "una",
+   "danio": [
+    18,
+    30
+   ],
+   "mana": 4,
+   "alcance": 3,
+   "bonus": {
+    "nivel_magico": 1
+   },
+   "descripcion": "Instrumento del Bardo: su nota hiere a distancia."
+  },
+  {
+   "id": 60116,
+   "familia": "disonancia",
+   "nivel": 20,
+   "nombre": "cuerno del Rey Hueco",
+   "plural": "cuernos del Rey Hueco",
+   "articulo": "un",
+   "danio": [
+    23,
+    37
+   ],
+   "mana": 5,
+   "alcance": 3,
+   "bonus": {
+    "nivel_magico": 1
+   },
+   "descripcion": "Instrumento del Bardo: su nota hiere a distancia."
+  },
+  {
+   "id": 60117,
+   "familia": "disonancia",
+   "nivel": 30,
+   "nombre": "flauta del fango",
+   "plural": "flautas del fango",
+   "articulo": "una",
+   "danio": [
+    45,
+    62
+   ],
+   "mana": 8,
+   "alcance": 3,
+   "bonus": {
+    "nivel_magico": 2
+   },
+   "descripcion": "Instrumento del Bardo: su nota hiere a distancia."
+  },
+  {
+   "id": 60118,
+   "familia": "disonancia",
+   "nivel": 40,
+   "nombre": "cuerno de niebla",
+   "plural": "cuernos de niebla",
+   "articulo": "un",
+   "danio": [
+    56,
+    74
+   ],
+   "mana": 13,
+   "alcance": 3,
+   "bonus": {
+    "nivel_magico": 4
+   },
+   "descripcion": "Instrumento del Bardo: su nota hiere a distancia."
+  },
+  {
+   "id": 60119,
+   "familia": "disonancia",
+   "nivel": 50,
+   "nombre": "flauta de vidrio",
+   "plural": "flautas de vidrio",
+   "articulo": "una",
+   "danio": [
+    60,
+    80
+   ],
+   "mana": 13,
+   "alcance": 4,
+   "bonus": {
+    "nivel_magico": 6
+   },
+   "descripcion": "Instrumento del Bardo: su nota hiere a distancia."
+  },
+  {
+   "id": 60120,
+   "familia": "disonancia",
+   "nivel": 60,
+   "nombre": "flauta de corteza",
+   "plural": "flautas de corteza",
+   "articulo": "una",
+   "danio": [
+    75,
+    95
+   ],
+   "mana": 17,
+   "alcance": 4,
+   "bonus": {
+    "nivel_magico": 7
+   },
+   "descripcion": "Instrumento del Bardo: su nota hiere a distancia."
+  },
+  {
+   "id": 60121,
+   "familia": "disonancia",
+   "nivel": 70,
+   "nombre": "cuerno de esporas",
+   "plural": "cuernos de esporas",
+   "articulo": "un",
+   "danio": [
+    80,
+    100
+   ],
+   "mana": 19,
+   "alcance": 4,
+   "bonus": {
+    "nivel_magico": 8
+   },
+   "descripcion": "Instrumento del Bardo: su nota hiere a distancia."
+  },
+  {
+   "id": 60122,
+   "familia": "disonancia",
+   "nivel": 80,
+   "nombre": "cuerno del viento",
+   "plural": "cuernos del viento",
+   "articulo": "un",
+   "danio": [
+    85,
+    105
+   ],
+   "mana": 20,
+   "alcance": 5,
+   "bonus": {
+    "nivel_magico": 9
+   },
+   "descripcion": "Instrumento del Bardo: su nota hiere a distancia."
+  },
+  {
+   "id": 60123,
+   "familia": "disonancia",
+   "nivel": 90,
+   "nombre": "flauta de Ardamar",
+   "plural": "flautas de Ardamar",
+   "articulo": "una",
+   "danio": [
+    88,
+    110
+   ],
+   "mana": 20,
+   "alcance": 5,
+   "bonus": {
+    "nivel_magico": 10
+   },
+   "descripcion": "Instrumento del Bardo: su nota hiere a distancia."
+  },
+  {
+   "id": 60124,
+   "familia": "disonancia",
+   "nivel": 98,
+   "nombre": "cuerno del Umbral",
+   "plural": "cuernos del Umbral",
+   "articulo": "un",
+   "danio": [
+    95,
+    115
+   ],
+   "mana": 21,
+   "alcance": 5,
+   "bonus": {
+    "nivel_magico": 11
+   },
+   "descripcion": "Instrumento del Bardo: su nota hiere a distancia."
+  },
+  {
+   "id": 60125,
+   "familia": "disonancia",
+   "nivel": 100,
+   "nombre": "cuerno del Faro",
+   "plural": "cuernos del Faro",
+   "articulo": "un",
+   "danio": [
+    113,
+    125
+   ],
+   "mana": 21,
+   "alcance": 6,
+   "bonus": {
+    "nivel_magico": 13
+   },
+   "descripcion": "Instrumento del Bardo: su nota hiere a distancia."
+  },
+  {
+   "id": 60126,
+   "familia": "himno",
+   "nivel": 1,
+   "nombre": "lira de aprendiz",
+   "plural": "liras de aprendiz",
+   "articulo": "una",
+   "danio": [
+    6,
+    14
+   ],
+   "mana": 1,
+   "alcance": 3,
+   "bonus": {
+    "mana": 3
+   },
+   "descripcion": "Instrumento del Bardo: su sonido calma y cura."
+  },
+  {
+   "id": 60127,
+   "familia": "himno",
+   "nivel": 8,
+   "nombre": "lira de nogal",
+   "plural": "liras de nogal",
+   "articulo": "una",
+   "danio": [
+    10,
+    20
+   ],
+   "mana": 3,
+   "alcance": 3,
+   "bonus": {
+    "nivel_magico": 1,
+    "mana": 24
+   },
+   "descripcion": "Instrumento del Bardo: su sonido calma y cura."
+  },
+  {
+   "id": 60128,
+   "familia": "himno",
+   "nivel": 13,
+   "nombre": "arpa de pastor",
+   "plural": "arpas de pastor",
+   "articulo": "una",
+   "danio": [
+    14,
+    24
+   ],
+   "mana": 4,
+   "alcance": 3,
+   "bonus": {
+    "nivel_magico": 1,
+    "mana": 39
+   },
+   "descripcion": "Instrumento del Bardo: su sonido calma y cura."
+  },
+  {
+   "id": 60129,
+   "familia": "himno",
+   "nivel": 20,
+   "nombre": "lira de plata",
+   "plural": "liras de plata",
+   "articulo": "una",
+   "danio": [
+    18,
+    30
+   ],
+   "mana": 5,
+   "alcance": 3,
+   "bonus": {
+    "nivel_magico": 1,
+    "mana": 60
+   },
+   "descripcion": "Instrumento del Bardo: su sonido calma y cura."
+  },
+  {
+   "id": 60130,
+   "familia": "himno",
+   "nivel": 30,
+   "nombre": "arpa de junco",
+   "plural": "arpas de junco",
+   "articulo": "una",
+   "danio": [
+    36,
+    50
+   ],
+   "mana": 8,
+   "alcance": 3,
+   "bonus": {
+    "nivel_magico": 2,
+    "mana": 90
+   },
+   "descripcion": "Instrumento del Bardo: su sonido calma y cura."
+  },
+  {
+   "id": 60131,
+   "familia": "himno",
+   "nivel": 40,
+   "nombre": "lira de concha",
+   "plural": "liras de concha",
+   "articulo": "una",
+   "danio": [
+    45,
+    59
+   ],
+   "mana": 13,
+   "alcance": 3,
+   "bonus": {
+    "nivel_magico": 4,
+    "mana": 120
+   },
+   "descripcion": "Instrumento del Bardo: su sonido calma y cura."
+  },
+  {
+   "id": 60132,
+   "familia": "himno",
+   "nivel": 50,
+   "nombre": "arpa de vidrio",
+   "plural": "arpas de vidrio",
+   "articulo": "una",
+   "danio": [
+    48,
+    64
+   ],
+   "mana": 13,
+   "alcance": 4,
+   "bonus": {
+    "nivel_magico": 6,
+    "mana": 150
+   },
+   "descripcion": "Instrumento del Bardo: su sonido calma y cura."
+  },
+  {
+   "id": 60133,
+   "familia": "himno",
+   "nivel": 60,
+   "nombre": "lira de corteza",
+   "plural": "liras de corteza",
+   "articulo": "una",
+   "danio": [
+    60,
+    76
+   ],
+   "mana": 17,
+   "alcance": 4,
+   "bonus": {
+    "nivel_magico": 7,
+    "mana": 180
+   },
+   "descripcion": "Instrumento del Bardo: su sonido calma y cura."
+  },
+  {
+   "id": 60134,
+   "familia": "himno",
+   "nivel": 70,
+   "nombre": "arpa de micelio",
+   "plural": "arpas de micelio",
+   "articulo": "una",
+   "danio": [
+    64,
+    80
+   ],
+   "mana": 19,
+   "alcance": 4,
+   "bonus": {
+    "nivel_magico": 8,
+    "mana": 210
+   },
+   "descripcion": "Instrumento del Bardo: su sonido calma y cura."
+  },
+  {
+   "id": 60135,
+   "familia": "himno",
+   "nivel": 80,
+   "nombre": "lira de los vientos",
+   "plural": "liras de los vientos",
+   "articulo": "una",
+   "danio": [
+    68,
+    84
+   ],
+   "mana": 20,
+   "alcance": 5,
+   "bonus": {
+    "nivel_magico": 9,
+    "mana": 240
+   },
+   "descripcion": "Instrumento del Bardo: su sonido calma y cura."
+  },
+  {
+   "id": 60136,
+   "familia": "himno",
+   "nivel": 90,
+   "nombre": "arpa de Ardamar",
+   "plural": "arpas de Ardamar",
+   "articulo": "una",
+   "danio": [
+    70,
+    88
+   ],
+   "mana": 20,
+   "alcance": 5,
+   "bonus": {
+    "nivel_magico": 10,
+    "mana": 270
+   },
+   "descripcion": "Instrumento del Bardo: su sonido calma y cura."
+  },
+  {
+   "id": 60137,
+   "familia": "himno",
+   "nivel": 98,
+   "nombre": "lira del Umbral",
+   "plural": "liras del Umbral",
+   "articulo": "una",
+   "danio": [
+    76,
+    92
+   ],
+   "mana": 21,
+   "alcance": 5,
+   "bonus": {
+    "nivel_magico": 11,
+    "mana": 294
+   },
+   "descripcion": "Instrumento del Bardo: su sonido calma y cura."
+  },
+  {
+   "id": 60138,
+   "familia": "himno",
+   "nivel": 100,
+   "nombre": "arpa del Faro",
+   "plural": "arpas del Faro",
+   "articulo": "una",
+   "danio": [
+    90,
+    100
+   ],
+   "mana": 21,
+   "alcance": 6,
+   "bonus": {
+    "nivel_magico": 13,
+    "mana": 300
+   },
+   "descripcion": "Instrumento del Bardo: su sonido calma y cura."
+  }
+ ]
+}

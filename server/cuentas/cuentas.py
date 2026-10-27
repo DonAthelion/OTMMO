@@ -40,6 +40,7 @@ CLASES = {
     "hechicero": {"vocation": 1, "vida": 180, "mana": 180, "cap": 400},
     "cazador": {"vocation": 3, "vida": 220, "mana": 110, "cap": 440},
     "brujo": {"vocation": 11, "vida": 180, "mana": 180, "cap": 400},
+    "bardo": {"vocation": 12, "vida": 200, "mana": 140, "cap": 420},
 }
 # El cliente manda el TEXTO del botón elegido: «male/female» o, traducido en es.lua, «hombre/mujer».
 LOOKTYPE = {"male": 128, "female": 136, "hombre": 128, "mujer": 136}
@@ -52,6 +53,7 @@ ATUENDOS_CLASE = {  # vocación -> {sexo: (looktypes)}; sexo 1 = hombre, 0 = muj
     1: {1: (128, 130, 145), 0: (136, 138, 149)},  # Hechicero: Ciudadano, Mago, Hechicero Arcano
     3: {1: (128, 129, 143), 0: (136, 137, 147)},  # Cazador: Ciudadano, Cazador, Bárbaro
     11: {1: (128, 154, 133), 0: (136, 158, 141)},  # Brujo: Ciudadano, Chamán, Invocador
+    12: {1: (128, 273, 2100), 0: (136, 270, 2101)},  # Bardo: Ciudadano, Bufón, Trovador (propio: arte/bardo/atuendos)
 }
 # Razas (25-oct, pruebas): Humano por defecto (atuendos de clase) y Orco, Elfo y Enano con atuendos propios para los
 # dos sexos (criaturas de CipSoft: cambiarlas por arte propio antes del lanzamiento público). Misma tabla que

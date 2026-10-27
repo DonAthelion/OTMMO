@@ -12,6 +12,7 @@ Apariencias.CLASE = {
 	[1] = { { 130, 138 }, { 145, 149 } }, -- Hechicero: Mago, Hechicero Arcano
 	[3] = { { 129, 137 }, { 143, 147 } }, -- Cazador: Cazador, Bárbaro
 	[11] = { { 154, 158 }, { 133, 141 } }, -- Brujo: Chamán, Invocador
+	[12] = { { 273, 270 }, { 2100, 2101 } }, -- Bardo: Bufón y Trovador (propio, arte/bardo/atuendos)
 }
 
 function Apariencias.desbloquear(player, looktype)

@@ -5,7 +5,7 @@
 Combate = {}
 
 -- Rol por vocación BASE (server/xml/vocations.xml): 4 Guardián, 2 Druida, 1 Hechicero, 3 Cazador.
-Combate.ROL = { [4] = "tanque", [2] = "sanador", [1] = "danio", [3] = "danio", [11] = "danio" }
+Combate.ROL = { [4] = "tanque", [2] = "sanador", [1] = "danio", [3] = "danio", [11] = "danio", [12] = "danio" } -- el Bardo de Himno cura, pero su rol base es daño (buscador.lua lo fija por rama)
 
 function Combate.rol(player)
 	local v = player:getVocation()

@@ -9,7 +9,7 @@
 Equipo = {}
 EquipoFuentes = EquipoFuentes or {} -- { { "dónde se consigue", { ids } } }: lo llenan el kit, las tiendas, el crafteo y los dungeons
 
-local CLASES = { [1] = "Hechicero", [2] = "Druida", [3] = "Cazador", [4] = "Guardián", [11] = "Brujo" }
+local CLASES = { [1] = "Hechicero", [2] = "Druida", [3] = "Cazador", [4] = "Guardián", [11] = "Brujo", [12] = "Bardo" }
 local TIPOS = { tela = "Tela", cuero = "Cuero", placas = "Placas", arma = "Arma", escudo = "Escudo", libro = "Libro", accesorio = "Accesorio" }
 -- Bonus que da una condición, una por bonus: cambiar un anillo no toca la vida que da la armadura.
 local STATS = {
@@ -60,7 +60,7 @@ end
 
 local function listaClases(f)
 	local t = {}
-	for _, id in ipairs({ 1, 2, 3, 4, 11 }) do
+	for _, id in ipairs({ 1, 2, 3, 4, 11, 12 }) do
 		if f.clases[id] then
 			t[#t + 1] = CLASES[id]
 		end
@@ -214,6 +214,25 @@ local function migrar()
 	end
 	db.query(("INSERT INTO `otmmo_equipo_migraciones` (`nombre`, `filas`) VALUES (%s, %d)"):format(db.escapeString(m.nombre), #m.filas))
 	logger.info("[Equipo] migración {}: {} piezas", m.nombre, #m.filas)
+end
+
+-- El Bardo (27-oct) viste cuero, como el Cazador: una vez, se le añade a TODAS las piezas de cuero que ya admiten al
+-- Cazador (también a las editadas en el panel: es una regla de clase, no un valor; «actualizado = actualizado» no las
+-- marca como tocadas). Las piezas nuevas ya traen «3,12» en la semilla (scripts/generar-items.py).
+local function migrarBardo()
+	db.query([[CREATE TABLE IF NOT EXISTS `otmmo_equipo_migraciones` (
+		`nombre` VARCHAR(64) NOT NULL PRIMARY KEY,
+		`filas` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+		`fecha` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP)]])
+	local q = db.storeQuery("SELECT 1 FROM `otmmo_equipo_migraciones` WHERE `nombre` = 'bardo-cuero'")
+	if q then
+		Result.free(q)
+		return
+	end
+	db.query([[UPDATE `otmmo_equipo` SET `clases` = CONCAT(`clases`, ',12'), `actualizado` = `actualizado`
+		WHERE `tipo` = 'cuero' AND FIND_IN_SET('3', `clases`) AND NOT FIND_IN_SET('12', `clases`)]])
+	db.query("INSERT INTO `otmmo_equipo_migraciones` (`nombre`, `filas`) VALUES ('bardo-cuero', 0)")
+	logger.info("[Equipo] migración bardo-cuero: el Bardo viste el cuero del Cazador")
 end
 
 local function escribirFuentes()
@@ -565,6 +584,7 @@ function arranque.onStartup()
 	crearTablas()
 	sembrar()
 	migrar()
+	migrarBardo()
 	escribirFuentes()
 	cargar()
 	version = leerVersion()

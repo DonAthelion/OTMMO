@@ -27,6 +27,7 @@ CLASES = [  # clave, archivo, vocación, nombre visible (lib.php: otmmo_clases)
     ("hechicero", "hechicero.lua", 1, "Hechicero"),
     ("cazador", "cazador.lua", 3, "Cazador"),
     ("brujo", "brujo.lua", 11, "Brujo"),
+    ("bardo", "bardo.lua", 12, "Bardo"),
 ]
 # Ramas de talento de cada clase (Biblia §11; server/scripts/talentos).
 RAMAS = {
@@ -35,6 +36,7 @@ RAMAS = {
     "hechicero": ["Fuego", "Hielo", "Arcano"],
     "cazador": ["Bestias", "Puntería"],
     "brujo": ["Marchitez", "Vínculo", "Brasa"],
+    "bardo": ["Canción de Guerra", "Disonancia", "Himno"],
 }
 # Dungeon -> región (comentarios de buscador.lua; la Cripta está bajo el puerto de Vigilia).
 DUNGEONS = [
@@ -173,6 +175,36 @@ def hechizos_de(archivo, clave):
             i = j
         i += 1
     res.sort(key=lambda h: ({"inicial": 0, "maestro": 1, "talento": 2}[h["fuente"]], RAMAS[clave].index(h["rama"]) if h["rama"] else 0, h["nivel"] or 0))
+    return res
+
+
+FLECHA = {"U": "arriba", "R": "derecha", "D": "abajo", "L": "izquierda"}
+
+
+def hechizos_bardo():
+    """bardo.lua: las canciones son una tabla por llamada cancion({ id, nombre, palabras, seq, nivel, mana, espera, ...,
+    texto }) y no bloques do/end como las demás clases. Las firmas y activas de rama (firma/talento) las pone talentos()."""
+    global PRECIOS
+    PRECIOS = PRECIOS if PRECIOS is not None else precios()
+    txt = leer(SCRIPTS / "clases" / "bardo.lua")
+    res = []
+    for m in re.finditer(r"cancion\(\{(.*?)\n\tf = function", txt, re.S):
+        c = m.group(1)
+        g = lambda k, pat=r'"([^"]*)"': (re.search(r"\b" + k + r"\s*=\s*" + pat, c) or [None, None])[1]
+        if "firma = true" in c or "talento =" in c:
+            continue
+        nombre = lua_texto(g("nombre"))
+        nivel = int(g("nivel", r"(\d+)"))
+        fuente = "maestro" if "aprende = true" in c else "inicial"
+        pr = PRECIOS.get(norm(nombre))
+        seq = g("seq")
+        res.append({"nombre": nombre, "palabras": lua_texto(g("palabras")), "nivel": nivel, "mana": int(g("mana", r"(\d+)")),
+                    "espera": int(g("espera", r"(\d+)")), "rama": None, "fuente": fuente, "id": int(g("id", r"(\d+)")),
+                    "precio": pr["precio"] if pr and fuente == "maestro" else None,
+                    "mision": bool(pr and pr["mision"]) if fuente == "maestro" else False,
+                    "secuencia": [FLECHA[x] for x in seq],
+                    "texto": lua_texto(g("texto")) + " Canción (Ctrl + flechas): " + ", ".join(FLECHA[x] for x in seq) + "."})
+    res.sort(key=lambda h: ({"inicial": 0, "maestro": 1}[h["fuente"]], h["nivel"]))
     return res
 
 
@@ -361,7 +393,7 @@ def main():
         resumen = re.sub(r"^--\s*[^:]+:\s*", "", primera).split(" (Biblia")[0].strip()
         clases.append({"clave": clave, "nombre": nombre, "vocacion": voc, "resumen": resumen,
                        "ramas": ramas.get(clave, []), "nivel_rama": nivel_espec,
-                       "hechizos": [h for h in hechizos_de(archivo, clave) if h["fuente"] != "talento"
+                       "hechizos": [h for h in (hechizos_bardo() if clave == "bardo" else hechizos_de(archivo, clave)) if h["fuente"] != "talento"
                                     and h["nombre"] not in {r["firma"]["nombre"] for r in ramas.get(clave, [])}
                                     and h["nombre"] not in {a["nombre"] for r in ramas.get(clave, []) for a in r["activas"]}]})
     datos = {

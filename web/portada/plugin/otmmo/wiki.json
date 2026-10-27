@@ -1609,6 +1609,493 @@
      "texto": "15 s transformado: el maná que gastas vuelve y lo paga tu vida (nunca baja de 1) y haces un 20 % más de daño."
     }
    ]
+  },
+  {
+   "clave": "bardo",
+   "nombre": "Bardo",
+   "vocacion": 12,
+   "resumen": "sus hechizos son canciones que se tocan con Ctrl y flechas al pulso; golpea, hiere a distancia o cura según su rama",
+   "ramas": [
+    {
+     "nombre": "Canción de Guerra",
+     "rol": "Daño cuerpo a cuerpo",
+     "lema": "El tambor marca el paso; la bandurria, el golpe.",
+     "firma": {
+      "nombre": "Redoble",
+      "palabras": "redoble",
+      "mana": 15,
+      "espera": 6,
+      "texto": "Golpe con el instrumento al enemigo de al lado; tu grupo a 3 casillas hace un 10 % más de daño 6 s. Secuencia: derecha, derecha, abajo."
+     },
+     "activas": [
+      {
+       "nombre": "Tambor de Guerra",
+       "fila": 4,
+       "nivel": 40,
+       "mana": 40,
+       "espera": 45,
+       "texto": "Tu grupo a 4 casillas: +8 % de vida máxima y +15 % de velocidad durante 15 s. Secuencia: abajo, abajo, derecha, derecha."
+      },
+      {
+       "nombre": "Golpe de Platillo",
+       "fila": 5,
+       "nivel": 50,
+       "mana": 35,
+       "espera": 15,
+       "texto": "Daño físico al objetivo (18+3,1 por nivel a 29+4,1) y aturde 2 s a los enemigos de al lado. Secuencia: derecha, abajo, derecha."
+      },
+      {
+       "nombre": "Carga Épica",
+       "fila": 7,
+       "nivel": 70,
+       "mana": 60,
+       "espera": 60,
+       "texto": "Saltas junto al objetivo (a 5 casillas); tu grupo a 4 casillas hace un 25 % más de daño 8 s. Secuencia: derecha, derecha, derecha, arriba."
+      }
+     ],
+     "talentos": 15
+    },
+    {
+     "nombre": "Disonancia",
+     "rol": "Daño a distancia",
+     "lema": "Una nota fuera de sitio rompe más que una espada.",
+     "firma": {
+      "nombre": "Nota Quebrada",
+      "palabras": "nota quebrada",
+      "mana": 20,
+      "espera": 6,
+      "texto": "Una nota que estalla al llegar: daño de sonido al objetivo y un 60 % a los que tiene al lado. Secuencia: izquierda, derecha, arriba."
+     },
+     "activas": [
+      {
+       "nombre": "Chirrido",
+       "fila": 4,
+       "nivel": 40,
+       "mana": 35,
+       "espera": 12,
+       "texto": "Onda de 4 casillas hacia el objetivo: daño de sonido (16+2,2 por nivel) y frena un 40 % 4 s. Secuencia: arriba, arriba, izquierda."
+      },
+      {
+       "nombre": "Grito Aturdidor",
+       "fila": 5,
+       "nivel": 50,
+       "mana": 45,
+       "espera": 30,
+       "texto": "Los monstruos a 2 casillas quedan aturdidos 3 s (los jefes, frenados). Secuencia: abajo, arriba, abajo."
+      },
+      {
+       "nombre": "Crescendo",
+       "fila": 7,
+       "nivel": 70,
+       "mana": 70,
+       "espera": 45,
+       "texto": "Cinco notas al objetivo, una cada 0,6 s, cada una un cuarto más fuerte (la primera 10+1,5 por nivel). Secuencia: izquierda, arriba, derecha, abajo."
+      }
+     ],
+     "talentos": 15
+    },
+    {
+     "nombre": "Himno",
+     "rol": "Sanador",
+     "lema": "Lo que la voz sostiene, no cae.",
+     "firma": {
+      "nombre": "Himno de Alivio",
+      "palabras": "himno de alivio",
+      "mana": 25,
+      "espera": 6,
+      "texto": "Cura a tu grupo a 3 casillas y le deja una regeneración de 6 s. Secuencia: abajo, arriba, derecha."
+     },
+     "activas": [
+      {
+       "nombre": "Nana Sanadora",
+       "fila": 4,
+       "nivel": 40,
+       "mana": 35,
+       "espera": 10,
+       "texto": "Al compañero con menos vida a 5 casillas (o a ti): 6 curas de 6+1,2 por nivel, una cada 2 s. Secuencia: abajo, izquierda, abajo, derecha."
+      },
+      {
+       "nombre": "Coral",
+       "fila": 5,
+       "nivel": 50,
+       "mana": 50,
+       "espera": 30,
+       "texto": "Tu grupo a 4 casillas recibe un escudo de 20 + 3 por nivel durante 10 s. Secuencia: arriba, abajo, arriba, abajo."
+      },
+      {
+       "nombre": "Aria de Renacer",
+       "fila": 7,
+       "nivel": 70,
+       "mana": 100,
+       "espera": 180,
+       "texto": "Cura el 40 % de la vida a tu grupo a 5 casillas y levanta a los abatidos a 4. Secuencia: arriba, arriba, abajo, derecha, arriba."
+      }
+     ],
+     "talentos": 15
+    }
+   ],
+   "nivel_rama": 10,
+   "hechizos": [
+    {
+     "nombre": "Acorde Hiriente",
+     "palabras": "acorde hiriente",
+     "nivel": 1,
+     "mana": 12,
+     "espera": 2,
+     "rama": null,
+     "fuente": "inicial",
+     "id": 350,
+     "precio": null,
+     "mision": false,
+     "secuencia": [
+      "arriba",
+      "derecha",
+      "abajo"
+     ],
+     "texto": "Una nota afilada contra un enemigo a 4 casillas: daño de sonido. Canción (Ctrl + flechas): arriba, derecha, abajo."
+    },
+    {
+     "nombre": "Tonada de Ánimo",
+     "palabras": "tonada de animo",
+     "nivel": 1,
+     "mana": 20,
+     "espera": 6,
+     "rama": null,
+     "fuente": "inicial",
+     "id": 351,
+     "precio": null,
+     "mision": false,
+     "secuencia": [
+      "abajo",
+      "arriba",
+      "arriba"
+     ],
+     "texto": "Cura un poco a tu grupo a 3 casillas, a ti incluido. Canción (Ctrl + flechas): abajo, arriba, arriba."
+    },
+    {
+     "nombre": "Marcha Ligera",
+     "palabras": "marcha ligera",
+     "nivel": 1,
+     "mana": 25,
+     "espera": 15,
+     "rama": null,
+     "fuente": "inicial",
+     "id": 352,
+     "precio": null,
+     "mision": false,
+     "secuencia": [
+      "derecha",
+      "derecha",
+      "arriba"
+     ],
+     "texto": "Tú y tu grupo a 3 casillas se mueven un 25 % más rápido durante 6 s. Canción (Ctrl + flechas): derecha, derecha, arriba."
+    },
+    {
+     "nombre": "Canción de Cuna",
+     "palabras": "cancion de cuna",
+     "nivel": 1,
+     "mana": 20,
+     "espera": 20,
+     "rama": null,
+     "fuente": "inicial",
+     "id": 353,
+     "precio": null,
+     "mision": false,
+     "secuencia": [
+      "abajo",
+      "izquierda",
+      "abajo"
+     ],
+     "texto": "Adormece a un monstruo 4 s: no se mueve ni ataca de lejos. No vale con jefes. Canción (Ctrl + flechas): abajo, izquierda, abajo."
+    },
+    {
+     "nombre": "Nota de Luz",
+     "palabras": "nota de luz",
+     "nivel": 5,
+     "mana": 10,
+     "espera": 2,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 357,
+     "precio": 100,
+     "mision": false,
+     "secuencia": [
+      "arriba",
+      "abajo",
+      "arriba"
+     ],
+     "texto": "Una nota que queda brillando a tu alrededor 10 min. Canción (Ctrl + flechas): arriba, abajo, arriba."
+    },
+    {
+     "nombre": "Pulla",
+     "palabras": "pulla",
+     "nivel": 8,
+     "mana": 10,
+     "espera": 10,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 358,
+     "precio": 180,
+     "mision": false,
+     "secuencia": [
+      "izquierda",
+      "derecha",
+      "izquierda"
+     ],
+     "texto": "Una copla burlona: daño pequeño y el objetivo recibe un 10 % más de daño de todos durante 8 s. Canción (Ctrl + flechas): izquierda, derecha, izquierda."
+    },
+    {
+     "nombre": "Coro de Guerra",
+     "palabras": "coro de guerra",
+     "nivel": 12,
+     "mana": 30,
+     "espera": 30,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 359,
+     "precio": 300,
+     "mision": false,
+     "secuencia": [
+      "arriba",
+      "derecha",
+      "arriba",
+      "derecha"
+     ],
+     "texto": "Tu grupo a 4 casillas hace un 10 % más de daño durante 10 s. Canción (Ctrl + flechas): arriba, derecha, arriba, derecha."
+    },
+    {
+     "nombre": "Grito Agudo",
+     "palabras": "grito agudo",
+     "nivel": 15,
+     "mana": 25,
+     "espera": 18,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 360,
+     "precio": 400,
+     "mision": false,
+     "secuencia": [
+      "abajo",
+      "abajo",
+      "arriba",
+      "arriba"
+     ],
+     "texto": "Aturde a un monstruo 2 s (ni anda ni lanza hechizos). En los jefes solo los frena. Canción (Ctrl + flechas): abajo, abajo, arriba, arriba."
+    },
+    {
+     "nombre": "Balada de Valor",
+     "palabras": "balada de valor",
+     "nivel": 20,
+     "mana": 40,
+     "espera": 40,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 361,
+     "precio": 550,
+     "mision": true,
+     "secuencia": [
+      "arriba",
+      "izquierda",
+      "arriba",
+      "derecha",
+      "arriba"
+     ],
+     "texto": "Tu grupo a 4 casillas recibe un 10 % menos de daño durante 12 s. Canción (Ctrl + flechas): arriba, izquierda, arriba, derecha, arriba."
+    },
+    {
+     "nombre": "Estruendo",
+     "palabras": "estruendo",
+     "nivel": 25,
+     "mana": 35,
+     "espera": 10,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 363,
+     "precio": 450,
+     "mision": false,
+     "secuencia": [
+      "izquierda",
+      "abajo",
+      "derecha"
+     ],
+     "texto": "Golpe de sonido a los enemigos de alrededor; los frena un 30 % 2 s. Canción (Ctrl + flechas): izquierda, abajo, derecha."
+    },
+    {
+     "nombre": "Gran Acorde Hiriente",
+     "palabras": "gran acorde hiriente",
+     "nivel": 30,
+     "mana": 18,
+     "espera": 2,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 364,
+     "precio": 600,
+     "mision": false,
+     "secuencia": [
+      "arriba",
+      "derecha",
+      "abajo"
+     ],
+     "texto": "Sustituye a Acorde Hiriente (misma secuencia): bastante más daño. Canción (Ctrl + flechas): arriba, derecha, abajo."
+    },
+    {
+     "nombre": "Contrapunto",
+     "palabras": "contrapunto",
+     "nivel": 35,
+     "mana": 30,
+     "espera": 25,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 365,
+     "precio": 525,
+     "mision": false,
+     "secuencia": [
+      "derecha",
+      "izquierda",
+      "derecha",
+      "izquierda"
+     ],
+     "texto": "Una melodía que tapa la del enemigo: el monstruo no lanza hechizos durante 4 s. Canción (Ctrl + flechas): derecha, izquierda, derecha, izquierda."
+    },
+    {
+     "nombre": "Réquiem",
+     "palabras": "requiem",
+     "nivel": 40,
+     "mana": 60,
+     "espera": 25,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 366,
+     "precio": 800,
+     "mision": true,
+     "secuencia": [
+      "abajo",
+      "izquierda",
+      "abajo",
+      "izquierda",
+      "abajo"
+     ],
+     "texto": "Los enemigos a 3 casillas reciben daño de sonido cada 2 s durante 10 s. Canción (Ctrl + flechas): abajo, izquierda, abajo, izquierda, abajo."
+    },
+    {
+     "nombre": "Canon",
+     "palabras": "canon",
+     "nivel": 50,
+     "mana": 50,
+     "espera": 60,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 367,
+     "precio": 750,
+     "mision": false,
+     "secuencia": [
+      "arriba",
+      "derecha",
+      "abajo",
+      "izquierda",
+      "arriba"
+     ],
+     "texto": "La próxima canción que toques en 8 s vuelve a sonar sola al 60 %, sin coste. Canción (Ctrl + flechas): arriba, derecha, abajo, izquierda, arriba."
+    },
+    {
+     "nombre": "Oda a los Caídos",
+     "palabras": "oda a los caidos",
+     "nivel": 60,
+     "mana": 60,
+     "espera": 600,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 368,
+     "precio": 1200,
+     "mision": true,
+     "secuencia": [
+      "abajo",
+      "arriba",
+      "abajo",
+      "arriba",
+      "abajo"
+     ],
+     "texto": "Levanta al compañero abatido más cercano a 4 casillas, con el 40 % de vida. Canción (Ctrl + flechas): abajo, arriba, abajo, arriba, abajo."
+    },
+    {
+     "nombre": "Fermata",
+     "palabras": "fermata",
+     "nivel": 70,
+     "mana": 60,
+     "espera": 45,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 369,
+     "precio": 1050,
+     "mision": false,
+     "secuencia": [
+      "izquierda",
+      "izquierda",
+      "derecha",
+      "derecha"
+     ],
+     "texto": "Una nota sostenida: los monstruos a 3 casillas se quedan quietos 3 s (los jefes, frenados). Canción (Ctrl + flechas): izquierda, izquierda, derecha, derecha."
+    },
+    {
+     "nombre": "Sinfonía de Batalla",
+     "palabras": "sinfonia de batalla",
+     "nivel": 80,
+     "mana": 90,
+     "espera": 90,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 370,
+     "precio": 1200,
+     "mision": false,
+     "secuencia": [
+      "arriba",
+      "arriba",
+      "derecha",
+      "abajo",
+      "abajo"
+     ],
+     "texto": "Tu grupo a 4 casillas hace un 20 % más de daño y regenera el 2 % de su vida cada 2 s durante 10 s. Canción (Ctrl + flechas): arriba, arriba, derecha, abajo, abajo."
+    },
+    {
+     "nombre": "Lamento",
+     "palabras": "lamento",
+     "nivel": 90,
+     "mana": 70,
+     "espera": 30,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 371,
+     "precio": 1350,
+     "mision": false,
+     "secuencia": [
+      "izquierda",
+      "abajo",
+      "abajo",
+      "derecha"
+     ],
+     "texto": "Daño de sonido a los enemigos a 3 casillas; un 30 % de lo hecho vuelve como maná a tu grupo. Canción (Ctrl + flechas): izquierda, abajo, abajo, derecha."
+    },
+    {
+     "nombre": "Gran Final",
+     "palabras": "gran final",
+     "nivel": 100,
+     "mana": 100,
+     "espera": 180,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 372,
+     "precio": 3000,
+     "mision": true,
+     "secuencia": [
+      "arriba",
+      "abajo",
+      "izquierda",
+      "derecha",
+      "arriba"
+     ],
+     "texto": "La última nota: gran daño a los enemigos a 4 casillas y cura el 30 % de la vida a tu grupo. Gasta todo tu maná. Canción (Ctrl + flechas): arriba, abajo, izquierda, derecha, arriba."
+    }
+   ]
   }
  ],
  "prisa": [
@@ -1639,6 +2126,13 @@
    "palabras": "prisa arcana",
    "clases": [
     "hechicero"
+   ]
+  },
+  {
+   "nombre": "Paso de Danza",
+   "palabras": "paso de danza",
+   "clases": [
+    "bardo"
    ]
   }
  ],

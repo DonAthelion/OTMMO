@@ -1,7 +1,7 @@
 -- Hechizos que enseña el maestro de clase (Corvo, en el templo de Vigilia: npcs/vigilia.lua) y su PRECIO EN ORO.
 -- Este es el ÚNICO sitio donde se cambian precios y niveles: maestro.lua lo lee al hablar, no hay que tocar nada más.
 -- Diseño: vault OT-MMO/clases/hechizos-por-nivel.md. Tanda 1 (23-oct): Guardián y Cazador. Tanda 2 (23-oct): Druida,
--- Brujo, Hechicero y la Prisa de las 5 clases (nv 20; clases/prisa.lua).
+-- Brujo, Hechicero y la Prisa de las 5 clases (nv 20; clases/prisa.lua). Bardo (27-oct): sus canciones de clase.
 --
 -- Cómo se eligieron los precios (economía real del servidor el 23-oct):
 --   * Botín medio por muerte (probabilidad del oro × media de 1..máximo, server/scripts/monstruos):
@@ -76,6 +76,25 @@ Maestro.HECHIZOS = {
 		{ nombre = "Lluvia de Ceniza", nivel = 80, precio = 1200 },
 		{ nombre = "Drenaje Total", nivel = 90, precio = 1350 },
 		{ nombre = "Despertar del Pozo", nivel = 100, precio = 3000, mision = true },
+	},
+	-- Bardo (27-oct; clases/bardo.lua): sus hechizos son canciones (también se tocan con Ctrl + flechas)
+	bardo = {
+		{ nombre = "Nota de Luz", nivel = 5, precio = 100 },                          -- 15 min × 7/min
+		{ nombre = "Pulla", nivel = 8, precio = 180 },                                -- 15 min × 12/min
+		{ nombre = "Coro de Guerra", nivel = 12, precio = 300 },                      -- 15 min × 20/min
+		{ nombre = "Grito Agudo", nivel = 15, precio = 400 },                         -- 15 min × 27/min
+		{ nombre = "Balada de Valor", nivel = 20, precio = 550, mision = true },      -- ✦ 20 min × 28/min
+		{ nombre = "Paso de Danza", nivel = 20, precio = 420 },                       -- Prisa del Bardo
+		{ nombre = "Estruendo", nivel = 25, precio = 450 },
+		{ nombre = "Gran Acorde Hiriente", nivel = 30, precio = 600, reemplaza = "Acorde Hiriente" },
+		{ nombre = "Contrapunto", nivel = 35, precio = 525 },
+		{ nombre = "R\233quiem", nivel = 40, precio = 800, mision = true },
+		{ nombre = "Canon", nivel = 50, precio = 750 },
+		{ nombre = "Oda a los Ca\237dos", nivel = 60, precio = 1200, mision = true },
+		{ nombre = "Fermata", nivel = 70, precio = 1050 },
+		{ nombre = "Sinfon\237a de Batalla", nivel = 80, precio = 1200 },
+		{ nombre = "Lamento", nivel = 90, precio = 1350 },
+		{ nombre = "Gran Final", nivel = 100, precio = 3000, mision = true },
 	},
 	hechicero = {
 		{ nombre = "Luz Arcana", nivel = 5, precio = 100 },                           -- 15 min × 7/min

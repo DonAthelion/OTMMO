@@ -48,6 +48,10 @@
 --      !qa soltar               el jugador deja de atacar
 --      !qa mana n               deja el maná en n
 --   PvP (26-oct): !qa pegar Nombre_Jugador n [fuego] · !qa curar Nombre_Jugador n
+--   Bardo (27-oct): !qa aprender Nombre_del_Hechizo (cp1252 con _ por espacio; «todo» = las canciones del maestro)
+--      !qa canciones            qué canciones sabe el bardo y su espera
+--      !qa arma id              pone ese objeto en la mano (instrumentos 60100-60138) y dice su familia
+--      !qa bardo                diagnóstico de clase: atuendos, equipo de cuero e instrumentos (Equipo.info), escalera de botín
 
 local function log(fmt, ...)
 	logger.info("[QA] " .. fmt, ...)
@@ -64,7 +68,7 @@ do
 		return cancel(self, texto, ...)
 	end
 	function Player.sendExtendedOpcode(self, opcode, buffer, ...)
-		if opcode == 111 or opcode == 122 or opcode == 115 or opcode == 125 or opcode == 131 or opcode == 132 or (opcode >= 133 and opcode <= 136) or (opcode == 109 and tostring(buffer):sub(1, 1) == "M") then
+		if opcode == 111 or opcode == 122 or opcode == 115 or opcode == 125 or opcode == 131 or opcode == 132 or (opcode >= 133 and opcode <= 137) or (opcode == 109 and tostring(buffer):sub(1, 1) == "M") then
 			log("{} OP{} {}", self:getName(), opcode, tostring(buffer):sub(1, 900))
 		end
 		return op(self, opcode, buffer, ...)
@@ -437,6 +441,46 @@ function qa.onSay(player, words, param)
 	elseif c == "soltar" then
 		player:setTarget(nil)
 		log("{} soltar", player:getName())
+	elseif c == "aprender" then -- Bardo: aprende un hechizo por nombre («todo»: los del maestro de su clase)
+		local nombres = {}
+		if a[2] == "todo" then
+			for _, e in ipairs(Maestro.HECHIZOS[Talentos.clase(player) or ""] or {}) do nombres[#nombres + 1] = e.nombre end
+		else
+			nombres[1] = (a[2] or ""):gsub("_", " ")
+		end
+		for _, n in ipairs(nombres) do player:learnSpell(n) end
+		if Bardo and Bardo.es(player) then Bardo.libro(player) end
+		log("{} aprender: {}", player:getName(), table.concat(nombres, ", "))
+	elseif c == "canciones" then
+		local l = {}
+		for id, d in pairs(Bardo.CANCIONES) do
+			if Bardo.sabe(player, d) then
+				local e = player:getCondition(CONDITION_SPELLCOOLDOWN, CONDITIONID_DEFAULT, id)
+				l[#l + 1] = ("%d %s %s%s"):format(id, d.nombre, d.seq, e and (" espera " .. e:getTicks()) or "")
+			end
+		end
+		table.sort(l)
+		log("{} canciones: {}", player:getName(), table.concat(l, " | "))
+	elseif c == "arma" then
+		local viejo = player:getSlotItem(CONST_SLOT_LEFT)
+		if viejo then viejo:remove() end
+		local r = player:addItemEx(Game.createItem(tonumber(a[2]) or 60113, 1), false, CONST_SLOT_LEFT)
+		local it = player:getSlotItem(CONST_SLOT_LEFT)
+		log("{} arma {}: {} familia {}", player:getName(), a[2], it and it:getName() or ("no (" .. tostring(r) .. ")"), tostring(Bardo.familia(player)))
+	elseif c == "bardo" then
+		local v = player:getVocation():getBaseId()
+		local t = {}
+		for _, lt in ipairs({ 128, 273, 2100, 136, 270, 2101 }) do t[#t + 1] = lt .. "=" .. tostring(player:hasOutfit(lt)) end
+		log("{} bardo: voc {} atuendos {}", player:getName(), v, table.concat(t, " "))
+		local e = {}
+		for _, id in ipairs({ 3361, 34094, 7991, 60100, 60113, 60126, 60112, 3350, 3074 }) do
+			local i = Equipo.info(id, v)
+			e[#e + 1] = ("%d %s %s nv%d %s"):format(id, ItemType(id):getName(), i.tipo, i.nivel, i.deClase and "SI" or "no")
+		end
+		log("{} bardo equipo: {}", player:getName(), table.concat(e, " | "))
+		local l = {}
+		for _, n in ipairs({ 1, 9, 20, 45, 98, 100 }) do l[#l + 1] = n .. ":" .. Bardo.instrumento(n, Bardo.familiaRama(player) or "guerra") end
+		log("{} bardo botin: rama {} -> {}", player:getName(), tostring(Bardo.familiaRama(player)), table.concat(l, " "))
 	elseif c == "mana" then
 		player:addMana((tonumber(a[2]) or 0) - player:getMana())
 		log("{} mana: {}/{}", player:getName(), player:getMana(), player:getMaxMana())

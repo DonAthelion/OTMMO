@@ -23,9 +23,10 @@ local PLAZO = 30 * 1000
 local CUPO = { P = 1, S = 1, D = 2 }
 local TAMANO = 4
 -- getBaseId de la vocación: 1 Hechicero, 2 Druida, 3 Cazador, 4 Guardián (como Talentos.CLASE)
-local PERMITIDOS = { [1] = "D", [2] = "SD", [3] = "D", [4] = "PD", [11] = "D" }
-local NOMBRE_CLASE = { [1] = "Hechicero", [2] = "Druida", [3] = "Cazador", [4] = "Guardián", [11] = "Brujo" }
-local POR_RAMA = { protector = "P", verdugo = "D", sanacion = "S", amparo = "S", tormenta = "D" }
+local PERMITIDOS = { [1] = "D", [2] = "SD", [3] = "D", [4] = "PD", [11] = "D", [12] = "SD" }
+local NOMBRE_CLASE = { [1] = "Hechicero", [2] = "Druida", [3] = "Cazador", [4] = "Guardián", [11] = "Brujo", [12] = "Bardo" }
+local POR_RAMA = { protector = "P", verdugo = "D", sanacion = "S", amparo = "S", tormenta = "D",
+	cancion_guerra = "D", disonancia = "D", himno = "S" } -- Bardo: daño, daño o sanador según la rama
 
 -- Mazmorras que entran por el buscador. La ficha (nombre, nivel, entrar) la publica cada mazmorra.
 local ACTIVIDADES = {

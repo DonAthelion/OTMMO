@@ -83638,4 +83638,577 @@ Granted by TibiaGoals.com"/>
 	<item id="60009" article="una" name="pila de troncos" plural="pilas de troncos">
 		<attribute key="description" value="Madera seca para el faro."/>
 	</item>
+	<!-- OT-MMO: instrumentos del Bardo (arte/bardo/instrumentos.json) -->
+	<item id="60100" article="un" name="tambor de parche" plural="tambores de parche">
+		<attribute key="description" value="Instrumento de combate del Bardo: se toca a golpes."/>
+		<attribute key="primarytype" value="club weapons"/>
+		<attribute key="weaponType" value="club"/>
+		<attribute key="attack" value="12"/>
+		<attribute key="defense" value="8"/>
+		<attribute key="weight" value="2600"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="weaponType" value="club"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60101" article="una" name="bandurria de bandido" plural="bandurrias de bandido">
+		<attribute key="description" value="Instrumento de combate del Bardo: se toca a golpes."/>
+		<attribute key="primarytype" value="club weapons"/>
+		<attribute key="weaponType" value="club"/>
+		<attribute key="attack" value="16"/>
+		<attribute key="defense" value="10"/>
+		<attribute key="weight" value="2600"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="weaponType" value="club"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60102" article="un" name="tambor de las Tierras Altas" plural="tambores de las Tierras Altas">
+		<attribute key="description" value="Instrumento de combate del Bardo: se toca a golpes."/>
+		<attribute key="primarytype" value="club weapons"/>
+		<attribute key="weaponType" value="club"/>
+		<attribute key="attack" value="20"/>
+		<attribute key="defense" value="11"/>
+		<attribute key="weight" value="2600"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="weaponType" value="club"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60103" article="una" name="bandurria de hueso" plural="bandurrias de hueso">
+		<attribute key="description" value="Instrumento de combate del Bardo: se toca a golpes."/>
+		<attribute key="primarytype" value="club weapons"/>
+		<attribute key="weaponType" value="club"/>
+		<attribute key="attack" value="28"/>
+		<attribute key="defense" value="12"/>
+		<attribute key="weight" value="2600"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="weaponType" value="club"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60104" article="un" name="tambor de juncos" plural="tambores de juncos">
+		<attribute key="description" value="Instrumento de combate del Bardo: se toca a golpes."/>
+		<attribute key="primarytype" value="club weapons"/>
+		<attribute key="weaponType" value="club"/>
+		<attribute key="attack" value="36"/>
+		<attribute key="defense" value="14"/>
+		<attribute key="weight" value="2600"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="weaponType" value="club"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60105" article="una" name="bandurria de las campanas" plural="bandurrias de las campanas">
+		<attribute key="description" value="Instrumento de combate del Bardo: se toca a golpes."/>
+		<attribute key="primarytype" value="club weapons"/>
+		<attribute key="weaponType" value="club"/>
+		<attribute key="attack" value="40"/>
+		<attribute key="defense" value="15"/>
+		<attribute key="weight" value="2600"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="weaponType" value="club"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60106" article="un" name="tambor de vidrio" plural="tambores de vidrio">
+		<attribute key="description" value="Instrumento de combate del Bardo: se toca a golpes."/>
+		<attribute key="primarytype" value="club weapons"/>
+		<attribute key="weaponType" value="club"/>
+		<attribute key="attack" value="44"/>
+		<attribute key="defense" value="16"/>
+		<attribute key="weight" value="2600"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="weaponType" value="club"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60107" article="una" name="bandurria de corteza" plural="bandurrias de corteza">
+		<attribute key="description" value="Instrumento de combate del Bardo: se toca a golpes."/>
+		<attribute key="primarytype" value="club weapons"/>
+		<attribute key="weaponType" value="club"/>
+		<attribute key="attack" value="46"/>
+		<attribute key="defense" value="17"/>
+		<attribute key="weight" value="2600"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="weaponType" value="club"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60108" article="un" name="tambor de micelio" plural="tambores de micelio">
+		<attribute key="description" value="Instrumento de combate del Bardo: se toca a golpes."/>
+		<attribute key="primarytype" value="club weapons"/>
+		<attribute key="weaponType" value="club"/>
+		<attribute key="attack" value="48"/>
+		<attribute key="defense" value="18"/>
+		<attribute key="weight" value="2600"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="weaponType" value="club"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60109" article="una" name="bandurria del viento roto" plural="bandurrias del viento roto">
+		<attribute key="description" value="Instrumento de combate del Bardo: se toca a golpes."/>
+		<attribute key="primarytype" value="club weapons"/>
+		<attribute key="weaponType" value="club"/>
+		<attribute key="attack" value="49"/>
+		<attribute key="defense" value="18"/>
+		<attribute key="weight" value="2600"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="weaponType" value="club"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60110" article="un" name="tambor de Ardamar" plural="tambores de Ardamar">
+		<attribute key="description" value="Instrumento de combate del Bardo: se toca a golpes."/>
+		<attribute key="primarytype" value="club weapons"/>
+		<attribute key="weaponType" value="club"/>
+		<attribute key="attack" value="50"/>
+		<attribute key="defense" value="19"/>
+		<attribute key="weight" value="2600"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="weaponType" value="club"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60111" article="una" name="bandurria del Portaascuas" plural="bandurrias del Portaascuas">
+		<attribute key="description" value="Instrumento de combate del Bardo: se toca a golpes."/>
+		<attribute key="primarytype" value="club weapons"/>
+		<attribute key="weaponType" value="club"/>
+		<attribute key="attack" value="52"/>
+		<attribute key="defense" value="20"/>
+		<attribute key="weight" value="2600"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="weaponType" value="club"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60112" article="una" name="bandurria del Faro" plural="bandurrias del Faro">
+		<attribute key="description" value="Instrumento de combate del Bardo: se toca a golpes."/>
+		<attribute key="primarytype" value="club weapons"/>
+		<attribute key="weaponType" value="club"/>
+		<attribute key="attack" value="54"/>
+		<attribute key="defense" value="20"/>
+		<attribute key="weight" value="2600"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="weaponType" value="club"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60113" article="una" name="flauta de junco" plural="flautas de junco">
+		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="energy"/>
+		<attribute key="range" value="3"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="1"/>
+			<attribute key="fromDamage" value="8"/>
+			<attribute key="toDamage" value="18"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="energy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60114" article="un" name="cuerno de cabra" plural="cuernos de cabra">
+		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="energy"/>
+		<attribute key="range" value="3"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="3"/>
+			<attribute key="fromDamage" value="13"/>
+			<attribute key="toDamage" value="25"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="energy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60115" article="una" name="flauta de pino" plural="flautas de pino">
+		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="energy"/>
+		<attribute key="range" value="3"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="4"/>
+			<attribute key="fromDamage" value="18"/>
+			<attribute key="toDamage" value="30"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="energy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60116" article="un" name="cuerno del Rey Hueco" plural="cuernos del Rey Hueco">
+		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="energy"/>
+		<attribute key="range" value="3"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="5"/>
+			<attribute key="fromDamage" value="23"/>
+			<attribute key="toDamage" value="37"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="energy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60117" article="una" name="flauta del fango" plural="flautas del fango">
+		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="energy"/>
+		<attribute key="range" value="3"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="8"/>
+			<attribute key="fromDamage" value="45"/>
+			<attribute key="toDamage" value="62"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="energy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60118" article="un" name="cuerno de niebla" plural="cuernos de niebla">
+		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="energy"/>
+		<attribute key="range" value="3"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="13"/>
+			<attribute key="fromDamage" value="56"/>
+			<attribute key="toDamage" value="74"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="energy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60119" article="una" name="flauta de vidrio" plural="flautas de vidrio">
+		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="energy"/>
+		<attribute key="range" value="4"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="13"/>
+			<attribute key="fromDamage" value="60"/>
+			<attribute key="toDamage" value="80"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="energy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60120" article="una" name="flauta de corteza" plural="flautas de corteza">
+		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="energy"/>
+		<attribute key="range" value="4"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="17"/>
+			<attribute key="fromDamage" value="75"/>
+			<attribute key="toDamage" value="95"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="energy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60121" article="un" name="cuerno de esporas" plural="cuernos de esporas">
+		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="energy"/>
+		<attribute key="range" value="4"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="19"/>
+			<attribute key="fromDamage" value="80"/>
+			<attribute key="toDamage" value="100"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="energy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60122" article="un" name="cuerno del viento" plural="cuernos del viento">
+		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="energy"/>
+		<attribute key="range" value="5"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="20"/>
+			<attribute key="fromDamage" value="85"/>
+			<attribute key="toDamage" value="105"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="energy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60123" article="una" name="flauta de Ardamar" plural="flautas de Ardamar">
+		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="energy"/>
+		<attribute key="range" value="5"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="20"/>
+			<attribute key="fromDamage" value="88"/>
+			<attribute key="toDamage" value="110"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="energy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60124" article="un" name="cuerno del Umbral" plural="cuernos del Umbral">
+		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="energy"/>
+		<attribute key="range" value="5"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="21"/>
+			<attribute key="fromDamage" value="95"/>
+			<attribute key="toDamage" value="115"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="energy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60125" article="un" name="cuerno del Faro" plural="cuernos del Faro">
+		<attribute key="description" value="Instrumento del Bardo: su nota hiere a distancia."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="energy"/>
+		<attribute key="range" value="6"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="21"/>
+			<attribute key="fromDamage" value="113"/>
+			<attribute key="toDamage" value="125"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="energy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60126" article="una" name="lira de aprendiz" plural="liras de aprendiz">
+		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="smallholy"/>
+		<attribute key="range" value="3"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="1"/>
+			<attribute key="fromDamage" value="6"/>
+			<attribute key="toDamage" value="14"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="holy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60127" article="una" name="lira de nogal" plural="liras de nogal">
+		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="smallholy"/>
+		<attribute key="range" value="3"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="3"/>
+			<attribute key="fromDamage" value="10"/>
+			<attribute key="toDamage" value="20"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="holy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60128" article="una" name="arpa de pastor" plural="arpas de pastor">
+		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="smallholy"/>
+		<attribute key="range" value="3"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="4"/>
+			<attribute key="fromDamage" value="14"/>
+			<attribute key="toDamage" value="24"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="holy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60129" article="una" name="lira de plata" plural="liras de plata">
+		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="smallholy"/>
+		<attribute key="range" value="3"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="5"/>
+			<attribute key="fromDamage" value="18"/>
+			<attribute key="toDamage" value="30"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="holy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60130" article="una" name="arpa de junco" plural="arpas de junco">
+		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="smallholy"/>
+		<attribute key="range" value="3"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="8"/>
+			<attribute key="fromDamage" value="36"/>
+			<attribute key="toDamage" value="50"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="holy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60131" article="una" name="lira de concha" plural="liras de concha">
+		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="smallholy"/>
+		<attribute key="range" value="3"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="13"/>
+			<attribute key="fromDamage" value="45"/>
+			<attribute key="toDamage" value="59"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="holy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60132" article="una" name="arpa de vidrio" plural="arpas de vidrio">
+		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="smallholy"/>
+		<attribute key="range" value="4"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="13"/>
+			<attribute key="fromDamage" value="48"/>
+			<attribute key="toDamage" value="64"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="holy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60133" article="una" name="lira de corteza" plural="liras de corteza">
+		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="smallholy"/>
+		<attribute key="range" value="4"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="17"/>
+			<attribute key="fromDamage" value="60"/>
+			<attribute key="toDamage" value="76"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="holy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60134" article="una" name="arpa de micelio" plural="arpas de micelio">
+		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="smallholy"/>
+		<attribute key="range" value="4"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="19"/>
+			<attribute key="fromDamage" value="64"/>
+			<attribute key="toDamage" value="80"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="holy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60135" article="una" name="lira de los vientos" plural="liras de los vientos">
+		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="smallholy"/>
+		<attribute key="range" value="5"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="20"/>
+			<attribute key="fromDamage" value="68"/>
+			<attribute key="toDamage" value="84"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="holy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60136" article="una" name="arpa de Ardamar" plural="arpas de Ardamar">
+		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="smallholy"/>
+		<attribute key="range" value="5"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="20"/>
+			<attribute key="fromDamage" value="70"/>
+			<attribute key="toDamage" value="88"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="holy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60137" article="una" name="lira del Umbral" plural="liras del Umbral">
+		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="smallholy"/>
+		<attribute key="range" value="5"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="21"/>
+			<attribute key="fromDamage" value="76"/>
+			<attribute key="toDamage" value="92"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="holy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="60138" article="una" name="arpa del Faro" plural="arpas del Faro">
+		<attribute key="description" value="Instrumento del Bardo: su sonido calma y cura."/>
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="smallholy"/>
+		<attribute key="range" value="6"/>
+		<attribute key="weight" value="1900"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="mana" value="21"/>
+			<attribute key="fromDamage" value="90"/>
+			<attribute key="toDamage" value="100"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="wandType" value="holy"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
 </items>

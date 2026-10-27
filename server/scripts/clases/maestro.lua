@@ -65,6 +65,9 @@ function Maestro.enviar(player, conReemplazos)
 		end
 	end
 	player:sendExtendedOpcode(OPCODE, "L|" .. table.concat(nombres, ";"))
+	if Bardo and Bardo.es(player) then -- el libro de canciones del Bardo marca las que ya sabe (clases/bardo.lua)
+		Bardo.libro(player)
+	end
 	for _, e in ipairs(conReemplazos and lista(player) or {}) do
 		if e.reemplaza and player:hasLearnedSpell(e.nombre) then
 			player:sendExtendedOpcode(OPCODE, ("R|%s|%s"):format(palabrasDe(e.reemplaza), palabrasDe(e.nombre)))

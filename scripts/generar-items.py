@@ -5,7 +5,7 @@
   habilidades, velocidad). Quién puede usar cada pieza y qué bonus da lo decide la tabla otmmo_equipo, que se edita en
   el panel (server/scripts/equipo/equipo.lua). Los valores de Tibia pasan a la semilla
   server/scripts/equipo/semilla.lua, con la que se llena la tabla la primera vez.
-- Reparto por tipo de armadura, como en WoW (decisión del 21-oct): tela = Hechicero y Druida, cuero = Cazador,
+- Reparto por tipo de armadura, como en WoW (decisión del 21-oct): tela = Hechicero y Druida (y Brujo), cuero = Cazador (y Bardo),
   placas = Guardián; cada clase con sus armas; anillos y amuletos para todos.
 
 Volver a correrlo cada vez que se actualice el submódulo de Canary.
@@ -21,6 +21,7 @@ ORIGEN = RAIZ / "server/canary/data/items/items.xml"
 DESTINO = RAIZ / "server/xml/items.xml"
 SEMILLA = RAIZ / "server/scripts/equipo/semilla.lua"
 OTSP = RAIZ / "arte/otsp/seleccion.json"  # objetos nuevos con arte del OpenTibia Sprite Pack (scripts/importar-otsp.py)
+INSTRUMENTOS = RAIZ / "arte/bardo/instrumentos.json"  # instrumentos del Bardo (arte propio, scripts/anadir-criaturas.py)
 
 ESTACIONES = [3458, 27665, 2319, 8995, 2743, 24414, 2535]  # Refugio (yunque, alquimia, carpintero) y talleres de Vigilia
 
@@ -116,7 +117,7 @@ PESOS = {"5880": 50, "5901": 100, "3115": 100, "3577": 100, "5909": 50}  # miner
 
 # Vocaciones de Tibia -> id de clase de OT-MMO (server/xml/vocations.xml). El Monje no existe en el juego.
 CLASE = {"sorcerer": 1, "druid": 2, "paladin": 3, "knight": 4}
-TIPO_CLASES = {"tela": "1,2,11", "cuero": "3", "placas": "4", "libro": "1,2,11", "escudo": "4", "accesorio": ""}  # 11 = Brujo (tela, como los magos)
+TIPO_CLASES = {"tela": "1,2,11", "cuero": "3,12", "placas": "4", "libro": "1,2,11", "escudo": "4", "accesorio": ""}  # 11 = Brujo (tela, como los magos); 12 = Bardo (cuero, como el Cazador)
 RANURA = {"head": "cabeza", "armor": "cuerpo", "body": "cuerpo", "legs": "piernas", "feet": "pies", "necklace": "collar",
           "ring": "anillo", "hand": "mano", "shield": "mano", "right-hand": "mano", "two-handed": "mano",
           "dualwielding": "mano", "ammo": "municion"}
@@ -451,7 +452,7 @@ def clasificar(nombre, ranura, arma, clases_tibia):
     if clases_tibia and set(clases_tibia) <= {1, 2}:
         return "tela", "1,2,11"
     if clases_tibia == [3]:
-        return "cuero", "3"
+        return "cuero", TIPO_CLASES["cuero"]
     if clases_tibia == [4]:
         return "placas", "4"
     for tipo, patron in (("tela", TELA), ("cuero", CUERO), ("placas", PLACAS)):
@@ -545,6 +546,36 @@ def otsp():
     return "\t<!-- OT-MMO: arte del OpenTibia Sprite Pack (CC-BY 4.0), ver CREDITOS.md -->\n" + "\n".join(xml) + "\n", filas
 
 
+def instrumentos():
+    """Instrumentos del Bardo (ids 60100-60138, arte/bardo/instrumentos.json): <item> de items.xml y filas de la semilla.
+    Guerra = maza (cuerpo a cuerpo); Disonancia = varita de energía; Himno = varita sagrada (cura más que pega)."""
+    if not INSTRUMENTOS.exists():
+        return "", []
+    xml, filas = [], []
+    for e in json.loads(INSTRUMENTOS.read_text(encoding="utf-8"))["instrumentos"]:
+        xml.append(f'\t<item id="{e["id"]}" article={quoteattr(e["articulo"])} name={quoteattr(e["nombre"])} plural={quoteattr(e["plural"])}>')
+        xml.append(f'\t\t<attribute key="description" value={quoteattr(e["descripcion"])}/>')
+        if e["familia"] == "guerra":
+            xml += ['\t\t<attribute key="primarytype" value="club weapons"/>', '\t\t<attribute key="weaponType" value="club"/>',
+                    f'\t\t<attribute key="attack" value="{e["ataque"]}"/>', f'\t\t<attribute key="defense" value="{e["defensa"]}"/>',
+                    '\t\t<attribute key="weight" value="2600"/>', '\t\t<attribute key="script" value="moveevent;weapon">',
+                    '\t\t\t<attribute key="weaponType" value="club"/>', '\t\t\t<attribute key="slot" value="hand"/>', '\t\t</attribute>']
+        else:
+            elem, tiro = ("energy", "energy") if e["familia"] == "disonancia" else ("holy", "smallholy")
+            xml += ['\t\t<attribute key="primarytype" value="wands"/>', '\t\t<attribute key="weaponType" value="wand"/>',
+                    f'\t\t<attribute key="shootType" value="{tiro}"/>', f'\t\t<attribute key="range" value="{e["alcance"]}"/>',
+                    '\t\t<attribute key="weight" value="1900"/>', '\t\t<attribute key="script" value="moveevent;weapon">',
+                    f'\t\t\t<attribute key="mana" value="{e["mana"]}"/>', f'\t\t\t<attribute key="fromDamage" value="{e["danio"][0]}"/>',
+                    f'\t\t\t<attribute key="toDamage" value="{e["danio"][1]}"/>', '\t\t\t<attribute key="weaponType" value="wand"/>',
+                    f'\t\t\t<attribute key="wandType" value="{elem}"/>', '\t\t\t<attribute key="slot" value="hand"/>', '\t\t</attribute>']
+        xml.append("\t</item>")
+        fila = {"id": e["id"], "nombre": e["nombre"], "ranura": "mano", "tipo": "arma", "clases": "12", "nivel": e["nivel"],
+                **dict.fromkeys(COLUMNAS, 0), "base_armadura": 0, "base_ataque": e.get("ataque", 0), "base_defensa": e.get("defensa", 0)}
+        fila.update(e.get("bonus", {}))
+        filas.append(fila)
+    return "\t<!-- OT-MMO: instrumentos del Bardo (arte/bardo/instrumentos.json) -->\n" + "\n".join(xml) + "\n", filas
+
+
 QUITAR_EQUIPO = re.compile(r'\s*<attribute key="(vocation|level|' + "|".join(BONUS_TIBIA) + r')" value="[^"]*"\s*/>')
 
 
@@ -584,6 +615,11 @@ def main():
         corte = xml.rindex("</items>")
         xml = xml[:corte] + xml_otsp + xml[corte:]
         filas += filas_otsp
+    xml_bardo, filas_bardo = instrumentos()
+    if xml_bardo:
+        corte = xml.rindex("</items>")
+        xml = xml[:corte] + xml_bardo + xml[corte:]
+        filas += filas_bardo
     DESTINO.write_text(xml, encoding="utf-8")
     escribir_semilla(filas)
     tipos = {}
@@ -591,6 +627,7 @@ def main():
         tipos[f["tipo"] or "sin tipo"] = tipos.get(f["tipo"] or "sin tipo", 0) + 1
     print(f"{DESTINO}: {n_equipo} piezas de equipo sin vocación/nivel/bonus de Tibia, {n_est} estaciones fijas, {n_peso} pesos")
     print(f"OTSP: {len(filas_otsp)} piezas de equipo, {xml_otsp.count('<item ')} objetos en total")
+    print(f"Bardo: {len(filas_bardo)} instrumentos")
     print(f"{SEMILLA}: {len(filas)} piezas — " + ", ".join(f"{k} {v}" for k, v in sorted(tipos.items())))
 
 

@@ -351,17 +351,20 @@ a:hover { text-decoration-color: var(--accent); }
 #cp-druida:checked ~ .selector-panel[data-clase="druida"],
 #cp-hechicero:checked ~ .selector-panel[data-clase="hechicero"],
 #cp-cazador:checked ~ .selector-panel[data-clase="cazador"],
-#cp-brujo:checked ~ .selector-panel[data-clase="brujo"] { display: grid; }
+#cp-brujo:checked ~ .selector-panel[data-clase="brujo"],
+#cp-bardo:checked ~ .selector-panel[data-clase="bardo"] { display: grid; }
 #cp-guardian:checked ~ .selector-pestanas [data-clase="guardian"],
 #cp-druida:checked ~ .selector-pestanas [data-clase="druida"],
 #cp-hechicero:checked ~ .selector-pestanas [data-clase="hechicero"],
 #cp-cazador:checked ~ .selector-pestanas [data-clase="cazador"],
-#cp-brujo:checked ~ .selector-pestanas [data-clase="brujo"] { color: var(--titulo); background: var(--bg-2); border-color: color-mix(in oklab, var(--accent) 55%, var(--border)); }
+#cp-brujo:checked ~ .selector-pestanas [data-clase="brujo"],
+#cp-bardo:checked ~ .selector-pestanas [data-clase="bardo"] { color: var(--titulo); background: var(--bg-2); border-color: color-mix(in oklab, var(--accent) 55%, var(--border)); }
 #cp-guardian:focus-visible ~ .selector-pestanas [data-clase="guardian"],
 #cp-druida:focus-visible ~ .selector-pestanas [data-clase="druida"],
 #cp-hechicero:focus-visible ~ .selector-pestanas [data-clase="hechicero"],
 #cp-cazador:focus-visible ~ .selector-pestanas [data-clase="cazador"],
-#cp-brujo:focus-visible ~ .selector-pestanas [data-clase="brujo"] { outline: 2px solid var(--accent); outline-offset: -2px; }
+#cp-brujo:focus-visible ~ .selector-pestanas [data-clase="brujo"],
+#cp-bardo:focus-visible ~ .selector-pestanas [data-clase="bardo"] { outline: 2px solid var(--accent); outline-offset: -2px; }
 
 .camino { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 16px; margin-top: 24px; }
 .camino a { display: grid; gap: 12px; text-decoration: none; }

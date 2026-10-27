@@ -163,4 +163,17 @@
 		<skill id="5" multiplier="1.5" />
 		<skill id="6" multiplier="1.1" />
 	</vocation>
+	<!-- OT-MMO: el Bardo (27-oct), entre el Cazador y los magos: vida y maná medios; server/scripts/clases/bardo.lua -->
+	<vocation id="12" clientid="7" baseid="12" name="Bardo" description="un bardo" magicshield="0" gaincap="15" gainhp="10" gainmana="20" gainhpticks="8000" gainhpamount="1" gainmanaticks="3500" gainmanaamount="2" manamultiplier="1.4" attackspeed="2000" basespeed="110" soulmax="100" gainsoulticks="120000" fromvoc="12" avatarlooktype="1594">
+		<formula meleeDamage="1.0" distDamage="1.0" defense="1.0" armor="1.0" />
+		<mitigation multiplier="1.26" primaryShield="2.0" secondaryShield="1.2" />
+		<pvp damageReceivedMultiplier="1.0" damageDealtMultiplier ="1.0"/>
+		<skill id="0" multiplier="1.5" />
+		<skill id="1" multiplier="1.4" />
+		<skill id="2" multiplier="1.8" />
+		<skill id="3" multiplier="1.8" />
+		<skill id="4" multiplier="1.4" />
+		<skill id="5" multiplier="1.5" />
+		<skill id="6" multiplier="1.1" />
+	</vocation>
 </vocations>

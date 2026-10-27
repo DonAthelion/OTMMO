@@ -206,10 +206,26 @@ local function objetivosDe(player, m)
 	return t
 end
 
--- Recompensas por clase: el Brujo (11) viste tela y usa varita, así que recibe las del Hechicero (1).
+-- Recompensas por clase: el Brujo (11) viste tela y usa varita, así que recibe las del Hechicero (1). El Bardo (12) viste
+-- cuero: recibe las del Cazador (3), con el ARMA cambiada por el instrumento de su tramo y de la familia de su rama
+-- (Bardo.instrumento, clases/bardo.lua).
 local function claseDe(player)
 	local b = player:getVocation():getBaseId()
-	return b == 11 and 1 or b
+	return b == 11 and 1 or b == 12 and 3 or b
+end
+
+local ARMAS -- armas que se cambian por instrumento; se arma al usarse (al cargar el archivo las constantes pueden faltar)
+local function esArma(id)
+	ARMAS = ARMAS or { [WEAPON_SWORD] = true, [WEAPON_CLUB] = true, [WEAPON_AXE] = true, [WEAPON_DISTANCE] = true, [WEAPON_WAND] = true }
+	return ARMAS[ItemType(id):getWeaponType()] == true
+end
+local function paraClase(player, o)
+	if o and Bardo and Bardo.es(player) and esArma(o[1]) then
+		local f = Equipo and Equipo.info and Equipo.info(o[1], 3)
+		local id = Bardo.instrumento(f and f.nivel > 0 and f.nivel or player:getLevel(), Bardo.familiaRama(player))
+		return { id, ItemType(id):getName(), o[3] }
+	end
+	return o
 end
 
 -- Como WoW: rojo 5+ niveles por encima, naranja 3-4, amarillo ±2, verde hasta 5 por debajo, gris desde 6 por debajo
@@ -236,7 +252,15 @@ local function opcionesDe(player, m)
 	if not e then
 		return nil
 	end
-	return e[claseDe(player)] or (e[1] and type(e[1][1]) == "number" and e) or nil
+	local l = e[claseDe(player)] or (e[1] and type(e[1][1]) == "number" and e) or nil
+	if l and Bardo and Bardo.es(player) then
+		local c = {}
+		for i, o in ipairs(l) do
+			c[i] = paraClase(player, o)
+		end
+		return c
+	end
+	return l
 end
 
 local function recompensaDe(player, m)
@@ -245,7 +269,7 @@ local function recompensaDe(player, m)
 	for _, o in ipairs(r.objetos or {}) do
 		objetos[#objetos + 1] = { id = o[1], n = o[2], nombre = o[3] or ItemType(o[1]):getName() }
 	end
-	local pc = r.porClase and r.porClase[claseDe(player)]
+	local pc = paraClase(player, r.porClase and r.porClase[claseDe(player)])
 	if pc then
 		objetos[#objetos + 1] = { id = pc[1], n = 1, nombre = pc[2], calidad = r.calidad or 0 }
 	end
@@ -546,7 +570,7 @@ local function completar(player, m, eleccion)
 	for _, o in ipairs(r.objetos or {}) do
 		darObjeto(player, o[1], o[2])
 	end
-	local pc = r.porClase and r.porClase[claseDe(player)]
+	local pc = paraClase(player, r.porClase and r.porClase[claseDe(player)])
 	if pc and Equipo and Equipo.dar then
 		-- Equipo.dar ya convierte nombre y descripción a cp1252 (Cine.limpio): aquí van en UTF-8
 		Equipo.dar(player, pc[1], r.calidad or 0, pc[2], "Recompensa de la misión " .. m.nombre .. ".")

@@ -96,11 +96,11 @@ EOF
   done
   echo "No arrancó en 300 s"; dc logs --no-color server | tail -30; exit 1 ;;
 jugadores)
-  # Qa Uno … Qa Cinco: Guardián, Druida, Hechicero, Cazador y Brujo (vocaciones base 4, 2, 1, 3, 11), cuenta qa-N.
+  # Qa Uno … Qa Seis: Guardián, Druida, Hechicero, Cazador, Brujo y Bardo (vocaciones base 4, 2, 1, 3, 11, 12), cuenta qa-N.
   {
     echo "DELETE FROM account_sessions; DELETE FROM players WHERE name LIKE 'Qa %'; DELETE FROM accounts WHERE name LIKE 'qa-%';"
     n=0
-    for v in "Uno 4" "Dos 2" "Tres 1" "Cuatro 3" "Cinco 11"; do
+    for v in "Uno 4" "Dos 2" "Tres 1" "Cuatro 3" "Cinco 11" "Seis 12"; do
       n=$((n + 1)); set -- $v
       echo "INSERT INTO accounts (name, password, email, type, premdays) VALUES ('qa-$n', SHA1('qa'), 'qa-$n@prueba.local', 1, 30);"
       echo "INSERT INTO account_sessions (id, account_id, expires) SELECT SHA2('sesion-qa-$n', 256), id, UNIX_TIMESTAMP() + 86400 FROM accounts WHERE name = 'qa-$n';"

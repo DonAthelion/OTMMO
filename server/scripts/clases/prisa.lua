@@ -42,3 +42,5 @@ prisa({ nombre = "Prisa", palabras = "prisa", id = 288, mana = 40, f = SUAVE, vo
 prisa({ nombre = "Paso del Ciervo", palabras = "paso del ciervo", id = 289, mana = 60, f = RAPIDA, voc = { "druida" } })
 prisa({ nombre = "Zancada del Pozo", palabras = "zancada del pozo", id = 290, mana = 60, f = RAPIDA, voc = { "brujo" } })
 prisa({ nombre = "Prisa Arcana", palabras = "prisa arcana", id = 291, mana = 60, f = RAPIDA, voc = { "hechicero" } })
+-- el Bardo (27-oct), entre las dos: ya tiene Marcha Ligera para el grupo
+prisa({ nombre = "Paso de Danza", palabras = "paso de danza", id = 362, mana = 50, f = 0.5, voc = { "bardo" } })

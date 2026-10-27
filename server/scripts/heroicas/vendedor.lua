@@ -21,11 +21,18 @@ local oferta = {} -- [player id] = pieza que espera el «sí»
 
 local function piezaDe(player, ranura)
 	local voc = player:getVocation():getBaseId()
+	local primera
+	-- el Bardo tiene tres instrumentos: el de la familia de su rama (sin rama, el primero)
+	local familia = voc == 12 and Bardo and Bardo.familiaRama(player)
 	for _, p in ipairs(Heroica.PIEZAS) do
 		if p.ranura == ranura and table.contains(p.clases, voc) then
-			return p
+			if not p.familia or p.familia == familia then
+				return p
+			end
+			primera = primera or p
 		end
 	end
+	return primera
 end
 
 local npcType = Game.createNpcType(NOMBRE)
