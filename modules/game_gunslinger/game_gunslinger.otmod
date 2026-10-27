@@ -1,0 +1,9 @@
+Module
+  name: game_gunslinger
+  description: OT-MMO - Gunslinger: recámara en el HUD y recarga activa (R, zona blanca y dorada; opcode 138)
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_gunslinger ]
+  @onLoad: gunslingerController:init()
+  @onUnload: gunslingerController:terminate()

@@ -23,6 +23,7 @@ Module
     - game_buscador
     - game_pvp
     - game_bardo
+    - game_gunslinger
     - game_viaje
     - game_intercambio
     - game_mascota

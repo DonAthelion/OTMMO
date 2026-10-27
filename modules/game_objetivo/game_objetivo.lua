@@ -4,7 +4,7 @@
 -- game_vitals sobre la cabeza) y las habilidades de jefe por el 106 (server/scripts/combate/avisos.lua, que pinta
 -- game_avisos). Para leerlas sin quitarles el opcode se envuelve ProtocolGame.onExtendedOpcode.
 local CLASES = { [1] = 'Guardi\225n', [11] = 'Guardi\225n', [2] = 'Cazador', [12] = 'Cazador',
-                 [3] = 'Hechicero', [13] = 'Hechicero', [4] = 'Druida', [14] = 'Druida', [6] = 'Brujo', [7] = 'Bardo' } -- clientid de vocations.xml
+                 [3] = 'Hechicero', [13] = 'Hechicero', [4] = 'Druida', [14] = 'Druida', [6] = 'Brujo', [7] = 'Bardo', [8] = 'Gunslinger' } -- clientid de vocations.xml
 -- ponytail: el servidor no marca a los jefes; lista a mano hasta que lo haga (p. ej. con un icono de criatura).
 -- En minúsculas: el cliente recibe «Centinela De Prueba».
 local RANGOS = { ['varg el tuerto'] = 'Jefe', ['rey hueco'] = 'Jefe', ['centinela de prueba'] = 'Jefe',
@@ -98,6 +98,10 @@ local function queEs(c)
     if rango then
         return rango, ORO
     end
+    -- monstruo de pack de una dungeon (server/scripts/dungeon_elite.lua, opcode 139 en game_elite)
+    if modules.game_elite and modules.game_elite.esElite and modules.game_elite.esElite(c) then
+        return '\201lite', ORO, true
+    end
     return 'Enemigo', APAGADO
 end
 
@@ -117,14 +121,21 @@ local function actualizar()
     local m = panel.marco
     m.retratoMarco.retrato:setCreature(c)
     m.nombre:setText(c:getName())
-    local texto, color = queEs(c)
+    local texto, color, elite = queEs(c)
     m.tipo:setText(texto)
     m.tipo:setColor(color)
+    panel.dragon:setVisible(elite == true) -- el dragon dorado del retrato (images/elite-retrato.png)
     -- jefe/élite: borde de acento; el resto, borde normal
     m:setBorderColor(color == ORO and ORO or C.border)
     m.retratoMarco:setBorderColor(color == ORO and ORO or C.border)
     pintarVida()
     panel:show()
+end
+
+-- game_elite lo llama cuando llega la lista de elite: el objetivo actual puede haber pasado a serlo.
+function refrescarObjetivo()
+    objetivo = nil
+    actualizar()
 end
 
 -- Amenaza (server/scripts/amenaza.lua, «A|pct|lleva»): ok lejos, xp (amarillo) desde el 80 %, warn desde el 100 %
@@ -203,7 +214,7 @@ function objetivoController:onGameStart()
     panel = g_ui.loadUI('objetivo', modules.game_interface.getRootPanel())
     panel:addAnchor(AnchorTop, 'parent', AnchorTop)
     panel:addAnchor(AnchorRight, 'parent', AnchorHorizontalCenter)
-    panel:setMarginTop(12)
+    panel:setMarginTop(2) -- el contenedor sube 10 px por el dragon de los elite: el marco queda donde estaba
     panel:setMarginRight(216)
     panel:hide()
     actualizar()

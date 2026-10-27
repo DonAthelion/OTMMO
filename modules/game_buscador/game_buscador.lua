@@ -11,7 +11,7 @@ local ROLES = {
     { id = 'D', nombre = 'Daño', item = 3264 },
 }
 local NOMBRE_ROL = { P = 'Protector', S = 'Sanador', D = 'Daño' }
-local CLASE = { [1] = 'Hechicero', [2] = 'Druida', [3] = 'Cazador', [4] = 'Guardián', [11] = 'Brujo', [12] = 'Bardo' } -- getId: 5-8 = promoción
+local CLASE = { [1] = 'Hechicero', [2] = 'Druida', [3] = 'Cazador', [4] = 'Guardián', [11] = 'Brujo', [12] = 'Bardo', [13] = 'Gunslinger' } -- getId: 5-8 = promoción
 local ORO, APAGADO, BLANCO, VERDE, OXIDO = OtmmoTheme.color.accent, OtmmoTheme.color.text2, OtmmoTheme.color.text, OtmmoTheme.color.ok, OtmmoTheme.color.warn -- tokens
 
 buscadorController = Controller:new()
