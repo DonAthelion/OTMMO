@@ -5,6 +5,10 @@
 -- 23-oct: objetivos de misión encima de los lugares (antes quedaban debajo del ícono del NPC), grupo «Misiones» en la
 -- lista (clic = marcar la ruta y centrar), zoom de -2 a 3 con botones + y - que se apagan en el límite, rueda a un paso
 -- por gesto (game_minimap.ruedaConPausa) y el zoom se recuerda entre sesiones.
+-- 27-oct (atlas): las 10 regiones (REGIONES: rótulo en el mapa y la lista sigue a la región que mira la cámara) y las
+-- paradas de la Liga del Puerto (server/scripts/mapa.lua las manda por jugador con «icono":"viaje"» y «viaje»: 1/0): el
+-- faro de la carta de viaje (game_viaje/images/marca) encendido si la descubriste, en sombra (marca-sombra) si no. Marco
+-- VALDREN (game_viaje/valdren.otui). Vault OT-MMO/mundo/viaje-rapido.md §Atlas.
 local OPCODE = 113
 local IMG = '/modules/game_mapa/images/'
 local MARCA = { ['!'] = '/modules/game_misiones/images/marca-mision', ['?'] = '/modules/game_misiones/images/marca-entrega' }
@@ -17,7 +21,7 @@ local ZONAS = {
     { 'Vigilia', 1450, 1280, 1640, 1520 },
     { 'Aldea del Molino', 1330, 1280, 1450, 1520 },
     { 'Bosque del Tuerto', 1100, 1280, 1330, 1520 },
-    { 'Tierras Grises', 0, 0, 1100, 1150 },
+    { 'Tierras Grises', 1040, 950, 1135, 1045 }, -- el islote del portal (antes 0-1100 × 0-1150: tapaba Ardamar)
     { 'Mina de Hondahierro', 1580, 1100, 1700, 1240, 8 }, { 'Mina de Hondahierro', 1580, 1100, 1700, 1240, 9 },
     { 'Mina de Hondahierro', 1580, 1100, 1700, 1240, 10 },
     { 'Tierras Altas', 1330, 1040, 1700, 1262 },
@@ -25,7 +29,26 @@ local ZONAS = {
 -- El rótulo de una zona solo se pinta si el servidor mandó algún lugar de ella (áreas sin publicar: sin rótulo).
 local ROTULOS = { { 'VIGILIA', 1548, 1372, 'Vigilia' }, { 'ALDEA DEL MOLINO', 1395, 1366, 'Aldea del Molino' }, { 'BOSQUE DEL TUERTO', 1232, 1386, 'Bosque del Tuerto' },
     { 'TIERRAS ALTAS', 1500, 1150, 'Tierras Altas' } }
-local GRUPOS = { 'Vigilia', 'Aldea del Molino', 'Bosque del Tuerto', 'Tierras Altas', 'Mina de Hondahierro' }
+-- Las 10 regiones (cajas de maps/atlas/isla.json) y el islote de las Tierras Grises. La lista de la derecha enseña los
+-- lugares de la región que mira la cámara; un lugar fuera de todas las cajas va a la de centro más cercano.
+local REGIONES = {
+    { 'Bosque del Tuerto y Vigilia', 1136, 1300, 1640, 1520, '1-10' },
+    { 'Tierras Altas', 1345, 1050, 1700, 1299, '10-20' },
+    { 'Marismas de Cenagal', 1235, 1960, 1566, 2220, '20-30' },
+    { 'Costa de las Campanas', 800, 1660, 1234, 2240, '30-40' },
+    { 'Cicatriz de Vidrio', 1000, 2650, 1400, 3020, '40-50' },
+    { 'Isla de la Raíz Antigua', 100, 2580, 560, 3030, '50-60' },
+    { 'Bóvedas de Micelio', 2030, 1250, 2560, 1740, '60-70' },
+    { 'Mesetas del Viento Roto', 1180, 260, 1780, 880, '70-80' },
+    { 'Ruinas de Ardamar', 560, 260, 1179, 880, '80-90' },
+    { 'Umbral de Brasa', 1781, 300, 2390, 880, '90-100' },
+    { 'Tierras Grises', 1040, 950, 1135, 1045, '' },
+}
+for i = 3, 10 do -- rótulo arriba y al centro de las regiones nuevas (1 y 2 los llevan por zona): en el centro tapaba el pueblo
+    local r = REGIONES[i]
+    table.insert(ROTULOS, { r[1], math.floor((r[2] + r[4]) / 2), r[3] + 40, r[1], true })
+end
+local FARO = { [1] = '/game_viaje/images/marca', [0] = '/game_viaje/images/marca-sombra' }
 
 mapaController = Controller:new()
 
@@ -35,9 +58,25 @@ local encima = {}       -- widgets sobre el mapa (lugares, rótulos, marcas)
 local marcasW = {}
 local ZOOM_MIN, ZOOM_MAX, ZOOM_INICIAL = -2, 3, 1
 local filasMision = {}  -- filas del grupo «Misiones» de la lista
+local regionLista = nil -- región cuyos lugares enseña la lista
 
 function getMapa()
     return mapa
+end
+
+-- Región de una posición (índice en REGIONES): la caja que la contiene o la de centro más cercano.
+local function regionDe(pos)
+    local mejor, dist = 1, math.huge
+    for i, r in ipairs(REGIONES) do
+        if pos.x >= r[2] and pos.x <= r[4] and pos.y >= r[3] and pos.y <= r[5] then
+            return i
+        end
+        local d = math.abs(pos.x - (r[2] + r[4]) / 2) + math.abs(pos.y - (r[3] + r[5]) / 2)
+        if d < dist then
+            mejor, dist = i, d
+        end
+    end
+    return mejor
 end
 
 local function zonaDe(pos)
@@ -51,7 +90,7 @@ local function zonaDe(pos)
             return z[1]
         end
     end
-    return 'Tierras sin nombre'
+    return REGIONES[regionDe(pos)][1] -- regiones 3-10: el nombre de la región
 end
 
 local function escribiendo()
@@ -114,6 +153,7 @@ local function pintar()
     local conLugar = {}
     for _, l in ipairs(lugares) do
         conLugar[zonaDe(l)] = true
+        conLugar[REGIONES[regionDe(l)][1]] = true
     end
     for _, r in ipairs(ROTULOS) do
         if conLugar[r[4]] then
@@ -123,36 +163,96 @@ local function pintar()
         end
     end
     for _, l in ipairs(lugares) do
-        local w = g_ui.createWidget('MapaMarca', mapa)
-        w:setImageSource(IMG .. l.icono)
-        w:setTooltip(l.nombre .. '\n' .. l.detalle)
-        poner(w, { x = l.x, y = l.y, z = l.z })
+        if l.icono ~= 'viaje' then
+            local w = g_ui.createWidget('MapaMarca', mapa)
+            w:setImageSource(IMG .. l.icono)
+            w:setTooltip(l.nombre .. '\n' .. l.detalle)
+            poner(w, { x = l.x, y = l.y, z = l.z })
+        end
+    end
+    for _, l in ipairs(lugares) do -- paradas de la Liga: encima de los demás lugares
+        if l.icono == 'viaje' then
+            local w = g_ui.createWidget('MapaFaro', mapa)
+            w:setImageSource(FARO[l.viaje == 1 and 1 or 0])
+            if l.viaje ~= 1 then
+                w:setOpacity(0.8) -- en sombra: se ve que está, pero no compite con las encendidas
+            end
+            w:setTooltip(l.nombre .. (l.viaje == 1 and '  ·  Liga del Puerto' or '  ·  sin descubrir') .. '\n' .. l.detalle)
+            poner(w, { x = l.x, y = l.y, z = l.z })
+        end
     end
     pintarMarcas()
     -- objetivos de misión: encima de los lugares
     if modules.game_misiones and modules.game_misiones.pintarZonas then
         modules.game_misiones.pintarZonas()
     end
-    -- lista de la derecha, por zona
+    pintarLista(true)
+    verPiso()
+end
+
+-- Lista de la derecha: las paradas de la Liga del Puerto (encendidas o en sombra, con cuántas llevas) y los lugares de
+-- la región que mira la cámara. Se rehace al cambiar de región (forzar: al llegar la lista del servidor).
+function pintarLista(forzar)
+    if not ventana then
+        return
+    end
+    local c = mapa and mapa:getCameraPosition()
+    local g = c and regionDe(c) or regionDe(lugares[1] or { x = 1512, y = 1397 })
+    if g == regionLista and not forzar then
+        return
+    end
+    regionLista = g
+    if c then
+        ventana.zona:setText(zonaDe(c)) -- lo que mira la cámara (centrar() vuelve a poner dónde estás tú)
+    end
     ventana.lista:destroyChildren()
     filasMision = {}
-    for _, g in ipairs(GRUPOS) do
-        local titulo = g_ui.createWidget('MapaZona', ventana.lista)
-        titulo:setText(g)
-        for _, l in ipairs(lugares) do
-            if zonaDe(l) == g then
-                local fila = g_ui.createWidget('MapaFila', ventana.lista)
-                fila.icono:setImageSource(IMG .. l.icono)
-                fila.nombre:setText(l.nombre)
-                fila:setTooltip(l.detalle)
-                fila.onClick = function()
-                    mapa:setCameraPosition({ x = l.x, y = l.y, z = l.z })
-                end
-            end
+    local liga, vistas = {}, 0
+    for _, l in ipairs(lugares) do
+        if l.icono == 'viaje' then
+            liga[#liga + 1] = l
+            if l.viaje == 1 then vistas = vistas + 1 end
         end
     end
+    local function fila(l, icono, apagada)
+        local f = g_ui.createWidget(icono and 'MapaFila' or 'MapaFilaLiga', ventana.lista)
+        f.icono:setImageSource(icono or FARO[apagada and 0 or 1])
+        f.nombre:setText(l.nombre)
+        if apagada then
+            f.nombre:setColor('#9AA7AE80')
+        end
+        if f.dato then
+            f.dato:setText(apagada and 'sin descubrir' or l.niveles or '')
+        end
+        f:setTooltip(l.detalle)
+        f.onClick = function()
+            mapa:setCameraPosition({ x = l.x, y = l.y, z = l.z })
+        end
+        return f
+    end
+    if #liga > 0 then
+        local t = g_ui.createWidget('MapaZona', ventana.lista)
+        t:setText(('Liga del Puerto  %d/%d'):format(vistas, #liga))
+        t:setTooltip('Paradas del viaje rápido. Las que están en sombra se descubren llegando a ellas.')
+        for _, l in ipairs(liga) do
+            fila(l, nil, l.viaje ~= 1)
+        end
+    end
+    local r = REGIONES[g]
+    local t = g_ui.createWidget('MapaZona', ventana.lista)
+    t:setText(r[6] ~= '' and (r[1] .. '  ·  ' .. r[6]) or r[1])
+    local n = 0
+    for _, l in ipairs(lugares) do
+        if l.icono ~= 'viaje' and regionDe(l) == g then
+            fila(l, IMG .. l.icono)
+            n = n + 1
+        end
+    end
+    if n == 0 then
+        local v = g_ui.createWidget('MapaVacio', ventana.lista)
+        v:setText('Aún no hay lugares conocidos en esta región.')
+    end
     pintarMisiones()
-    verPiso()
 end
 
 -- Grupo «Misiones» al principio de la lista: una fila por misión activa con el ícono de su objetivo más cercano.
@@ -263,7 +363,12 @@ function toggle()
     centrar()
 end
 
-local function onOpcode(protocol, opcode, buffer)
+-- Solo pruebas del cliente sin servidor (fixture del cliente web): pinta una lista «L|[…]» como si llegara.
+function probar(buffer)
+    onOpcode(nil, OPCODE, buffer)
+end
+
+function onOpcode(protocol, opcode, buffer)
     if buffer:sub(1, 2) ~= 'L|' then
         return
     end
@@ -275,6 +380,7 @@ local function onOpcode(protocol, opcode, buffer)
 end
 
 function mapaController:onInit()
+    g_ui.importStyle('/game_viaje/valdren') -- marco VALDREN (modules/game_viaje/valdren.otui)
     ventana = g_ui.displayUI('mapa')
     OtmmoVentanas.recordar(ventana, 'mapa') -- posición entre sesiones (fase 4)
     ventana:hide()
@@ -298,6 +404,7 @@ function mapaController:onInit()
     mapa.onCameraPositionChange = function(self, pos)
         UIMinimap.onCameraPositionChange(self, pos)
         verPiso()
+        pintarLista() -- solo si la cámara pasó a otra región
     end
     ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
     Keybind.new('Ventanas', 'Mapa', { [CHAT_MODE.ON] = '', [CHAT_MODE.OFF] = 'M' }, '')
