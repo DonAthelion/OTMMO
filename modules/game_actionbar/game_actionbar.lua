@@ -393,7 +393,7 @@ function ActionBarController:onGameStart()
     cachedItemWidget = {}
     player = g_game.getLocalPlayer()
     -- OT-MMO: perfil de teclas por clase (Guardian = Knight, Druida = Druid, Hechicero = Sorcerer, Cazador = Paladin).
-    local perfilPorVocacion = { [1] = "Knight", [11] = "Knight", [4] = "Druid", [14] = "Druid", [3] = "Sorcerer", [13] = "Sorcerer", [2] = "Paladin", [12] = "Paladin", [6] = "Brujo" }
+    local perfilPorVocacion = { [1] = "Knight", [11] = "Knight", [4] = "Druid", [14] = "Druid", [3] = "Sorcerer", [13] = "Sorcerer", [2] = "Paladin", [12] = "Paladin", [6] = "Brujo", [7] = "Bardo" }
     local perfil = player and perfilPorVocacion[player:getVocation()]
     if perfil and ApiJson and ApiJson.setCurrentHotkeySetName then
         ApiJson.setCurrentHotkeySetName(perfil)

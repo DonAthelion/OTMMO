@@ -6,7 +6,7 @@
 -- Posición y forma se guardan en los ajustes.
 local OPCODE = 105
 local ANCHO, ALTO, HUECO = 190, 44, 3
-local ICONOS_CLASE = { [4] = 0, [3] = 9, [1] = 18, [2] = 27, [11] = 36 }
+local ICONOS_CLASE = { [4] = 0, [3] = 9, [1] = 18, [2] = 27, [11] = 36, [12] = 45 } -- 45: laúd del Bardo (añadido a icons-vocations.png)
 local marcasMapa = {}
 local cicloMapa
 local plegado = false
@@ -21,6 +21,7 @@ local CLASES = {
     [1] = { nombre = 'Hechicero', rol = 'Daño', color = VIDA, fondo = FONDO, simbolo = 'D' },
     [3] = { nombre = 'Cazador', rol = 'Daño', color = VIDA, fondo = FONDO, simbolo = 'D' },
     [11] = { nombre = 'Brujo', rol = 'Daño', color = VIDA, fondo = FONDO, simbolo = 'D' },
+    [12] = { nombre = 'Bardo', rol = 'Daño', color = VIDA, fondo = FONDO, simbolo = 'D' }, -- el de Himno cura: el rol lo fija la rama en el buscador
 }
 local FORMAS = { 'columna', 'fila', 'cuadricula' }
 local ETIQUETA = { columna = 'Columna', fila = 'Fila', cuadricula = 'Rejilla' }

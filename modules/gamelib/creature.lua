@@ -28,6 +28,7 @@ VocationsServer = {
     Monk = 9,
     ExaltedMonk = 10,
     Brujo = 11, -- OT-MMO
+    Bardo = 12, -- OT-MMO
 }
 
 VocationsClient = {
@@ -44,6 +45,7 @@ VocationsClient = {
     ElderDruid = 14,
     ExaltedMonk = 15,
     Brujo = 6, -- OT-MMO (clientid de vocations.xml)
+    Bardo = 7, -- OT-MMO (clientid de vocations.xml)
 }
 -- @}
 

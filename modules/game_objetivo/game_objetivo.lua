@@ -4,7 +4,7 @@
 -- game_vitals sobre la cabeza) y las habilidades de jefe por el 106 (server/scripts/combate/avisos.lua, que pinta
 -- game_avisos). Para leerlas sin quitarles el opcode se envuelve ProtocolGame.onExtendedOpcode.
 local CLASES = { [1] = 'Guardi\225n', [11] = 'Guardi\225n', [2] = 'Cazador', [12] = 'Cazador',
-                 [3] = 'Hechicero', [13] = 'Hechicero', [4] = 'Druida', [14] = 'Druida', [6] = 'Brujo' } -- clientid de vocations.xml
+                 [3] = 'Hechicero', [13] = 'Hechicero', [4] = 'Druida', [14] = 'Druida', [6] = 'Brujo', [7] = 'Bardo' } -- clientid de vocations.xml
 -- ponytail: el servidor no marca a los jefes; lista a mano hasta que lo haga (p. ej. con un icono de criatura).
 -- En minúsculas: el cliente recibe «Centinela De Prueba».
 local RANGOS = { ['varg el tuerto'] = 'Jefe', ['rey hueco'] = 'Jefe', ['centinela de prueba'] = 'Jefe',

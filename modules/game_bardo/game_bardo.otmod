@@ -1,0 +1,9 @@
+Module
+  name: game_bardo
+  description: OT-MMO - Bardo: canciones por estratagema (Ctrl + flechas), pulso de ritmo, tira de notas y libro de canciones (opcode 137)
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_bardo ]
+  @onLoad: bardoController:init()
+  @onUnload: bardoController:terminate()

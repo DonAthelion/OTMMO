@@ -80,6 +80,8 @@ function translateVocation(id)
         return VocationsServer.ExaltedMonk -- Exalted Monk
     elseif id == VocationsClient.Brujo then
         return VocationsServer.Brujo -- OT-MMO: Brujo (no tiene promoción)
+    elseif id == VocationsClient.Bardo then
+        return VocationsServer.Bardo -- OT-MMO: Bardo (no tiene promoción)
     end
     return 0
 end

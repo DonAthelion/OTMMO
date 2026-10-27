@@ -22,6 +22,7 @@ Module
     - game_grupo
     - game_buscador
     - game_pvp
+    - game_bardo
     - game_viaje
     - game_intercambio
     - game_mascota
