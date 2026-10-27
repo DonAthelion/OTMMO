@@ -25,8 +25,24 @@ local TAMANO = 4
 -- getBaseId de la vocación: 1 Hechicero, 2 Druida, 3 Cazador, 4 Guardián (como Talentos.CLASE)
 local PERMITIDOS = { [1] = "D", [2] = "SD", [3] = "D", [4] = "PD", [11] = "D", [12] = "SD" }
 local NOMBRE_CLASE = { [1] = "Hechicero", [2] = "Druida", [3] = "Cazador", [4] = "Guardián", [11] = "Brujo", [12] = "Bardo" }
-local POR_RAMA = { protector = "P", verdugo = "D", sanacion = "S", amparo = "S", tormenta = "D",
-	cancion_guerra = "D", disonancia = "D", himno = "S" } -- Bardo: daño, daño o sanador según la rama
+-- Rol sugerido por rama: el mismo reparto que usan las mecánicas de jefe (Combate.ROL_RAMA en combate/combate.lua).
+local LETRA = { tanque = "P", sanador = "S", danio = "D" }
+local function porRama(rama)
+	local r = Combate and Combate.ROL_RAMA and Combate.ROL_RAMA[rama]
+	return r and LETRA[r]
+end
+-- Rol que el buscador dio a cada uno en el último grupo que formó: [guid] = { rol, party } (vale mientras siga en
+-- ese grupo). Combate.rol lo mira primero: el que entró de sanador es el sanador para los jefes.
+local rolesDados = {}
+local DE_LETRA = { P = "tanque", S = "sanador", D = "danio" }
+function Buscador.rolDe(player)
+	local d = rolesDados[player:getGuid()]
+	local party = player:getParty()
+	if d and party and party:getLeader() and party:getLeader():getGuid() == d.lider then
+		return DE_LETRA[d.rol]
+	end
+	rolesDados[player:getGuid()] = nil
+end
 
 -- Mazmorras que entran por el buscador. La ficha (nombre, nivel, entrar) la publica cada mazmorra.
 local ACTIVIDADES = {
@@ -84,7 +100,7 @@ end
 
 local function sugerido(player)
 	local rama = Talentos and Talentos.espec and Talentos.espec(player)
-	local r = rama and POR_RAMA[rama]
+	local r = rama and porRama(rama)
 	if r and permitidos(player):find(r) then
 		return r
 	end
@@ -387,6 +403,7 @@ local function entrar(pr)
 	for _, p in ipairs(jugadores) do
 		p:sendExtendedOpcode(OPCODE, "X")
 		porGuid[p:getGuid()] = nil
+		rolesDados[p:getGuid()] = pr.rol[p:getGuid()] and { rol = pr.rol[p:getGuid()], lider = lider:getGuid() } or nil
 		if p ~= lider then
 			grupo[#grupo + 1] = p
 		end

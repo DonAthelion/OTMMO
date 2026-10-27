@@ -268,6 +268,29 @@ local function aplicarPlan(player, plan)
 	Talentos.enviarDatos(player)
 end
 
+-- SOLO el arnés aislado (tools/map-editor/probar-juego.sh pone PRUEBA_JUEGO): fija rama y rangos sin las reglas del
+-- árbol ni el tope de puntos, para medir cada talento. En el servidor real PRUEBA_JUEGO no existe y no hace nada.
+function Talentos.fijarPrueba(player, espec, rangos)
+	if not PRUEBA_JUEGO then
+		return false
+	end
+	local e = est(player)
+	if not e or not rama(player, espec) then
+		return false
+	end
+	if e.espec and e.espec ~= espec then
+		local r = rama(player, e.espec)
+		if r then player:forgetSpell(r.firma.nombre) end
+	end
+	e.espec, e.rangos = espec, rangos
+	player:learnSpell(rama(player, espec).firma.nombre)
+	refrescar(player)
+	if Talentos.alCambiar then
+		Talentos.alCambiar(player)
+	end
+	return true
+end
+
 -- Maestro de clase (npcs/vigilia.lua): borra rama y puntos; el jugador vuelve a elegir.
 function Talentos.reiniciar(player)
 	local e = est(player)

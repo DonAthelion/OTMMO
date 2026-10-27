@@ -101,7 +101,7 @@ local LUGARES = {
 	{ 458, 2850, 7, "posada", "El Tronco Verde", "Aralia: comida, cama y hogar para la Piedra de Hogar", "Aralia" },
 	{ 477, 2846, 7, "vigia", "Casa del Hilo", "Madre Hiedra, custodia de los juramentos", "Madre Hiedra" },
 	{ 499, 2836, 7, "vigia", "Guardia de la Raíz", "Enebro, jefe de los Guardabosques", "Enebro" },
-	{ 512, 2846, 7, "tienda", "Herbolario de Sauco", "Pociones y antídoto; compra savia y hojas", "Sauco" },
+	{ 512, 2846, 7, "tienda", "Herbolario de Saúco", "Pociones y antídoto; compra savia y hojas", "Sauco" },
 	{ 481, 2877, 7, "taller", "Arquería de Brezo", "Flechas y virotes; compra madera y corteza", "Brezo" },
 	{ 522, 2882, 7, "vigia", "Atalaya del mojón", "Tilo, aprendiz de los Cartógrafos de la Última Ruta", "Tilo" },
 	{ 488, 2859, 7, "tablon", "Atril de Raízpuerto", "Encargos diarios", "tablon:raiz" },
@@ -149,9 +149,9 @@ local LUGARES = {
 	{ 891, 674, 7, "vigia", "Archivo de la Cancillería", "Matilde, archivera", "Matilde" },
 	{ 913, 664, 7, "vigia", "Cuartel de la Guardia de la Puerta", "Ramiro: caza y decretos", "Ramiro" },
 	{ 895, 705, 7, "taller", "Armería", "Bernardo: flechas y virotes; compra colmillos", "Bernardo" },
-	{ 926, 674, 7, "tienda", "Botica", "Ines: pociones; compra polvo de hueso", "Ines" },
+	{ 926, 674, 7, "tienda", "Botica", "Inés: pociones; compra polvo de hueso", "Ines" },
 	{ 936, 710, 7, "vigia", "Mojón de los Cartógrafos", "Vera, cartógrafa de la Última Ruta", "Vera" },
-	{ 903, 692, 7, "tienda", "Escribanía de los Sellos", "Fabian: oro o materiales por sellos de cera", "Fabian" },
+	{ 903, 692, 7, "tienda", "Escribanía de los Sellos", "Fabián: oro o materiales por sellos de cera", "Fabian" },
 	{ 902, 687, 7, "tablon", "Atril de Ardamar", "Encargos diarios", "tablon:ardamar" },
 	{ 852, 800, 7, "portal", "Muelle de la Liga (Puerta Vieja)", "Barco de Rodrigo a Salmuera (tras llegar a pie)", "Rodrigo" },
 	{ 680, 640, 7, "cueva", "Catacumbas de los Jurados", "Cueva de cinco pisos, niveles 82 a 88" },
@@ -195,7 +195,7 @@ local function construir()
 		local t = Tile(Position(l[1], l[2], l[3]))
 		if t and t:getGround() then
 			partes[#partes + 1] = ('{"x":%d,"y":%d,"z":%d,"icono":"%s","nombre":"%s","detalle":"%s","npc":"%s"}')
-				:format(l[1], l[2], l[3], l[4], esc(l[5]), esc(l[6]), esc(l[7] or ""))
+				:format(l[1], l[2], l[3], l[4], esc(l[5]), esc(l[6]), esc(l[7] and Nombres and Nombres.ver(l[7]) or l[7] or "")) -- npc: nombre visible (nombres.lua), como las marcas de misiones.lua
 		end
 	end
 	MENSAJE = ("L|[" .. table.concat(partes, ",") .. "]"):gsub("[\194-\195][\128-\191]", function(c) return CP[c] or "?" end)

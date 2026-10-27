@@ -54,7 +54,7 @@ Maestro.HECHIZOS = {
 		{ nombre = "C\237rculo de Sanaci\243n", nivel = 20, precio = 550, mision = true }, -- ✦ 20 min × 28/min
 		{ nombre = "Paso del Ciervo", nivel = 20, precio = 420 },                     -- 15 min × 28/min
 		{ nombre = "Purificar", nivel = 25, precio = 450 },                           -- 15 min × 30/min
-		{ nombre = "Gran Curaci\243n", nivel = 30, precio = 600, reemplaza = "Curacion Directa" }, -- 20 min × 30/min
+		{ nombre = "Gran Curaci\243n", nivel = 30, precio = 600, reemplaza = "Curaci\243n Directa" }, -- 20 min × 30/min
 		{ nombre = "Enlace Vital", nivel = 40, precio = 800, mision = true },          -- ✦ 20 min × 40/min
 		{ nombre = "Brote", nivel = 50, precio = 750 },                               -- 15 min × 50/min
 		{ nombre = "Revivir", nivel = 60, precio = 1200, mision = true },             -- ✦ 20 min × 60/min

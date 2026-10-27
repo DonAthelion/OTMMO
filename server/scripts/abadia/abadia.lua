@@ -33,7 +33,7 @@ local CFG = {
 	SALMODIA_CADA = 35000, SALMODIA_RAPIDA = 25000, SALMODIA_MS = 5000, OLA_PCT = 45, DESLUMBRADO_MS = 40000,
 	TRANSICION_MS = 3000,
 }
-local NOMBRE = "La Abadia Sumergida"
+local NOMBRE = "La Abadía Sumergida"
 local LOOK = { sacristan = 57, campanero = 225, madre = 2013 }
 local ORO, CERA, BRONCE = 3031, 9106, 21755
 
@@ -195,12 +195,7 @@ local function vigilarArena(inst, clave, alReiniciar)
 end
 local function sanador(inst)
 	local vivos = inst:vivos()
-	for _, p in ipairs(vivos) do
-		if p:getVocation():getBaseId() == 2 then
-			return p
-		end
-	end
-	return vivos[1]
+	return Combate.sanadorDe(vivos) or vivos[1] -- por rama o rol (combate.lua): también el Bardo de Himno
 end
 
 -- ── J1 · El Sacristán ────────────────────────────────────────────────────────────────────────────────────────────

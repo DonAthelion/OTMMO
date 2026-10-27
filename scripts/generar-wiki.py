@@ -271,6 +271,14 @@ def heroicas():
                    "vendedor": vendedor.group(1) if vendedor else None}
 
 
+def nombres_visibles():
+    """server/scripts/nombres.lua: clave ASCII de monstruo o NPC (la del createMonsterType) -> nombre visible con tildes."""
+    p = SCRIPTS / "nombres.lua"
+    if not p.exists():
+        return {}
+    return {k: lua_texto(v) for k, v in re.findall(r'^\t\["([^"]+)"\] = "([^"]*)",', leer(p), re.M)}
+
+
 # --- Monstruos -----------------------------------------------------------------------------------------------------
 
 def monstruos(jefes):
@@ -396,10 +404,18 @@ def main():
                        "hechizos": [h for h in (hechizos_bardo() if clave == "bardo" else hechizos_de(archivo, clave)) if h["fuente"] != "talento"
                                     and h["nombre"] not in {r["firma"]["nombre"] for r in ramas.get(clave, [])}
                                     and h["nombre"] not in {a["nombre"] for r in ramas.get(clave, []) for a in r["activas"]}]})
+    # los Lua registran los monstruos con su clave ASCII («Capitan Osario»); la wiki muestra el nombre visible
+    ver = nombres_visibles()
+    mons = monstruos(jefes)
+    for m in mons:
+        m["nombre"] = ver.get(m["nombre"], m["nombre"])
+    for d in dg:
+        d["jefe"] = ver.get(d["jefe"], d["jefe"]) if d["jefe"] else d["jefe"]
+        d["jefes"] = [ver.get(j, j) for j in d["jefes"]]
     datos = {
         "_doc": "GENERADO por scripts/generar-wiki.py desde server/scripts y el vault: no editar a mano.",
         "clases": clases, "prisa": [{"nombre": n, "palabras": w, "clases": re.findall(r'"(\w+)"', v)} for n, w, v in prisa()],
-        "dungeons": dg, "heroica": heroica, "monstruos": monstruos(jefes),
+        "dungeons": dg, "heroica": heroica, "monstruos": mons,
         "regiones": regiones(), "raids": raids(),
     }
     SALIDA.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

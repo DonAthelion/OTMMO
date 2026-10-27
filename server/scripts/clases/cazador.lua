@@ -72,9 +72,14 @@ do
 		if creature:isPlayer() and not Cazador.enAlcance(creature, Creature(variant:getNumber()), 6) then
 			return false -- alcance 6 (+2 con Ojo de Halcón): el hechizo se registra con 8
 		end
-		local ok = combat:execute(creature, variant)
+		local ok = false
+		local extra = creature:isPlayer() and Talentos.critTrasTiro and Talentos.critTrasTiro(creature) or 0 -- Sangre Fría
+		Talentos.conCritico(creature, extra, function()
+			ok = combat:execute(creature, variant)
+		end)
 		if ok and creature:isPlayer() then -- Puntería Serena: 15/30/45 % menos maná
 			Talentos.devolverMana(creature, 10 * 0.15 * Talentos.rango(creature, "punteria_serena"))
+			Cazador.rodilla(creature, Creature(variant:getNumber()))
 		end
 		return ok
 	end
@@ -107,12 +112,25 @@ do
 	lento:setFormula(-0.4, 0, -0.4, 0)
 	combat:addCondition(lento)
 
+	-- Lluvia Densa (Puntería, fila 3): +10/20/30 % y con 3 puntos cubre 5×5 (combatGrande)
+	local combatGrande = Combat()
+	combatGrande:setParameter(COMBAT_PARAM_TYPE, COMBAT_PHYSICALDAMAGE)
+	combatGrande:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_GROUNDSHAKER)
+	combatGrande:setParameter(COMBAT_PARAM_DISTANCEEFFECT, CONST_ANI_ARROW)
+	combatGrande:setArea(createCombatArea({ { 1, 1, 1, 1, 1 }, { 1, 1, 1, 1, 1 }, { 1, 1, 3, 1, 1 }, { 1, 1, 1, 1, 1 }, { 1, 1, 1, 1, 1 } }))
+	combatGrande:addCondition(lento)
+
 	function onGetFormulaValuesLluvia(player, level, maglevel)
-		local m = Talentos.mult(player, "ojo_del_rastreador", 0.03)
+		local m = Talentos.mult(player, "ojo_del_rastreador", 0.03) * Talentos.mult(player, "lluvia_densa", 0.10)
 		return -(8 + level * 2) * m, -(15 + level * 3) * m
 	end
 
 	combat:setCallback(CALLBACK_PARAM_LEVELMAGICVALUE, "onGetFormulaValuesLluvia")
+	function onGetFormulaValuesLluviaGrande(player, level, maglevel) -- Canary quita la global al cargarla: una por combate
+		local m = Talentos.mult(player, "ojo_del_rastreador", 0.03) * Talentos.mult(player, "lluvia_densa", 0.10)
+		return -(8 + level * 2) * m, -(15 + level * 3) * m
+	end
+	combatGrande:setCallback(CALLBACK_PARAM_LEVELMAGICVALUE, "onGetFormulaValuesLluviaGrande")
 
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
@@ -129,7 +147,8 @@ do
 		return Lanzamiento.iniciar(player, 124, 30, "Lluvia de Flechas", 1500, function(p)
 			local t = Creature(targetId)
 			if t then
-				combat:execute(p, Variant(t:getPosition()))
+				local c = Talentos.rango(p, "lluvia_densa") >= 3 and combatGrande or combat
+				c:execute(p, Variant(t:getPosition()))
 			end
 		end)
 	end
@@ -151,6 +170,19 @@ end
 -- Llamar al Lobo: aparece el lobo compañero (uno solo). Si ya está contigo, lo cura un 40 % y lo trae a tu lado.
 -- Vida y daño crecen con el nivel del Cazador (ver Cazador.ajustarLobo).
 Cazador = {}
+
+local OSO = "Oso Compa\241ero" -- Llamada del Oso (Bestias, fila 4); nombre nuevo, ya con ñ
+function Cazador.esLobo(n) return n == LOBO end
+function Cazador.esOso(n) return n == OSO end
+function Cazador.esBestia(n) return n == LOBO or n == OSO end
+
+-- Tiro a la Rodilla (Puntería, fila 3): Disparo Certero (y el Gran) frena un 15/30/45 % 3 s.
+function Cazador.rodilla(p, t)
+	local r = Talentos.rango(p, "tiro_a_la_rodilla")
+	if r > 0 and t and t:getHealth() > 0 then
+		Control.lento(t, 3000, 0.15 * r)
+	end
+end
 
 -- El melee del lobo es fijo en su tipo: amenaza.lua lo escala con esto al golpear (nivel 10 ≈ ×2,1) y suma la
 -- amenaza al Cazador.
@@ -194,6 +226,7 @@ do
 			return false
 		end
 		Cazador.ajustarLobo(lobo, player)
+		lobo:registerEvent("CazadorBestia")
 		Mascota.aplicar(player, lobo)
 		Talentos.acortarEspera(player, 194, 20000 - 2000 * Talentos.rango(player, "lazos_de_sangre"))
 		lobo:changeSpeed(math.max(player:getSpeed() - lobo:getBaseSpeed(), 0))
@@ -483,8 +516,12 @@ function Cazador.granDisparo(creature, variant)
 	end
 	local l = creature:getLevel()
 	local m = Talentos.mult(creature, "ojo_del_rastreador", 0.03) * Talentos.mult(creature, "puntas_afiladas", 0.04)
-	flecha(creature, t, (20 + l * 2.8) * m, (34 + l * 4) * m, 101, CONST_ME_HITAREA)
+	local extra = creature:isPlayer() and Talentos.critTrasTiro and Talentos.critTrasTiro(creature) or 0 -- Sangre Fría
+	Talentos.conCritico(creature, extra, function()
+		flecha(creature, t, (20 + l * 2.8) * m, (34 + l * 4) * m, 101, CONST_ME_HITAREA)
+	end)
 	if creature:isPlayer() then
+		Cazador.rodilla(creature, t)
 		Talentos.devolverMana(creature, 15 * 0.15 * Talentos.rango(creature, "punteria_serena"))
 		Control.espera(creature, 111, 2000)
 		Control.espera(creature, 236, 2000)
@@ -681,3 +718,194 @@ do
 	end
 	regC(spell, { nombre = "Salva Implacable", palabras = "salva implacable", id = 327, nivel = 10, espera = 60, mana = 50, alcance = 7 })
 end
+
+-- Bestias y Puntería: activas del árbol (filas 4 y 7) y lo que reciben las bestias. Ids 332-334 (cliente:
+-- gamelib/spells.lua). Diseño: tools/talentos/cazador.json.
+Talentos.ACTIVAS.llamada_del_oso = "Llamada del Oso"
+Talentos.ACTIVAS.estampida = "Estampida"
+Talentos.ACTIVAS.disparo_perforante = "Disparo Perforante"
+
+local function deRamaC(p, rama)
+	if Talentos.espec(p) ~= rama then
+		p:sendCancelMessage("No conoces esa habilidad.")
+		return false
+	end
+	return true
+end
+
+local function osoDe(player)
+	for _, s in ipairs(player:getSummons()) do
+		if s:getName() == OSO then
+			return s
+		end
+	end
+end
+Cazador.osoDe = osoDe
+
+-- El oso compañero: como el lobo, más vida y algo menos de daño (lo escala Cazador.factorLobo en amenaza.lua).
+do
+	local mType = Game.createMonsterType(OSO)
+	mType:register({
+		description = "un oso compa\241ero", experience = 0, outfit = { lookType = 16 }, health = 100, maxHealth = 100,
+		race = "blood", corpse = 5896, speed = 100, manaCost = 0,
+		changeTarget = { interval = 4000, chance = 0 }, strategiesTarget = { nearest = 100 },
+		flags = {
+			summonable = true, attackable = true, hostile = true, convinceable = false, pushable = false,
+			rewardBoss = false, illusionable = false, canPushItems = false, canPushCreatures = false,
+			staticAttackChance = 90, targetDistance = 1, runHealth = 0, healthHidden = false, isBlockable = false,
+			canWalkOnEnergy = true, canWalkOnFire = true, canWalkOnPoison = true,
+		},
+		light = { level = 0, color = 0 }, voices = { interval = 8000, chance = 8, { text = "GRRROAR!", yell = true } },
+		loot = {}, attacks = { { name = "melee", interval = 2000, chance = 100, minDamage = -8, maxDamage = -18 } },
+		defenses = { defense = 14, armor = 12 }, elements = {}, immunities = {}, events = {},
+	})
+end
+
+-- Lo que reciben las bestias: Lobo Alfa (fila 5) quita un 2-10 % al lobo.
+do
+	local ev = CreatureEvent("CazadorBestia")
+	function ev.onHealthChange(creature, attacker, primary, ptipo, secondary, stipo, origin)
+		local amo = creature:getMaster()
+		if ptipo ~= COMBAT_HEALING and amo and amo:isPlayer() and creature:getName() == LOBO then
+			local f = Talentos.mult(amo, "lobo_alfa", -0.02)
+			return math.floor(primary * f), ptipo, math.floor(secondary * f), stipo
+		end
+		return primary, ptipo, secondary, stipo
+	end
+	ev:register()
+end
+
+-- Bestias · 332 Llamada del Oso: un oso pelea a tu lado 30 s (vida y daño según tu nivel, como el lobo; Zarpazo del Oso,
+-- fila 5: +5-25 % de vida y daño) y al llegar provoca a los enemigos de 3×3: pasan a atacarlo (hasta que otro jugador
+-- les quite la amenaza: las tablas de amenaza son de jugadores). Señor de la Manada (fila 6): ya no se va, y si ya está,
+-- la llamada lo cura y lo trae.
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local p = creature:getPlayer()
+		if not p or not deRamaC(p, "bestias") then return false end
+		local manada = Talentos.rango(p, "senor_de_la_manada") > 0
+		local oso = osoDe(p)
+		if oso then
+			if not manada then
+				oso:remove() -- sin Señor de la Manada, uno nuevo sustituye al anterior
+			else
+				oso:addHealth(oso:getMaxHealth())
+				oso:teleportTo(p:getPosition(), true)
+				oso:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+				return true
+			end
+		end
+		local tile = Tile(p:getPosition())
+		if tile and tile:hasFlag(TILESTATE_PROTECTIONZONE) then
+			p:sendCancelMessage(Cine.limpio("El oso no entra en una zona protegida: llámalo fuera."))
+			return false
+		end
+		oso = Game.createMonster(OSO, p:getPosition(), true, false, p)
+		if not oso then
+			p:sendCancelMessage(RETURNVALUE_NOTENOUGHROOM)
+			return false
+		end
+		local vida = math.floor((90 + p:getLevel() * 16) * Talentos.mult(p, "zarpazo_del_oso", 0.05))
+		oso:setMaxHealth(vida)
+		oso:addHealth(vida)
+		oso:changeSpeed(math.max(p:getSpeed() - oso:getBaseSpeed(), 0))
+		oso:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+		for _, m in ipairs(Control.enemigos(oso:getPosition(), 1)) do
+			m:selectTarget(oso)
+			m:getPosition():sendMagicEffect(CONST_ME_MAGIC_RED)
+		end
+		if not manada then
+			local oid = oso:getId()
+			addEvent(function()
+				local o = Creature(oid)
+				if o then
+					o:getPosition():sendMagicEffect(CONST_ME_POFF)
+					o:remove()
+				end
+			end, 30000)
+		end
+		return true
+	end
+	regC(spell, { nombre = "Llamada del Oso", palabras = "llamada del oso", grupo = "support", id = 332, nivel = 10, espera = 60, mana = 40, solo = true })
+end
+
+-- Bestias · 333 Estampida: 10 s en los que tus bestias hacen un 50 % más de daño (Talentos.alGolpearMascota) y cada
+-- 2 s golpean a todos los enemigos que tienen al lado (físico según tu nivel).
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local p = creature:getPlayer()
+		if not p or not deRamaC(p, "bestias") then return false end
+		local hay = false
+		for _, s in ipairs(p:getSummons()) do
+			if Cazador.esBestia(s:getName()) then hay = true end
+		end
+		if not hay then
+			p:sendCancelMessage("Necesitas a tus bestias (Llamar al Lobo, Llamada del Oso).")
+			return false
+		end
+		Magia.bono(p, "estampida", 10000, 1)
+		local pid = p:getId()
+		Magia.repetir(5, 2000, function()
+			local a = Player(pid)
+			if not a then return false end
+			local l = a:getLevel()
+			for _, s in ipairs(a:getSummons()) do
+				if Cazador.esBestia(s:getName()) then
+					Magia.pintar(s:getPosition(), 1, CONST_ME_GROUNDSHAKER)
+					Magia.area(a, s:getPosition(), 1, COMBAT_PHYSICALDAMAGE, 8 + l * 1.5, 14 + l * 2.2, CONST_ME_DRAWBLOOD)
+				end
+			end
+		end, true)
+		return true
+	end
+	regC(spell, { nombre = "Estampida", palabras = "estampida", grupo = "attack", id = 333, nivel = 10, espera = 90, mana = 60, solo = true })
+end
+
+-- Puntería · 334 Disparo Perforante: una flecha atraviesa en línea 6 casillas hacia el objetivo y daña a todos los
+-- enemigos (Punta de Acero, fila 5: +5-25 % y 1-5 s menos de espera; Ojo Implacable, fila 6: +5-25 %). Gasta una flecha.
+do
+	local FLECHA = 3447
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local p = creature:getPlayer()
+		local t = objetivoC(variant)
+		if not p or not deRamaC(p, "punteria") or not Cazador.enAlcance(p, t, 6) then return false end
+		if p:getItemCount(FLECHA) == 0 then
+			p:sendCancelMessage("No te quedan flechas.")
+			return false
+		end
+		p:removeItem(FLECHA, 1)
+		local desde, l = p:getPosition(), p:getLevel()
+		local m = Talentos.mult(p, "punta_de_acero", 0.05) * Talentos.mult(p, "ojo_implacable", 0.05)
+		local linea = Control.linea(desde, t:getPosition(), 6 + Cazador.alcanceExtra(p))
+		if #linea > 0 then
+			desde:sendDistanceEffect(linea[#linea], CONST_ANI_PIERCINGBOLT)
+		end
+		local hechos = {}
+		for _, c in ipairs(linea) do
+			local tile = Tile(c)
+			if not tile or tile:hasFlag(TILESTATE_BLOCKSOLID) then
+				break
+			end
+			c:sendMagicEffect(CONST_ME_HITAREA)
+			for _, e in ipairs(tile:getCreatures() or {}) do
+				if e:isMonster() and not e:getMaster() and not hechos[e:getId()] then
+					hechos[e:getId()] = true
+					doTargetCombatHealth(p, e, COMBAT_PHYSICALDAMAGE, -math.floor((18 + l * 3) * m), -math.floor((30 + l * 4) * m), CONST_ME_DRAWBLOOD)
+				end
+			end
+		end
+		local pa = Talentos.rango(p, "punta_de_acero")
+		if pa > 0 then
+			Talentos.acortarEspera(p, 334, 12000 - 1000 * pa)
+		end
+		return true
+	end
+	regC(spell, { nombre = "Disparo Perforante", palabras = "disparo perforante", id = 334, nivel = 10, espera = 12, mana = 35, alcance = 6 })
+end
+

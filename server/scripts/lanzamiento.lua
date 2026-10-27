@@ -116,6 +116,9 @@ function Lanzamiento.permitir(creature)
         creature:sendCancelMessage("Ya estas canalizando. Muevete para cancelar antes de lanzar otra magia.")
         return false
     end
+    if creature and creature:isPlayer() and Talentos and Talentos.alLanzar then -- Claridad, Torrente Interior (talentos/efectos.lua)
+        Talentos.alLanzar(creature)
+    end
     return true
 end
 

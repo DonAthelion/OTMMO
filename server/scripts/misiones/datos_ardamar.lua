@@ -384,7 +384,7 @@ local LISTA = {
 		objetivos = { { tipo = "traer", item = SELLO, n = 4, texto = "Sellos de cera (se entregan)" } },
 		recompensa = { exp = 49000, oro = 700 },
 		intro = "SE PIDE. Cuatro sellos de cera para los decretos de mañana. Cobrar en este atril. (Un encargo por día.)", progreso = "Los sellos se ganan cumpliendo decretos al raso.",
-		final = "La paga, y una nota de Fabian: «con recibo».",
+		final = "La paga, y una nota de Fabián: «con recibo».",
 	},
 	{
 		id = "ard_d2", nombre = "Bajo amparo", zona = Z,

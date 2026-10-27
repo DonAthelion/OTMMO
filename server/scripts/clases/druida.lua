@@ -1,6 +1,23 @@
 -- Druida (vocación 2): sanador. Cura a un aliado, regenera al grupo y enraíza enemigos.
 Druida = Druida or {}
 
+-- Ecos de Savia (Sanación, fila 3): Curación Directa (y la Gran) puede curar también, a la mitad, al aliado herido más
+-- cercano (a 4 casillas del curado).
+function Druida.ecos(p, t, min, max)
+	local r = Talentos.rango(p, "ecos_de_savia")
+	if r == 0 or not t or math.random(100) > 10 * r then
+		return
+	end
+	local m = Talentos.mult(p, "manos_templadas", 0.03) * Talentos.mult(p, "manos_firmes", 0.04)
+	for _, a in ipairs(Magia.aliados(t:getPosition(), 4)) do
+		if a:isPlayer() and a:getId() ~= t:getId() and a:getHealth() < a:getMaxHealth() then
+			t:getPosition():sendDistanceEffect(a:getPosition(), CONST_ANI_SMALLEARTH)
+			Magia.curar(p, a, min * m / 2, max * m / 2)
+			return
+		end
+	end
+end
+
 -- Curación Directa: cura a un aliado por su nombre (o a sí mismo).  Uso: curar "Nombre
 do
 	local combat = Combat()
@@ -22,16 +39,17 @@ do
 		local t = Magia.aliadoDe(creature, variant, 7) -- «curar» a secas (botón de la barra) = uno mismo
 		if not t then return false end
 		variant = Variant(t:getId())
-		if creature:isPlayer() and Maestro and Maestro.mejora(creature, "Curacion Directa") then
+		if creature:isPlayer() and Maestro and Maestro.mejora(creature, "Curaci\243n Directa") then
 			return Druida.granCuracion(creature, variant, true) -- ya sabe Gran Curación (al final del archivo)
 		end
 		local ok = combat:execute(creature, variant)
 		if ok and creature:isPlayer() then -- Paso Sereno: 2-10 % menos maná en las curas
 			Talentos.devolverMana(creature, 15 * 0.02 * Talentos.rango(creature, "paso_sereno"))
+			Druida.ecos(creature, t, 25 + creature:getLevel() * 3, 35 + creature:getLevel() * 4)
 		end
 		return ok
 	end
-	spell:name("Curacion Directa")
+	spell:name("Curaci\243n Directa") -- con tilde desde el 27-oct (talentos/migraciones.lua)
 	spell:words("curar")
 	spell:group("healing")
 	spell:vocation("druida;true")
@@ -64,9 +82,11 @@ do
 	function onTargetCreatureRegenerar(creature, target)
 		if target:isPlayer() then
 			local r = creature:isPlayer() and Talentos.rango(creature, "raiz_profunda") or 0 -- Raíz Profunda: +2/4/6 s
-			if r > 0 then
+			local sf = creature:isPlayer() and Talentos.rango(creature, "savia_en_flor") or 0 -- Savia en Flor: +6-30 %
+			if r > 0 or sf > 0 then
 				local c = regen:clone()
 				c:setParameter(CONDITION_PARAM_TICKS, 12000 + 2000 * r)
+				c:setParameter(CONDITION_PARAM_HEALTHGAIN, math.floor(8 * (1 + 0.06 * sf)))
 				target:addCondition(c)
 			else
 				target:addCondition(regen)
@@ -85,12 +105,12 @@ do
 		if not player then
 			return combat:execute(creature, variant)
 		end
-		return Lanzamiento.iniciar(player, 160, 25, "Regeneracion", 2000, function(p)
+		return Lanzamiento.iniciar(player, 160, 25, "Regeneraci\243n", 2000, function(p)
 			combat:execute(p, variant)
 			Talentos.devolverMana(p, 25 * 0.02 * Talentos.rango(p, "paso_sereno"))
 		end)
 	end
-	spell:name("Regeneracion")
+	spell:name("Regeneraci\243n") -- con tilde desde el 27-oct
 	spell:words("regenerar")
 	spell:group("healing")
 	spell:vocation("druida;true")
@@ -133,10 +153,21 @@ do
 			local c = raices:clone()
 			c:setParameter(CONDITION_PARAM_TICKS, 3000 + 500 * (creature:isPlayer() and Talentos.rango(creature, "raices_punzantes") or 0))
 			target:addCondition(c)
+			local ev = creature:isPlayer() and Talentos.rango(creature, "espinas_venenosas") or 0 -- fila 3 (Tormenta)
+			if ev > 0 then -- veneno: 20/40/60 % del daño medio de Raíces cada 2 s durante 8 s
+				local m = Talentos.mult(creature, "raices_punzantes", 0.1) * Talentos.mult(creature, "espinas_afiladas", 0.1)
+				local v = (4.5 + creature:getLevel()) * m * 0.2 * ev
+				local veneno = Condition(CONDITION_POISON, CONDITIONID_COMBAT)
+				veneno:setParameter(CONDITION_PARAM_SUBID, 4996)
+				veneno:setParameter(CONDITION_PARAM_OWNER, creature:getId())
+				veneno:setParameter(CONDITION_PARAM_DELAYED, true)
+				veneno:addDamage(4, 2000, -math.max(1, math.floor(v)))
+				target:addCondition(veneno)
+			end
 		end
 		return true
 	end
-	spell:name("Raices")
+	spell:name("Ra\237ces") -- con tilde desde el 27-oct
 	spell:words("raices")
 	spell:group("support")
 	spell:vocation("druida;true")
@@ -285,6 +316,7 @@ do
 			return false
 		end
 		local n = Druida.purificar(t)
+		Talentos.manaBosque(creature, 15) -- Maná del Bosque (Amparo, fila 6)
 		logger.info("[Druida] Purificar: {} quita {} estados a {}", creature:getName(), n, t:getName())
 		return true
 	end
@@ -313,6 +345,7 @@ do
 		local ok = combat:execute(creature, variant)
 		if ok and creature:isPlayer() then
 			Talentos.devolverMana(creature, 30 * 0.02 * Talentos.rango(creature, "paso_sereno"))
+			Druida.ecos(creature, Creature(variant:getNumber()), 45 + creature:getLevel() * 5, 60 + creature:getLevel() * 6)
 			Control.espera(creature, 84, 2000)
 			Control.espera(creature, 252, 2000)
 			if desdeViejo then
@@ -489,6 +522,7 @@ do
 		end
 		local total = 40 + 5 * nv(creature)
 		savias[t:getId()] = { hasta = systemTime() + 10000, druida = creature:getId(), resto = total, total = total }
+		Talentos.manaBosque(creature, 40)
 		t:getPosition():sendMagicEffect(CONST_ME_BLOCKHIT)
 		return true
 	end
@@ -505,6 +539,7 @@ do
 			return false
 		end
 		renaceres[t:getId()] = { hasta = systemTime() + 10000, druida = creature:getId() }
+		Talentos.manaBosque(creature, 70)
 		t:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
 		return true
 	end
@@ -631,6 +666,7 @@ do
 			return false
 		end
 		espinas[t:getId()] = { hasta = systemTime() + 15000, druida = creature:getId(), base = 5 + nv(creature) }
+		Talentos.manaBosque(creature, 30)
 		t:getPosition():sendMagicEffect(CONST_ME_SMALLPLANTS)
 		return true
 	end
@@ -647,6 +683,7 @@ do
 			return false
 		end
 		amortiguar(t, 10000, 75, 4972)
+		Talentos.manaBosque(creature, 40)
 		t:getPosition():sendMagicEffect(CONST_ME_BLOCKHIT)
 		local ev = Talentos.rango(creature, "egida_viva")
 		if ev > 0 then
@@ -670,6 +707,7 @@ do
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
 		if not Lanzamiento.permitir(creature) then return false end
+		Talentos.manaBosque(creature, 70)
 		local pid, centro, l = creature:getId(), creature:getPosition(), nv(creature)
 		Magia.repetir(8, 1000, function()
 			local p = Player(pid)

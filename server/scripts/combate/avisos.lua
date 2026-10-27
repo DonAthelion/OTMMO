@@ -25,9 +25,10 @@ Avisos.TIPOS = { ESCONDETE = true, DEFIENDETE = true, INTERRUMPE = true, MUEVETE
 local CP = { ["á"] = "\225", ["é"] = "\233", ["í"] = "\237", ["ó"] = "\243", ["ú"] = "\250", ["ñ"] = "\241",
 	["Á"] = "\193", ["É"] = "\201", ["Í"] = "\205", ["Ó"] = "\211", ["Ú"] = "\218", ["¡"] = "\161", ["¿"] = "\191" }
 local function cp(s)
-	return (s:gsub("[\194-\226][\128-\191]+", function(c)
+	s = s:gsub("[\194-\226][\128-\191]+", function(c)
 		return CP[c] or c
-	end))
+	end)
+	return Nombres and Nombres.texto and Nombres.texto(s) or s -- nombres.lua: claves de monstruo a nombre visible
 end
 
 local activos = {} -- [id] = { clase = "A"|"T", tipo, habilidad, fin, encuentro, guids = { [guid] = true } }

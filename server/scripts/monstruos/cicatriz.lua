@@ -158,7 +158,7 @@ definir({
 	nombre = "Abuelo Cascajo", descripcion = "el Abuelo Cascajo", experiencia = 4200, vida = 8500, velocidad = 70,
 	outfit = { lookType = 79 }, cadaver = 6021, jefe = true, defensa = 28, armadura = 28,
 	eventos = { "CascajoPensar", "CascajoDanio", "CascajoMuerte" },
-	voces = { interval = 8000, chance = 15, { text = "*el caparazón de vidrio cruje*", yell = false } },
+	voces = { interval = 8000, chance = 15, { text = "*el caparaz\243n de vidrio cruje*", yell = false } },
 	ataques = { melee(170) },
 	inmunidades = { { type = "paralyze", condition = true } },
 	botin = { { id = ORO, chance = 100000, maxCount = 320 }, { id = ELITRO, chance = 100000, maxCount = 3 } },

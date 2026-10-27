@@ -21,7 +21,7 @@ do
 		if not Lanzamiento.permitir(creature) then return false end
 		return combat:execute(creature, variant)
 	end
-	spell:name("Provocacion")
+	spell:name("Provocaci\243n") -- con tilde desde el 27-oct (migración de player_spells: talentos/migraciones.lua)
 	spell:words("provocar")
 	spell:group("support")
 	spell:vocation("guardian;true")
@@ -97,6 +97,7 @@ do
 		end
 		local objetivo = creature:getTarget()
 		local ok = combat:execute(creature, variant)
+		Guardian.aplastar(creature, objetivo, ok, 2000)
 		if ok and objetivo and objetivo:isMonster() and Amenaza then -- amenaza extra, como Hender Armadura en WoW
 			Amenaza.sumar(objetivo, creature, 30 + creature:getLevel() * 4)
 			Amenaza.reevaluar(objetivo)
@@ -125,6 +126,14 @@ end
 -- con el maestro de clase (needLearn; precios en maestro_precios.lua). Control de masas y amenaza.
 -- Ids 224-232 (el cliente los usa para el ícono y la recarga: gamelib/spells.lua). Control.* en clases/control.lua.
 Guardian = Guardian or {}
+
+-- Golpe Aplastante (Protector, fila 3): Golpe Aturdidor (y el Gran) aturde 0,5/1 s más.
+function Guardian.aplastar(creature, t, ok, base)
+	local r = ok and creature:isPlayer() and Talentos.rango(creature, "golpe_aplastante") or 0
+	if r > 0 and t and t:getHealth() > 0 then
+		Control.inmovil(t, base + 500 * r)
+	end
+end
 
 local function reg(spell, d)
 	spell:name(d.nombre)
@@ -296,6 +305,7 @@ do
 		end
 		local t = objetivo(variant)
 		local ok = combat:execute(creature, variant)
+		Guardian.aplastar(creature, t, ok, 3000)
 		if ok and t and t:isMonster() then
 			Amenaza.sumar(t, creature, 40 + creature:getLevel() * 5)
 			Amenaza.reevaluar(t)
@@ -439,3 +449,108 @@ function entrarG.onLogin(player)
 	return true
 end
 entrarG:register()
+
+-- Activas del árbol de talentos (filas 4 y 7; ramas_nuevas.lua las aprende al poner el punto y las olvida al reiniciar).
+-- Ids 328-331 (cliente: gamelib/spells.lua). Diseño: tools/talentos/guardian.json.
+Talentos = Talentos or {}
+Talentos.ACTIVAS = Talentos.ACTIVAS or {}
+for id, nombre in pairs({ muralla_viva = "Muralla Viva", bastion_inquebrantable = "Basti\243n Inquebrantable",
+	torbellino_acero = "Torbellino de Acero", golpe_gracia = "Golpe de Gracia" }) do
+	Talentos.ACTIVAS[id] = nombre
+end
+
+local function deRama(p, rama)
+	if Talentos.espec(p) ~= rama then
+		p:sendCancelMessage("No conoces esa habilidad.")
+		return false
+	end
+	return true
+end
+
+-- Protector · 328 Muralla Viva: tú y los aliados a 2 casillas recibís un 20 % menos de daño 8 s (Amparo del Muro, fila 5:
+-- 4/8/12 % más).
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		if not deRama(creature, "protector") then return false end
+		local pct = 80 - 4 * Talentos.rango(creature, "amparo_muro")
+		for _, a in ipairs(Magia.aliados(creature:getPosition(), 2)) do
+			if a:isPlayer() then
+				local c = Condition(CONDITION_ATTRIBUTES)
+				c:setParameter(CONDITION_PARAM_SUBID, 4995)
+				c:setParameter(CONDITION_PARAM_TICKS, 8000)
+				c:setParameter(CONDITION_PARAM_BUFF_DAMAGERECEIVED, pct)
+				c:setParameter(CONDITION_PARAM_BUFF_SPELL, true)
+				a:addCondition(c)
+				a:getPosition():sendMagicEffect(CONST_ME_BLOCKHIT)
+			end
+		end
+		Magia.pintar(creature:getPosition(), 2, CONST_ME_GROUNDSHAKER)
+		return true
+	end
+	reg(spell, { nombre = "Muralla Viva", palabras = "muralla viva", id = 328, nivel = 10, espera = 60, mana = 40, solo = true })
+end
+
+-- Protector · 329 Bastión Inquebrantable: 8 s en los que ningún golpe te baja de 1 de vida (el mismo aguante que Último
+-- Bastión, GuardianBastion) y generas el doble de amenaza (Talentos.multAmenaza).
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		if not deRama(creature, "protector") then return false end
+		bastion[creature:getId()] = systemTime() + 8000
+		Magia.bono(creature, "bastion_amenaza", 8000, 1)
+		creature:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
+		return true
+	end
+	reg(spell, { nombre = "Basti\243n Inquebrantable", palabras = "bastion inquebrantable", id = 329, nivel = 10, espera = 180, mana = 60, solo = true })
+end
+
+-- Verdugo · 330 Torbellino de Acero: daño físico a los enemigos de alrededor (Carnicero, fila 5: +5-25 %); los que
+-- sangran sangran 2 s más (un golpe de sangrado más).
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		if not deRama(creature, "verdugo") then return false end
+		local l, m = creature:getLevel(), Talentos.mult(creature, "carnicero", 0.05)
+		local pos = creature:getPosition()
+		Magia.pintar(pos, 1, CONST_ME_HITAREA)
+		for _, e in ipairs(Control.enemigos(pos, 1)) do
+			local sangra = e:getCondition(CONDITION_BLEEDING, CONDITIONID_COMBAT, 4920) or e:getCondition(CONDITION_BLEEDING, CONDITIONID_COMBAT, 4924)
+			doTargetCombatHealth(creature, e, COMBAT_PHYSICALDAMAGE, -math.floor((12 + l * 2) * m), -math.floor((20 + l * 3) * m), CONST_ME_DRAWBLOOD)
+			if sangra and e:getHealth() > 0 then
+				local c = Condition(CONDITION_BLEEDING, CONDITIONID_COMBAT)
+				c:setParameter(CONDITION_PARAM_SUBID, 4923)
+				c:setParameter(CONDITION_PARAM_OWNER, creature:getId())
+				c:setParameter(CONDITION_PARAM_DELAYED, true)
+				c:addDamage(1, 2000, -math.floor(6 + l))
+				e:addCondition(c)
+			end
+		end
+		return true
+	end
+	reg(spell, { nombre = "Torbellino de Acero", palabras = "torbellino de acero", grupo = "attack", id = 330, nivel = 10, espera = 12, mana = 35 })
+end
+
+-- Verdugo · 331 Golpe de Gracia: golpe brutal; triple daño si el enemigo está bajo el 30 % de vida, y si lo mata la
+-- habilidad no tiene espera.
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local t = objetivo(variant)
+		if not t or not deRama(creature, "verdugo") then return false end
+		local l = creature:getLevel()
+		local x = t:getHealth() < t:getMaxHealth() * 0.3 and 3 or 1
+		doTargetCombatHealth(creature, t, COMBAT_PHYSICALDAMAGE, -math.floor((12 + l * 2) * x), -math.floor((20 + l * 3) * x), CONST_ME_DRAWBLOOD)
+		if not Creature(t:getId()) or t:getHealth() <= 0 then
+			Talentos.acortarEspera(creature, 331, 0)
+			creature:getPosition():sendMagicEffect(CONST_ME_MAGIC_RED)
+		end
+		return true
+	end
+	reg(spell, { nombre = "Golpe de Gracia", palabras = "golpe de gracia", grupo = "attack", id = 331, nivel = 10, espera = 20, mana = 30, alcance = 1 })
+end
+

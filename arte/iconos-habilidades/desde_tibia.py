@@ -201,10 +201,21 @@ BARDO = [
     ('Coral', 104),  # 165
     ('Aria de Renacer', 185),  # 166
 ]
+# Detrás del Bardo: las activas del árbol que faltaban (27-oct; Protector, Verdugo, Bestias, Puntería), clientId 167-173,
+# con el ícono de su cuadro en tools/talentos/*.json.
+RAMAS3 = [
+    ('Muralla Viva', 122),  # 167
+    ('Bastión Inquebrantable', 114),  # 168
+    ('Torbellino de Acero', 18),  # 169
+    ('Golpe de Gracia', 181),  # 170
+    ('Llamada del Oso', 148),  # 171
+    ('Estampida', 173),  # 172
+    ('Disparo Perforante', 58),  # 173
+]
 if __name__ == "__main__":
     for tam in (32, 20):
         hoja = Image.open(SP / f"spell-icons-{tam}x{tam}.png").convert("RGBA")
-        tira = Image.new("RGBA", (tam * (len(ELEGIDOS) + len(PROPIOS) + len(BRUJO) + len(NUEVOS) + len(TANDA2) + len(RAZAS) + len(BARDO)), tam))
+        tira = Image.new("RGBA", (tam * (len(ELEGIDOS) + len(PROPIOS) + len(BRUJO) + len(NUEVOS) + len(TANDA2) + len(RAZAS) + len(BARDO) + len(RAMAS3)), tam))
         for i, (_, _, c) in enumerate(ELEGIDOS):
             tira.paste(hoja.crop((c * tam, 0, c * tam + tam, tam)), (i * tam, 0))
         for j, (_, ruta) in enumerate(PROPIOS):
@@ -221,6 +232,9 @@ if __name__ == "__main__":
             tira.paste(hoja.crop((c * tam, 0, c * tam + tam, tam)), ((base + k) * tam, 0))
         base += len(RAZAS)
         for k, (_, c) in enumerate(BARDO):
+            tira.paste(hoja.crop((c * tam, 0, c * tam + tam, tam)), ((base + k) * tam, 0))
+        base += len(BARDO)
+        for k, (_, c) in enumerate(RAMAS3):
             tira.paste(hoja.crop((c * tam, 0, c * tam + tam, tam)), ((base + k) * tam, 0))
         tira.save(SP / f"otmmo-{tam}x{tam}.png")
     t = Image.open(SP / "otmmo-32x32.png")

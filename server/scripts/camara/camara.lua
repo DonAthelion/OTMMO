@@ -236,7 +236,7 @@ end
 -- jugadores de la arena sin el tanque (Guardián) si hay otro; barajados
 local function sinTanque(inst, clave)
 	local vivos, cand = enArena(inst, clave), {}
-	for _, p in ipairs(vivos) do if p:getVocation():getBaseId() ~= 4 then cand[#cand + 1] = p end end
+	for _, p in ipairs(vivos) do if not Combate.esTanque(p) then cand[#cand + 1] = p end end
 	if #cand == 0 then cand = vivos end
 	return barajar(cand), vivos
 end
@@ -246,7 +246,7 @@ local function grilletes(inst, j, m)
 	local cand, vivos = sinTanque(inst, "carcelero")
 	if #vivos < 2 then return end
 	local a, b = cand[1], nil
-	for _, p in ipairs(vivos) do if p:getId() ~= a:getId() and (not b or p:getVocation():getBaseId() ~= 4) then b = p end end
+	for _, p in ipairs(vivos) do if p:getId() ~= a:getId() and (not b or not Combate.esTanque(p)) then b = p end end
 	if not b then return end
 	j.grillete = { a = a:getGuid(), b = b:getGuid(), fin = ahora() + CFG.GRILLETE_MS, tic = ahora() + 1000 }
 	m:say(Cine.limpio("*arrastra dos cadenas al rojo*"), TALKTYPE_MONSTER_YELL)

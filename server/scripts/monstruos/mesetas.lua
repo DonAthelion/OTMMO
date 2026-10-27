@@ -127,7 +127,7 @@ definir({
 definir({
 	nombre = "Centinela Perdido", descripcion = "un centinela perdido de la Guarnición", experiencia = 430, vida = 1750, velocidad = 100,
 	outfit = { lookType = 1071 }, raza = "undead", eventos = { "MesetasFormacion" }, armadura = 34, defensa = 30,
-	voces = { interval = 7000, chance = 12, { text = "Nadie sube a la Bateria.", yell = false }, { text = "Orden del Mariscal.", yell = false } },
+	voces = { interval = 7000, chance = 12, { text = "Nadie sube a la Batería.", yell = false }, { text = "Orden del Mariscal.", yell = false } },
 	ataques = { melee(240) },
 	elementos = { { type = COMBAT_PHYSICALDAMAGE, percent = 15 }, { type = COMBAT_HOLYDAMAGE, percent = -25 } },
 	botin = { { id = ORO, chance = 95000, maxCount = 100 } },

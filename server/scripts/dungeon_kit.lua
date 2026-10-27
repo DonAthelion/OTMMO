@@ -91,11 +91,12 @@ function K.quitar(inst, ids)
 	end
 end
 
---- El vivo al que ir: el primero con esa vocación base si se pide, si no el más herido (en %).
+--- El vivo al que ir: el primero con ese rol si se pide («sanador», «tanque»: Combate.rol, por rama o rol), si no el
+--- más herido (en %).
 function K.objetivo(inst, preferir)
 	local vivos = inst:vivos()
 	for _, p in ipairs(vivos) do
-		if preferir and p:getVocation():getBaseId() == preferir then
+		if preferir and Combate.rol(p) == preferir then
 			return p
 		end
 	end

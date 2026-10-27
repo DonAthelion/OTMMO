@@ -145,9 +145,14 @@ local alRecibirDanio = CreatureEvent("Amenaza")
 function alRecibirDanio.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
 	-- Invocación de un jugador (el lobo del Cazador): su daño crece con el nivel del amo y la amenaza es del amo.
 	local amo = attacker and attacker:isMonster() and attacker:getMaster()
+	local extra = 1 -- amenaza extra de este golpe (Lobo Alfa)
 	if amo and amo:isPlayer() and primaryType ~= COMBAT_HEALING then
 		local f = Brujo and Brujo.factorDemonio and Brujo.factorDemonio(attacker, amo) -- demonios del Brujo
 		f = f or (Cazador and Cazador.factorLobo(amo)) or 1
+		if Talentos and Talentos.alGolpearMascota and creature:isMonster() then -- talentos de mascota (efectos.lua)
+			f = f * Talentos.alGolpearMascota(amo, attacker, creature, primaryDamage * f)
+			extra = Talentos.multAmenazaMascota(amo, attacker)
+		end
 		primaryDamage, secondaryDamage = math.floor(primaryDamage * f), math.floor(secondaryDamage * f)
 		attacker = amo
 	elseif creature:isMonster() and attacker and attacker:isPlayer() and primaryType ~= COMBAT_HEALING and Talentos then
@@ -159,6 +164,9 @@ function alRecibirDanio.onHealthChange(creature, attacker, primaryDamage, primar
 		local voz = Talentos and Talentos.mult(attacker, "voz_mando", 0.06) or 1 -- talento Voz de Mando
 		if Talentos then -- Voz de Alarma (Centinela, +6 %/rango) y Paso Silencioso (Trampero, -5 %/rango)
 			voz = voz * Talentos.mult(attacker, "voz_alarma", 0.06) * Talentos.mult(attacker, "paso_silencioso", -0.05)
+			if Talentos.multAmenaza then -- Calma de la Tormenta, Bastión Inquebrantable (talentos/efectos.lua)
+				voz = voz * Talentos.multAmenaza(attacker, origin) * extra
+			end
 		end
 		Amenaza.sumar(creature, attacker, danio * (MULT_CLASE[attacker:getVocation():getId()] or 1) * voz)
 		Amenaza.reevaluar(creature)
@@ -179,6 +187,9 @@ function alCurar.onHealthChange(creature, attacker, primaryDamage, primaryType, 
 	if primaryType == COMBAT_HEALING and attacker and attacker:isPlayer() then
 		-- Solo cuenta la vida que de verdad se recuperó (curar a alguien lleno no genera amenaza).
 		local efectiva = math.min(math.abs(primaryDamage), creature:getMaxHealth() - creature:getHealth())
+		if Talentos and Talentos.multAmenazaCura then -- Presencia Serena, Voz Calma, Nota de Calma (talentos/efectos.lua)
+			efectiva = efectiva * Talentos.multAmenazaCura(attacker)
+		end
 		Amenaza.curacion(attacker, creature, efectiva)
 	end
 	return primaryDamage, primaryType, secondaryDamage, secondaryType

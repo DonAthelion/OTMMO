@@ -39,7 +39,7 @@ local CFG = {
 	LUCES_CADA = 30000, LUCES_RAPIDAS = 25000, ROMPIENTE_1 = 5000, ROMPIENTE_2 = 7000, OLA_PCT = 45, FALSO_PCT = 60, ENCALLADO_MS = 3000,
 	GARFIO_NERAL = 16000, GARFIO_ENRAGE = 12000, TRANSICION_MS = 3000,
 }
-local NOMBRE = "El Bastion del Campanario Hundido"
+local NOMBRE = "El Bastión del Campanario Hundido"
 local LOOK = { brea = 155, archivero = 235, neral = 151 }
 local ORO, BRONCE = 3031, 21755
 
@@ -232,7 +232,7 @@ local function porVocacion(inst, base)
 	end
 end
 local function sanador(inst)
-	return porVocacion(inst, 2) or inst:vivos()[1]
+	return Combate.sanadorDe(inst:vivos()) or inst:vivos()[1] -- por rama o rol (combate.lua): también el Bardo de Himno
 end
 local function adds(inst, j, nombre, lista, n, presa)
 	for i = 1, n do
@@ -565,8 +565,8 @@ local function empezarLuces(inst, j, m)
 		-- fase 3: hay que tocarla; se elige a uno que no sea tanque ni sanador
 		local elegido
 		for _, p in ipairs(inst:vivos()) do
-			local b = p:getVocation():getBaseId()
-			if b ~= 4 and b ~= 2 then elegido = p; break end
+			local r = Combate.rol(p) -- por rama o rol (combate.lua)
+			if r ~= "tanque" and r ~= "sanador" then elegido = p; break end
 		end
 		elegido = elegido or inst:vivos()[1]
 		if elegido then
@@ -835,7 +835,7 @@ local function poblar(inst)
 	conAid(pl.P.palanca, CFG.PALANCA, CFG.AID_PALANCA)
 	conAid(pl.P.cofre, CFG.COFRE, CFG.AID_COFRE)
 	local c = conAid(pl.P.campana, 30324, CFG.AID_CAMPANA)
-	if c then c:setAttribute(ITEM_ATTRIBUTE_NAME, "campana del Bastion") end
+	if c then c:setAttribute(ITEM_ATTRIBUTE_NAME, "campana del Basti\243n") end
 	local t = Tile(inst:pos(pl.P.escala))
 	if t and t:getGround() then t:getGround():setActionId(CFG.AID_ESCALA) end
 end

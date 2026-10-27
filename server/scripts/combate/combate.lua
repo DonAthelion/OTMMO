@@ -7,9 +7,45 @@ Combate = {}
 -- Rol por vocación BASE (server/xml/vocations.xml): 4 Guardián, 2 Druida, 1 Hechicero, 3 Cazador.
 Combate.ROL = { [4] = "tanque", [2] = "sanador", [1] = "danio", [3] = "danio", [11] = "danio", [12] = "danio" } -- el Bardo de Himno cura, pero su rol base es daño (buscador.lua lo fija por rama)
 
+-- Rol por RAMA (talentos.lua): manda sobre la vocación. Es el mismo reparto que sugiere el buscador (buscador.lua lo
+-- lee de aquí): el Bardo de Himno y el Druida de Amparo curan, el Druida de Tormenta y el Guardián Verdugo no.
+Combate.ROL_RAMA = { protector = "tanque", centinela = "tanque", verdugo = "danio", sanacion = "sanador", amparo = "sanador",
+	tormenta = "danio", himno = "sanador", cancion_guerra = "danio", disonancia = "danio" }
+
+-- Rol de un jugador: el que le dio el buscador en su grupo actual (si entró por él), si no el de su rama, si no el
+-- de su vocación base. Lo usan las mecánicas de jefe que buscan al sanador o al tanque (dungeons: no comprobar
+-- getBaseId() == 2 a mano, que deja fuera al Bardo de Himno).
 function Combate.rol(player)
+	if not player or not player:isPlayer() then
+		return "danio"
+	end
+	local b = Buscador and Buscador.rolDe and Buscador.rolDe(player)
+	if b then
+		return b
+	end
+	local rama = Talentos and Talentos.espec and Talentos.espec(player)
+	if rama and Combate.ROL_RAMA[rama] then
+		return Combate.ROL_RAMA[rama]
+	end
 	local v = player:getVocation()
 	return v and Combate.ROL[v:getBaseId()] or "danio"
+end
+
+function Combate.esSanador(player)
+	return Combate.rol(player) == "sanador"
+end
+
+function Combate.esTanque(player)
+	return Combate.rol(player) == "tanque"
+end
+
+-- El primer sanador de la lista (inst:vivos()), o nil.
+function Combate.sanadorDe(lista)
+	for _, p in ipairs(lista or {}) do
+		if Combate.esSanador(p) then
+			return p
+		end
+	end
 end
 
 -- Defensas activas. `reduccion` es lo que ya aplica el motor por sí solo (Muro de Escudos: buff de daño

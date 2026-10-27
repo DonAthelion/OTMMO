@@ -206,10 +206,10 @@ local function vigilarArena(inst, clave, alReiniciar)
 	return false
 end
 
-local function objetivo(inst, preferir)
+local function objetivo(inst, preferir) -- preferir = "sanador" | "tanque" (Combate.rol: por rama o rol, no por vocación)
 	local vivos = inst:vivos()
 	for _, p in ipairs(vivos) do
-		if preferir and p:getVocation():getBaseId() == preferir then
+		if preferir and Combate.rol(p) == preferir then
 			return p
 		end
 	end
@@ -351,7 +351,7 @@ local function tickDomador(inst)
 			j.silbido = nil
 			j.proximo = ahora() + CFG.SILBIDO_CADA
 			-- E2: los perros corren en línea desde su jaula al sanador (Druida), o al más herido
-			local presa = objetivo(inst, 2)
+			local presa = objetivo(inst, "sanador")
 			local sueltos = 0
 			for _ = 1, 2 do
 				local r = table.remove(j.jaulas, 1)

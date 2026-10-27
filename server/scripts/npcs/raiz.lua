@@ -201,7 +201,7 @@ local NPCS = {
 		end,
 	}),
 	crear({
-		nombre = "Sauco", descripcion = "Sauco, el herbolario de Raízpuerto",
+		nombre = "Sauco", descripcion = "Saúco, el herbolario de Raízpuerto",
 		outfit = { lookType = 159, lookHead = 82, lookBody = 87, lookLegs = 86, lookFeet = 115 },
 		voz = "Aquí lo dado no se pierde: se guarda.",
 		saludo = "Herbolario de Raízpuerto, |PLAYERNAME|. ¿Quieres {comerciar}? Pregunta por la {savia}, si te interesa.",

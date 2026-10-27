@@ -181,9 +181,30 @@ local function cancion(d)
 	return d
 end
 
--- Daño de sonido (energía) de p a t; pasa por amenaza y talentos como cualquier golpe.
-local function sonido(p, t, min, max, efecto)
+-- Daño de sonido (energía) de p a t; pasa por amenaza y talentos como cualquier golpe. Resonancia (Disonancia, fila 3):
+-- un 2-10 % de que la nota rebote a otro enemigo a 3 casillas (el rebote no vuelve a rebotar).
+local function sonido(p, t, min, max, efecto, sinRebote)
 	doTargetCombatHealth(p, t, COMBAT_ENERGYDAMAGE, -math.floor(min), -math.floor(max), efecto or Bardo.EF.onda)
+	local r = not sinRebote and Talentos.rango(p, "resonancia_bardo") or 0
+	if r > 0 and math.random(100) <= 2 * r then
+		local otro = Control.enemigos(t:getPosition(), 3, { [t:getId()] = true })[1]
+		if otro then
+			t:getPosition():sendDistanceEffect(otro:getPosition(), Bardo.MIS.nota)
+			doTargetCombatHealth(p, otro, COMBAT_ENERGYDAMAGE, -math.floor(min), -math.floor(max), efecto or Bardo.EF.onda)
+		end
+	end
+end
+
+-- Aturde y, con Eco Metálico (Canción de Guerra, fila 5), devuelve un 1-5 % del maná (una vez por canción: eco.hecho).
+local function aturdir(p, c, ms, efecto, eco)
+	local ok = Control.inmovil(c, ms, efecto)
+	local r = Talentos.rango(p, "eco_metalico")
+	if ok and r > 0 and not eco.hecho then
+		eco.hecho = true
+		p:addMana(math.floor(p:getMaxMana() * 0.01 * r))
+		ef(p:getPosition(), CONST_ME_MAGIC_BLUE)
+	end
+	return ok
 end
 
 local function enemigosDe(p, centro, r)
@@ -266,8 +287,10 @@ cancion({ id = 354, nombre = "Redoble", palabras = "redoble", seq = "RRD", nivel
 		if not t then return false, "Necesitas un objetivo." end
 		if not aTiro(p, t, 1) then return false, "Tienes que estar al lado de tu objetivo." end
 		m = m * Talentos.mult(p, "redoble_firme", 0.04)
-		doTargetCombatHealth(p, t, COMBAT_PHYSICALDAMAGE, -math.floor((15 + nv(p) * 2.6) * m), -math.floor((24 + nv(p) * 3.4) * m),
-			CONST_ME_GROUNDSHAKER)
+		Talentos.conCritico(p, 2 * Talentos.rango(p, "estribillo"), function() -- Estribillo (fila 3): crítico de Redoble
+			doTargetCombatHealth(p, t, COMBAT_PHYSICALDAMAGE, -math.floor((15 + nv(p) * 2.6) * m), -math.floor((24 + nv(p) * 3.4) * m),
+				CONST_ME_GROUNDSHAKER)
+		end)
 		local bono = 1.10 + 0.02 * Talentos.rango(p, "compas_vivo")
 		for _, c in ipairs(grupo(p, 3)) do
 			Magia.bono(c, "redoble", 6000, bono)
@@ -357,7 +380,7 @@ cancion({ id = 360, nombre = "Grito Agudo", palabras = "grito agudo", seq = "DDU
 		if Control.esJefe(t) then
 			Control.lento(t, 2000 * m, 0.3)
 		else
-			Control.inmovil(t, 2000 * m, CONST_ME_STUN)
+			aturdir(p, t, 2000 * m, CONST_ME_STUN, {})
 			Magia.silenciar(t, 2000 * m)
 		end
 		return true
@@ -368,7 +391,7 @@ cancion({ id = 361, nombre = "Balada de Valor", palabras = "balada de valor", se
 	texto = "Tu grupo a 4 casillas recibe un 10 % menos de daño durante 12 s.",
 	f = function(p, ctx, m)
 		for _, c in ipairs(grupo(p, 4)) do
-			amparar(c, 12000 * m, 0.9)
+			amparar(c, (12000 + 1000 * Talentos.rango(p, "canto_sostenido")) * m, 0.9) -- Canto Sostenido (Himno, fila 5)
 			ef(c:getPosition(), CONST_ME_BLOCKHIT)
 		end
 		return true
@@ -468,11 +491,12 @@ cancion({ id = 369, nombre = "Fermata", palabras = "fermata", seq = "LLRR", nive
 	f = function(p, ctx, m)
 		local l = enemigosDe(p, nil, 3)
 		if #l == 0 then return false, "No hay enemigos cerca." end
+		local eco = {}
 		for _, c in ipairs(l) do
 			if Control.esJefe(c) then
 				Control.lento(c, 3000 * m, 0.4)
 			else
-				Control.inmovil(c, 3000 * m, CONST_ME_SOUND_WHITE)
+				aturdir(p, c, 3000 * m, CONST_ME_SOUND_WHITE, eco)
 			end
 		end
 		return true
@@ -550,9 +574,10 @@ cancion({ id = 374, nombre = "Golpe de Platillo", palabras = "golpe de platillo"
 		if not aTiro(p, t, 1) then return false, "Tienes que estar al lado de tu objetivo." end
 		doTargetCombatHealth(p, t, COMBAT_PHYSICALDAMAGE, -math.floor((18 + nv(p) * 3.1) * m), -math.floor((29 + nv(p) * 4.1) * m),
 			CONST_ME_EXPLOSIONHIT)
+		local eco = {}
 		for _, c in ipairs(enemigosDe(p, nil, 1)) do
 			if not Control.esJefe(c) then
-				Control.inmovil(c, 2000, CONST_ME_STUN)
+				aturdir(p, c, 2000, CONST_ME_STUN, eco)
 			end
 		end
 		return true
@@ -606,11 +631,12 @@ cancion({ id = 377, nombre = "Grito Aturdidor", palabras = "grito aturdidor", se
 	f = function(p, ctx, m)
 		local l = enemigosDe(p, nil, 2)
 		if #l == 0 then return false, "No hay enemigos cerca." end
+		local eco = {}
 		for _, c in ipairs(l) do
 			if Control.esJefe(c) then
 				Control.lento(c, 3000 * m, 0.3)
 			else
-				Control.inmovil(c, 3000 * m, CONST_ME_STUN)
+				aturdir(p, c, 3000 * m, CONST_ME_STUN, eco)
 				Magia.silenciar(c, 3000 * m)
 			end
 		end
@@ -651,7 +677,7 @@ cancion({ id = 379, nombre = "Nana Sanadora", palabras = "nana sanadora", seq = 
 	grupo = "healing", aprende = true, familia = "himno", rama = "himno", talento = "nana_sanadora",
 	texto = "Al compañero con menos vida a 5 casillas (o a ti): cura cada 2 s durante 12 s.",
 	f = function(p, ctx, m)
-		local t = masHerido(p, 5)
+		local t = masHerido(p, 5 + Talentos.rango(p, "oido_atento")) -- Oído Atento (fila 3): 1-3 casillas más
 		p:getPosition():sendDistanceEffect(t:getPosition(), Bardo.MIS.dorada)
 		regenerar(p, t, 6, 2000, (6 + nv(p) * 1.2) * m, (8 + nv(p) * 1.5) * m)
 		ef(t:getPosition(), Bardo.EF.himno)
@@ -663,7 +689,7 @@ cancion({ id = 380, nombre = "Coral", palabras = "coral", seq = "UDUD", nivel = 
 	texto = "Tu grupo a 4 casillas recibe un escudo que absorbe 20 + 3 por nivel de daño durante 10 s.",
 	f = function(p, ctx, m)
 		for _, c in ipairs(grupo(p, 4)) do
-			Talentos.escudo(c, (20 + nv(p) * 3) * m, 10000, "coral")
+			Talentos.escudo(c, (20 + nv(p) * 3) * m, 10000 + 1000 * Talentos.rango(p, "canto_sostenido"), "coral")
 			ef(c:getPosition(), CONST_ME_MAGIC_BLUE)
 		end
 		return true
@@ -733,6 +759,14 @@ local function multiplicador(p, d, ctx)
 	local m = ctx.afinada and Bardo.AFINADA or 1
 	if d.familia and Bardo.familia(p) == d.familia then
 		m = m * 1.10
+	end
+	if d.grupo == "healing" then
+		m = m * Talentos.mult(p, "himno_eterno", 0.02) -- Himno Eterno (Himno, fila 6): curas por canción
+	elseif d.grupo == "attack" and d.familia ~= "guerra" then
+		m = m * Talentos.mult(p, "maestro_disonancia", 0.02) -- Maestro de la Disonancia (fila 6): canciones de sonido
+	end
+	if d.id == 366 or d.id == 371 then
+		m = m * Talentos.mult(p, "armonico", 0.04) -- Armónico (Disonancia, fila 5): Réquiem y Lamento
 	end
 	return m * (ctx.eco or 1)
 end

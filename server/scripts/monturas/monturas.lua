@@ -281,7 +281,7 @@ do
 		end
 		ganador:getPosition():sendMagicEffect(CONST_ME_FIREWORK_YELLOW)
 		aviso(ganador, ("¡Entre los restos de %s encuentras %s! Úsalo desde nivel %d para domar una montura.")
-			:format(monster:getName(), ItemType(trofeo):getName(), Monturas.NIVEL_RARA))
+			:format(Nombres and Nombres.ver(monster:getName()) or monster:getName(), ItemType(trofeo):getName(), Monturas.NIVEL_RARA))
 	end
 	matar:register()
 end

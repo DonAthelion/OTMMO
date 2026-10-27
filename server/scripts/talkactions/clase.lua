@@ -3,7 +3,7 @@
 -- Los valores base deben coincidir con CLASES en server/cuentas/cuentas.py.
 -- arma/escudo: los del kit inicial de Tibia para esa vocación (send_first_items.lua), equipados en mano.
 local CLASES = {
-	guardian = { vocacion = 4, nombre = "Guardian", vida = 300, mana = 40, arma = 7773, escudo = 3425 }, -- steel axe, dwarven shield
+	guardian = { vocacion = 4, nombre = "Guardi\225n", vida = 300, mana = 40, arma = 7773, escudo = 3425 }, -- steel axe, dwarven shield
 	druida = { vocacion = 2, nombre = "Druida", vida = 200, mana = 160, arma = 3066 }, -- snakebite rod
 	hechicero = { vocacion = 1, nombre = "Hechicero", vida = 180, mana = 180, arma = 3074 }, -- wand of vortex
 	cazador = { vocacion = 3, nombre = "Cazador", vida = 220, mana = 110, arma = 3350, municion = 3447 }, -- bow + 100 flechas

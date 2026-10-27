@@ -215,7 +215,7 @@ local NPCS = {
 		end,
 	}),
 	crear({
-		nombre = "Ines", descripcion = "Ines, la boticaria de Puerta Vieja",
+		nombre = "Ines", descripcion = "Inés, la boticaria de Puerta Vieja",
 		outfit = ropa(140, 0, 94, 94, 76),
 		voz = "Para el miedo no tengo nada. Para lo demás, sí.",
 		saludo = "Botica, |PLAYERNAME|. ¿Quieres {comerciar}? Compro polvo de {hueso} de las Catacumbas.",
@@ -273,7 +273,7 @@ local NPCS = {
 		end,
 	}),
 	crear({
-		nombre = "Fabian", descripcion = "Fabian, escribano de los sellos",
+		nombre = "Fabian", descripcion = "Fabián, escribano de los sellos",
 		outfit = ropa(129, 0, 79, 79, 76),
 		voz = "Un sello de cera no es moneda. Pero se cambia.",
 		saludo = "Escribanía de los Sellos, |PLAYERNAME|. Di {cambiar} y te doy oro por cada sello de cera, o {materiales} por tres.",

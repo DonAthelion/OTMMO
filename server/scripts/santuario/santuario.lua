@@ -224,7 +224,7 @@ local function porVocacion(inst, base)
 	end
 end
 local function sanador(inst)
-	return porVocacion(inst, 2) or inst:vivos()[1]
+	return Combate.sanadorDe(inst:vivos()) or inst:vivos()[1] -- por rama o rol (combate.lua): también el Bardo de Himno
 end
 local function adds(inst, j, nombre, lista, n, presa)
 	for i = 1, n do

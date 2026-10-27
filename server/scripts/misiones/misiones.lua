@@ -190,7 +190,10 @@ end
 -- Nombre visible de quien da o recibe: un NPC o un tablón.
 local function quien(clave)
 	local t = clave:match("^tablon:(.+)$")
-	return t and Misiones.TABLONES[t] and Misiones.TABLONES[t].nombre or clave
+	if t then
+		return Misiones.TABLONES[t] and Misiones.TABLONES[t].nombre or clave
+	end
+	return Nombres and Nombres.ver(clave) or clave -- nombres.lua: «Nuno» -> «Nuño» (el nombre que ve el cliente sobre el NPC)
 end
 
 -- «a Brann» / «en el tablón de la Aldea»: para «Entrega …» y «Vuelve …».
@@ -414,7 +417,12 @@ function Misiones.enviarEstado(player)
 			marcas[m.da] = "!"
 		end
 	end
-	enviar(player, "E", { activas = activas, marcas = marcas })
+	-- el cliente casa las marcas con el nombre que ve sobre el NPC (el visible de nombres.lua) y con el «npc» de mapa.lua
+	local visibles = {}
+	for k, v in pairs(marcas) do
+		visibles[k:find("^tablon:") and k or quien(k)] = v
+	end
+	enviar(player, "E", { activas = activas, marcas = visibles })
 end
 
 local function ventana(player, m, modo)

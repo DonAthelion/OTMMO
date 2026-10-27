@@ -44,7 +44,7 @@ local CFG = {
 	HAZ_CADA = 24000, HAZ_3 = 18000, HAZ_2J = 30000, HAZ_AVISO = 2000, HAZ_MS = 5000, HAZ_PCT = 55, CALOR_PASIVO = 8000,
 	TRANSICION_MS = 3000,
 }
-local NOMBRE = "La Fundicion del Sol Roto"
+local NOMBRE = "La Fundición del Sol Roto"
 local LOOK = { hurgon = 277, vitra = 138, urd = 66 }
 local ORO, ACEITE, LENTE = 3031, 16130, 16119
 
@@ -226,7 +226,7 @@ local function porVocacion(inst, base)
 	end
 end
 local function sanador(inst)
-	return porVocacion(inst, 2) or inst:vivos()[1]
+	return Combate.sanadorDe(inst:vivos()) or inst:vivos()[1] -- por rama o rol (combate.lua): también el Bardo de Himno
 end
 local function adds(inst, j, nombre, lista, n, presa)
 	for i = 1, n do

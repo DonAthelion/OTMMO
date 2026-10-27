@@ -23,7 +23,11 @@ local function cp(s)
 end
 
 local function limpio(s)
-	return (cp(s):gsub("[|^~]", ""))
+	local t = cp(s)
+	if Nombres and Nombres.texto then -- nombres.lua: «Capitan Neral» -> «Capitán Neral» (claves de monstruo a nombre visible)
+		t = Nombres.texto(t)
+	end
+	return (t:gsub("[|^~]", ""))
 end
 Cine.limpio = limpio -- también lo usa la sala de entrada a dungeons (sala_dungeon.lua)
 

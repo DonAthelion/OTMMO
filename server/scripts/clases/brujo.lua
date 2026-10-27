@@ -20,8 +20,12 @@ local OPCODE = 120
 -- Reserva de Ceniza -------------------------------------------------------------------------------------------------
 local reserva = {} -- [playerId] = n
 
-function Brujo.reservaMax(p)
-	return math.floor(p:getMaxHealth() * 0.3)
+function Brujo.reservaMax(p) -- Pozo Abierto (Brasa, fila 6): guarda un 4-20 % más
+	return math.floor(p:getMaxHealth() * 0.3 * Talentos.mult(p, "pozo_abierto", 0.04))
+end
+
+function Brujo.esCarcelero(n)
+	return n == CARCELERO
 end
 
 function Brujo.reserva(p)
@@ -96,6 +100,11 @@ end
 -- crece (Agonía): cada golpe vale «crece» veces el anterior. restan = golpes que faltan (Podredumbre los hace de golpe).
 local dots = {} -- [clave «pid:mid:tipo»] = { golpes, restan, valor, salta, crece, pid, mid } mientras dure
 Brujo.dots = dots
+
+-- ¿Lleva m tu Marca de Ceniza (Marca o Plaga)? Tierra Muerta y Cosecha (talentos/efectos.lua).
+function Brujo.marcado(p, m)
+	return dots[p:getId() .. ":" .. m:getId() .. ":marca"] ~= nil
+end
 function Brujo.dot(p, objetivo, tipo, golpes, valor, salta, crece)
 	local pid, mid = p:getId(), objetivo:getId()
 	local clave = pid .. ":" .. mid .. ":" .. tipo
@@ -110,8 +119,12 @@ function Brujo.dot(p, objetivo, tipo, golpes, valor, salta, crece)
 			if pl and d.salta and ob == nil then
 				-- el objetivo murió: la peste busca al enemigo más cercano a 4 casillas (getSpectators devolvía monstruos
 				-- más lejos del radio pedido: Control.enemigos filtra la distancia a mano)
-				local cerca = Control.enemigos(pl:getPosition(), 4, { [mid] = true })[1]
-				if cerca then
+				-- Contagio Gris (Marchitez, fila 5): la Peste Gris salta a 1-5 enemigos más
+				local n = 1 + (tipo == "peste" and Talentos.rango(pl, "contagio_gris") or 0)
+				for i, cerca in ipairs(Control.enemigos(pl:getPosition(), 4, { [mid] = true })) do
+					if i > n then
+						break
+					end
 					cerca:getPosition():sendMagicEffect(CONST_ME_SMALLCLOUDS)
 					Brujo.dot(pl, cerca, tipo, d.golpes, d.valor, tipo == "contagio") -- Ceniza Contagiosa sigue saltando
 				end
@@ -119,7 +132,9 @@ function Brujo.dot(p, objetivo, tipo, golpes, valor, salta, crece)
 			return
 		end
 		local v = math.max(1, math.floor(d.valor))
-		doTargetCombatHealth(pl, ob, COMBAT_DEATHDAMAGE, -v, -v, CONST_ME_SMALLCLOUDS)
+		Talentos.conCritico(pl, Talentos.rango(pl, "pudricion"), function() -- Pudrición (fila 3): crítico en el tiempo
+			doTargetCombatHealth(pl, ob, COMBAT_DEATHDAMAGE, -v, -v, CONST_ME_SMALLCLOUDS)
+		end)
 		Brujo.sumarReserva(pl, v * 0.25)
 		d.restan = restan - 1
 		if d.crece then
@@ -240,6 +255,7 @@ do
 		end
 		local id = variant:getNumber()
 		local carga = 1500 - 100 * Talentos.rango(player, "mano_presta")
+		Talentos.devolverMana(player, 15 * 0.04 * Talentos.rango(player, "combustible_gris")) -- Combustible Gris (fila 4)
 		return Lanzamiento.iniciar(player, 216, 15, "Saeta de Ceniza", carga, function(p)
 			if Creature(id) then
 				combat:execute(p, Variant(id))
@@ -295,6 +311,7 @@ do
 			return false
 		end
 		local pid = player:getId()
+		Talentos.devolverMana(player, 20 * 0.04 * Talentos.rango(player, "aliento_hondo")) -- Aliento Hondo (fila 4)
 		for _, ms in ipairs({ 1000, 2000 }) do
 			addEvent(function()
 				local p, ob = Player(pid), Creature(id)
@@ -339,6 +356,12 @@ do
 		end
 		p:addMana(math.floor(p:getMaxMana() * 0.15))
 		p:getPosition():sendMagicEffect(CONST_ME_MAGIC_RED)
+		local ph = Talentos.rango(p, "pacto_hondo") -- Pacto Hondo (Vínculo, fila 3): también cura a tu invocación
+		local d = ph > 0 and demonioDe(p)
+		if d then
+			d:addHealth(math.floor(d:getMaxHealth() * 0.10 * ph))
+			d:getPosition():sendMagicEffect(CONST_ME_MAGIC_RED)
+		end
 		return true
 	end
 	base(spell, { nombre = "Tributo Gris", palabras = "tributo gris", grupo = "support", id = 219, espera = 15, mana = 0, solo = true })
@@ -480,7 +503,9 @@ do
 			return false
 		end
 		return Lanzamiento.iniciar(p, 214, 50, "Llamar al Carcelero", 2000, function(pl)
-			invocar(pl, CARCELERO)
+			if invocar(pl, CARCELERO) then
+				Brujo.legion(pl)
+			end
 		end)
 	end
 	spell:needLearn(true)
@@ -515,8 +540,19 @@ do
 				return
 			end
 			extra[pl:getId()] = Brujo.gastarReserva(pl, Brujo.reserva(pl))
-			combat:execute(pl, Variant(ob:getPosition()))
+			local centro = ob:getPosition()
+			combat:execute(pl, Variant(centro))
 			extra[pl:getId()] = nil
+			local av = Talentos.rango(pl, "ascuas_vivas") -- Ascuas Vivas (fila 5): el suelo arde 1-5 s
+			if av > 0 then
+				local pid, l = pl:getId(), pl:getLevel()
+				Magia.repetir(av, 1000, function()
+					local q = Player(pid)
+					if not q then return false end
+					Magia.pintar(centro, 1, CONST_ME_HITBYFIRE)
+					Magia.area(q, centro, 1, COMBAT_FIREDAMAGE, 8 + l, 8 + l, CONST_ME_NONE)
+				end)
+			end
 		end)
 	end
 	spell:needLearn(true)
@@ -554,6 +590,27 @@ demonio(SIERVO, "un siervo del pozo", 2010, -- Segundo Siervo (Vínculo): un Tiz
 	{ { name = "combat", interval = 2000, chance = 100, type = COMBAT_FIREDAMAGE, minDamage = -5, maxDamage = -13, range = 5,
 		shootEffect = CONST_ANI_FIRE, effect = CONST_ME_HITBYFIRE, target = true } },
 	{ defense = 4, armor = 4 }, 3, "Ceniza... ceniza...")
+
+-- Legión (Vínculo, fila 5): al llamar al Carcelero aparecen 1/1/2/2/3 Siervos menores 15 s.
+function Brujo.legion(p)
+	local n = ({ 1, 1, 2, 2, 3 })[Talentos.rango(p, "legion")] or 0
+	for _ = 1, n do
+		local d = Game.createMonster(SIERVO, p:getPosition(), true, false, p)
+		if d then
+			Brujo.ajustarDemonio(d, p)
+			d:setMaxHealth(math.floor(d:getMaxHealth() / 2))
+			d:getPosition():sendMagicEffect(CONST_ME_MORTAREA)
+			local sid = d:getId()
+			addEvent(function()
+				local s2 = Creature(sid)
+				if s2 then
+					s2:getPosition():sendMagicEffect(CONST_ME_POFF)
+					s2:remove()
+				end
+			end, 15000)
+		end
+	end
+end
 
 -- Hechizos de clase de nivel 15-100 (tanda 2 del 23-oct; diseño: vault OT-MMO/clases/hechizos-por-nivel.md):
 -- maldiciones, daño en el tiempo e invocaciones. Se aprenden con el maestro de clase (needLearn; precios en
@@ -649,6 +706,7 @@ do
 		if desdeViejo then
 			Control.cobrarMana(player, 7) -- la vieja cuesta 15; la Gran, 22
 		end
+		Talentos.devolverMana(player, 22 * 0.04 * Talentos.rango(player, "combustible_gris")) -- Combustible Gris
 		Control.espera(player, 216, 2000)
 		Control.espera(player, 263, 2000)
 		return Lanzamiento.iniciar(player, desdeViejo and 216 or 263, 22, "Gran Saeta de Ceniza", carga, function(p)

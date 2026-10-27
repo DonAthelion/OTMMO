@@ -308,7 +308,7 @@ local NPCS = {
 		nombre = "Dagra", descripcion = "Dagra, orca libre, delegada de los Libres de Hondahierro",
 		outfit = { lookType = 6 },
 		voz = "Ni una cadena más. Ni aquí ni en Hondahierro.",
-		saludo = "Cobertizo de los Libres, |PLAYERNAME|. Si vienes a ayudar a los {cautivos}, pasa. Si vienes del {Hollin}, vete.",
+		saludo = "Cobertizo de los Libres, |PLAYERNAME|. Si vienes a ayudar a los {cautivos}, pasa. Si vienes del {Hollín}, vete.",
 		adios = "Que nadie te ponga grilletes.",
 		responder = function(npc, player, msg, h)
 			if msg:find("cautivo") then

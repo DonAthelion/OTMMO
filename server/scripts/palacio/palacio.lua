@@ -210,7 +210,7 @@ local function porVocacion(inst, base)
 	end
 end
 local function sanador(inst)
-	return porVocacion(inst, 2) or inst:vivos()[1]
+	return Combate.sanadorDe(inst:vivos()) or inst:vivos()[1] -- por rama o rol (combate.lua): también el Bardo de Himno
 end
 local function adds(inst, j, nombre, lista, n, presa)
 	for i = 1, n do
@@ -363,7 +363,7 @@ local function veredicto(inst, j, m)
 	local vivos = enArena(inst, "jurada")
 	if #vivos == 0 then return end
 	local cand = {}
-	for _, p in ipairs(vivos) do if p:getVocation():getBaseId() ~= 4 then cand[#cand + 1] = p end end
+	for _, p in ipairs(vivos) do if not Combate.esTanque(p) then cand[#cand + 1] = p end end
 	if #cand == 0 then cand = vivos end
 	for i = #cand, 2, -1 do local k = math.random(i); cand[i], cand[k] = cand[k], cand[i] end
 	local n = (j.fase == 3 and #vivos >= 3) and 2 or 1

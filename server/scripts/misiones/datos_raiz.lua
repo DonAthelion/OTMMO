@@ -110,7 +110,7 @@ local LISTA = {
 			{ tipo = "matar", monstruo = "Oso de Musgo", n = 10, texto = "Osos de musgo" },
 		},
 		recompensa = { exp = 34000, oro = 290, elegir = porClase(E54, 2, "cuerpo", "arma") },
-		intro = "Sauco, el herbolario, necesita savia. Brota en los troncos de la Ribera y del bosque, pero los osos de musgo no dejan acercarse. Seis frascos.",
+		intro = "Saúco, el herbolario, necesita savia. Brota en los troncos de la Ribera y del bosque, pero los osos de musgo no dejan acercarse. Seis frascos.",
 		progreso = "La savia ámbar asoma en la Ribera de las Lianas y en los Mil Troncos (y en las Galerías de Savia de la Senda). Los osos, en el bosque y los Claros.",
 		final = "La savia es lo que la Raíz devuelve del recuerdo jurado. No desaparece: se vuelve savia. Aquí lo dado no se pierde, se guarda.",
 	},
@@ -373,9 +373,9 @@ local LISTA = {
 		da = "tablon:raiz", recibe = "tablon:raiz", nivel = 52, nivelRec = 52, previa = "raiz4", repetible = "diaria",
 		objetivos = { { tipo = "recoger", objeto = "savia", n = 8, texto = "Frascos de savia ámbar" } },
 		recompensa = { exp = 18000, oro = 270 },
-		intro = "SE PIDE. Ocho frascos de savia ámbar para Sauco. Cobrar en este atril. (Un encargo por día.)",
+		intro = "SE PIDE. Ocho frascos de savia ámbar para Saúco. Cobrar en este atril. (Un encargo por día.)",
 		progreso = "La savia asoma en la Ribera, en los Mil Troncos y en las Galerías de Savia.",
-		final = "Sauco dejó la paga y un frasco vacío, para la próxima.",
+		final = "Saúco dejó la paga y un frasco vacío, para la próxima.",
 	},
 	{
 		id = "raiz_d3", nombre = "Dos piedras, un lazo", zona = Z,
@@ -402,7 +402,7 @@ local LISTA = {
 		recompensa = { exp = 22000, oro = 330 },
 		intro = "SE PIDE. Diez dríadas marchitas menos en la Cañada. Cobrar en este atril. (Un encargo por día.)",
 		progreso = "Las dríadas marchitas cantan junto a las cascadas y en las Calvas.",
-		final = "Sauco dejó la paga y un bálsamo de calma.",
+		final = "Saúco dejó la paga y un bálsamo de calma.",
 	},
 }
 for _, m in ipairs(LISTA) do

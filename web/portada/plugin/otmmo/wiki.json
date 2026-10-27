@@ -112,7 +112,7 @@
    "nivel_rama": 10,
    "hechizos": [
     {
-     "nombre": "Provocacion",
+     "nombre": "Provocación",
      "palabras": "provocar",
      "nivel": 1,
      "mana": 10,
@@ -396,7 +396,7 @@
    "nivel_rama": 10,
    "hechizos": [
     {
-     "nombre": "Curacion Directa",
+     "nombre": "Curación Directa",
      "palabras": "curar",
      "nivel": 1,
      "mana": 15,
@@ -409,7 +409,7 @@
      "texto": "Cura a un aliado por su nombre (o a sí mismo)."
     },
     {
-     "nombre": "Regeneracion",
+     "nombre": "Regeneración",
      "palabras": "regenerar",
      "nivel": 1,
      "mana": 25,
@@ -422,7 +422,7 @@
      "texto": "El druida y los jugadores a su alrededor recuperan vida durante 12 segundos. Tiene carga."
     },
     {
-     "nombre": "Raices",
+     "nombre": "Raíces",
      "palabras": "raices",
      "nivel": 1,
      "mana": 15,
@@ -2194,24 +2194,24 @@
     26
    ],
    "jugadores": 4,
-   "lema": "Bajo el puerto duerme un rey que ya no recuerda quién fue.",
+   "lema": "Bajo el puerto duerme un rey que ya no recuerda quién fue. Tres pisos, tres jefes, 20-25 min. Si caes, vuelves a la última hoguera.",
    "jefe": "Rey Hueco",
    "mecanicas": "Tajo · siervos · Marca de la Muerte",
    "encuentros": [
-    "La Guardia de Huesos",
-    "El Osario",
+    "Capitán Osario (la sala de la guardia)",
+    "Campeón Caído (la fosa del osario)",
     "El trono del Rey Hueco"
    ],
    "jefes": [
-    "Capitan Osario",
-    "Campeon Caido",
+    "Capitán Osario",
+    "Campeón Caído",
     "Rey Hueco"
    ],
    "heroica": true
   },
   {
    "id": "abadia",
-   "nombre": "La Abadia Sumergida",
+   "nombre": "La Abadía Sumergida",
    "region": "Marismas de Cenagal",
    "nivel": [
     26,
@@ -2227,7 +2227,7 @@
     "Madre Sorda (la Sala capitular)"
    ],
    "jefes": [
-    "El Sacristan",
+    "El Sacristán",
     "El Campanero",
     "Madre Sorda"
    ],
@@ -2235,7 +2235,7 @@
   },
   {
    "id": "bastion",
-   "nombre": "El Bastion del Campanario Hundido",
+   "nombre": "El Bastión del Campanario Hundido",
    "region": "Costa de las Campanas",
    "nivel": [
     36,
@@ -2243,7 +2243,7 @@
    ],
    "jugadores": 4,
    "lema": "La campana sigue tocando bajo el agua. Neral la oye contar. Tres jefes, ~25 min. Si caes, vuelves a la última hoguera.",
-   "jefe": "Capitan Neral",
+   "jefe": "Capitán Neral",
    "mecanicas": "Luces falsas · la campana tres y uno · la brecha al mar",
    "encuentros": [
     "Brea (la Dársena)",
@@ -2253,13 +2253,13 @@
    "jefes": [
     "Brea",
     "El Archivero",
-    "Capitan Neral"
+    "Capitán Neral"
    ],
    "heroica": true
   },
   {
    "id": "fundicion",
-   "nombre": "La Fundicion del Sol Roto",
+   "nombre": "La Fundición del Sol Roto",
    "region": "Cicatriz de Vidrio",
    "nivel": [
     46,
@@ -2275,7 +2275,7 @@
     "Maese Urd (la Cámara del Sol Roto)"
    ],
    "jefes": [
-    "Hurgon",
+    "Hurgón",
     "Vitra",
     "Maese Urd"
    ],
@@ -2291,7 +2291,7 @@
    ],
    "jugadores": 4,
    "lema": "Lo que se jura entre todos, entre todos se carga. Tres jefes, ~30 min. Si caes, vuelves a la última hoguera.",
-   "jefe": "Guardian de Corteza",
+   "jefe": "Guardián de Corteza",
    "mecanicas": "El Golpe de la Raíz · la muda · el juramento roto",
    "encuentros": [
     "Cardo el Podador (el Jardín Podado)",
@@ -2301,7 +2301,7 @@
    "jefes": [
     "Cardo el Podador",
     "Mirra la Tejedora",
-    "Guardian de Corteza"
+    "Guardián de Corteza"
    ],
    "heroica": true
   },
@@ -2412,7 +2412,7 @@
  },
  "monstruos": [
   {
-   "nombre": "Jabali de los Vinedos",
+   "nombre": "Jabalí de los Viñedos",
    "region": "Ruinas de Ardamar",
    "dungeon": null,
    "zona": "Viñedos, Costa y Campiña (80-84)",
@@ -2439,7 +2439,7 @@
    "jefe": false
   },
   {
-   "nombre": "Penitente del Conclave",
+   "nombre": "Penitente del Cónclave",
    "region": "Ruinas de Ardamar",
    "dungeon": null,
    "zona": "Viñedos, Costa y Campiña (80-84)",
@@ -2466,7 +2466,7 @@
    "jefe": false
   },
   {
-   "nombre": "Anima de Jurado",
+   "nombre": "Ánima de Jurado",
    "region": "Ruinas de Ardamar",
    "dungeon": null,
    "zona": "Arrabales, Coto, Colina y Catacumbas (82-90)",
@@ -2484,7 +2484,7 @@
    "jefe": false
   },
   {
-   "nombre": "Guardian de las Catacumbas",
+   "nombre": "Guardián de las Catacumbas",
    "region": "Ruinas de Ardamar",
    "dungeon": null,
    "zona": "Arrabales, Coto, Colina y Catacumbas (82-90)",
@@ -2511,7 +2511,7 @@
    "jefe": false
   },
   {
-   "nombre": "El Gran Chambelan",
+   "nombre": "El Gran Chambelán",
    "region": "Ruinas de Ardamar",
    "dungeon": null,
    "zona": "Jefe de mundo",
@@ -2655,7 +2655,7 @@
    "jefe": false
   },
   {
-   "nombre": "Caiman de Ria",
+   "nombre": "Caimán de Ría",
    "region": "Marismas de Cenagal",
    "dungeon": null,
    "zona": "Juncales del Norte (20-23)",
@@ -2835,7 +2835,7 @@
    "jefe": false
   },
   {
-   "nombre": "Ciclope de Carga",
+   "nombre": "Cíclope de Carga",
    "region": "Cicatriz de Vidrio",
    "dungeon": null,
    "zona": "Llanura, Escoriales y Venas 8 (40-43)",
@@ -2844,7 +2844,7 @@
    "jefe": false
   },
   {
-   "nombre": "Ciclope Fundidor",
+   "nombre": "Cíclope Fundidor",
    "region": "Cicatriz de Vidrio",
    "dungeon": null,
    "zona": "Llanura, Escoriales y Venas 8 (40-43)",
@@ -2862,7 +2862,7 @@
    "jefe": false
   },
   {
-   "nombre": "Arana de Cristal",
+   "nombre": "Araña de Cristal",
    "region": "Cicatriz de Vidrio",
    "dungeon": null,
    "zona": "Llanura, Escoriales y Venas 8 (40-43)",
@@ -2988,7 +2988,7 @@
    "jefe": false
   },
   {
-   "nombre": "Gargola de la Atalaya",
+   "nombre": "Gárgola de la Atalaya",
    "region": "Costa de las Campanas",
    "dungeon": null,
    "zona": "Cornisa de las Gaviotas (31-34, piso 6)",
@@ -3033,7 +3033,7 @@
    "jefe": false
   },
   {
-   "nombre": "Corredor del Hollin",
+   "nombre": "Corredor del Hollín",
    "region": "Costa de las Campanas",
    "dungeon": null,
    "zona": "Altos del Raque y Playa de los Naufragios (32-37)",
@@ -3051,7 +3051,7 @@
    "jefe": false
   },
   {
-   "nombre": "Naufrago Descarnado",
+   "nombre": "Náufrago Descarnado",
    "region": "Costa de las Campanas",
    "dungeon": null,
    "zona": "Rocas de la Campana y Gruta de los Náufragos (34-40)",
@@ -3069,7 +3069,7 @@
    "jefe": false
   },
   {
-   "nombre": "Eco de la Guarnicion",
+   "nombre": "Eco de la Guarnición",
    "region": "Costa de las Campanas",
    "dungeon": null,
    "zona": "Rocas de la Campana y Gruta de los Náufragos (34-40)",
@@ -3078,7 +3078,7 @@
    "jefe": false
   },
   {
-   "nombre": "Murcielago de Gruta",
+   "nombre": "Murciélago de Gruta",
    "region": "Costa de las Campanas",
    "dungeon": null,
    "zona": "Rocas de la Campana y Gruta de los Náufragos (34-40)",
@@ -3132,7 +3132,7 @@
    "jefe": false
   },
   {
-   "nombre": "Arpia del Viento",
+   "nombre": "Arpía del Viento",
    "region": "Mesetas del Viento Roto",
    "dungeon": null,
    "zona": "Costa de los Pecios y Llanos del Viento (70-73)",
@@ -3159,7 +3159,7 @@
    "jefe": false
   },
   {
-   "nombre": "Buscador del Conclave",
+   "nombre": "Buscador del Cónclave",
    "region": "Mesetas del Viento Roto",
    "dungeon": null,
    "zona": "Costa de los Pecios y Llanos del Viento (70-73)",
@@ -3168,7 +3168,7 @@
    "jefe": false
   },
   {
-   "nombre": "Ciclope de las Fallas",
+   "nombre": "Cíclope de las Fallas",
    "region": "Mesetas del Viento Roto",
    "dungeon": null,
    "zona": "Cañón, mesetas y Fallas (72-80)",
@@ -3330,7 +3330,7 @@
    "jefe": true
   },
   {
-   "nombre": "Cuerpo Fructifero",
+   "nombre": "Cuerpo Fructífero",
    "region": "Bóvedas de Micelio",
    "dungeon": null,
    "zona": "Jefe de mundo",
@@ -3348,7 +3348,7 @@
    "jefe": true
   },
   {
-   "nombre": "Retono Arraigado",
+   "nombre": "Retoño Arraigado",
    "region": "Isla de la Raíz Antigua",
    "dungeon": null,
    "zona": "Ribera, Mil Troncos y Senda 8-9 (50-54)",
@@ -3366,7 +3366,7 @@
    "jefe": false
   },
   {
-   "nombre": "Luciernaga Gigante",
+   "nombre": "Luciérnaga Gigante",
    "region": "Isla de la Raíz Antigua",
    "dungeon": null,
    "zona": "Ribera, Mil Troncos y Senda 8-9 (50-54)",
@@ -3420,7 +3420,7 @@
    "jefe": false
   },
   {
-   "nombre": "Driada Marchita",
+   "nombre": "Dríada Marchita",
    "region": "Isla de la Raíz Antigua",
    "dungeon": null,
    "zona": "Claros, Cañada, Calvas y Senda 10-12 (53-60)",
@@ -3438,7 +3438,7 @@
    "jefe": false
   },
   {
-   "nombre": "Ent de Raiz",
+   "nombre": "Ent de Raíz",
    "region": "Isla de la Raíz Antigua",
    "dungeon": null,
    "zona": "Claros, Cañada, Calvas y Senda 10-12 (53-60)",
@@ -3483,7 +3483,7 @@
    "jefe": true
   },
   {
-   "nombre": "Retono del Tronco",
+   "nombre": "Retoño del Tronco",
    "region": "Isla de la Raíz Antigua",
    "dungeon": null,
    "zona": "Jefe de mundo",
@@ -3501,7 +3501,7 @@
    "jefe": false
   },
   {
-   "nombre": "Necrofago",
+   "nombre": "Necrófago",
    "region": "Refugio",
    "dungeon": null,
    "zona": null,
@@ -3510,7 +3510,7 @@
    "jefe": false
   },
   {
-   "nombre": "Caballero Caido",
+   "nombre": "Caballero Caído",
    "region": "Refugio",
    "dungeon": null,
    "zona": null,
@@ -3564,7 +3564,7 @@
    "jefe": false
   },
   {
-   "nombre": "Chaman Orco",
+   "nombre": "Chamán Orco",
    "region": "Tierras Altas",
    "dungeon": null,
    "zona": "Desfiladero de los Colmillos (12-17)",
@@ -3717,7 +3717,7 @@
    "jefe": false
   },
   {
-   "nombre": "Elector del Conclave",
+   "nombre": "Elector del Cónclave",
    "region": "Umbral de Brasa",
    "dungeon": null,
    "zona": "Sendas del Cónclave, Campos de Escoria y la Grieta (93-98)",
@@ -3726,7 +3726,7 @@
    "jefe": false
   },
   {
-   "nombre": "Portaantorchas del Conclave",
+   "nombre": "Portaantorchas del Cónclave",
    "region": "Umbral de Brasa",
    "dungeon": null,
    "zona": "Sendas del Cónclave, Campos de Escoria y la Grieta (93-98)",
@@ -3753,7 +3753,7 @@
    "jefe": false
   },
   {
-   "nombre": "Igneo del Umbral",
+   "nombre": "Ígneo del Umbral",
    "region": "Umbral de Brasa",
    "dungeon": null,
    "zona": "Sendas del Cónclave, Campos de Escoria y la Grieta (93-98)",
@@ -3789,7 +3789,7 @@
    "jefe": false
   },
   {
-   "nombre": "El Fundidor del Conclave",
+   "nombre": "El Fundidor del Cónclave",
    "region": "Umbral de Brasa",
    "dungeon": null,
    "zona": "Jefe de mundo",
@@ -3798,7 +3798,7 @@
    "jefe": true
   },
   {
-   "nombre": "La Madre del Carbon",
+   "nombre": "La Madre del Carbón",
    "region": "Umbral de Brasa",
    "dungeon": null,
    "zona": "Jefe de mundo",
@@ -3879,7 +3879,7 @@
    "jefe": false
   },
   {
-   "nombre": "Maton",
+   "nombre": "Matón",
    "region": "Bosque del Tuerto",
    "dungeon": "fortaleza",
    "zona": null,
@@ -3906,7 +3906,7 @@
    "jefe": true
   },
   {
-   "nombre": "Capitan Osario",
+   "nombre": "Capitán Osario",
    "region": "Vigilia (bajo el puerto)",
    "dungeon": "cripta",
    "zona": null,
@@ -3915,7 +3915,7 @@
    "jefe": true
   },
   {
-   "nombre": "Campeon Caido",
+   "nombre": "Campeón Caído",
    "region": "Vigilia (bajo el puerto)",
    "dungeon": "cripta",
    "zona": null,
@@ -3942,7 +3942,43 @@
    "jefe": true
   },
   {
-   "nombre": "Penitente de la Abadia",
+   "nombre": "Espectro Juramentado",
+   "region": "Vigilia (bajo el puerto)",
+   "dungeon": "cripta",
+   "zona": null,
+   "vida": 220,
+   "experiencia": 130,
+   "jefe": false
+  },
+  {
+   "nombre": "Guardia Hueco",
+   "region": "Vigilia (bajo el puerto)",
+   "dungeon": "cripta",
+   "zona": null,
+   "vida": 380,
+   "experiencia": 160,
+   "jefe": false
+  },
+  {
+   "nombre": "Doliente",
+   "region": "Vigilia (bajo el puerto)",
+   "dungeon": "cripta",
+   "zona": null,
+   "vida": 280,
+   "experiencia": 150,
+   "jefe": false
+  },
+  {
+   "nombre": "Necrófago del Osario",
+   "region": "Vigilia (bajo el puerto)",
+   "dungeon": "cripta",
+   "zona": null,
+   "vida": 300,
+   "experiencia": 120,
+   "jefe": false
+  },
+  {
+   "nombre": "Penitente de la Abadía",
    "region": "Marismas de Cenagal",
    "dungeon": "abadia",
    "zona": null,
@@ -3951,7 +3987,7 @@
    "jefe": false
   },
   {
-   "nombre": "Hermana de la Abadia",
+   "nombre": "Hermana de la Abadía",
    "region": "Marismas de Cenagal",
    "dungeon": "abadia",
    "zona": null,
@@ -3978,7 +4014,7 @@
    "jefe": false
   },
   {
-   "nombre": "Eco de la Abadia",
+   "nombre": "Eco de la Abadía",
    "region": "Marismas de Cenagal",
    "dungeon": "abadia",
    "zona": null,
@@ -3987,7 +4023,7 @@
    "jefe": false
   },
   {
-   "nombre": "El Sacristan",
+   "nombre": "El Sacristán",
    "region": "Marismas de Cenagal",
    "dungeon": "abadia",
    "zona": null,
@@ -4014,7 +4050,7 @@
    "jefe": true
   },
   {
-   "nombre": "Raquero del Bastion",
+   "nombre": "Raquero del Bastión",
    "region": "Costa de las Campanas",
    "dungeon": "bastion",
    "zona": null,
@@ -4023,7 +4059,7 @@
    "jefe": false
   },
   {
-   "nombre": "Raquero de Garfio del Bastion",
+   "nombre": "Raquero de Garfio del Bastión",
    "region": "Costa de las Campanas",
    "dungeon": "bastion",
    "zona": null,
@@ -4032,7 +4068,7 @@
    "jefe": false
   },
   {
-   "nombre": "Farolero del Bastion",
+   "nombre": "Farolero del Bastión",
    "region": "Costa de las Campanas",
    "dungeon": "bastion",
    "zona": null,
@@ -4041,7 +4077,7 @@
    "jefe": false
   },
   {
-   "nombre": "Eco de la Guarnicion del Bastion",
+   "nombre": "Eco de la Guarnición del Bastión",
    "region": "Costa de las Campanas",
    "dungeon": "bastion",
    "zona": null,
@@ -4050,7 +4086,7 @@
    "jefe": false
   },
   {
-   "nombre": "Amortajado del Bastion",
+   "nombre": "Amortajado del Bastión",
    "region": "Costa de las Campanas",
    "dungeon": "bastion",
    "zona": null,
@@ -4059,7 +4095,7 @@
    "jefe": false
   },
   {
-   "nombre": "Gargola del Bastion",
+   "nombre": "Gárgola del Bastión",
    "region": "Costa de las Campanas",
    "dungeon": "bastion",
    "zona": null,
@@ -4068,7 +4104,7 @@
    "jefe": false
   },
   {
-   "nombre": "Contramaestre del Bastion",
+   "nombre": "Contramaestre del Bastión",
    "region": "Costa de las Campanas",
    "dungeon": "bastion",
    "zona": null,
@@ -4122,7 +4158,7 @@
    "jefe": true
   },
   {
-   "nombre": "Capitan Neral",
+   "nombre": "Capitán Neral",
    "region": "Costa de las Campanas",
    "dungeon": "bastion",
    "zona": null,
@@ -4131,7 +4167,7 @@
    "jefe": true
   },
   {
-   "nombre": "Ciclope de Carga de la Fundicion",
+   "nombre": "Cíclope de Carga de la Fundición",
    "region": "Cicatriz de Vidrio",
    "dungeon": "fundicion",
    "zona": null,
@@ -4140,7 +4176,7 @@
    "jefe": false
   },
   {
-   "nombre": "Guardia Colmillo de la Fundicion",
+   "nombre": "Guardia Colmillo de la Fundición",
    "region": "Cicatriz de Vidrio",
    "dungeon": "fundicion",
    "zona": null,
@@ -4149,7 +4185,7 @@
    "jefe": false
   },
   {
-   "nombre": "Contrabandista de la Fundicion",
+   "nombre": "Contrabandista de la Fundición",
    "region": "Cicatriz de Vidrio",
    "dungeon": "fundicion",
    "zona": null,
@@ -4158,7 +4194,7 @@
    "jefe": false
   },
   {
-   "nombre": "Arana de Cristal de la Fundicion",
+   "nombre": "Araña de Cristal de la Fundición",
    "region": "Cicatriz de Vidrio",
    "dungeon": "fundicion",
    "zona": null,
@@ -4167,7 +4203,7 @@
    "jefe": false
   },
   {
-   "nombre": "Gusano de Fulgurita de la Fundicion",
+   "nombre": "Gusano de Fulgurita de la Fundición",
    "region": "Cicatriz de Vidrio",
    "dungeon": "fundicion",
    "zona": null,
@@ -4176,7 +4212,7 @@
    "jefe": false
   },
   {
-   "nombre": "Golem de Vidrio de la Fundicion",
+   "nombre": "Golem de Vidrio de la Fundición",
    "region": "Cicatriz de Vidrio",
    "dungeon": "fundicion",
    "zona": null,
@@ -4185,7 +4221,7 @@
    "jefe": false
   },
   {
-   "nombre": "Elemental de Destello de la Fundicion",
+   "nombre": "Elemental de Destello de la Fundición",
    "region": "Cicatriz de Vidrio",
    "dungeon": "fundicion",
    "zona": null,
@@ -4194,7 +4230,7 @@
    "jefe": false
   },
   {
-   "nombre": "Ciclope Fundidor de la Fundicion",
+   "nombre": "Cíclope Fundidor de la Fundición",
    "region": "Cicatriz de Vidrio",
    "dungeon": "fundicion",
    "zona": null,
@@ -4203,7 +4239,7 @@
    "jefe": false
   },
   {
-   "nombre": "Ayudante de Hurgon",
+   "nombre": "Ayudante de Hurgón",
    "region": "Cicatriz de Vidrio",
    "dungeon": "fundicion",
    "zona": null,
@@ -4239,7 +4275,7 @@
    "jefe": false
   },
   {
-   "nombre": "Hurgon",
+   "nombre": "Hurgón",
    "region": "Cicatriz de Vidrio",
    "dungeon": "fundicion",
    "zona": null,
@@ -4266,7 +4302,7 @@
    "jefe": true
   },
   {
-   "nombre": "Retono Arraigado del Santuario",
+   "nombre": "Retoño Arraigado del Santuario",
    "region": "Isla de la Raíz Antigua",
    "dungeon": "santuario",
    "zona": null,
@@ -4302,7 +4338,7 @@
    "jefe": false
   },
   {
-   "nombre": "Driada Marchita del Santuario",
+   "nombre": "Dríada Marchita del Santuario",
    "region": "Isla de la Raíz Antigua",
    "dungeon": "santuario",
    "zona": null,
@@ -4329,7 +4365,7 @@
    "jefe": false
   },
   {
-   "nombre": "Ent de Raiz del Santuario",
+   "nombre": "Ent de Raíz del Santuario",
    "region": "Isla de la Raíz Antigua",
    "dungeon": "santuario",
    "zona": null,
@@ -4356,7 +4392,7 @@
    "jefe": false
   },
   {
-   "nombre": "Retono del Guardian",
+   "nombre": "Retoño del Guardián",
    "region": "Isla de la Raíz Antigua",
    "dungeon": "santuario",
    "zona": null,
@@ -4383,7 +4419,7 @@
    "jefe": true
   },
   {
-   "nombre": "Guardian de Corteza",
+   "nombre": "Guardián de Corteza",
    "region": "Isla de la Raíz Antigua",
    "dungeon": "santuario",
    "zona": null,
@@ -4509,7 +4545,7 @@
    "jefe": true
   },
   {
-   "nombre": "Centinela de la Bateria",
+   "nombre": "Centinela de la Batería",
    "region": "Mesetas del Viento Roto",
    "dungeon": "bateria",
    "zona": null,
@@ -4518,7 +4554,7 @@
    "jefe": false
   },
   {
-   "nombre": "Elemental de la Bateria",
+   "nombre": "Elemental de la Batería",
    "region": "Mesetas del Viento Roto",
    "dungeon": "bateria",
    "zona": null,
@@ -4527,7 +4563,7 @@
    "jefe": false
   },
   {
-   "nombre": "Grifo de la Bateria",
+   "nombre": "Grifo de la Batería",
    "region": "Mesetas del Viento Roto",
    "dungeon": "bateria",
    "zona": null,
@@ -4536,7 +4572,7 @@
    "jefe": false
   },
   {
-   "nombre": "Rinoceronte de la Bateria",
+   "nombre": "Rinoceronte de la Batería",
    "region": "Mesetas del Viento Roto",
    "dungeon": "bateria",
    "zona": null,
@@ -4545,7 +4581,7 @@
    "jefe": false
   },
   {
-   "nombre": "Buscador de la Bateria",
+   "nombre": "Buscador de la Batería",
    "region": "Mesetas del Viento Roto",
    "dungeon": "bateria",
    "zona": null,
@@ -4554,7 +4590,7 @@
    "jefe": false
   },
   {
-   "nombre": "Chispa de la Bateria",
+   "nombre": "Chispa de la Batería",
    "region": "Mesetas del Viento Roto",
    "dungeon": "bateria",
    "zona": null,
@@ -4563,7 +4599,7 @@
    "jefe": false
   },
   {
-   "nombre": "Behemot de la Bateria",
+   "nombre": "Behemot de la Batería",
    "region": "Mesetas del Viento Roto",
    "dungeon": "bateria",
    "zona": null,
@@ -4572,7 +4608,7 @@
    "jefe": false
   },
   {
-   "nombre": "Arpia de la Bateria",
+   "nombre": "Arpía de la Batería",
    "region": "Mesetas del Viento Roto",
    "dungeon": "bateria",
    "zona": null,
@@ -4662,7 +4698,7 @@
    "jefe": false
   },
   {
-   "nombre": "Anima del Palacio",
+   "nombre": "Ánima del Palacio",
    "region": "Ruinas de Ardamar",
    "dungeon": "palacio",
    "zona": null,
@@ -4671,7 +4707,7 @@
    "jefe": false
   },
   {
-   "nombre": "Guardian del Palacio",
+   "nombre": "Guardián del Palacio",
    "region": "Ruinas de Ardamar",
    "dungeon": "palacio",
    "zona": null,
@@ -4734,7 +4770,7 @@
    "jefe": true
   },
   {
-   "nombre": "Custodio de la Camara",
+   "nombre": "Custodio de la Cámara",
    "region": "Umbral de Brasa",
    "dungeon": "camara",
    "zona": null,
@@ -4743,7 +4779,7 @@
    "jefe": false
   },
   {
-   "nombre": "Elector de la Camara",
+   "nombre": "Elector de la Cámara",
    "region": "Umbral de Brasa",
    "dungeon": "camara",
    "zona": null,
@@ -4752,7 +4788,7 @@
    "jefe": false
   },
   {
-   "nombre": "Igneo de la Camara",
+   "nombre": "Ígneo de la Cámara",
    "region": "Umbral de Brasa",
    "dungeon": "camara",
    "zona": null,
@@ -4761,7 +4797,7 @@
    "jefe": false
   },
   {
-   "nombre": "Acechador de la Camara",
+   "nombre": "Acechador de la Cámara",
    "region": "Umbral de Brasa",
    "dungeon": "camara",
    "zona": null,
@@ -4770,7 +4806,7 @@
    "jefe": false
   },
   {
-   "nombre": "Golem de la Camara",
+   "nombre": "Golem de la Cámara",
    "region": "Umbral de Brasa",
    "dungeon": "camara",
    "zona": null,
@@ -4779,7 +4815,7 @@
    "jefe": false
   },
   {
-   "nombre": "Portaantorchas de la Camara",
+   "nombre": "Portaantorchas de la Cámara",
    "region": "Umbral de Brasa",
    "dungeon": "camara",
    "zona": null,

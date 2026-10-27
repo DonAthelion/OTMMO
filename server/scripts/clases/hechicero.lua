@@ -1,6 +1,14 @@
 -- Hechicero (vocación 1): daño mágico a distancia y en área; se protege con escudo de maná.
 Hechicero = Hechicero or {}
 
+-- Chispa Errante (Arcano, fila 5): Proyectil Arcano (y el Gran) puede dar una Carga Arcana (talentos/firmas.lua).
+function Hechicero.chispa(p)
+	local r = Talentos.rango(p, "chispa_errante")
+	if r > 0 and Talentos.sumarCargaArcana and math.random(100) <= 4 * r then
+		Talentos.sumarCargaArcana(p)
+	end
+end
+
 -- Proyectil Arcano: daño de energía a un objetivo a distancia.
 do
 	local combat = Combat()
@@ -23,6 +31,7 @@ do
 		local ok = combat:execute(creature, variant)
 		if ok and creature:isPlayer() then -- Economía Arcana: 3-15 % menos maná
 			Talentos.devolverMana(creature, 10 * 0.03 * Talentos.rango(creature, "economia_arcana"))
+			Hechicero.chispa(creature)
 		end
 		return ok
 	end
@@ -54,6 +63,10 @@ do
 
 	-- La ralentización va por objetivo: Invierno Temprano la alarga 1 s por rango.
 	function onTargetCreatureNova(creature, target)
+		local fe = creature and creature:isPlayer() and Talentos.rango(creature, "frio_eterno") or 0 -- Frío Eterno (fila 6)
+		if fe > 0 and target:isMonster() and math.random(100) <= 15 * fe then
+			Control.inmovil(target, 2000, CONST_ME_ICETORNADO)
+		end
 		local r = creature and creature:isPlayer() and Talentos.rango(creature, "invierno_temprano") or 0
 		if r > 0 then
 			local c = lento:clone()
@@ -116,7 +129,8 @@ do
 		end
 		local escudo = Condition(CONDITION_MANASHIELD)
 		escudo:setParameter(CONDITION_PARAM_TICKS, 60000)
-		escudo:setParameter(CONDITION_PARAM_MANASHIELD, math.min(player:getMaxMana(), 50 + player:getLevel() * 5))
+		local af = Talentos.mult(player, "escudo_afinado", 0.10) -- Escudo Afinado (Arcano, fila 3): +10-50 %
+		escudo:setParameter(CONDITION_PARAM_MANASHIELD, math.floor(math.min(player:getMaxMana(), 50 + player:getLevel() * 5) * af))
 		player:addCondition(escudo)
 		return combat:execute(creature, variant)
 	end
@@ -358,6 +372,7 @@ do
 		local ok = combat:execute(creature, variant)
 		if ok and creature:isPlayer() then
 			Talentos.devolverMana(creature, 18 * 0.03 * Talentos.rango(creature, "economia_arcana"))
+			Hechicero.chispa(creature)
 			Control.espera(creature, 88, 2000)
 			Control.espera(creature, 278, 2000)
 			if desdeViejo then
