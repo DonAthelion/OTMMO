@@ -97,6 +97,9 @@ function abrirMas(boton)
     menu:addOption('Jugador contra jugador', function() if modules.game_pvp then modules.game_pvp.toggle() end end, 'H')
     menu:addOption('Oficios', function() g_game.talk('!oficios') end)
     menu:addOption('Contratos', contrato)
+    if modules.game_consejos then
+        menu:addOption('Libro de la Vigía', function() modules.game_consejos.toggleLibro() end, 'K')
+    end
     menu:addSeparator()
     menu:addOption(barraBloqueada() and 'Desbloquear las barras' or 'Bloquear las barras', alternarBloqueo)
     local ab = modules.game_actionbar

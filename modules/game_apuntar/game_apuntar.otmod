@@ -1,0 +1,9 @@
+Module
+  name: game_apuntar
+  description: OT-MMO - apuntar como en WoW (Tab, aro bajo el objetivo, foco con Alt+clic)
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_apuntar ]
+  @onLoad: apuntarController:init()
+  @onUnload: apuntarController:terminate()

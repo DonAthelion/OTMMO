@@ -383,11 +383,11 @@ end
 -- Arte de dungeons, arenas y raids (lo usan también game_dungeon, game_buscador, game_pvp y game_raid) ---------------
 -- Imágenes de 320 x 180 en images/dungeons/<clave>.png. claveDe() reconoce el nombre que manda el servidor.
 local ARTE = { fortaleza = 1, gorruk = 1, cripta = 1, abadia = 1, bastion = 1, fundicion = 1, santuario = 1, archivo = 1,
-    bateria = 1, palacio = 1, camara = 1, arena_patio = 1, arena_cantera = 1, ciudadela = 1 }
+    bateria = 1, palacio = 1, camara = 1, arena_patio = 1, arena_cantera = 1, ciudadela = 1, raid_farero = 1 }
 local NOMBRES = { { 'fortaleza', 'fortaleza' }, { 'gorruk', 'gorruk' }, { 'cripta', 'cripta' }, { 'abadia', 'abad' },
     { 'bastion', 'campanario' }, { 'fundicion', 'fundici' }, { 'santuario', 'santuario' }, { 'archivo', 'archivo' },
     { 'bateria', 'bater' }, { 'palacio', 'palacio' }, { 'camara', 'noveno sello' }, { 'arena_patio', 'patio del faro' },
-    { 'arena_cantera', 'cantera' }, { 'ciudadela', 'ciudadela' } }
+    { 'arena_cantera', 'cantera' }, { 'ciudadela', 'ciudadela' }, { 'raid_farero', 'primer farero' } }
 
 function claveDe(texto)
     if ARTE[texto or ''] then return texto end
@@ -439,7 +439,7 @@ local function ponerEntrada(titulo, ms, clave, verbo)
         v.sprite:setMarginTop(150)
     end
     fundido.titulo:setText((verbo or 'Entrando en') .. ' ' .. titulo)
-    fundido.sub:setText(k and k:find('^arena') and 'Arena' or (k == 'ciudadela' and 'Raid' or 'Mazmorra'))
+    fundido.sub:setText(k and k:find('^arena') and 'Arena' or ((k == 'ciudadela' or k == 'raid_farero') and 'Raid' or 'Mazmorra'))
     local dur = tonumber(ms) or 2600
     local t0 = g_clock.millis()
     pararEscena()

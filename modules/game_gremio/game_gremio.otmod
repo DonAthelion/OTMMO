@@ -1,0 +1,9 @@
+Module
+  name: game_gremio
+  description: OT-MMO - ventana de gremio (G): miembros, rangos, carta, invitaciones y canal del gremio
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_gremio ]
+  @onLoad: gremioController:init()
+  @onUnload: gremioController:terminate()

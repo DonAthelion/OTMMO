@@ -216,6 +216,14 @@ return {
     enableAudio                       = true,
     impactoDestellos                  = true, -- OT-MMO game_impacto: destello sobre la criatura golpeada
     impactoTemblor                    = true, -- OT-MMO game_impacto: temblor del mapa con golpes fuertes
+    consejosTutorial                  = { -- OT-MMO game_consejos: la preferencia real la guarda el servidor (por cuenta)
+        value = true,
+        action = function(value, options, controller, panels, extraWidgets)
+            if modules.game_consejos and modules.game_consejos.setActivos then
+                modules.game_consejos.setActivos(value)
+            end
+        end
+    },
     enableLights                      = {
         value = true,
         action = function(value, options, controller, panels, extraWidgets)

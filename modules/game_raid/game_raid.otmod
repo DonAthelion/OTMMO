@@ -1,6 +1,6 @@
 Module
   name: game_raid
-  description: OT-MMO - plantilla visual de la ventana de raid (Ciudadela del Faro Muerto). Sin logica todavia: no esta en interface.otmod
+  description: OT-MMO - ventana de raid (R1 El Primer Farero; opcode 127) y plantilla de la Ciudadela del Faro Muerto
   author: Equipo OT-MMO
   website: https://cacas.duckhosting.com.mx/ot/
   sandboxed: true
