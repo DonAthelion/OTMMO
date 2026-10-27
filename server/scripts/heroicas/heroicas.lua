@@ -31,6 +31,10 @@ H.EMBLEMA = 22516 -- objeto viejo «emblema del Faro» (26-oct, primera versión
 H.ST_SALDO = 47912 -- Emblemas del Faro: CONTADOR del personaje (moneda; no se pierde al morir)
 H.EMBLEMAS = { jefe = 1, final = 2 } -- por jefe heroico y por cabeza (4 por dungeon de 3 jefes)
 H.INDICE = 110
+-- Cristales del Faro (objeto 24962, se pueden comerciar): material del equipo crafteado de índice 110
+-- (crafteo/crafteo.lua). Como los emblemas, a cada uno del grupo dentro de la copia: 1 por jefe y 2 el final.
+H.CRISTAL = 24962
+H.CRISTALES = { jefe = 1, final = 2 }
 H.ST_BASE = 47900 -- storage 47901-47911: os.time() del bloqueo de cada dungeon (orden de H.IDS)
 H.IDS = { "fortaleza", "gorruk", "cripta", "abadia", "bastion", "fundicion", "santuario", "archivo", "bateria", "palacio", "camara" }
 H.ST = {}
@@ -454,8 +458,14 @@ function muerte.onDeath(creature)
 		pcall(db.query, ("INSERT INTO `otmmo_recompensas` (`player_id`, `instancia`, `jefe`, `item`, `cantidad`, `fecha`) VALUES (%d, %d, %s, %d, %d, %d)")
 			:format(p:getGuid(), inst.id or 0, db.escapeString(j.nombre .. " (heroica)"), H.EMBLEMA, n, os.time()))
 		local nuevo = H.bloquear(p, j.id)
-		aviso(p, ("%s: +%d %s (llevas %d).%s"):format(j.nombre, n, n == 1 and "emblema del Faro" or "emblemas del Faro",
-			H.saldo(p), nuevo and " Quedas ligado a esta heroica 24 h." or ""))
+		local nc = j.orden == 3 and H.CRISTALES.final or H.CRISTALES.jefe
+		if not p:addItem(H.CRISTAL, nc, false) then
+			p:getInbox():addItem(H.CRISTAL, nc, INDEX_WHEREEVER, FLAG_NOLIMIT)
+		end
+		pcall(db.query, ("INSERT INTO `otmmo_recompensas` (`player_id`, `instancia`, `jefe`, `item`, `cantidad`, `fecha`) VALUES (%d, %d, %s, %d, %d, %d)")
+			:format(p:getGuid(), inst.id or 0, db.escapeString(j.nombre .. " (heroica)"), H.CRISTAL, nc, os.time()))
+		aviso(p, ("%s: +%d %s (llevas %d) y %d %s.%s"):format(j.nombre, n, n == 1 and "emblema del Faro" or "emblemas del Faro",
+			H.saldo(p), nc, nc == 1 and "cristal del Faro" or "cristales del Faro", nuevo and " Quedas ligado a esta heroica 24 h." or ""))
 		p:save()
 	end
 	log("{} ({}): {} emblemas a {} jugadores", j.nombre, j.id, n, #H.dentro(inst, j.id))

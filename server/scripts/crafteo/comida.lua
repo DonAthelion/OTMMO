@@ -27,6 +27,13 @@ vigor:setParameter(CONDITION_PARAM_TICKS, 10 * 60 * 1000)
 vigor:setParameter(CONDITION_PARAM_STAT_MAXHITPOINTSPERCENT, 110)
 vigor:setParameter(CONDITION_PARAM_BUFF_SPELL, true)
 
+-- Asado de brasa (tramo 90-100): el mismo bono que el Asado del cazador, más grande y más largo; mismo subid: lo sustituye.
+local vigorBrasa = Condition(CONDITION_ATTRIBUTES, CONDITIONID_DEFAULT)
+vigorBrasa:setParameter(CONDITION_PARAM_SUBID, 46303)
+vigorBrasa:setParameter(CONDITION_PARAM_TICKS, 20 * 60 * 1000)
+vigorBrasa:setParameter(CONDITION_PARAM_STAT_MAXHITPOINTSPERCENT, 115)
+vigorBrasa:setParameter(CONDITION_PARAM_BUFF_SPELL, true)
+
 local PLATOS = {
 	[46301] = { texto = "Cura 60 de vida al comerlo.", comer = function(p)
 		p:addHealth(60)
@@ -36,6 +43,9 @@ local PLATOS = {
 	end },
 	[46303] = { texto = "+10 % de vida máxima durante 10 minutos.", comer = function(p)
 		p:addCondition(vigor)
+	end },
+	[46304] = { texto = "+15 % de vida máxima durante 20 minutos.", comer = function(p)
+		p:addCondition(vigorBrasa)
 	end },
 }
 
@@ -61,5 +71,5 @@ function comer.onUse(player, item)
 	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
 	return true
 end
-comer:aid(46301, 46302, 46303)
+comer:aid(46301, 46302, 46303, 46304)
 comer:register()

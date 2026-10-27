@@ -15568,9 +15568,10 @@
 		<attribute key="description" value="This rare metal must have been refined in the depths of Tibia"/>
 		<attribute key="weight" value="500"/>
 	</item>
-	<item id="5889" article="a" name="piece of draconian steel">
-		<attribute key="description" value="An armor made of this steel is said to protect against fiery dragon breath"/>
-		<attribute key="weight" value="500"/>
+	<item id="5889" article="un" name="lingote de basalto" plural="lingotes de basalto">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Hierro fundido con grumo de magma del Umbral. Lo hace la Herreria; sirve para el equipo de indice 110."/>
+		<attribute key="weight" value="100"/>
 	</item>
 	<item id="5890" article="a" name="chicken feather">
 		<attribute key="primarytype" value="creature products"/>
@@ -15674,8 +15675,10 @@
 	<item id="5910" article="a" name="green piece of cloth" plural="green pieces of cloth">
 		<attribute key="weight" value="500"/>
 	</item>
-	<item id="5911" article="a" name="red piece of cloth" plural="red pieces of cloth">
-		<attribute key="weight" value="500"/>
+	<item id="5911" article="una" name="tela ignifuga" plural="telas ignifugas">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Tela empapada en baba de sabueso: no prende. La hace la Sastreria; sirve para el equipo de indice 110."/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="5912" article="a" name="blue piece of cloth" plural="blue pieces of cloth">
 		<attribute key="weight" value="500"/>
@@ -15843,9 +15846,9 @@
 		<attribute key="description" value="'For Elane, with Love' is engraved on it"/>
 		<attribute key="weight" value="4000"/>
 	</item>
-	<item id="5948" article="a" name="red dragon leather">
+	<item id="5948" article="un" name="cuero templado" plural="cueros templados">
 		<attribute key="primarytype" value="creature products"/>
-		<attribute key="showCount" value="0"/>
+		<attribute key="description" value="Cuero curtido sobre magma. Lo hace la Sastreria; sirve para el equipo de indice 110."/>
 		<attribute key="weight" value="60"/>
 	</item>
 	<item id="5949" article="a" name="beach backpack">
@@ -28830,9 +28833,10 @@
 	</item>
 	<item fromid="11969" toid="11970" article="an" name="ornate tombstone"/>
 	<item fromid="11971" toid="11981" name="stone"/>
-	<item id="11982" article="a" name="dry piece of wood">
-		<attribute key="description" value="Use it on the cauldron slide to keep the fire burning"/>
-		<attribute key="weight" value="205"/>
+	<item id="11982" article="una" name="madera ahumada" plural="maderas ahumadas">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Madera curada al humo de la Grieta: ni se dobla ni arde. La hace la Carpinteria; sirve para el equipo de indice 110."/>
+		<attribute key="weight" value="100"/>
 	</item>
 	<item fromid="11983" toid="12000" name="stone"/>
 	<item fromid="12001" toid="12003" name="the face of the Colossus"/>
@@ -46984,9 +46988,10 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="primarytype" value="valuables"/>
 		<attribute key="weight" value="120"/>
 	</item>
-	<item id="24962" article="a" name="prismatic quartz">
-		<attribute key="primarytype" value="valuables"/>
-		<attribute key="weight" value="120"/>
+	<item id="24962" article="un" name="cristal del Faro" plural="cristales del Faro">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Astilla de la lente de un faro. La sueltan los jefes de las dungeons heroicas; sirve para el equipo de indice 110."/>
+		<attribute key="weight" value="10"/>
 	</item>
 	<item id="24963" article="a" name="wasted time">
 		<attribute key="primarytype" value="decoration"/>
@@ -70328,8 +70333,8 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="21"/>
 			<attribute key="unproperly" value="true"/>
-			<attribute key="fromDamage" value="90"/>
-			<attribute key="toDamage" value="120"/>
+			<attribute key="fromDamage" value="113"/>
+			<attribute key="toDamage" value="125"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="energy"/>
 			<attribute key="slot" value="hand"/>
@@ -70341,7 +70346,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="shootType" value="smallice"/>
 		<attribute key="absorbpercentfire" value="4"/>
 		<attribute key="icemagiclevelpoints" value="2"/>
-		<attribute key="range" value="5"/>
+		<attribute key="range" value="6"/>
 		<attribute key="weight" value="2900"/>
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3"/>
@@ -70352,8 +70357,8 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="22"/>
 			<attribute key="unproperly" value="true"/>
-			<attribute key="fromDamage" value="90"/>
-			<attribute key="toDamage" value="110"/>
+			<attribute key="fromDamage" value="100"/>
+			<attribute key="toDamage" value="124"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="ice"/>
 			<attribute key="slot" value="hand"/>
@@ -75598,10 +75603,10 @@ Granted by TibiaGoals.com"/>
 		<attribute key="primarytype" value="creature products" />
 		<attribute key="weight" value="200" />
 	</item>
-	<item id="44744" article="a" name="molten dragon essence">
-		<attribute key="loottype" value="creature products" />
-		<attribute key="primarytype" value="creature products" />
-		<attribute key="weight" value="200" />
+	<item id="44744" article="una" name="esencia de brasa" plural="esencias de brasa">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Hongo de ceniza destilado. La hace la Alquimia; todo el equipo de indice 110 la lleva."/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="44745" article="a" name="mega dragon heart">
 		<attribute key="loottype" value="creature products" />

@@ -251,6 +251,16 @@ function qa.onSay(player, words, param)
 		if d then
 			d.entrar(grupo)
 		end
+	elseif c == "heroica" then -- !qa heroica id: los «Qa …» en línea entran a la versión heroica (Heroica.entrar)
+		local grupo = {}
+		for _, p in ipairs(Game.getPlayers()) do
+			if p:getName():find("^Qa ") then
+				grupo[#grupo + 1] = p
+			end
+		end
+		table.sort(grupo, function(x, y) return x:getId() == player:getId() end)
+		log("{} heroica {} con {} jugadores", player:getName(), a[2], #grupo)
+		Heroica.entrar(a[2] or "", grupo)
 	elseif c == "rel" then -- !qa rel x y z : a (x, y, z) relativos a la esquina de la copia de dungeon en la que estás
 		local inst = Dungeon and Dungeon.instEn and Dungeon.instEn(player:getPosition())
 		if inst and inst.copia and inst.copia.origen then
@@ -539,6 +549,31 @@ function qa.onSay(player, words, param)
 			doTargetCombatHealth(player:getId(), t, COMBAT_HEALING, n, n, CONST_ME_MAGIC_BLUE)
 			log("{} cura {} a {}: vida {} -> {}", player:getName(), n, t:getName(), antes, t:getHealth())
 		end
+	elseif c == "dar" then -- !qa dar id n: n objetos a la mochila (materiales de crafteo)
+		local it = player:addItem(tonumber(a[2]) or 0, tonumber(a[3]) or 1, false)
+		log("{} dar {} x{}: {} (tiene {})", player:getName(), a[2], a[3] or 1, tostring(it ~= nil), player:getItemCount(tonumber(a[2]) or 0))
+	elseif c == "storage" then -- !qa storage clave valor (oficios 47100-47104, emblemas 47912)
+		player:setStorageValue(tonumber(a[2]), tonumber(a[3]))
+		log("{} storage {} = {}", player:getName(), a[2], player:getStorageValue(tonumber(a[2])))
+	elseif c == "ponerse" then -- !qa ponerse id: de la mochila a su ranura si Equipo.permite lo deja (como al arrastrarlo)
+		local id = tonumber(a[2]) or 0
+		local it = player:getItemById(id, true)
+		local tipo = ItemType(id)
+		local sp = tipo:getSlotPosition()
+		local destino = (bit.band(sp, SLOTP_HEAD) ~= 0 and CONST_SLOT_HEAD) or (bit.band(sp, SLOTP_ARMOR) ~= 0 and CONST_SLOT_ARMOR)
+			or (bit.band(sp, SLOTP_LEGS) ~= 0 and CONST_SLOT_LEGS) or (bit.band(sp, SLOTP_FEET) ~= 0 and CONST_SLOT_FEET)
+			or (tipo:getWeaponType() == WEAPON_SHIELD and CONST_SLOT_RIGHT) or CONST_SLOT_LEFT
+		local ok, motivo = Equipo.permite(player, id)
+		if it and ok then
+			local viejo = player:getSlotItem(destino)
+			if viejo then viejo:remove() end
+			local copia = it:clone()
+			it:remove()
+			player:addItemEx(copia, false, destino)
+		end
+		local puesto = player:getSlotItem(destino)
+		log("{} ponerse {}: permite {} {} -> ranura {} = {}", player:getName(), id, tostring(ok), tostring(motivo or ""), destino,
+			puesto and (puesto:getId() .. " " .. (puesto:getAttribute(ITEM_ATTRIBUTE_NAME) or puesto:getName())) or "vacía")
 	elseif c == "vocacion" then
 		player:setVocation(Vocation(tonumber(a[2])))
 		log("{} vocacion {}", player:getName(), player:getVocation():getName())

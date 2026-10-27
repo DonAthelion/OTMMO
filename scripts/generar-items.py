@@ -112,6 +112,38 @@ PROPIOS = {
 		<attribute key="description" value="Emblema de la primera version de las heroicas. Usalo (o entra al juego) y pasa a tu saldo de emblemas del Faro."/>
 		<attribute key="weight" value="1"/>
 	</item>""",  # era «silver token»; emblema de las dungeons heroicas (server/scripts/heroicas/heroicas.lua)
+    # Crafteo 90-100 y 110 (27-oct; server/scripts/crafteo/crafteo.lua, vault OT-MMO/equipo/crafteo-110.md): materiales
+    # refinados de la región 10 (los hace una profesión, los gasta otra) y el cristal de las heroicas.
+    5889: """<item id="5889" article="un" name="lingote de basalto" plural="lingotes de basalto">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Hierro fundido con grumo de magma del Umbral. Lo hace la Herreria; sirve para el equipo de indice 110."/>
+		<attribute key="weight" value="100"/>
+	</item>""",  # era «piece of draconian steel»
+    5911: """<item id="5911" article="una" name="tela ignifuga" plural="telas ignifugas">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Tela empapada en baba de sabueso: no prende. La hace la Sastreria; sirve para el equipo de indice 110."/>
+		<attribute key="weight" value="50"/>
+	</item>""",  # era «red piece of cloth»
+    5948: """<item id="5948" article="un" name="cuero templado" plural="cueros templados">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Cuero curtido sobre magma. Lo hace la Sastreria; sirve para el equipo de indice 110."/>
+		<attribute key="weight" value="60"/>
+	</item>""",  # era «red dragon leather»
+    11982: """<item id="11982" article="una" name="madera ahumada" plural="maderas ahumadas">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Madera curada al humo de la Grieta: ni se dobla ni arde. La hace la Carpinteria; sirve para el equipo de indice 110."/>
+		<attribute key="weight" value="100"/>
+	</item>""",  # era «dry piece of wood»
+    44744: """<item id="44744" article="una" name="esencia de brasa" plural="esencias de brasa">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Hongo de ceniza destilado. La hace la Alquimia; todo el equipo de indice 110 la lleva."/>
+		<attribute key="weight" value="50"/>
+	</item>""",  # era «molten dragon essence»
+    24962: """<item id="24962" article="un" name="cristal del Faro" plural="cristales del Faro">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Astilla de la lente de un faro. La sueltan los jefes de las dungeons heroicas; sirve para el equipo de indice 110."/>
+		<attribute key="weight" value="10"/>
+	</item>""",  # era «prismatic quartz»; server/scripts/heroicas/heroicas.lua (muerte de un jefe heroico)
 }
 PESOS = {"5880": 50, "5901": 100, "3115": 100, "3577": 100, "5909": 50}  # mineral de hierro, madera, hueso, carne, tela
 
@@ -418,14 +450,50 @@ AJUSTES_HEROICA = {
     31631: {"nivel": 100, "vida": 150, "mana": 150},                                                # cobra amulet → amuleto del Faro
 }
 AJUSTES.update(AJUSTES_HEROICA)
-MIGRACION = "heroicas-110"
+# Crafteo de índice 110 (27-oct; vault OT-MMO/equipo/crafteo-110.md): la tercera vía hacia la raid, junto a las heroicas y
+# Aurelia. Cada pieza crafteada vale lo MISMO que su pareja heroica (mismos bonus; armadura/defensa/ataque corregidos para
+# que el total sea igual aunque la base de Tibia cambie): pieza crafteada -> pieza heroica. Las recetas están en
+# server/scripts/crafteo/crafteo.lua. El Bardo craftea sus tres instrumentos del Faro (60112, 60125, 60138: sin arte nuevo).
+PAREJAS_CRAFTEO = {
+    # tela (Hechicero, Druida, Brujo) · Sastrería
+    44637: 39151,   # stoic iks headpiece → diadema del Crisol
+    44619: 34096,   # stoic iks cuirass → túnica del Crisol
+    44643: 34093,   # stoic iks faulds → calzas del Crisol
+    44649: 43887,   # stoic iks sandals → sandalias del Crisol
+    # cuero (Cazador, Bardo) · Sastrería
+    34156: 39149,   # lion spangenhelm → casco del Crisol
+    31579: 34094,   # embrace of nature → jubón del Crisol
+    36667: 43881,   # eldritch breeches → perneras del Crisol
+    39161: 34098,   # feverbloom boots → botas del Crisol
+    # placas (Guardián) · Herrería
+    49531: 39148,   # maliceforged helmet → yelmo del Crisol
+    44621: 39147,   # dauntless dragon scale armor → coraza del Crisol
+    28720: 43876,   # falcon greaves → grebas del Crisol
+    30394: 34097,   # cobra boots → escarpes del Crisol
+    # armas · Carpintería (varita, vara, arco) y Herrería (espada, escudo)
+    39162: 43882,   # naga wand → varita del Crisol (Hechicero, Brujo)
+    39163: 43885,   # naga rod → vara del Crisol (Druida)
+    28718: 43877,   # falcon bow → arco del Crisol (Cazador)
+    34155: 43864,   # lion longsword → espada del Crisol (Guardián, una mano)
+    28721: 34099,   # falcon shield → escudo del Crisol (Guardián)
+}
+# Daño de las varitas igual que el de su pareja heroica (va en items.xml, no en la tabla).
+DANIO_CRAFTEO = {39162: {"fromDamage": 113, "toDamage": 125, "range": 6}, 39163: {"fromDamage": 100, "toDamage": 124, "range": 6}}
+for _c, _h in PAREJAS_CRAFTEO.items():
+    AJUSTES[_c] = {"tipo": AJUSTES_HEROICA[_h].get("tipo", ""), "nivel": 100}
+    if _c in (39162, 39163, 28718, 34155):
+        AJUSTES[_c]["tipo"] = "arma"
+        AJUSTES[_c]["clases"] = {39162: "1,11", 39163: "2", 28718: "3", 34155: "4"}[_c]
+    elif _c == 28721:
+        AJUSTES[_c]["tipo"] = "escudo"
+MIGRACION = "crafteo-110"
 # semilla.lua tiene UNA sola EquipoMigracion: lleva las piezas de la Costa, la Cicatriz, la Raíz, el Micelio, las Mesetas y
 # Ardamar además de las del Umbral, para que una base que aún no aplicó «costa-30-40», «cicatriz-40-50», «raiz-50-60»,
 # «micelio-60-70», «mesetas-70-80» o «ardamar-80-90» las reciba igual (equipo.lua solo toca las filas que nadie ha editado:
 # en una base que ya las aplicó, esas filas tienen actualizado_por y no se repiten)
-# (desde «heroicas-110» también las del Umbral, «umbral-90-100», por la misma razón)
+# (desde «heroicas-110» también las del Umbral, «umbral-90-100», por la misma razón; desde «crafteo-110», las heroicas)
 MIGRACION_FILAS = {**AJUSTES_COSTA, **AJUSTES_CICATRIZ, **AJUSTES_RAIZ, **AJUSTES_MICELIO, **AJUSTES_MESETAS, **AJUSTES_ARDAMAR, **AJUSTES_UMBRAL,
-                   **AJUSTES_HEROICA}
+                   **AJUSTES_HEROICA, **dict.fromkeys(PAREJAS_CRAFTEO)}
 
 
 def clases_de(voc):
@@ -497,7 +565,19 @@ def semilla():
             fila["clases"] = TIPO_CLASES.get(ajuste["tipo"], "")
         fila.update(ajuste)
         filas.append(fila)
+    igualar_crafteo(filas)
     return filas, equipo
+
+
+def igualar_crafteo(filas):
+    """Pieza crafteada de índice 110 = su pareja heroica: mismos bonus y el mismo total de armadura/defensa/ataque."""
+    por_id = {f["id"]: f for f in filas}
+    for c, h in PAREJAS_CRAFTEO.items():
+        fc, fh = por_id[c], por_id[h]
+        for col in COLUMNAS:
+            fc[col] = fh[col]
+        for col in ("armadura", "defensa", "ataque"):
+            fc[col] = fh[col] + fh["base_" + col] - fc["base_" + col]
 
 
 def escribir_semilla(filas):
@@ -607,6 +687,15 @@ def main():
     for item_id, peso in PESOS.items():
         xml, n = re.subn(rf'(<item id="{item_id}"[^>]*(?<!/)>.*?<attribute key="weight" value=")\d+(")', rf"\g<1>{peso}\2", xml, count=1, flags=re.S)
         n_peso += n
+    for item_id, attrs in DANIO_CRAFTEO.items():
+        def danio(m, attrs=attrs):
+            s = m.group(0)
+            for k, v in attrs.items():
+                s, n = re.subn(rf'(<attribute key="{k}" value=")[^"]*(")', rf"\g<1>{v}\2", s, count=1)
+                assert n == 1, (item_id, k)
+            return s
+        xml, n = re.subn(rf'<item id="{item_id}"[^>]*(?<!/)>.*?</item>', danio, xml, count=1, flags=re.S)
+        assert n == 1, item_id
     for item_id, nuevo in PROPIOS.items():
         xml, n = re.subn(rf'<item id="{item_id}"[^>]*(?<!/)>.*?</item>', lambda m: nuevo, xml, count=1, flags=re.S)
         assert n == 1, item_id

@@ -4,10 +4,18 @@
 -- banco de carpintero (Carpintería). Usarlas abre la ventana de crafteo del cliente (modules/game_crafteo).
 -- El servidor manda; el cliente solo pide. Opcode extendido 103:
 --   servidor -> cliente  «R|profesion|nombre|nivel|xp|xpNivel|xpSiguiente|r1~r2~...»   recetas de una estación
---                        receta: id^nombre^nivel^resultado^cantidad^ingredientes^xp^equipo
---                        ingredientes: «id:necesita:tiene,id:necesita:tiene»
+--                        receta: id^nombre^nivel^resultado^cantidad^ingredientes^xp^equipo^nivelPj^calidadMin^indice
+--                        ingredientes: «id:necesita:tiene:nombre,...» (el nombre, desde el 27-oct; el cliente viejo lo ignora)
+--                        nivelPj: nivel de personaje que pide (0 = ninguno); calidadMin: 2 = sale como mínimo poco común
 --   cliente -> servidor  «F|receta|veces»  fabricar (cada una es una carga de 2 s que moverse interrumpe)
 -- Antiduplicación: se quitan los ingredientes ANTES de crear el resultado; si no cabe, va al buzón.
+--
+-- Tramos (27-oct, vault OT-MMO/equipo/crafteo-110.md): 1-20 (oficio 1-8, sin nivel de personaje), 90-100 (oficio 15,
+-- personaje 90: materiales refinados del Umbral de Brasa, pociones grandes y un plato) y el equipo de ÍNDICE 110 (oficio
+-- 20, personaje 100), la tercera vía hacia la raid junto a las heroicas y Aurelia: mismas piezas de valor que las
+-- heroicas (scripts/generar-items.py, PAREJAS_CRAFTEO), calidad mínima poco común, y piden lo refinado del 90-100,
+-- corazones ardientes (el Portaascuas), cristales del Faro (jefes heroicos) y Emblemas del Faro (saldo, Heroica.saldo).
+-- Los tramos 20-90 todavía no existen (oficio 9-14 libre para ellos).
 
 Crafteo = {}
 
@@ -36,7 +44,20 @@ local PROFESIONES = {
 -- el clic en una estación camine hasta ella sin abrir la puerta antes. Quien la cierre, la cierra.
 local PUERTAS_TALLERES = { { 1469, 1352 }, { 1475, 1352 }, { 1481, 1352 }, { 1470, 1354 }, { 1480, 1354 }, { 1484, 1353 } }
 
-local M = { mineral = 5880, madera = 5901, hierba = 3736, hueso = 3115, lingote = 3110, mango = 5941, cuero = 5878, carne = 3577, tela = 5909 }
+local M = { mineral = 5880, madera = 5901, hierba = 3736, hueso = 3115, lingote = 3110, mango = 5941, cuero = 5878, carne = 3577, tela = 5909,
+	-- región 10, Umbral de Brasa (monstruos/umbral.lua): baba de sabueso, grumo de magma, hongo de ceniza; corazón ardiente
+	-- (el Portaascuas de la Cámara del Noveno Sello lo da siempre; jefes de mundo y algún monstruo, poco)
+	baba = 9637, magma = 16130, hongo = 3731, corazon = 9636,
+	-- refinados del tramo 90-100 (items.xml propios, scripts/generar-items.py) y el cristal de los jefes heroicos
+	basalto = 5889, ignifuga = 5911, templado = 5948, ahumada = 11982, esencia = 44744, cristal = 24962,
+	emblema = 22516 } -- el emblema del Faro no es objeto: se cobra del saldo (Heroica.saldo); el id es su icono
+
+-- Nombres de los materiales para la ventana (van en el opcode: el cliente no los sabe en español).
+local NOMBRE_MAT = { [M.mineral] = "Mineral de hierro", [M.madera] = "Madera", [M.hierba] = "Hierba estrella", [M.hueso] = "Hueso",
+	[M.lingote] = "Lingote de hierro", [M.mango] = "Mango", [M.cuero] = "Cuero", [M.carne] = "Carne", [M.tela] = "Tela",
+	[M.baba] = "Baba de sabueso", [M.magma] = "Grumo de magma", [M.hongo] = "Hongo de ceniza", [M.corazon] = "Corazón ardiente",
+	[M.basalto] = "Lingote de basalto", [M.ignifuga] = "Tela ignífuga", [M.templado] = "Cuero templado", [M.ahumada] = "Madera ahumada",
+	[M.esencia] = "Esencia de brasa", [M.cristal] = "Cristal del Faro", [M.emblema] = "Emblemas del Faro" }
 
 -- equipo = «arma» | «escudo» | «armadura»: tira calidad y aplica el bono al atributo que toca.
 local RECETAS = {
@@ -68,7 +89,61 @@ local RECETAS = {
 	{ id = 41, prof = "cocina", nombre = "Jamón asado", nivel = 1, resultado = 3582, cantidad = 1, xp = 6, comida = 46301, ing = { { M.carne, 2 } } },
 	{ id = 42, prof = "cocina", nombre = "Caldo de huesos", nivel = 3, resultado = 9079, cantidad = 1, xp = 12, comida = 46302, ing = { { M.hueso, 2 }, { M.hierba, 2 } } },
 	{ id = 43, prof = "cocina", nombre = "Asado del cazador", nivel = 5, resultado = 22187, cantidad = 1, xp = 20, comida = 46303, ing = { { M.carne, 3 }, { M.hierba, 2 } } },
+
+	-- Tramo 90-100 (Umbral de Brasa): oficio 15 y personaje 90. Los refinados los gasta el equipo de índice 110.
+	{ id = 51, prof = "herreria", nombre = "Lingote de basalto", nivel = 15, pj = 90, resultado = M.basalto, cantidad = 1, xp = 40, ing = { { M.lingote, 3 }, { M.magma, 2 } } },
+	{ id = 52, prof = "sastreria", nombre = "Tela ignífuga", nivel = 15, pj = 90, resultado = M.ignifuga, cantidad = 1, xp = 40, ing = { { M.tela, 3 }, { M.baba, 2 } } },
+	{ id = 53, prof = "sastreria", nombre = "Cuero templado", nivel = 15, pj = 90, resultado = M.templado, cantidad = 1, xp = 40, ing = { { M.cuero, 3 }, { M.magma, 1 }, { M.baba, 1 } } },
+	{ id = 54, prof = "carpinteria", nombre = "Madera ahumada", nivel = 15, pj = 90, resultado = M.ahumada, cantidad = 1, xp = 40, ing = { { M.madera, 4 }, { M.magma, 1 }, { M.hongo, 1 } } },
+	{ id = 55, prof = "alquimia", nombre = "Esencia de brasa", nivel = 15, pj = 90, resultado = M.esencia, cantidad = 1, xp = 40, ing = { { M.hongo, 2 }, { M.baba, 1 }, { M.hierba, 2 } } },
+	{ id = 56, prof = "alquimia", nombre = "Gran poción de vida", nivel = 15, pj = 90, resultado = 239, cantidad = 3, xp = 30, ing = { { M.hierba, 4 }, { M.hongo, 1 } } },
+	{ id = 57, prof = "alquimia", nombre = "Gran poción de maná", nivel = 15, pj = 90, resultado = 238, cantidad = 3, xp = 30, ing = { { M.hierba, 4 }, { M.hongo, 1 }, { M.mineral, 1 } } },
+	{ id = 58, prof = "alquimia", nombre = "Poción de espíritu fuerte", nivel = 15, pj = 90, resultado = 7642, cantidad = 2, xp = 30, ing = { { M.hierba, 3 }, { M.hongo, 1 }, { M.baba, 1 } } },
+	{ id = 59, prof = "cocina", nombre = "Asado de brasa", nivel = 15, pj = 90, resultado = 9081, cantidad = 1, xp = 30, comida = 46304, ing = { { M.carne, 3 }, { M.hongo, 2 } } },
 }
+
+-- Equipo de ÍNDICE 110 (oficio 20, personaje 100): las piezas «del Crisol», del valor de las heroicas (generar-items.py,
+-- PAREJAS_CRAFTEO). Coste por ranura (en la escala de los precios de Aurelia): refinado de su oficio, esencia de brasa,
+-- corazón ardiente, cristal del Faro y emblemas del Faro (saldo). PROVISIONAL: medir con jugadores.
+local COSTE = { -- ranura = { refinado, esencia, corazón, cristal, emblemas, xp }
+	cabeza = { 4, 1, 1, 4, 6, 120 }, cuerpo = { 6, 2, 2, 6, 8, 160 }, piernas = { 5, 2, 1, 5, 7, 140 }, pies = { 3, 1, 1, 4, 5, 100 },
+	arma = { 6, 2, 2, 7, 10, 200 }, escudo = { 5, 1, 1, 5, 7, 140 },
+}
+local PIEZAS_110 = { -- id, prof, nombre, resultado, ranura, refinado, extra (otro material de otro oficio)
+	{ 61, "sastreria", "Diadema del Crisol", 44637, "cabeza", M.ignifuga },
+	{ 62, "sastreria", "Túnica del Crisol", 44619, "cuerpo", M.ignifuga },
+	{ 63, "sastreria", "Calzas del Crisol", 44643, "piernas", M.ignifuga },
+	{ 64, "sastreria", "Sandalias del Crisol", 44649, "pies", M.ignifuga },
+	{ 65, "sastreria", "Casco del Crisol", 34156, "cabeza", M.templado },
+	{ 66, "sastreria", "Jubón del Crisol", 31579, "cuerpo", M.templado },
+	{ 67, "sastreria", "Perneras del Crisol", 36667, "piernas", M.templado },
+	{ 68, "sastreria", "Botas del Crisol", 39161, "pies", M.templado },
+	{ 69, "herreria", "Yelmo del Crisol", 49531, "cabeza", M.basalto },
+	{ 70, "herreria", "Coraza del Crisol", 44621, "cuerpo", M.basalto },
+	{ 71, "herreria", "Grebas del Crisol", 28720, "piernas", M.basalto },
+	{ 72, "herreria", "Escarpes del Crisol", 30394, "pies", M.basalto },
+	{ 73, "herreria", "Espada del Crisol", 34155, "arma", M.basalto, M.ahumada },  -- Guardián (una mano)
+	{ 74, "herreria", "Escudo del Crisol", 28721, "escudo", M.basalto, M.ahumada }, -- Guardián
+	{ 75, "carpinteria", "Varita del Crisol", 39162, "arma", M.ahumada, M.basalto }, -- Hechicero y Brujo
+	{ 76, "carpinteria", "Vara del Crisol", 39163, "arma", M.ahumada, M.basalto },   -- Druida
+	{ 77, "carpinteria", "Arco del Crisol", 28718, "arma", M.ahumada, M.templado },  -- Cazador
+	-- Bardo: sus instrumentos del Faro (sin arte nuevo; mismo objeto que el de las heroicas, con el nombre del Crisol)
+	{ 78, "carpinteria", "Bandurria del Crisol", 60112, "arma", M.ahumada, M.templado }, -- Canción de Guerra
+	{ 79, "carpinteria", "Cuerno del Crisol", 60125, "arma", M.ahumada, M.basalto },     -- Disonancia
+	{ 80, "carpinteria", "Arpa del Crisol", 60138, "arma", M.ahumada, M.templado },      -- Himno
+}
+for _, p in ipairs(PIEZAS_110) do
+	local c = COSTE[p[5]]
+	local ing = { { p[6], c[1] } }
+	if p[7] then
+		ing[#ing + 1] = { p[7], 1 }
+	end
+	for _, extra in ipairs({ { M.esencia, c[2] }, { M.corazon, c[3] }, { M.cristal, c[4] }, { M.emblema, c[5] } }) do
+		ing[#ing + 1] = extra
+	end
+	RECETAS[#RECETAS + 1] = { id = p[1], prof = p[2], nombre = p[3], nivel = 20, pj = 100, resultado = p[4], cantidad = 1, xp = c[6],
+		equipo = p[5] == "escudo" and "escudo" or (p[5] == "arma" and "arma" or "armadura"), calidadMin = 2, indice = 110, ing = ing }
+end
 local POR_ID = {}
 for _, r in ipairs(RECETAS) do
 	POR_ID[r.id] = r
@@ -100,6 +175,9 @@ local function xpDe(player, prof)
 end
 
 local function cuenta(player, id)
+	if id == M.emblema then
+		return Heroica and Heroica.saldo(player) or 0
+	end
 	return player:getItemCount(id)
 end
 
@@ -116,32 +194,44 @@ local function enviarRecetas(player, prof)
 		if r.prof == prof then
 			local ing = {}
 			for _, i in ipairs(r.ing) do
-				ing[#ing + 1] = ("%d:%d:%d"):format(i[1], i[2], cuenta(player, i[1]))
+				ing[#ing + 1] = ("%d:%d:%d:%s"):format(i[1], i[2], cuenta(player, i[1]), NOMBRE_MAT[i[1]] or "")
 			end
-			filas[#filas + 1] = table.concat({ r.id, r.nombre, r.nivel, r.resultado, r.cantidad, table.concat(ing, ","), r.xp, r.equipo and 1 or 0 }, "^")
+			filas[#filas + 1] = table.concat({ r.id, r.nombre, r.nivel, r.resultado, r.cantidad, table.concat(ing, ","), r.xp, r.equipo and 1 or 0,
+				r.pj or 0, r.calidadMin or 1, r.indice or 0 }, "^")
 		end
 	end
 	player:sendExtendedOpcode(OPCODE, cp(("R|%s|%s|%d|%d|%d|%d|%s"):format(prof, p.nombre, n, xp, xpParaNivel(n),
 		n < NIVEL_MAX and xpParaNivel(n + 1) or xpParaNivel(n), table.concat(filas, "~"))))
 end
 
-local function tirarCalidad(n)
+-- minimo = 2: la común no sale y el resto se reparte en proporción (a oficio 20: poco común 67, rara 28, épica 5, como el
+-- botín de los jefes, 70/25/5).
+local function tirarCalidad(n, minimo)
+	minimo = minimo or 1
 	local t = (n - 1) / (NIVEL_MAX - 1)
-	local tirada, acum = math.random() * 100, 0
-	for i = #CALIDADES, 1, -1 do -- de la mejor a la peor: la común se queda con el resto
+	local peso, total = {}, 0
+	for i = minimo, #CALIDADES do
 		local c = CALIDADES[i]
-		acum = acum + c.n1 + (c.n20 - c.n1) * t
-		if i > 1 and tirada < acum then
-			return c
+		peso[i] = c.n1 + (c.n20 - c.n1) * t
+		total = total + peso[i]
+	end
+	local tirada, acum = math.random() * total, 0
+	for i = #CALIDADES, minimo + 1, -1 do -- de la mejor a la peor: la más baja se queda con el resto
+		acum = acum + peso[i]
+		if tirada < acum then
+			return CALIDADES[i]
 		end
 	end
-	return CALIDADES[1]
+	return CALIDADES[minimo]
 end
 
 -- La calidad (poco común, rara, épica) la guarda Equipo en el objeto: el extra al atributo y el multiplicador de los
 -- bonus salen de otmmo_calidades y se editan en el panel.
 local function aplicarCalidad(item, receta, calidad, autor)
 	local descripcion = ("Calidad %s. Hecho por %s."):format(calidad.nombre, autor)
+	if receta.indice then
+		descripcion = ("Calidad %s. Hecho por %s · índice de objeto %d."):format(calidad.nombre, autor, receta.indice)
+	end
 	if calidad.bono > 0 and Equipo then
 		Equipo.marcarCalidad(item, calidad.bono, receta.nombre:lower(), descripcion)
 		return
@@ -154,6 +244,9 @@ local function puedeFabricar(player, receta)
 	local n = nivel(xpDe(player, receta.prof))
 	if n < receta.nivel then
 		return false, ("Necesitas %s nivel %d."):format(PROFESIONES[receta.prof].nombre, receta.nivel)
+	end
+	if receta.pj and player:getLevel() < receta.pj then
+		return false, ("Necesitas nivel %d de personaje."):format(receta.pj)
 	end
 	for _, i in ipairs(receta.ing) do
 		if cuenta(player, i[1]) < i[2] then
@@ -173,16 +266,30 @@ local function fabricarUna(player, receta)
 		aviso(player, motivo)
 		return false
 	end
-	-- 1) quitar ingredientes; si algo falla aquí, no se crea nada
+	-- 1) quitar ingredientes; si algo falla aquí, no se crea nada. Los emblemas (saldo) se cobran primero y se devuelven
+	-- si falla un objeto (los objetos que ya se quitaron no vuelven: no debería pasar, ya se miró todo en puedeFabricar).
+	local emblemas = 0
 	for _, i in ipairs(receta.ing) do
-		if not player:removeItem(i[1], i[2]) then
+		if i[1] == M.emblema then
+			if not (Heroica and Heroica.gastar(player, i[2])) then
+				aviso(player, "Te faltan emblemas del Faro.")
+				return false
+			end
+			emblemas = emblemas + i[2]
+		end
+	end
+	for _, i in ipairs(receta.ing) do
+		if i[1] ~= M.emblema and not player:removeItem(i[1], i[2]) then
+			if emblemas > 0 then
+				Heroica.sumar(player, emblemas)
+			end
 			aviso(player, "Te faltan materiales.")
 			return false
 		end
 	end
 	-- 2) crear el resultado
 	local antes = nivel(xpDe(player, receta.prof))
-	local calidad = receta.equipo and tirarCalidad(antes) or nil
+	local calidad = receta.equipo and tirarCalidad(antes, receta.calidadMin) or nil
 	local item
 	if calidad then
 		-- equipo: se crea con su calidad antes de dárselo (el tier del marco de color tiene que ir ya en el objeto)
