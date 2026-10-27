@@ -1,12 +1,26 @@
 // OT-MMO: ventana de crafteo. La abre el servidor al usar una estación (yunque, mesa de alquimia, banco).
+// Estilo VALDREN (game_viaje/valdren.otui: marco de hierro con filigrana, oro #C7A86B) desde el 27-oct. La lista va
+// agrupada por tramo (oficio 1-20, Umbral de Brasa 90-100, índice 110) con un rótulo por tramo.
 // Filas de lista sobre GameRow (la elegida en una TextList es la que tiene el foco). Textos: data/styles/50-otmmo.otui.
+FilaTramo < Label
+  height: 22
+  margin-top: 6
+  padding-left: 4
+  focusable: false
+  phantom: true
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-xs
+  color: #C7A86B
+  text-auto-resize: false
+  text-align: bottomLeft
+
 FilaReceta < GameRow
   height: 40
   focusable: true
   padding: 4 8
   $focus:
-    background-color: $otmmo-surface
-    border-color: $otmmo-accent
+    background-color: #2A2418
+    border-color: #C7A86B
 
   UIItem
     id: icono
@@ -62,26 +76,27 @@ FilaIngrediente < Panel
     anchors.verticalCenter: parent.verticalCenter
     margin-right: 8
 
-MainWindow
+ValdrenVentana
   id: crafteo
   text: Crafteo
-  size: 640 440
+  size: 700 500
   @onEscape: modules.game_crafteo.cerrar()
 
   GameLabelStrong
     id: oficio
     anchors.top: parent.top
     anchors.left: parent.left
+    color: #E8D3A2
 
   Panel
     id: barra
     anchors.top: oficio.bottom
     anchors.left: parent.left
-    margin-top: 4
-    size: 240 8
+    margin-top: 6
+    size: 252 8
     background-color: $otmmo-bg
     border-width: 1
-    border-color: $otmmo-border
+    border-color: #6E5B37
 
     Panel
       id: fill
@@ -106,10 +121,10 @@ MainWindow
     anchors.left: parent.left
     anchors.bottom: parent.bottom
     margin-top: 12
-    width: 240
-    background-color: $otmmo-bg
+    width: 252
+    background-color: #10161CE6
     border-width: 1
-    border-color: $otmmo-border
+    border-color: #6E5B37
     padding: 2
     vertical-scrollbar: listaScroll
 
@@ -135,6 +150,8 @@ MainWindow
       anchors.top: parent.top
       anchors.left: parent.left
       size: 72 72
+      border-width: 1
+      border-color: #C7A86B
 
       Item
         id: resultado
@@ -148,8 +165,9 @@ MainWindow
       anchors.left: marco.right
       anchors.right: parent.right
       margin-left: 12
-      height: 20
+      height: 22
       text-auto-resize: false
+      color: #E8D3A2
 
     GameParagraph
       id: requisito
@@ -168,14 +186,15 @@ MainWindow
       margin-top: 4
       text-auto-resize: false
       text-vertical-auto-resize: true
-      color: $otmmo-ok
+      color: #C7A86B
 
     GameSection
       id: tituloIngredientes
       anchors.top: marco.bottom
       anchors.left: parent.left
-      margin-top: 16
+      margin-top: 20
       text: Materiales
+      color: #C7A86B
 
     Panel
       id: ingredientes
@@ -189,26 +208,29 @@ MainWindow
 
   Panel
     id: botones
-    anchors.left: detalle.left
+    anchors.left: listaScroll.right
+    margin-left: 16
     anchors.right: parent.right
     anchors.bottom: parent.bottom
-    height: 28
+    height: 30
     layout:
       type: horizontalBox
       spacing: 8
 
-    PrimaryButton
+    ValdrenBoton
       id: uno
       text: Fabricar
-      width: 96
+      width: 110
       @onClick: modules.game_crafteo.fabricar(1)
     Button
       id: cinco
       text: Fabricar x5
-      width: 96
+      width: 100
+      height: 30
       @onClick: modules.game_crafteo.fabricar(5)
     Button
       id: cerrarBoton
       text: Cerrar
       width: 80
+      height: 30
       @onClick: modules.game_crafteo.cerrar()

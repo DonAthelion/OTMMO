@@ -1,6 +1,8 @@
 -- OT-MMO: ventana de crafteo de las estaciones de Refugio. Solo muestra y pide: el servidor
 -- (server/scripts/crafteo/crafteo.lua) valida, quita materiales y crea el objeto. Opcode extendido 103:
---   «R|profesion|nombre|nivel|xp|xpNivel|xpSiguiente|r1~r2~...»  receta: id^nombre^nivel^resultado^cantidad^ingredientes^xp^equipo
+--   «R|profesion|nombre|nivel|xp|xpNivel|xpSiguiente|r1~r2~...»
+--   receta: id^nombre^nivel^resultado^cantidad^ingredientes^xp^equipo^nivelPj^calidadMin^indice (los tres últimos y el
+--   nombre de cada ingrediente «id:necesita:tiene:nombre», desde el 27-oct; con un servidor viejo faltan y no pasa nada)
 --   El cliente envía «F|receta|veces».
 local OPCODE = 103
 -- Nombres en español de los materiales (los de Tibia vienen en inglés).
@@ -14,7 +16,25 @@ local recetas = {}
 local nivelOficio = 1
 local elegida = nil
 
-local function nombreDe(id)
+local function nivelPj()
+    local p = g_game.getLocalPlayer()
+    return p and p:getLevel() or 999 -- sin personaje (capturas de prueba) no se bloquea: el servidor valida igual
+end
+
+-- Rótulo del tramo de una receta (la lista va agrupada).
+local function tramo(r)
+    if r.indice >= 110 then
+        return 'Índice 110 · personaje 100'
+    elseif r.pj >= 90 then
+        return 'Umbral de Brasa · personaje 90'
+    end
+    return 'Oficio 1-20'
+end
+
+local function nombreDe(id, nombre)
+    if nombre and nombre ~= '' then
+        return nombre
+    end
     if NOMBRES[id] then
         return NOMBRES[id]
     end
@@ -23,7 +43,7 @@ local function nombreDe(id)
 end
 
 local function puede(r)
-    if nivelOficio < r.nivel then
+    if nivelOficio < r.nivel or nivelPj() < r.pj then
         return false
     end
     for _, i in ipairs(r.ing) do
@@ -43,15 +63,28 @@ local function mostrar(r)
     d.marco.resultado:setItemId(r.resultado)
     d.marco.resultado:setItemCount(r.cantidad)
     d.nombre:setText(r.nombre)
-    local bloqueada = nivelOficio < r.nivel
-    d.requisito:setText(string.format('Nivel %d · +%d de experiencia', r.nivel, r.xp))
+    local bloqueada = nivelOficio < r.nivel or nivelPj() < r.pj
+    local req = string.format('Oficio %d', r.nivel)
+    if r.pj > 0 then
+        req = req .. string.format(' · personaje %d', r.pj)
+    end
+    d.requisito:setText(req .. string.format(' · +%d de experiencia', r.xp))
     d.requisito:setColor(bloqueada and OtmmoTheme.color.errorText or OtmmoTheme.color.text2)
-    d.calidad:setText(r.equipo and 'Sale con calidad: común, poco común, rara o épica. Mejora con tu nivel.' or '')
+    local calidad = ''
+    if r.equipo and r.calidadMin >= 2 then
+        calidad = 'Sale poco común, rara o épica. Mejora con tu oficio.'
+    elseif r.equipo then
+        calidad = 'Sale con calidad: común, poco común, rara o épica. Mejora con tu oficio.'
+    end
+    if r.indice > 0 then
+        calidad = calidad .. string.format(' Índice de objeto %d.', r.indice)
+    end
+    d.calidad:setText(calidad)
     d.ingredientes:destroyChildren()
     for _, i in ipairs(r.ing) do
         local fila = g_ui.createWidget('FilaIngrediente', d.ingredientes)
         fila.icono:setItemId(i.id)
-        fila.nombre:setText(nombreDe(i.id))
+        fila.nombre:setText(nombreDe(i.id, i.nombre))
         fila.cuenta:setText(string.format('%d / %d', i.tiene, i.necesita))
         fila.cuenta:setColor(i.tiene >= i.necesita and OtmmoTheme.color.ok or OtmmoTheme.color.errorText)
     end
@@ -68,11 +101,12 @@ local function abrir(partes)
         local f = fila:split('^')
         if #f >= 8 then
             local r = { id = tonumber(f[1]), nombre = f[2], nivel = tonumber(f[3]), resultado = tonumber(f[4]),
-                        cantidad = tonumber(f[5]), xp = tonumber(f[7]), equipo = f[8] == '1', ing = {} }
+                        cantidad = tonumber(f[5]), xp = tonumber(f[7]), equipo = f[8] == '1', pj = tonumber(f[9]) or 0,
+                        calidadMin = tonumber(f[10]) or 1, indice = tonumber(f[11]) or 0, ing = {} }
             for _, par in ipairs(f[6]:split(',')) do
-                local id, necesita, tiene = par:match('(%d+):(%d+):(%d+)')
+                local id, necesita, tiene, nombre = par:match('^(%d+):(%d+):(%d+):?(.*)$')
                 if id then
-                    r.ing[#r.ing + 1] = { id = tonumber(id), necesita = tonumber(necesita), tiene = tonumber(tiene) }
+                    r.ing[#r.ing + 1] = { id = tonumber(id), necesita = tonumber(necesita), tiene = tonumber(tiene), nombre = nombre }
                 end
             end
             recetas[#recetas + 1] = r
@@ -80,6 +114,7 @@ local function abrir(partes)
     end
 
     if not ventana then
+        g_ui.importStyle('/game_viaje/valdren') -- marco y estilos VALDREN (modules/game_viaje/valdren.otui)
         ventana = g_ui.displayUI('crafteo')
         OtmmoVentanas.recordar(ventana, 'crafteo') -- posición entre sesiones (fase 4)
     end
@@ -94,13 +129,19 @@ local function abrir(partes)
 
     local lista = ventana.lista
     lista:destroyChildren()
-    local foco = nil
+    local foco, primeraFila, rotulo = nil, nil, nil
     for _, r in ipairs(recetas) do
+        if tramo(r) ~= rotulo then
+            rotulo = tramo(r)
+            g_ui.createWidget('FilaTramo', lista):setText(rotulo)
+        end
         local fila = g_ui.createWidget('FilaReceta', lista)
+        primeraFila = primeraFila or fila
         fila.icono:setItemId(r.resultado)
         fila.nombre:setText(r.nombre)
-        fila.nivel:setText(nivelOficio >= r.nivel and ('Nivel ' .. r.nivel) or ('Requiere nivel ' .. r.nivel))
-        if nivelOficio < r.nivel then
+        fila.nivel:setText('Nivel ' .. r.nivel)
+        if nivelOficio < r.nivel or nivelPj() < r.pj then
+            fila.nivel:setText(nivelOficio < r.nivel and ('Requiere oficio ' .. r.nivel) or ('Requiere personaje ' .. r.pj))
             fila.nombre:setColor(OtmmoTheme.color.textDisabled)
             fila.icono:setOpacity(0.4)
         elseif not puede(r) then
@@ -115,7 +156,7 @@ local function abrir(partes)
             foco = fila
         end
     end
-    local primero = foco or lista:getFirstChild()
+    local primero = foco or primeraFila
     if primero then
         lista:focusChild(primero, KeyboardFocusReason)
     end
@@ -126,6 +167,11 @@ local function onOpcode(protocol, opcode, buffer)
     if partes[1] == 'R' then
         abrir(partes)
     end
+end
+
+-- Capturas sin servidor (cliente web de prueba): modules.game_crafteo.probar('R|...').
+function probar(buffer)
+    onOpcode(nil, OPCODE, buffer)
 end
 
 function fabricar(veces)
