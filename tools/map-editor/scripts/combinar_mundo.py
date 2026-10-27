@@ -8,7 +8,7 @@ mapName = "otmmo/otmmo" en deploy/server/config.lua; el .otbm referencia sus XML
 
 Entradas (SOLO LECTURA):
   maps/vigilia/vigilia.otbm + vigilia-*.xml   → todo tal cual (casas, zonas, pueblo 1 «Vigilia»)
-  server/world/otmmo.otbm + otmmo-monster.xml → Tierras Grises, Campamento, las 4 Criptas (z8) y la sala de prueba
+  server/world/otmmo.otbm + otmmo-monster.xml → Tierras Grises, Campamento, las 4 Criptas (z8; no con [SIN-COPIAS-CRIPTA]) y la sala
 Se descarta: la isla de Refugio, el puente al Campamento, el mar viejo (se regenera) y todo lo de Vigilia que ya
 estaba publicado (sale de maps/vigilia). Spawns: los de las Tierras Grises del mundo + vigilia-monster.xml.
 Se puede correr las veces que haga falta sobre un mundo que ya es un combinado.
@@ -150,9 +150,10 @@ def main():
 
     vig = v.leer_mapa(VIGILIA / "vigilia.otbm")
     mundo = v.leer_mapa(MUNDO / f"{NOMBRE}.otbm")
-    # quitar_copias_dungeons.mts: con la marca [SIN-COPIAS-DUNGEONS] en vigilia.otbm la Cripta ya es instancia
-    # (server/world/instancias/cripta.otbm) y sus 4 copias viejas del piso 8 dejan de copiarse al combinado.
-    sin_copias = any("[SIN-COPIAS-DUNGEONS]" in d for d in vig["atributos"].get(1, []))
+    # quitar_copias_dungeons.mts o quitar_copias_cripta.mts (27-oct): con la marca [SIN-COPIAS-DUNGEONS] o
+    # [SIN-COPIAS-CRIPTA] en vigilia.otbm la Cripta ya es instancia (server/world/instancias/cripta.otbm) y sus 4 copias
+    # viejas del piso 8 dejan de copiarse al combinado.
+    sin_copias = any(m in d for d in vig["atributos"].get(1, []) for m in ("[SIN-COPIAS-DUNGEONS]", "[SIN-COPIAS-CRIPTA]"))
     casillas = dict(vig["casillas"])
     copiadas = {"tierras_grises": 0, "campamento": 0, "cripta": 0, "sala": 0}
     for pos, val in mundo["casillas"].items():

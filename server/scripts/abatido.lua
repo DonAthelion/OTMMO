@@ -76,6 +76,10 @@ local function instancia(player)
 					break
 				end
 			end
+			local rey = inst.datos.rey -- jefe final con su propia máquina de estados (cripta/cripta.lua: FASE_1…)
+			if not jefe and rey and enCombate(rey) and Creature(rey.id or 0) then
+				jefe = rey
+			end
 			return { clave = inst, dentro = inst:dentro(), jefe = jefe }
 		end
 	end

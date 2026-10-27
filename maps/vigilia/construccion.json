@@ -22337,5 +22337,17 @@
    "Gorruk": 6240
   },
   "nota": "solo Gorruk"
+ },
+ "sin_copias_cripta": {
+  "fecha": "2026-10-27T04-10-41-472Z",
+  "rectangulo": {
+   "x0": 1095,
+   "y0": 895,
+   "x1": 1180,
+   "y1": 1065,
+   "z": 8
+  },
+  "quitadas": 2816,
+  "nota": "marca para combinar_mundo.py; las casillas estaban en server/world/otmmo.otbm"
  }
 }

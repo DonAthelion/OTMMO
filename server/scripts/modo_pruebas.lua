@@ -8,7 +8,7 @@
 -- El cliente tiene su espejo: MODO_PRUEBAS en client/otclient/init.lua (terminal, estadísticas y editor OTUI).
 --
 -- Comandos que dependen de esta bandera:
---   !fortaleza (fortaleza/fortaleza.lua)   !gorruk (gorruk/gorruk.lua)       !trono, !vidarey (cripta/cripta.lua)
+--   !fortaleza (fortaleza/fortaleza.lua)   !gorruk (gorruk/gorruk.lua)       !cripta (cripta/cripta.lua)
 --   !logro (logros/logros.lua)             !montura (monturas/monturas.lua)  !equipo (equipo/equipo.lua)
 --   !carga (lanzamiento.lua)               !materiales (crafteo/crafteo.lua) !evento (expedicion/expedicion.lua)
 --   !sala y el portal del malecón a la sala de prueba (combate/sala_prueba.lua)

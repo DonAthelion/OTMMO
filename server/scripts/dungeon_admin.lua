@@ -167,7 +167,7 @@ end
 arranque:register()
 
 -- Dungeons conocidas (ids = los del buscador; nombres = FICHA.nombre). Los contadores de copias abiertas los dan las
--- propias dungeons (Dungeon.abiertas para la biblioteca; Cripta.copiasActivas).
+-- propias dungeons (Dungeon.abiertas: todas son ya de la biblioteca).
 local function porTipo(tipo)
 	return function()
 		local n = 0
@@ -189,7 +189,7 @@ A.registrar("bateria", "La Bateria del Cielo", porTipo("bateria"))
 A.registrar("palacio", "El Palacio de las Voces", porTipo("palacio"))
 A.registrar("camara", "La Camara del Noveno Sello", porTipo("camara"))
 A.registrar("gorruk", "El salón de Gorruk", porTipo("gorruk"))
-A.registrar("cripta", "La Cripta del Rey Hueco", function() return Cripta and Cripta.copiasActivas and Cripta.copiasActivas() or 0 end)
+A.registrar("cripta", "La Cripta del Rey Hueco", porTipo("cripta")) -- instanciada desde el 27-oct (cripta-v2)
 
 -- Versión heroica de cada una (heroicas/heroicas.lua): id «<id>_heroica», se cierra aparte en el panel.
 local function heroicas(tipo)
