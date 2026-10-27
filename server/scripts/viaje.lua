@@ -10,9 +10,9 @@
 --     (V.PVP_S segundos desde el ultimo golpe dado o recibido entre jugadores). El oro se cobra al llegar.
 --   - El destino es libre de nivel: el nivel recomendado solo se informa.
 -- Opcode 132 (cliente modules/game_viaje):
---   servidor -> "A|agente^origen^oro^descubiertos^total|nombre^region^niveles^coste^estado^medio~..."  abre o refresca
+--   servidor -> "A|agente^origen^oro^descubiertos^total|nombre^region^niveles^coste^estado^medio^x^y~..."  abre o refresca
 --               (estado: A = aqui, D = descubierto, S = sin descubrir; coste 0 si no se puede elegir; medio M/C/X)
---               "M|texto" por que no se pudo - "T|destino^ms^medio" empieza el fundido - "L|destino^region" llegada
+--               "M|texto" por que no se pudo - "T|destino^ms^medio^region" escena de viaje - "L|destino^region" llegada
 --               "C" cancela el fundido - "D|nombre^region" destino descubierto - "X" cierra la ventana
 --   cliente  -> "V|n" viajar al destino n - "P" pedir la lista (si esta junto a un agente)
 -- Textos en cp1252 con escapes (\225 = a con tilde, etc.): este archivo es ASCII a proposito.
@@ -25,7 +25,7 @@ V.OPCODE = 132
 V.ST_DESC = 47970            -- bits de los destinos descubiertos (bit i-1 = V.DESTINOS[i])
 V.PVP_S = 120                -- segundos sin viajar tras un golpe entre jugadores
 V.ALCANCE = 4                -- casillas al agente para poder pedir un viaje
-V.FUNDIDO_MS = 1500          -- lo que dura la pantalla "Viajando a..." antes del salto
+V.FUNDIDO_MS = 3000          -- lo que dura la escena de viaje (barco o carro) antes del salto
 V.COSTE = { base = 10, porCasilla = 0.07, min = 10, max = 200 }
 
 local LIGA = { lookHead = 0, lookBody = 86, lookLegs = 87, lookFeet = 115 } -- colores de la Liga (Nuno, Rodrigo, Hesper)
@@ -248,7 +248,7 @@ function V.lista(player, origen)
 		elseif V.descubierto(player, i) then
 			estado, coste = "D", V.coste(origen, i)
 		end
-		filas[#filas + 1] = table.concat({ limpio(d.nombre), limpio(d.region), d.niveles, coste, estado, V.medio(origen, i) }, "^")
+		filas[#filas + 1] = table.concat({ limpio(d.nombre), limpio(d.region), d.niveles, coste, estado, V.medio(origen, i), d.llegada[1], d.llegada[2] }, "^")
 	end
 	local oro = player:getMoney() + player:getBankBalance()
 	local cab = table.concat({ limpio(D[origen].agente), origen, oro, V.cuantos(player), #D }, "^")
@@ -295,7 +295,7 @@ function V.viajar(player, origen, i)
 	local medio = V.medio(origen, i)
 	enCurso[guid] = true
 	enviar(player, "X")
-	enviar(player, ("T|%s^%d^%s"):format(limpio(D[i].nombre), V.FUNDIDO_MS, medio))
+	enviar(player, ("T|%s^%d^%s^%s"):format(limpio(D[i].nombre), V.FUNDIDO_MS, medio, limpio(D[i].region)))
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, MEDIO[medio][2]:format(D[i].nombre))
 	player:getPosition():sendMagicEffect(medio == "C" and CONST_ME_POFF or CONST_ME_WATERSPLASH)
 	local pid = player:getId()

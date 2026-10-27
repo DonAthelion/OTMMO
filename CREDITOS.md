@@ -90,3 +90,25 @@ arte de Tibia/CipSoft.
 Retoque técnico, no de dibujo: el `.ico` reúne los dos íconos escalados al vecino más cercano (×2, ×4) salvo 24 y 48 px.
 
 - Tipografías del launcher (Geist, Geist Mono, Cinzel): SIL Open Font License 1.1, empaquetadas desde Fontsource.
+
+## Viaje rápido (cliente)
+
+Arte de la carta de viaje y de la escena de viaje (`client/otclient/modules/game_viaje/images/`), generado con
+[PixelLab](https://pixellab.ai) el 27-oct-2026 para VALDREN, con la suscripción del proyecto y según sus
+[términos de servicio](https://pixellab.ai/termsofservice). Sin sprites ni arte de Tibia/CipSoft.
+
+| Archivo | Qué es | Herramienta |
+|---|---|---|
+| `carta.png` (240×272) | Carta náutica de Valdren: la isla, las islas exteriores y la costa continental | PixelLab Create Image (Pro), con una máscara de tierra y mar sacada del mapa del juego como referencia de composición y `faro-vigilia.png` como referencia de estilo |
+| `marca.png` (32×32) | Faro encendido de la carta (destino descubierto) | PixelLab Create Image (Pro), 1 de 64 candidatos |
+| `marca-sombra.png` | Faro en sombra (sin descubrir) | `marca.png` desaturada y oscurecida por script |
+| `marco.png` (384×384) | Marco de hierro con filigrana dorada (ventana y escena, 9-slice) | PixelLab UI asset |
+| `barco.png` (9 × 128×96) | Barco de dos palos con farol, animado | PixelLab Create Image (Pro), 1 de 4 candidatos; animado con PixelLab Animate Image (8 fotogramas) |
+| `carro.png` (9 × 128×96) | Carreta cubierta tirada por un caballo, animada | PixelLab Create Image (Pro), 1 de 4 candidatos; animado con PixelLab Animate Image (8 fotogramas) |
+| `mar-fondo.png`, `camino-fondo.png` (320×180) | Fondos de la escena: mar de noche con faros lejanos; colinas y pinares al atardecer | PixelLab Create Image (Pro), con `faro-vigilia.png` como referencia de estilo |
+| `nubes.png` | Banda de nubes (capa de paralaje) | PixelLab Create Image (Pro) |
+| `olas.png`, `camino.png` | Olas y camino de delante (capas de paralaje) | PixelLab Create Image (PixFlux) |
+
+Retoque técnico, no de dibujo: las tiras de paralaje se hicieron continuas (fundido de los bordes) y se repiten tres
+veces; el camino se tiñó de marrón para casar con el fondo; los fotogramas se juntaron en una hoja; el anillo de
+selección (`anillo.png`) es un círculo de 2 colores dibujado por script.
