@@ -10,6 +10,7 @@ Las bocanadas siguen la forma de las nubes de Tibia (efecto 3): bolas con contor
 """
 import math
 import random
+import sys
 from pathlib import Path
 from PIL import Image
 
@@ -211,6 +212,9 @@ def encasquillado():
 
 
 # ---------- misiles: bala con estela ----------
+# 28-oct: la bala dorada no se distinguía de la normal (las dos eran amarillo pálido). Ahora la normal es plomo y
+# blanco (neutra) y la dorada es oro saturado, más gruesa (2 px también en diagonal), con contorno oscuro en la cabeza
+# (se lee sobre suelo claro) y dos chispas.
 def misil(R):
     imgs = []
     for k in range(9):
@@ -225,6 +229,7 @@ def misil(R):
             continue
         n = math.hypot(dx, dy)
         ux, uy = dx / n, dy / n
+        cabeza = set()
         # cabeza (2 px de grosor) y estela que se adelgaza y se rompe hacia atrás
         for s in range(0, 13):
             x, y = cx + 3 * ux - ux * s, cy + 3 * uy - uy * s
@@ -239,19 +244,29 @@ def misil(R):
                     continue
                 c = R['3']
             pon(im, x, y, c)
+            if s <= 4:
+                cabeza.add((int(round(x)), int(round(y))))
             if s <= 3 and not (dx and dy):  # grosor: un píxel al lado (perpendicular), solo en recto
                 pon(im, x - uy, y + ux, R['2'] if s else R['1'])
-            elif s <= 1 and dx and dy:
-                pon(im, x + dx, y, R['1'])
+                cabeza.add((int(round(x - uy)), int(round(y + ux))))
+            elif dx and dy and s <= (4 if R.get('grueso') else 1):
+                pon(im, x + dx, y, R['1'] if s <= 1 else R['2'])
+                cabeza.add((int(round(x + dx)), int(round(y))))
+        if R.get('o'):
+            for (x, y) in list(cabeza):
+                for q in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    if not hay(im, x + q[0], y + q[1]):
+                        pon(im, x + q[0], y + q[1], R['o'])
         if R.get('chispa'):
-            pon(im, cx + 3 * ux - uy * 2, cy + 3 * uy + ux * 2, R['chispa'])
-            pon(im, cx - 2 * ux + uy * 2, cy - 2 * uy - ux * 2, R['2'])
+            pon(im, cx + 3 * ux - uy * 3, cy + 3 * uy + ux * 3, R['chispa'])
+            pon(im, cx - 3 * ux + uy * 3, cy - 3 * uy - ux * 3, R['chispa'])
         imgs.append(im)
     return imgs
 
 
-BALA = {'b': (255, 255, 240), '1': (255, 244, 190), '2': (214, 196, 140), '3': (140, 132, 118)}
-BALA_ORO = {'b': (255, 250, 200), '1': (255, 214, 90), '2': (199, 168, 107), '3': (150, 110, 40), 'chispa': (255, 240, 170)}
+BALA = {'b': (255, 255, 255), '1': (222, 226, 232), '2': (164, 170, 180), '3': (112, 116, 126)}
+BALA_ORO = {'b': (255, 248, 196), '1': (255, 206, 48), '2': (232, 160, 24), '3': (166, 104, 12), 'o': (84, 48, 4),
+            'chispa': (255, 236, 120), 'grueso': True}
 
 
 def guardar(cuadros, carpeta):
@@ -268,7 +283,10 @@ def guardar_misil(imgs, carpeta):
         im.save(carpeta / f'{i}.png')
 
 
-if __name__ == '__main__':
+if __name__ == '__main__' and 'misiles' in sys.argv:
+    guardar_misil(misil(BALA), RAIZ / 'misiles/122')
+    guardar_misil(misil(BALA_ORO), RAIZ / 'misiles/123')
+elif __name__ == '__main__':
     guardar(fogonazo(), RAIZ / 'efectos/423')
     guardar(impacto(), RAIZ / 'efectos/424')
     guardar(recarga(), RAIZ / 'efectos/425')

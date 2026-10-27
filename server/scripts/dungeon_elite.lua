@@ -252,7 +252,7 @@ local function sanar(inst, c, e)
 		return
 	end
 	e.canal = { fin = ahora() + cfg.ms, aliado = mejor:getId(),
-		aviso = Avisos.anunciar({ encuentro = inst:encuentro(), tipo = "INTERRUMPE", habilidad = "Sanar aliado", ms = cfg.ms, jugadores = cercanos(inst, c, 9) }) }
+		aviso = Avisos.anunciar({ encuentro = inst:encuentro(), tipo = "INTERRUMPE", habilidad = "Sanar aliado", ms = cfg.ms, lanza = c:getId(), jugadores = cercanos(inst, c, 9) }) }
 	c:say("*reza por " .. (mejor == c and "s\237" or "un aliado") .. "*", TALKTYPE_MONSTER_SAY)
 	Combate.registrarInterrumpible(c, function(fuente)
 		if not e.canal then

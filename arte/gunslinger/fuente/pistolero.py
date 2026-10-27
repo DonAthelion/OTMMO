@@ -400,7 +400,8 @@ def pintar(base, masc, cx, cy, d, ancla, cache, prm):
 
 def componer(origen, salida, prm):
     salida.mkdir(parents=True, exist_ok=True)
-    cache = {'somb': pieza_sombrero(prm.get('sombrero', {}))}
+    # «sombrero»: false = sin sombrero (28-oct: el sombrero lo pone después arte/bardo/fuente/capa_sombrero.py, de PixelLab)
+    cache = {'somb': {} if prm.get('sombrero') is False else pieza_sombrero(prm.get('sombrero', {}))}
     for d in 'NESO':
         cache['rifle_' + d] = rasterizar(rifle(d, **prm.get('rifle', {})), 0, 0)
     for nb, nm in (('base', 'mascara'), ('montado', 'montado_mascara')):

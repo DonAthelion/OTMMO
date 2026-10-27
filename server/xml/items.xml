@@ -66365,6 +66365,7 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 	</item>
 	<item id="36668" article="a" name="eldritch wand">
 		<attribute key="primarytype" value="wands"/>
+		<attribute key="range" value="6"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="fire"/>
 		<attribute key="absorbpercentenergy" value="4"/>
@@ -66380,8 +66381,8 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="22"/>
 			<attribute key="unproperly" value="true"/>
-			<attribute key="fromDamage" value="85"/>
-			<attribute key="toDamage" value="105"/>
+			<attribute key="fromDamage" value="124"/>
+			<attribute key="toDamage" value="138"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="fire"/>
 			<attribute key="slot" value="hand"/>
@@ -66389,6 +66390,7 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 	</item>
 	<item id="36669" article="a" name="gilded eldritch wand">
 		<attribute key="primarytype" value="wands"/>
+		<attribute key="range" value="6"/>
 		<attribute key="description" value="Refined by the legendary artisan Gnomaurum"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="fire"/>
@@ -66405,8 +66407,8 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="22"/>
 			<attribute key="unproperly" value="true"/>
-			<attribute key="fromDamage" value="85"/>
-			<attribute key="toDamage" value="105"/>
+			<attribute key="fromDamage" value="110"/>
+			<attribute key="toDamage" value="136"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="fire"/>
 			<attribute key="slot" value="hand"/>
