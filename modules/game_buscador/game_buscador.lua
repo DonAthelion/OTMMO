@@ -99,12 +99,13 @@ local function pintar()
     end
 
     ventana.actividades:destroyChildren()
-    ventana:setHeight(313 + 46 * #estado.acts)
+    ventana:setHeight(325 + 46 * #estado.acts)
     for _, a in ipairs(estado.acts) do
         local w = g_ui.createWidget('BuActividad', ventana.actividades)
         local puede = a.motivo == ''
         local marcada = acts[a.id] == true and (puede or c ~= nil)
         w.nombre:setText(a.nombre)
+        if modules.game_viaje and modules.game_viaje.ponerArte then modules.game_viaje.ponerArte(w.arte, a.id, 0, 180) w.arte:setOpacity(puede and 1 or 0.45) end
         w.nombre:setColor(puede and BLANCO or OtmmoTheme.color.textDisabled)
         w.meta:setText(a.tipo .. '  ·  ' .. (a.max >= 99 and ('nivel ' .. a.min .. '+') or ('nivel ' .. a.min .. '-' .. a.max)))
         w.motivo:setText(a.motivo)
@@ -185,6 +186,7 @@ end
 -- ¡Grupo listo! ---------------------------------------------------------------------------------------------------------
 local function pintarListo(nombre, segundos, aceptado, miembros)
     listo.nombre:setText(nombre)
+    if modules.game_viaje and modules.game_viaje.ponerArte then modules.game_viaje.ponerArte(listo.arte, nombre, 48, 78) end
     listo.miembros:destroyChildren()
     local orden = { P = 1, S = 2, D = 3 }
     table.sort(miembros, function(a, b) return (orden[a.rol] or 4) < (orden[b.rol] or 4) end)
@@ -303,6 +305,7 @@ local function tic()
 end
 
 function buscadorController:onInit()
+    g_ui.importStyle('/game_viaje/valdren') -- marco y estilos VALDREN (modules/game_viaje/valdren.otui)
     g_ui.importStyle('estilos')
     ventana = g_ui.displayUI('buscador')
     OtmmoVentanas.recordar(ventana, 'buscador') -- posición entre sesiones (fase 4)

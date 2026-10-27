@@ -1,15 +1,26 @@
 // OT-MMO: ventana PvP (H). Arriba la temporada y lo que llevas (puntos con su tope semanal, templanza y ferocidad); en
 // medio tres pestañas; abajo el estado de la cola y un solo botón que cambia (Buscar partida / Salir de la cola).
-MainWindow
+ValdrenVentana
   id: ventanaPvp
-  size: 600 520
+  size: 612 634
   text: Jugador contra jugador
   @onEscape: modules.game_pvp.toggle()
 
-  Label
-    id: temporada
+  // Ilustración de las arenas (game_viaje/images/dungeons, PixelLab): el Patio del Faro.
+  ValdrenArte
+    id: arte
     anchors.top: parent.top
     anchors.left: parent.left
+    anchors.right: parent.right
+    height: 92
+    image-source: /game_viaje/images/dungeons/arena_patio
+    image-clip: 0 84 320 54
+
+  Label
+    id: temporada
+    anchors.top: arte.bottom
+    anchors.left: parent.left
+    margin-top: 12
     ttf-font: geist
     ttf-font-size: 12
     color: $otmmo-text-2

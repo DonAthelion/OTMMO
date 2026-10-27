@@ -455,6 +455,7 @@ local function pintarFin(p)
     local cab = partir(p[1], '^')
     local r = RESULTADO[cab[1]] or RESULTADO.E
     fin.resultado:setText(r[1])
+    if modules.game_viaje and modules.game_viaje.ponerArte then modules.game_viaje.ponerArte(fin.arte, cab[3] or '', 54, 53) end
     fin.resultado:setColor(r[2])
     fin.meta:setText(string.format('%s  ·  %s  ·  %s', cab[2] or '', cab[3] or '', reloj(tonumber(cab[4]) or 0)))
     local antes, despues, puntos = tonumber(cab[5]) or 0, tonumber(cab[6]) or 0, tonumber(cab[7]) or 0
@@ -495,7 +496,7 @@ local function pintarFin(p)
     end
     local alto = n * 26 + 2 * 22 + 12
     fin.filas:setHeight(alto)
-    fin:setHeight(150 + alto + 60) -- cabecera + tabla + pie: la ventana se ajusta a 2c2, 3c3 o 4c4
+    fin:setHeight(150 + alto + 60 + 108) -- cabecera + ilustración + tabla + pie: la ventana se ajusta a 2c2, 3c3 o 4c4
     finHasta = g_clock.seconds() + 45
     mostrar(fin, 320)
 end
@@ -565,6 +566,7 @@ local function tic()
 end
 
 function pvpController:onInit()
+    g_ui.importStyle('/game_viaje/valdren') -- marco y estilos VALDREN (modules/game_viaje/valdren.otui)
     g_ui.importStyle('estilos')
     ventana = g_ui.displayUI('pvp')
     if OtmmoVentanas then OtmmoVentanas.recordar(ventana, 'pvp') end

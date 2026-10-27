@@ -1,13 +1,22 @@
 // OT-MMO: «¡Grupo listo!» del buscador de grupo: los cuatro, su rol, quién aceptó y el tiempo que queda.
-MainWindow
+ValdrenVentana
   id: grupoListo
-  size: 380 332
+  size: 392 444
   text: ¡Grupo listo!
+
+  // Ilustración de la mazmorra (game_buscador.lua la pone con game_viaje.ponerArte).
+  ValdrenArte
+    id: arte
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 90
 
   GameTextMuted
     id: meta
-    anchors.top: parent.top
+    anchors.top: arte.bottom
     anchors.left: parent.left
+    margin-top: 10
     text: Mazmorra
 
   GameTitle

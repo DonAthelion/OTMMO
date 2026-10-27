@@ -1,7 +1,7 @@
 // OT-MMO: buscador de grupo por rol (O). Estilos en estilos.otui.
-MainWindow
+ValdrenVentana
   id: ventanaBuscador
-  size: 460 486
+  size: 472 498
   text: Buscador de grupo
   @onEscape: modules.game_buscador.toggle()
 

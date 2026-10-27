@@ -2,18 +2,27 @@
 // la tabla con tu equipo primero y los rivales debajo, separados por una raya. Las filas entran una tras otra.
 UIWidget
   id: pvpFin
-  size: 640 420
+  size: 644 528
   anchors.centerIn: parent
-  background-color: #10161CF4
-  border-width: 1
-  border-color: $otmmo-border
+  image-source: /game_viaje/images/marco-fino
+  image-border: 32
+  image-smooth: false
   padding: 22
   focusable: true
 
-  Label
-    id: resultado
+  // Ilustración del mapa de la partida (game_pvp.lua la pone con game_viaje.ponerArte).
+  ValdrenArte
+    id: arte
     anchors.top: parent.top
     anchors.left: parent.left
+    anchors.right: parent.right
+    height: 96
+
+  Label
+    id: resultado
+    anchors.top: arte.bottom
+    anchors.left: parent.left
+    margin-top: 12
     ttf-font: geistsemibold
     ttf-font-size: 26
     color: #C7A86B
@@ -31,7 +40,7 @@ UIWidget
 
   Label
     id: tRating
-    anchors.top: parent.top
+    anchors.top: arte.bottom
     anchors.right: parent.right
     margin-top: 2
     ttf-font: geist

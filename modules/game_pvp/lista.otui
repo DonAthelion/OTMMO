@@ -2,20 +2,31 @@
 // rojo en los últimos 10. Tu equipo con quién ya entró. Entrar (oro) o Salir de la cola (rojo).
 UIWidget
   id: pvpLista
-  size: 400 262
+  size: 404 354
   anchors.horizontalCenter: parent.horizontalCenter
   anchors.top: parent.top
-  margin-top: 120
-  background-color: #10161CF2
-  border-width: 1
-  border-color: #C7A86B70
-  padding: 20
+  margin-top: 100
+  image-source: /game_viaje/images/marco-fino
+  image-border: 32
+  image-smooth: false
+  padding: 22
   focusable: true
+
+  // Ilustración de la Cantera de Basalto (game_viaje/images/dungeons, PixelLab).
+  ValdrenArte
+    id: arte
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 76
+    image-source: /game_viaje/images/dungeons/arena_cantera
+    image-clip: 0 60 320 67
 
   Label
     id: arriba
-    anchors.top: parent.top
+    anchors.top: arte.bottom
     anchors.left: parent.left
+    margin-top: 12
     ttf-font: geist
     ttf-font-size: 12
     color: $otmmo-text-2
@@ -34,9 +45,9 @@ UIWidget
 
   Label
     id: numero
-    anchors.top: parent.top
+    anchors.top: arte.bottom
     anchors.right: parent.right
-    margin-top: -6
+    margin-top: 6
     ttf-font: geistmono
     ttf-font-size: 40
     color: #C7A86B

@@ -60,6 +60,17 @@ BuActividad < GameRow
   height: 46
   padding: 0 12
 
+  // miniatura de la mazmorra (game_viaje/images/dungeons, PixelLab)
+  UIWidget
+    id: arte
+    anchors.left: casilla.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
+    size: 64 36
+    border-width: 1
+    border-color: #6E5B37
+    phantom: true
+
   UIWidget
     id: casilla
     anchors.left: parent.left
@@ -72,10 +83,10 @@ BuActividad < GameRow
   Label
     id: nombre
     anchors.top: parent.top
-    anchors.left: casilla.right
+    anchors.left: arte.right
     anchors.right: motivo.left
     margin-top: 8
-    margin-left: 12
+    margin-left: 10
     ttf-font: $otmmo-font-strong
     ttf-font-size: $otmmo-size-sm
     color: $otmmo-text

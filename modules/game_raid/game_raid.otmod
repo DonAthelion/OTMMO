@@ -1,0 +1,9 @@
+Module
+  name: game_raid
+  description: OT-MMO - plantilla visual de la ventana de raid (Ciudadela del Faro Muerto). Sin logica todavia: no esta en interface.otmod
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_raid ]
+  @onLoad: raidController:init()
+  @onUnload: raidController:terminate()

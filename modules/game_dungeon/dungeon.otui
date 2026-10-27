@@ -111,22 +111,42 @@ DgMiembro < GamePanel
     text-align: center
     background-color: $otmmo-bg-2
 
-MainWindow
+ValdrenVentana
   id: ventanaDungeon
-  size: 668 592
+  size: 680 680
   @onEscape: modules.game_dungeon.salir()
+
+  // Ilustración de la dungeon (game_viaje/images/dungeons, PixelLab) con la ficha encima.
+  ValdrenArte
+    id: arte
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 112
+
+  ValdrenVelo
+    id: velo
+    anchors.bottom: arte.bottom
+    anchors.left: arte.left
+    anchors.right: arte.right
+    margin: 1
+    height: 44
 
   GameTextMuted
     id: meta
-    anchors.top: parent.top
-    anchors.left: parent.left
+    anchors.top: velo.top
+    anchors.left: velo.left
+    margin-top: 6
+    margin-left: 12
+    color: #E8D3A2
 
   Label
     id: lema
     anchors.top: meta.bottom
-    anchors.left: parent.left
-    anchors.right: parent.right
-    margin-top: 6
+    anchors.left: velo.left
+    anchors.right: velo.right
+    margin-top: 3
+    margin-left: 12
     height: 16
     ttf-font: geist
     ttf-font-size: 13
@@ -134,9 +154,9 @@ MainWindow
 
   GameSection
     id: tEnemigos
-    anchors.top: lema.bottom
+    anchors.top: arte.bottom
     anchors.left: parent.left
-    margin-top: 16
+    margin-top: 14
     text: Enemigos
 
   Panel

@@ -33,7 +33,7 @@ local elegido = nil     -- índice del destino elegido
 local marcas, puntos, filas = {}, {}, {}
 local anillo, anilloAqui, rotulo = nil, nil, nil
 local mensaje, mensajeHasta = nil, 0
-local seguro, animCartel, ciclo, escenaEv, rutaEv = nil, nil, nil, nil, nil
+local seguro, animCartel, ciclo, escenaEv, rutaEv, portalEv = nil, nil, nil, nil, nil, nil
 
 local function enviar(texto)
     local protocol = g_game.getProtocolGame()
@@ -339,6 +339,10 @@ local function ponerEscena(destino, ms, medio, region)
     v.frente:setImageSource(IMG .. e.frente)
     v.frente:setHeight(e.frenteAlto * 2)
     v.sprite:setImageSource(IMG .. e.sprite)
+    v.sprite:setSize({ width = 256, height = 192 })
+    v.sprite:show()
+    v.frente:show()
+    if entradaEv then removeEvent(entradaEv) entradaEv = nil end
     v.sprite:setMarginLeft(e.x)
     v.sprite:setMarginTop(e.y)
     fundido.titulo:setText('Rumbo a ' .. destino)
@@ -376,6 +380,142 @@ local function mostrarCartel(nombre, region)
     end, 700)
 end
 
+-- Arte de dungeons, arenas y raids (lo usan también game_dungeon, game_buscador, game_pvp y game_raid) ---------------
+-- Imágenes de 320 x 180 en images/dungeons/<clave>.png. claveDe() reconoce el nombre que manda el servidor.
+local ARTE = { fortaleza = 1, gorruk = 1, cripta = 1, abadia = 1, bastion = 1, fundicion = 1, santuario = 1, archivo = 1,
+    bateria = 1, palacio = 1, camara = 1, arena_patio = 1, arena_cantera = 1, ciudadela = 1 }
+local NOMBRES = { { 'fortaleza', 'fortaleza' }, { 'gorruk', 'gorruk' }, { 'cripta', 'cripta' }, { 'abadia', 'abad' },
+    { 'bastion', 'campanario' }, { 'fundicion', 'fundici' }, { 'santuario', 'santuario' }, { 'archivo', 'archivo' },
+    { 'bateria', 'bater' }, { 'palacio', 'palacio' }, { 'camara', 'noveno sello' }, { 'arena_patio', 'patio del faro' },
+    { 'arena_cantera', 'cantera' }, { 'ciudadela', 'ciudadela' } }
+
+function claveDe(texto)
+    if ARTE[texto or ''] then return texto end
+    local t = (texto or ''):lower()
+    for _, c in ipairs(NOMBRES) do
+        if t:find(c[2], 1, true) then return c[1] end
+    end
+    return nil
+end
+
+function rutaArte(clave)
+    return IMG .. 'dungeons/' .. clave
+end
+
+-- Pone la ilustración en un widget: franja de y a y + alto (píxeles del arte, ancho completo de 320). Devuelve la clave.
+function ponerArte(w, nombre, y, alto)
+    local k = claveDe(nombre)
+    if not w then return k end
+    if not k then
+        w:hide()
+        return nil
+    end
+    w:setImageSource(rutaArte(k))
+    w:setImageClip({ x = 0, y = y or 0, width = 320, height = alto or 180 })
+    w:show()
+    return k
+end
+
+-- Escena al entrar o salir de una dungeon o arena («E»): la ilustración se acerca despacio, la niebla pasa y, al entrar
+-- a una dungeon, su portal gira en medio. Dura lo que dice el servidor y se va sola.
+local PORTAL_TONO = { fortaleza = 1, gorruk = 2, cripta = 3, abadia = 4, bastion = 5, fundicion = 6, santuario = 7,
+    archivo = 8, bateria = 9, palacio = 10, camara = 11 }
+local entradaEv = nil
+
+local function ponerEntrada(titulo, ms, clave, verbo)
+    if not fundido then return end
+    local k = claveDe(clave) or claveDe(titulo)
+    local v = fundido.cuadro.vista
+    if k then v.fondo:setImageSource(rutaArte(k)) end
+    v.nubes:setImageSource(IMG .. 'nubes')
+    v.nubes:setOpacity(0.35)
+    v.frente:hide()
+    local conPortal = PORTAL_TONO[k] ~= nil and verbo ~= 'Saliendo de'
+    v.sprite:setVisible(conPortal)
+    if conPortal then
+        v.sprite:setImageSource(IMG .. 'portales/' .. k .. '-hoja')
+        v.sprite:setSize({ width = 128, height = 128 })
+        v.sprite:setMarginLeft(236)
+        v.sprite:setMarginTop(150)
+    end
+    fundido.titulo:setText((verbo or 'Entrando en') .. ' ' .. titulo)
+    fundido.sub:setText(k and k:find('^arena') and 'Arena' or (k == 'ciudadela' and 'Raid' or 'Mazmorra'))
+    local dur = tonumber(ms) or 2600
+    local t0 = g_clock.millis()
+    pararEscena()
+    local function paso()
+        escenaEv = nil
+        if not fundido:isVisible() then return end
+        local t = (g_clock.millis() - t0) / 1000
+        -- acercamiento lento: el recorte pasa de 320 x 180 a 296 x 166 hacia el centro
+        local z = math.min(1, t / (dur / 1000))
+        local w, h = math.floor(320 - 24 * z), math.floor(180 - 14 * z)
+        v.fondo:setImageClip({ x = math.floor((320 - w) / 2), y = math.floor((180 - h) / 2), width = w, height = h })
+        v.nubes:setImageClip({ x = math.floor(t * 14) % NUBES_TIRA, y = 0, width = 300, height = 64 })
+        if conPortal then
+            v.sprite:setImageClip({ x = (math.floor(t * 9) % 8) * 64, y = 0, width = 64, height = 64 })
+        end
+        escenaEv = scheduleEvent(paso, 33)
+    end
+    fundido.saliendo = nil
+    fundido:show()
+    fundido:raise()
+    paso()
+    fundir(fundido, 0, 1, 160)
+    if entradaEv then removeEvent(entradaEv) end
+    entradaEv = scheduleEvent(function() entradaEv = nil quitarFundido(500) end, dur)
+end
+
+-- Portales del mundo («Q»): un portal animado por dungeon (APNG en images/portales/), pegado a su casilla como efecto
+-- adjunto (game_attachedeffects / g_attachedEffects). Solo se dibuja; entrar sigue siendo cosa del servidor.
+local PORTAL_ID0 = 960
+local portales = {}   -- { clave, pos, id }
+local portalesListos = false
+
+local function registrarPortales()
+    if portalesListos or not g_attachedEffects then return end
+    portalesListos = true
+    for k, i in pairs(PORTAL_TONO) do
+        local ok, e = pcall(function() return g_attachedEffects.registerByImage(PORTAL_ID0 + i, 'Portal ' .. k, IMG .. 'portales/' .. k) end)
+        if ok and e then
+            e:setSize({ width = 64, height = 64 })
+            e:setOffset(16, 32)
+            e:setPermanent(true)
+            pcall(function() e:setLight({ color = 215, intensity = 2 }) end)
+        end
+    end
+end
+
+local function pegarPortales()
+    local yo = g_game.isOnline() and g_game.getLocalPlayer()
+    if not yo or #portales == 0 then return end
+    local p = yo:getPosition()
+    if not p then return end
+    for _, q in ipairs(portales) do
+        if q.pos.z == p.z and math.abs(q.pos.x - p.x) <= 10 and math.abs(q.pos.y - p.y) <= 8 then
+            local tile = g_map.getTile(q.pos)
+            if tile and not tile:getAttachedEffectById(q.id) then
+                local e = g_attachedEffects.getById(q.id)
+                if e then tile:attachEffect(e) end
+            end
+        end
+    end
+end
+
+local function leerPortales(buffer)
+    registrarPortales()
+    portales = {}
+    for _, l in ipairs(partir(buffer:sub(3), '~')) do
+        local m = partir(l, '^')
+        local i = PORTAL_TONO[m[1] or '']
+        if i and tonumber(m[4]) then
+            portales[#portales + 1] = { clave = m[1], id = PORTAL_ID0 + i,
+                pos = { x = tonumber(m[2]), y = tonumber(m[3]), z = tonumber(m[4]) } }
+        end
+    end
+    pegarPortales()
+end
+
 local function onOpcode(protocol, opcode, buffer)
     local c = buffer:sub(1, 1)
     if c == 'A' then
@@ -399,6 +539,12 @@ local function onOpcode(protocol, opcode, buffer)
     elseif c == 'D' then
         local m = partir(buffer:sub(3), '^')
         mostrarCartel(m[1] or '', m[2] or '')
+    elseif c == 'E' then
+        local m = partir(buffer:sub(3), '^')
+        ocultar(ventana, 120)
+        ponerEntrada(m[1] or '', m[2], m[3], m[4])
+    elseif c == 'Q' then
+        leerPortales(buffer)
     end
 end
 
@@ -423,6 +569,7 @@ local function tic()
 end
 
 function viajeController:onInit()
+    g_ui.importStyle('valdren')
     ventana = g_ui.displayUI('viaje')
     if OtmmoVentanas then OtmmoVentanas.recordar(ventana, 'viaje') end
     ventana:hide()
@@ -437,6 +584,7 @@ function viajeController:onInit()
     cartel:setMarginTop(220)
     ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
     ciclo = cycleEvent(tic, 50)
+    portalEv = cycleEvent(function() pcall(pegarPortales) end, 600)
 end
 
 function viajeController:onGameEnd()
@@ -452,6 +600,7 @@ function viajeController:onTerminate()
     self:onGameEnd()
     borrarRuta()
     if ciclo then removeEvent(ciclo) ciclo = nil end
+    if portalEv then removeEvent(portalEv) portalEv = nil end
     if animCartel then removeEvent(animCartel) animCartel = nil end
     ProtocolGame.unregisterExtendedOpcode(OPCODE)
     for _, w in ipairs({ ventana, fundido, cartel }) do

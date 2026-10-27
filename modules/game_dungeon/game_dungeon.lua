@@ -71,6 +71,7 @@ local function pintarFicha(texto, miVoc)
     local nombre, dificultad, nmin, nmax, jmin, jmax, lema = f[1], f[2], tonumber(f[3]), tonumber(f[4]), f[5], f[6], f[7]
     local encuentros = (f[11] or ''):split(';')
     ventana:setText(nombre)
+    if modules.game_viaje and modules.game_viaje.ponerArte then modules.game_viaje.ponerArte(ventana.arte, nombre, 66, 58) end
     local nivel = nmax >= 99 and (nmin .. '+') or (nmin .. '-' .. nmax)
     ventana.meta:setText(string.format('%s  ·  Nivel %s  ·  %s a %s jugadores  ·  %d encuentros', dificultad, nivel, jmin, jmax, #encuentros))
     ventana.lema:setText(lema)
@@ -195,6 +196,7 @@ end
 
 local function abrir(partes)
     if not ventana then
+        g_ui.importStyle('/game_viaje/valdren') -- marco y estilos VALDREN (modules/game_viaje/valdren.otui)
         ventana = g_ui.displayUI('dungeon')
         OtmmoVentanas.recordar(ventana, 'dungeon') -- posición entre sesiones (fase 4)
     end
