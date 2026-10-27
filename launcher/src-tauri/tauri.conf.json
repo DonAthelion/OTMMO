@@ -1,0 +1,69 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ValdrenLauncher",
+  "mainBinaryName": "ValdrenLauncher",
+  "version": "0.1.0",
+  "identifier": "mx.duckhosting.valdren.launcher",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1430",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "VALDREN",
+        "width": 1280,
+        "height": 720,
+        "minWidth": 1000,
+        "minHeight": 620,
+        "resizable": true,
+        "center": true,
+        "decorations": false,
+        "shadow": true,
+        "backgroundColor": "#0e1216"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: asset:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "createUpdaterArtifacts": true,
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"],
+    "publisher": "VALDREN",
+    "homepage": "https://cacas.duckhosting.com.mx/",
+    "category": "Game",
+    "copyright": "© 2026 VALDREN",
+    "shortDescription": "Launcher de VALDREN",
+    "longDescription": "Instala, actualiza y abre el cliente de Windows de VALDREN.",
+    "windows": {
+      "signCommand": {
+        "cmd": "bash",
+        "args": ["../scripts/firmar-windows.sh", "%1"]
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["Spanish"],
+        "displayLanguageSelector": false,
+        "compression": "lzma",
+        "headerImage": "icons/installer-header.bmp",
+        "sidebarImage": "icons/installer-sidebar.bmp",
+        "installerIcon": "icons/icon.ico",
+        "installerHooks": "installer-hooks.nsi"
+      },
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": ["https://cacas.duckhosting.com.mx/skymp/valdren/launcher/latest.json"],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEExNDQ3N0M1MDJGMjUxRApSV1FkSlM5UWZFY1VDc1ZNaWV5MnZTSnJpeWdyV1FKd2RhNmhGMTMrT0xaSjFxZ3dlSkdwR3krVAo=",
+      "windows": { "installMode": "passive" }
+    }
+  }
+}

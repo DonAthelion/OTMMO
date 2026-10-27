@@ -72,3 +72,21 @@ No usan sprites ni arte de Tibia/CipSoft. Ninguna se retocó a mano.
 | `region-*.png` (320×180, 10 archivos) | Paisaje de cada región, del Bosque del Tuerto al Umbral de Brasa | PixelLab Create Image (Pro), con `faro-vigilia.png` como referencia de estilo |
 
 - Tipografía Cinzel (Natanael Gama), licencia SIL Open Font License 1.1, servida por Google Fonts en la portada web.
+
+## Launcher y cliente de Windows
+
+Arte de ValdrenLauncher (`launcher/src/arte/`, `launcher/src-tauri/icons/`) y del ícono del cliente de Windows
+(`client/otclient/cmake/icon/otcicon.ico`), generado con [PixelLab](https://pixellab.ai) el 26-oct-2026 para VALDREN,
+con la suscripción del proyecto y según sus [términos de servicio](https://pixellab.ai/termsofservice). Sin sprites ni
+arte de Tibia/CipSoft.
+
+| Archivo | Qué es | Herramienta |
+|---|---|---|
+| `faro-escalera.png` (640×360) | Fondo del launcher: el faro sobre el acantilado con la escalera iluminada y el mar a la izquierda | PixelLab Create Image (Pro), con `faro-vigilia.png` como referencia de estilo |
+| `icono-64.png` (64×64) | Ícono: faro con la llama encendida en marco dorado (tamaños 48 a 256 del `.ico`) | PixelLab Create Image (Pro), 1 de 16 candidatos |
+| `icono-32.png` (32×32) | Ícono pequeño (tamaños 16 a 32 del `.ico`) | PixelLab Create Image (Pro), 1 de 64 candidatos |
+| `installer-sidebar.bmp` (164×314), `installer-header.bmp` (150×57) | Imágenes del instalador NSIS | Recortes a escala 1:1 de `faro-escalera.png` |
+
+Retoque técnico, no de dibujo: el `.ico` reúne los dos íconos escalados al vecino más cercano (×2, ×4) salvo 24 y 48 px.
+
+- Tipografías del launcher (Geist, Geist Mono, Cinzel): SIL Open Font License 1.1, empaquetadas desde Fontsource.
