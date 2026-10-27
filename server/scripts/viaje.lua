@@ -341,6 +341,9 @@ function V.revisar(player)
 			enviar(player, ("D|%s^%s"):format(limpio(d.nombre), limpio(d.region)))
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, ("Destino descubierto: %s. La Liga del Puerto ya puede llevarte all\237."):format(d.nombre))
 			log("{} descubre {}", player:getName(), d.id)
+			if Mapa and Mapa.enviar then -- mapa.lua: el atlas (M) enciende la parada
+				Mapa.enviar(player)
+			end
 		end
 	end
 end

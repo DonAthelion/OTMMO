@@ -1,9 +1,9 @@
 {
  "meta": {
-  "nombre": "Atlas de Valdren (regiones 1-9)",
-  "version": 3,
-  "fecha": "2026-10-26",
-  "estado": "PROPUESTA v2. Decididos por el usuario: TAM 3072; Cicatriz solo por la Costa; cordillera y Lago Gris se construyen como terreno; Tierras Grises islote por portal. 25-oct (región 6): la Isla de la Raíz Antigua va al OESTE-SUROESTE (x 100-545, y 2580-3030), solo en barco desde el muelle de Hollín Alto; la región 7 queda al este por el Muelle del Faro. 25-oct (región 8): la costa continental va al NORTE (caja x 1180-1780, y 260-840, mar hasta y 880), por el Portal 2 del malecón de Vigilia; las regiones 9 y 10, en la misma banda norte (oeste x 100-1170 y este x 1790-3000). 26-oct (región 9): Ardamar al OESTE de las Mesetas (caja x 560-1179, y 260-840, mar hasta y 880), a pie por el Paso del Derrumbe (tras T12 de la región 8) y después en barco Salmuera ↔ Puerta Vieja; la banda este (x 1790-3000) queda entera para la región 10 (el Umbral)",
+  "nombre": "Atlas de Valdren (regiones 1-10)",
+  "version": 4,
+  "fecha": "2026-10-27",
+  "estado": "PROPUESTA v2. Decididos por el usuario: TAM 3072; Cicatriz solo por la Costa; cordillera y Lago Gris se construyen como terreno; Tierras Grises islote por portal. 25-oct (región 6): la Isla de la Raíz Antigua va al OESTE-SUROESTE (x 100-545, y 2580-3030), solo en barco desde el muelle de Hollín Alto; la región 7 queda al este por el Muelle del Faro. 25-oct (región 8): la costa continental va al NORTE (caja x 1180-1780, y 260-840, mar hasta y 880), por el Portal 2 del malecón de Vigilia; las regiones 9 y 10, en la misma banda norte (oeste x 100-1170 y este x 1790-3000). 26-oct (región 9): Ardamar al OESTE de las Mesetas (caja x 560-1179, y 260-840, mar hasta y 880), a pie por el Paso del Derrumbe (tras T12 de la región 8) y después en barco Salmuera ↔ Puerta Vieja; la banda este (x 1790-3000) queda entera para la región 10 (el Umbral). 27-oct (región 10): el Umbral de Brasa en x 1781-2390, y 300-840 (mar hasta y 880), a pie desde Rocavento por las Sendas del este y el Portillo de Basalto (tras T12 de la región 9); x 2391-3000 queda para el endgame. Desde v4 la tierra de las regiones 7-10 se dibuja con la silueta del mapa publicado (construido.png), no con polígonos",
   "unidades": "tiles del juego (x este, y sur), piso 7",
   "velocidad_tiles_s": 3.3,
   "tiles_por_minuto": 198,
@@ -517,6 +517,32 @@
     }
    ],
    "nota": "capital de la Regencia; Escarpas al norte, oeste y este (el este pega con las de las Mesetas, cruzadas por el Paso del Derrumbe); reservado para la región 10: x 1790-3000 de la banda norte"
+  },
+  {
+   "n": 10,
+   "nombre": "Umbral de Brasa",
+   "bandas": "90-100",
+   "caja": [1781, 300, 2390, 840],
+   "estado": "construida 26-oct, publicada 27-oct",
+   "sub": [
+    {
+     "nombre": "Guardia de la Grieta",
+     "caja": [1990, 600, 2100, 700]
+    },
+    {
+     "nombre": "Llanos de Ceniza",
+     "caja": [1781, 560, 1990, 775]
+    },
+    {
+     "nombre": "Meseta del Umbral (piso 6)",
+     "caja": [2150, 380, 2390, 560]
+    },
+    {
+     "nombre": "Túneles del Carbón Vivo (pisos 8-12)",
+     "caja": [2240, 680, 2300, 730]
+    }
+   ],
+   "nota": "basalto y brasa; la Grieta (lava, 5-9 de ancho) corta la región de norte a sur y se cruza por dos puentes; el Faro del Umbral, en el borde oeste de la Meseta, sobre la Grieta. Cierra la campaña (vault mapas/region-10/plano.md)"
   }
  ],
  "transitos": [
@@ -582,6 +608,13 @@
    "entre": [4, 9],
    "caja": [989, 1953, 989, 1953],
    "nota": "Nuño (Salmuera) y Rodrigo (Puerta Vieja), 120; solo tras llegar a pie a Ardamar (storage 47350)"
+  },
+  {
+   "id": "T9",
+   "nombre": "Portillo de Basalto",
+   "entre": [8, 10],
+   "caja": [1752, 644, 1810, 648],
+   "nota": "garganta a pie en la Escarpa del este de las Mesetas; compuerta (Lua) en x 1786: solo tras T12 de la región 9 (storage 47364); al cruzar, 47400"
   }
  ],
  "caminos": [
@@ -770,6 +803,46 @@
   {
    "n": "Faro de la Corona",
    "p": [930, 860],
+   "k": "faro"
+  },
+  {
+   "n": "Candela Baja",
+   "p": [2167, 1490],
+   "k": "pueblo"
+  },
+  {
+   "n": "Sima del Eco",
+   "p": [2330, 1695],
+   "k": "cueva"
+  },
+  {
+   "n": "Archivo de los Nombres",
+   "p": [2410, 1338],
+   "k": "dungeon"
+  },
+  {
+   "n": "Faro de Levante",
+   "p": [2094, 1294],
+   "k": "faro"
+  },
+  {
+   "n": "Guardia de la Grieta",
+   "p": [2045, 650],
+   "k": "pueblo"
+  },
+  {
+   "n": "Túneles del Carbón Vivo",
+   "p": [2270, 705],
+   "k": "cueva"
+  },
+  {
+   "n": "Cámara del Noveno Sello",
+   "p": [2230, 472],
+   "k": "dungeon"
+  },
+  {
+   "n": "Faro del Umbral",
+   "p": [2228, 470],
    "k": "faro"
   }
  ],

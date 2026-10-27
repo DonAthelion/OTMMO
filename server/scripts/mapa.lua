@@ -3,6 +3,10 @@
 -- mapa pinta «!» o «?» sobre ese lugar. Íconos: los PNG de game_mapa/images (templo, banco, posada, tienda, taller,
 -- portal, tablon, cueva, mazmorra, faro, vigia).
 -- ponytail: lista a mano con las posiciones de los scripts (npcs/, mercado, portales); si crece, sacarla de construccion.json.
+-- 27-oct: la lista va POR JUGADOR (Mapa.enviar): a los lugares fijos se suman las 11 paradas de la Liga del Puerto
+-- (viaje.lua, V.DESTINOS) con «icono":"viaje"», «viaje»: 1 si el jugador ya la descubrió (storage 47970, Viaje.descubierto)
+-- o 0 si no (el cliente la pinta en sombra), y «region»/«niveles». Se reenvía al descubrir una (viaje.lua, V.revisar).
+-- Vault OT-MMO/mundo/viaje-rapido.md §Atlas.
 
 local OPCODE = 113
 
@@ -196,6 +200,33 @@ local function construir()
 	end
 	MENSAJE = ("L|[" .. table.concat(partes, ",") .. "]"):gsub("[\194-\195][\128-\191]", function(c) return CP[c] or "?" end)
 end
+-- Paradas de la Liga del Puerto para este jugador. Los textos de viaje.lua ya están en cp1252 (no pasan por CP).
+Mapa = Mapa or {}
+local function paradas(player)
+	local V, partes = Viaje, {}
+	for i, d in ipairs(V and V.DESTINOS or {}) do
+		local t = Tile(Position(d.npc[1], d.npc[2], d.npc[3]))
+		if t and t:getGround() then -- región sin publicar: no sale
+			local si = V.descubierto(player, i)
+			local detalle = si and ("Liga del Puerto \183 %s, niveles %s. Viaja aqu\237 desde cualquier agente de la Liga."):format(d.region, d.niveles)
+				or ("Sin descubrir \183 %s, niveles %s. Llega hasta aqu\237 para viajar con la Liga del Puerto."):format(d.region, d.niveles)
+			partes[#partes + 1] = ('{"x":%d,"y":%d,"z":%d,"icono":"viaje","nombre":"%s","detalle":"%s","npc":"","viaje":%d,"region":"%s","niveles":"%s"}')
+				:format(d.npc[1], d.npc[2], d.npc[3], esc(d.nombre), esc(detalle), si and 1 or 0, esc(d.region), esc(d.niveles))
+		end
+	end
+	return partes
+end
+
+--- Manda la lista del atlas a un jugador: lugares fijos + sus paradas de la Liga (encendidas o en sombra).
+function Mapa.enviar(player)
+	local p = paradas(player)
+	if #p == 0 then
+		return player:sendExtendedOpcode(OPCODE, MENSAJE)
+	end
+	local fijos = MENSAJE:sub(4, -2) -- sin «L|[» ni «]»
+	player:sendExtendedOpcode(OPCODE, "L|[" .. fijos .. (fijos ~= "" and "," or "") .. table.concat(p, ",") .. "]")
+end
+
 local arranque = GlobalEvent("MapaArranque")
 function arranque.onStartup()
 	construir()
@@ -207,7 +238,7 @@ arranque:register()
 local pedir = CreatureEvent("MapaOpcode")
 function pedir.onExtendedOpcode(player, op, buffer)
 	if op == OPCODE and buffer == "P" then
-		player:sendExtendedOpcode(OPCODE, MENSAJE)
+		Mapa.enviar(player)
 	end
 end
 pedir:register()
