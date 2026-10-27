@@ -218,7 +218,7 @@ function gunslingerController:onInit()
     hud = g_ui.createWidget('GunslingerHud', raiz)
     hud:addAnchor(AnchorBottom, 'parent', AnchorBottom)
     hud:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
-    hud:setMarginBottom(108)
+    hud:setMarginBottom(232) -- 27-oct: a 108 quedaba TAPADA por las barras de hechizos (y 612-660); ahora sobre la barra de nivel/vida
     hud:hide()
     barra = g_ui.createWidget('GunslingerRecarga', raiz)
     barra:addAnchor(AnchorBottom, hud:getId(), AnchorTop)
