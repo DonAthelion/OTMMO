@@ -149,7 +149,7 @@ local function pintarTitulo()
             if estadoDe(i) ~= 'atiempo' then fuera = fuera + 1 end
         end
         hud.detalle:setText(string.format('%s de maná · %s', c.mana > 0 and tostring(c.mana) or 'todo el',
-            fuera == 0 and 'a tiempo, suelta Ctrl' or 'fuera de pulso, sin afinar'))
+            fuera == 0 and 'a tiempo' or 'fuera de pulso, sin afinar'))
         hud.detalle:setColor(fuera == 0 and ORO or C.text2)
     elseif cabe(seq) then
         local n = 0
@@ -205,6 +205,18 @@ local function destello()
     paso()
 end
 
+-- Lanzar sola (27-oct, pedido del usuario): al completar una canción suena sin soltar Ctrl. Si una canción más larga
+-- que sabes empieza igual (URD / URDLU), espera un latido por si sigue la secuencia.
+local soltar
+local function hayMasLarga(seq)
+    for _, c in ipairs(canciones) do
+        if c.sabe and #c.seq > #seq and c.seq:sub(1, #seq) == seq then
+            return true
+        end
+    end
+    return false
+end
+
 -- Marcar --------------------------------------------------------------------------------------------------------------
 local function flecha(dir)
     if esperando then
@@ -234,9 +246,20 @@ local function flecha(dir)
     mostrarJuicio(i, ms - pulso * (i - 1))
     pintarTitulo()
     pintarPulso(false)
+    local seq = seqDe(marca.flechas)
+    if cancionDe(seq) then
+        if not hayMasLarga(seq) then
+            soltar()
+        else
+            local m, n = marca, i
+            scheduleEvent(function()
+                if marca == m and #m.flechas == n then soltar() end
+            end, pulso + tolerancia + 40)
+        end
+    end
 end
 
-local function soltar()
+soltar = function()
     if not marca then
         return
     end
