@@ -105,10 +105,10 @@ Arte de la carta de viaje y de la escena de viaje (`client/otclient/modules/game
 | `marco.png` (384×384) | Marco de hierro con filigrana dorada (ventana y escena, 9-slice) | PixelLab UI asset |
 | `barco.png` (9 × 128×96) | Barco de dos palos con farol, animado | PixelLab Create Image (Pro), 1 de 4 candidatos; animado con PixelLab Animate Image (8 fotogramas) |
 | `carro.png` (9 × 128×96) | Carreta cubierta tirada por un caballo, animada | PixelLab Create Image (Pro), 1 de 4 candidatos; animado con PixelLab Animate Image (8 fotogramas) |
-| `mar-fondo.png`, `camino-fondo.png` (320×180) | Fondos de la escena: mar de noche con faros lejanos; colinas y pinares al atardecer | PixelLab Create Image (Pro), con `faro-vigilia.png` como referencia de estilo |
-| `nubes.png` | Banda de nubes (capa de paralaje) | PixelLab Create Image (Pro) |
+| `mar-fondo.png`, `camino-fondo.png` (320×180) | Fondos de la escena: mar al atardecer con un faro en el acantilado; colinas, pinares y un castillo con luz de tarde | PixelLab Create Image (Pro), con `faro-vigilia.png` como referencia de trazo y sombreado (no de color) |
+| `nubes.png`, `nubes-tarde.png`, `nubes-dia.png` | Banda de nubes (capa de paralaje), con dos versiones teñidas por script para el atardecer y el día | PixelLab Create Image (Pro) |
 | `olas.png`, `camino.png` | Olas y camino de delante (capas de paralaje) | PixelLab Create Image (PixFlux) |
 
 Retoque técnico, no de dibujo: las tiras de paralaje se hicieron continuas (fundido de los bordes) y se repiten tres
-veces; el camino se tiñó de marrón para casar con el fondo; los fotogramas se juntaron en una hoja; el anillo de
+veces; el camino se tiñó de marrón y se aclaró, las olas se pasaron a verde azulado claro y el mar de la carta a azul de pergamino (solo el agua, con relleno desde los bordes); el faro en sombra lleva un contorno claro de 1 px; los fotogramas se juntaron en una hoja; el anillo de
 selección (`anillo.png`) es un círculo de 2 colores dibujado por script.
