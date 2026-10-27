@@ -1,0 +1,9 @@
+Module
+  name: game_viaje
+  description: OT-MMO - viaje rapido de la Liga del Puerto: ventana de destinos, fundido de viaje y aviso de destino descubierto
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_viaje ]
+  @onLoad: viajeController:init()
+  @onUnload: viajeController:terminate()
