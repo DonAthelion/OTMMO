@@ -372,6 +372,14 @@ function onExecuteAction(button, isPress)
         end
     end
 
+    -- OT-MMO (27-oct): las canciones del Bardo (spells.lua con «seq») solo se tocan con Ctrl + flechas; el botón abre su
+    -- página del libro de canciones (modules/game_bardo) en vez de lanzarla.
+    if action == UseTypes["chatText"] and button.cache.isSpell and button.cache.spellData and button.cache.spellData.seq
+        and modules.game_bardo and modules.game_bardo.abrirLibroEn then
+        modules.game_bardo.abrirLibroEn(button.cache.spellData.id)
+        return true
+    end
+
     if action == UseTypes["chatText"] and button.cache.sendAutomatic then
         if button.cache.isSpell then
             spellGroupPressed[tostring(button.cache.primaryGroup)] = true
@@ -922,6 +930,9 @@ function updateButton(button)
     end
 
     buttonData = ApiJson.getMapping(barIndex, buttonIndex)
+    if modules.game_bardo and modules.game_bardo.marcarBoton then
+        modules.game_bardo.marcarBoton(button, nil) -- quita la secuencia de una canción si el botón cambia
+    end
     
     local isClean = button.cache and button.cache.actionType == 0 and button.item:getItemId() == 0
     local hasNewData = buttonData and buttonData["actionsetting"]
@@ -1115,6 +1126,9 @@ function updateButton(button)
             end
 
             checkRemainSpellCooldown(button, spellData.id)
+            if modules.game_bardo and modules.game_bardo.marcarBoton then
+                modules.game_bardo.marcarBoton(button, spellData) -- OT-MMO: secuencia de flechas de la canción del Bardo
+            end
         else
             button.item.text:setText(short_text(sendText, 15))
         end

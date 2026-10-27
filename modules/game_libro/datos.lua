@@ -299,7 +299,7 @@ LIBRO_DATOS = {
         texto = 'Elfo. Recuperas el 15 % de tu vida máxima en 5 segundos. Pasivas: 5 % menos daño de energía y +10 % de experiencia de Alquimia.' },
     ['Forma de Piedra'] = { tipo = 'Racial',
         texto = 'Enano. Durante 8 segundos recibes un 10 % menos de daño y te quitas el veneno, el fuego y el sangrado. Pasivas: 5 % menos daño de tierra y +10 % de experiencia de Herrería.' },
-    -- Bardo (server/scripts/clases/bardo.lua). Sus hechizos son canciones: también se tocan con Ctrl + flechas, y al
+    -- Bardo (server/scripts/clases/bardo.lua). Sus hechizos son canciones: SOLO se tocan con Ctrl + flechas (27-oct), y al
     -- ritmo del pulso salen Afinadas (+15 %). La secuencia está en gamelib/spells.lua (seq) y en el libro de canciones (J).
     ['Acorde Hiriente'] = { tipo = 'Ataque', cifra = { 10, 2.2, 18, 3, 'daño de sonido' },
         texto = 'Una nota afilada contra un enemigo a 4 casillas: daÃ±o de sonido. Canción: arriba, derecha, abajo.' },

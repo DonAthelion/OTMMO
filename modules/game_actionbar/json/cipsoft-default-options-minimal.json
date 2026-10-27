@@ -869,32 +869,24 @@
                             "actionBar": 1,
                             "actionButton": 1,
                             "actionsetting": {
-                                "chatText": "acorde hiriente",
-                                "sendAutomatically": true
+                                "useObject": 7876,
+                                "useType": "UseOnYourself"
                             }
                         },
                         {
                             "actionBar": 1,
                             "actionButton": 2,
                             "actionsetting": {
-                                "chatText": "tonada de animo",
-                                "sendAutomatically": true
+                                "useObject": 268,
+                                "useType": "UseOnYourself"
                             }
                         },
                         {
                             "actionBar": 1,
                             "actionButton": 3,
                             "actionsetting": {
-                                "chatText": "marcha ligera",
-                                "sendAutomatically": true
-                            }
-                        },
-                        {
-                            "actionBar": 1,
-                            "actionButton": 4,
-                            "actionsetting": {
-                                "chatText": "cancion de cuna",
-                                "sendAutomatically": true
+                                "useObject": 8827,
+                                "useType": "Use"
                             }
                         }
                     ]

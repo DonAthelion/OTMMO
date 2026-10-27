@@ -12,6 +12,7 @@ local C = OtmmoTheme.color
 local ORO = '#C7A86B'
 local FLECHAS = { [KeyUp] = 'U', [KeyRight] = 'R', [KeyDown] = 'D', [KeyLeft] = 'L' }
 local RAMAS = { cancion_guerra = 'Canción de Guerra', disonancia = 'Disonancia', himno = 'Himno' }
+local RAMAS_CORTAS = { cancion_guerra = 'Guerra', disonancia = 'Disonancia', himno = 'Himno' } -- la columna de la lista es estrecha
 local CLIP = { vacia = 0, llena = 34, atiempo = 68, fuera = 102, mal = 136 }
 local MAX = 5
 
@@ -192,8 +193,10 @@ local function flecha(dir)
     local t = ahora()
     if not marca then
         marca = { flechas = {}, tiempos = {}, t0 = t }
+        preparado = false
         limpiarHud()
         mostrarHud()
+        hud:setImageClip({ x = 0, y = 32, width = 32, height = 32 })
     end
     if #marca.flechas >= MAX then
         marca.exceso = true
@@ -251,6 +254,7 @@ local function onTecla(widget, keyCode, mods)
 end
 
 local function onSoltarTecla(widget, keyCode, mods)
+    -- el motor no manda KeyUp de Ctrl (ver tic): esto solo vale si algún día lo manda; el tic mira los modificadores
     if conectado and (keyCode == KeyCtrlCmd or keyCode == KeyControl) then
         soltar()
     end
@@ -380,7 +384,7 @@ pintarLibro = function()
                 fila.nombre:setColor(c.sabe and C.text or C.text2)
                 secuencia(fila.seq, c.seq, true)
                 fila.seq:setOpacity(c.sabe and 1 or 0.5)
-                local rama = RAMAS[c.rama]
+                local rama = RAMAS_CORTAS[c.rama]
                 fila.nivel:setText(c.sabe and (rama or '') or string.format('nivel %d%s', c.nivel, rama and (' · ' .. rama) or ''))
                 fila:setChecked(elegida == c.id)
                 fila.onClick = function()
@@ -425,15 +429,47 @@ function cerrarLibro()
     if libro then libro:hide() end
 end
 
--- Ciclo: pulso, fin de la muestra del resultado y Ctrl soltado fuera de la ventana -------------------------------------
+-- Ctrl pulsado sin flechas todavía: la tira aparece YA, bien a la vista, esperando la primera nota (27-oct).
+local preparado = false
+local function ctrlPulsado()
+    return bit.band(g_window.getKeyboardModifiers(), KeyboardCtrlModifier) ~= 0
+end
+
+local function preparar()
+    if preparado or marca or esperando or not hud then
+        return
+    end
+    preparado = true
+    limpiarHud()
+    pintarPulso(false, 0)
+    hud.pulsos:getChildByIndex(1):setImageClip({ x = 0, y = BARRA.siguiente, width = 34, height = 6 })
+    hud.titulo:setText('Toca una canción')
+    hud.titulo:setColor(ORO)
+    hud.detalle:setText('Marca las flechas con Ctrl pulsado. J: libro de canciones.')
+    hud.detalle:setColor(C.text2)
+    mostrarHud()
+    hud:setImageClip({ x = 0, y = 32, width = 32, height = 32 }) -- placa en oro: se ve de reojo
+end
+
+-- Ciclo: pulso, fin de la muestra del resultado y Ctrl soltado -------------------------------------------------------
 local function tic()
     if not hud then return end
+    if not marca and not esperando and conectado and esBardo() and not g_keyboard.escribiendo() then
+        if ctrlPulsado() then
+            preparar()
+        elseif preparado then
+            preparado = false
+            ocultarEn = ahora()
+        end
+    end
     if marca then
         local fase = (ahora() - marca.t0) % pulso
         pintarPulso(fase < 120 or fase > pulso - 80)
-        if g_window.isKeyPressed and not g_window.isKeyPressed(KeyCtrlCmd) and not g_window.isKeyPressed(KeyControl)
-            and ahora() - marca.t0 > 150 then
-            soltar() -- soltó Ctrl con el foco en otra ventana: el KeyUp no llegó
+        -- ¿sigue Ctrl pulsado? OJO: el motor NO marca Ctrl en isKeyPressed ni manda su KeyUp (platformwindow.cpp: Ctrl solo
+        -- cambia los modificadores y retorna). Antes se miraba isKeyPressed(KeyCtrlCmd), que siempre daba false: a los
+        -- 150 ms de la primera flecha se «soltaba» solo y las demás flechas se perdían (27-oct, cliente de Windows).
+        if bit.band(g_window.getKeyboardModifiers(), KeyboardCtrlModifier) == 0 then
+            soltar()
         end
     elseif ocultarEn and ahora() >= ocultarEn then
         local resto = 1 - math.min(1, (ahora() - ocultarEn) / 300)
@@ -480,6 +516,48 @@ function simular(seq, tiempos, soltarAlFinal)
     end
 end
 
+-- Barra de acción (game_actionbar): el botón de una canción no la lanza; abre su página del libro.
+function abrirLibroEn(id)
+    if not libro then return end
+    enviar('P')
+    elegida = id
+    pintarLibro()
+    libro:show()
+    libro:raise()
+    libro:focus()
+end
+
+-- Secuencia en flechas pequeñas encima del botón de la barra (spellData = nil la quita).
+function marcarBoton(boton, spellData)
+    if boton.bardoSeq then
+        boton.bardoSeq:destroy()
+        boton.bardoSeq = nil
+    end
+    if not spellData or not spellData.seq then
+        return
+    end
+    local w = g_ui.createWidget('UIWidget', boton)
+    w:setPhantom(true)
+    w:addAnchor(AnchorBottom, 'parent', AnchorBottom)
+    w:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+    w:setMarginBottom(1)
+    w:setSize({ width = 7 * #spellData.seq + 2, height = 9 })
+    for i = 1, #spellData.seq do
+        local f = g_ui.createWidget('UIWidget', w)
+        f:setPhantom(true)
+        f:setSize({ width = 9, height = 9 })
+        f:addAnchor(AnchorTop, 'parent', AnchorTop)
+        f:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+        f:setMarginLeft((i - 1) * 7)
+        f:setImageSource('/modules/game_bardo/images/flecha-' .. spellData.seq:sub(i, i) .. '-mini')
+    end
+    boton.bardoSeq = w
+    local nombres = { U = 'arriba', R = 'derecha', D = 'abajo', L = 'izquierda' }
+    local t = {}
+    for i = 1, #spellData.seq do t[i] = nombres[spellData.seq:sub(i, i)] end
+    boton:setTooltip(string.format('%s: Ctrl + %s. Clic: libro de canciones (J).', spellData.name, table.concat(t, ', ')))
+end
+
 function mostrarLibro(id)
     elegida = id
     pintarLibro()
@@ -508,7 +586,7 @@ function bardoController:onInit()
     hud = g_ui.createWidget('BardoHud', raiz)
     hud:addAnchor(AnchorBottom, 'parent', AnchorBottom)
     hud:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
-    hud:setMarginBottom(150)
+    hud:setMarginBottom(240) -- por encima de las barras de vida y maná y de las barras de acción
     for i = 1, MAX do
         g_ui.createWidget('BardoCasilla', hud.casillas)
         g_ui.createWidget('BardoMarca', hud.pulsos)
@@ -531,6 +609,22 @@ function bardoController:onGameStart()
     ciclo = cycleEvent(tic, 30)
     if esBardo() then
         enviar('P')
+        -- aviso la primera vez que entra un bardo en este cliente: la tira en oro unos segundos
+        if not g_settings.getBoolean('bardo-aviso-visto') then
+            g_settings.set('bardo-aviso-visto', true)
+            scheduleEvent(function()
+                if not hud or marca then return end
+                limpiarHud()
+                pintarPulso(false, 0)
+                hud.titulo:setText('Eres Bardo: tus hechizos son canciones')
+                hud.titulo:setColor(ORO)
+                hud.detalle:setText('Mantén Ctrl y marca las flechas; J abre tu libro de canciones.')
+                hud.detalle:setColor(C.text)
+                mostrarHud()
+                hud:setImageClip({ x = 0, y = 32, width = 32, height = 32 })
+                ocultarEn = ahora() + 9000
+            end, 2500)
+        end
     end
 end
 
