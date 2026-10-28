@@ -1,20 +1,18 @@
-// OT-MMO (27-oct): login «El Último Faro de noche». Escena en capas de pixel art (PixelLab, ver CREDITOS.md, «Login de
-// noche»), mismo lenguaje que las escenas del viaje rápido (game_viaje). Arte a 480x270 dibujado a escala ENTERA
-// (x3 en 1366x768, x4 en 1920x1080) con recorte: nunca se ve borroso. De abajo arriba:
-//   cielo y mar · nubes (tira que se desliza) · haz del faro (barre a izquierda y derecha) · olas (tira rápida)
-//   · acantilado con el faro · brillo de la linterna · ceniza · logo · marca y versión.
-// Tamaños, posiciones y movimiento: background.lua (colocar y fotograma). data/images/login/ sale de
-// scripts/login-faro-noche.py.
+// OT-MMO (pantallas de entrada). 23-oct: el usuario quitó el fondo y el faro animado («el fondo sigue viéndose mal»); queda solo el logo sobre la pizarra.
+// Antes: Login «El Último Faro» (23-oct): el arte del kit VALDREN_Login_Kit va SOLO aquí
+// (fondo de login, lista y crear cuenta; se oculta al entrar al juego). Capas, de abajo arriba:
+//   arte (fondo a pantalla completa, recorte tipo cover) · haz (gira sobre la linterna) · aura (pulso) · reflejo (mar)
+//   · logo + «EL ÚLTIMO FARO» (solo con la ventana de login) · marca y versión.
+// Tamaños y posiciones los pone background.lua (colocar): todo sigue al recorte del arte a cualquier resolución.
 FaroCapa < UIWidget
   phantom: true
   focusable: false
-  image-smooth: false
   anchors.top: parent.top
   anchors.left: parent.left
 
 Panel
   id: background
-  background-color: #1B2140
+  background-color: $otmmo-bg
   anchors.top: parent.top
   anchors.left: parent.left
   anchors.right: parent.right
@@ -23,45 +21,9 @@ Panel
   clipping: true
 
   FaroCapa
-    id: cielo
-    image-source: /images/login/noche-cielo
-
-  FaroCapa
-    id: nubes
-    image-source: /images/login/noche-nubes
-    opacity: 0.55
-
-  FaroCapa
-    id: hazIzq
-    image-source: /images/login/noche-haz
-
-  FaroCapa
-    id: hazDer
-    image-source: /images/login/noche-haz-der
-    visible: false
-
-  FaroCapa
-    id: olas
-    image-source: /images/login/noche-olas
-    opacity: 0.9
-
-  FaroCapa
-    id: acantilado
-    image-source: /images/login/noche-acantilado
-
-  FaroCapa
-    id: aura
-    image-source: /images/login/noche-aura
-
-  UIWidget
-    id: ceniza
-    phantom: true
-    focusable: false
-    anchors.fill: parent
-
-  FaroCapa
     id: logo
-    image-source: /images/login/noche-logo
+    image-smooth: true
+    image-source: /images/login/logo
     visible: false
 
   Label
@@ -73,8 +35,7 @@ Panel
     margin-left: 24
     ttf-font: $otmmo-font-strong
     ttf-font-size: $otmmo-size-xl
-    ttf-stroke: 2 #10161C
-    color: #E8D3A2
+    color: $otmmo-text
     text-auto-resize: true
 
   UILabel
