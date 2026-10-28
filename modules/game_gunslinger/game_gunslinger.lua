@@ -14,6 +14,10 @@ local DORADO = '#F0C24A' -- recámara dorada (28-oct): oro saturado, el mismo de 
 local TAM = { pistolas = { 7, 16, 2 }, rifle = { 9, 22, 3 }, metralleta = { 5, 11, 1 } } -- ancho, alto, separación
 local NOMBRE = { pistolas = 'Pistolas', rifle = 'Rifle', metralleta = 'Metralleta' }
 local ANCHO_PISTA = 220
+-- Las zonas y el rayado se anclan al carril (parent): otclient los pone dentro de su padding (4 px). La aguja se ancla
+-- a pista.left (un hermano, sin padding): sin sumarle esos 4 px iba por detrás de las zonas y el final de cada franja
+-- (lo que más se pulsa) era ya fallo en el servidor. Aguja de 7 px: su centro está 3 px a la derecha de su borde.
+local PADDING_PISTA = 4
 local ATASCO_MS = 2000 -- server: G.ATASCO
 local ANCHO_BALAS = 186 -- hueco entre el arma y la cuenta (placa de 284)
 local SEG_ALTO = 14 -- segmento del cargador de la metralleta
@@ -140,6 +144,10 @@ local function px(ms)
     return math.floor(ANCHO_PISTA * ms / recarga.dur + 0.5)
 end
 
+local function ponerAguja(ms)
+    barra.aguja:setMarginLeft(PADDING_PISTA + math.min(ANCHO_PISTA, px(ms)) - 3)
+end
+
 local function mostrarBarra(dur, ba, bb, da, db)
     recarga = { t0 = ahora(), dur = dur, ba = ba, bb = bb, da = da, db = db }
     ocultarBarra = nil
@@ -153,7 +161,7 @@ local function mostrarBarra(dur, ba, bb, da, db)
     barra.pista.blanca:setWidth(math.max(4, px(bb) - px(ba)))
     barra.pista.dorada:setMarginLeft(px(da) - 1)
     barra.pista.dorada:setWidth(math.max(4, px(db) - px(da) + 2))
-    barra.aguja:setMarginLeft(0)
+    ponerAguja(0)
     barra.resultado:setText('Pulsa R en la franja')
     barra.resultado:setColor(C.text2)
     barra:show()
@@ -172,7 +180,7 @@ local function encasquillar()
     barra.pista.dorada:hide()
     barra.aguja:hide()
     barra.destello:hide()
-    barra.pista.rayado:setWidth(ANCHO_PISTA + 4)
+    barra.pista.rayado:setWidth(ANCHO_PISTA)
     barra.pista.rayado:show()
     barra.resultado:setText('Encasquillada: ' .. segundos(ATASCO_MS) .. ' s')
     barra.resultado:setColor(C.errorText)
@@ -201,7 +209,7 @@ local function resultado(tipo, ms)
     barra.resultado:setText(t[1])
     barra.resultado:setColor(t[2])
     if recarga and ms and tonumber(ms) and tonumber(ms) > 0 then
-        barra.aguja:setMarginLeft(math.min(ANCHO_PISTA, px(tonumber(ms))) - 3)
+        ponerAguja(tonumber(ms))
     end
     if tipo == 'D' then
         barra.destello:show()
@@ -235,7 +243,7 @@ local function tic()
     if not barra then return end
     if atasco then
         local resto = atasco.hasta - ahora()
-        barra.pista.rayado:setWidth(math.max(0, math.floor((ANCHO_PISTA + 4) * resto / ATASCO_MS + 0.5)))
+        barra.pista.rayado:setWidth(math.max(0, math.floor(ANCHO_PISTA * resto / ATASCO_MS + 0.5)))
         barra.resultado:setText('Encasquillada: ' .. segundos(resto) .. ' s')
         if resto < -1500 then -- no llegó el fin del servidor: no dejar la barra colgada
             atasco, ocultarBarra = nil, ahora()
@@ -243,7 +251,7 @@ local function tic()
     elseif recarga then
         local t = math.min(recarga.dur, ahora() - recarga.t0)
         if not recarga.enviado then
-            barra.aguja:setMarginLeft(px(t) - 3)
+            ponerAguja(t)
         end
     elseif ocultarBarra and ahora() >= ocultarBarra then
         local resto = 1 - math.min(1, (ahora() - ocultarBarra) / 250)
@@ -286,7 +294,7 @@ end
 function congelar(ms)
     if recarga then
         recarga.enviado = true
-        barra.aguja:setMarginLeft(px(ms) - 3)
+        ponerAguja(ms)
     end
 end
 

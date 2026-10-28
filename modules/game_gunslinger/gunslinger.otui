@@ -119,7 +119,6 @@ GunslingerRecarga < UIWidget
       id: blanca
       anchors.left: parent.left
       anchors.verticalCenter: parent.verticalCenter
-      margin-left: 4
       size: 40 12
       image-source: /modules/game_gunslinger/images/zona-blanca
       image-border: 2
@@ -143,8 +142,9 @@ GunslingerRecarga < UIWidget
       anchors.left: parent.left
       anchors.top: parent.top
       anchors.bottom: parent.bottom
-      margin: 2
-      width: 224
+      margin-top: 2
+      margin-bottom: 2
+      width: 220
       image-source: /modules/game_gunslinger/images/rayado
       image-repeated: true
       image-smooth: false
