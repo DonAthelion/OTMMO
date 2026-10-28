@@ -39,6 +39,7 @@ Module
     - game_maestro
     - game_mercado
     - game_correo
+    - game_gremio
     - game_avisos
     - game_raid
     - game_elite

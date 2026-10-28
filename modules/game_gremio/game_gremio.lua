@@ -518,7 +518,7 @@ function gremioController:onInit()
         tab:setEnabled(false)
         tab:setTooltip('Próximamente')
     end
-    ProtocolGame.registerExtendedOpcode(OPCODE, function(p, o, b) local ok, e = xpcall(function() onOpcode(p, o, b) end, debug.traceback) if not ok then g_resources.writeFileContents("/salida.txt", "ERR " .. e) end end) -- QA
+    ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
     connect(g_game, { onChannelList = alListaDeCanales })
     Keybind.new('Ventanas', 'Gremio', { [CHAT_MODE.ON] = '', [CHAT_MODE.OFF] = 'G' }, '')
     Keybind.bind('Ventanas', 'Gremio', { { type = KEY_DOWN, callback = function() if not escribiendo() then toggle() end end } })
@@ -544,5 +544,3 @@ function gremioController:onTerminate()
     if ventana then ventana:destroy() end
     ventana = nil
 end
-
-function ventanaQA() return ventana end -- QA
