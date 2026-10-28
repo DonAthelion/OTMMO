@@ -12,12 +12,16 @@
 -- ST_OP. Canary guarda los objetos, el banco y los storages del jugador en UNA transacción (IOLoginData::savePlayer), así
 -- que «storage guardado >= n» quiere decir «lo que hizo la operación n en la mochila está guardado».
 --   Enviar:  1) INSERT de la carta en estado 0 (pendiente) con op = n · 2) se quitan objetos, oro y franqueo, ST_OP = n,
---            player:save() (síncrono: toggleSaveAsync = false) · 3) UPDATE a estado 1 (ya visible para el destinatario).
---   Recoger: 1) se dan los objetos (en memoria) · 2) UPDATE de la carta: quita lo recogido de `adjuntos` y lo deja en
---            `rec_datos` con rec_op = n · 3) oro al banco, ST_OP = n, save · 4) UPDATE que vacía rec_*.
---   Si el servidor cae en medio, Correo.resolver() (al arrancar y cada minuto) mira el storage GUARDADO del jugador en
---   player_storage: si alcanza la operación, se completa; si no, y el jugador no está conectado, se deshace (la carta
---   pendiente se borra; lo recogido vuelve a la carta). Devolver, borrar y caducar son un único UPDATE/DELETE.
+--            player:save() · 3) solo si ST_OP = n ya está en player_storage, UPDATE a estado 1 (visible para el
+--            destinatario). Lo que devuelve player:save() no sirve: con el jugador conectado siempre es true.
+--   Recoger: 1) se dan los objetos (en memoria) · 2) UPDATE de la carta, solo si sigue como se leyó: quita lo recogido de
+--            `adjuntos` y lo deja en `rec_datos` con rec_op = n (se comprueba releyendo; si no cambió, lo dado se quita)
+--            · 3) oro al banco, ST_OP = n, save · 4) si ST_OP = n está en la tabla, UPDATE que vacía rec_*.
+--   Si el guardado falla o el servidor cae en medio, Correo.resolver() (al arrancar y cada minuto) mira el storage
+--   GUARDADO del jugador: si alcanza la operación, se completa; si no y el jugador sigue conectado, vuelve a marcar
+--   ST_OP y a guardar (al salir también se marca: el guardado de la salida lo lleva); si no está conectado, se deshace
+--   (la carta pendiente se borra; lo recogido vuelve a la carta). Devolver, borrar y caducar son un único UPDATE/DELETE.
+--   Arnés de pruebas sin servidor (caídas y guardados fallidos): scripts/probar-correo.py.
 --
 -- Opcode extendido 150 (texto cp1252; | ^ ~ separan y se quitan de lo que escribe el jugador):
 --   servidor → «B|ciudad^oro^franqueo^franqueoPaquete^maxAdjuntos^maxCuerpo^demoraMin^maxAsunto|c1~c2~...|e1~e2~...|abrir»
@@ -241,12 +245,22 @@ local function siguienteOp(player)
 end
 
 -- Guarda al jugador con la operación n. true si quedó guardado (objetos + storage, en la misma transacción).
+-- No vale lo que devuelve player:save(): con el jugador conectado Canary lo pasa a SaveManager::schedulePlayer, que
+-- ignora si el guardado falló (y con toggleSaveAsync = true ni siquiera ha guardado aún). Se mira la tabla.
 local function confirmar(player, n)
 	player:setStorageValue(C.ST_OP, n)
 	if C.antesDeGuardar then C.antesDeGuardar(player, n) end -- solo para el arnés de pruebas (caída simulada)
-	local ok = player:save()
+	player:save()
 	if C.trasGuardar then C.trasGuardar(player, n) end
-	return ok
+	return storageGuardado(player:getGuid()) >= n
+end
+
+-- Si un guardado falla, Canary ya ha dado el storage por escrito (PlayerStorage::clearDirty antes del rollback) y el
+-- siguiente guardado no llevaría ST_OP. Volver a ponerlo lo marca otra vez para guardar (PlayerStorage::add).
+local function remarcar(player)
+	local v = player:getStorageValue(C.ST_OP)
+	if v > 0 then player:setStorageValue(C.ST_OP, v) end
+	return v
 end
 
 local function fecha(t)
@@ -533,10 +547,17 @@ function C.recoger(player, id, que)
 	end
 	local n = siguienteOp(player)
 	-- 2) la carta guarda lo que se lleva, a la espera del guardado del jugador
-	local ok = db.query(("UPDATE `otmmo_correo` SET `adjuntos` = %s, `oro` = `oro` - %d, `rec_op` = %d, `rec_jugador` = %d, `rec_datos` = %s, `rec_oro` = %d WHERE `id` = %d AND `rec_op` = 0 AND `destinatario` = %d")
-		:format(q(unirAdjuntos(quedan)), oro, n, player:getGuid(), q(unirAdjuntos(tomados)), oro, c.id, player:getGuid()))
-	if not ok then
-		for _, it in ipairs(dados) do it:remove() end
+	-- Solo si la carta sigue como se leyó (mismos adjuntos y oro): si no, la fila no cambia y se comprueba abajo.
+	db.query(("UPDATE `otmmo_correo` SET `adjuntos` = %s, `oro` = `oro` - %d, `rec_op` = %d, `rec_jugador` = %d, `rec_datos` = %s, `rec_oro` = %d WHERE `id` = %d AND `rec_op` = 0 AND `estado` = 1 AND `destinatario` = %d AND `adjuntos` = %s AND `oro` = %d")
+		:format(q(unirAdjuntos(quedan)), oro, n, player:getGuid(), q(unirAdjuntos(tomados)), oro, c.id, player:getGuid(), q(c.adjuntos), c.oro))
+	local hecho = uno(("SELECT `rec_op` FROM `otmmo_correo` WHERE `id` = %d AND `rec_op` = %d AND `rec_jugador` = %d"):format(c.id, n, player:getGuid()),
+		function(r) return Result.getNumber(r, "rec_op") end)
+	if hecho ~= n then
+		-- la carta no cambió: lo dado se quita (los apilables pudieron juntarse con otro montón de la mochila)
+		for k, it in ipairs(dados) do
+			local o = tomados[k]
+			if ItemType(o.id):isStackable() then player:removeItem(o.id, o.n) else it:remove() end
+		end
 		return aviso(player, "La Liga no puede entregar ahora mismo.")
 	end
 	-- 3) oro al banco y guardado con la operación n
@@ -610,6 +631,7 @@ end
 -- Ver la cabecera. `todo` = al arrancar (nadie conectado): no espera a nadie.
 function C.resolver(todo)
 	local hechas, deshechas = 0, 0
+	local reintentar = {} -- [guid] = jugador conectado con una operación sin guardar
 	local limite = todo and os.time() + 1 or os.time() - 20
 	local pend = cada(("SELECT `id`, `remitente`, `op` FROM `otmmo_correo` WHERE `estado` = 0 AND `creado` <= %d"):format(limite), function(r)
 		return { id = Result.getNumber(r, "id"), guid = Result.getNumber(r, "remitente"), op = Result.getNumber(r, "op") }
@@ -621,6 +643,8 @@ function C.resolver(todo)
 		elseif todo or not Player(p.guid) then
 			db.query(("DELETE FROM `otmmo_correo` WHERE `id` = %d AND `estado` = 0"):format(p.id))
 			deshechas = deshechas + 1
+		else
+			reintentar[p.guid] = Player(p.guid)
 		end
 	end
 	local rec = cada("SELECT `id`, `rec_jugador`, `rec_op` FROM `otmmo_correo` WHERE `rec_op` > 0", function(r)
@@ -635,7 +659,13 @@ function C.resolver(todo)
 			db.query(("UPDATE `otmmo_correo` SET `adjuntos` = TRIM(BOTH '\n' FROM CONCAT(`adjuntos`, '\n', `rec_datos`)), `oro` = `oro` + `rec_oro`, `rec_op` = 0, `rec_jugador` = 0, `rec_datos` = '', `rec_oro` = 0 WHERE `id` = %d AND `rec_op` = %d")
 				:format(p.id, p.op))
 			deshechas = deshechas + 1
+		else
+			reintentar[p.guid] = Player(p.guid)
 		end
+	end
+	-- conectados: se vuelve a guardar con ST_OP marcado; la próxima ronda ve si llegó a la tabla
+	for _, jugador in pairs(reintentar) do
+		if remarcar(jugador) > 0 then jugador:save() end
 	end
 	if hechas + deshechas > 0 then
 		log("operaciones a medias: {} completadas, {} deshechas", hechas, deshechas)
@@ -732,6 +762,7 @@ entrar:register()
 local salir = CreatureEvent("CorreoLogout")
 function salir.onLogout(player)
 	C.sesion[player:getGuid()] = nil
+	remarcar(player) -- el guardado de la salida lleva siempre la última operación (ver remarcar)
 	return true
 end
 salir:register()
@@ -754,6 +785,13 @@ local function libre(pos)
 	local t = Tile(pos)
 	return t and t:getGround() and not t:hasFlag(TILESTATE_BLOCKSOLID) and not t:hasFlag(TILESTATE_FLOORCHANGE)
 		and not t:hasFlag(TILESTATE_TELEPORT) and not t:getHouse() and t:getTopCreature() == nil and t:getItemCount() == 0
+end
+
+-- Los buzones son el 3501 de Tibia («Royal Tibia Mail.»): al mirarlos, que digan de quién son.
+local function nombrarBuzon(it)
+	it:setAttribute(ITEM_ATTRIBUTE_NAME, cp("buzón de la Liga del Puerto"))
+	it:setAttribute(ITEM_ATTRIBUTE_ARTICLE, "un")
+	it:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, cp("Úsalo para leer y mandar cartas. Los paquetes tardan media hora, salvo entre personajes de tu misma cuenta."))
 end
 
 local function bloquea(pos)
@@ -806,13 +844,19 @@ function arranque.onStartup()
 		if not (Viaje and Viaje.DESTINOS) then return end
 		local puestos, faltan = 0, {}
 		C.posiciones = {}
-		for _, b in ipairs(C.EN_MAPA) do C.posiciones[#C.posiciones + 1] = b end
+		for _, b in ipairs(C.EN_MAPA) do
+			C.posiciones[#C.posiciones + 1] = b
+			local t = Tile(Position(b[1], b[2], b[3]))
+			local it = t and t:getItemById(C.BUZON_NUEVO)
+			if it then nombrarBuzon(it) end
+		end
 		for _, d in ipairs(Viaje.DESTINOS) do
 			if C.BUZONES[d.id] then
 				local base = d.npcP or Position(d.npc[1], d.npc[2], d.npc[3])
 				local hueco = buscarHueco(base, { d.npcP, d.llegadaP })
 				local it = hueco and Game.createItem(C.BUZON_NUEVO, 1, hueco)
 				if it then
+					nombrarBuzon(it)
 					puestos = puestos + 1
 					C.posiciones[#C.posiciones + 1] = { hueco.x, hueco.y, hueco.z }
 					log("buzón de {} en {}", d.id, hueco:toString())
