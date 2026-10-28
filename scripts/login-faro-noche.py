@@ -36,7 +36,7 @@ def continua(im, borde):
     t = a[:, :w - borde].copy()
     k = (np.arange(borde) / borde)[None, :, None]
     t[:, :borde] = a[:, w - borde:] * (1 - k) + a[:, :borde] * k
-    t = np.concatenate([t, t], axis=1)
+    t = np.concatenate([t, t, t], axis=1)  # 3 vueltas: el recorte de 480 cabe en cualquier punto de una vuelta
     return Image.fromarray(np.clip(t + 0.5, 0, 255).astype(np.uint8), 'RGBA')
 
 
@@ -57,7 +57,7 @@ def rampa_alfa(im, arriba=0, abajo=0):
 guardar(luz(abrir('cielo.png'), 0.78, 0.02), 'noche-cielo.png')
 guardar(luz(abrir('acantilado.png'), 0.72, 0.03), 'noche-acantilado.png')
 
-# 2) Nubes y olas: tiras continuas (doble de ancho) para desplazar el recorte. La tira de nubes trae el borde de
+# 2) Nubes y olas: tiras continuas (tres vueltas de ancho) para desplazar el recorte. La tira de nubes trae el borde de
 #    arriba cortado en seco: se funde en 14 filas.
 guardar(luz(rampa_alfa(continua(abrir('nubes.png'), 64), arriba=14, abajo=6), 0.8), 'noche-nubes.png')
 guardar(luz(rampa_alfa(continua(abrir('olas.png'), 64), arriba=4), 0.85), 'noche-olas.png')
