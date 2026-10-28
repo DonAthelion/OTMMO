@@ -160,10 +160,17 @@ local function norma(s)
 	s = s:gsub("[\195][\128-\191]", SIN_TILDE):gsub("[\225\233\237\243\250\241]", SIN_TILDE)
 	return (s:lower():gsub("^%s+", ""):gsub("%s+$", ""))
 end
+-- Cofres opcionales que apuntan su botín con su nombre (y no se repiten en otra mazmorra). «Relicario» (Cripta y
+-- Abadía) y «Sala opcional» (las cuatro últimas) no: se repiten.
+local COFRES = { ["Cofre del Contable"] = "fortaleza", ["Almacén de lingotes"] = "gorruk", ["Bodega del Raque"] = "bastion",
+	["Galería de los Cautivos"] = "fundicion", ["Cámara del Cincel"] = "santuario" }
 local jefes -- [nombre normalizado] = id de la mazmorra (se arma la primera vez, con las fichas ya cargadas)
 local function jefeA(nombre)
 	if not jefes then
 		jefes = {}
+		for c, id in pairs(COFRES) do
+			jefes[norma(c)] = id
+		end
 		for i = 1, NORMALES do
 			local a = ACTIVIDADES[i]
 			local f = a.ficha()
