@@ -11,7 +11,8 @@
 --   servidor -> "E|1^id,id,..." estado (1 encendidos, 0 apagados) - "T|id" sale el consejo id (evento del servidor)
 -- Eventos del servidor: primer monstruo muerto (botin), destino de la Liga descubierto (viaje), cerca de un portal de
 -- dungeon (dungeon), en Las Tierras Grises (recoleccion), abatido (abatido), primera montura (montura), carta nueva
--- (correo, lo pide correo/correo.lua) e invitacion de gremio (gremio, gremios/gremios.lua). El resto los detecta el
+-- (correo, lo pide correo/correo.lua), invitacion de gremio (gremio, gremios/gremios.lua) y puesto de mercader libre
+-- (tienda, tiendas/tiendas.lua). El resto los detecta el
 -- cliente (nivel, monstruo cerca, NPC con mision, ventanas abiertas...).
 -- Este archivo es ASCII a proposito: no hay textos para el jugador.
 

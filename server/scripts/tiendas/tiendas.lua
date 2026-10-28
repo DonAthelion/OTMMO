@@ -775,6 +775,7 @@ local function ronda()
 		if enPuestoLibre[p:getGuid()] ~= libre then
 			enPuestoLibre[p:getGuid()] = libre
 			enviar(p, "S|" .. libre)
+			if libre > 0 and Consejos and Consejos.aviso then Consejos.aviso(p, "tienda") end -- consejo del tutorial (consejos.lua)
 		end
 	end
 end

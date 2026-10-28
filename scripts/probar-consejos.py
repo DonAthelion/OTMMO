@@ -153,6 +153,8 @@ def main():
     comprobar("ventana de intercambio abierta", "intercambio" in cola(), cola())
     g.OPCODE(None, 171, "T|correo")
     comprobar("el servidor pide «correo»", "correo" in cola(), cola())
+    g.OPCODE(None, 171, "T|tienda")
+    comprobar("el servidor pide «tienda»", "tienda" in cola(), cola())
 
     print("3. Uno a uno y sin repetir")
     vistos = []
@@ -162,7 +164,7 @@ def main():
         if a != "-":
             vistos.append(a)
             L.execute("modules.game_consejos.cerrar()")
-    comprobar("salen todos los pedidos, cada uno una vez", len(vistos) == len(set(vistos)) and {"gunslinger", "bardo", "gremio", "correo", "intercambio", "objetivo"} <= set(vistos), vistos)
+    comprobar("salen todos los pedidos, cada uno una vez", len(vistos) == len(set(vistos)) and {"gunslinger", "bardo", "gremio", "correo", "tienda", "intercambio", "objetivo"} <= set(vistos), vistos)
     revisar_f()
     L.execute("avanzar(8000)")
     comprobar("lo visto no vuelve", actual() == "-" or actual() not in vistos, actual())

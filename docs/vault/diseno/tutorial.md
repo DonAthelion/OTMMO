@@ -14,7 +14,7 @@
 - **Libro de la Vigía** (K, y en el menú «Más»): todos los consejos ya vistos, por grupos, para repasarlos.
 - **Sin el módulo, nada:** el servidor no manda nada hasta que el cliente se presenta (`H`).
 
-## Los 37 consejos
+## Los 38 consejos
 Los ids los guarda el servidor: **no cambiar un id ya publicado**. «Lo pide» dice quién detecta el momento:
 - **cliente:** el nivel, los monstruos y NPC cerca, las ventanas abiertas, la vida y el combate.
 - **servidor:** con `T|id`.
@@ -83,12 +83,14 @@ Los ids los guarda el servidor: **no cambiar un id ya publicado**. «Lo pide» d
 | Oficios (`crafteo`) | Al abrir una mesa de oficio | cliente |
 | Las Tierras Grises (`recoleccion`) | Al llegar a Las Tierras Grises | servidor |
 | El mercado (`mercado`) | Al abrir el mercado | cliente |
+| Tiendas de mercader (`tienda`) | Al pisar un puesto de mercader libre | servidor |
 
 ## Cambios del 28-oct
 - Activados Gremios, Correo y Cambiar de objetivo, cuyos módulos ya están hechos. El servidor pide Correo al llegar una carta (`correo.lua`) y Gremios al recibir una invitación (`gremios.lua`).
 - «Atacar» ya no habla de Alt y clic, que ahora marca el foco (game_apuntar): dice clic o Tab.
 - Nuevos: Tus canciones (Bardo) y Recargar (Gunslinger), en el primer combate de esa clase; La Piedra de Hogar (nivel 4); Intercambio (al abrir la ventana).
 - «Gremio (G)» en el menú «Más».
+- Nuevo: Tiendas de mercader, que pide el servidor la primera vez que pisas un puesto libre de la plaza del mercado (`tiendas.lua`). Usa el icono del tablón del mercado.
 - Prueba sin cliente: `scripts/probar-consejos.py` ejecuta los dos archivos reales del módulo con la API de otclient simulada.
 
 ## Pendiente
