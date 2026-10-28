@@ -36,6 +36,13 @@ PROPIOS = {
 		<attribute key="description" value="Te devuelve a tu hogar en 10 segundos; moverte o recibir golpes la interrumpe. Se recarga en 15 minutos."/>
 		<attribute key="weight" value="210"/>
 	</item>""",  # era «charged ghost charm» (antes del 22-oct se usaba la «blank rune» 3147); server/scripts/hogar.lua
+    # Tiendas de mercader (server/scripts/tiendas/tiendas.lua): lo vende Oren, el banquero de Vigilia; se gasta al montar
+    # la tienda en un puesto de la plaza del mercado. Sin tildes en el nombre (llega al cliente sin convertir).
+    6498: """<item id="6498" article="un" name="puesto de mercader" plural="puestos de mercader">
+		<attribute key="primarytype" value="documents and papers"/>
+		<attribute key="description" value="Licencia de la Liga del Puerto para montar una tienda en un puesto de la plaza del mercado de Vigilia. Se gasta al abrirla."/>
+		<attribute key="weight" value="150"/>
+	</item>""",  # era «certificate» (Nightmare Knights)
     # Trofeos de monturas raras (server/scripts/monturas/monturas.lua): caen con 1 % de los jefes y enseñan la montura
     # al usarlos desde nivel 30. Sin tildes: el nombre de items.xml llega al cliente (cp1252) sin convertir.
     12308: """<item id="12308" article="unas" name="riendas de guerra" plural="riendas de guerra">

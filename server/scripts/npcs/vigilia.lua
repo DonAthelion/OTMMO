@@ -165,9 +165,14 @@ local NPCS = {
 	crear({
 		nombre = "Oren", descripcion = "Oren, el banquero de Vigilia", pos = Position(1534, 1406, 7),
 		outfit = { lookType = 128, lookHead = 115, lookBody = 76, lookLegs = 95, lookFeet = 114, lookAddons = 1 },
-		saludo = "Bienvenido al banco, |PLAYERNAME|. Puedes {depositar}, {retirar} o ver tu {saldo}.",
+		saludo = "Bienvenido al banco, |PLAYERNAME|. Puedes {depositar}, {retirar}, ver tu {saldo} o {comerciar}: la Liga me deja vender {puestos} de mercader.",
 		adios = "Tu oro está a salvo.",
+		-- puesto de mercader (tiendas/tiendas.lua): se gasta al montar una tienda en la plaza del mercado
+		tienda = { { itemName = "puesto de mercader", clientId = 6498, buy = 500 } },
 		responder = function(npc, player, msg, h)
+			if msg:find("puesto") or msg:find("mercader") then
+				return decir(npc, player, h, "Con un puesto de mercader montas tu tienda en una de las casillas marcadas de la plaza del mercado: vendes lo tuyo o compras lo que pidas, hasta 24 horas, aunque no estés. La Liga se queda un 3 % de cada venta y te manda lo tuyo por correo.")
+			end
 			if msg:find("saldo") then
 				return decir(npc, player, h, ("Tienes %d de oro en el banco."):format(player:getBankBalance()))
 			end

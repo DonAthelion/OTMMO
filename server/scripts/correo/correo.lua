@@ -5,7 +5,8 @@
 --
 -- Entrega: solo texto, al instante; con objetos u oro, a los Correo.DEMORA segundos (30 min), salvo entre personajes de la
 -- misma cuenta (al instante). Caducidad: Correo.CADUCA (30 días) desde que llega; la carta con adjuntos vuelve al
--- remitente («Devuelta»), la que no tiene nada se borra. Una devuelta con adjuntos no caduca (nada se pierde).
+-- remitente («Devuelta»), la que no tiene nada se borra. Una devuelta con adjuntos no caduca (nada se pierde), ni una de
+-- la Liga (C.cartaSistema, sin remitente: las tiendas de mercader) mientras traiga algo; esas tampoco se devuelven.
 --
 -- Seguridad de los objetos (que un objeto nunca exista dos veces ni desaparezca, aunque el servidor caiga a mitad):
 -- cada operación que mueve cosas entre un jugador y la tabla lleva un número de operación por jugador, el storage
@@ -204,6 +205,9 @@ local function noViaja(player, item)
 	if not padre or not padre:isContainer() then return "Quítatelo primero: solo se mandan cosas de la mochila." end
 	return nil
 end
+
+-- Para otros sistemas que guardan objetos con sus atributos (tiendas/tiendas.lua): el mismo formato que los adjuntos.
+C.serializar, C.leerLinea, C.leerAdjuntos, C.crearObjeto, C.nombreDe, C.noViaja = serializar, leerLinea, leerAdjuntos, crear, nombreDe, noViaja
 
 -- -- Utilidades de la tabla ---------------------------------------------------------------------------------------
 local function cada(sql, f)
@@ -585,6 +589,7 @@ function C.devolver(player, id)
 	local c = propia(player, id)
 	if not c then return aviso(player, "Esa carta ya no está en tu buzón.") end
 	if c.devuelta == 1 then return aviso(player, "Ya es una carta devuelta: no puede volver otra vez.") end
+	if c.remitente == 0 then return aviso(player, "Las cartas de la Liga no se devuelven: recoge lo que traen.") end
 	if c.recOp ~= 0 then return aviso(player, "Esa carta se está entregando; prueba en un momento.") end
 	if #leerAdjuntos(c.adjuntos) == 0 and c.oro == 0 then
 		return aviso(player, "No le queda nada que devolver; puedes borrarla.")
@@ -682,18 +687,29 @@ function C.caducar()
 		local c = carta(id)
 		if c then
 			local conAlgo = #leerAdjuntos(c.adjuntos) > 0 or c.oro > 0
-			if conAlgo and c.devuelta == 0 then
+			if conAlgo and c.devuelta == 0 and c.remitente ~= 0 then
 				devolver(c, "Caducada")
 				vueltas = vueltas + 1
 			elseif not conAlgo then
 				db.query(("DELETE FROM `otmmo_correo` WHERE `id` = %d AND `rec_op` = 0"):format(id))
 				borradas = borradas + 1
-			end -- devuelta con adjuntos: se queda (no se pierde nada)
+			end -- devuelta, o de la Liga, con adjuntos: se queda (no se pierde nada)
 		end
 	end
 	if vueltas + borradas > 0 then
 		log("caducidad: {} devueltas al remitente, {} borradas", vueltas, borradas)
 	end
+end
+
+-- -- Cartas de la Liga (sin remitente) -------------------------------------------------------------------------
+-- Las usa quien entrega cosas por correo sin que salgan de la mochila de nadie (tiendas/tiendas.lua): llegan al
+-- instante, no se devuelven y no caducan mientras traigan algo. lineas = adjuntos en el formato de C.serializar (como
+-- mucho C.MAX_ADJ). Un solo INSERT: quien llama lo mete en SU transacción. true si la base de datos lo aceptó.
+function C.cartaSistema(guid, nombre, asunto, cuerpo, lineas, oro)
+	local ahora = os.time()
+	return db.query(("INSERT INTO `otmmo_correo` (`remitente`, `remitente_nombre`, `destinatario`, `destinatario_nombre`, `asunto`, `cuerpo`, `adjuntos`, `oro`, `creado`, `disponible`, `estado`, `op`) VALUES (0, %s, %d, %s, %s, %s, %s, %d, %d, %d, 1, 0)")
+		:format(q("Liga del Puerto"), guid, q(nombre), q(texto(asunto, C.MAX_ASUNTO, false)), q(texto(cuerpo, C.MAX_CUERPO, true)),
+			q(table.concat(lineas or {}, "\n")), math.max(0, math.floor(oro or 0)), ahora, ahora))
 end
 
 -- -- Eventos ------------------------------------------------------------------------------------------------------
