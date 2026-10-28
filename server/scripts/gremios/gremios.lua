@@ -2,7 +2,12 @@
 -- (registrador.lua), rangos con permisos y la ventana G del cliente (client/otclient/modules/game_gremio).
 -- Usa lo de Canary: tablas guilds, guild_ranks, guild_membership y guild_invites (las mismas que lee la web), el canal
 -- de gremio del motor y Guild:setMotd para la carta. Lo propio va en dos tablas pequeñas: otmmo_gremio_rangos
--- (permisos de cada rango) y otmmo_gremios (texto de reclutamiento, lo edita la web).
+-- (permisos y nombre con tildes de cada rango) y otmmo_gremios (texto de reclutamiento, lo edita la web).
+--
+-- Nombres de rango: el motor pone guild_ranks.name tal cual al mirar a un jugador («... Líder of the ...») y el cliente
+-- pinta cp1252, así que ahí va el nombre sin tildes (G.sinTildes). El de verdad, con tildes, va en
+-- otmmo_gremio_rangos.nombre: es el que ven la ventana G y la web. El motor tampoco relee los rangos de un gremio ya
+-- cargado: un nombre cambiado se ve al mirar cuando el gremio se vuelve a cargar (nadie conectado, o al reiniciar).
 --
 -- Rangos (guild_ranks.level): 3 Líder, 2 Oficial, 1 Miembro, 0 Recluta. Los nombres se pueden cambiar; el nivel no.
 -- Quien entra lo hace como Recluta. Solo se actúa sobre rangos por DEBAJO del propio.
@@ -62,6 +67,13 @@ function G.u8(s)
 		end
 		return string.char(192 + math.floor(n / 64), 128 + n % 64)
 	end))
+end
+
+-- UTF-8 → ASCII para lo que el motor manda tal cual al cliente (guild_ranks.name): «Capitán» → «Capitan».
+local TILDES = { ["á"] = "a", ["é"] = "e", ["í"] = "i", ["ó"] = "o", ["ú"] = "u", ["ü"] = "u", ["ñ"] = "n",
+	["Á"] = "A", ["É"] = "E", ["Í"] = "I", ["Ó"] = "O", ["Ú"] = "U", ["Ü"] = "U", ["Ñ"] = "N" }
+function G.sinTildes(s)
+	return (tostring(s or ""):gsub("[\192-\244][\128-\191]+", function(c) return TILDES[c] or "" end))
 end
 
 -- Los separadores del protocolo y los saltos de línea fuera; espacios juntos en uno.
@@ -142,7 +154,7 @@ end
 
 function G.rangos(gid)
 	local l = {}
-	cursor("SELECT r.id, r.name, r.level, p.permisos FROM guild_ranks r LEFT JOIN otmmo_gremio_rangos p ON p.rank_id = r.id WHERE r.guild_id = "
+	cursor("SELECT r.id, r.name, r.level, p.permisos, p.nombre FROM guild_ranks r LEFT JOIN otmmo_gremio_rangos p ON p.rank_id = r.id WHERE r.guild_id = "
 		.. gid .. " ORDER BY r.level DESC, r.id", function(r)
 		local nivel = Result.getNumber(r, "level")
 		local per = Result.getNumber(r, "permisos")
@@ -151,7 +163,11 @@ function G.rangos(gid)
 		elseif not Result.getString(r, "permisos") or Result.getString(r, "permisos") == "" then
 			per = (G.RANGOS_INICIALES[nivel] or { "", 0 })[2]
 		end
-		l[#l + 1] = { id = Result.getNumber(r, "id"), nombre = Result.getString(r, "name"), nivel = nivel, permisos = per }
+		local nombre = Result.getString(r, "nombre")
+		if not nombre or nombre == "" then
+			nombre = Result.getString(r, "name")
+		end
+		l[#l + 1] = { id = Result.getNumber(r, "id"), nombre = nombre, nivel = nivel, permisos = per }
 	end)
 	return l
 end
@@ -340,8 +356,12 @@ end
 -- Fundar ------------------------------------------------------------------------------------------------------------
 -- Crea el gremio con el líder y los fundadores (Oficiales). lider y fundadores: objetos Player conectados.
 function G.fundar(lider, nombre, fundadores)
+	if uno("SELECT id FROM guilds WHERE name = " .. q(nombre) .. " OR ownerid = " .. lider:getGuid(), function() return true end) then
+		return nil -- nombre ya registrado (o el líder ya es dueño de otro): el INSERT fallaría por las claves únicas
+	end
 	db.query("INSERT INTO guilds (name, ownerid, creationdata, motd) VALUES (" .. q(nombre) .. ", " .. lider:getGuid() .. ", " .. os.time() .. ", '')")
-	local gid = uno("SELECT id FROM guilds WHERE name = " .. q(nombre), function(r) return Result.getNumber(r, "id") end)
+	-- por nombre Y dueño: así nunca se mete a los fundadores en el gremio de otro
+	local gid = uno("SELECT id FROM guilds WHERE name = " .. q(nombre) .. " AND ownerid = " .. lider:getGuid(), function(r) return Result.getNumber(r, "id") end)
 	if not gid then
 		return nil
 	end
@@ -349,12 +369,12 @@ function G.fundar(lider, nombre, fundadores)
 	for nivel, d in pairs(G.RANGOS_INICIALES) do
 		local id = uno("SELECT id FROM guild_ranks WHERE guild_id = " .. gid .. " AND level = " .. nivel, function(r) return Result.getNumber(r, "id") end)
 		if id then
-			db.query("UPDATE guild_ranks SET name = " .. q(d[1]) .. " WHERE id = " .. id)
+			db.query("UPDATE guild_ranks SET name = " .. q(G.sinTildes(d[1])) .. " WHERE id = " .. id)
 		else
-			db.query("INSERT INTO guild_ranks (guild_id, name, level) VALUES (" .. gid .. ", " .. q(d[1]) .. ", " .. nivel .. ")")
+			db.query("INSERT INTO guild_ranks (guild_id, name, level) VALUES (" .. gid .. ", " .. q(G.sinTildes(d[1])) .. ", " .. nivel .. ")")
 			id = uno("SELECT id FROM guild_ranks WHERE guild_id = " .. gid .. " AND level = " .. nivel, function(r) return Result.getNumber(r, "id") end)
 		end
-		db.query("REPLACE INTO otmmo_gremio_rangos (rank_id, permisos) VALUES (" .. id .. ", " .. d[2] .. ")")
+		db.query("REPLACE INTO otmmo_gremio_rangos (rank_id, permisos, nombre) VALUES (" .. id .. ", " .. d[2] .. ", " .. q(d[1]) .. ")")
 	end
 	db.query("INSERT IGNORE INTO otmmo_gremios (guild_id) VALUES (" .. gid .. ")")
 	local function alta(p, nivel)
@@ -514,8 +534,8 @@ function A.E(player, m, arg) -- editar rango: nombre y permisos
 	end
 	-- nadie da permisos que no tiene
 	local per = cruzar(tonumber(a[3]) or 0, m.permisos)
-	db.query("UPDATE guild_ranks SET name = " .. q(nombre) .. " WHERE id = " .. r.id)
-	db.query("REPLACE INTO otmmo_gremio_rangos (rank_id, permisos) VALUES (" .. r.id .. ", " .. per .. ")")
+	db.query("UPDATE guild_ranks SET name = " .. q(G.sinTildes(nombre)) .. " WHERE id = " .. r.id)
+	db.query("REPLACE INTO otmmo_gremio_rangos (rank_id, permisos, nombre) VALUES (" .. r.id .. ", " .. per .. ", " .. q(nombre) .. ")")
 	G.refrescar(m.gid)
 	return nil, "Rango «" .. nombre .. "» guardado."
 end
@@ -657,7 +677,9 @@ salir:register()
 local arranque = GlobalEvent("GremiosArranque")
 function arranque.onStartup()
 	db.query([[CREATE TABLE IF NOT EXISTS `otmmo_gremio_rangos` (`rank_id` INT NOT NULL, `permisos` INT NOT NULL DEFAULT 0,
+		`nombre` VARCHAR(40) NOT NULL DEFAULT '',
 		PRIMARY KEY (`rank_id`), CONSTRAINT `otmmo_gremio_rangos_fk` FOREIGN KEY (`rank_id`) REFERENCES `guild_ranks` (`id`) ON DELETE CASCADE)]])
+	db.query("ALTER TABLE `otmmo_gremio_rangos` ADD COLUMN IF NOT EXISTS `nombre` VARCHAR(40) NOT NULL DEFAULT ''") -- tablas de antes del 28-oct
 	db.query([[CREATE TABLE IF NOT EXISTS `otmmo_gremios` (`guild_id` INT NOT NULL, `reclutamiento` VARCHAR(600) NOT NULL DEFAULT '',
 		`reclutando` TINYINT NOT NULL DEFAULT 0, PRIMARY KEY (`guild_id`),
 		CONSTRAINT `otmmo_gremios_fk` FOREIGN KEY (`guild_id`) REFERENCES `guilds` (`id`) ON DELETE CASCADE)]])

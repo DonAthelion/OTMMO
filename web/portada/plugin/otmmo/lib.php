@@ -332,6 +332,39 @@ function otmmo_no_encontrado(string $texto = 'Esa página no existe o ya no est�
 		. '<p><a class="boton boton-sec" href="' . oe(BASE_URL) . '">Volver a la portada</a></p>';
 }
 
+/**
+ * Tablas propias de los gremios (las crea también server/scripts/gremios/gremios.lua al arrancar). false si no se
+ * pudieron crear: entonces las páginas leen solo las tablas de Canary.
+ */
+function otmmo_gr_tablas(PDO $db): bool
+{
+	static $ok = null;
+	if ($ok === null) {
+		try {
+			$db->exec('CREATE TABLE IF NOT EXISTS `otmmo_gremio_rangos` (`rank_id` INT NOT NULL, `permisos` INT NOT NULL DEFAULT 0,'
+				. ' `nombre` VARCHAR(40) NOT NULL DEFAULT \'\','
+				. ' PRIMARY KEY (`rank_id`), CONSTRAINT `otmmo_gremio_rangos_fk` FOREIGN KEY (`rank_id`) REFERENCES `guild_ranks` (`id`) ON DELETE CASCADE)');
+			$db->exec('ALTER TABLE `otmmo_gremio_rangos` ADD COLUMN IF NOT EXISTS `nombre` VARCHAR(40) NOT NULL DEFAULT \'\'');
+			$db->exec('CREATE TABLE IF NOT EXISTS `otmmo_gremios` (`guild_id` INT NOT NULL, `reclutamiento` VARCHAR(600) NOT NULL DEFAULT \'\','
+				. ' `reclutando` TINYINT NOT NULL DEFAULT 0, PRIMARY KEY (`guild_id`),'
+				. ' CONSTRAINT `otmmo_gremios_fk` FOREIGN KEY (`guild_id`) REFERENCES `guilds` (`id`) ON DELETE CASCADE)');
+			$ok = true;
+		} catch (PDOException $e) {
+			$ok = false;
+		}
+	}
+	return $ok;
+}
+
+/**
+ * Nombre de rango para mostrar: el de otmmo_gremio_rangos (alias `x`, con tildes) o, si no hay, guild_ranks.name
+ * (alias `r`, sin tildes: es el que usa el motor). Va en el SELECT; con $tablas = false solo el de Canary.
+ */
+function otmmo_gr_nombre_rango(bool $tablas): string
+{
+	return $tablas ? "COALESCE(NULLIF(`x`.`nombre`, ''), `r`.`name`)" : '`r`.`name`';
+}
+
 /** Los rangos que crea Canary al fundar un gremio vienen en inglés; los que pongan los jugadores se dejan tal cual. */
 function otmmo_rango(string $rango): string
 {

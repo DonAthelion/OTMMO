@@ -66,6 +66,23 @@ local function faltaLider(player)
 	end
 end
 
+-- Cobra primero lo que lleva encima y el resto del banco (Player.removeMoneyBank de Canary avisa en inglés).
+local function cobrar(player, monto)
+	if player:getMoney() + player:getBankBalance() < monto then
+		return false
+	end
+	local mano = math.min(monto, player:getMoney())
+	if mano > 0 and not player:removeMoney(mano) then
+		return false
+	end
+	if monto > mano then
+		player:setBankBalance(player:getBankBalance() - (monto - mano))
+	end
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp("Pagas " .. oro(monto) .. " de oro por el registro del gremio" ..
+		(monto > mano and (" (" .. oro(monto - mano) .. " del banco).") or ".")))
+	return true
+end
+
 local function cerrar(npc, h, lider)
 	local a = actas[lider:getGuid()]
 	local fundadores = {}
@@ -80,17 +97,20 @@ local function cerrar(npc, h, lider)
 	if falta then
 		return "El acta de «" .. a.nombre .. "» no se puede cerrar: " .. falta
 	end
-	if not nombreLibre(a.nombre) and not actas[lider:getGuid()] then
-		return "Ese nombre ya está registrado."
+	local r = db.storeQuery("SELECT id FROM guilds WHERE name = " .. db.escapeString(a.nombre))
+	if r then -- el acta se abrió con el nombre libre, pero alguien lo ha registrado a mano en la BD
+		Result.free(r)
+		actas[lider:getGuid()] = nil
+		return "«" .. a.nombre .. "» ya figura en el registro. Rompo el acta: abre otra con {fundar} y otro nombre."
 	end
-	if not lider:removeMoneyBank(G.COSTE) then
+	if not cobrar(lider, G.COSTE) then
 		return "No he podido cobrar el registro a " .. lider:getName() .. "."
 	end
 	actas[lider:getGuid()] = nil
 	local gid = G.fundar(lider, a.nombre, fundadores)
 	if not gid then
 		lider:setBankBalance(lider:getBankBalance() + G.COSTE)
-		return "Algo ha fallado en el registro. No se ha cobrado nada."
+		return "Algo ha fallado en el registro. Te devuelvo el oro al banco."
 	end
 	local texto = cp("¡El gremio «" .. a.nombre .. "» queda fundado! Pulsa G para abrir su ventana.")
 	for _, p in ipairs({ lider, unpack(fundadores) }) do
@@ -114,7 +134,8 @@ local function responder(npc, player, msg, h)
 		if falta then
 			return decir(falta)
 		end
-		local nombre, err = G.validarNombre(G.u8(msg))
+		-- «fundar Los Faroleros» mientras espera el nombre: el nombre es lo de después
+		local nombre, err = G.validarNombre(G.u8((msg:gsub("^%s*[Ff][Uu][Nn][Dd][Aa][Rr]%s+", ""))))
 		if not nombre then
 			pide[guid] = "nombre"
 			return decir(err .. " ¿Cómo se llamará?")
@@ -138,6 +159,9 @@ local function responder(npc, player, msg, h)
 			end
 			if G.miembro(guid) then
 				return decir("Ya perteneces a un gremio: no puedes firmar como fundador.")
+			end
+			if lider:getAccountId() == player:getAccountId() then
+				return decir("Eres de la misma cuenta que " .. lider:getName() .. ". Hacen falta tres personas distintas.")
 			end
 			for _, f in ipairs(a.firmas) do
 				if f == guid then

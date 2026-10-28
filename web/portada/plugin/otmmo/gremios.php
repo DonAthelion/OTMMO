@@ -5,6 +5,7 @@
  * iniciada puede invitar, escribir la carta (mensaje del día del canal) y el texto de reclutamiento de la ficha pública.
  * Los permisos son los del juego: guild_ranks.level (3 Líder, 2 Oficial, 1 Miembro, 0 Recluta) y otmmo_gremio_rangos
  * (bits 1 invitar, 8 carta). El formulario se manda a guilds/{nombre} (la ruta de MyAAC admite POST; gremios/ solo GET).
+ * Los nombres de rango con tildes están en otmmo_gremio_rangos.nombre; guild_ranks.name los lleva sin tildes para el motor.
  */
 defined('MYAAC') or die('Direct access not allowed!');
 require_once __DIR__ . '/lib.php';
@@ -13,25 +14,6 @@ const OTMMO_GR_INVITAR = 1;
 const OTMMO_GR_CARTA = 8;
 const OTMMO_GR_MAX_CARTA = 255; // guilds.motd
 const OTMMO_GR_MAX_RECLUTA = 600;
-
-/** Tablas propias (las crea también server/scripts/gremios/gremios.lua al arrancar). */
-function otmmo_gr_tablas(PDO $db): bool
-{
-	static $ok = null;
-	if ($ok === null) {
-		try {
-			$db->exec('CREATE TABLE IF NOT EXISTS `otmmo_gremio_rangos` (`rank_id` INT NOT NULL, `permisos` INT NOT NULL DEFAULT 0,'
-				. ' PRIMARY KEY (`rank_id`), CONSTRAINT `otmmo_gremio_rangos_fk` FOREIGN KEY (`rank_id`) REFERENCES `guild_ranks` (`id`) ON DELETE CASCADE)');
-			$db->exec('CREATE TABLE IF NOT EXISTS `otmmo_gremios` (`guild_id` INT NOT NULL, `reclutamiento` VARCHAR(600) NOT NULL DEFAULT \'\','
-				. ' `reclutando` TINYINT NOT NULL DEFAULT 0, PRIMARY KEY (`guild_id`),'
-				. ' CONSTRAINT `otmmo_gremios_fk` FOREIGN KEY (`guild_id`) REFERENCES `guilds` (`id`) ON DELETE CASCADE)');
-			$ok = true;
-		} catch (PDOException $e) {
-			$ok = false;
-		}
-	}
-	return $ok;
-}
 
 /** Permisos por nivel de rango cuando el rango no tiene fila propia (los mismos que al fundar en el juego). */
 function otmmo_gr_permisos_base(int $nivel): int
@@ -174,9 +156,10 @@ if (isRequestMethod('post') && $gestor) {
 	}
 }
 
-$st = $db->prepare('SELECT `p`.`name`, `p`.`vocation`, `p`.`level`, `r`.`name` AS `rango`, `r`.`level` AS `rango_nivel`, `m`.`nick`,'
+$st = $db->prepare('SELECT `p`.`name`, `p`.`vocation`, `p`.`level`, ' . otmmo_gr_nombre_rango($tablas) . ' AS `rango`, `r`.`level` AS `rango_nivel`, `m`.`nick`,'
 	. ' (`o`.`player_id` IS NOT NULL) AS `en_linea` FROM `guild_membership` `m` JOIN `players` `p` ON `p`.`id` = `m`.`player_id`'
 	. ' JOIN `guild_ranks` `r` ON `r`.`id` = `m`.`rank_id` LEFT JOIN `players_online` `o` ON `o`.`player_id` = `p`.`id`'
+	. ($tablas ? ' LEFT JOIN `otmmo_gremio_rangos` `x` ON `x`.`rank_id` = `r`.`id`' : '')
 	. ' WHERE `m`.`guild_id` = ? AND ' . otmmo_filtro_publico() . ' ORDER BY `r`.`level` DESC, `p`.`level` DESC, `p`.`name`');
 $st->execute([$gid]);
 $miembros = $st->fetchAll(PDO::FETCH_ASSOC);

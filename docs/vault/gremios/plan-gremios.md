@@ -74,3 +74,23 @@
 5. Cosmética (tabardo, títulos y monturas) y ranking web.
 6. Expediciones de la Liga.
 7. Guerras por fuertes, puertos y rutas.
+
+## 6. Paso 1 «Base»: construido (28-oct)
+Sin probar en el servidor del proyecto y sin publicar (ramas `wip/agentes` y `wip/agentes-cliente`).
+
+| Parte | Dónde | Qué hace |
+|---|---|---|
+| Registrador | `server/scripts/gremios/registrador.lua` | Maese Ivo, en la plaza de la Ciudad Alta (1575, 1372, 6). El líder (nivel 20, 5 000 de oro) dice {fundar} y el nombre; dos personas de **otras cuentas** (distintas también de la del líder) le dicen {firmar} en 15 minutos. Con la segunda firma cobra y funda. |
+| Gremio | `server/scripts/gremios/gremios.lua` (opcode 140) | Rangos Líder, Oficial, Miembro y Recluta (niveles 3 a 0) con permisos: invitar, expulsar, rangos y carta. Quien entra empieza de Recluta; solo se actúa sobre rangos por debajo del propio y nadie da permisos que no tiene. Ceder el liderazgo, salir y disolver (el último que sale). |
+| Ventana G | `client/otclient/modules/game_gremio/` | Miembros (en línea, rango, clase), invitaciones, carta, rangos y el canal del gremio del motor. Pestañas apagadas para Renombre, Encargos y Mejoras. |
+| Web | `web/portada/plugin/otmmo/gremios.php` | Lista y ficha públicas. Con sesión, quien tenga el permiso puede invitar, retirar invitaciones, escribir la carta y el texto de reclutamiento. Los rangos, expulsar y salir siguen en el juego. |
+
+**Nombres de rango.** El motor pone `guild_ranks.name` tal cual al mirar a un jugador, y el cliente pinta cp1252. Por eso ahí va el nombre sin tildes («Lider»). El nombre con tildes («Líder») va en `otmmo_gremio_rangos.nombre`, que es el que leen la ventana G y la web. El motor no relee los rangos de un gremio ya cargado: un nombre cambiado se ve al mirar cuando el gremio se vuelve a cargar.
+
+**Pruebas sin servidor:**
+- `scripts/probar-gremios.py`: los dos scripts reales sobre MariaDB con el esquema de Canary. Prueba el acta, las firmas, el cobro, los permisos, los rangos, la carta, expulsar, ceder, salir, disolver y los nombres repetidos.
+- `scripts/probar-gremios-web.php`: la ficha, la lista y la de personaje reales. Prueba permisos, CSRF, invitar, retirar, carta y reclutamiento.
+
+**Falta:**
+- Probarlo en el servidor del proyecto con tres cuentas, mirando el log: `[Gremios] el gremio ... no se pudo cargar en memoria` indicaría que falló el truco de cargar el gremio con todos conectados.
+- Comprobar que Maese Ivo aparece en su sitio y que el canal del gremio se abre al fundar.
