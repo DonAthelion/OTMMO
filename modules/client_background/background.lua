@@ -9,7 +9,9 @@ local bgEffectEvent = nil
 local ARTE_W, ARTE_H = 480, 270
 local ACANT_X, ACANT_W = 240, 240             -- el acantilado va pegado a la derecha del arte
 local LINTERNA_X, LINTERNA_Y = 431, 25        -- centro de la linterna, medido en noche-acantilado.png (191, 25) + 240
-local NUBES_Y, NUBES_W, NUBES_H = -4, 480, 96 -- la tira es el doble de ancho (960): se desliza el recorte
+local NUBES_Y, NUBES_W, NUBES_H = -4, 480, 96 -- la tira (nubes y olas) son 3 vueltas de VUELTA px: se desliza el recorte
+local VUELTA = 416                            -- 28-oct: antes se recortaba hasta x+480 = 959 en una tira de 832 (fuera de la
+                                              -- textura): en Windows (ANGLE/DirectX) el juego se cerraba al abrir
 local OLAS_Y, OLAS_H = 232, 40
 local HAZ_L, HAZ_H = 320, 72                  -- noche-haz.png: el origen es su borde derecho, a media altura
 local AURA = 36
@@ -116,7 +118,9 @@ local function fotograma()
     local c = math.cos(dos * t / GIRO_MS)
     local largo = math.floor(HAZ_L * math.abs(c) + 0.5)
     local izq, der = capa('hazIzq'), capa('hazDer')
-    if c >= 0 then
+    if largo < 1 then -- 28-oct: de frente el haz mide 0; no se dibuja una imagen de 0 px
+        izq:hide(); der:hide()
+    elseif c >= 0 then
         der:hide(); izq:show()
         enArte(izq, LINTERNA_X - largo, LINTERNA_Y - HAZ_H / 2, largo, HAZ_H)
         izq:setOpacity(0.45 + 0.55 * c)
@@ -129,9 +133,9 @@ local function fotograma()
     capa('aura'):setOpacity(0.55 + 0.45 * frente ^ 3 + 0.08 * math.sin(dos * t / 1700))
 
     -- Nubes (una vuelta en 160 s) y olas (en 40 s): el recorte avanza de píxel de arte en píxel de arte.
-    local n = math.floor(t / (160000 / NUBES_W)) % NUBES_W
+    local n = math.floor(t / (160000 / NUBES_W)) % VUELTA
     capa('nubes'):setImageClip({ x = n, y = 0, width = NUBES_W, height = NUBES_H })
-    local o = math.floor(t / (40000 / ARTE_W)) % ARTE_W
+    local o = math.floor(t / (40000 / ARTE_W)) % VUELTA
     capa('olas'):setImageClip({ x = o, y = 0, width = ARTE_W, height = OLAS_H })
     local sube = math.floor(math.sin(dos * t / 3200) + 0.5)  -- las olas suben y bajan un píxel de arte
     capa('olas'):setMarginTop(origenY + (OLAS_Y + sube) * k)
