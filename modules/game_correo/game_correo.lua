@@ -577,7 +577,9 @@ local function onOpcode(protocol, opcode, buffer)
         pintarFranqueo()
     elseif c == 'M' then
         local t = buffer:sub(3)
-        if modo == 'escribir' then
+        if not ventana:isVisible() or ventana.saliendo then -- p. ej. «acércate a un buzón» justo después de «X»: la ventana ya no se ve
+            modules.game_textmessage.displayFailureMessage(t)
+        elseif modo == 'escribir' then
             ventana.escribirPanel.aviso:setText(t)
         else
             mensaje(t, ERROR)
