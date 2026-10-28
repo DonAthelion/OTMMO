@@ -62,6 +62,17 @@ clase, y el disparo lo hace el script. **Un disparo entero** = como el arco y la
   con el carril rayado, o «Recargada».
 - Todo se distingue por forma además de por color (PRODUCT.md). Pixel art propio: `arte/gunslinger/hud.py`.
 
+### Pulido del 28-oct
+- **Recámara dorada visible:** canto de la placa, balas y cuenta en oro saturado (#F0C24A, más que el latón), con un rombo y la línea «Recámara dorada: +20 % de daño».
+- **Encasquillado claro:** un solo estado. La barra quita las zonas y la aguja, el carril se llena de rayado rojo que se vacía en los 2 s, y el texto dice cuánto falta («Encasquillada: 1,0 s»). La placa de la recámara pone el canto rojo.
+- **Cargador de 30:** la metralleta es una fila de segmentos en grupos de 5, en vez de 2 filas de cartuchos. Con Tambor Grande llega a 42 y sigue cabiendo.
+- **Aguja y zonas alineadas.** Las zonas y el rayado se anclan al carril, y otclient las pone dentro de su padding (4 px). La aguja se ancla a `pista.left`, sin padding, así que iba 4 px por detrás de las zonas: pulsar en los últimos 4 px de la franja blanca era fallo en el servidor y **encasquillaba**, y la dorada solo mide unos 13 px. Ahora la aguja suma ese padding. El rayado, que se salía 2 px del carril, usa las mismas coordenadas.
+- **Maqueta sin cliente:** `python3 -I arte/gunslinger/maqueta_hud.py [carpeta]` ejecuta el `game_gunslinger.lua` real sobre widgets hechos con la OTUI, con la disposición de otclient, y dibuja cada estado con las imágenes y las fuentes del cliente. También comprueba:
+  - que la aguja cae en el borde de cada zona en el instante en que el servidor la abre y la cierra;
+  - que las balas no se salen de la placa;
+  - que el rayado no se sale del carril.
+- **Imágenes:** las 21 del módulo coinciden píxel a píxel con lo que genera `hud.py`.
+
 ![[OT-MMO/clases/capturas-gunslinger/hud-v2.png]]
 ![[OT-MMO/clases/capturas-gunslinger/barra-recarga-zoom.png]]
 ![[OT-MMO/clases/capturas-gunslinger/hud-piezas.png]]
@@ -72,7 +83,7 @@ clase, y el disparo lo hace el script. **Un disparo entero** = como el arco y la
 - El resultado dorado repetía lo que ya decía la recámara («+20 % de daño»): ahora solo «¡Recarga dorada!».
 - «R otra vez en la franja» → «Pulsa R en la franja».
 - Queda: la silueta del arma es pequeña (22×14) y gris; el destello dorado de la barra es discreto (a propósito:
-  «nada se mueve si no informa»). La metralleta en 2 filas de 15 se lee bien, pero con Tambor Grande llega a 42.
+  «nada se mueve si no informa»). La metralleta en 2 filas de 15 se lee bien, pero con Tambor Grande llega a 42 (resuelto el 28-oct: una fila de segmentos).
 
 ![[OT-MMO/clases/capturas-gunslinger/hud-v1-antes-de-la-critica.png]]
 
