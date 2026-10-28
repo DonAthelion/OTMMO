@@ -65,7 +65,8 @@ local function atacable(c)
     return c:isMonster()
 end
 
-local function colorDe(c)
+-- atacando: es tu objetivo de ataque (no solo al que sigues). Un jugador al que atacas es rojo aunque no sea hostil.
+local function colorDe(c, atacando)
     if (modules.game_elite and modules.game_elite.esElite and modules.game_elite.esElite(c))
         or (modules.game_objetivo and modules.game_objetivo.esJefe and modules.game_objetivo.esJefe(c)) then
         return 'oro'
@@ -73,8 +74,8 @@ local function colorDe(c)
     if esAliado(c) or c:getType() == CreatureTypeSummonOwn then
         return 'verde' -- tu grupo, tu invocación
     end
-    if c:isPlayer() and not atacan[c:getId()] and not esRival(c) then
-        return 'verde' -- un jugador al que sigues o tienes de foco y no es hostil
+    if c:isPlayer() and not atacando and not atacan[c:getId()] and not esRival(c) then
+        return 'verde' -- un jugador al que sigues y no es hostil
     end
     return 'rojo'
 end
@@ -105,7 +106,7 @@ local function aroDe(c)
     local objetivo = g_game.getAttackingCreature() or g_game.getFollowingCreature()
     local nombre
     if c == objetivo then
-        nombre = colorDe(c)
+        nombre = colorDe(c, c == g_game.getAttackingCreature())
     elseif c == foco then
         nombre = 'foco'
     elseif c == hover then

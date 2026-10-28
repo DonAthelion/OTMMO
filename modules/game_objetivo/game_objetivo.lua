@@ -136,7 +136,7 @@ local function pintarTot()
     local yo = g_game.getLocalPlayer()
     local c = g_map.getCreatureById(tot.id)
     local esYo = yo and tot.id == yo:getId()
-    fila.nombre:setText(esYo and 'Ti' or (c and c:getName() or tot.nombre))
+    fila.nombre:setText(esYo and 'ti' or (c and c:getName() or tot.nombre)) -- «Ataca a ti»
     fila.nombre:setColor(esYo and C.errorText or C.text)
     fila:setBorderColor(esYo and '#C9424299' or C.border)
     fila.vida:setVisible(c ~= nil)

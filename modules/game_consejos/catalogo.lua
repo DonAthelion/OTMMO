@@ -125,7 +125,7 @@ ConsejosCatalogo = {
           texto = 'Te ha llegado una carta. Ábrela en un buzón de la ciudad; puede traer objetos u oro.' },
         { id = 'objetivo', grupo = 'Combate', icono = 'objetivo', cuando = 'En tu primer combate', activo = false,
           titulo = 'Cambiar de objetivo',
-          texto = 'Tab salta al enemigo más cercano y Mayús y Tab vuelve al anterior.',
+          texto = 'Tab salta al enemigo más cercano y Mayús y Tab vuelve al anterior. Con Alt y clic marcas un foco aparte.',
           teclas = { 'Tab' } },
     },
 }
