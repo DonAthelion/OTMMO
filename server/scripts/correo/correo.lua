@@ -617,6 +617,7 @@ function C.avisar(id)
 	if p then
 		enviar(p, "N|" .. sinLeer(c.destinatario) .. "^" .. limpio(c.remitenteNombre) .. "^" .. limpio(c.asunto))
 		p:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp(("Carta nueva de %s en la Liga del Puerto. Ábrela en cualquier buzón."):format(c.remitenteNombre)))
+		if Consejos and Consejos.aviso then Consejos.aviso(p, "correo") end -- consejo del tutorial (consejos.lua)
 		if C.sesion[c.destinatario] and cerca(p) then C.bandeja(p) end
 	end
 end
@@ -753,6 +754,7 @@ function entrar.onLogin(player)
 			enviar(p, "N|" .. n .. "^^")
 			p:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp(n == 1 and "Tienes una carta sin leer en la Liga del Puerto." or
 				("Tienes %d cartas sin leer en la Liga del Puerto."):format(n)))
+			if Consejos and Consejos.aviso then Consejos.aviso(p, "correo") end
 		end
 	end, 3000)
 	return true

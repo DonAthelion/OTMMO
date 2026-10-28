@@ -418,6 +418,7 @@ function A.V(player, m, arg) -- invitar
 	if p then
 		p:sendTextMessage(MESSAGE_EVENT_ADVANCE, G.cp(player:getName() .. " te invita al gremio «" .. g.nombre .. "». Pulsa G para responder."))
 		G.enviar(p)
+		if Consejos and Consejos.aviso then Consejos.aviso(p, "gremio") end -- consejo del tutorial (consejos.lua)
 	end
 	G.refrescar(m.gid)
 	return nil, "Invitación enviada a " .. t.nombre .. "."
