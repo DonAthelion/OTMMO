@@ -5,6 +5,7 @@
 --   - Qué consejos vio cada PERSONAJE y si están apagados (por CUENTA) lo guarda el servidor (server/scripts/consejos.lua,
 --     opcode 171). Sin respuesta del servidor no sale ninguno.
 --   - Libro de la Vigía (K, y en el menú «Más»): todos los consejos ya vistos, para repasarlos.
+--   - Los de clase (Bardo, Gunslinger) salen en el primer combate de un personaje de esa clase.
 --   - Opciones > Interfaz: «Consejos del tutorial» y «Volver a ver los consejos».
 -- Opcode 171: cliente «H» hola · «V|id» visto · «A|1/0» encender/apagar · «R» volver a verlos;
 --             servidor «E|1^id,id» estado · «T|id» consejo que pide el servidor (botín, viaje, dungeon, abatido...).
@@ -21,6 +22,7 @@ local PRIORIDAD = { abatido = 1, vida = 1, botin = 1, atacar = 2, misiones = 2, 
 local CADUCA = { atacar = true, misiones = true, entregar = true, dungeon = true } -- se vuelven a pedir cada segundo
 local VIGENCIA = 5000
 local COMBO = { Ctrl = true, Alt = true, ['Mayús'] = true }
+local CLASE_CONSEJO = { [7] = 'bardo', [8] = 'gunslinger' } -- clientid de vocations.xml (Bardo, Gunslinger)
 
 consejosController = Controller:new()
 
@@ -312,14 +314,29 @@ local function revisar()
     local nivel = yo:getLevel()
     if not sesion.nivel0 then sesion.nivel0 = nivel end
     if nivel > sesion.nivel0 then pedir('nivel') end
-    for _, n in ipairs({ { 3, 'mapa' }, { 5, 'maestro' }, { 8, 'buscador' }, { 10, 'talentos' }, { 10, 'monturas' },
-                         { 15, 'pvp' }, { 100, 'heroicas' } }) do
+    for _, n in ipairs({ { 3, 'mapa' }, { 4, 'hogar' }, { 5, 'maestro' }, { 8, 'buscador' }, { 10, 'talentos' }, { 10, 'monturas' },
+                         { 15, 'pvp' }, { 20, 'gremio' }, { 100, 'heroicas' } }) do
         if nivel >= n[1] then pedir(n[2]) end
     end
     if jugado > 60000 then pedir('chat') end
     if jugado > 120000 then pedir('camara') end
     if yo:getMaxHealth() > 0 and yo:getHealth() / yo:getMaxHealth() < 0.5 then pedir('vida') end
-    if g_game.isAttacking() then pedir('habilidades') end
+    if g_game.isAttacking() then
+        pedir('habilidades')
+        local deClase = CLASE_CONSEJO[yo:getVocation()]
+        if deClase then pedir(deClase) end
+        if not v.objetivo then -- con dos enemigos vivos cerca, cambiar de objetivo con Tab
+            local p, n = yo:getPosition(), 0
+            for _, c in ipairs(g_map.getSpectators(p, false)) do
+                local q = c:getPosition()
+                if c:isMonster() and q.z == p.z and c:getHealthPercent() > 0
+                    and math.max(math.abs(q.x - p.x), math.abs(q.y - p.y)) <= 7 then
+                    n = n + 1
+                end
+            end
+            if n >= 2 then pedir('objetivo') end
+        end
+    end
     if yo.isPartyMember and yo:isPartyMember() then pedir('grupo') end
 
     if not (v.atacar and v.chat and v.misiones and v.entregar) then
@@ -351,6 +368,7 @@ local function revisar()
     if not v.crafteo and visible('crafteo') then pedir('crafteo') end
     if not v.tablon and visible('tablon') then pedir('tablon') end
     if not v.mercado and visible('mercado') then pedir('mercado') end
+    if not v.intercambio and visible('ventanaIntercambio') then pedir('intercambio') end
     if not v.logros and visible('avisoLogro') then pedir('logros') end
 end
 

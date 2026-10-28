@@ -95,6 +95,9 @@ function abrirMas(boton)
     menu:addOption('Amigos', function() modules.game_viplist.toggle() scheduleEvent(refrescarEstados, 100) end, 'Ctrl+P')
     menu:addOption('Grupo', function() toggleGrupo() end)
     menu:addOption('Jugador contra jugador', function() if modules.game_pvp then modules.game_pvp.toggle() end end, 'H')
+    if modules.game_gremio then
+        menu:addOption('Gremio', function() modules.game_gremio.toggle() end, 'G')
+    end
     menu:addOption('Oficios', function() g_game.talk('!oficios') end)
     menu:addOption('Contratos', contrato)
     if modules.game_consejos then
