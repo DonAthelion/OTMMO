@@ -38,7 +38,7 @@ local CLAVE = "raid_farero"
 local NOMBRE = "El Primer Farero"
 local CFG = {
 	PORTAL = Position(1605, 1469, 7), -- planta baja del Último Faro, esquina suroeste (Anselmo está en 1606, 1467, 7); se comprueba al arrancar
-	AID_PORTAL = 45401, AID_SALIDA = 45402,
+	AID_PORTAL = 45470, AID_SALIDA = 45471, -- 28-oct: antes 45401/45402, que ya eran de las Mesetas (portal de vuelta y pararrayos)
 	ITEM_PORTAL = 1949, BRASERO = 2110, BRASERO_APAGADO = 2114,
 	RADIO_GRUPO = 6, JUGADORES = { 8, 10 }, NIVEL = 100,
 	DURACION = 3 * 3600 * 1000, VACIA_MAX = 15 * 60 * 1000, ESPERA_FIN = 120 * 1000,
@@ -109,9 +109,11 @@ for _, p in ipairs(F.PIEZAS) do
 		table.insert(F.POOL[voc], { p.id, p.nombre })
 	end
 end
+-- Con la raid apagada no se anuncia de dónde salen (otmmo_equipo.fuente la leen el panel y la web). Se mira al escribir
+-- las fuentes (EquipoArranque), no ahora: Canary no carga los archivos en orden y raid.lua puede no estar aún.
 EquipoFuentes = EquipoFuentes or {}
 for _, p in ipairs(F.PIEZAS) do
-	table.insert(EquipoFuentes, { "Raid: El Primer Farero (índice 120)", { p.id } })
+	table.insert(EquipoFuentes, { "Raid: El Primer Farero (índice 120)", { p.id }, si = function() return Raid and Raid.ACTIVA end })
 end
 local ORO = 3031
 
