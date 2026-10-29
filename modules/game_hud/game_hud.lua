@@ -60,6 +60,7 @@ local BOTONES = {
         modules.game_autobotin.alternar()
     end },
     { 'mas', 'Más', 'mas', function(boton) abrirMas(boton) end },
+    { 'admin', 'Admin Panel', 'admin', function() modules.game_admin.toggle() end }, -- solo GM: ver mostrarAdmin
 }
 
 -- Columnas del minimapa: izquierda = el mapa; derecha = accesos.
@@ -231,6 +232,13 @@ function toggleGrupo()
     modules.game_grupo.toggle()
 end
 
+-- Lo llama game_admin cuando el servidor dice si el personaje es GM (también al entrar). Oculto no deja hueco.
+function mostrarAdmin(gm)
+    if botones.admin then
+        botones.admin:setVisible(gm and true or false)
+    end
+end
+
 -- El borde oro de un botón = su ventana está abierta (estado real, mirando la ventana).
 function refrescarEstados()
     local vip = modules.game_viplist and modules.game_viplist.vipWindow
@@ -243,6 +251,7 @@ function refrescarEstados()
     marcar('hechizos', sp and sp:isVisible() or false)
     marcar('personaje', personaje and personaje:isVisible() or false)
     marcar('bolsas', bolsas and bolsas:isVisible() or false)
+    marcar('admin', modules.game_admin and modules.game_admin.abierta() or false)
 end
 
 -- Personaje -------------------------------------------------------------------------------------
@@ -737,6 +746,7 @@ function hudController:onGameStart()
         for _, b in ipairs(BOTONES) do
             crearBoton('BotonMicro', micromenu, b)
         end
+        mostrarAdmin(modules.game_admin and modules.game_admin.puede())
         marcoMapa = g_ui.createWidget('MarcoMinimapa', raiz)
         marcoMapa:addAnchor(AnchorTop, 'parent', AnchorTop)
         marcoMapa:addAnchor(AnchorRight, 'parent', AnchorRight)

@@ -1,0 +1,51 @@
+// OT-MMO: Admin Panel (solo admin). Marco VALDREN; tarjetas pequeñas con el ícono encima del texto, centrados juntos.
+AdminTarjeta < UIButton
+  size: 104 88
+  background-color: $otmmo-bg-2
+  border-width: 1
+  border-color: $otmmo-border
+  icon-align: center
+  icon-offset-y: -9
+  icon-color: $otmmo-text-2
+  text-align: center
+  text-offset: 0 15
+  ttf-font: geistsemibold
+  ttf-font-size: 10
+  color: $otmmo-text
+  change-cursor-image: true
+  cursor: pointer
+  click-sound: 2774
+
+  $hover !disabled:
+    background-color: $otmmo-surface
+    border-color: $otmmo-accent
+    icon-color: $otmmo-accent
+
+  $pressed !disabled:
+    icon-offset-y: -8
+    text-offset: 0 16
+
+ValdrenVentana
+  id: ventanaAdmin
+  size: 596 176
+  text: Admin Panel
+  @onEscape: modules.game_admin.toggle()
+
+  Panel
+    id: tarjetas
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 88
+    layout:
+      type: grid
+      cell-size: 104 88
+      cell-spacing: 8
+      flow: true
+
+  // Sello de la compilación (scripts/build-web.sh): si no es el último publicado, hay que recargar la página.
+  GameTextMuted
+    id: version
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    ttf-font-size: 11

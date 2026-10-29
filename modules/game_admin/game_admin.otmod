@@ -1,0 +1,9 @@
+Module
+  name: game_admin
+  description: OT-MMO - Admin Panel para GM (opcode 140; boton al final del micromenu de game_hud)
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_admin ]
+  @onLoad: adminController:init()
+  @onUnload: adminController:terminate()

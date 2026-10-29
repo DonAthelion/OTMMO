@@ -33,6 +33,7 @@ Module
     - game_talentos
     - game_misiones
     - game_logros
+    - game_admin
     - game_mapa
     - game_plano
     - game_libro
