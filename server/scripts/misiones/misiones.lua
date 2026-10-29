@@ -556,15 +556,16 @@ local function darObjeto(player, id, n)
 	end
 end
 
-local function completar(player, m, eleccion)
+-- forzar (Admin Panel): sin acercarse a quien la recibe y, si hay recompensa a elegir, la primera.
+local function completar(player, m, eleccion, forzar)
 	if not enCurso(player, m) or not completa(player, m) then
 		return aviso(player, "A\195\186n no has terminado esa misi\195\179n.")
 	end
-	if not junto(player, m.recibe) then
+	if not forzar and not junto(player, m.recibe) then
 		return aviso(player, "Ac\195\169rcate a " .. quien(m.recibe) .. ".")
 	end
 	local opciones = opcionesDe(player, m)
-	local elegido = opciones and opciones[tonumber(eleccion) or 0]
+	local elegido = opciones and opciones[forzar and 1 or tonumber(eleccion) or 0]
 	if opciones and not elegido then
 		return aviso(player, "Elige una recompensa.")
 	end
@@ -1060,3 +1061,86 @@ function arranque.onStartup()
 	return true
 end
 arranque:register()
+
+-- Administración (Admin Panel del cliente, game_admin; la llama server/scripts/admin.lua, que ya comprobó que el jugador
+-- es admin: aquí NO se comprueban permisos). Todo sobre el propio personaje. Devuelve JSON en cp1252.
+--   adminLista: [[id, nombre, zona, nivel, estado]] (estado 0 = no la tiene, 1 = en curso, 2 = entregada)
+--   adminAccion: asignar | reiniciar | quitar | avanzar (i, +1) | cumplir (i, hasta el total) | marcar | entregar
+local function estadoAdmin(player, id)
+	local s = de(player, id)
+	return s and (s.estado == 1 and 1 or 2) or 0
+end
+
+local function detalleAdmin(player, m)
+	local d = { id = m.id, nombre = m.nombre, zona = m.zona or "", cadena = m.cadena or "", da = quien(m.da),
+		recibe = quien(m.recibe), nivel = m.nivel or 1, previa = m.previa and POR_ID[m.previa] and POR_ID[m.previa].nombre or "",
+		repetible = m.repetible or "", estado = estadoAdmin(player, m.id), objetivos = lista() }
+	local curso = enCurso(player, m)
+	for i, o in ipairs(m.objetivos) do
+		d.objetivos[i] = { texto = o.texto, tipo = o.tipo, actual = curso and actual(player, m, i) or 0, total = o.n or 1 }
+	end
+	return d
+end
+
+-- Lleva un objetivo hasta «hasta» (o +1): «traer» da los objetos que faltan; el resto suma (alCumplir y avisos normales).
+local function avanzarAdmin(player, m, i, hasta)
+	local o = m.objetivos[i]
+	if not o then
+		return
+	end
+	local falta = (o.n or 1) - actual(player, m, i)
+	local k = hasta and falta or math.min(1, falta)
+	if k <= 0 then
+		return
+	end
+	if o.tipo == "traer" then
+		darObjeto(player, o.item, k)
+	else
+		sumar(player, m, i, k)
+	end
+end
+
+function Misiones.adminLista(player)
+	local t = lista()
+	for _, m in ipairs(Misiones.LISTA) do
+		t[#t + 1] = { m.id, m.nombre, m.zona or "", m.nivel or 1, estadoAdmin(player, m.id) }
+	end
+	return cp(json(t))
+end
+
+function Misiones.adminDetalle(player, id)
+	local m = POR_ID[id]
+	return m and cp(json(detalleAdmin(player, m)))
+end
+
+function Misiones.adminAccion(player, accion, id, i)
+	local m, g = POR_ID[id], player:getGuid()
+	if not m or not estado[g] then
+		return nil
+	end
+	local s = de(player, id)
+	if accion == "asignar" or accion == "reiniciar" then
+		estado[g][id] = { estado = 1, prog = {}, fecha = s and s.fecha or 0 }
+		guardar(player, id)
+	elseif accion == "quitar" then
+		estado[g][id] = nil
+		guardar(player, id)
+	elseif accion == "marcar" then
+		estado[g][id] = { estado = 2, prog = {}, fecha = os.time() }
+		guardar(player, id)
+	elseif (accion == "avanzar" or accion == "cumplir") and enCurso(player, m) then
+		avanzarAdmin(player, m, tonumber(i) or 0, accion == "cumplir")
+	elseif accion == "entregar" then
+		if not enCurso(player, m) then
+			estado[g][id] = { estado = 1, prog = {}, fecha = s and s.fecha or 0 }
+			guardar(player, id)
+		end
+		for n = 1, #m.objetivos do
+			avanzarAdmin(player, m, n, true)
+		end
+		completar(player, m, nil, true)
+	end
+	Misiones.enviarEstado(player)
+	return cp(json(detalleAdmin(player, m)))
+end
+

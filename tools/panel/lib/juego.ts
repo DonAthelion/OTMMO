@@ -1,4 +1,4 @@
-import { leer, transaccion } from "./db";
+import { leer, escribir, transaccion } from "./db";
 import { estadoJuego } from "./estado";
 
 export const VOCACIONES: Record<number, string> = { 0: "Sin clase", 1: "Hechicero", 2: "Druida", 3: "Cazador", 4: "Guardián", 11: "Brujo", 12: "Bardo", 13: "Gunslinger" }; // server/xml/vocations.xml
@@ -98,6 +98,33 @@ export async function moverAlTemplo(id: number) {
     ]);
   });
   return { pj, antes, despues: TEMPLO_VIGILIA };
+}
+
+// ---------- Admin del juego (Admin Panel del cliente) ----------
+// Marca propia, aparte del grupo: el personaje sigue jugando normal (un grupo Gamemaster no pelea ni gana experiencia).
+// La lee server/scripts/admin.lua al pedirla el cliente (al entrar), así que rige desde su próxima entrada. Mismo DDL
+// que crea el script del servidor.
+let tablaAdmins = false;
+async function asegurarTablaAdmins() {
+  if (tablaAdmins) return;
+  await escribir(`CREATE TABLE IF NOT EXISTS otmmo_admins (
+    player_id INT NOT NULL PRIMARY KEY, desde INT NOT NULL, por VARCHAR(64) NOT NULL DEFAULT '')`);
+  tablaAdmins = true;
+}
+
+export async function esAdminJuego(id: number) {
+  await asegurarTablaAdmins();
+  return (await leer<{ player_id: number }>("SELECT player_id FROM otmmo_admins WHERE player_id = ?", [id])).length > 0;
+}
+
+export async function fijarAdminJuego(id: number, si: boolean, por: string) {
+  const pj = await personaje(id);
+  if (!pj) throw new ErrorJuego("No existe ese personaje", 404);
+  await asegurarTablaAdmins();
+  if (si)
+    await escribir("INSERT INTO otmmo_admins (player_id, desde, por) VALUES (?, UNIX_TIMESTAMP(), ?) ON DUPLICATE KEY UPDATE por = por", [id, por.slice(0, 64)]);
+  else await escribir("DELETE FROM otmmo_admins WHERE player_id = ?", [id]);
+  return pj;
 }
 
 // ---------- Cuentas y baneos (tablas reales de Canary: account_bans / account_ban_history) ----------

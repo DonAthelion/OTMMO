@@ -62,8 +62,9 @@ class Lienzo:
     def rect(self, x0, y0, x1, y1, radio=2, color=BLANCO, w=TRAZO):
         self.d.rounded_rectangle([x0 * K, y0 * K, x1 * K, y1 * K], radius=radio * K, outline=color, width=round(w * K))
 
-    def guardar(self, nombre):
-        self.img.resize((self.tam, self.tam), Image.LANCZOS).save(SALIDA / f"{nombre}.png", optimize=True)
+    def guardar(self, nombre, tam=None, carpeta=SALIDA):
+        tam = tam or self.tam
+        self.img.resize((tam, tam), Image.LANCZOS).save(carpeta / f"{nombre}.png", optimize=True)
 
 
 def personaje(c):
@@ -162,6 +163,79 @@ def ajustes(c):  # engranaje
     c.circulo(9, 9, 2)
 
 
+def admin(c):  # escudo con estrella: Admin Panel (solo GM)
+    c.poligono((9, 2), (15, 4.5), (15, 9), (9, 16), (3, 9), (3, 4.5))
+    pts = []
+    for i in range(10):
+        a = math.radians(-90 + i * 36)
+        r = 3 if i % 2 == 0 else 1.3
+        pts.append((9 + r * math.cos(a), 8.5 + r * math.sin(a)))
+    c.poligono(*pts, w=1.1)
+
+
+def articulos(c):  # cofre: Artículos del Admin Panel (menú creativo de objetos)
+    c.rect(2.5, 7, 15.5, 15.5, radio=1.5)
+    c.arco(2.5, 2.5, 15.5, 11.5, 180, 360)
+    c.linea((2.5, 9.5), (15.5, 9.5))
+    c.rect(7.5, 8, 10.5, 11.5, radio=0.8, w=1.2)
+
+
+# Orden del menú creativo (Admin Panel > Artículos): misma familia, 18 px.
+def orden_nombre(c):  # «A» y «Z» con flecha
+    c.linea((2.5, 9), (4.75, 3), (7, 9))
+    c.linea((3.4, 6.8), (6.1, 6.8), w=1.2)
+    c.linea((2.5, 10.5), (7, 10.5), (2.5, 15.5), (7, 15.5))
+    c.linea((12.5, 3), (12.5, 15))
+    c.linea((10, 12.5), (12.5, 15), (15, 12.5))
+
+
+def orden_nivel(c):  # galones
+    for y in (4, 8.5, 13):
+        c.linea((3.5, y + 2.5), (9, y), (14.5, y + 2.5))
+
+
+def orden_ataque(c):  # espada
+    c.linea((4, 14), (14, 4))
+    c.linea((14, 4), (15, 3))
+    c.linea((3.5, 10.5), (7.5, 14.5))
+    c.linea((2.5, 15.5), (4, 14))
+
+
+def orden_defensa(c):  # escudo liso
+    c.poligono((9, 2), (15, 4.5), (15, 9), (9, 16), (3, 9), (3, 4.5))
+
+
+def orden_armadura(c):  # peto
+    c.poligono((5.5, 3), (7.5, 3), (9, 5), (10.5, 3), (12.5, 3), (15, 6), (13, 8), (13, 15.5), (5, 15.5), (5, 8), (3, 6))
+
+
+def orden_vida(c):  # corazón de línea
+    c.arco(2.5, 3.5, 9.5, 10, 140, 360)
+    c.arco(8.5, 3.5, 15.5, 10, 180, 400)
+    c.linea((3.2, 8.5), (9, 15), (14.8, 8.5))
+
+
+def orden_mana(c):  # gota de línea
+    c.arco(4, 6.5, 14, 16, 330, 570)
+    c.linea((4.6, 9.2), (9, 2.5), (13.4, 9.2))
+
+
+def flecha_arriba(c):  # sentido del orden: ascendente
+    c.linea((9, 15), (9, 3.5))
+    c.linea((4.5, 8), (9, 3.5), (13.5, 8))
+
+
+def flecha_abajo(c):  # sentido del orden: descendente
+    c.linea((9, 3), (9, 14.5))
+    c.linea((4.5, 10), (9, 14.5), (13.5, 10))
+
+
+def calidad(c):  # gema; el botón la tiñe con el color de cada calidad
+    c.poligono((5, 3.5), (13, 3.5), (16, 7), (9, 15.5), (2, 7))
+    c.linea((2, 7), (16, 7), w=1.2)
+    c.linea((7, 3.5), (6, 7), (9, 15.5), (12, 7), (11, 3.5), w=1.1)
+
+
 def corazon(c):
     d, k = c.d, K
     d.ellipse([1 * k, 1.5 * k, 6.6 * k, 7 * k], fill=HP)
@@ -216,10 +290,22 @@ def main():
                        ("centrar", centrar), ("mapa", mapa), ("grupo", grupo), ("logros", logros),
                        ("misiones", misiones), ("ajustes", ajustes), ("chat-decir", chat_decir),
                        ("chat-susurrar", chat_susurrar), ("chat-gritar", chat_gritar), ("chat-cerrar", chat_cerrar),
-                       ("chat-ignorar", chat_ignorar), ("chat-leer", chat_leer), ("botin", botin)]:
+                       ("chat-ignorar", chat_ignorar), ("chat-leer", chat_leer), ("botin", botin),
+                       ("admin", admin), ("orden-nombre", orden_nombre), ("orden-nivel", orden_nivel),
+                       ("orden-ataque", orden_ataque), ("orden-defensa", orden_defensa),
+                       ("orden-armadura", orden_armadura), ("orden-vida", orden_vida), ("orden-mana", orden_mana),
+                       ("flecha-arriba", flecha_arriba), ("flecha-abajo", flecha_abajo), ("calidad", calidad)]:
         c = Lienzo()
         fn(c)
         c.guardar(nombre)
+    # Tarjetas del Admin Panel (game_admin): misma familia dibujada a 24 px (iconos/grande/)
+    grande = SALIDA / "grande"
+    grande.mkdir(exist_ok=True)
+    for nombre, fn in [("personaje", personaje), ("misiones", misiones), ("articulos", articulos),
+                       ("hechizos", hechizos), ("talentos", talentos)]:
+        c = Lienzo()
+        fn(c)
+        c.guardar(nombre, 24, grande)
     for nombre, fn in [("corazon", corazon), ("gota", gota)]:
         c = Lienzo(12)
         fn(c)

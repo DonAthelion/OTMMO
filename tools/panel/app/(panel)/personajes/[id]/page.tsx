@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { exigirPagina } from "@/lib/guard";
 import { puede } from "@/lib/roles";
-import { personaje, nombresConectados, VOCACIONES, GRUPOS, TEMPLO_VIGILIA } from "@/lib/juego";
+import { personaje, nombresConectados, esAdminJuego, VOCACIONES, GRUPOS, TEMPLO_VIGILIA } from "@/lib/juego";
 import { Cabecera, EnLinea, Aviso, fecha } from "@/components/ui";
 import { BotonAccion } from "@/components/Acciones";
 
@@ -12,13 +12,14 @@ export default async function Ficha({ params }: { params: Promise<{ id: string }
   const u = await exigirPagina("viewer");
   const id = Number((await params).id);
   if (!Number.isInteger(id) || id <= 0) notFound();
-  const [p, conectados] = await Promise.all([personaje(id), nombresConectados()]);
+  const [p, conectados, admin] = await Promise.all([personaje(id), nombresConectados(), esAdminJuego(id)]);
   if (!p) notFound();
   const enLinea = conectados ? conectados.has(p.name.toLowerCase()) : null;
   const enTemplo = p.posx === TEMPLO_VIGILIA.x && p.posy === TEMPLO_VIGILIA.y && p.posz === TEMPLO_VIGILIA.z;
   const filas: [string, React.ReactNode][] = [
     ["Cuenta", <Link key="c" href={`/cuentas/${p.account_id}`} className="text-accent-fg hover:underline">{p.cuenta} (#{p.account_id})</Link>],
     ["Grupo", GRUPOS[p.group_id] ?? p.group_id],
+    ["Admin del juego", admin ? "sí" : "no"],
     ["Nivel", p.level],
     ["Clase", VOCACIONES[p.vocation] ?? p.vocation],
     ["Vida", `${p.health} / ${p.healthmax}`],
@@ -47,6 +48,7 @@ export default async function Ficha({ params }: { params: Promise<{ id: string }
             ))}
           </dl>
         </section>
+        <div className="space-y-6">
         <section className="tarjeta space-y-4">
           <h2 className="font-semibold text-fg-strong">Mover al templo de Vigilia</h2>
           <p className="text-sm leading-relaxed text-fg-muted">
@@ -68,6 +70,34 @@ export default async function Ficha({ params }: { params: Promise<{ id: string }
             <p className="text-xs text-fg-faint">Hace falta el rol Administrador.</p>
           )}
         </section>
+        <section className="tarjeta space-y-4">
+          <h2 className="font-semibold text-fg-strong">Admin del juego</h2>
+          <p className="text-sm leading-relaxed text-fg-muted">
+            Le da el botón «Admin Panel» en el juego. Sigue jugando normal: no cambia su grupo. Rige desde su próxima entrada.
+          </p>
+          {p.group_id >= 4 && <Aviso tono="info">Su grupo ({GRUPOS[p.group_id]}) ya le da el Admin Panel.</Aviso>}
+          {puede(u.rol, "admin") ? (
+            admin ? (
+              <BotonAccion
+                url={`/api/personajes/${p.id}/admin`}
+                metodo="DELETE"
+                texto="Quitar admin"
+                clase="boton"
+                confirmar={`¿Quitarle a ${p.name} el Admin Panel?`}
+              />
+            ) : (
+              <BotonAccion
+                url={`/api/personajes/${p.id}/admin`}
+                texto="Hacer admin"
+                clase="boton boton-oro"
+                confirmar={`¿Darle a ${p.name} el Admin Panel del juego?`}
+              />
+            )
+          ) : (
+            <p className="text-xs text-fg-faint">Hace falta el rol Administrador.</p>
+          )}
+        </section>
+        </div>
       </div>
     </>
   );

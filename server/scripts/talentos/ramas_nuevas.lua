@@ -25,6 +25,16 @@ for id, nombre in pairs({
 	Talentos.ACTIVAS[id] = nombre
 end
 
+-- Activas desbloqueadas desde el Admin Panel (admin.lua) sin punto de talento: se recuerdan en el KV para no olvidarlas
+-- al refrescar. desbloqueadaAdmin(player, nombre) pregunta; con «si» (true/false) la marca o la borra.
+function Talentos.desbloqueadaAdmin(player, nombre, si)
+	local kv = player:kv():scoped("admin-hechizos")
+	if si == nil then
+		return kv:get(nombre) == true
+	end
+	if si then kv:set(nombre, true) else kv:remove(nombre) end
+end
+
 -- Aprende las activas con punto y olvida las que ya no lo tienen (reinicio). La llama talentos.lua al refrescar.
 function Talentos.sincronizarActivas(player)
 	local cambio = false
@@ -37,7 +47,7 @@ function Talentos.sincronizarActivas(player)
 				Maestro.alBarra(player, nombre)
 			end
 			cambio = true
-		elseif not tiene and player:hasLearnedSpell(nombre) then
+		elseif not tiene and player:hasLearnedSpell(nombre) and not Talentos.desbloqueadaAdmin(player, nombre) then
 			player:forgetSpell(nombre)
 			cambio = true
 		end

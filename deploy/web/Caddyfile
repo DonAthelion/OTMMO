@@ -45,6 +45,10 @@
 		header X-Content-Type-Options nosniff
 		header Referrer-Policy strict-origin-when-cross-origin
 		header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+		# 28-oct: revalidar SIEMPRE (304 si no cambió). Sin esto el navegador daba otclient.js por fresco (heurística de
+		# Last-Modified) tras publicar: el .js viejo trae el package_uuid viejo y Emscripten seguía con el .data viejo de
+		# IndexedDB, así que «recargar» no traía el cliente nuevo.
+		header Cache-Control "no-cache"
 		try_files {path} /otclient.html
 		file_server
 	}

@@ -381,3 +381,78 @@ function arranque.onStartup()
 	return true
 end
 arranque:register()
+
+-- Administración (Admin Panel del cliente, game_admin; la llama server/scripts/admin.lua, que ya comprobó que el jugador
+-- es admin: aquí NO se comprueban permisos). Decisiones 28-oct: rangos SIN reglas (ni puntos, ni filas, ni requisitos),
+-- solo en la rama activa; cambiar de rama es gratis y borra los rangos. Todo se guarda como un cambio normal.
+local function cerrarAdmin(player)
+	guardar(player)
+	refrescar(player)
+	if Talentos.alCambiar then
+		Talentos.alCambiar(player)
+	end
+	Talentos.enviarDatos(player) -- la ventana normal (N) ve el cambio
+end
+
+function Talentos.adminEstado(player)
+	local e = est(player)
+	if not e then
+		return nil
+	end
+	return { espec = e.espec, rangos = e.rangos, puntos = Talentos.puntos(player), asignados = gastados(e) }
+end
+
+function Talentos.adminRama(player, id)
+	local e, r = est(player), rama(player, id)
+	if not e or not r then
+		return false
+	end
+	if e.espec and e.espec ~= id then
+		local vieja = rama(player, e.espec)
+		if vieja then player:forgetSpell(vieja.firma.nombre) end
+	end
+	e.espec, e.rangos = id, {}
+	player:learnSpell(r.firma.nombre)
+	cerrarAdmin(player)
+	return true
+end
+
+function Talentos.adminRango(player, id, n)
+	local e = est(player)
+	local r = e and e.espec and rama(player, e.espec)
+	if not r then
+		return false
+	end
+	for _, t in ipairs(r.talentos) do
+		if t.id == id then
+			e.rangos[id] = math.max(0, math.min(t.rangos, n))
+			if e.rangos[id] == 0 then e.rangos[id] = nil end
+			cerrarAdmin(player)
+			return true
+		end
+	end
+	return false
+end
+
+function Talentos.adminVaciar(player)
+	local e = est(player)
+	if not e then
+		return false
+	end
+	e.rangos = {}
+	cerrarAdmin(player)
+	return true
+end
+
+-- Cambio de clase desde el Admin Panel (admin.lua, «C|»): sin rama ni rangos y sin la firma de la rama, sin cobrar ni
+-- sumar reinicios. Se llama con la clase VIEJA todavía puesta (para olvidar su firma).
+function Talentos.adminOlvidarTodo(player)
+	local e = est(player)
+	if not e then
+		return
+	end
+	local r = e.espec and rama(player, e.espec)
+	if r then player:forgetSpell(r.firma.nombre) end
+	e.espec, e.rangos = nil, {}
+	guardar(player)
+end

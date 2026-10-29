@@ -90,7 +90,8 @@ local function cargar()
 	local q = db.storeQuery("SELECT * FROM `otmmo_equipo`")
 	if q then
 		repeat
-			local f = { tipo = Result.getString(q, "tipo"), ranura = Result.getString(q, "ranura"), nivel = Result.getNumber(q, "nivel"), clases = {} }
+			local f = { tipo = Result.getString(q, "tipo"), ranura = Result.getString(q, "ranura"), nivel = Result.getNumber(q, "nivel"), clases = {},
+				nombre = Result.getString(q, "nombre") }
 			for c in Result.getString(q, "clases"):gmatch("%d+") do
 				f.clases[tonumber(c)] = true
 				f.conClases = true
@@ -281,6 +282,11 @@ function Equipo.permite(player, itemId)
 		return false, ("Necesitas nivel %d para usar esto."):format(f.nivel)
 	end
 	return true
+end
+
+-- Todo el catálogo ([item_id] = fila, con nombre en español): lo usa el Admin Panel (admin.lua, «Artículos»).
+function Equipo.catalogo()
+	return datos
 end
 
 -- Ficha de un objeto para otros sistemas (botin_dados.lua): tipo en español, nivel, clases que pueden usarlo y si la

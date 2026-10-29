@@ -25,6 +25,10 @@ EOF
 fi
 
 BASELINE=$(grep builtin-baseline client/otclient/vcpkg.json | cut -d'"' -f4)
+
+# Sello de versión: se empaqueta en el .data y el Admin Panel (game_admin) lo enseña al pie, para saber de un vistazo si
+# la pestaña tiene el cliente recién publicado (el .data solo se renueva al recargar la página). Ignorado en git.
+date -u '+%d-%m-%Y %H:%M UTC' > client/otclient/data/version-cliente.txt
 BUILD_DIR=/p/client/otclient/build-wasm-${BUILD_TYPE,,}
 
 docker run --rm --cpus="$CPUS" \
@@ -61,6 +65,10 @@ docker run --rm --cpus="$CPUS" \
     # ninja no vigila los archivos de --preload-file (data/, modules/...): forzamos el re-enlace para re-empaquetarlos.
     rm -f "$BUILD_DIR"/bin/otclient.*
     cmake --build "$BUILD_DIR" --target otclient -j"$JOBS"
-    rm -rf /out/*; cp -r "$BUILD_DIR"/bin/. /out/
+    # Publicar sin hueco: copiar aparte y renombrar (mismo disco = atómico por archivo). Antes se borraba /out y durante
+    # unos segundos el sitio no servía nada. El .js va al final: trae el package_uuid que decide si se baja el .data.
+    rm -rf /out/.nuevo; mkdir -p /out/.nuevo; cp -r "$BUILD_DIR"/bin/. /out/.nuevo/
+    for f in otclient.data otclient.wasm otclient.html otclient.js; do mv -f /out/.nuevo/$f /out/; done
+    rm -rf /out/.nuevo
   '
 ls -lh $OUT
