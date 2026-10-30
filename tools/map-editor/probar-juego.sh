@@ -17,8 +17,9 @@
 set -euo pipefail
 AQUI="$(cd "$(dirname "$0")" && pwd)"
 RAIZ="$(cd "$AQUI/../.." && pwd)"
-PROYECTO=otmmo-juego
-ESTADO="$AQUI/data/juego-actual"
+# PROYECTO=otmmo-juego-<algo> permite dos arneses a la vez (cada uno con su estado)
+PROYECTO="${PROYECTO:-otmmo-juego}"
+ESTADO="$AQUI/data/juego-actual${PROYECTO#otmmo-juego}"
 dc() { docker compose -p "$PROYECTO" -f "$(cat "$ESTADO")/compose.yml" "$@"; }
 sql() { dc exec -T db sh -c 'mariadb -uotmmo -p"$MARIADB_PASSWORD" otmmo' ; }
 
