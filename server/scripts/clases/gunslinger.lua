@@ -438,12 +438,13 @@ local function avisarVacia(p)
 	end
 end
 
--- n disparos de p a t, uno cada «cada» ms (el primero ya). Para si se acaban las balas o muere el objetivo.
+-- n disparos de p a t, uno cada «cada» ms (el primero ya). Para si se acaban las balas, muere el objetivo o cambia de
+-- arma a media ráfaga (28-oct: antes la ráfaga de la metralleta seguía disparando con el rifle recién empuñado).
 local function seguidos(p, t, n, cada, frac, o)
-	local pid, tid = p:getId(), t:getId()
+	local pid, tid, fam = p:getId(), t:getId(), G.familia(p)
 	Magia.repetir(n, cada, function()
 		local a, b = Player(pid), Creature(tid)
-		if not a or not b then
+		if not a or not b or G.familia(a) ~= fam then
 			return false
 		end
 		local e = est[pid]

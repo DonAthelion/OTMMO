@@ -100,6 +100,13 @@ N.MONSTRUOS = {
 	["Retono del Tronco"] = "Reto\241o del Tronco", -- Retoño del Tronco
 	["Rinoceronte de la Bateria"] = "Rinoceronte de la Bater\237a", -- Rinoceronte de la Batería
 	["Tizon del Pozo"] = "Tiz\243n del Pozo", -- Tizón del Pozo
+	-- R1 El Primer Farero (raid/farero_monstruos.lua)
+	["Capellan del Faro"] = "Capell\225n del Faro", -- Capellán del Faro
+	["Mastin de Brasa"] = "Mast\237n de Brasa", -- Mastín de Brasa
+	["Portalampara"] = "Portal\225mpara", -- Portalámpara
+	["Acolito Apagador"] = "Ac\243lito Apagador", -- Acólito Apagador
+	["Acolito de Ceniza"] = "Ac\243lito de Ceniza", -- Acólito de Ceniza
+	["Tizon de Ceniza"] = "Tiz\243n de Ceniza", -- Tizón de Ceniza
 	-- Carcelero del Pozo y Siervo del Pozo (clases/brujo.lua) no llevan tilde: no hace falta entrada.
 }
 

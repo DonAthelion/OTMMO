@@ -254,7 +254,7 @@ end
 local function escribirFuentes()
 	local porId = {}
 	for _, f in ipairs(EquipoFuentes) do
-		for _, id in ipairs(f[2]) do
+		for _, id in ipairs((not f.si or f.si()) and f[2] or {}) do -- f.si: solo si está activa (p. ej. una raid apagada)
 			porId[id] = porId[id] or {}
 			if not table.contains(porId[id], f[1]) then
 				table.insert(porId[id], f[1])

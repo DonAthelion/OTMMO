@@ -107,7 +107,9 @@ local function resQuedan(player)
 	if not ctx or not ctx.jefe then
 		return nil, ctx
 	end
-	return A.RES_POR_COMBATE - (A.contadores[ctx.jefe] or 0), ctx
+	-- una copia puede fijar las suyas (def.resPorCombate: las raids, raid/farero.lua); si no, A.RES_POR_COMBATE
+	local max = ctx.clave and ctx.clave.def and ctx.clave.def.resPorCombate or A.RES_POR_COMBATE
+	return max - (A.contadores[ctx.jefe] or 0), ctx
 end
 A.resQuedan = resQuedan
 

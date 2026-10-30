@@ -2,6 +2,7 @@
 -- El servidor manda; el cliente (modules/game_avisos) solo pinta. Opcode extendido 106:
 --   «A|id|tipo|habilidad|msRestantes[|icono]»  aviso principal (¡ESCÓNDETE!, ¡DEFIÉNDETE!...) con cuenta atrás
 --                                      icono: clave del dibujo de la habilidad (arte/iconos-jefe), opcional
+--   «A|id|tipo|habilidad|ms|icono|lanza» lo mismo con el id de la criatura que lo lanza (def.lanza; icono puede ir vacío)
 --   «T|id|habilidad|msRestantes»       barra de «próximas habilidades» (el cliente las ordena por tiempo)
 --   «S|id|texto|msRestantes»           alerta secundaria: una línea pequeña para quien no es el afectado
 --                                      (p. ej. «Mazazo del Monarca sobre Prueba Uno»)
@@ -41,7 +42,9 @@ end
 local function mensaje(id, a)
 	local resta = math.max(0, a.fin - ahora())
 	if a.clase == "A" then
-		return ("A|%d|%s|%s|%d%s"):format(id, a.tipo, cp(a.habilidad), resta, a.icono and ("|" .. a.icono) or "")
+		-- «|icono|lanza»: id de la criatura que lo lanza (def.lanza, opcional; game_objetivo lo pinta en su marco)
+		local cola = a.lanza and ("|%s|%d"):format(a.icono or "", a.lanza) or (a.icono and ("|" .. a.icono) or "")
+		return ("A|%d|%s|%s|%d%s"):format(id, a.tipo, cp(a.habilidad), resta, cola)
 	elseif a.clase == "S" then
 		return ("S|%d|%s|%d"):format(id, cp(a.habilidad), resta)
 	elseif a.clase == "Z" then
@@ -80,7 +83,7 @@ local function registrar(clase, def)
 		guids[p:getGuid()] = true
 	end
 	local a = { clase = clase, tipo = def.tipo, habilidad = def.habilidad, fin = ahora() + def.ms, encuentro = def.encuentro, guids = guids,
-		sigue = def.sigue, radio = def.radio, z = def.z, casillas = def.casillas, icono = def.icono }
+		sigue = def.sigue, radio = def.radio, z = def.z, casillas = def.casillas, icono = def.icono, lanza = def.lanza }
 	activos[siguienteId] = a
 	enviar(guids, mensaje(siguienteId, a))
 	return siguienteId

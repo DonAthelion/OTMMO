@@ -73,8 +73,10 @@ if (!$pj) {
 $title = $pj['name'];
 $pid = (int)$pj['id'];
 
-$st = $db->prepare('SELECT `g`.`name` AS `gremio`, `r`.`name` AS `rango` FROM `guild_membership` `m` JOIN `guilds` `g` ON `g`.`id` = `m`.`guild_id`'
-	. ' JOIN `guild_ranks` `r` ON `r`.`id` = `m`.`rank_id` WHERE `m`.`player_id` = ?');
+$grTablas = otmmo_gr_tablas($db);
+$st = $db->prepare('SELECT `g`.`name` AS `gremio`, ' . otmmo_gr_nombre_rango($grTablas) . ' AS `rango` FROM `guild_membership` `m` JOIN `guilds` `g` ON `g`.`id` = `m`.`guild_id`'
+	. ' JOIN `guild_ranks` `r` ON `r`.`id` = `m`.`rank_id`'
+	. ($grTablas ? ' LEFT JOIN `otmmo_gremio_rangos` `x` ON `x`.`rank_id` = `r`.`id`' : '') . ' WHERE `m`.`player_id` = ?');
 $st->execute([$pid]);
 $gremio = $st->fetch(PDO::FETCH_ASSOC);
 

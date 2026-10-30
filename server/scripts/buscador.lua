@@ -5,12 +5,17 @@
 -- Un grupo ya formado se apunta entero (lo apunta el líder) y el buscador completa los huecos.
 -- Solo en la isla y fuera de combate (Hogar.enIsla / Hogar.enCombate). El cliente (modules/game_buscador) solo dibuja.
 --
+-- Solo salen las mazmorras que el personaje DESCUBRIÓ (llegar a su portal en el mundo o haber entrado; ver «Descubrir»):
+-- las demás no se mandan al cliente (ni el nombre), solo cuántas faltan. La heroica sale si la normal está descubierta.
+--
 -- Opcode extendido 112 (texto con «|», «^», «~» y «,»):
---   servidor → «E|clase^permitidos^sugerido|actividades|cola»
---                 actividades: id^nombre^tipo^nivelMin^nivelMax^motivo~…  (motivo vacío = puede apuntarse)
+--   servidor → «E|clase^permitidos^sugerido^nivel^emblemas^porDescubrir|actividades|cola»
+--                 actividades: id^nombre^tipo^nivelMin^nivelMax^motivo^región~…  (motivo vacío = puede apuntarse)
+--                 (el cliente viejo lee solo los tres primeros campos de la cabecera y los seis primeros de cada actividad)
 --                 cola (vacía si no estás): segundos^roles^ids^faltaP^faltaS^faltaD^enGrupo^esLider
 --              «L|actividad^segundos^aceptado|miembros»  ¡Grupo listo! miembros: nombre^vocación^nivel^rol^A/E~…
 --              «X»  cierra el aviso de grupo listo (se entró, se canceló o venció) · «M|texto» por qué no se pudo
+--              «D|nombre^región^id»  acabas de descubrir esa mazmorra (cartel en pantalla)
 --   cliente  → «P» pedir estado · «B|roles|ids» buscar (roles «PSD», ids «fortaleza,cripta») · «Q» salir de la cola
 --              «S» aceptar · «N» rechazar
 -- Roles: P = Protector, S = Sanador, D = Daño.
@@ -46,25 +51,29 @@ end
 
 -- Mazmorras que entran por el buscador. La ficha (nombre, nivel, entrar) la publica cada mazmorra.
 local ACTIVIDADES = {
-	{ id = "fortaleza", tipo = "Mazmorra", ficha = function() return Fortaleza and Fortaleza.FICHA end },
-	{ id = "gorruk", tipo = "Mazmorra", ficha = function() return Gorruk and Gorruk.disponible() and Gorruk.FICHA or nil end }, -- Tierras Altas (gorruk/gorruk.lua)
-	{ id = "cripta", tipo = "Mazmorra", ficha = function() return Cripta and Cripta.FICHA end,
-		bloqueo = function(p) return Cripta.bloqueado and Cripta.bloqueado(p:getGuid()) and "Ya recibiste su botín hoy" end },
-	{ id = "abadia", tipo = "Mazmorra", ficha = function() return Abadia and Abadia.disponible() and Abadia.FICHA or nil end }, -- Marismas de Cenagal (abadia/abadia.lua)
-	{ id = "bastion", tipo = "Mazmorra", ficha = function() return Bastion and Bastion.disponible() and Bastion.FICHA or nil end }, -- Costa de las Campanas (bastion/bastion.lua)
-	{ id = "fundicion", tipo = "Mazmorra", ficha = function() return Fundicion and Fundicion.disponible() and Fundicion.FICHA or nil end }, -- Cicatriz de Vidrio (fundicion/fundicion.lua)
-	{ id = "santuario", tipo = "Mazmorra", ficha = function() return Santuario and Santuario.disponible() and Santuario.FICHA or nil end }, -- Isla de la Raíz Antigua (santuario/santuario.lua)
-	{ id = "archivo", tipo = "Mazmorra", ficha = function() return Archivo and Archivo.disponible() and Archivo.FICHA or nil end }, -- Bóvedas de Micelio (archivo/archivo.lua)
-	{ id = "bateria", tipo = "Mazmorra", ficha = function() return Bateria and Bateria.disponible() and Bateria.FICHA or nil end }, -- Mesetas del Viento Roto (bateria/bateria.lua)
-	{ id = "palacio", tipo = "Mazmorra", ficha = function() return Palacio and Palacio.disponible() and Palacio.FICHA or nil end }, -- Ruinas de Ardamar (palacio/palacio.lua)
-	{ id = "camara", tipo = "Mazmorra", ficha = function() return Camara and Camara.disponible() and Camara.FICHA or nil end }, -- Umbral de Brasa (camara/camara.lua)
+	{ id = "fortaleza", tipo = "Mazmorra", region = "Bosque del Tuerto", ficha = function() return Fortaleza and Fortaleza.FICHA end },
+	{ id = "gorruk", tipo = "Mazmorra", region = "Tierras Altas", ficha = function() return Gorruk and Gorruk.disponible() and Gorruk.FICHA or nil end }, -- gorruk/gorruk.lua
+	{ id = "cripta", tipo = "Mazmorra", region = "Puerto de Vigilia", ficha = function() return Cripta and Cripta.FICHA end,
+		bloqueo = function(p) return Cripta.bloqueado and Cripta.bloqueado(p:getGuid()) and "Ya tienes su botín de hoy" end },
+	{ id = "abadia", tipo = "Mazmorra", region = "Marismas de Cenagal", ficha = function() return Abadia and Abadia.disponible() and Abadia.FICHA or nil end }, -- abadia/abadia.lua
+	{ id = "bastion", tipo = "Mazmorra", region = "Costa de las Campanas", ficha = function() return Bastion and Bastion.disponible() and Bastion.FICHA or nil end }, -- bastion/bastion.lua
+	{ id = "fundicion", tipo = "Mazmorra", region = "Cicatriz de Vidrio", ficha = function() return Fundicion and Fundicion.disponible() and Fundicion.FICHA or nil end }, -- fundicion/fundicion.lua
+	{ id = "santuario", tipo = "Mazmorra", region = "Isla de la Raíz Antigua", ficha = function() return Santuario and Santuario.disponible() and Santuario.FICHA or nil end }, -- santuario/santuario.lua
+	{ id = "archivo", tipo = "Mazmorra", region = "Bóvedas de Micelio", ficha = function() return Archivo and Archivo.disponible() and Archivo.FICHA or nil end }, -- archivo/archivo.lua
+	{ id = "bateria", tipo = "Mazmorra", region = "Mesetas del Viento Roto", ficha = function() return Bateria and Bateria.disponible() and Bateria.FICHA or nil end }, -- bateria/bateria.lua
+	{ id = "palacio", tipo = "Mazmorra", region = "Ruinas de Ardamar", ficha = function() return Palacio and Palacio.disponible() and Palacio.FICHA or nil end }, -- palacio/palacio.lua
+	{ id = "camara", tipo = "Mazmorra", region = "Umbral de Brasa", ficha = function() return Camara and Camara.disponible() and Camara.FICHA or nil end }, -- camara/camara.lua
 }
+local NORMALES = #ACTIVIDADES
 -- Versión heroica de cada mazmorra (heroicas/heroicas.lua): nivel 100, bloqueo de 24 h; misma entrada con Heroica.entrar.
-for i = 1, #ACTIVIDADES do
+for i = 1, NORMALES do
 	local a = ACTIVIDADES[i]
-	ACTIVIDADES[#ACTIVIDADES + 1] = { id = a.id .. "_heroica", tipo = "Heroica",
+	ACTIVIDADES[#ACTIVIDADES + 1] = { id = a.id .. "_heroica", base = a.id, tipo = "Heroica", region = a.region,
 		ficha = function() return Heroica and Heroica.ficha(a.id, a.ficha()) or nil end,
-		bloqueo = function(p) return Heroica and Heroica.bloqueo(p, a.id) end }
+		bloqueo = function(p)
+			local r = Heroica and Heroica.restante(p, a.id) or 0
+			return r > 0 and ("Libre en " .. Heroica.tiempo(r)) or nil
+		end }
 end
 local POR_ID = {}
 for _, a in ipairs(ACTIVIDADES) do
@@ -117,11 +126,164 @@ local function impedimento(player)
 	end
 end
 
+-- Descubrir ----------------------------------------------------------------------------------------------------------
+-- Una mazmorra se descubre al llegar a su portal en el mundo (a RADIO_DESC casillas, en su piso) o al entrar por el
+-- buscador. Storage ST_DESC: un bit por mazmorra en el orden de ORDEN (NO reordenar, solo añadir al final); -1 = aún sin
+-- sembrar: al entrar al juego se siembra con lo que ya hizo (botín de jefe en otmmo_recompensas, partidas completadas en
+-- otmmo_dungeon_partidas, bloqueos de heroica 47901-47911), así nadie pierde lo que ya conocía.
+Buscador.ST_DESC = 47971
+local ORDEN = { "fortaleza", "gorruk", "cripta", "abadia", "bastion", "fundicion", "santuario", "archivo", "bateria", "palacio", "camara" }
+local BIT = {}
+for i, id in ipairs(ORDEN) do
+	BIT[id] = 2 ^ (i - 1)
+end
+local RADIO_DESC = 5
+
+local function mascara(player)
+	return math.max(0, player:getStorageValue(Buscador.ST_DESC))
+end
+
+local function baseDe(id)
+	return (id:gsub("_heroica$", ""))
+end
+
+function Buscador.descubierta(player, id)
+	local b = BIT[baseDe(id)]
+	return b ~= nil and math.floor(mascara(player) / b) % 2 == 1
+end
+
+-- Nombre de jefe (otmmo_recompensas.jefe) → mazmorra. Sin tildes ni mayúsculas, sin « (heroica)».
+local SIN_TILDE = { ["á"] = "a", ["é"] = "e", ["í"] = "i", ["ó"] = "o", ["ú"] = "u", ["ñ"] = "n", ["Á"] = "a", ["É"] = "e",
+	["Í"] = "i", ["Ó"] = "o", ["Ú"] = "u", ["\225"] = "a", ["\233"] = "e", ["\237"] = "i", ["\243"] = "o", ["\250"] = "u", ["\241"] = "n" }
+local function norma(s)
+	s = tostring(s):gsub("%s*%(heroica%)%s*$", ""):gsub("%s*%b()%s*$", "")
+	s = s:gsub("[\195][\128-\191]", SIN_TILDE):gsub("[\225\233\237\243\250\241]", SIN_TILDE)
+	return (s:lower():gsub("^%s+", ""):gsub("%s+$", ""))
+end
+-- Cofres opcionales que apuntan su botín con su nombre (y no se repiten en otra mazmorra). «Relicario» (Cripta y
+-- Abadía) y «Sala opcional» (las cuatro últimas) no: se repiten.
+local COFRES = { ["Cofre del Contable"] = "fortaleza", ["Almacén de lingotes"] = "gorruk", ["Bodega del Raque"] = "bastion",
+	["Galería de los Cautivos"] = "fundicion", ["Cámara del Cincel"] = "santuario" }
+local jefes -- [nombre normalizado] = id de la mazmorra (se arma la primera vez, con las fichas ya cargadas)
+local function jefeA(nombre)
+	if not jefes then
+		jefes = {}
+		for c, id in pairs(COFRES) do
+			jefes[norma(c)] = id
+		end
+		for i = 1, NORMALES do
+			local a = ACTIVIDADES[i]
+			local f = a.ficha()
+			for _, e in ipairs(f and f.encuentros or {}) do
+				jefes[norma(e)] = a.id
+			end
+			if f and f.jefe then
+				jefes[norma(f.jefe[1])] = a.id
+			end
+			for nombre in pairs(Heroica and Heroica.CONFIG and Heroica.CONFIG[a.id] and Heroica.CONFIG[a.id].jefes or {}) do
+				jefes[norma(nombre)] = a.id
+			end
+		end
+	end
+	return jefes[norma(nombre)]
+end
+
+local function consulta(q, campo, cada)
+	pcall(function()
+		local r = db.storeQuery(q)
+		if r then
+			repeat
+				cada(Result.getString(r, campo))
+			until not Result.next(r)
+			Result.free(r)
+		end
+	end)
+end
+
+-- Personajes de antes: cuenta como descubierta lo que ya completó, saqueó o empezó en heroica.
+local function sembrar(player)
+	local m, guid = 0, player:getGuid()
+	local function marcar(id)
+		local b = id and BIT[id]
+		if b and math.floor(m / b) % 2 == 0 then
+			m = m + b
+		end
+	end
+	for _, id in ipairs(ORDEN) do
+		if Heroica and Heroica.ST and Heroica.ST[id] and player:getStorageValue(Heroica.ST[id]) > 0 then
+			marcar(id)
+		end
+	end
+	consulta(("SELECT DISTINCT `jefe` FROM `otmmo_recompensas` WHERE `player_id` = %d"):format(guid), "jefe", function(j) marcar(jefeA(j)) end)
+	consulta(("SELECT DISTINCT `dungeon` FROM `otmmo_dungeon_partidas` WHERE `player_id` = %d"):format(guid), "dungeon", function(d) marcar(baseDe(d)) end)
+	player:setStorageValue(Buscador.ST_DESC, m)
+	logger.info("[Buscador] {}: mazmorras descubiertas sembradas = {}", player:getName(), m)
+end
+
+local enviarEstado -- más abajo
+
+--- Marca la mazmorra como descubierta (true si es nueva). Con aviso, se lo dice al jugador.
+function Buscador.descubrir(player, id, conAviso)
+	id = baseDe(id)
+	if not BIT[id] or Buscador.descubierta(player, id) then
+		return false
+	end
+	player:setStorageValue(Buscador.ST_DESC, mascara(player) + BIT[id])
+	local act = POR_ID[id]
+	local f = act and act.ficha()
+	logger.info("[Buscador] {} descubre {}", player:getName(), id)
+	if conAviso and f then
+		-- cartel en el cliente (D) y, 2 s después, el aviso del centro (llegar a un sitio nuevo suele dar también un logro,
+		-- que sale a la vez en el mismo sitio y lo pisaría)
+		player:sendExtendedOpcode(OPCODE, ("D|%s^%s^%s"):format(limpio(f.nombre), limpio(act.region or ""), id))
+		local pid, texto = player:getId(), limpio(("Has descubierto %s: ya puedes buscar grupo en el buscador (O)."):format(f.nombre))
+		addEvent(function()
+			local p = Player(pid)
+			if p then
+				p:sendTextMessage(MESSAGE_EVENT_ADVANCE, texto)
+			end
+		end, 2000)
+	end
+	enviarEstado(player)
+	return true
+end
+
+-- Cada 2 s: quien está junto al portal de una mazmorra que no conoce, la descubre.
+local TODAS = 2 ^ #ORDEN - 1
+local ronda = GlobalEvent("BuscadorDescubrir")
+function ronda.onThink(interval)
+	for _, p in ipairs(Game.getPlayers()) do
+		if p:getStorageValue(Buscador.ST_DESC) < 0 then
+			sembrar(p)
+		end
+		if mascara(p) < TODAS then
+			local pos = p:getPosition()
+			for i = 1, NORMALES do
+				local a = ACTIVIDADES[i]
+				if not Buscador.descubierta(p, a.id) then
+					local f = a.ficha()
+					local portal = f and f.portal
+					if portal and pos.z == portal.z and pos:getDistance(portal) <= RADIO_DESC then
+						Buscador.descubrir(p, a.id, true)
+					end
+				end
+			end
+		end
+	end
+	return true
+end
+ronda:interval(2000)
+ronda:register()
+
 -- Por qué no puede apuntarse a esa actividad (nil = puede).
-local function motivo(player, act)
+-- «sinDescubrir»: no exige haberla descubierto (los demás de un grupo ya formado van con su líder).
+local function motivo(player, act, sinDescubrir)
 	local f = act.ficha()
 	if not f then
 		return "No disponible"
+	end
+	if not sinDescubrir and not Buscador.descubierta(player, act.id) then
+		return "Sin descubrir"
 	end
 	if DungeonAdmin then
 		local abierta, porque = DungeonAdmin.abierta(act.id)
@@ -130,7 +292,7 @@ local function motivo(player, act)
 		end
 	end
 	if player:getLevel() < f.nivel[1] then
-		return ("Hace falta nivel %d"):format(f.nivel[1])
+		return ("Necesitas nivel %d"):format(f.nivel[1])
 	end
 	return act.bloqueo and act.bloqueo(player) or nil
 end
@@ -254,16 +416,21 @@ local function textoCola(e)
 end
 
 -- «soloSiCambia»: el reloj reenvía a quien espera solo si cambió algo más que el tiempo (el cliente cuenta los segundos).
-local function enviarEstado(player, soloSiCambia)
+function enviarEstado(player, soloSiCambia)
 	local guid = player:getGuid()
-	local acts = {}
+	local acts, porDescubrir = {}, 0
 	for _, a in ipairs(ACTIVIDADES) do
 		local f = a.ficha()
-		if f then
-			acts[#acts + 1] = table.concat({ a.id, limpio(f.nombre), limpio(a.tipo), f.nivel[1], f.nivel[2], limpio(motivo(player, a) or "") }, "^")
+		if f and Buscador.descubierta(player, a.id) then
+			acts[#acts + 1] = table.concat({ a.id, limpio(f.nombre), limpio(a.tipo), f.nivel[1], f.nivel[2], limpio(motivo(player, a) or ""),
+				limpio(a.region or "") }, "^")
+		elseif f and not a.base then
+			porDescubrir = porDescubrir + 1 -- sin nombre: solo cuántas quedan
 		end
 	end
-	local cabeza = table.concat({ limpio(NOMBRE_CLASE[clase(player)] or ""), permitidos(player), sugerido(player) }, "^")
+	local emblemas = Heroica and Heroica.saldo and Heroica.saldo(player) or 0
+	local cabeza = table.concat({ limpio(NOMBRE_CLASE[clase(player)] or ""), permitidos(player), sugerido(player), player:getLevel(), emblemas,
+		porDescubrir }, "^")
 	local e, colaTxt, segundos = porGuid[guid], "", ""
 	if e then
 		local roles, ids, f = textoCola(e)
@@ -411,6 +578,9 @@ local function entrar(pr)
 	for _, p in ipairs(jugadores) do
 		enviarEstado(p)
 	end
+	for _, p in ipairs(grupo) do
+		Buscador.descubrir(p, pr.act.id) -- entró: ya la conoce (sin aviso, la escena de entrada ya lo dice)
+	end
 	logger.info("[Buscador] {} entra en {} con {} jugadores", lider:getName(), pr.act.id, #grupo)
 	pr.act.ficha().entrar(grupo)
 	if Logros then
@@ -469,7 +639,7 @@ local function buscar(player, roles, ids)
 		if act then
 			local no
 			for _, m in ipairs(grupo) do
-				local mm = not no and motivo(m, act)
+				local mm = not no and motivo(m, act, m ~= player) -- descubierta: basta con que la conozca quien apunta
 				if mm then
 					no = (#grupo > 1 and (m:getName() .. ": ") or "") .. mm
 				end
@@ -619,6 +789,9 @@ opcode:register()
 local login = CreatureEvent("BuscadorLogin")
 function login.onLogin(player)
 	player:registerEvent("BuscadorOpcode")
+	if player:getStorageValue(Buscador.ST_DESC) < 0 then
+		sembrar(player)
+	end
 	return true
 end
 login:register()

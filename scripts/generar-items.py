@@ -36,6 +36,13 @@ PROPIOS = {
 		<attribute key="description" value="Te devuelve a tu hogar en 10 segundos; moverte o recibir golpes la interrumpe. Se recarga en 15 minutos."/>
 		<attribute key="weight" value="210"/>
 	</item>""",  # era «charged ghost charm» (antes del 22-oct se usaba la «blank rune» 3147); server/scripts/hogar.lua
+    # Tiendas de mercader (server/scripts/tiendas/tiendas.lua): lo vende Oren, el banquero de Vigilia; se gasta al montar
+    # la tienda en un puesto de la plaza del mercado. Sin tildes en el nombre (llega al cliente sin convertir).
+    6498: """<item id="6498" article="un" name="puesto de mercader" plural="puestos de mercader">
+		<attribute key="primarytype" value="documents and papers"/>
+		<attribute key="description" value="Licencia de la Liga del Puerto para montar una tienda en un puesto de la plaza del mercado de Vigilia. Se gasta al abrirla."/>
+		<attribute key="weight" value="150"/>
+	</item>""",  # era «certificate» (Nightmare Knights)
     # Trofeos de monturas raras (server/scripts/monturas/monturas.lua): caen con 1 % de los jefes y enseñan la montura
     # al usarlos desde nivel 30. Sin tildes: el nombre de items.xml llega al cliente (cp1252) sin convertir.
     12308: """<item id="12308" article="unas" name="riendas de guerra" plural="riendas de guerra">
@@ -578,6 +585,46 @@ AJUSTES_HEROICA = {
     31631: {"nivel": 100, "vida": 150, "mana": 150},                                                # cobra amulet → amuleto del Faro
 }
 AJUSTES.update(AJUSTES_HEROICA)
+# R1 El Primer Farero (28-oct; vault OT-MMO/raids/r1-primer-farero.md, plan de raids §13.6): equipo de ÍNDICE 120, nivel para
+# equipar 100. Lo sueltan los jefes de la raid a dados (server/scripts/raid/farero.lua). Bonus ≈ ×1,15-1,2 sobre su pareja
+# heroica de 110 y el total de armadura/defensa/ataque ×1,1 del de la pareja (igualar_raid). Bardo y Gunslinger llevan el cuero;
+# sus armas de 120 quedan pendientes de arte propio.
+AJUSTES_RAID = {
+    # tela (Hechicero, Druida, Brujo)
+    28714: {"tipo": "tela", "nivel": 100, "nivel_magico": 2, "mana": 350, "vida": 155},             # falcon circlet → diadema del Primer Farero
+    39165: {"tipo": "tela", "nivel": 100, "nivel_magico": 2, "mana": 780, "vida": 270},             # midnight tunic → túnica del Primer Farero
+    39167: {"tipo": "tela", "nivel": 100, "nivel_magico": 1, "mana": 420, "vida": 170},             # midnight sarong → calzas del Primer Farero
+    43884: {"tipo": "tela", "nivel": 100, "mana": 190, "vida": 105, "velocidad": 12},               # sanguine boots → sandalias del Primer Farero
+    # cuero (Cazador, Bardo, Gunslinger)
+    36670: {"tipo": "cuero", "nivel": 100, "vida": 310, "distancia": 6},                            # eldritch cowl → capucha del Primer Farero
+    51263: {"tipo": "cuero", "nivel": 100, "vida": 590, "distancia": 15},                           # norcferatu bloodhide → jubón del Primer Farero
+    51265: {"tipo": "cuero", "nivel": 100, "vida": 350, "distancia": 7},                            # norcferatu thornwraps → perneras del Primer Farero
+    31617: {"tipo": "cuero", "nivel": 100, "vida": 200, "distancia": 4, "velocidad": 12},           # winged boots → botas del Primer Farero
+    # placas (Guardián)
+    40588: {"tipo": "placas", "nivel": 100, "vida": 320, "escudo": 3},                              # antler-horn helmet → yelmo del Primer Farero
+    28719: {"tipo": "placas", "nivel": 100, "vida": 680, "escudo": 13},                             # falcon plate → coraza del Primer Farero
+    13999: {"tipo": "placas", "nivel": 100, "vida": 350, "armadura": 4},                            # ornate legs → grebas del Primer Farero
+    39158: {"tipo": "placas", "nivel": 100, "vida": 220, "escudo": 3, "velocidad": 12},             # frostflower boots → escarpes del Primer Farero
+    # armas y escudo
+    36668: {"tipo": "arma", "clases": "1,11", "nivel": 100, "nivel_magico": 15},                    # eldritch wand → varita del Primer Farero
+    36669: {"tipo": "arma", "clases": "2", "nivel": 100, "nivel_magico": 15},                       # gilded eldritch wand → vara del Primer Farero
+    36664: {"tipo": "arma", "clases": "3", "nivel": 100, "distancia": 15},                          # eldritch bow → arco del Primer Farero
+    30398: {"tipo": "arma", "clases": "4", "nivel": 100, "cuerpo": 15, "ataque": 7},                # cobra sword → espada del Primer Farero (una mano;
+                                                                                                    # 52 + 7 ≈ (8 + 46 de fuego de la heroica) × 1,1)
+    36656: {"tipo": "escudo", "nivel": 100, "escudo": 5, "vida": 240},                              # eldritch shield → escudo del Primer Farero
+    # accesorios (todas las clases)
+    32636: {"tipo": "accesorio", "clases": "", "nivel": 100, "vida": 140, "mana": 140},             # ring of souls → anillo del Primer Farero
+    34158: {"tipo": "accesorio", "clases": "", "nivel": 100, "vida": 175, "mana": 175},             # lion amulet → amuleto del Primer Farero
+}
+AJUSTES.update(AJUSTES_RAID)
+# pieza de raid -> pareja heroica de 110 de la misma ranura (para igualar armadura/defensa/ataque ×1,1)
+PAREJAS_RAID = {28714: 39151, 39165: 34096, 39167: 34093, 43884: 43887, 36670: 39149, 51263: 34094, 51265: 43881, 31617: 34098,
+                40588: 39148, 28719: 39147, 13999: 43876, 39158: 34097, 36668: 43882, 36669: 43885, 36664: 43877, 30398: 43864,
+                36656: 34099, 32636: 31621, 34158: 31631}
+FACTOR_RAID = 1.1
+# Daño de las varitas: el de su pareja heroica ×1,1 (va en items.xml).
+DANIO_RAID = {36668: {"fromDamage": 124, "toDamage": 138}, 36669: {"fromDamage": 110, "toDamage": 136}}
+ALCANCE_RAID = {36668: 6, 36669: 6}  # las varitas eldritch de Tibia no traen «range» (se añade)
 # Crafteo de índice 110 (27-oct; vault OT-MMO/equipo/crafteo-110.md): la tercera vía hacia la raid, junto a las heroicas y
 # Aurelia. Cada pieza crafteada vale lo MISMO que su pareja heroica (mismos bonus; armadura/defensa/ataque corregidos para
 # que el total sea igual aunque la base de Tibia cambie): pieza crafteada -> pieza heroica. Las recetas están en
@@ -689,14 +736,14 @@ for _c, (_p, _t, _cl, _n) in PAREJAS_TRAMOS.items():
     AJUSTES[_c] = {"tipo": _t, "nivel": _n or AJUSTES[_p]["nivel"]}
     if _cl:
         AJUSTES[_c]["clases"] = _cl
-MIGRACION = "crafteo-tramos"
+MIGRACION = "raid-farero-120"  # 28-oct: añade las piezas de índice 120 de la raid (antes «crafteo-tramos»)
 # semilla.lua tiene UNA sola EquipoMigracion: lleva las piezas de la Costa, la Cicatriz, la Raíz, el Micelio, las Mesetas y
 # Ardamar además de las del Umbral, para que una base que aún no aplicó «costa-30-40», «cicatriz-40-50», «raiz-50-60»,
 # «micelio-60-70», «mesetas-70-80» o «ardamar-80-90» las reciba igual (equipo.lua solo toca las filas que nadie ha editado:
 # en una base que ya las aplicó, esas filas tienen actualizado_por y no se repiten)
 # (desde «heroicas-110» también las del Umbral, «umbral-90-100», por la misma razón; desde «crafteo-110», las heroicas)
 MIGRACION_FILAS = {**AJUSTES_COSTA, **AJUSTES_CICATRIZ, **AJUSTES_RAIZ, **AJUSTES_MICELIO, **AJUSTES_MESETAS, **AJUSTES_ARDAMAR, **AJUSTES_UMBRAL,
-                   **AJUSTES_HEROICA, **dict.fromkeys(PAREJAS_CRAFTEO), **dict.fromkeys(PAREJAS_TRAMOS)}
+                   **AJUSTES_HEROICA, **dict.fromkeys(PAREJAS_CRAFTEO), **dict.fromkeys(PAREJAS_TRAMOS), **AJUSTES_RAID}
 
 
 def clases_de(voc):
@@ -769,6 +816,7 @@ def semilla():
         fila.update(ajuste)
         filas.append(fila)
     igualar_crafteo(filas)
+    igualar_raid(filas)
     return filas, equipo
 
 
@@ -791,6 +839,19 @@ def igualar_crafteo(filas):
                 fc[col] = 0  # pareja lanza o estrella: el arco se queda con su ataque de Tibia
                 continue
             fc[col] = fh[col] + fh["base_" + col] - fc["base_" + col]
+
+
+def igualar_raid(filas):
+    """Pieza de raid de índice 120: armadura/defensa/ataque totales = los de su pareja heroica ×FACTOR_RAID."""
+    por_id = {f["id"]: f for f in filas}
+    for r, h in PAREJAS_RAID.items():
+        fr, fh = por_id[r], por_id[h]
+        for col in ("armadura", "defensa", "ataque"):
+            if col == "ataque" and "ataque" in AJUSTES_RAID[r]:
+                continue  # la pareja pega con elemento (no está en la tabla): el ataque se fijó a mano
+            total = fh[col] + fh["base_" + col]
+            if total > 0:
+                fr[col] = int(round(total * FACTOR_RAID)) - fr["base_" + col]
 
 
 def escribir_semilla(filas):
@@ -929,7 +990,7 @@ def main():
         d = dict(re.findall(r'key="(fromDamage|toDamage)" value="(\d+)"', m.group(0))) if m else {}
         if len(d) == 2:
             danio_tramos[c] = {k: max(1, int(int(v) * FACTOR_TRAMOS + 0.5)) for k, v in d.items()}
-    for item_id, attrs in {**DANIO_CRAFTEO, **danio_tramos}.items():
+    for item_id, attrs in {**DANIO_CRAFTEO, **danio_tramos, **DANIO_RAID}.items():
         def danio(m, attrs=attrs):
             s = m.group(0)
             for k, v in attrs.items():
@@ -937,6 +998,10 @@ def main():
                 assert n == 1, (item_id, k)
             return s
         xml, n = re.subn(rf'<item id="{item_id}"[^>]*(?<!/)>.*?</item>', danio, xml, count=1, flags=re.S)
+        assert n == 1, item_id
+    for item_id, alcance in ALCANCE_RAID.items():
+        xml, n = re.subn(rf'(<item id="{item_id}"[^>]*(?<!/)>\s*<attribute key="primarytype" value="[^"]*"/>)',
+                         rf'\g<1>\n\t\t<attribute key="range" value="{alcance}"/>', xml, count=1, flags=re.S)
         assert n == 1, item_id
     for item_id, nuevo in PROPIOS.items():
         xml, n = re.subn(rf'<item id="{item_id}"[^>]*(?<!/)>.*?</item>', lambda m: nuevo, xml, count=1, flags=re.S)

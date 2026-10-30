@@ -17641,9 +17641,9 @@
 		<attribute key="weight" value="8000"/>
 	</item>
 	<item id="6497" article="a" name="firefly"/>
-	<item id="6498" article="a" name="certificate">
+	<item id="6498" article="un" name="puesto de mercader" plural="puestos de mercader">
 		<attribute key="primarytype" value="documents and papers"/>
-		<attribute key="description" value="You have mastered the Dream Challenge and may apply for joining the order of the Nightmare Knights"/>
+		<attribute key="description" value="Licencia de la Liga del Puerto para montar una tienda en un puesto de la plaza del mercado de Vigilia. Se gasta al abrirla."/>
 		<attribute key="weight" value="150"/>
 	</item>
 	<item id="6499" article="a" name="demonic essence">
@@ -66365,6 +66365,7 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 	</item>
 	<item id="36668" article="a" name="eldritch wand">
 		<attribute key="primarytype" value="wands"/>
+		<attribute key="range" value="6"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="fire"/>
 		<attribute key="absorbpercentenergy" value="4"/>
@@ -66380,8 +66381,8 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="22"/>
 			<attribute key="unproperly" value="true"/>
-			<attribute key="fromDamage" value="85"/>
-			<attribute key="toDamage" value="105"/>
+			<attribute key="fromDamage" value="124"/>
+			<attribute key="toDamage" value="138"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="fire"/>
 			<attribute key="slot" value="hand"/>
@@ -66389,6 +66390,7 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 	</item>
 	<item id="36669" article="a" name="gilded eldritch wand">
 		<attribute key="primarytype" value="wands"/>
+		<attribute key="range" value="6"/>
 		<attribute key="description" value="Refined by the legendary artisan Gnomaurum"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="fire"/>
@@ -66405,8 +66407,8 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="22"/>
 			<attribute key="unproperly" value="true"/>
-			<attribute key="fromDamage" value="85"/>
-			<attribute key="toDamage" value="105"/>
+			<attribute key="fromDamage" value="110"/>
+			<attribute key="toDamage" value="136"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="fire"/>
 			<attribute key="slot" value="hand"/>
