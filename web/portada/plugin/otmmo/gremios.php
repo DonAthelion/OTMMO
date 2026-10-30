@@ -9,6 +9,7 @@
  */
 defined('MYAAC') or die('Direct access not allowed!');
 require_once __DIR__ . '/lib.php';
+require_once __DIR__ . '/armeria-lib.php';
 
 const OTMMO_GR_INVITAR = 1;
 const OTMMO_GR_CARTA = 8;
@@ -156,13 +157,14 @@ if (isRequestMethod('post') && $gestor) {
 	}
 }
 
-$st = $db->prepare('SELECT `p`.`name`, `p`.`vocation`, `p`.`level`, ' . otmmo_gr_nombre_rango($tablas) . ' AS `rango`, `r`.`level` AS `rango_nivel`, `m`.`nick`,'
+$st = $db->prepare('SELECT `p`.`id`, `p`.`name`, `p`.`vocation`, `p`.`level`, ' . otmmo_gr_nombre_rango($tablas) . ' AS `rango`, `r`.`level` AS `rango_nivel`, `m`.`nick`,'
 	. ' (`o`.`player_id` IS NOT NULL) AS `en_linea` FROM `guild_membership` `m` JOIN `players` `p` ON `p`.`id` = `m`.`player_id`'
 	. ' JOIN `guild_ranks` `r` ON `r`.`id` = `m`.`rank_id` LEFT JOIN `players_online` `o` ON `o`.`player_id` = `p`.`id`'
 	. ($tablas ? ' LEFT JOIN `otmmo_gremio_rangos` `x` ON `x`.`rank_id` = `r`.`id`' : '')
 	. ' WHERE `m`.`guild_id` = ? AND ' . otmmo_filtro_publico() . ' ORDER BY `r`.`level` DESC, `p`.`level` DESC, `p`.`name`');
 $st->execute([$gid]);
 $miembros = $st->fetchAll(PDO::FETCH_ASSOC);
+$puntuaciones = otmmo_ar_puntuaciones(array_column($miembros, null, 'id')); // armería: null = privada o de prueba
 $enLinea = count(array_filter($miembros, fn($m) => $m['en_linea']));
 $invitados = [];
 if ($puedeInvitar) {
@@ -225,7 +227,7 @@ otmmo_cabecera($g['name'], 'Fundado el ' . otmmo_fecha((int)$g['creationdata']) 
 	<p class="vacio">Este gremio no tiene miembros visibles.</p>
 	<?php else: ?>
 	<table class="tabla">
-		<thead><tr><th scope="col">Rango</th><th scope="col">Personaje</th><th scope="col" class="col-clase">Clase</th><th scope="col" class="num">Nivel</th></tr></thead>
+		<thead><tr><th scope="col">Rango</th><th scope="col">Personaje</th><th scope="col" class="col-clase">Clase</th><th scope="col" class="num">Nivel</th><th scope="col" class="num col-equipo"><abbr title="Puntuación de equipo: abre la armería">Equipo</abbr></th></tr></thead>
 		<tbody>
 		<?php $rangoAnterior = null; foreach ($miembros as $m): ?>
 			<tr>
@@ -233,6 +235,7 @@ otmmo_cabecera($g['name'], 'Fundado el ' . otmmo_fecha((int)$g['creationdata']) 
 				<td><?= otmmo_enlace_personaje($m['name']) ?><?php if ($m['nick'] !== ''): ?> <span class="tenue">(<?= oe($m['nick']) ?>)</span><?php endif; ?><?php if ($m['en_linea']): ?> <span class="marca-linea">en línea</span><?php endif; ?></td>
 				<td class="col-clase tenue"><?= oe(otmmo_nombre_vocacion((int)$m['vocation'])) ?></td>
 				<td class="num cifra fuerte"><?= (int)$m['level'] ?></td>
+				<td class="num col-equipo"><?= otmmo_ar_celda($m['name'], $puntuaciones[(int)$m['id']] ?? null) ?></td>
 			</tr>
 		<?php $rangoAnterior = $m['rango']; endforeach; ?>
 		</tbody>

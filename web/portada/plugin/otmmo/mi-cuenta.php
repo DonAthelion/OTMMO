@@ -102,6 +102,10 @@ $esPremium = otmmo_es_premium($cuentaId);
 		<?php endif; ?>
 	</section>
 
+	<?php // Armería pública por personaje (bloque propio: armeria-lib.php)
+	require_once __DIR__ . '/armeria-lib.php';
+	otmmo_ar_bloque_cuenta($cuentaId); ?>
+
 	<div class="acciones">
 		<a class="boton boton-pri" href="<?= oe(config('otmmo_url_cliente')) ?>">Jugar ahora</a>
 		<a class="boton boton-sec" href="<?= oe(getLink('account/password')) ?>">Cambiar contraseña</a>

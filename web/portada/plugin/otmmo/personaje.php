@@ -5,6 +5,7 @@
  */
 defined('MYAAC') or die('Direct access not allowed!');
 require_once __DIR__ . '/lib.php';
+require_once __DIR__ . '/armeria-lib.php';
 
 $busqueda = trim((string)($_REQUEST['nombre'] ?? ($_POST['name'] ?? '')));
 $nombre = isset($name) ? str_replace('+', ' ', rawurldecode((string)$name)) : '';
@@ -88,6 +89,11 @@ if ($db->hasTable('otmmo_logros')) {
 	$logros = $st->fetchAll(PDO::FETCH_ASSOC);
 }
 
+// Armería: solo si es pública por reglas (no de prueba) y no la ocultó en Mi cuenta.
+$arPublica = isset(otmmo_ar_publicos([$pid])[$pid]);
+$arOculta = $arPublica && otmmo_ar_oculta($pid);
+$arEquipo = $arPublica && !$arOculta ? otmmo_ar_equipo([$pid => $pj])[$pid] : null;
+
 $st = $db->prepare('SELECT `time`, `level`, `killed_by`, `is_player`, `mostdamage_by`, `mostdamage_is_player` FROM `player_deaths` WHERE `player_id` = ? ORDER BY `time` DESC LIMIT 10');
 $st->execute([$pid]);
 $muertes = $st->fetchAll(PDO::FETCH_ASSOC);
@@ -112,6 +118,25 @@ $asesino = function (string $quien, bool $esJugador): string {
 	<div><dt>Creado</dt><dd><?= (int)$pj['created'] > 0 ? otmmo_fecha((int)$pj['created']) : '<span class="tenue">Antes de la web</span>' ?></dd></div>
 	<div><dt>Última conexión</dt><dd><?= $pj['en_linea'] ? 'Ahora' : ((int)$pj['lastlogin'] > 0 ? otmmo_hace((int)$pj['lastlogin']) : '<span class="tenue">Nunca</span>') ?></dd></div>
 </dl>
+
+<?php if ($arEquipo): ?>
+<section class="bloque ar-resumen" aria-labelledby="t-armeria">
+	<header class="bloque-cab">
+		<h2 id="t-armeria">Armería</h2>
+		<a class="bloque-mas" href="<?= oe(otmmo_ar_enlace($pj['name'])) ?>">Ver la armería completa</a>
+	</header>
+	<a class="ar-resumen-cuerpo" href="<?= oe(otmmo_ar_enlace($pj['name'])) ?>">
+		<span class="ar-resumen-puntos"><span class="ar-puntos-cifra cifra"><?= (int)$arEquipo['puntuacion'] ?></span><span class="ar-puntos-texto">Puntuación de equipo</span></span>
+		<span class="ar-resumen-piezas">
+			<?php foreach ([1, 2, 4, 7, 8, 5, 6, 9, 10] as $s): $p = $arEquipo['ranuras'][$s] ?? null; $ic = $p ? otmmo_ar_icono($p['id']) : null; ?>
+			<span class="ar-mini q<?= $p ? (int)$p['calidad'] : 0 ?><?= $p ? '' : ' es-vacia' ?>"<?= $p ? ' title="' . oe($p['nombre']) . '"' : '' ?>><?php if ($ic): ?><img src="<?= oe($ic) ?>" alt="" width="32" height="32" loading="lazy"><?php endif; ?></span>
+			<?php endforeach; ?>
+		</span>
+	</a>
+</section>
+<?php elseif ($arOculta): ?>
+<p class="ar-privada">Este personaje mantiene su armería en privado.</p>
+<?php endif; ?>
 
 <section class="bloque" aria-labelledby="t-logros">
 	<header class="bloque-cab">

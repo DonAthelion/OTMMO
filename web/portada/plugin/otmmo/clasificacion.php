@@ -6,6 +6,7 @@
  */
 defined('MYAAC') or die('Direct access not allowed!');
 require_once __DIR__ . '/lib.php';
+require_once __DIR__ . '/armeria-lib.php';
 
 $title = 'Clasificación';
 const OTMMO_POR_PAGINA = 50;
@@ -23,8 +24,10 @@ $total = (int)$db->query("SELECT COUNT(*) FROM `players` `p` WHERE $donde")->fet
 $paginas = max(1, (int)ceil($total / OTMMO_POR_PAGINA));
 $pagina = min($paginas, max(1, (int)($_GET['pag'] ?? 1)));
 $desde = ($pagina - 1) * OTMMO_POR_PAGINA;
-$filas = $db->query("SELECT `p`.`name`, `p`.`vocation`, `p`.`level`, `p`.`experience` FROM `players` `p` WHERE $donde"
+$filas = $db->query("SELECT `p`.`id`, `p`.`name`, `p`.`vocation`, `p`.`level`, `p`.`experience` FROM `players` `p` WHERE $donde"
 	. ' ORDER BY `p`.`level` DESC, `p`.`experience` DESC, `p`.`name` LIMIT ' . OTMMO_POR_PAGINA . ' OFFSET ' . $desde)->fetchAll(PDO::FETCH_ASSOC);
+
+$puntuaciones = otmmo_ar_puntuaciones(array_column($filas, null, 'id'));
 
 $enlace = function (string $c, int $pag = 1): string {
 	$q = array_filter(['clase' => $c, 'pag' => $pag > 1 ? $pag : null]);
@@ -47,7 +50,7 @@ $enlace = function (string $c, int $pag = 1): string {
 <p class="vacio">Todavía no hay personajes de esta clase en la clasificación.</p>
 <?php else: ?>
 <table class="tabla tabla-clasificacion">
-	<thead><tr><th scope="col" class="num">#</th><th scope="col">Personaje</th><th scope="col" class="col-clase">Clase</th><th scope="col" class="num">Nivel</th><th scope="col" class="num col-exp">Experiencia</th></tr></thead>
+	<thead><tr><th scope="col" class="num">#</th><th scope="col">Personaje</th><th scope="col" class="col-clase">Clase</th><th scope="col" class="num">Nivel</th><th scope="col" class="num col-equipo"><abbr title="Puntuación de equipo: abre la armería">Equipo</abbr></th><th scope="col" class="num col-exp">Experiencia</th></tr></thead>
 	<tbody>
 	<?php foreach ($filas as $i => $p): ?>
 		<tr<?= $desde + $i < 3 ? ' class="es-podio"' : '' ?>>
@@ -55,6 +58,7 @@ $enlace = function (string $c, int $pag = 1): string {
 			<td><?= otmmo_enlace_personaje($p['name']) ?><span class="sub solo-movil"><?= oe(otmmo_nombre_vocacion((int)$p['vocation'])) ?></span></td>
 			<td class="col-clase tenue"><?= oe(otmmo_nombre_vocacion((int)$p['vocation'])) ?></td>
 			<td class="num cifra fuerte"><?= (int)$p['level'] ?></td>
+			<td class="num col-equipo"><?= otmmo_ar_celda($p['name'], $puntuaciones[(int)$p['id']] ?? null) ?></td>
 			<td class="num cifra tenue col-exp"><?= otmmo_num((int)$p['experience']) ?></td>
 		</tr>
 	<?php endforeach; ?>
