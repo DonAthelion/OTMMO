@@ -9,6 +9,8 @@ const ID = {
   aviso: (n) => `faro:aviso:${n}`,
   abrirTicket: 'faro:ticket:abrir',
   cerrarTicket: 'faro:ticket:cerrar',
+  reporteAbrir: 'faro:reporte:abrir',
+  reporteEnviar: 'faro:reporte:enviar',
 };
 
 const fila = (...b) => new ActionRowBuilder().addComponents(...b);
@@ -53,6 +55,16 @@ function mensajesFijos(c) {
       embeds: [new EmbedBuilder().setColor(DORADO).setTitle('Soporte de Valdren')
         .setDescription('¿Necesitas ayuda del staff? Pulsa **Abrir ticket** y se creará un canal privado solo para ti y el staff.')],
       components: [fila(boton(ID.abrirTicket, 'Abrir ticket', ButtonStyle.Primary, '🎫'))],
+    } },
+    { clave: 'reportes', canal: 'reportes', payload: {
+      embeds: [new EmbedBuilder().setColor(DORADO).setTitle('Reportar a un jugador')
+        .setDescription([
+          '¿Alguien rompe las reglas en el juego o aquí? Pulsa **Reportar a un jugador** y rellena el formulario.',
+          'Se abrirá un canal privado solo para ti y el staff: nadie más lo ve.',
+          '',
+          `Para fallos del juego o dudas, abre un ticket en ${c('abrir-ticket')}.`,
+        ].join('\n'))],
+      components: [fila(boton(ID.reporteAbrir, 'Reportar a un jugador', ButtonStyle.Danger, '🚩'))],
     } },
   ];
 }

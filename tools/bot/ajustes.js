@@ -1,0 +1,39 @@
+// Ajustes e interruptores de El Faro. Cambiar aquí y reiniciar SOLO el contenedor del bot.
+module.exports = {
+  WEB: 'https://valdren-online.com',
+  JUGAR: 'https://play.valdren-online.com',
+  DESCARGAR: 'https://valdren-online.com/jugar#windows',
+  MANIFIESTO: 'https://valdren-online.com/descargas/manifest.json',
+
+  // Estado del servidor (#estado-del-servidor): protocolo de estado de Canary («info» por el puerto 7173 del contenedor
+  // «server», como scripts/jugadores-en-linea.sh).
+  JUEGO_HOST: process.env.JUEGO_HOST || 'server',
+  JUEGO_PUERTO_ESTADO: 7173,
+  ESTADO_CADA_MS: 60_000,
+  MANIFIESTO_CADA_MS: 10 * 60_000,
+
+  // ⚠ INTERRUPTOR: /vincular solo da códigos cuando el juego ya tenga «!discord» (server/scripts/discord/discord.lua,
+  // Discord.ACTIVO = true y servidor reiniciado). Mientras sea false, /vincular avisa de que llega con la próxima actualización.
+  VINCULAR: process.env.FARO_VINCULAR === '1',
+  CODIGO_MINUTOS: 10,
+  ROLES_CADA_MS: 5 * 60_000, // repaso de roles de clase de las cuentas vinculadas
+  VINCULOS_CADA_MS: 15_000, // vínculos nuevos hechos en el juego
+
+  // Roles automáticos por nivel y por gremio para cuentas vinculadas: estructura lista, APAGADO. Para encender: crear los
+  // roles en plantilla.js (construir.js --aplicar), poner activo: true y reiniciar el bot. Si un rol no existe, se salta.
+  ROLES_POR_NIVEL: { activo: false, tramos: [/* { nivel: 50, rol: 'Veterano' }, { nivel: 100, rol: 'Leyenda' } */] },
+  ROLES_POR_GREMIO: { activo: false, prefijo: 'Gremio: ' }, // rol «Gremio: <nombre>» si existe
+
+  // Crónicas (#crónicas): lee la cola otmmo_discord_cronicas que escribe el juego. Sin filas no hace nada.
+  CRONICAS: true,
+  CRONICAS_CADA_MS: 5_000,
+
+  // Anti-raid: aviso al staff si entran ENTRADAS cuentas en SEGUNDOS. Un aviso como mucho cada PAUSA_MIN minutos.
+  ANTIRAID: { entradas: 8, segundos: 60, pausaMin: 10, cuentaNuevaDias: 7 },
+
+  // Personajes de prueba fuera de /jugador y de las crónicas. COPIA de web/portada/config.portada.php
+  // (otmmo_clasificacion_excluir_patrones / _nombres): si se cambia allí, cambiarlo aquí.
+  EXCLUIR_PATRONES: ['Athelion*'],
+  EXCLUIR_NOMBRES: ['Prueba Uno', 'Prueba Dos', 'Kitguardian', 'Kitdruida', 'Kithechicero', 'Kitcazador', 'Kitcazadora',
+    'Kitbrujo', 'Juanerix', 'Cacas', 'Kaisyl'],
+};

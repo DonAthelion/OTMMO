@@ -6,6 +6,7 @@ const { GuildVerificationLevel, GuildExplicitContentFilter } = require('discord.
 const { conectar, leerEstado, guardarEstado } = require('./comun');
 const { P, T, STAFF, ROLES, CATEGORIAS } = require('./plantilla');
 const { mensajesFijos } = require('./mensajes');
+const automod = require('./automod');
 
 const modo = process.argv.includes('--aplicar') ? 'aplicar' : process.argv.includes('--plan') ? 'plan' : null;
 if (!modo) { console.log('Uso: node construir.js --plan | --aplicar'); process.exit(2); }
@@ -19,9 +20,10 @@ const bits = (lista) => lista.reduce((a, b) => a | b, 0n);
 const NOMBRE_TIPO = { [T.GuildText]: 'texto', [T.GuildAnnouncement]: 'anuncios', [T.GuildForum]: 'foro', [T.GuildVoice]: 'voz', [T.GuildCategory]: 'categoría' };
 const NECESITA_COMUNIDAD = new Set([T.GuildAnnouncement, T.GuildForum]);
 
+let estado = null;
 (async () => {
-  const { client, guild } = await conectar();
-  const estado = leerEstado();
+  const { client, guild } = await conectar({ soloRest: true });
+  estado = leerEstado();
   console.log(`Servidor: ${guild.name} — modo ${modo.toUpperCase()}\n`);
 
   // ---------- Roles ----------
@@ -206,6 +208,32 @@ const NECESITA_COMUNIDAD = new Set([T.GuildAnnouncement, T.GuildForum]);
     if (APLICAR && msj) estado.mensajes[m.clave] = { id: msj.id, canal: ch.id, hash };
   }
 
+  // ---------- AutoMod (reglas nativas de Discord: automod.js y palabras-graves.txt) ----------
+  console.log('\nAutoMod');
+  estado.automod = estado.automod || {};
+  const existentesAm = await guild.autoModerationRules.fetch();
+  const propias = [...(await guild.invites.fetch().catch(() => new Map())).keys()];
+  if (guild.vanityURLCode) propias.push(guild.vanityURLCode);
+  const deseadas = automod.reglas({
+    alerta: canal['registro-moderación']?.id,
+    exentos: STAFF.map((n) => rol[n]?.id).filter(Boolean),
+    propias,
+  });
+  for (const def of deseadas) {
+    const hash = crypto.createHash('sha1').update(JSON.stringify(def)).digest('hex');
+    // La «Block Mention Spam» que enseña Discord al activar Comunidad es virtual (no se puede editar: 404) y desaparece
+    // al crear una propia de menciones (solo cabe una por servidor): por eso aquí no se reutiliza.
+    let regla = existentesAm.get(estado.automod[def.name]?.id) || existentesAm.find((r) => r.name === def.name);
+    if (!regla) {
+      accion(`crear regla «${def.name}»`);
+      if (APLICAR) regla = await guild.autoModerationRules.create({ ...def, reason: 'El Faro: plantilla' });
+    } else if (estado.automod[def.name]?.hash !== hash || regla.name !== def.name) {
+      accion(`ajustar regla «${def.name}»${regla.name !== def.name ? ` (era «${regla.name}»)` : ''}`);
+      if (APLICAR) { const { triggerType, ...cambios } = def; regla = await regla.edit({ ...cambios, reason: 'El Faro: plantilla' }); }
+    } else ok(`regla «${def.name}» al día`);
+    if (APLICAR && regla) estado.automod[def.name] = { id: regla.id, hash };
+  }
+
   // ---------- Categorías antiguas ----------
   console.log('\nCategorías que no son de la plantilla');
   await guild.channels.fetch();
@@ -218,4 +246,8 @@ const NECESITA_COMUNIDAD = new Set([T.GuildAnnouncement, T.GuildForum]);
   if (APLICAR) guardarEstado(estado);
   console.log(`\n${cambios} ${APLICAR ? 'cambio(s) aplicados' : 'cambio(s) pendientes'}.`);
   await client.destroy();
-})().catch((e) => { console.error('ERROR:', e.message); process.exit(1); });
+})().catch((e) => {
+  console.error('ERROR:', e.message);
+  if (APLICAR && estado) { guardarEstado(estado); console.error('(estado.json guardado con lo hecho hasta el error)'); }
+  process.exit(1);
+});

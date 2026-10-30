@@ -1,7 +1,7 @@
 // Utilidades compartidas: lee .env.local (sin imprimirlo nunca) y abre el cliente de Discord.
 const path = require('node:path');
 const fs = require('node:fs');
-const { Client, GatewayIntentBits, Partials } = require('discord.js');
+const { Client, ClientUser, GatewayIntentBits, Partials, Routes } = require('discord.js');
 
 const DIR = __dirname;
 const ESTADO = path.join(DIR, 'estado.json');
@@ -16,16 +16,27 @@ function cargarEntorno() {
 
 // mensajes = true: además lee los mensajes de los canales (para #novedades → web). Necesita el intent privilegiado
 // «Message Content» activado en el portal de desarrolladores (lo está: ver discord/bot.md).
-async function conectar({ mensajes = false } = {}) {
+// miembros = true: avisos de entradas (anti-raid). Intent privilegiado «Server Members» (activado).
+// soloRest = true: sin sesión con Discord (no recibe eventos ni botones), solo la API REST. Para construir.js, arbol.js y
+// probar.js mientras el bot está en marcha: nunca dos sesiones abiertas con el mismo token.
+async function conectar({ mensajes = false, miembros = false, soloRest = false } = {}) {
   cargarEntorno();
   const intents = [GatewayIntentBits.Guilds];
   if (mensajes) intents.push(GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent);
-  const client = new Client({ intents, partials: mensajes ? [Partials.Message, Partials.Channel] : [] });
-  await client.login(process.env.DISCORD_BOT_TOKEN);
-  await new Promise((ok) => (client.isReady() ? ok() : client.once('clientReady', ok)));
+  if (miembros) intents.push(GatewayIntentBits.GuildMembers);
+  const client = new Client({ intents: soloRest ? [] : intents, partials: mensajes ? [Partials.Message, Partials.Channel] : [] });
+  if (soloRest) {
+    client.token = process.env.DISCORD_BOT_TOKEN;
+    client.rest.setToken(client.token);
+    client.user = new ClientUser(client, await client.rest.get(Routes.user()));
+  } else {
+    await client.login(process.env.DISCORD_BOT_TOKEN);
+    await new Promise((ok) => (client.isReady() ? ok() : client.once('clientReady', ok)));
+  }
   const guild = await client.guilds.fetch(process.env.DISCORD_GUILD_ID);
   await guild.channels.fetch();
   await guild.roles.fetch();
+  if (soloRest) await guild.members.fetch(client.user.id);
   return { client, guild };
 }
 

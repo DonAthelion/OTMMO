@@ -7,7 +7,7 @@ const TIPO = { [T.GuildText]: '#', [T.GuildAnnouncement]: '📢#', [T.GuildForum
 const lista = (b) => new PermissionsBitField(b).toArray().map((p) => p.replace('ViewChannel', 'Ver').replace('SendMessages', 'Escribir')).join(',');
 
 (async () => {
-  const { client, guild } = await conectar();
+  const { client, guild } = await conectar({ soloRest: true });
   const dueno = await guild.fetchOwner();
   const nombre = (id) => guild.roles.cache.get(id)?.name ?? `usuario ${id}`;
   console.log(`${guild.name}  (Comunidad: ${guild.features.includes('COMMUNITY') ? 'sí' : 'no'}; dueño: ${dueno.user.username}, roles: ${dueno.roles.cache.filter((r) => r.name !== '@everyone').map((r) => r.name).join(', ')})\n\nRoles (de mayor a menor):`);

@@ -1,0 +1,19 @@
+# Palabras graves que AutoMod bloquea (regla «El Faro: palabras graves»). Una por línea; # comenta.
+# Sin distinguir mayúsculas. * al principio o al final = cualquier texto pegado (ofensa* también bloquea «ofensas»).
+# Sin * se bloquea la palabra entera. Máximo 1000 entradas de 60 caracteres. Tras editar: node construir.js --aplicar
+nigger*
+nigga*
+faggot*
+tranny
+sudaca*
+negro de mierda
+maricon de mierda
+maricón de mierda
+kys
+kill yourself
+suicidate
+suicídate
+matate
+mátate
+ojala te mueras
+ojalá te mueras

@@ -55,7 +55,7 @@ const CATEGORIAS = [
   ] },
   { nombre: 'SOPORTE', acceso: 'publico', canales: [
     { nombre: 'abrir-ticket', tipo: T.GuildText, soloLectura: true, tema: 'Pulsa el botón para abrir un ticket privado con el staff.' },
-    { nombre: 'reportes', tipo: T.GuildText, tema: 'Reporta fallos del juego o del servidor.' },
+    { nombre: 'reportes', tipo: T.GuildText, soloLectura: true, tema: 'Pulsa el botón para reportar a un jugador. Los fallos del juego, en #abrir-ticket.' },
   ] },
   { nombre: 'VOZ', acceso: 'publico', canales: [
     { nombre: 'Taberna', tipo: T.GuildVoice, reutilizarVoz: 'General' },
