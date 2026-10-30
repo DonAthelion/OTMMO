@@ -9,7 +9,7 @@
 --     antes que la criatura (debajo de ella) y la siguen al andar. No hace falta C++. Con el orden de dibujo SECOND
 --     (el de los bordes) el suelo los tapaba: se quedan en el de siempre (THIRD).
 --   · Alt+clic: marca un FOCO (marco aparte en game_objetivo); Alt+clic en el vacío o sobre el foco lo quita.
---     Antes Alt+clic atacaba (lo mismo que el clic normal): ya no.
+--     Además ataca, como siempre en Tibia (30-oct).
 --   · El «T|...» del mismo opcode (a quién ataca tu objetivo) se pasa a game_objetivo.
 local OPCODE = 155
 local CICLO_MS = 4000 -- Tab seguido dentro de este tiempo = «el siguiente»; si no, vuelve a empezar por el más cercano
@@ -282,7 +282,7 @@ function quitarFoco()
     ponerFoco(nil)
 end
 
--- Alt+clic izquierdo sobre el mapa: foco (sin más teclas). Lo demás sigue a game_interface.
+-- Alt+clic izquierdo sobre el mapa: foco y, como siempre, ataque (game_interface).
 local function procesar(menuPosition, mouseButton, autoWalkPos, lookThing, useThing, creatureThing, attackCreature, ...)
     if mouseButton == MouseLeftButton and g_keyboard.getModifiers() == KeyboardAltModifier then
         local c = creatureThing or attackCreature
@@ -291,7 +291,7 @@ local function procesar(menuPosition, mouseButton, autoWalkPos, lookThing, useTh
         else
             ponerFoco(c)
         end
-        return true
+        -- 30-oct (pedido del usuario): Alt+clic sigue atacando como en Tibia; el foco se marca además
     end
     return procesarOriginal(menuPosition, mouseButton, autoWalkPos, lookThing, useThing, creatureThing, attackCreature, ...)
 end
