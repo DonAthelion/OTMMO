@@ -429,6 +429,34 @@ local NPCS = {
 			return false
 		end,
 	}),
+	-- Maestro de oficios de los Talleres (30-oct, profesión única: crafteo/crafteo.lua). Cambia la profesión por oro y
+	-- con ella se pierde todo el nivel de la anterior; la ventana (opcode 103 «P|cambiar») confirma la elección.
+	crear({
+		nombre = "Telmo", descripcion = "Telmo, el maestro de oficios de los Talleres", pos = Position(1477, 1350, 7),
+		outfit = { lookType = 128, lookHead = 58, lookBody = 76, lookLegs = 58, lookFeet = 95, lookAddons = 0 },
+		voz = "Un oficio se aprende en años y se olvida en un día. Piénsalo bien.",
+		saludo = "Hola, |PLAYERNAME|. Cada uno ejerce un {oficio}: herrería, alquimia, carpintería o sastrería. La cocina es de todos. ¿Quieres {cambiar} el tuyo?",
+		adios = "Que no se te enfríe la fragua.",
+		alQuitar = function(npc, player)
+			if Crafteo and Crafteo.cancelarCambio then Crafteo.cancelarCambio(player) end
+		end,
+		responder = function(npc, player, msg, h)
+			if not (Crafteo and Crafteo.ofrecerCambio) then
+				return false
+			end
+			if msg:find("cambi") or msg:find("profesi") then
+				Crafteo.ofrecerCambio(player)
+				local suya = Crafteo.profesion(player)
+				if not suya then
+					return decir(npc, player, h, "Aún no ejerces ninguno. Elige en la ventana: la primera elección no cuesta nada.")
+				end
+				return decir(npc, player, h, ("Elige el nuevo en la ventana. Te cuesta %d de oro y olvidas todo lo que sabes del tuyo: empiezas en el nivel 1."):format(Crafteo.PRECIO_CAMBIO))
+			elseif msg:find("oficio") then
+				return decir(npc, player, h, "Un oficio por cabeza: lo que no fabriques tú, cómpralo a quien lo fabrica, por correo, en mano o en las tiendas de la plaza. Si te equivocaste, lo puedes {cambiar}.")
+			end
+			return false
+		end,
+	}),
 	-- Tierras Altas: se crean solo si su casilla existe (antes de publicar el mapa no hay casilla y no se crean)
 	crear({
 		nombre = "Hilde", descripcion = "Hilde, la posadera de Fuerte Brasa", pos = Position(1485, 1216, 7), tierrasAltas = true,

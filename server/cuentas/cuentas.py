@@ -66,6 +66,11 @@ RAZAS = {
     # Orco, Elfo y Enano retirados el 25-oct: sus atuendos de criatura no pueden montar y todos deben poder montar.
 }
 COLORES_DEF = (78, 106, 116, 95)  # cabeza, torso, piernas, pies por defecto
+# Profesión (30-oct): una por personaje, elegida al crearlo (la Cocina es libre). Se guarda en el storage 47106
+# (PROFESION_ELEGIDA de server/scripts/crafteo/crafteo.lua) con el índice de la lista. Los clientes de antes no la mandan:
+# el personaje la elige en la ventana al entrar al juego.
+PROFESION_STORAGE = 47106
+PROFESIONES = {"herreria": 1, "alquimia": 2, "carpinteria": 3, "sastreria": 4}
 
 EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$")
 # ponytail: solo A-Z. Canary manda el nombre al cliente tal cual está en la BD (UTF-8) y el cliente
@@ -156,7 +161,7 @@ def name_error(name):
     return None
 
 
-def create(email, password, name, sex, clase, req=None, raza="humano"):
+def create(email, password, name, sex, clase, req=None, raza="humano", profesion=""):
     """Cuenta + personaje en una sola transacción: o se crean los dos o ninguno."""
     if sex not in SEX:
         return "Elige el sexo del personaje."
@@ -164,6 +169,8 @@ def create(email, password, name, sex, clase, req=None, raza="humano"):
         return "Elige la clase del personaje."
     if raza not in RAZAS:
         return "Elige la raza del personaje."
+    if profesion and profesion not in PROFESIONES:
+        return "Elige la profesión del personaje."
     base = CLASES[clase]
     err = email_error(email) or name_error(name)
     if err:
@@ -180,7 +187,7 @@ def create(email, password, name, sex, clase, req=None, raza="humano"):
                 (account_name(email), email, pw_hash, int(time.time())),
             )
             account_id = cur.lastrowid
-            insert_player(cur, account_id, name, base, sex, apariencia(req or {}, sex, base["vocation"], raza), raza)
+            insert_player(cur, account_id, name, base, sex, apariencia(req or {}, sex, base["vocation"], raza), raza, profesion)
         c.commit()
         return None
     except pymysql.err.IntegrityError:
@@ -214,7 +221,7 @@ def apariencia(req, sex, vocacion, raza="humano"):
     return (tipo, *colores)
 
 
-def insert_player(cur, account_id, name, base, sex, look=None, raza="humano"):
+def insert_player(cur, account_id, name, base, sex, look=None, raza="humano", profesion=""):
     look = look or (LOOKTYPE[sex], *COLORES_DEF)
     # El humano no escribe `race` (vale el DEFAULT de la columna): así crear humanos sigue funcionando aunque la
     # migración server/sql/20261025_players_race.sql aún no esté aplicada.
@@ -227,9 +234,12 @@ def insert_player(cur, account_id, name, base, sex, look=None, raza="humano"):
         (name, account_id, base["vocation"], base["vida"], base["vida"], *look,
          base["mana"], base["mana"], TOWN_ID, base["cap"], SEX[sex], *((raza,) if con_raza else ())),
     )
+    if profesion in PROFESIONES:
+        cur.execute("INSERT INTO player_storage (player_id, `key`, value) VALUES (%s, %s, %s)",
+                    (cur.lastrowid, PROFESION_STORAGE, PROFESIONES[profesion]))
 
 
-def create_character(email, password, name, sex, clase, req=None, raza="humano"):
+def create_character(email, password, name, sex, clase, req=None, raza="humano", profesion=""):
     """Personaje nuevo en una cuenta que ya existe. Se autentica con el mismo email y contraseña del login."""
     if sex not in SEX:
         return "Elige el sexo del personaje."
@@ -237,6 +247,8 @@ def create_character(email, password, name, sex, clase, req=None, raza="humano")
         return "Elige la clase del personaje."
     if raza not in RAZAS:
         return "Elige la raza del personaje."
+    if profesion and profesion not in PROFESIONES:
+        return "Elige la profesión del personaje."
     err = name_error(name)
     if err:
         return err
@@ -261,7 +273,7 @@ def create_character(email, password, name, sex, clase, req=None, raza="humano")
                 return f"Tu cuenta ya tiene {limite} personajes, el máximo." + ("" if limite == SLOTS_PREMIUM else
                        f" Con Premium son {SLOTS_PREMIUM}.")
             insert_player(cur, account_id, name, CLASES[clase], sex,
-                          apariencia(req or {}, sex, CLASES[clase]["vocation"], raza), raza)
+                          apariencia(req or {}, sex, CLASES[clase]["vocation"], raza), raza, profesion)
         c.commit()
         return None
     except pymysql.err.IntegrityError:
@@ -315,6 +327,11 @@ def suggest_name():
     return ""
 
 
+def profesion_de(req):
+    """CharacterProfession del cliente (30-oct); los clientes de antes no la mandan y se elige al entrar al juego."""
+    return str(req.get("CharacterProfession", "") or "").lower()
+
+
 def raza_de(req):
     """CharacterRace del cliente; los clientes de antes no lo mandan y crean humanos."""
     return str(req.get("CharacterRace", "") or "humano").lower()
@@ -356,7 +373,7 @@ def handle(req, ip):
     if kind == "createaccountandcharacter":
         err = create(str(req.get("EMail", "")).strip().lower(), str(req.get("Password", "")),
                      str(req.get("CharacterName", "")).strip(), str(req.get("CharacterSex", "")).lower(),
-                     str(req.get("CharacterVocation", "")).lower(), req, raza_de(req))
+                     str(req.get("CharacterVocation", "")).lower(), req, raza_de(req), profesion_de(req))
         if err:
             return {"Success": False, "errorCode": 1, "errorMessage": err}
         allowed(ip, "create", CREATE_LIMIT, 3600)  # registra la cuenta creada
@@ -365,7 +382,7 @@ def handle(req, ip):
     if kind == "createcharacter":
         err = create_character(str(req.get("EMail", "")).strip().lower(), str(req.get("Password", "")),
                                str(req.get("CharacterName", "")).strip(), str(req.get("CharacterSex", "")).lower(),
-                               str(req.get("CharacterVocation", "")).lower(), req, raza_de(req))
+                               str(req.get("CharacterVocation", "")).lower(), req, raza_de(req), profesion_de(req))
         if err:
             return {"Success": False, "errorCode": 1, "errorMessage": err}
         print(f"personaje creado desde {ip}", flush=True)

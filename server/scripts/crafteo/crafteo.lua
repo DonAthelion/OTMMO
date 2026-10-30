@@ -9,6 +9,13 @@
 --                        nivelPj: nivel de personaje que pide (0 = ninguno); calidadMin: 2 = sale como mínimo poco común
 --                        tramo (desde el 27-oct): rótulo del grupo en la lista («Cenagal · personaje 20»)
 --   cliente -> servidor  «F|receta|veces»  fabricar (cada una es una carga de 2 s que moverse interrumpe)
+--   Profesión (30-oct): servidor -> cliente «P|modo|precio|actual|clave^nombre^nivel^resumen~...» abre la ventana para
+--                        elegirla; modo = crear (aún no tiene), conservar (tenía varias: se queda con una) o cambiar (con
+--                        Telmo, el maestro de oficios, pagando oro); actual = la que tiene ahora (vacío si ninguna)
+--                        cliente -> servidor «E|clave» elegir (crear o conservar) · «C|clave» cambiar (tras hablar con Telmo)
+-- Una sola profesión de fabricación por personaje (Herrería, Alquimia, Carpintería o Sastrería), elegida al crearlo
+-- (server/cuentas/cuentas.py la guarda en el storage PROFESION_ELEGIDA). La Cocina es libre para todos. Lo que fabrica
+-- otra profesión se consigue comerciando (correo, intercambio, tiendas). Vault OT-MMO/equipo/profesion-unica.md.
 -- Antiduplicación: se quitan los ingredientes ANTES de crear el resultado; si no cabe, va al buzón.
 --
 -- Tramos (27-oct, vault OT-MMO/equipo/crafteo-110.md): 1-20 (oficio 1-8, sin nivel de personaje), 90-100 (oficio 15,
@@ -409,6 +416,9 @@ local function enviarRecetas(player, prof)
 	local p = PROFESIONES[prof]
 	local xp = xpDe(player, prof)
 	local n = nivel(xp)
+	if prof ~= "cocina" and Crafteo.profesion(player) ~= prof then
+		n = 0 -- no es la suya: ve las recetas, pero el cliente las pinta todas como bloqueadas
+	end
 	local filas = {}
 	for _, r in ipairs(RECETAS) do
 		if r.prof == prof then
@@ -461,6 +471,16 @@ local function aplicarCalidad(item, receta, calidad, autor)
 end
 
 local function puedeFabricar(player, receta)
+	if receta.prof ~= "cocina" then
+		local suya = Crafteo.profesion(player)
+		if not suya then
+			Crafteo.ventanaProfesion(player)
+			return false, "Elige tu profesión primero."
+		elseif suya ~= receta.prof then
+			return false, ("Tu profesión es %s. Lo de %s lo fabrican otros: cómpraselo o cámbialo; o cambia de profesión con Telmo, en los Talleres.")
+				:format(PROFESIONES[suya].nombre, PROFESIONES[receta.prof].nombre)
+		end
+	end
 	local n = nivel(xpDe(player, receta.prof))
 	if n < receta.nivel then
 		return false, ("Necesitas %s nivel %d."):format(PROFESIONES[receta.prof].nombre, receta.nivel)
@@ -574,6 +594,125 @@ local function fabricar(player, receta, veces)
 	end)
 end
 
+-- Profesión única (30-oct) ------------------------------------------------------------------------
+-- Decisiones del usuario: una sola de Herrería, Alquimia, Carpintería o Sastrería, elegida al crear el personaje; la
+-- Cocina, libre; se cambia con Telmo (maestro de oficios, npcs/vigilia.lua) pagando oro y perdiendo todo el nivel de la
+-- anterior; quien ya tenía varias elige al entrar con cuál se queda (conserva esa, pierde las otras).
+local PROFESION_ELEGIDA = 47106 -- storage: índice en OFICIOS (lo escribe también server/cuentas/cuentas.py al crear)
+local OFICIOS = { "herreria", "alquimia", "carpinteria", "sastreria" }
+local RESUMEN = {
+	herreria = "Armaduras de placas, armas del Guardián y lingotes.",
+	alquimia = "Pociones y esencias: las piden todas las demás.",
+	carpinteria = "Arcos, varas, varitas, instrumentos y armas de fuego.",
+	sastreria = "Túnicas de tela y jubones de cuero.",
+}
+Crafteo.PRECIO_CAMBIO = 500 -- PROVISIONAL: oro (encima o en el banco) por cambiar de profesión con Telmo
+local cambios = {} -- [guid] = os.time() de cuando Telmo ofreció el cambio (vale 2 min y solo cerca de él)
+
+function Crafteo.profesion(player)
+	return OFICIOS[player:getStorageValue(PROFESION_ELEGIDA)]
+end
+
+local function practicadas(player)
+	local l = {}
+	for _, clave in ipairs(OFICIOS) do
+		if xpDe(player, clave) > 0 then
+			l[#l + 1] = clave
+		end
+	end
+	return l
+end
+
+-- modo: «crear», «conservar» o «cambiar». Las cuatro opciones van con su nivel de oficio actual.
+function Crafteo.ventanaProfesion(player, modo)
+	local actual = Crafteo.profesion(player)
+	modo = modo or (actual and "cambiar") or (#practicadas(player) > 1 and "conservar") or "crear"
+	local filas = {}
+	for _, clave in ipairs(OFICIOS) do
+		local xp = xpDe(player, clave)
+		filas[#filas + 1] = table.concat({ clave, PROFESIONES[clave].nombre, xp > 0 and nivel(xp) or 0, RESUMEN[clave] }, "^")
+	end
+	player:sendExtendedOpcode(OPCODE, cp(("P|%s|%d|%s|%s"):format(modo, modo == "cambiar" and Crafteo.PRECIO_CAMBIO or 0, actual or "",
+		table.concat(filas, "~"))))
+end
+
+-- Deja solo «clave»: las otras tres vuelven a 0 de experiencia. La Cocina no se toca.
+local function quedarse(player, clave, motivo)
+	local perdidas = {}
+	for _, o in ipairs(OFICIOS) do
+		if o ~= clave and xpDe(player, o) > 0 then
+			perdidas[#perdidas + 1] = ("%s %d"):format(PROFESIONES[o].nombre, nivel(xpDe(player, o)))
+			player:setStorageValue(PROFESIONES[o].storage, 0)
+		end
+	end
+	player:setStorageValue(PROFESION_ELEGIDA, ({ herreria = 1, alquimia = 2, carpinteria = 3, sastreria = 4 })[clave])
+	player:save()
+	logger.info("[Crafteo] {} profesión {} ({}); pierde: {}", player:getName(), clave, motivo, #perdidas > 0 and table.concat(perdidas, ", ") or "nada")
+	return perdidas
+end
+
+function Crafteo.alEntrarSinProfesion(player)
+	local l = practicadas(player)
+	if #l == 1 then -- solo había practicado una: se queda con ella sin perder nada
+		quedarse(player, l[1], "única practicada")
+		aviso(player, ("Tu profesión es %s, la única que habías practicado. La Cocina es libre para todos."):format(PROFESIONES[l[1]].nombre))
+		return
+	end
+	Crafteo.ventanaProfesion(player)
+end
+
+function Crafteo.elegirProfesion(player, clave)
+	if not PROFESIONES[clave] or clave == "cocina" then
+		return
+	end
+	if Crafteo.profesion(player) then
+		return aviso(player, "Ya tienes profesión. Para cambiarla, habla con Telmo, el maestro de oficios de los Talleres.")
+	end
+	local perdidas = quedarse(player, clave, #practicadas(player) > 1 and "conservar" or "elegir")
+	aviso(player, ("Tu profesión es %s.%s La Cocina es libre para todos."):format(PROFESIONES[clave].nombre,
+		#perdidas > 0 and (" Olvidas: " .. table.concat(perdidas, ", ") .. ".") or ""))
+	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+	player:sendExtendedOpcode(OPCODE, "P|hecho")
+end
+
+-- Telmo lo llama al pedir el cambio: abre la ventana con el precio. Vale 2 minutos.
+function Crafteo.ofrecerCambio(player)
+	cambios[player:getGuid()] = os.time()
+	Crafteo.ventanaProfesion(player, Crafteo.profesion(player) and "cambiar" or nil)
+end
+
+function Crafteo.cancelarCambio(player)
+	cambios[player:getGuid()] = nil
+	player:sendExtendedOpcode(OPCODE, "P|cerrar")
+end
+
+function Crafteo.cambiarProfesion(player, clave)
+	local actual = Crafteo.profesion(player)
+	if not actual then
+		return Crafteo.elegirProfesion(player, clave)
+	end
+	local t = cambios[player:getGuid()]
+	if not t or os.time() - t > 120 then
+		return aviso(player, "Para cambiar de profesión, habla con Telmo, el maestro de oficios de los Talleres.")
+	end
+	if not PROFESIONES[clave] or clave == "cocina" or clave == actual then
+		return
+	end
+	local telmo = Creature("Telmo")
+	if not telmo or telmo:getPosition():getDistance(player:getPosition()) > 4 then
+		return aviso(player, "Tienes que estar junto a Telmo.")
+	end
+	if not player:removeMoneyBank(Crafteo.PRECIO_CAMBIO) then
+		return aviso(player, ("Cambiar de profesión cuesta %d de oro (encima o en el banco)."):format(Crafteo.PRECIO_CAMBIO))
+	end
+	cambios[player:getGuid()] = nil
+	local perdidas = quedarse(player, clave, ("cambio desde %s por %d de oro"):format(actual, Crafteo.PRECIO_CAMBIO))
+	aviso(player, ("Ahora tu profesión es %s (%d de oro).%s"):format(PROFESIONES[clave].nombre, Crafteo.PRECIO_CAMBIO,
+		#perdidas > 0 and (" Olvidas: " .. table.concat(perdidas, ", ") .. ".") or ""))
+	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+	player:sendExtendedOpcode(OPCODE, "P|hecho")
+end
+
 -- Eventos -----------------------------------------------------------------------------------------
 
 local usar = Action()
@@ -581,6 +720,14 @@ function usar.onUse(player, item)
 	for clave, p in pairs(PROFESIONES) do
 		if p.estacion.aid == item:getActionId() then
 			enviarRecetas(player, clave)
+			local suya = Crafteo.profesion(player)
+			if clave ~= "cocina" and suya ~= clave then
+				aviso(player, suya and ("Esta estación es de %s y tu profesión es %s: puedes ver sus recetas, no fabricarlas."):format(p.nombre, PROFESIONES[suya].nombre)
+					or "Aún no tienes profesión: elígela en la ventana.")
+				if not suya then
+					Crafteo.ventanaProfesion(player)
+				end
+			end
 		end
 	end
 	return true
@@ -593,6 +740,12 @@ function opcode.onExtendedOpcode(player, op, buffer)
 	if op ~= OPCODE then
 		return
 	end
+	local que, clave = buffer:match("^([EC])|(%a+)$")
+	if que == "E" then
+		return Crafteo.elegirProfesion(player, clave)
+	elseif que == "C" then
+		return Crafteo.cambiarProfesion(player, clave)
+	end
 	local id, veces = buffer:match("^F|(%d+)|(%d+)")
 	local receta = POR_ID[tonumber(id)]
 	if receta then
@@ -604,6 +757,13 @@ opcode:register()
 local login = CreatureEvent("CrafteoLogin")
 function login.onLogin(player)
 	player:registerEvent("CrafteoOpcode")
+	local pid = player:getId()
+	addEvent(function() -- tras cargar el cliente: sin profesión elegida, se elige (o se conserva una) en la ventana
+		local p = Player(pid)
+		if p and not Crafteo.profesion(p) then
+			Crafteo.alEntrarSinProfesion(p)
+		end
+	end, 2500)
 	return true
 end
 login:register()
@@ -646,7 +806,8 @@ function cmd.onSay(player)
 		local xp = xpDe(player, clave)
 		partes[#partes + 1] = ("%s %d"):format(PROFESIONES[clave].nombre, nivel(xp))
 	end
-	aviso(player, "Oficios: " .. table.concat(partes, " · ") .. ".")
+	local suya = Crafteo.profesion(player)
+	aviso(player, "Oficios: " .. table.concat(partes, " · ") .. ". Profesión: " .. (suya and PROFESIONES[suya].nombre or "sin elegir") .. " (la Cocina es libre).")
 	return true
 end
 cmd:groupType("normal")

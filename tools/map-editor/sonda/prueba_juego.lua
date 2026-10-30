@@ -76,7 +76,8 @@ do
 	end
 	function Player.sendExtendedOpcode(self, opcode, buffer, ...)
 		if opcode == 111 or opcode == 122 or opcode == 115 or opcode == 125 or opcode == 131 or opcode == 132 or (opcode >= 133 and opcode <= 138) or (opcode == 109 and tostring(buffer):sub(1, 1) == "M")
-			or (opcode == 141 and tostring(buffer):sub(1, 2) == "D|") then -- 141 D: stats y puntuación del equipo (Equipo.puntuacion)
+			or (opcode == 141 and tostring(buffer):sub(1, 2) == "D|")
+			or (opcode == 103 and tostring(buffer):sub(1, 2) == "P|") then -- 103 P: ventana de profesión (crafteo.lua) -- 141 D: stats y puntuación del equipo (Equipo.puntuacion)
 			log("{} OP{} {}", self:getName(), opcode, tostring(buffer):sub(1, 900))
 		end
 		return op(self, opcode, buffer, ...)
