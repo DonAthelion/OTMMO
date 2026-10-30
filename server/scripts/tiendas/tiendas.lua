@@ -1,7 +1,7 @@
 -- Tiendas de mercader (vault OT-MMO/intercambio/tiendas-mercader.md), como los Merchant de Ragnarok Online. En los
 -- puestos marcados de la plaza del mercado de Vigilia, quien lleve un «puesto de mercader» (objeto 6498, lo vende Oren)
 -- monta una tienda de VENTA (sus objetos con precio) o de COMPRA («compro 50 lingotes a 20», con el oro reservado). Los
--- demás la abren con clic derecho sobre el vendedor. Dura 24 h, hasta que se vende o se compra todo, o hasta que el
+-- demás la abren con clic en el cartel que el cliente pinta sobre el vendedor (o clic derecho). Dura 24 h, hasta que se vende o se compra todo, o hasta que el
 -- dueño la cierra o se aleja del puesto. «Salir y dejar la tienda» la deja abierta sin conexión: en su lugar queda un
 -- NPC con su aspecto y su nombre. La Liga del Puerto se queda la comisión (T.COMISION %) de cada venta.
 --
@@ -19,6 +19,7 @@
 -- Opcode extendido 141 (texto cp1252; | ^ ~ separan y se quitan de lo que escribe el jugador):
 --   servidor → «P|n^x^y^z^estado^dueno^titulo^tipo^id~...»  puestos (estado L libre · A abierta); a todos al entrar y al cambiar
 --              «S|n»  estás en el puesto libre n (0 = ya no) · «M|texto» aviso · «X» cierra las ventanas
+--              «H|1» / «H|0»  llevas (o ya no) un puesto de mercader: el cliente marca los puestos libres solo entonces
 --              «E|n^oro^puestos^comision^maxV^maxC|v1~v2~...|c1~c2~...»  montar tienda en el puesto n; puestos = cuántos
 --                   puestos de mercader llevas; v = mochila: clave^itemId^cantidad^nombre^tier (clave = índice:itemId)
 --                   c = lo que se puede pedir en una de compra: itemId^nombre
@@ -576,7 +577,7 @@ function T.abrir(player, n, tipo, titulo, refs)
 	log("{} monta la tienda {} ({}) en el puesto {}: {} líneas{}", player:getName(), id, tipo, n, #lineas,
 		tipo == "C" and (", " .. reservado .. " de oro reservado") or "")
 	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
-	aviso(player, tipo == "V" and "Tienda abierta: los demás la ven con clic derecho sobre ti." or "Tienda de compra abierta: el oro queda reservado.")
+	aviso(player, tipo == "V" and "Tienda abierta: los demás la ven con clic en el cartel que llevas encima." or "Tienda de compra abierta: el oro queda reservado.")
 	T.avisarPuestos()
 	T.enviarMia(player)
 end
@@ -749,6 +750,7 @@ function T.resolver(todo)
 end
 
 local enPuestoLibre = {} -- [guid] = n del puesto libre que pisa (para no repetir «S»)
+local llevaPuesto = {} -- [guid] = true si lleva un puesto de mercader (para no repetir «H»)
 
 local function ronda()
 	local ahora = os.time()
@@ -776,6 +778,12 @@ local function ronda()
 			enPuestoLibre[p:getGuid()] = libre
 			enviar(p, "S|" .. libre)
 			if libre > 0 and Consejos and Consejos.aviso then Consejos.aviso(p, "tienda") end -- consejo del tutorial (consejos.lua)
+		end
+		-- «H|1»: lleva un puesto de mercader; solo entonces el cliente marca en el suelo los puestos libres
+		local lleva = cuantosPuestos(p) > 0 or nil
+		if llevaPuesto[p:getGuid()] ~= lleva then
+			llevaPuesto[p:getGuid()] = lleva
+			enviar(p, "H|" .. (lleva and "1" or "0"))
 		end
 	end
 end
@@ -871,6 +879,7 @@ entrar:register()
 local salir = CreatureEvent("TiendasLogout")
 function salir.onLogout(player)
 	enPuestoLibre[player:getGuid()] = nil
+	llevaPuesto[player:getGuid()] = nil
 	remarcar(player) -- el guardado de la salida lleva la última operación (ver correo.lua)
 	local t = deDueno(player:getGuid())
 	if t and t.estado == 1 and t.ausente == 0 then

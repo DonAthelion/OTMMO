@@ -801,7 +801,7 @@ function cmd.onSay(player, words, param)
 	local id, n = param:match("^dar (%d+) ?(%d?)$")
 	if id then
 		local item, buzon = Equipo.dar(player, tonumber(id), tonumber(n) or 0, ItemType(tonumber(id)):getName(), "Objeto de prueba.")
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, item and (buzon and "Hecho (en el buzón)." or "Hecho.") or "No se pudo.")
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, item and (buzon and limpio("Hecho (en el buzón).") or "Hecho.") or "No se pudo.")
 		return false
 	end
 	if param == "recargar" then

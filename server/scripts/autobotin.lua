@@ -8,7 +8,8 @@
 -- Interruptor: botón «Botín automático» del micromenú (cliente, game_autobotin + game_hud) o el comando !botin
 -- (!botin on | off; sin parámetro alterna). El comando de Canary !autoloot [all|on|off] sigue funcionando.
 -- Opcode extendido 126: servidor -> cliente «A|0» o «A|1» (estado); cliente -> servidor «P» (pedir estado), «T» (alternar),
--- «1» o «0» (fijar).
+-- «1» o «0» (fijar). Textos al cliente en cp1252 con escapes (\237 = í, \225 = á): el cliente no lee UTF-8.
+-- Encendido, el cliente lo muestra además como un estado permanente arriba a la izquierda (game_estados).
 
 local OPCODE = 126
 
@@ -26,22 +27,22 @@ local function fijar(player, encendido, avisar)
 	enviar(player)
 	if avisar then
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, encendido
-			and "Botín automático activado: lo que sueltan las criaturas va directo a tu mochila."
-			or "Botín automático desactivado: tendrás que abrir los cadáveres.")
+			and "Bot\237n autom\225tico activado: lo que sueltan las criaturas va directo a tu mochila."
+			or "Bot\237n autom\225tico desactivado: tendr\225s que abrir los cad\225veres.")
 	end
 end
 
 local cmd = TalkAction("!botin")
 function cmd.onSay(player, words, param)
 	param = (param or ""):lower():gsub("^%s+", ""):gsub("%s+$", "")
-	if param == "on" or param == "si" or param == "sí" then
+	if param == "on" or param == "si" or param == "s\237" then -- «sí» llega en cp1252
 		fijar(player, true, true)
 	elseif param == "off" or param == "no" then
 		fijar(player, false, true)
 	elseif param == "" then
 		fijar(player, not activo(player), true)
 	else
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Uso: !botin [on|off]. Sin parámetro, alterna.")
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Uso: !botin [on|off]. Sin par\225metro, alterna.")
 	end
 	return true
 end

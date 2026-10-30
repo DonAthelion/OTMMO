@@ -487,7 +487,7 @@ local function jaula(inst, j, m)
 	local c = sitio and Game.createMonster("Jaula de Vidrio", sitio, false, true)
 	if not c then return end
 	j.jaula = { id = c:getId(), fin = ahora() + CFG.JAULA_MS }
-	m:say("¡Una buena pieza!", TALKTYPE_MONSTER_YELL)
+	m:say(Cine.limpio("¡Una buena pieza!"), TALKTYPE_MONSTER_YELL)
 	Avisos.anunciar({ encuentro = inst:encuentro(), tipo = tipo("ROMPE", "INTERRUMPE"), habilidad = "Jaula de vidrio sobre " .. p:getName() .. ": rómpela", ms = CFG.JAULA_MS, jugadores = inst:vivos() })
 end
 local function tickVitra(inst)
@@ -590,7 +590,7 @@ local function colada(inst, j, m)
 end
 local function temple(inst, j, m)
 	local ms = CFG.TEMPLE_MS
-	m:say("¡Temple!", TALKTYPE_MONSTER_YELL)
+	m:say(Cine.limpio("¡Temple!"), TALKTYPE_MONSTER_YELL)
 	local calientes = {}
 	for _, p in ipairs(inst:vivos()) do if calor(j, p) >= 2 then calientes[#calientes + 1] = p end end
 	Avisos.anunciar({ encuentro = inst:encuentro(), tipo = tipo("ENFRIATE", "DEFIENDETE"), habilidad = "Temple: con 3 de Calor o más, a una pila de agua", ms = ms, jugadores = inst:vivos() })

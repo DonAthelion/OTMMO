@@ -31,7 +31,7 @@
 --              «L|id^remitente^asunto^fecha^oro^devuelta^dias^cuerpo|a1~a2~...»  carta abierta; a = i^itemId^n^nombre^tier
 --              «D|nombre^ok^cuenta^texto»  comprobación del destinatario (ok 1/0, cuenta 1 si es de tu misma cuenta)
 --              «M|texto» aviso · «S|texto» enviada (limpia el borrador) · «N|n^remitente^asunto» carta nueva (aviso)
---              «I|n» cartas sin leer (icono) · «X» cerrar la ventana · «P|x^y^z~...» buzones (arte de la Liga encima)
+--              «I|n» cartas sin leer (estado en game_estados) · «X» cerrar la ventana
 --   cliente  → «A» bandeja · «L|id» abrir · «R|id|todo» / «R|id|i» / «R|id|oro» recoger · «V|id» devolver · «B|id» borrar
 --              «C|nombre» comprobar destinatario · «E|destino^asunto^cuerpo^oro|cid:slot:itemId:n~...» enviar
 
@@ -60,7 +60,7 @@ C.NO_VIAJA = { [8827] = true } -- Piedra de Hogar
 -- Buzones junto a cada agente de la Liga (viaje.lua, mismo orden que Viaje.DESTINOS). nil = no hace falta (ya hay uno
 -- en el mapa cerca). La casilla se busca al arrancar alrededor de `cerca`: libre, junto a una pared y sin tapar paso
 -- (ver buscarHueco). ponytail: posiciones a confirmar con el usuario; cuando estén en el mapa, se quitan de aquí.
-C.EN_MAPA = { { 1528, 1414, 7 } } -- buzones que ya están en el mapa publicado (el cliente les pone el arte de la Liga)
+C.EN_MAPA = { { 1528, 1414, 7 } } -- buzones que ya están en el mapa publicado (el 3501 de Tibia, sin arte encima)
 C.posiciones = C.posiciones or {}  -- los de C.EN_MAPA + los que pone este script al arrancar
 C.BUZONES = {
 	vigilia = false,              -- el 3501 de la Plaza del Faro (1528, 1414, 7) ya está en el mapa
@@ -761,9 +761,6 @@ function entrar.onLogin(player)
 	addEvent(function()
 		local p = Player(pid)
 		if not p then return end
-		local l = {}
-		for _, b in ipairs(C.posiciones) do l[#l + 1] = table.concat(b, "^") end
-		enviar(p, "P|" .. table.concat(l, "~"))
 		local n = sinLeer(p:getGuid())
 		enviar(p, "I|" .. n)
 		if n > 0 then

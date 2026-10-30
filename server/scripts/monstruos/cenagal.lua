@@ -417,7 +417,7 @@ function tp.onThink(creature)
 	local aviso = Avisos.anunciar({ encuentro = "tragajuncos", tipo = Cenagal.TIPO_LIBERALO(), habilidad = "¡Tragajuncos se traga a " .. victima:getName() .. "! Hazle " .. TRAGAR.liberar .. " de daño", ms = TRAGAR.ms, jugadores = cerca })
 	tragado[id] = { pid = victima:getId(), fin = t + TRAGAR.ms, danio = 0, aviso = aviso, ultimo = t }
 	victima:teleportTo(creature:getPosition(), true)
-	victima:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Tragajuncos te ha tragado. Tus compañeros tienen que hacerle daño para soltarte.")
+	victima:sendTextMessage(MESSAGE_EVENT_ADVANCE, Cine.limpio("Tragajuncos te ha tragado. Tus compañeros tienen que hacerle daño para soltarte."))
 	return true
 end
 tp:register()

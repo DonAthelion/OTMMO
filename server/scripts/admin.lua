@@ -369,7 +369,7 @@ function pide.onExtendedOpcode(player, op, buffer)
 			return
 		end
 		if not (Misiones and Misiones.adminLista) then
-			return player:sendTextMessage(MESSAGE_STATUS, "Admin: el sistema de misiones no está cargado.")
+			return player:sendTextMessage(MESSAGE_STATUS, Cine.limpio("Admin: el sistema de misiones no está cargado."))
 		end
 		local accion, id, i = buffer:sub(3):match("^([^|]*)|?([^|]*)|?(%d*)$")
 		if accion == "lista" then

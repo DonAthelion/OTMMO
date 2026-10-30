@@ -986,7 +986,7 @@ local function tickAcolito(inst)
 		for _, p in ipairs(vivos) do
 			if Combate.rol(p) == "sanador" then otros[#otros + 1] = p else cortan[#cortan + 1] = p end
 		end
-		ac:say("*entona el Cántico de Ceniza*", TALKTYPE_MONSTER_YELL)
+		ac:say(Cine.limpio("*entona el Cántico de Ceniza*"), TALKTYPE_MONSTER_YELL)
 		j.cantico = { fin = ahora() + CFG.CANTICO_MS, avisos = {
 			Avisos.anunciar({ encuentro = inst:encuentro(), tipo = "INTERRUMPE", habilidad = "Cántico de Ceniza", ms = CFG.CANTICO_MS, jugadores = cortan, lanza = ac:getId() }),
 			Avisos.secundario({ encuentro = inst:encuentro(), texto = "Cántico de Ceniza: prepara curación por si no lo cortan", ms = CFG.CANTICO_MS, jugadores = otros }),

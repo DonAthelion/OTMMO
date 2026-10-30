@@ -352,7 +352,7 @@ function latigo.onThink(creature)
 	if not t or not t:isPlayer() or not (Costa and Costa.garfio) then return true end
 	local d = creature:getPosition():getDistance(t:getPosition())
 	if d >= 3 and d <= 6 and toca(creature, "lat", 14000) then
-		creature:say("*hace restallar el látigo*", TALKTYPE_MONSTER_SAY)
+		creature:say(Cine.limpio("*hace restallar el látigo*"), TALKTYPE_MONSTER_SAY)
 		Costa.garfio(creature, t, "latigo:" .. creature:getId(), 2)
 	end
 	return true
@@ -421,7 +421,7 @@ function zp.onThink(creature)
 	local c, cas = v:getPosition(), {}
 	for dy = -1, 1 do for dx = -1, 1 do local q = Position(c.x + dx, c.y + dy, c.z); if pisable(q) then cas[#cas + 1] = q end end end
 	local cerca = jugadoresCerca(c, 7)
-	creature:say("*te ofrece la mano... con el puño lleno de hollín*", TALKTYPE_MONSTER_SAY)
+	creature:say(Cine.limpio("*te ofrece la mano... con el puño lleno de hollín*"), TALKTYPE_MONSTER_SAY)
 	Avisos.anunciar({ encuentro = "zafra", tipo = "MUEVETE", habilidad = "Trato", ms = 1500, jugadores = cerca })
 	Avisos.zona({ encuentro = "zafra", tipo = "PELIGRO", ms = 1500, jugadores = cerca, casillas = cas })
 	addEvent(function()
@@ -452,7 +452,7 @@ function Cicatriz.abrirCascajo(pos)
 		local c = Creature(id)
 		if c and c:getPosition():getDistance(pos) <= 12 then
 			s.abierto = systemTime() + 6000
-			c:say("*el destello le parte el caparazón*", TALKTYPE_MONSTER_YELL)
+			c:say(Cine.limpio("*el destello le parte el caparazón*"), TALKTYPE_MONSTER_YELL)
 			c:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
 			for _, p in ipairs(jugadoresCerca(c:getPosition(), 12)) do
 				p:sendTextMessage(MESSAGE_EVENT_ADVANCE, "\161El caparazon del Abuelo Cascajo se abre! Seis segundos.")
