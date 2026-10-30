@@ -299,22 +299,41 @@ local TRAMOS = {
 			{ "carpinteria", "Pistolas de la Puerta", 60149, "carp", M.madera, 9058 },
 			{ "carpinteria", "Rifle de la Puerta", 60162, "carp", M.madera, 9058 },
 			{ "carpinteria", "Metralleta de la Puerta", 60175, "carp", M.madera, 9058 } } },
+	-- Umbral de Brasa (30-oct, auditoría del botín: el tramo 90-100 no tenía equipo de crafteo). Solo el equipo: sus refinados,
+	-- pociones y plato son las recetas 51-59 (oficio 15). Pareja: la pieza de misión de nivel 92 (generar-items.py, PAREJAS_TRAMOS).
+	{ clave = "umbral", tramo = "Umbral de Brasa · personaje 90", oficio = 15, pj = 90, raro = M.magma, esencia = M.esencia,
+		equipo = {
+			{ "sastreria", "Túnica de Brasa", 22536, "cuerpo", M.ignifuga, nil },
+			{ "sastreria", "Jubón de Brasa", 16110, "cuerpo", M.templado, nil },
+			{ "herreria", "Coraza de Brasa", 22519, "cuerpo", M.basalto, nil },
+			{ "herreria", "Hacha de Brasa", 8097, "arma", M.basalto, M.templado },
+			{ "carpinteria", "Ballesta de Brasa", 27456, "carp", M.madera, M.basalto },
+			{ "carpinteria", "Vara de Brasa", 49884, "carp", M.madera, M.basalto },
+			{ "carpinteria", "Varita de Brasa", 49883, "carp", M.madera, M.basalto },
+			{ "carpinteria", "Tambor de Brasa", 60110, "carp", M.madera, M.basalto },
+			{ "carpinteria", "Flauta de Brasa", 60123, "carp", M.madera, M.basalto },
+			{ "carpinteria", "Arpa de Brasa", 60136, "carp", M.madera, M.basalto },
+			{ "carpinteria", "Pistolas de Brasa", 60150, "carp", M.madera, M.basalto },
+			{ "carpinteria", "Rifle de Brasa", 60163, "carp", M.madera, M.basalto },
+			{ "carpinteria", "Metralleta de Brasa", 60176, "carp", M.madera, M.basalto } } },
 }
 -- Coste del equipo de un tramo: n.º de refinado, de esencia (el refinado de Alquimia) y del material raro de la región.
 local COSTE_TRAMO = { cuerpo = { 5, 2, 2 }, arma = { 4, 2, 1 }, carp = { 6, 2, 1 } } -- carp: madera + 2 del refinado de Herrería
 for n, t in ipairs(TRAMOS) do
 	local base = 100 + (n - 1) * 20 -- ids de receta: 100-119 Tierras Altas, 120-139 Cenagal, ...
 	local xp = 25 + n * 5
-	for i, r in ipairs(t.refinados) do
+	for i, r in ipairs(t.refinados or {}) do
 		RECETAS[#RECETAS + 1] = { id = base + i - 1, prof = r[1], nombre = r[2], nivel = t.oficio, pj = t.pj, resultado = r[3], cantidad = 1,
 			xp = xp, ing = r[4], tramo = t.tramo }
 	end
-	for i, p in ipairs(t.pociones) do
+	for i, p in ipairs(t.pociones or {}) do
 		RECETAS[#RECETAS + 1] = { id = base + 2 + i, prof = "alquimia", nombre = p[2], nivel = t.oficio, pj = t.pj, resultado = p[1],
 			cantidad = p[3], xp = xp - 5, ing = { { M.hierba, 3 }, { t.esencia, 1 } }, tramo = t.tramo }
 	end
-	RECETAS[#RECETAS + 1] = { id = base + 5, prof = "cocina", nombre = t.comida[2], nivel = t.oficio, pj = t.pj, resultado = t.comida[1],
-		cantidad = 1, xp = xp - 5, comida = 46310 + n - 1, ing = t.comida[3], tramo = t.tramo }
+	if t.comida then
+		RECETAS[#RECETAS + 1] = { id = base + 5, prof = "cocina", nombre = t.comida[2], nivel = t.oficio, pj = t.pj, resultado = t.comida[1],
+			cantidad = 1, xp = xp - 5, comida = 46310 + n - 1, ing = t.comida[3], tramo = t.tramo }
+	end
 	for i, e in ipairs(t.equipo) do
 		local c = COSTE_TRAMO[e[4]]
 		local ing = e[4] == "carp" and { { M.madera, c[1] }, { e[6], 2 } } or { { e[5], c[1] } }
@@ -326,10 +345,10 @@ for n, t in ipairs(TRAMOS) do
 		RECETAS[#RECETAS + 1] = { id = base + 5 + i, prof = e[1], nombre = e[2], nivel = t.oficio, pj = t.pj, resultado = e[3], cantidad = 1,
 			xp = xp * 2, equipo = e[4] == "cuerpo" and "armadura" or "arma", ing = ing, tramo = t.tramo }
 	end
-	for id, nombre in pairs(t.mats) do
+	for id, nombre in pairs(t.mats or {}) do
 		NOMBRE_MAT[id] = NOMBRE_MAT[id] or nombre
 	end
-	for _, r in ipairs(t.refinados) do
+	for _, r in ipairs(t.refinados or {}) do
 		NOMBRE_MAT[r[3]] = r[2]
 	end
 end

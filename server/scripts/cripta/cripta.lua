@@ -80,6 +80,12 @@ local BOTIN = {
 	},
 }
 BOTIN.equipo[11] = BOTIN.equipo[1]
+-- Pies, collar y anillo: para todas las clases (30-oct, botín por tramos; bonus en scripts/generar-items.py, DUNGEON_NUEVAS)
+for _, voc in ipairs({ 1, 2, 3, 4 }) do
+	for _, pieza in ipairs({ { 19374, "zapatillas del osario" }, { 3018, "amuleto del Rey Hueco" }, { 18935, "sello del Rey Hueco" } }) do
+		table.insert(BOTIN.equipo[voc], pieza)
+	end
+end
 EquipoFuentes = EquipoFuentes or {}
 for _, lista in pairs(BOTIN.equipo) do
 	for _, pieza in ipairs(lista) do
@@ -256,7 +262,7 @@ local function capitanMuere(inst)
 	jefeMuerto(inst, "capitan")
 	Cine.dialogo(inst:vivos(), "Rey Hueco", REY_LOOK, "Huesos que montan guardia… sin recordar para quién.", 4000)
 	inst:avisar("El Capitán Osario ha caído. En la cripta rota, el suelo cede hacia el osario: no hay vuelta atrás por ahí.")
-	botinMenor(inst, "Capitan Osario", { 40, 90 }, 0)
+	botinMenor(inst, "Capitan Osario", { 40, 90 }, 1) -- 30-oct: 1 pieza también (botín por tramos; en la heroica, 0: Heroica.SIN_PIEZAS)
 	inst:objetivos()
 end
 

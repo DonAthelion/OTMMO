@@ -71,12 +71,18 @@ Archivo.bonoXp = bonoXp
 
 -- Botín: piezas de nivel 68 de las Bóvedas (scripts/generar-items.py, AJUSTES_MICELIO), calidad de Equipo.
 local BOTIN = {
-	[4] = { { 7428, "quebrantahuesos" }, { 8061, "peto de hueso pálido" }, { 3389, "grebas de chitina" }, { 3229, "yelmo del Fiel" } },
-	[2] = { { 3066, "vara de la Archivera" }, { 8039, "túnica del Archivo" } },
-	[1] = { { 12603, "varita del Recibo" }, { 8039, "túnica del Archivo" } },
-	[3] = { { 16164, "arco micológico" }, { 8060, "jubón del Tasador" } },
+	[4] = { { 7428, "quebrantahuesos" }, { 8061, "peto de hueso pálido" }, { 3389, "grebas de chitina" }, { 3229, "yelmo del Fiel" }, { 3418, "escudo de hueso pálido" } },
+	[2] = { { 28717, "vara de la Archivera" }, { 8039, "túnica del Archivo" }, { 12599, "gorro de la Archivera" }, { 40595, "faldón de hueso pálido" } },
+	[1] = { { 12603, "varita del Recibo" }, { 8039, "túnica del Archivo" }, { 12599, "gorro de la Archivera" }, { 40595, "faldón de hueso pálido" } },
+	[3] = { { 16164, "arco micológico" }, { 8060, "jubón del Tasador" }, { 32630, "capucha del Tasador" }, { 40590, "perneras de micelio" } },
 }
 BOTIN[11] = BOTIN[1]
+-- Pies, collar y anillo: para todas las clases (30-oct, botín por tramos; bonus en scripts/generar-items.py, DUNGEON_NUEVAS)
+for _, voc in ipairs({ 1, 2, 3, 4 }) do
+	for _, pieza in ipairs({ { 21981, "zapatos del Archivo" }, { 3019, "amuleto del Fiel" }, { 31306, "anillo del Recibo" } }) do
+		table.insert(BOTIN[voc], pieza)
+	end
+end
 EquipoFuentes = EquipoFuentes or {}
 for _, lista in pairs(BOTIN) do
 	for _, pieza in ipairs(lista) do
@@ -401,7 +407,7 @@ local function hifaMuere(inst)
 	inst:encender(PL().luces.s2)
 	Cine.dialogo(inst:vivos(), "Hifa", LOOK.hifa, "...ficha... sin... número...", 3000)
 	inst:avisar("Hifa la Archivera ha caído. En el Pasillo de las Cuentas, al este, una ficha suelta asoma de un cajón.")
-	botinJefe(inst, "Hifa la Archivera", { 140, 230 }, { { CHITINA, 2, 50 } }, 0)
+	botinJefe(inst, "Hifa la Archivera", { 140, 230 }, { { CHITINA, 2, 50 } }, 1) -- 30-oct: 1 pieza también (botín por tramos; en la heroica, 0: Heroica.SIN_PIEZAS)
 	inst:objetivos()
 end
 

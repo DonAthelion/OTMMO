@@ -66,12 +66,18 @@ Bateria.bonoXp = bonoXp
 
 -- Botín: piezas de nivel 78 de las Mesetas (scripts/generar-items.py, AJUSTES_MESETAS), calidad de Equipo.
 local BOTIN = {
-	[4] = { { 3309, "martillo del trueno" }, { 22526, "coraza del trueno" }, { 32617, "grebas del Mariscal" }, { 16109, "yelmo de la Batería" } },
-	[2] = { { 34151, "vara de la Batería" }, { 44623, "túnica del Puesto de Mando" } },
-	[1] = { { 34152, "varita del Mariscal" }, { 44623, "túnica del Puesto de Mando" } },
-	[3] = { { 8026, "arco del Viento Roto" }, { 44622, "jubón del artillero" } },
+	[4] = { { 3309, "martillo del trueno" }, { 22526, "coraza del trueno" }, { 32617, "grebas del Mariscal" }, { 16109, "yelmo de la Batería" }, { 3433, "escudo del grifo" } },
+	[2] = { { 34151, "vara de la Batería" }, { 44623, "túnica del Puesto de Mando" }, { 21165, "capucha del Condensador" }, { 51266, "calzas del trueno" } },
+	[1] = { { 34152, "varita del Mariscal" }, { 44623, "túnica del Puesto de Mando" }, { 21165, "capucha del Condensador" }, { 51266, "calzas del trueno" } },
+	[3] = { { 8026, "arco del Viento Roto" }, { 44622, "jubón del artillero" }, { 32100, "sombrero del artillero" }, { 16111, "perneras del Viento Roto" } },
 }
 BOTIN[11] = BOTIN[1]
+-- Pies, collar y anillo: para todas las clases (30-oct, botín por tramos; bonus en scripts/generar-items.py, DUNGEON_NUEVAS)
+for _, voc in ipairs({ 1, 2, 3, 4 }) do
+	for _, pieza in ipairs({ { 10200, "botas de la Batería" }, { 21170, "cadena de engranajes" }, { 34080, "anillo del Mariscal" } }) do
+		table.insert(BOTIN[voc], pieza)
+	end
+end
 EquipoFuentes = EquipoFuentes or {}
 for _, lista in pairs(BOTIN) do
 	for _, pieza in ipairs(lista) do
@@ -348,7 +354,7 @@ local function veletaMuere(inst)
 	inst:encender(PL().luces.s2)
 	Cine.dialogo(inst:vivos(), "La Veleta", LOOK.veleta, "*se queda clavada mirando al cabo*", 3000)
 	inst:avisar("La Veleta ha caído. En el polvorín, al este, un cartucho suelto asoma de una caja.")
-	botinJefe(inst, "La Veleta", { 170, 270 }, { { PLUMA, 2, 50 } }, 0)
+	botinJefe(inst, "La Veleta", { 170, 270 }, { { PLUMA, 2, 50 } }, 1) -- 30-oct: 1 pieza también (botín por tramos; en la heroica, 0: Heroica.SIN_PIEZAS)
 	inst:objetivos()
 end
 

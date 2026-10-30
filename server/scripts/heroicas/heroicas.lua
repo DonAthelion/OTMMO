@@ -532,6 +532,10 @@ usar:register()
 
 -- ── Botín ───────────────────────────────────────────────────────────────────────────────────────────────────────
 --- BotinDados.repartir: en una copia heroica, el botín es el equipo de índice 110.
+-- Jefes que en la dungeon normal sueltan 1 pieza desde el 30-oct (botín por tramos) y en la heroica, ninguna.
+H.SIN_PIEZAS = { ["Sargento Garra"] = true, ["Capataz Skarn"] = true, ["Capitan Osario"] = true, ["El Sacristan"] = true, ["Brea"] = true,
+	["Hurgon"] = true, ["Cardo el Podador"] = true, ["Mirra la Tejedora"] = true, ["Hifa la Archivera"] = true, ["La Veleta"] = true,
+	["El Heraldo de la Regencia"] = true, ["El Carcelero de Ascuas"] = true }
 function H.botin(o)
 	local p = o and o.jugadores and o.jugadores[1]
 	local inst = p and H.instEn(p:getPosition())
@@ -543,6 +547,9 @@ function H.botin(o)
 		h[k] = v
 	end
 	h.pool = H.POOL
+	if H.SIN_PIEZAS[o.jefe] then -- en la heroica, equipo solo del jefe 2 y del final (como antes del 30-oct)
+		h.piezas = 0
+	end
 	h.origen = ("Botín heroico de %s · índice de objeto %d"):format(o.jefe or "un jefe", H.INDICE)
 	return h
 end

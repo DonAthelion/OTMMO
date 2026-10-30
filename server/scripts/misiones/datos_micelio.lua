@@ -6,7 +6,7 @@
 -- micelio/recargo.lua (Misiones.recogerExterno: «tasarse», «sobrevivir_tasado», «cobrador_tasado», «absolver»,
 -- «fungo_tasado») y la placa del Faro de Levante desde faros/faros.lua («cadencia_levante»). Áreas: MicelioPlano.areas.
 -- Hasta que se publique el mapa, la cadena no se ofrece (disponibleSi = mapaPublicado). Equipo a elegir: nivel 62
--- (calidad rara) y 68 (épica, «El Tasador»): scripts/generar-items.py, AJUSTES_MICELIO → otmmo_equipo.
+-- y 68 («El Tasador»), calidad poco común desde el 30-oct (botín por tramos: la dungeon da más): scripts/generar-items.py, AJUSTES_MICELIO → otmmo_equipo.
 -- Candela Baja es una ciudad ORCA de NPC (no hay razas jugables): sin reacción por raza (§8.4).
 -- Pistas narrativas (§9): el Tallador es Ilario Mensor, el Tasador, antiguo farero y tasador del Faro de Levante; la
 -- memoria se puede vender (las páginas del Archivo); los cautivos de Hondahierro y del Hollín cavaron aquí; la línea «y no
@@ -61,15 +61,15 @@ end
 
 local E62 = {
 	tela = { cuerpo = { 8040, "manto de esporas" } },
-	cuero = { cuerpo = { 3571, "capa de cazador libre" } },
+	cuero = { cuerpo = { 3404, "capa de cazador libre" } },
 	placas = { cuerpo = { 8862, "coraza de chitina" }, cabeza = { 3408, "yelmo de hueso de Candela" } },
-	arma = { [4] = { 16162, "maza micológica" }, [3] = { 7367, "lanza de hueso" }, [2] = { 3069, "vara de micelio" }, [1] = { 25760, "varita de candela" } },
+	arma = { [4] = { 16162, "maza micológica" }, [3] = { 7367, "lanza de hueso" }, [2] = { 47372, "vara de micelio" }, [1] = { 25760, "varita de candela" } },
 }
 local E68 = {
 	tela = { cuerpo = { 8039, "túnica del Archivo" } },
 	cuero = { cuerpo = { 8060, "jubón del Tasador" } },
 	placas = { cuerpo = { 8061, "peto de hueso pálido" }, cabeza = { 3229, "yelmo del Fiel" }, piernas = { 3389, "grebas de chitina" } },
-	arma = { [4] = { 7428, "quebrantahuesos" }, [3] = { 16164, "arco micológico" }, [2] = { 3066, "vara de la Archivera" }, [1] = { 12603, "varita del Recibo" } },
+	arma = { [4] = { 7428, "quebrantahuesos" }, [3] = { 16164, "arco micológico" }, [2] = { 28717, "vara de la Archivera" }, [1] = { 12603, "varita del Recibo" } },
 }
 local function con(p, q)
 	return { p[1], p[2], q }
@@ -127,7 +127,7 @@ local LISTA = {
 			{ tipo = "recoger", objeto = "tasarse", n = 1, texto = "Tásate en una Seta Tasadora (úsala, 2 s)" },
 			{ tipo = "recoger", objeto = "cobrador_tasado", n = 10, texto = "Cobradores, estando Tasado" },
 		},
-		recompensa = { exp = 50000, oro = 430, elegir = porClase(E62, 2, "cuerpo", "arma") },
+		recompensa = { exp = 50000, oro = 430, elegir = porClase(E62, 1, "cuerpo", "arma") },
 		intro = "Quieres saber cómo funciona esta isla. Tásate en una seta: sacarás más de cada bicho y te dolerá más cada golpe. Y vendrán los Cobradores. Mata diez y trae lo que sueltan.",
 		progreso = "Hay Setas Tasadoras en el Fondeadero (una de enseñanza junto al cartel), en la Llanura y en la Cantera. Los Cobradores vienen solos a quien está Tasado.",
 		final = "Un Pagaré. Mira el sello: una balanza. Es la tasación, la misma que cobraban desde el otro lado del mar. Aquí se paga y se cobra todo.",
@@ -164,7 +164,7 @@ local LISTA = {
 			{ tipo = "recoger", objeto = "libro_cuentas", n = 3, texto = "Lee tres libros de cuentas de la Cantera" },
 			{ tipo = "matar", monstruo = "Cobrador", n = 6, texto = "Cobradores (vienen a los Tasados)" },
 		},
-		recompensa = { exp = 56000, oro = 470, elegir = porClase(E62, 2, "cabeza", "arma") },
+		recompensa = { exp = 56000, oro = 470, elegir = porClase(E62, 1, "cabeza", "arma") },
 		intro = "Mi madre decía que los pagos de la mina iban al oeste. En la Cantera hay arcones con libros de cuentas. Lee tres. Y si los Cobradores te salen al paso, que no te encuentren con las manos vacías.",
 		progreso = "Los arcones de cuentas están en la Cantera de las Tallas. Los Cobradores solo vienen a quien está Tasado.",
 		final = "Pagos al oeste. Al Hollín, por lentes. A la Raíz, a un tal Fresno, por tablillas selladas. Y el sello, siempre el mismo: una lámpara apagada con una balanza dentro.",
@@ -211,7 +211,7 @@ local LISTA = {
 		id = "mic11", nombre = "El Tasador", zona = Z, cadena = CADENA,
 		da = "Narga", recibe = "Narga", nivel = 69, nivelRec = 69, previa = "mic10",
 		objetivos = { { tipo = "matar", monstruo = "El Tasador", n = 1, texto = "El Tasador, en la Cámara de la Tasación del Archivo (grupo de 4)", donde = punto("portal_archivo") } },
-		recompensa = { exp = 90000, oro = 700, calidad = 3, elegir = porClase(E68, 3, "cuerpo", "arma") },
+		recompensa = { exp = 90000, oro = 700, calidad = 1, elegir = porClase(E68, 1, "cuerpo", "arma") },
 		intro = "El que lleva la cuenta está ahí abajo, en la Cámara de la Tasación. Ilario Mensor, el farero que tasaba. Ve con tu grupo. Y trae lo que lleve encima.",
 		progreso = "La Cámara de la Tasación es el tercer piso del Archivo de los Nombres.",
 		final = "«Yo solo tasé.» Eso dijo. Un funcionario. Trabajaba para el Cónclave del Faro Muerto, y el Cónclave sigue ahí. Y esta página... es la de Edric de Valdren. «El rey se ofreció; yo solo puse el precio. Lo que se paga va al Pozo.» Llévala a Vigilia.",
@@ -235,7 +235,7 @@ local LISTA = {
 		id = "mics1", nombre = "El nombre de mi madre", zona = Z,
 		da = "Zula", recibe = "Zula", nivel = 60, nivelRec = 60, previa = "mic2",
 		objetivos = { { tipo = "recoger", objeto = "pagina_madre", n = 1, texto = "Recupera una página de nombres de la Boca Tibia (Sima del Eco, piso 1) y léela con Zula" } },
-		recompensa = { exp = 40000, oro = 380, elegir = { [1] = { con(E62.tela.cuerpo, 2) }, [2] = { con(E62.tela.cuerpo, 2) }, [3] = { con(E62.cuero.cuerpo, 2) }, [4] = { con(E62.placas.cuerpo, 2) } } },
+		recompensa = { exp = 40000, oro = 380, elegir = { [1] = { con(E62.tela.cuerpo, 1) }, [2] = { con(E62.tela.cuerpo, 1) }, [3] = { con(E62.cuero.cuerpo, 1) }, [4] = { con(E62.placas.cuerpo, 1) } } },
 		alCompletar = marca(ST_ZULA, "Zula recupera el nombre de su madre: Ruga. Lo clava en el Tablón de los Nombres."),
 		intro = "Mi madre vendió su nombre para comer, cuando cavaba. Mogra dice que las páginas de la Boca Tibia son de los primeros cautivos. Tráeme una. Quiero leerla contigo.",
 		progreso = "La Boca Tibia es el primer piso de la Sima del Eco. La boca está en la Llanura del Moho.",
@@ -337,7 +337,7 @@ local LISTA = {
 	{
 		id = "mics13", nombre = "Cobrador Mayor", zona = Z, da = "Narga", recibe = "Narga", nivel = 67, nivelRec = 67, previa = "mic7",
 		objetivos = { { tipo = "matar", monstruo = "Cobrador Mayor", n = 1, texto = "El Cobrador Mayor, en el Cráter del Archivo", donde = punto("cobrador_mayor", 4) } },
-		recompensa = { exp = 36000, oro = 450, elegir = porClase(E62, 2, "cuerpo", "arma") },
+		recompensa = { exp = 36000, oro = 450, elegir = porClase(E62, 1, "cuerpo", "arma") },
 		intro = "Cada tres cuartos de hora, el Cobrador Mayor abre su libro en el Cráter y cobra a todos los Tasados de alrededor. Ciérraselo.", progreso = "El Cobrador Mayor aparece en el fondo del Cráter del Archivo. A quien no está Tasado no le cobra.",
 		final = "Ese libro tenía mil nombres. Lo he quemado. Que vengan a cobrar ahora.",
 	},

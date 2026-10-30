@@ -189,7 +189,8 @@ local function sembrar()
 end
 
 -- Valores decididos después de sembrar la tabla (EquipoMigracion en semilla.lua, generada por scripts/generar-items.py):
--- se aplican UNA vez, solo a las filas que nadie ha editado en el panel (actualizado_por vacío). Después manda el panel.
+-- se aplican UNA vez, solo a las filas que nadie ha editado en el panel (actualizado_por vacío o puesto por una migración
+-- anterior: desde «botin-tramos», 30-oct, una migración puede corregir lo que puso otra). Después manda el panel.
 local function migrar()
 	local m = EquipoMigracion
 	if not m or not m.filas then
@@ -212,7 +213,7 @@ local function migrar()
 			local v = f[i + 1]
 			set[#set + 1] = ("`%s` = %s"):format(c, type(v) == "string" and db.escapeString(v) or tostring(v))
 		end
-		db.query(("UPDATE `otmmo_equipo` SET %s, `actualizado_por` = %s WHERE `item_id` = %d AND `actualizado_por` IS NULL")
+		db.query(("UPDATE `otmmo_equipo` SET %s, `actualizado_por` = %s WHERE `item_id` = %d AND (`actualizado_por` IS NULL OR `actualizado_por` LIKE 'migración %%')")
 			:format(table.concat(set, ", "), db.escapeString("migración " .. m.nombre), f[1]))
 	end
 	db.query(("INSERT INTO `otmmo_equipo_migraciones` (`nombre`, `filas`) VALUES (%s, %d)"):format(db.escapeString(m.nombre), #m.filas))
@@ -694,7 +695,9 @@ function Equipo.puntuacion(player)
 		local f = item and datos[item:getId()]
 		if f and RANURAS[f.ranura] and RANURAS[f.ranura][slot] and Equipo.permite(player, item:getId()) then
 			local c = calidadDe(item)
-			suma, n = suma + f.nivel * (c and c.multiplicador or 100) / 100, n + 1
+			-- índice de objeto (EquipoIndice, semilla.lua): heroicas y Crisol 110, raid 120; el resto, su nivel
+			local indice = EquipoIndice and EquipoIndice[item:getId()] or f.nivel
+			suma, n = suma + indice * (c and c.multiplicador or 100) / 100, n + 1
 		end
 	end
 	return n > 0 and math.floor(suma / n + 0.5) or 0

@@ -78,6 +78,12 @@ local BOTIN = {
 	[3] = { { 7438, "arco élfico" }, { 3571, "capa de explorador" }, { 3575, "capucha de guardabosques" }, { 8095, "pantalones de explorador" } },
 }
 BOTIN[11] = BOTIN[1] -- Brujo: viste tela y usa varita, como el Hechicero
+-- Pies, collar y anillo: para todas las clases (30-oct, botín por tramos; bonus en scripts/generar-items.py, DUNGEON_NUEVAS)
+for _, voc in ipairs({ 1, 2, 3, 4 }) do
+	for _, pieza in ipairs({ { 3556, "botas de bandido" }, { 3009, "collar del Tuerto" }, { 3063, "anillo del Tuerto" } }) do
+		table.insert(BOTIN[voc], pieza)
+	end
+end
 EquipoFuentes = EquipoFuentes or {}
 for _, lista in pairs(BOTIN) do
 	for _, pieza in ipairs(lista) do
@@ -314,7 +320,7 @@ local function garraMuere(inst)
 	inst:encender(PL().luces.s2)
 	Cine.dialogo(inst:vivos(), "Sargento Garra", GARRA_LOOK, "El Domador... los hará pedazos... abajo...", 3000)
 	inst:avisar("Garra ha caído. Alguien quita los tablones de la trampilla: el sótano está abierto.")
-	botinJefe(inst, "Sargento Garra", { 20, 45 }, { 1, 2 }, 0)
+	botinJefe(inst, "Sargento Garra", { 20, 45 }, { 1, 2 }, 1) -- 30-oct: 1 pieza también (botín por tramos; en la heroica, 0: Heroica.SIN_PIEZAS)
 	inst:objetivos()
 end
 

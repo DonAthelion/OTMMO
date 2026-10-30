@@ -72,12 +72,18 @@ Fundicion.bonoXp = bonoXp
 
 -- Botín: piezas de nivel 48 de la Cicatriz (scripts/generar-items.py, AJUSTES_CICATRIZ), calidad de Equipo.
 local BOTIN = {
-	[4] = { { 661, "espada del Sol Roto" }, { 8049, "peto de la Lente Madre" }, { 821, "grebas del fundidor" } },
-	[2] = { { 12732, "vara de cadencia" }, { 811, "manto del Sol Roto" } },
-	[1] = { { 8094, "varita de Urd" }, { 811, "manto del Sol Roto" } },
-	[3] = { { 47371, "arco de ámbar" }, { 8052, "coraza de vidrio verde" } },
+	[4] = { { 661, "espada del Sol Roto" }, { 8049, "peto de la Lente Madre" }, { 821, "grebas del fundidor" }, { 3384, "yelmo de la Lente Madre" }, { 3445, "escudo del Sol Roto" } },
+	[2] = { { 12732, "vara de cadencia" }, { 811, "manto del Sol Roto" }, { 3407, "tiara del vidriero" }, { 16106, "calzas del Sol Roto" } },
+	[1] = { { 8094, "varita de Urd" }, { 811, "manto del Sol Roto" }, { 3407, "tiara del vidriero" }, { 16106, "calzas del Sol Roto" } },
+	[3] = { { 47371, "arco de ámbar" }, { 8052, "coraza de vidrio verde" }, { 3395, "máscara del fundidor" }, { 14087, "perneras de élitro" } },
 }
 BOTIN[11] = BOTIN[1]
+-- Pies, collar y anillo: para todas las clases (30-oct, botín por tramos; bonus en scripts/generar-items.py, DUNGEON_NUEVAS)
+for _, voc in ipairs({ 1, 2, 3, 4 }) do
+	for _, pieza in ipairs({ { 4033, "botas de la Fundición" }, { 3013, "amuleto de Urd" }, { 3007, "anillo de vidrio" } }) do
+		table.insert(BOTIN[voc], pieza)
+	end
+end
 EquipoFuentes = EquipoFuentes or {}
 for _, lista in pairs(BOTIN) do
 	for _, pieza in ipairs(lista) do
@@ -430,7 +436,7 @@ local function hurgonMuere(inst)
 	inst:encender(PL().luces.s2)
 	Cine.dialogo(inst:vivos(), "Hurgon", LOOK.hurgon, "...yo solo cargo... el horno manda...", 3000)
 	inst:avisar("Hurgón ha caído. Suelta un llavero de grilletes. La casilla del pesador, al este, está abierta: hay una palanca que brilla.")
-	botinJefe(inst, "Hurgon", { 90, 160 }, { { ACEITE, 1, 30 } }, 0)
+	botinJefe(inst, "Hurgon", { 90, 160 }, { { ACEITE, 1, 30 } }, 1) -- 30-oct: 1 pieza también (botín por tramos; en la heroica, 0: Heroica.SIN_PIEZAS)
 	inst:objetivos()
 end
 

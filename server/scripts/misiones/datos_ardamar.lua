@@ -6,7 +6,7 @@
 -- ardamar/decretos.lua (Misiones.recogerExterno: «decreto_cumplido», «quietud», «luto», «sequito_compartido»,
 -- «pendones_distintos», «alguacil», «amparado_mata») y la placa del Faro de la Corona desde faros/faros.lua
 -- («cadencia_corona»). Áreas: ArdamarPlano.areas. Hasta que se publique el mapa, la cadena no se ofrece
--- (disponibleSi = mapaPublicado). Equipo a elegir: nivel 82 (calidad rara) y 88 (épica, «El Regente de los Ecos»):
+-- (disponibleSi = mapaPublicado). Equipo a elegir: nivel 82 y 88 («El Regente de los Ecos»), calidad poco común desde el 30-oct (botín por tramos: la dungeon da más):
 -- scripts/generar-items.py, AJUSTES_ARDAMAR → otmmo_equipo.
 -- Ardamar es la capital HUMANA de la Regencia. Pistas (§9): la sobrecarga EMPEZÓ en el Faro de la Corona; el Jurado votó
 -- siete contra cinco la Gran Concentración; Edric dijo que no y el Regente firmó; el Regente ató su voz a la Corona; sus
@@ -137,7 +137,7 @@ local LISTA = {
 			{ tipo = "matar", monstruo = "Penitente del Conclave", n = 12, texto = "Penitentes del Cónclave" },
 			{ tipo = "recoger", objeto = "lista_diezmo", n = 4, texto = "Listas del diezmo (en su campamento y por los Arrabales)" },
 		},
-		recompensa = { exp = 86000, oro = 820, elegir = porClase(E82, 2, "cuerpo", "arma") },
+		recompensa = { exp = 86000, oro = 820, elegir = porClase(E82, 1, "cuerpo", "arma") },
 		alCompletar = pistas("diezmo"),
 		intro = "En los Arrabales hay forasteros con una lámpara apagada pintada en la capa. Cobran un diezmo, dicen. Pero no cogen monedas. Echa a unos cuantos y tráele a Matilde lo que apuntan.",
 		progreso = "El campamento de los Penitentes está al sudoeste, fuera de la muralla, entre las casas caídas de los Arrabales.",
@@ -177,7 +177,7 @@ local LISTA = {
 			{ tipo = "matar", monstruo = "El Primer Jurado", n = 1, texto = "El Primer Jurado, en la Cripta (Catacumbas, piso 5)", donde = punto("jurado", 4) },
 			{ tipo = "recoger", objeto = "voto_contra", n = 1, texto = "Abre el sarcófago del Primer Jurado (2 s)" },
 		},
-		recompensa = { exp = 98000, oro = 880, elegir = porClase(E82, 2, "cabeza", "arma") },
+		recompensa = { exp = 98000, oro = 880, elegir = porClase(E82, 1, "cabeza", "arma") },
 		alCompletar = pistas("voto"),
 		intro = "Cinco votaron que no y sus firmas están tachadas. El Primer Jurado contó los votos. Lo enterraron en la Cripta, en el fondo. Si guardó algo, lo guardó con él. Luego enséñaselo al canciller: que lo vea él.",
 		progreso = "La Cripta del Primer Jurado es el quinto piso de las Catacumbas. El Primer Jurado vuelve cada media hora.",
@@ -225,7 +225,7 @@ local LISTA = {
 		id = "ard11", nombre = "El Regente de los Ecos", zona = Z, cadena = CADENA,
 		da = "Matilde", recibe = "Matilde", nivel = 89, nivelRec = 89, previa = "ard10",
 		objetivos = { { tipo = "matar", monstruo = "El Regente de los Ecos", n = 1, texto = "El Regente de los Ecos, en el Salón del Trono del Palacio (grupo de 4)", donde = punto("portal_palacio") } },
-		recompensa = { exp = 150000, oro = 1100, calidad = 3, elegir = porClase(E88, 3, "cuerpo", "arma") },
+		recompensa = { exp = 150000, oro = 1100, calidad = 1, elegir = porClase(E88, 1, "cuerpo", "arma") },
 		alCompletar = pistas("decreto"),
 		intro = "En el Salón del Trono habla el que dicta. Ve con tu grupo. Y si puedes, que diga su nombre antes de callar.",
 		progreso = "El Salón del Trono es el tercer piso del Palacio de las Voces.",
@@ -253,7 +253,7 @@ local LISTA = {
 			{ tipo = "llegar", area = area("catacumbas"), texto = "Baja a las Galerías de las Actas (Catacumbas, piso 2)" },
 			{ tipo = "recoger", objeto = "acta_padron", n = 1, texto = "Busca el acta del padrón que borró a la abuela de Leonor" },
 		},
-		recompensa = { exp = 66000, oro = 760, elegir = { [1] = { con(E82.tela.cuerpo, 2) }, [2] = { con(E82.tela.cuerpo, 2) }, [3] = { con(E82.cuero.cuerpo, 2) }, [4] = { con(E82.placas.cuerpo, 2) } } },
+		recompensa = { exp = 66000, oro = 760, elegir = { [1] = { con(E82.tela.cuerpo, 1) }, [2] = { con(E82.tela.cuerpo, 1) }, [3] = { con(E82.cuero.cuerpo, 1) }, [4] = { con(E82.placas.cuerpo, 1) } } },
 		alCompletar = marca(ST_NOMBRE, "Leonor escribe un nombre en el padrón de la posada, con su letra, debajo de la corona caída: Aurora.", pistas("padron")),
 		intro = "A mi abuela la borraron del padrón por un decreto. Aquí la llaman «la de la posada». No sé ni cómo se llamaba. Dicen que las actas del padrón se bajaron a las Catacumbas. Búscamela. Quiero saber su nombre.",
 		progreso = "El mausoleo de las Catacumbas está en la Campiña, al oeste. El acta del padrón está en las Galerías de las Actas, el segundo piso.",
@@ -351,7 +351,7 @@ local LISTA = {
 	{
 		id = "ards13", nombre = "El Gran Chambelán", zona = Z, da = "Clemente", recibe = "Clemente", nivel = 87, nivelRec = 87, previa = "ard8",
 		objetivos = { { tipo = "matar", monstruo = "El Gran Chambelan", n = 1, texto = "El Gran Chambelán, en la Plaza de las Proclamas", donde = punto("chambelan", 4) } },
-		recompensa = { exp = 62000, oro = 860, elegir = porClase(E82, 2, "cuerpo", "arma") },
+		recompensa = { exp = 62000, oro = 860, elegir = porClase(E82, 1, "cuerpo", "arma") },
 		intro = "Cada tres cuartos de hora, los atriles de la plaza callan y el Gran Chambelán abre audiencia. Dicen que no deja subir a nadie al Palacio. Que deje de hacerlo.", progreso = "El Gran Chambelán aparece en la Plaza de las Proclamas. Matad primero a sus Ujieres.",
 		final = "Ni el protocolo se libra de caer. Lo apunto. En un papel que no voy a copiar.",
 	},

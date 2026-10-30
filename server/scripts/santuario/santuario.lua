@@ -70,12 +70,18 @@ Santuario.bonoXp = bonoXp
 
 -- Botín: piezas de nivel 58 de la Raíz (scripts/generar-items.py, AJUSTES_RAIZ), calidad de Equipo.
 local BOTIN = {
-	[4] = { { 11657, "hoja del Podador" }, { 3360, "peto del Esqueje" }, { 3363, "grebas de corteza" } },
-	[2] = { { 16118, "vara del Esqueje" }, { 824, "manto de la Raíz" } },
-	[1] = { { 16115, "varita de savia" }, { 824, "manto de la Raíz" } },
-	[3] = { { 8028, "arco de los juramentos" }, { 3394, "coraza de los Guardabosques" } },
+	[4] = { { 11657, "hoja del Podador" }, { 3360, "peto del Esqueje" }, { 3363, "grebas de corteza" }, { 26187, "corona de hojas" }, { 3432, "escudo de los Juramentos" } },
+	[2] = { { 16118, "vara del Esqueje" }, { 824, "manto de la Raíz" }, { 9013, "corona de flores del Esqueje" }, { 13996, "calzas de la Tejedora" } },
+	[1] = { { 16115, "varita de savia" }, { 824, "manto de la Raíz" }, { 9013, "corona de flores del Esqueje" }, { 13996, "calzas de la Tejedora" } },
+	[3] = { { 8028, "arco de los juramentos" }, { 3394, "coraza de los Guardabosques" }, { 3406, "tocado del guardabosques" }, { 35517, "perneras de corteza" } },
 }
 BOTIN[11] = BOTIN[1]
+-- Pies, collar y anillo: para todas las clases (30-oct, botín por tramos; bonus en scripts/generar-items.py, DUNGEON_NUEVAS)
+for _, voc in ipairs({ 1, 2, 3, 4 }) do
+	for _, pieza in ipairs({ { 22086, "botas de los Juramentos" }, { 3021, "amuleto de la Raíz" }, { 22170, "sello de los Juramentos" } }) do
+		table.insert(BOTIN[voc], pieza)
+	end
+end
 EquipoFuentes = EquipoFuentes or {}
 for _, lista in pairs(BOTIN) do
 	for _, pieza in ipairs(lista) do
@@ -376,7 +382,7 @@ local function cardoMuere(inst)
 	inst:encender(PL().luces.s2)
 	Cine.dialogo(inst:vivos(), "Cardo", LOOK.cardo, "...ya no sabía dónde cortar...", 3000)
 	inst:avisar("Cardo el Podador ha caído. Suelta el cincel de poda. En el claro, al este, un hilo brilla junto a una puerta.")
-	botinJefe(inst, "Cardo el Podador", { 110, 190 }, { { SEDA, 1, 40 } }, 0)
+	botinJefe(inst, "Cardo el Podador", { 110, 190 }, { { SEDA, 1, 40 } }, 1) -- 30-oct: 1 pieza también (botín por tramos; en la heroica, 0: Heroica.SIN_PIEZAS)
 	inst:objetivos()
 end
 
@@ -529,7 +535,7 @@ local function mirraMuere(inst)
 	inst:encender(PL().luces.s3)
 	Cine.dialogo(inst:vivos(), "Mirra", LOOK.mirra, "...me dictaron... una línea... más...", 3000)
 	inst:avisar("Mirra la Tejedora ha caído. Suelta su huso. La Capilla del Hilo, al oeste, está abierta.")
-	botinJefe(inst, "Mirra la Tejedora", { 130, 220 }, { { SEDA, 2, 60 } }, 0)
+	botinJefe(inst, "Mirra la Tejedora", { 130, 220 }, { { SEDA, 2, 60 } }, 1) -- 30-oct: 1 pieza también (botín por tramos; en la heroica, 0: Heroica.SIN_PIEZAS)
 	inst:objetivos()
 end
 

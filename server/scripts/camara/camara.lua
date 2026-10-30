@@ -72,12 +72,18 @@ Camara.bonoXp = bonoXp
 
 -- Botín: piezas de nivel 98 del Umbral (scripts/generar-items.py, AJUSTES_UMBRAL), calidad de Equipo.
 local BOTIN = {
-	[4] = { { 49530, "espada del Portaascuas" }, { 8053, "armadura del Umbral" }, { 3400, "yelmo de los Ocho Fuegos" }, { 37607, "grebas del Portaascuas" } },
-	[2] = { { 49885, "vara de las Cadencias" }, { 39164, "manto del Noveno Sello" }, { 39166, "calzas de la Lectora" } },
-	[1] = { { 49882, "varita de las Ascuas" }, { 39164, "manto del Noveno Sello" }, { 39166, "calzas de la Lectora" } },
-	[3] = { { 49522, "ballesta del Faro" }, { 8058, "coraza de colada" }, { 49532, "visera del Carcelero" } },
+	[4] = { { 49530, "espada del Portaascuas" }, { 8053, "armadura del Umbral" }, { 3400, "yelmo de los Ocho Fuegos" }, { 37607, "grebas del Portaascuas" }, { 3439, "escudo del Portaascuas" } },
+	[2] = { { 49885, "vara de las Cadencias" }, { 39164, "manto del Noveno Sello" }, { 39166, "calzas de la Lectora" }, { 49533, "tocado de brasa" } },
+	[1] = { { 49882, "varita de las Ascuas" }, { 39164, "manto del Noveno Sello" }, { 39166, "calzas de la Lectora" }, { 49533, "tocado de brasa" } },
+	[3] = { { 49522, "ballesta del Faro" }, { 8058, "coraza de colada" }, { 49532, "visera del Carcelero" }, { 22087, "perneras del Carcelero" } },
 }
 BOTIN[11] = BOTIN[1]
+-- Pies, collar y anillo: para todas las clases (30-oct, botín por tramos; bonus en scripts/generar-items.py, DUNGEON_NUEVAS)
+for _, voc in ipairs({ 1, 2, 3, 4 }) do
+	for _, pieza in ipairs({ { 10201, "botas del Noveno Sello" }, { 22767, "amuleto de la Lectora" }, { 20182, "anillo de las Ascuas" } }) do
+		table.insert(BOTIN[voc], pieza)
+	end
+end
 EquipoFuentes = EquipoFuentes or {}
 for _, lista in pairs(BOTIN) do
 	for _, pieza in ipairs(lista) do
@@ -319,7 +325,7 @@ local function carceleroMuere(inst)
 	inst:encender(PL().luces.s2)
 	Cine.dialogo(inst:vivos(), "El Carcelero de Ascuas", LOOK.carcelero, "...dos a la vez... no se puede encadenar a dos que no se sueltan...", 3000)
 	inst:avisar("El Carcelero de Ascuas ha caído. En la herrería, al este, un sello suelto asoma de un yunque.")
-	botinJefe(inst, "El Carcelero de Ascuas", { 240, 360 }, { { BABA, 2, 50 } }, 0)
+	botinJefe(inst, "El Carcelero de Ascuas", { 240, 360 }, { { BABA, 2, 50 } }, 1) -- 30-oct: 1 pieza también (botín por tramos; en la heroica, 0: Heroica.SIN_PIEZAS)
 	inst:objetivos()
 end
 

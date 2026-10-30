@@ -6,7 +6,7 @@
 -- (Misiones.recogerExterno: «juramento», «ligado_mantis», «lazo_lobo», «lazo_bosque») y la Cámara del Cincel del
 -- Santuario da el tercer «sello_lampara» (santuario/santuario.lua). Áreas de «llegar»: RaizPlano.areas.
 -- Hasta que se publique el mapa, la cadena no se ofrece (disponibleSi = mapaPublicado). Equipo a elegir: nivel 54
--- (calidad rara) y 58 (épica, «Guardián de Corteza»): scripts/generar-items.py, AJUSTES_RAIZ → otmmo_equipo.
+-- y 58 («Guardián de Corteza»), calidad poco común desde el 30-oct (botín por tramos: la dungeon da más): scripts/generar-items.py, AJUSTES_RAIZ → otmmo_equipo.
 -- Raízpuerto es una ciudad ELFA (temática de raza). Reacción por raza en los NPC (npcs/raiz.lua), sin experiencia extra.
 -- Pistas narrativas (§9): la Raíz contiene con un pacto voluntario y compartido; todo juramento se puede soltar
 -- («hasta que se pida soltar»); alguien talló «y no volverá» y cobró desde el otro lado del mar con el sello de una
@@ -109,7 +109,7 @@ local LISTA = {
 			{ tipo = "recoger", objeto = "savia", n = 6, texto = "Frascos de savia ámbar de la Ribera y los Mil Troncos" },
 			{ tipo = "matar", monstruo = "Oso de Musgo", n = 10, texto = "Osos de musgo" },
 		},
-		recompensa = { exp = 34000, oro = 290, elegir = porClase(E54, 2, "cuerpo", "arma") },
+		recompensa = { exp = 34000, oro = 290, elegir = porClase(E54, 1, "cuerpo", "arma") },
 		intro = "Saúco, el herbolario, necesita savia. Brota en los troncos de la Ribera y del bosque, pero los osos de musgo no dejan acercarse. Seis frascos.",
 		progreso = "La savia ámbar asoma en la Ribera de las Lianas y en los Mil Troncos (y en las Galerías de Savia de la Senda). Los osos, en el bosque y los Claros.",
 		final = "La savia es lo que la Raíz devuelve del recuerdo jurado. No desaparece: se vuelve savia. Aquí lo dado no se pierde, se guarda.",
@@ -154,7 +154,7 @@ local LISTA = {
 			{ tipo = "matar", monstruo = "Fresno el Olvidado", n = 1, texto = "Fresno el Olvidado, en su campamento de las Calvas", donde = punto("fresno") },
 			{ tipo = "botin", monstruo = "Fresno el Olvidado", n = 1, prob = 100, texto = "La tablilla del Tallador" },
 		},
-		recompensa = { exp = 42000, oro = 340, elegir = porClase(E54, 2, "cabeza", "arma") },
+		recompensa = { exp = 42000, oro = 340, elegir = porClase(E54, 1, "cabeza", "arma") },
 		intro = "Fresno era el mejor de mis guardabosques. Ahora manda a los Olvidados desde un campamento en las Calvas, y lleva algo escrito en el brazo. Tráeme lo que lleve encima. Hiedra sabrá leerlo.",
 		progreso = "El campamento de Fresno está en las Calvas, al oeste. Vuelve cada diez minutos.",
 		final = "Una tablilla con un sello: una balanza dentro de una lámpara apagada. El Tallador cobró por cada línea, «desde el otro lado del mar». Y Fresno llevaba el juramento falso en la piel.",
@@ -190,8 +190,8 @@ local LISTA = {
 		objetivos = { { tipo = "matar", monstruo = "Guardian de Corteza", n = 1, texto = "El Guardián de Corteza, en el Santuario de los Juramentos (grupo de 4)", donde = punto("portal_santuario") } },
 		recompensa = {
 			exp = 56000, oro = 520,
-			elegir = { [1] = { con(E58.arma[1], 3), con(E58.tela.cuerpo, 3) }, [2] = { con(E58.arma[2], 3), con(E58.tela.cuerpo, 3) },
-				[3] = { con(E58.arma[3], 3), con(E58.cuero.cuerpo, 3) }, [4] = { con(E58.arma[4], 3), con(E58.placas.cuerpo, 3) } },
+			elegir = { [1] = { con(E58.arma[1], 1), con(E58.tela.cuerpo, 1) }, [2] = { con(E58.arma[2], 1), con(E58.tela.cuerpo, 1) },
+				[3] = { con(E58.arma[3], 1), con(E58.cuero.cuerpo, 1) }, [4] = { con(E58.arma[4], 1), con(E58.placas.cuerpo, 1) } },
 		},
 		intro = "La puerta tallada al pie de la Raíz Antigua, en las Calvas, lleva al Santuario. Allí Cardo poda, Mirra teje y el Guardián no suelta. Ninguno es malo: están presos de una frase falsa. Ve con tres más.",
 		progreso = "La Raíz Antigua está en el oeste de las Calvas, bajo la Corona. Grupo de 2 a 4.",
@@ -216,7 +216,7 @@ local LISTA = {
 		id = "raizs1", nombre = "El tronco verde", zona = Z,
 		da = "Aralia", recibe = "Aralia", nivel = 51, nivelRec = 51, previa = "raiz2",
 		objetivos = { { tipo = "hablar", npc = "Nogal", texto = "Lleva la cuerda de Aralia a Nogal, su hermano olvidado, en las Calvas", donde = setmetatable({}, { __index = function(_, k) local p = RaizPlano and RaizPlano.npc.Nogal; if k == 4 then return 3 end return p and p[k] or 0 end }) } },
-		recompensa = { exp = 30000, oro = 260, elegir = { [1] = { con(E54.tela.cuerpo, 2) }, [2] = { con(E54.tela.cuerpo, 2) }, [3] = { con(E54.cuero.cuerpo, 2) }, [4] = { con(E54.placas.cuerpo, 2) } } },
+		recompensa = { exp = 30000, oro = 260, elegir = { [1] = { con(E54.tela.cuerpo, 1) }, [2] = { con(E54.tela.cuerpo, 1) }, [3] = { con(E54.cuero.cuerpo, 1) }, [4] = { con(E54.placas.cuerpo, 1) } } },
 		alCompletar = marca(ST_NOGAL, "Nogal recuerda su nombre. Vuelve a El Tronco Verde, y el brote del tronco florece."),
 		intro = "Mi hermano Nogal era guardabosques. Le cortaron el juramento y ahora vaga por las Calvas sin saber quién es. Lleva en la muñeca la cuerda que le trencé de niños. Llévale esta otra, la pareja. Quizá recuerde.",
 		progreso = "Nogal está en las Calvas, al oeste, cerca del borde de la ceniza. Háblale de la cuerda.",
@@ -322,7 +322,7 @@ local LISTA = {
 	{
 		id = "raizs13", nombre = "El Tronco Gimiente", zona = Z, da = "Brezo", recibe = "Brezo", nivel = 57, nivelRec = 57, previa = "raiz4",
 		objetivos = { { tipo = "matar", monstruo = "Tronco Gimiente", n = 1, texto = "El Tronco Gimiente, en los Claros", donde = punto("tronco", 4) } },
-		recompensa = { exp = 28000, oro = 300, elegir = porClase(E54, 2, "cuerpo", "arma") },
+		recompensa = { exp = 28000, oro = 300, elegir = porClase(E54, 1, "cuerpo", "arma") },
 		intro = "Cada tres cuartos de hora un tronco viejísimo se despierta en los Claros y gime. Muda la corteza y levanta retoños: mátalos para romperla. Su madera viva es la mejor de la isla.",
 		progreso = "El Tronco Gimiente despierta en los Claros, al sur del círculo de piedras, cada 45 minutos. Su Gemido no muerde a los Ligados.",
 		final = "Madera viva del Tronco. Un arco de esto no se rompe en cien años.",

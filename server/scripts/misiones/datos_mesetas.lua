@@ -6,7 +6,7 @@
 -- mesetas/tormenta.lua (Misiones.recogerExterno: «anclarse», «pararrayos_distintos», «chispas_tormenta»,
 -- «ancla_compartida», «al_raso», «cargado_mata») y la placa del Faro del Viento Roto desde faros/faros.lua
 -- («cadencia_viento_roto»). Áreas: MesetasPlano.areas. Hasta que se publique el mapa, la cadena no se ofrece
--- (disponibleSi = mapaPublicado). Equipo a elegir: nivel 72 (calidad rara) y 78 (épica, «El Mariscal»):
+-- (disponibleSi = mapaPublicado). Equipo a elegir: nivel 72 y 78 («El Mariscal»), calidad poco común desde el 30-oct (botín por tramos: la dungeon da más):
 -- scripts/generar-items.py, AJUSTES_MESETAS → otmmo_equipo.
 -- Rocavento es una ciudad HUMANA (Guarnición de las Mesetas). Pistas (§9): el faro 7 lo derribó la Batería por orden
 -- sellada de la Regencia de Ardamar, porque «pedía más luz de la que podía dar»; el Cónclave busca las piezas para volver a
@@ -136,7 +136,7 @@ local LISTA = {
 			{ tipo = "matar", monstruo = "Buscador del Conclave", n = 12, texto = "Buscadores del Cónclave" },
 			{ tipo = "recoger", objeto = "nota_busqueda", n = 4, texto = "Notas de búsqueda (en su campamento y por los Llanos)" },
 		},
-		recompensa = { exp = 66000, oro = 620, elegir = porClase(E72, 2, "cuerpo", "arma") },
+		recompensa = { exp = 66000, oro = 620, elegir = porClase(E72, 1, "cuerpo", "arma") },
 		intro = "Hay forasteros con una lámpara apagada pintada en la capa. No compran, no venden: buscan. Echa a unos cuantos y tráeme lo que apuntan.",
 		progreso = "El campamento de los Buscadores está en los Llanos del Viento, al sudoeste. También rondan la Costa de los Pecios.",
 		final = "«Anillo, campana, corazón.» Buscan las piezas del faro caído. El Cónclave del Faro Muerto quiere volver a encenderlo. Y no con aceite.",
@@ -174,7 +174,7 @@ local LISTA = {
 			{ tipo = "recoger", objeto = "cofre_ordenes", n = 3, texto = "Cofres de órdenes de la Meseta de las Torres" },
 			{ tipo = "matar", monstruo = "Elemental de Tormenta", n = 8, texto = "Elementales de tormenta" },
 		},
-		recompensa = { exp = 75000, oro = 680, elegir = porClase(E72, 2, "cabeza", "arma") },
+		recompensa = { exp = 75000, oro = 680, elegir = porClase(E72, 1, "cabeza", "arma") },
 		alCompletar = piezas("orden"),
 		intro = "Los partes hablan de una orden. Las órdenes se guardaban en los cofres de las torres de vigía, en la meseta del este. Ábrelos. Y cuidado: allí arriba la tormenta se queda a vivir.",
 		progreso = "La Meseta de las Torres está al nordeste de Rocavento; la rampa oeste sube por la Senda de las Torres.",
@@ -221,7 +221,7 @@ local LISTA = {
 		id = "mes11", nombre = "El Mariscal", zona = Z, cadena = CADENA,
 		da = "Iria", recibe = "Iria", nivel = 79, nivelRec = 79, previa = "mes10",
 		objetivos = { { tipo = "matar", monstruo = "El Mariscal Lorre", n = 1, texto = "El Mariscal Lorre, en el Puesto de Mando de la Batería (grupo de 4)", donde = punto("portal_bateria") } },
-		recompensa = { exp = 120000, oro = 900, calidad = 3, elegir = porClase(E78, 3, "cuerpo", "arma") },
+		recompensa = { exp = 120000, oro = 900, calidad = 1, elegir = porClase(E78, 1, "cuerpo", "arma") },
 		alCompletar = piezas("corazon"),
 		intro = "Lorre está en el Puesto de Mando. Ve con tu grupo. Y si puedes, que hable antes de caer.",
 		progreso = "El Puesto de Mando es el tercer piso de la Batería del Cielo.",
@@ -249,7 +249,7 @@ local LISTA = {
 			{ tipo = "llegar", area = area("yunque"), texto = "Sube a la Meseta del Yunque" },
 			{ tipo = "recoger", objeto = "carta_abuelo", n = 1, texto = "Busca la carta sin enviar junto al puesto de guardia en ruinas" },
 		},
-		recompensa = { exp = 52000, oro = 560, elegir = { [1] = { con(E72.tela.cuerpo, 2) }, [2] = { con(E72.tela.cuerpo, 2) }, [3] = { con(E72.cuero.cuerpo, 2) }, [4] = { con(E72.placas.cuerpo, 2) } } },
+		recompensa = { exp = 52000, oro = 560, elegir = { [1] = { con(E72.tela.cuerpo, 1) }, [2] = { con(E72.tela.cuerpo, 1) }, [3] = { con(E72.cuero.cuerpo, 1) }, [4] = { con(E72.placas.cuerpo, 1) } } },
 		alCompletar = marca(ST_CARTA, "Berta lee la carta de su abuelo en voz alta, delante del escudo torcido.", piezas("carta")),
 		intro = "Mi abuelo era artillero de la Guarnición. La noche del disparo le escribió a mi abuela una carta que nunca llegó. Dicen que está en el puesto de guardia del Yunque. Tráemela. Quiero leerla contigo.",
 		progreso = "El puesto de guardia en ruinas está en lo alto de la Meseta del Yunque, al noroeste. Se sube por la rampa del sur.",
@@ -344,7 +344,7 @@ local LISTA = {
 	{
 		id = "mess13", nombre = "El Coloso del Trueno", zona = Z, da = "Iria", recibe = "Iria", nivel = 77, nivelRec = 77, previa = "mes7",
 		objetivos = { { tipo = "matar", monstruo = "El Coloso del Trueno", n = 1, texto = "El Coloso del Trueno, en la Meseta de las Torres", donde = punto("coloso", 4) } },
-		recompensa = { exp = 48000, oro = 640, elegir = porClase(E72, 2, "cuerpo", "arma") },
+		recompensa = { exp = 48000, oro = 640, elegir = porClase(E72, 1, "cuerpo", "arma") },
 		intro = "Cada tres cuartos de hora, sobre la Meseta de las Torres, truena sin nubes: el Coloso. Tira las torres que quedan en pie. Que deje de hacerlo.", progreso = "El Coloso del Trueno aparece en lo alto de la Meseta de las Torres. Rompe sus pararrayos falsos.",
 		final = "Las torres seguirán caídas. Pero ya no caerá ninguna más.",
 	},

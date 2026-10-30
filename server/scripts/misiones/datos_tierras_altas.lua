@@ -7,7 +7,7 @@
 -- Mapa: tools/map-editor/scripts/construir_tierras_altas.mts. Las posiciones de los nodos salen de su sección
 -- «tierras_altas.nodos» en maps/vigilia/construccion.json (el script es determinista: si se cambia, copiar de ahí).
 -- Equipo a elegir (Etapa B, cierre 23-oct): armaduras de nivel 13 (Torvald, Ilse) y 17 (Osk, Dunmar) en tela, cuero y
--- placas, con calidad 2 (rara) o 3 (épica, solo Gorruk). Antes iban las de nivel 8 de la Fortaleza y armas de nivel
+-- placas, con calidad 1 (poco común; hasta el 30-oct, 2 rara y 3 épica en Gorruk: la dungeon da más). Antes iban las de nivel 8 de la Fortaleza y armas de nivel
 -- 15-20; solo «Gorruk Rompehielos» conserva un arma (la de nivel 19-20, para cerrar el tramo). Niveles y bonus:
 -- scripts/generar-items.py (AJUSTES_ETAPA_B) → otmmo_equipo.
 
@@ -151,8 +151,8 @@ local LISTA = {
 		recompensa = {
 			exp = 2400, oro = 60,
 			elegir = {
-				[1] = { con(E13.tela.cuerpo, 2), con(E13.tela.piernas, 2) }, [2] = { con(E13.tela.cuerpo, 2), con(E13.tela.piernas, 2) },
-				[3] = { con(E13.cuero.cuerpo, 2), con(E13.cuero.piernas, 2) }, [4] = { con(E13.placas.cuerpo, 2), con(E13.placas.piernas, 2) },
+				[1] = { con(E13.tela.cuerpo, 1), con(E13.tela.piernas, 1) }, [2] = { con(E13.tela.cuerpo, 1), con(E13.tela.piernas, 1) },
+				[3] = { con(E13.cuero.cuerpo, 1), con(E13.cuero.piernas, 1) }, [4] = { con(E13.placas.cuerpo, 1), con(E13.placas.piernas, 1) },
 			},
 		},
 		intro = "No me queda hierro y los guerreros orcos llevan hachas de sobra. Hierro malo, pero hierro. Tráeme seis y te forjo algo que valga la pena.",
@@ -199,8 +199,8 @@ local LISTA = {
 		recompensa = {
 			exp = 3500, oro = 100,
 			elegir = {
-				[1] = { con(E13.tela.cabeza, 2), con(E13.tela.piernas, 2) }, [2] = { con(E13.tela.cabeza, 2), con(E13.tela.piernas, 2) },
-				[3] = { con(E13.cuero.cabeza, 2), con(E13.cuero.piernas, 2) }, [4] = { con(E13.placas.cabeza, 2), con(E13.placas.piernas, 2) },
+				[1] = { con(E13.tela.cabeza, 1), con(E13.tela.piernas, 1) }, [2] = { con(E13.tela.cabeza, 1), con(E13.tela.piernas, 1) },
+				[3] = { con(E13.cuero.cabeza, 1), con(E13.cuero.piernas, 1) }, [4] = { con(E13.placas.cabeza, 1), con(E13.placas.piernas, 1) },
 			},
 		},
 		intro = "En el último campamento, al pie de la cordillera, los berserkers guardan el camino. Sube hasta allí y acaba con seis. Sin ellos, los Colmillos no se atreverán a bajar.",
@@ -264,8 +264,8 @@ local LISTA = {
 		recompensa = {
 			exp = 4000, oro = 150,
 			elegir = {
-				[1] = { con(E17.tela.piernas, 2), con(E17.tela.cabeza, 2) }, [2] = { con(E17.tela.piernas, 2), con(E17.tela.cabeza, 2) },
-				[3] = { con(E17.cuero.piernas, 2), con(E17.cuero.pies, 2) }, [4] = { con(E17.placas.piernas, 2), con(E17.placas.escudo, 2) },
+				[1] = { con(E17.tela.piernas, 1), con(E17.tela.cabeza, 1) }, [2] = { con(E17.tela.piernas, 1), con(E17.tela.cabeza, 1) },
+				[3] = { con(E17.cuero.piernas, 1), con(E17.cuero.pies, 1) }, [4] = { con(E17.placas.piernas, 1), con(E17.placas.escudo, 1) },
 			},
 		},
 		intro = "En una hondonada de las cumbres vive Garra Blanca, un oso blanco del tamaño de una casa. Sale cada tanto, cuando tiene hambre. No vayas solo: lleva amigos y paciencia.",
@@ -326,8 +326,8 @@ local LISTA = {
 		recompensa = {
 			exp = 3600, oro = 100,
 			elegir = {
-				[1] = { con(E17.tela.cabeza, 2), con(E17.tela.cuerpo, 2) }, [2] = { con(E17.tela.cabeza, 2), con(E17.tela.cuerpo, 2) },
-				[3] = { con(E17.cuero.cabeza, 2), con(E17.cuero.cuerpo, 2) }, [4] = { con(E17.placas.cabeza, 2), con(E17.placas.cuerpo, 2) },
+				[1] = { con(E17.tela.cabeza, 1), con(E17.tela.cuerpo, 1) }, [2] = { con(E17.tela.cabeza, 1), con(E17.tela.cuerpo, 1) },
+				[3] = { con(E17.cuero.cabeza, 1), con(E17.cuero.cuerpo, 1) }, [4] = { con(E17.placas.cabeza, 1), con(E17.placas.cuerpo, 1) },
 			},
 		},
 		intro = "En el fondo de la mina, en el tercer piso, hay un salón que los orcos llaman del Rompehielos. Gorruk tiene su trono detrás. Baja, mira bien y limpia el paso: ocho berserkers.",
@@ -341,8 +341,8 @@ local LISTA = {
 		recompensa = {
 			exp = 4500, oro = 200,
 			elegir = {
-				[1] = { { 3072, "varita de la decadencia", 3 }, con(E17.tela.cuerpo, 3) }, [2] = { { 3069, "vara necrótica", 3 }, con(E17.tela.cuerpo, 3) },
-				[3] = { { 3347, "lanza de caza", 3 }, con(E17.cuero.cuerpo, 3) }, [4] = { { 3323, "hacha enana", 3 }, con(E17.placas.cuerpo, 3) },
+				[1] = { { 3072, "varita de la decadencia", 1 }, con(E17.tela.cuerpo, 1) }, [2] = { { 3069, "vara necrótica", 1 }, con(E17.tela.cuerpo, 1) },
+				[3] = { { 3347, "lanza de caza", 1 }, con(E17.cuero.cuerpo, 1) }, [4] = { { 3323, "hacha enana", 1 }, con(E17.placas.cuerpo, 1) },
 			},
 		},
 		intro = "Reúne un grupo, cruza el portal del salón y acaba con Gorruk Rompehielos. Luego ve a contárselo a la capitana: ella querrá oírlo de tu boca.",

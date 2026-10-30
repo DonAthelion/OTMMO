@@ -74,6 +74,12 @@ local BOTIN = {
 	[3] = { { 3347, "lanza de caza" }, { 22129, "capucha de lobo" }, { 7463, "capa de mamut" }, { 7464, "calzones de mamut" }, { 7457, "botas de piel" } },
 }
 BOTIN[11] = BOTIN[1] -- Brujo: viste tela y usa varita, como el Hechicero
+-- Pies, collar y anillo: para todas las clases (30-oct, botín por tramos; bonus en scripts/generar-items.py, DUNGEON_NUEVAS)
+for _, voc in ipairs({ 1, 2, 3, 4 }) do
+	for _, pieza in ipairs({ { 5461, "botas del salón helado" }, { 3015, "collar del Rompehielos" }, { 30279, "garra helada" } }) do
+		table.insert(BOTIN[voc], pieza)
+	end
+end
 EquipoFuentes = EquipoFuentes or {}
 for _, lista in pairs(BOTIN) do
 	for _, pieza in ipairs(lista) do
@@ -215,7 +221,7 @@ local function skarnMuere(inst)
 	jefeMuerto(inst, "skarn")
 	Cine.dialogo(inst:vivos(), "Capataz Skarn", SKARN_LOOK, "Rompehielo... os espera... en el hielo...", 3000)
 	inst:avisar("Skarn ha caído. Los tablones de la grieta ceden: el frío sube del Pozo Helado. No hay vuelta atrás por ahí.")
-	botinJefe(inst, "Capataz Skarn", { 60, 120 }, { 1, 3 }, nil, 0)
+	botinJefe(inst, "Capataz Skarn", { 60, 120 }, { 1, 3 }, nil, 1) -- 30-oct: 1 pieza también (botín por tramos; en la heroica, 0: Heroica.SIN_PIEZAS)
 	inst:objetivos()
 end
 

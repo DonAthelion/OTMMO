@@ -67,12 +67,18 @@ Palacio.bonoXp = bonoXp
 
 -- Botín: piezas de nivel 88 de Ardamar (scripts/generar-items.py, AJUSTES_ARDAMAR), calidad de Equipo.
 local BOTIN = {
-	[4] = { { 7450, "martillo de la Proclama" }, { 13993, "coraza de la Corona" }, { 35516, "grebas del Jurado" }, { 31577, "yelmo del Palacio" } },
-	[2] = { { 27458, "vara de la Corona" }, { 29423, "manto del Regente" } },
-	[1] = { { 27457, "varita del Regente" }, { 29423, "manto del Regente" } },
-	[3] = { { 20083, "arco del Heraldo" }, { 13994, "loriga de los Ecos" } },
+	[4] = { { 7450, "martillo de la Proclama" }, { 13993, "coraza de la Corona" }, { 35516, "grebas del Jurado" }, { 31577, "yelmo del Palacio" }, { 3419, "escudo de la Corona" } },
+	[2] = { { 27458, "vara de la Corona" }, { 29423, "manto del Regente" }, { 8864, "máscara del Regente" }, { 34092, "calzas de los Ecos" } },
+	[1] = { { 27457, "varita del Regente" }, { 29423, "manto del Regente" }, { 8864, "máscara del Regente" }, { 34092, "calzas de los Ecos" } },
+	[3] = { { 20083, "arco del Heraldo" }, { 13994, "loriga de los Ecos" }, { 29427, "capucha del Heraldo" }, { 8863, "perneras del Coto" } },
 }
 BOTIN[11] = BOTIN[1]
+-- Pies, collar y anillo: para todas las clases (30-oct, botín por tramos; bonus en scripts/generar-items.py, DUNGEON_NUEVAS)
+for _, voc in ipairs({ 1, 2, 3, 4 }) do
+	for _, pieza in ipairs({ { 3555, "botas del Palacio" }, { 3055, "amuleto de la Regencia" }, { 3245, "anillo de la Corona" } }) do
+		table.insert(BOTIN[voc], pieza)
+	end
+end
 EquipoFuentes = EquipoFuentes or {}
 for _, lista in pairs(BOTIN) do
 	for _, pieza in ipairs(lista) do
@@ -347,7 +353,7 @@ local function heraldoMuere(inst)
 	inst:encender(PL().luces.s2)
 	Cine.dialogo(inst:vivos(), "El Heraldo", LOOK.heraldo, "...se levanta la sesión...", 3000)
 	inst:avisar("El Heraldo ha caído. En el archivo, al este, un sello suelto asoma de un legajo.")
-	botinJefe(inst, "El Heraldo de la Regencia", { 200, 320 }, { { COLLAR, 2, 50 } }, 0)
+	botinJefe(inst, "El Heraldo de la Regencia", { 200, 320 }, { { COLLAR, 2, 50 } }, 1) -- 30-oct: 1 pieza también (botín por tramos; en la heroica, 0: Heroica.SIN_PIEZAS)
 	inst:objetivos()
 end
 

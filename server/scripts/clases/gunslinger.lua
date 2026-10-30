@@ -58,7 +58,7 @@ G.FAMILIA_ID = {}
 for id = 60140, 60152 do G.FAMILIA_ID[id] = "pistolas" end
 for id = 60153, 60165 do G.FAMILIA_ID[id] = "rifle" end
 for id = 60166, 60178 do G.FAMILIA_ID[id] = "metralleta" end
-G.TRAMOS = { 1, 8, 13, 20, 30, 40, 50, 60, 70, 80, 90, 98, 100 }
+G.TRAMOS = { 1, 8, 13, 17, 28, 38, 48, 58, 68, 78, 88, 98, 100 } -- 30-oct: los niveles de las piezas de dungeon (scripts/generar-items.py, botín por tramos)
 G.BASE = { pistolas = 60140, rifle = 60153, metralleta = 60166 }
 G.FAMILIAS = { "pistolas", "rifle", "metralleta" }
 local ATAQUE = { 24, 27, 30, 33, 36, 40, 44, 48, 52, 56, 60, 64, 70 } -- por tramo, si el objeto no trae ataque

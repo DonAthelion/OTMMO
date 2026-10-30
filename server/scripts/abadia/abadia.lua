@@ -64,12 +64,18 @@ Abadia.bonoXp = bonoXp
 
 -- Botín: piezas de nivel 24-28 de Cenagal (scripts/generar-items.py, AJUSTES_CENAGAL), calidad de Equipo.
 local BOTIN = {
-	[4] = { { 7387, "cetro de la abadesa" }, { 3368, "yelmo de la Vigilia del Junco" }, { 21166, "peto del claustro" }, { 3364, "grebas del claustro" } },
-	[2] = { { 3065, "vara del lodazal" }, { 828, "toca de la abadía" }, { 3567, "hábito de completas" } },
-	[1] = { { 3073, "varita del eco" }, { 828, "toca de la abadía" }, { 3567, "hábito de completas" } },
-	[3] = { { 19362, "arco de la cera" }, { 5917, "capucha del campanero" }, { 8063, "coraza del campanero" } },
+	[4] = { { 7387, "cetro de la abadesa" }, { 3368, "yelmo de la Vigilia del Junco" }, { 21166, "peto del claustro" }, { 3364, "grebas del claustro" }, { 3425, "escudo del claustro" } },
+	[2] = { { 3065, "vara del lodazal" }, { 828, "toca de la abadía" }, { 3567, "hábito de completas" }, { 9383, "calzas de la novicia" } },
+	[1] = { { 3073, "varita del eco" }, { 828, "toca de la abadía" }, { 3567, "hábito de completas" }, { 9383, "calzas de la novicia" } },
+	[3] = { { 19362, "arco de la cera" }, { 5917, "capucha del campanero" }, { 8063, "coraza del campanero" }, { 5918, "calzas del campanero" } },
 }
 BOTIN[11] = BOTIN[1]
+-- Pies, collar y anillo: para todas las clases (30-oct, botín por tramos; bonus en scripts/generar-items.py, DUNGEON_NUEVAS)
+for _, voc in ipairs({ 1, 2, 3, 4 }) do
+	for _, pieza in ipairs({ { 32098, "zapatos de la abadía" }, { 3016, "rosario de la Madre Sorda" }, { 21955, "anillo de la abadesa" } }) do
+		table.insert(BOTIN[voc], pieza)
+	end
+end
 EquipoFuentes = EquipoFuentes or {}
 for _, lista in pairs(BOTIN) do
 	for _, pieza in ipairs(lista) do
@@ -283,7 +289,7 @@ local function sacristanMuere(inst)
 	inst:encender(PL().luces.s2)
 	Cine.dialogo(inst:vivos(), "El Sacristan", LOOK.sacristan, "La luz... no los detiene... solo los aleja...", 3000)
 	inst:avisar("El Sacristán ha caído. La barricada de la sacristía, al oeste del claustro, cede.")
-	botinJefe(inst, "El Sacristan", { 60, 120 }, { { CERA, 3, 100 } }, 0)
+	botinJefe(inst, "El Sacristan", { 60, 120 }, { { CERA, 3, 100 } }, 1) -- 30-oct: 1 pieza también (botín por tramos; en la heroica, 0: Heroica.SIN_PIEZAS)
 	inst:objetivos()
 end
 

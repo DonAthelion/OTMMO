@@ -6,7 +6,7 @@
 -- (Misiones.recogerExterno: «descarga», «descarga_compartida», «linternas_distintas», «templado_mata»), la placa del Faro
 -- del Umbral desde faros/faros.lua («cadencia_umbral») y el reencendido desde umbral/reencendido.lua («reencendido»).
 -- Áreas: UmbralPlano.areas. Hasta que se publique el mapa, la cadena no se ofrece (disponibleSi = mapaPublicado).
--- Equipo a elegir: nivel 92 (calidad rara) y 98 (épica, «El Portaascuas»): scripts/generar-items.py, AJUSTES_UMBRAL.
+-- Equipo a elegir: nivel 92 y 98 («El Portaascuas»), calidad poco común desde el 30-oct (botín por tramos: la dungeon da más): scripts/generar-items.py, AJUSTES_UMBRAL.
 -- CIERRE DE LA CAMPAÑA (§9): el Noveno Sello es el del Umbral, el contrapeso de Vigilia; al principio la luz se sostenía
 -- POR TURNOS entre muchos y fue la Corona la que lo cambió por «uno solo»; el Cónclave (Severo, el Portaascuas, el último
 -- farero del Umbral) quería atar la luz a una persona elegida de las listas del diezmo: el jugador. La respuesta es la
@@ -140,7 +140,7 @@ local LISTA = {
 			{ tipo = "matar", monstruo = "Elector del Conclave", n = 12, texto = "Electores del Cónclave" },
 			{ tipo = "recoger", objeto = "pieza_lente", n = 4, texto = "Piezas de lente que llevan los Electores (en las Sendas y los Llanos)" },
 		},
-		recompensa = { exp = 112000, oro = 960, elegir = porClase(E92, 2, "cuerpo", "arma") },
+		recompensa = { exp = 112000, oro = 960, elegir = porClase(E92, 1, "cuerpo", "arma") },
 		alCompletar = pistas("lente"),
 		intro = "Los Electores del Cónclave cruzan los Llanos con trozos de cristal. Échalos y tráeme lo que lleven. Bueno, no a mí: a Casilda. Vive en la casa del norte. Fue una de ellos.",
 		progreso = "Los Electores rondan las Sendas del Cónclave, al norte de la Guardia, y los Llanos. Las piezas de lente están por el suelo, cerca de su campamento.",
@@ -180,7 +180,7 @@ local LISTA = {
 			{ tipo = "matar", monstruo = "La Madre del Carbon", n = 1, texto = "La Madre del Carbón, en el Nido (Túneles, piso 5)", donde = punto("madre", 4) },
 			{ tipo = "recoger", objeto = "sello_guardia", n = 1, texto = "Despega el sello de la Guardia del altar del Nido (2 s)" },
 		},
-		recompensa = { exp = 124000, oro = 1020, elegir = porClase(E92, 2, "cabeza", "arma") },
+		recompensa = { exp = 124000, oro = 1020, elegir = porClase(E92, 1, "cabeza", "arma") },
 		alCompletar = pistas("libro"),
 		intro = "Los viejos de la Guardia decían que el primer libro de turnos se escondió en el Nido, junto a la Madre del Carbón, para que el Cónclave no lo quemara. Si existe, Odila tiene que verlo.",
 		progreso = "El Nido de la Madre es el quinto piso de los Túneles. La Madre del Carbón vuelve cada media hora.",
@@ -229,7 +229,7 @@ local LISTA = {
 		id = "umb11", nombre = "El Portaascuas", zona = Z, cadena = CADENA,
 		da = "Albina", recibe = "Albina", nivel = 99, nivelRec = 99, previa = "umb10",
 		objetivos = { { tipo = "matar", monstruo = "El Portaascuas", n = 1, texto = "El Portaascuas, sobre el Noveno Sello (grupo de 4)", donde = punto("portal_camara") } },
-		recompensa = { exp = 180000, oro = 1300, calidad = 3, elegir = porClase(E98, 3, "cuerpo", "arma") },
+		recompensa = { exp = 180000, oro = 1300, calidad = 1, elegir = porClase(E98, 1, "cuerpo", "arma") },
 		alCompletar = marca(ST_PORTAASCUAS, nil, pistas("brasero")),
 		intro = "Severo. El último farero del Umbral. Vio a Edric atarse a Vigilia y decidió que la luz siempre la paga uno. Ve con tu grupo y quítale el brasero de las ocho ascuas. Sobre el sello, juntos.",
 		progreso = "El Portaascuas espera en la sala del Noveno Sello, el tercer piso de la Cámara.",
@@ -259,7 +259,7 @@ local LISTA = {
 			{ tipo = "recoger", objeto = "cuaderno_buscador", n = 1, texto = "Busca el cuaderno de Damián, el padre de Brígida, en el Bosque Calcinado" },
 			{ tipo = "matar", monstruo = "Elector del Conclave", n = 6, texto = "Electores del Cónclave (los que iban con él)" },
 		},
-		recompensa = { exp = 80000, oro = 900, elegir = { [1] = { con(E92.tela.cuerpo, 2) }, [2] = { con(E92.tela.cuerpo, 2) }, [3] = { con(E92.cuero.cuerpo, 2) }, [4] = { con(E92.placas.cuerpo, 2) } } },
+		recompensa = { exp = 80000, oro = 900, elegir = { [1] = { con(E92.tela.cuerpo, 1) }, [2] = { con(E92.tela.cuerpo, 1) }, [3] = { con(E92.cuero.cuerpo, 1) }, [4] = { con(E92.placas.cuerpo, 1) } } },
 		alCompletar = marca(ST_LAMPARA, "Brígida pone en la ventana del norte una lámpara de hierro vieja y la enciende. «Para que no me espere más.»", pistas("damian")),
 		intro = "Mi padre, Damián, se fue con los Electores del Cónclave cuando yo tenía diez años. Dijo que iba a buscar una luz que no pidiera a nadie. Dicen que dejó un cuaderno en un arcón del Bosque Calcinado. Tráemelo. Quiero saber qué pensaba.",
 		progreso = "El Bosque Calcinado está al noroeste de la Guardia, por la Senda del Bosque.",
@@ -354,7 +354,7 @@ local LISTA = {
 	{
 		id = "umbs13", nombre = "El Fundidor", zona = Z, da = "Odila", recibe = "Odila", nivel = 97, nivelRec = 97, previa = "umb8",
 		objetivos = { { tipo = "matar", monstruo = "El Fundidor del Conclave", n = 1, texto = "El Fundidor del Cónclave, en la Plaza del Fundidor (Meseta)", donde = punto("fundidor", 4) } },
-		recompensa = { exp = 76000, oro = 1000, elegir = porClase(E92, 2, "cuerpo", "arma") },
+		recompensa = { exp = 76000, oro = 1000, elegir = porClase(E92, 1, "cuerpo", "arma") },
 		intro = "Cada tres cuartos de hora, el Fundidor vuelve a su yunque en la Meseta. No ataca a nadie hasta que alguien le ataca. Que alguien le ataque.", progreso = "La Plaza del Fundidor está en el centro de la Meseta. Matad primero los Moldes de Escoria.",
 		final = "Sin Fundidor, no hay Lente Única. Bien.",
 	},

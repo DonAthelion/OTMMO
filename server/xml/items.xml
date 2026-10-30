@@ -21749,8 +21749,8 @@
 		</attribute>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="5"/>
-			<attribute key="fromDamage" value="23"/>
-			<attribute key="toDamage" value="37"/>
+			<attribute key="fromDamage" value="40"/>
+			<attribute key="toDamage" value="56"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="ice"/>
 			<attribute key="slot" value="hand"/>
@@ -21819,8 +21819,8 @@
 		</attribute>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="5"/>
-			<attribute key="fromDamage" value="23"/>
-			<attribute key="toDamage" value="37"/>
+			<attribute key="fromDamage" value="40"/>
+			<attribute key="toDamage" value="56"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="fire"/>
 			<attribute key="slot" value="hand"/>
@@ -21839,8 +21839,8 @@
 		</attribute>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="13"/>
-			<attribute key="fromDamage" value="56"/>
-			<attribute key="toDamage" value="74"/>
+			<attribute key="fromDamage" value="60"/>
+			<attribute key="toDamage" value="80"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="death"/>
 			<attribute key="slot" value="hand"/>
@@ -30034,8 +30034,8 @@
 		<attribute key="weight" value="2800"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="9"/>
-			<attribute key="fromDamage" value="44"/>
-			<attribute key="toDamage" value="62"/>
+			<attribute key="fromDamage" value="80"/>
+			<attribute key="toDamage" value="100"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="death"/>
 			<attribute key="slot" value="hand"/>
@@ -30340,8 +30340,8 @@
 		<attribute key="weight" value="3100"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="13"/>
-			<attribute key="fromDamage" value="56"/>
-			<attribute key="toDamage" value="74"/>
+			<attribute key="fromDamage" value="60"/>
+			<attribute key="toDamage" value="80"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="ice"/>
 			<attribute key="slot" value="hand"/>
@@ -50979,7 +50979,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		</attribute>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="20"/>
-			<attribute key="fromDamage" value="80"/>
+			<attribute key="fromDamage" value="88"/>
 			<attribute key="toDamage" value="110"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="energy"/>
@@ -50999,7 +50999,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		</attribute>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="20"/>
-			<attribute key="fromDamage" value="80"/>
+			<attribute key="fromDamage" value="88"/>
 			<attribute key="toDamage" value="110"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="ice"/>
@@ -53236,8 +53236,8 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		</attribute>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="21"/>
-			<attribute key="fromDamage" value="86"/>
-			<attribute key="toDamage" value="102"/>
+			<attribute key="fromDamage" value="80"/>
+			<attribute key="toDamage" value="100"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="energy"/>
 			<attribute key="slot" value="hand"/>
@@ -76074,8 +76074,8 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="20"/>
 			<attribute key="unproperly" value="true"/>
-			<attribute key="fromDamage" value="82"/>
-			<attribute key="toDamage" value="95"/>
+			<attribute key="fromDamage" value="80"/>
+			<attribute key="toDamage" value="100"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="energy"/>
 			<attribute key="slot" value="hand"/>
@@ -80930,8 +80930,8 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="21"/>
 			<attribute key="unproperly" value="true"/>
-			<attribute key="fromDamage" value="95"/>
-			<attribute key="toDamage" value="115"/>
+			<attribute key="fromDamage" value="86"/>
+			<attribute key="toDamage" value="104"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="death"/>
 			<attribute key="slot" value="hand"/>
@@ -80953,8 +80953,8 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="21"/>
 			<attribute key="unproperly" value="true"/>
-			<attribute key="fromDamage" value="95"/>
-			<attribute key="toDamage" value="115"/>
+			<attribute key="fromDamage" value="81"/>
+			<attribute key="toDamage" value="99"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="death"/>
 			<attribute key="slot" value="hand"/>
@@ -81023,8 +81023,8 @@ Granted by TibiaGoals.com"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="mana" value="20"/>
 			<attribute key="unproperly" value="true"/>
-			<attribute key="fromDamage" value="21"/>
-			<attribute key="toDamage" value="33"/>
+			<attribute key="fromDamage" value="72"/>
+			<attribute key="toDamage" value="90"/>
 			<attribute key="weaponType" value="wand"/>
 			<attribute key="wandType" value="earth"/>
 			<attribute key="slot" value="hand"/>

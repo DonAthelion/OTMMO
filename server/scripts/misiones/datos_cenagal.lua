@@ -5,7 +5,7 @@
 -- Nodos de «recoger»: los añade cenagal/plano.lua (generado por construir_cenagal.mts). Áreas de «llegar»: también de
 -- ahí, leídas en tiempo de juego (CenagalPlano.areas), así no hay números copiados a mano.
 -- Hasta que se publique el mapa, la cadena no se ofrece (disponibleSi = mapaPublicado). Equipo a elegir: nivel 24
--- (calidad rara) y 28 (épica, «La Madre Sorda»): scripts/generar-items.py, AJUSTES_CENAGAL → otmmo_equipo.
+-- y 28 («La Madre Sorda»), calidad poco común desde el 30-oct (botín por tramos: la dungeon da más): scripts/generar-items.py, AJUSTES_CENAGAL → otmmo_equipo.
 -- Pistas narrativas (§8): la ceniza no es hollín; aparece donde una luz se apagó; repite ecos; la lámpara de la abadía
 -- temblaba con el faro. Nunca: Pozo, memoria, Cónclave, Edric.
 
@@ -117,7 +117,7 @@ local LISTA = {
 			{ tipo = "recoger", objeto = "turba_gris", n = 6, texto = "Muestras de turba gris de los cortes hondos" },
 			{ tipo = "matar", monstruo = "Troll del Fango", n = 6, texto = "Trolls del fango" },
 		},
-		recompensa = { exp = 9000, oro = 80, elegir = porClase(E24, 2, "cabeza", "piernas") },
+		recompensa = { exp = 9000, oro = 80, elegir = porClase(E24, 1, "cabeza", "piernas") },
 		intro = "En los cortes hondos de las Turberas, alrededor de los dos fosos, la turba sale gris. Corta seis muestras. Y ya que vas, espanta a los trolls del fango: seis.",
 		progreso = "Los cortes hondos son los dos fosos de las Turberas, al sur del campamento.",
 		final = "Mira: gris y fría, aunque la tengas en la mano un rato. La de arriba está tibia. Algo pasa abajo.",
@@ -168,8 +168,8 @@ local LISTA = {
 		},
 		recompensa = {
 			exp = 14000, oro = 110,
-			elegir = { [1] = { con(E24.arma[1], 2), con(E24.tela.cuerpo, 2) }, [2] = { con(E24.arma[2], 2), con(E24.tela.cuerpo, 2) },
-				[3] = { con(E24.arma[3], 2), con(E24.cuero.cuerpo, 2) }, [4] = { con(E24.arma[4], 2), con(E24.placas.cuerpo, 2) } },
+			elegir = { [1] = { con(E24.arma[1], 1), con(E24.tela.cuerpo, 1) }, [2] = { con(E24.arma[2], 1), con(E24.tela.cuerpo, 1) },
+				[3] = { con(E24.arma[3], 1), con(E24.cuero.cuerpo, 1) }, [4] = { con(E24.arma[4], 1), con(E24.placas.cuerpo, 1) } },
 		},
 		alCompletar = pista("lamina", LAMINA),
 		intro = "La ceniza sube de algún sitio. Los turberos hablan de los Ojos del Fango, en el Lodazal: galerías que bajan tres pisos. Baja hasta el fondo, a la charca que llaman El Ojo, y acaba con los ecos que cantan allí. Luego busca a Fenna, la cartógrafa: quiere saber dónde están esas galerías.",
@@ -195,8 +195,8 @@ local LISTA = {
 		objetivos = { { tipo = "matar", monstruo = "Madre Sorda", n = 1, texto = "La Madre Sorda, en la Abadía Sumergida (grupo de 4)", donde = punto("portal_abadia") } },
 		recompensa = {
 			exp = 16000, oro = 200,
-			elegir = { [1] = { con(E28.arma[1], 3), con(E28.tela.cuerpo, 3) }, [2] = { con(E28.arma[2], 3), con(E28.tela.cuerpo, 3) },
-				[3] = { con(E28.arma[3], 3), con(E28.cuero.cuerpo, 3) }, [4] = { con(E28.arma[4], 3), con(E28.placas.cuerpo, 3) } },
+			elegir = { [1] = { con(E28.arma[1], 1), con(E28.tela.cuerpo, 1) }, [2] = { con(E28.arma[2], 1), con(E28.tela.cuerpo, 1) },
+				[3] = { con(E28.arma[3], 1), con(E28.cuero.cuerpo, 1) }, [4] = { con(E28.arma[4], 1), con(E28.placas.cuerpo, 1) } },
 		},
 		intro = "La abadesa sigue abajo. Se tapó los oídos con cera y mandó abrir las compuertas. Reúne un grupo, baja por el portal del campanario y termina lo que ella empezó.",
 		progreso = "El portal está dentro del campanario. También puedes entrar con el buscador de grupo (O).",
@@ -222,7 +222,7 @@ local LISTA = {
 			{ tipo = "llegar", area = area("plumas3"), texto = "Tercer rastro, junto al campamento anguilero" },
 			{ tipo = "recoger", objeto = "jaula_garza", n = 1, texto = "Abre la jaula de los anguileros" },
 		},
-		recompensa = { exp = 8000, oro = 60, elegir = porClase(E24, 2, "cabeza", "cuerpo") },
+		recompensa = { exp = 8000, oro = 60, elegir = porClase(E24, 1, "cabeza", "cuerpo") },
 		alCompletar = function(player)
 			player:setStorageValue(Cenagal and Cenagal.ST_GARZA or 47221, 1)
 			player:getPosition():sendMagicEffect(CONST_ME_BIRDS or CONST_ME_MAGIC_BLUE)
@@ -277,7 +277,7 @@ local LISTA = {
 		id = "cens6", nombre = "Cosme Tres Dedos", zona = "Marismas de Cenagal",
 		da = "Ulme", recibe = "Ruy", nivel = 26, nivelRec = 26, previa = "cens5",
 		objetivos = { { tipo = "matar", monstruo = "Cosme Tres Dedos", n = 1, texto = "Cosme Tres Dedos, en su palafito de los Canales" } },
-		recompensa = { exp = 10000, oro = 120, elegir = porClase(E24, 2, "cuerpo", "piernas") },
+		recompensa = { exp = 10000, oro = 120, elegir = porClase(E24, 1, "cuerpo", "piernas") },
 		intro = "Cosme Tres Dedos manda en los Canales. Vive en el palafito del este, el de entramado oscuro. Acaba con él y llévale sus cartas a Ruy: la Liga querrá saber a quién le vendía.",
 		progreso = "El palafito de Cosme está al este de los Canales, al final de las tablas. Echa la red: aléjate de él cuando la lance.",
 		final = "Turba y anguila de estraperlo a un comprador del malecón de Vigilia. Ladrones corrientes, nada de ceniza. Pero ese comprador... esa letra ya la he visto en las cajas del puerto.",
@@ -327,7 +327,7 @@ local LISTA = {
 		id = "cens11", nombre = "Tragajuncos", zona = "Marismas de Cenagal",
 		da = "Fenna", recibe = "Fenna", nivel = 28, nivelRec = 28, previa = "cens10",
 		objetivos = { { tipo = "matar", monstruo = "Tragajuncos", n = 1, texto = "Tragajuncos, en su islote del Bosque Ahogado", donde = punto("tragajuncos", 5) } },
-		recompensa = { exp = 7000, oro = 150, elegir = { [1] = { con(E28.tela.cabeza, 2) }, [2] = { con(E28.tela.cabeza, 2) }, [3] = { con(E28.cuero.cabeza, 2) }, [4] = { con(E28.placas.cabeza, 2) } } },
+		recompensa = { exp = 7000, oro = 150, elegir = { [1] = { con(E28.tela.cabeza, 1) }, [2] = { con(E28.tela.cabeza, 1) }, [3] = { con(E28.cuero.cabeza, 1) }, [4] = { con(E28.placas.cabeza, 1) } } },
 		intro = "En el islote del este del Bosque Ahogado vive algo que se traga a los turberos enteros. Sale cada tanto. Si se traga a alguien de tu grupo, pegadle hasta que lo suelte.",
 		progreso = "El islote está al sureste del Bosque Ahogado, al final de la pasarela del islote. Tragajuncos aparece cada tres cuartos de hora.",
 		final = "¿Muerto? Lo apunto en el mapa con una cruz bien grande.",

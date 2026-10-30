@@ -5,7 +5,7 @@
 -- Nodos de «recoger»: los añade costa/plano.lua (generado por construir_costa.mts); las campanas de boya cuentan desde
 -- costa/niebla.lua (Misiones.recogerExterno). Áreas de «llegar»: CostaPlano.areas, leídas en tiempo de juego.
 -- Hasta que se publique el mapa, la cadena no se ofrece (disponibleSi = mapaPublicado). Equipo a elegir: nivel 34
--- (calidad rara) y 38 (épica, «El Capitán Neral»): scripts/generar-items.py, AJUSTES_COSTA → otmmo_equipo.
+-- y 38 («El Capitán Neral»), calidad poco común desde el 30-oct (botín por tramos: la dungeon da más): scripts/generar-items.py, AJUSTES_COSTA → otmmo_equipo.
 -- Pistas narrativas (§8): un faro verdadero tiene cadencia; las luces falsas imitan a Vigilia; la ceniza repite lo
 -- último que se leyó; hubo nueve faros y sus demoras convergen en el cabo de Vigilia. Nunca: Pozo, memoria, Cónclave, Edric.
 
@@ -110,7 +110,7 @@ local LISTA = {
 			{ tipo = "recoger", objeto = "farol", n = 3, texto = "Faroles falsos apagados en los Altos del Raque" },
 			{ tipo = "matar", monstruo = "Farolero Raquero", n = 6, texto = "Faroleros raqueros" },
 		},
-		recompensa = { exp = 18000, oro = 150, elegir = porClase(E34, 2, "cabeza", "piernas") },
+		recompensa = { exp = 18000, oro = 150, elegir = porClase(E34, 1, "cabeza", "piernas") },
 		intro = "De noche hay luces en los Altos del Raque que no son estrellas. Apaga tres faroles y espanta a los faroleros. Luego cuéntaselo a Baltasar.",
 		progreso = "Los Altos del Raque son la meseta al sur del Camino de la Playa; se sube por la rampa de la Playa o por la de las Rocas.",
 		final = "Faroles con la cadencia de Vigilia... Los barcos creen que llegan a puerto. Esos naufragios no eran mala suerte.",
@@ -161,8 +161,8 @@ local LISTA = {
 		},
 		recompensa = {
 			exp = 20000, oro = 180,
-			elegir = { [1] = { con(E34.arma[1], 2), con(E34.tela.cuerpo, 2) }, [2] = { con(E34.arma[2], 2), con(E34.tela.cuerpo, 2) },
-				[3] = { con(E34.arma[3], 2), con(E34.cuero.cuerpo, 2) }, [4] = { con(E34.arma[4], 2), con(E34.placas.cuerpo, 2) } },
+			elegir = { [1] = { con(E34.arma[1], 1), con(E34.tela.cuerpo, 1) }, [2] = { con(E34.arma[2], 1), con(E34.tela.cuerpo, 1) },
+				[3] = { con(E34.arma[3], 1), con(E34.cuero.cuerpo, 1) }, [4] = { con(E34.arma[4], 1), con(E34.placas.cuerpo, 1) } },
 		},
 		intro = "El Hollín tiene un agente en la Cala Negra: Silvestre Tiznado. Compra lo que los raqueros sacan del mar. Quítale lo que compró y llévaselo a Jacinta.",
 		progreso = "El Almacén de la Cala Negra está al sur de la Playa, junto a la ensenada. Silvestre vuelve cada diez minutos.",
@@ -199,8 +199,8 @@ local LISTA = {
 		objetivos = { { tipo = "matar", monstruo = "Capitan Neral", n = 1, texto = "El Capitán Neral, en el Bastión del Campanario Hundido (grupo de 4)", donde = punto("portal_bastion") } },
 		recompensa = {
 			exp = 24000, oro = 300,
-			elegir = { [1] = { con(E38.arma[1], 3), con(E38.tela.cuerpo, 3) }, [2] = { con(E38.arma[2], 3), con(E38.tela.cuerpo, 3) },
-				[3] = { con(E38.arma[3], 3), con(E38.cuero.cuerpo, 3) }, [4] = { con(E38.arma[4], 3), con(E38.placas.cuerpo, 3) } },
+			elegir = { [1] = { con(E38.arma[1], 1), con(E38.tela.cuerpo, 1) }, [2] = { con(E38.arma[2], 1), con(E38.tela.cuerpo, 1) },
+				[3] = { con(E38.arma[3], 1), con(E38.cuero.cuerpo, 1) }, [4] = { con(E38.arma[4], 1), con(E38.placas.cuerpo, 1) } },
 		},
 		intro = "Al final de la Escollera, en lo que queda del Bastión, Neral guarda la carta. Reúne un grupo: él no pelea solo y su cámara tiene una brecha al mar. Una luz verdadera late; las suyas solo brillan.",
 		progreso = "La Escollera sale de las Rocas de la Campana hacia el farallón del Bastión, en la ensenada. Grupo de 2 a 4.",
@@ -225,7 +225,7 @@ local LISTA = {
 			{ tipo = "recoger", objeto = "cuaderno", n = 1, texto = "El cuaderno de bitácora" },
 			{ tipo = "recoger", objeto = "badajo", n = 1, texto = "El badajo de su campana" },
 		},
-		recompensa = { exp = 14000, oro = 100, elegir = { [1] = { con(E34.tela.cuerpo, 2) }, [2] = { con(E34.tela.cuerpo, 2) }, [3] = { con(E34.cuero.cuerpo, 2) }, [4] = { con(E34.placas.cuerpo, 2) } } },
+		recompensa = { exp = 14000, oro = 100, elegir = { [1] = { con(E34.tela.cuerpo, 1) }, [2] = { con(E34.tela.cuerpo, 1) }, [3] = { con(E34.cuero.cuerpo, 1) }, [4] = { con(E34.placas.cuerpo, 1) } } },
 		alCompletar = marca(ST_BADAJO),
 		intro = "La Gaviota Parda era el barco de mi marido. Está en el Cementerio de Barcos de la Playa. La campana de la puerta es la suya; el badajo se quedó allí. Y su cuaderno. ¿Me los traes?",
 		progreso = "El pecio de La Gaviota Parda tiene un cartel con su nombre, en la Playa de los Naufragios.",
@@ -350,7 +350,7 @@ local LISTA = {
 		id = "coss13", nombre = "La Vieja Pinza", zona = Z,
 		da = "Tadeo", recibe = "Tadeo", nivel = 37, nivelRec = 37, previa = "cos6",
 		objetivos = { { tipo = "matar", monstruo = "Vieja Pinza", n = 1, texto = "La Vieja Pinza, en el Cementerio de Barcos", donde = punto("vieja_pinza") } },
-		recompensa = { exp = 12000, oro = 150, elegir = { [1] = { con(E34.arma[1], 2) }, [2] = { con(E34.arma[2], 2) }, [3] = { con(E34.arma[3], 2) }, [4] = { con(E34.arma[4], 2) } } },
+		recompensa = { exp = 12000, oro = 150, elegir = { [1] = { con(E34.arma[1], 1) }, [2] = { con(E34.arma[2], 1) }, [3] = { con(E34.arma[3], 1) }, [4] = { con(E34.arma[4], 1) } } },
 		intro = "Hay un cangrejo en el Cementerio de Barcos del tamaño de un bote. Cuando se encoge para embestir, cortadle la carga una y otra vez hasta que se dé la vuelta.",
 		progreso = "La Vieja Pinza sale entre los cascos del Cementerio de Barcos cada tres cuartos de hora.",
 		final = "¿Muerta? Con su caparazón hago un escudo que no lo rompe ni Neral.",

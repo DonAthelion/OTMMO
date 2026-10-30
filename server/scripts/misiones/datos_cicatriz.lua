@@ -5,7 +5,7 @@
 -- Nodos de «recoger»: los añade cicatriz/plano.lua (generado por construir_cicatriz.mts); los Ojos de Sol cuentan desde
 -- cicatriz/ojos.lua (Misiones.recogerExterno: «esquirla», «ojo_sol», «foco»). Áreas de «llegar»: CicatrizPlano.areas.
 -- Hasta que se publique el mapa, la cadena no se ofrece (disponibleSi = mapaPublicado). Equipo a elegir: nivel 44
--- (calidad rara) y 48 (épica, «Maese Urd»): scripts/generar-items.py, AJUSTES_CICATRIZ → otmmo_equipo.
+-- y 48 («Maese Urd»), calidad poco común desde el 30-oct (botín por tramos: la dungeon da más): scripts/generar-items.py, AJUSTES_CICATRIZ → otmmo_equipo.
 -- Hollín Alto es una ciudad enana (cambio del 25-oct): fundidores y vidrieros enanos; Maese Urd, enano vivo.
 -- Pistas narrativas (§9): las lentes se hacían en el Sol Roto con vidrio y ceniza gris; el vidrio fija la cadencia; el Sol
 -- Roto se rompió la noche de los ocho fuegos (la Cicatriz); el Hollín paga por mantenerlo encendido y a él le pagan
@@ -114,7 +114,7 @@ local LISTA = {
 			{ tipo = "recoger", objeto = "esquirla", n = 4, texto = "Esquirlas de lente: orienta Ojos de Sol hacia su cuenco", donde = cuenco(1) },
 			{ tipo = "matar", monstruo = "Elemental de Destello", n = 8, texto = "Elementales de destello" },
 		},
-		recompensa = { exp = 26000, oro = 200, elegir = porClase(E44, 2, "cabeza", "piernas") },
+		recompensa = { exp = 26000, oro = 200, elegir = porClase(E44, 1, "cabeza", "piernas") },
 		intro = "Los Ojos de Sol son lentes rotas que aún concentran la luz. Si enderezas uno hacia su cuenco, suelta una esquirla. Cuatro. Y cuidado: escupen destellos, y los elementales de destello viven de ellos.",
 		progreso = "Los Ojos de Sol están en la Cicatriz, alrededor del Lago de Vidrio, y en la Cantera. Úsalos para orientarlos.",
 		final = "Mira la esquirla al trasluz... tiene grabado un ritmo: tres y uno. La luz de Vigilia, metida en vidrio. Donde cae el sol, el vidrio se ablanda: con tres Ojos en un cuenco se enciende un Foco.",
@@ -165,8 +165,8 @@ local LISTA = {
 		},
 		recompensa = {
 			exp = 30000, oro = 230,
-			elegir = { [1] = { con(E44.arma[1], 2), con(E44.tela.cuerpo, 2) }, [2] = { con(E44.arma[2], 2), con(E44.tela.cuerpo, 2) },
-				[3] = { con(E44.arma[3], 2), con(E44.cuero.cuerpo, 2) }, [4] = { con(E44.arma[4], 2), con(E44.placas.cuerpo, 2) } },
+			elegir = { [1] = { con(E44.arma[1], 1), con(E44.tela.cuerpo, 1) }, [2] = { con(E44.arma[2], 1), con(E44.tela.cuerpo, 1) },
+				[3] = { con(E44.arma[3], 1), con(E44.cuero.cuerpo, 1) }, [4] = { con(E44.arma[4], 1), con(E44.placas.cuerpo, 1) } },
 		},
 		intro = "Zafra Sin Dedos lleva las cuentas del Hollín desde un campamento en los Hornos. Quítale el libro. Orsa sabrá leer los nombres: todos beben en su posada.",
 		progreso = "El campamento del Hollín está en los Hornos Muertos, al sur de la meseta. Zafra vuelve cada diez minutos.",
@@ -202,8 +202,8 @@ local LISTA = {
 		objetivos = { { tipo = "matar", monstruo = "Maese Urd", n = 1, texto = "Maese Urd, en la Fundición del Sol Roto (grupo de 4)", donde = punto("portal_fundicion") } },
 		recompensa = {
 			exp = 36000, oro = 320,
-			elegir = { [1] = { con(E48.arma[1], 3), con(E48.tela.cuerpo, 3) }, [2] = { con(E48.arma[2], 3), con(E48.tela.cuerpo, 3) },
-				[3] = { con(E48.arma[3], 3), con(E48.cuero.cuerpo, 3) }, [4] = { con(E48.arma[4], 3), con(E48.placas.cuerpo, 3) } },
+			elegir = { [1] = { con(E48.arma[1], 1), con(E48.tela.cuerpo, 1) }, [2] = { con(E48.arma[2], 1), con(E48.tela.cuerpo, 1) },
+				[3] = { con(E48.arma[3], 1), con(E48.cuero.cuerpo, 1) }, [4] = { con(E48.arma[4], 1), con(E48.placas.cuerpo, 1) } },
 		},
 		intro = "La Fundición está al pie de los riscos de la Cantera, dentro del anillo de espejos. Maese Urd no deja de fundir y tiene a su capataz y a su vidriera. Reúne un grupo. Y si ves a mi hermano Tobías allá abajo... tráelo.",
 		progreso = "La entrada de la Fundición está en el centro del anillo de espejos rotos, en la Cantera. Grupo de 2 a 4.",
@@ -231,7 +231,7 @@ local LISTA = {
 			{ tipo = "recoger", objeto = "cuaderno_tobias", n = 1, texto = "El cuaderno de Tobías, en los Hornos Muertos" },
 			{ tipo = "recoger", objeto = "martillo_tobias", n = 1, texto = "El martillo de Tobías" },
 		},
-		recompensa = { exp = 22000, oro = 160, elegir = { [1] = { con(E44.tela.cuerpo, 2) }, [2] = { con(E44.tela.cuerpo, 2) }, [3] = { con(E44.cuero.cuerpo, 2) }, [4] = { con(E44.placas.cuerpo, 2) } } },
+		recompensa = { exp = 22000, oro = 160, elegir = { [1] = { con(E44.tela.cuerpo, 1) }, [2] = { con(E44.tela.cuerpo, 1) }, [3] = { con(E44.cuero.cuerpo, 1) }, [4] = { con(E44.placas.cuerpo, 1) } } },
 		intro = "El martillo del hogar está tibio porque lo caliento cada noche, para que mi hermano Tobías lo encuentre así al volver. Bajó a los Hornos a pagar una deuda con el Hollín. Su cuaderno y su martillo de verdad deben de seguir allí.",
 		progreso = "El cuaderno y el martillo de Tobías están en los Hornos Muertos, al sureste del campamento del Hollín.",
 		final = "«Esto ya no se apaga solo.» Su letra. (Orsa cuelga el martillo de Tobías junto al otro, sobre el hogar.) Si alguna vez lo ves en la Fundición... sácalo de ahí.",
@@ -351,7 +351,7 @@ local LISTA = {
 		id = "cics13", nombre = "El Abuelo Cascajo", zona = Z,
 		da = "Brandal", recibe = "Brandal", nivel = 46, nivelRec = 46, previa = "cic4",
 		objetivos = { { tipo = "matar", monstruo = "Abuelo Cascajo", n = 1, texto = "El Abuelo Cascajo, junto al Lago de Vidrio", donde = punto("cascajo") } },
-		recompensa = { exp = 18000, oro = 200, elegir = { [1] = { con(E44.arma[1], 2) }, [2] = { con(E44.arma[2], 2) }, [3] = { con(E44.arma[3], 2) }, [4] = { con(E44.arma[4], 2) } } },
+		recompensa = { exp = 18000, oro = 200, elegir = { [1] = { con(E44.arma[1], 1) }, [2] = { con(E44.arma[2], 1) }, [3] = { con(E44.arma[3], 1) }, [4] = { con(E44.arma[4], 1) } } },
 		intro = "Hay un escarabajo viejo con un caparazón de vidrio que no lo rompe ni mi mejor martillo. Solo se abre cuando le da de lleno el destello de un Ojo de Sol: que alguien oriente uno mientras está cerca.",
 		progreso = "El Abuelo Cascajo sale a la orilla sur del Lago de Vidrio cada tres cuartos de hora. Hay Ojos de Sol a pocos pasos.",
 		final = "¿Muerto? Con su caparazón hago un yunque que canta.",

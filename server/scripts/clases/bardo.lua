@@ -53,7 +53,7 @@ for id = 60113, 60125 do Bardo.FAMILIA_ID[id] = "disonancia" end
 for id = 60126, 60138 do Bardo.FAMILIA_ID[id] = "himno" end
 
 -- Escalera de instrumentos: 13 tramos por familia (nivel para equiparlo); el id es base + tramo - 1.
-Bardo.TRAMOS = { 1, 8, 13, 20, 30, 40, 50, 60, 70, 80, 90, 98, 100 }
+Bardo.TRAMOS = { 1, 8, 13, 17, 28, 38, 48, 58, 68, 78, 88, 98, 100 } -- 30-oct: los niveles de las piezas de dungeon (scripts/generar-items.py, botín por tramos)
 Bardo.BASE = { guerra = 60100, disonancia = 60113, himno = 60126 }
 Bardo.FAMILIAS = { "guerra", "disonancia", "himno" }
 local RAMA_FAMILIA = { cancion_guerra = "guerra", disonancia = "disonancia", himno = "himno" }

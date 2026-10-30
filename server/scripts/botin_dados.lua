@@ -309,7 +309,7 @@ function BotinDados.repartir(o)
 	if #jugadores == 0 then
 		return 0
 	end
-	local piezas = elegirPiezas(conBardo(o.pool, jugadores), jugadores, o.piezas or 2)
+	local piezas = (o.piezas or 2) > 0 and elegirPiezas(conBardo(o.pool, jugadores), jugadores, o.piezas or 2) or {}
 	-- Montura de botín (monturas/monturas.lua): una tirada propia y como máximo UNA por muerte, aparte de las piezas.
 	local trofeo = Monturas and Monturas.sacarBotin and Monturas.sacarBotin(o.jefe)
 	if trofeo then

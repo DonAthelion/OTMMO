@@ -4,14 +4,14 @@
   1,
   8,
   13,
-  20,
-  30,
-  40,
-  50,
-  60,
-  70,
-  80,
-  90,
+  17,
+  28,
+  38,
+  48,
+  58,
+  68,
+  78,
+  88,
   98,
   100
  ],
@@ -59,7 +59,7 @@
   {
    "id": 60143,
    "familia": "pistolas",
-   "nivel": 20,
+   "nivel": 17,
    "nombre": "pistolas de hueso",
    "plural": "pistolas de hueso",
    "articulo": "unas",
@@ -73,7 +73,7 @@
   {
    "id": 60144,
    "familia": "pistolas",
-   "nivel": 30,
+   "nivel": 28,
    "nombre": "pistolas del fango",
    "plural": "pistolas del fango",
    "articulo": "unas",
@@ -87,7 +87,7 @@
   {
    "id": 60145,
    "familia": "pistolas",
-   "nivel": 40,
+   "nivel": 38,
    "nombre": "pistolas de niebla",
    "plural": "pistolas de niebla",
    "articulo": "unas",
@@ -101,7 +101,7 @@
   {
    "id": 60146,
    "familia": "pistolas",
-   "nivel": 50,
+   "nivel": 48,
    "nombre": "pistolas de vidrio",
    "plural": "pistolas de vidrio",
    "articulo": "unas",
@@ -115,7 +115,7 @@
   {
    "id": 60147,
    "familia": "pistolas",
-   "nivel": 60,
+   "nivel": 58,
    "nombre": "pistolas de corteza",
    "plural": "pistolas de corteza",
    "articulo": "unas",
@@ -129,7 +129,7 @@
   {
    "id": 60148,
    "familia": "pistolas",
-   "nivel": 70,
+   "nivel": 68,
    "nombre": "pistolas de micelio",
    "plural": "pistolas de micelio",
    "articulo": "unas",
@@ -143,7 +143,7 @@
   {
    "id": 60149,
    "familia": "pistolas",
-   "nivel": 80,
+   "nivel": 78,
    "nombre": "pistolas del viento roto",
    "plural": "pistolas del viento roto",
    "articulo": "unas",
@@ -157,7 +157,7 @@
   {
    "id": 60150,
    "familia": "pistolas",
-   "nivel": 90,
+   "nivel": 88,
    "nombre": "pistolas de Ardamar",
    "plural": "pistolas de Ardamar",
    "articulo": "unas",
@@ -239,7 +239,7 @@
   {
    "id": 60156,
    "familia": "rifle",
-   "nivel": 20,
+   "nivel": 17,
    "nombre": "rifle de hueso",
    "plural": "rifles de hueso",
    "articulo": "un",
@@ -253,7 +253,7 @@
   {
    "id": 60157,
    "familia": "rifle",
-   "nivel": 30,
+   "nivel": 28,
    "nombre": "rifle de juncos",
    "plural": "rifles de juncos",
    "articulo": "un",
@@ -267,7 +267,7 @@
   {
    "id": 60158,
    "familia": "rifle",
-   "nivel": 40,
+   "nivel": 38,
    "nombre": "rifle de las campanas",
    "plural": "rifles de las campanas",
    "articulo": "un",
@@ -281,7 +281,7 @@
   {
    "id": 60159,
    "familia": "rifle",
-   "nivel": 50,
+   "nivel": 48,
    "nombre": "rifle de vidrio",
    "plural": "rifles de vidrio",
    "articulo": "un",
@@ -295,7 +295,7 @@
   {
    "id": 60160,
    "familia": "rifle",
-   "nivel": 60,
+   "nivel": 58,
    "nombre": "rifle de corteza",
    "plural": "rifles de corteza",
    "articulo": "un",
@@ -309,7 +309,7 @@
   {
    "id": 60161,
    "familia": "rifle",
-   "nivel": 70,
+   "nivel": 68,
    "nombre": "rifle de esporas",
    "plural": "rifles de esporas",
    "articulo": "un",
@@ -323,7 +323,7 @@
   {
    "id": 60162,
    "familia": "rifle",
-   "nivel": 80,
+   "nivel": 78,
    "nombre": "rifle del viento",
    "plural": "rifles del viento",
    "articulo": "un",
@@ -337,7 +337,7 @@
   {
    "id": 60163,
    "familia": "rifle",
-   "nivel": 90,
+   "nivel": 88,
    "nombre": "rifle de Ardamar",
    "plural": "rifles de Ardamar",
    "articulo": "un",
@@ -419,7 +419,7 @@
   {
    "id": 60169,
    "familia": "metralleta",
-   "nivel": 20,
+   "nivel": 17,
    "nombre": "metralleta del Rey Hueco",
    "plural": "metralletas del Rey Hueco",
    "articulo": "una",
@@ -433,7 +433,7 @@
   {
    "id": 60170,
    "familia": "metralleta",
-   "nivel": 30,
+   "nivel": 28,
    "nombre": "metralleta del fango",
    "plural": "metralletas del fango",
    "articulo": "una",
@@ -447,7 +447,7 @@
   {
    "id": 60171,
    "familia": "metralleta",
-   "nivel": 40,
+   "nivel": 38,
    "nombre": "metralleta de niebla",
    "plural": "metralletas de niebla",
    "articulo": "una",
@@ -461,7 +461,7 @@
   {
    "id": 60172,
    "familia": "metralleta",
-   "nivel": 50,
+   "nivel": 48,
    "nombre": "metralleta de vidrio",
    "plural": "metralletas de vidrio",
    "articulo": "una",
@@ -475,7 +475,7 @@
   {
    "id": 60173,
    "familia": "metralleta",
-   "nivel": 60,
+   "nivel": 58,
    "nombre": "metralleta de corteza",
    "plural": "metralletas de corteza",
    "articulo": "una",
@@ -489,7 +489,7 @@
   {
    "id": 60174,
    "familia": "metralleta",
-   "nivel": 70,
+   "nivel": 68,
    "nombre": "metralleta de micelio",
    "plural": "metralletas de micelio",
    "articulo": "una",
@@ -503,7 +503,7 @@
   {
    "id": 60175,
    "familia": "metralleta",
-   "nivel": 80,
+   "nivel": 78,
    "nombre": "metralleta del viento",
    "plural": "metralletas del viento",
    "articulo": "una",
@@ -517,7 +517,7 @@
   {
    "id": 60176,
    "familia": "metralleta",
-   "nivel": 90,
+   "nivel": 88,
    "nombre": "metralleta de Ardamar",
    "plural": "metralletas de Ardamar",
    "articulo": "una",

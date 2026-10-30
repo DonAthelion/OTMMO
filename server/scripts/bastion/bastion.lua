@@ -70,12 +70,18 @@ Bastion.bonoXp = bonoXp
 
 -- Botín: piezas de nivel 38 de la Costa (scripts/generar-items.py, AJUSTES_COSTA), calidad de Equipo.
 local BOTIN = {
-	[4] = { { 7402, "mandoble de Neral" }, { 3391, "yelmo del Bastión" }, { 8050, "peto del Campanario" } },
-	[2] = { { 8084, "vara de la Rompiente" }, { 9103, "sombrero del Archivero" }, { 10438, "manto de las nueve cadencias" } },
-	[1] = { { 8092, "varita de la cadencia" }, { 9103, "sombrero del Archivero" }, { 10438, "manto de las nueve cadencias" } },
-	[3] = { { 8027, "arco de la Liga" }, { 10384, "coraza de la Rompiente" } },
+	[4] = { { 7402, "mandoble de Neral" }, { 3391, "yelmo del Bastión" }, { 8050, "peto del Campanario" }, { 645, "grebas del Bastión" }, { 6131, "escudo del Campanario" } },
+	[2] = { { 8084, "vara de la Rompiente" }, { 9103, "sombrero del Archivero" }, { 10438, "manto de las nueve cadencias" }, { 822, "calzas de las Cadencias" } },
+	[1] = { { 8092, "varita de la cadencia" }, { 9103, "sombrero del Archivero" }, { 10438, "manto de las nueve cadencias" }, { 822, "calzas de las Cadencias" } },
+	[3] = { { 8027, "arco de la Liga" }, { 10384, "coraza de la Rompiente" }, { 6096, "sombrero de la Rompiente" }, { 24404, "perneras de la Rompiente" } },
 }
 BOTIN[11] = BOTIN[1]
+-- Pies, collar y anillo: para todas las clases (30-oct, botín por tramos; bonus en scripts/generar-items.py, DUNGEON_NUEVAS)
+for _, voc in ipairs({ 1, 2, 3, 4 }) do
+	for _, pieza in ipairs({ { 3554, "botas de la Escollera" }, { 3014, "amuleto de las nueve cadencias" }, { 3006, "anillo de Neral" } }) do
+		table.insert(BOTIN[voc], pieza)
+	end
+end
 EquipoFuentes = EquipoFuentes or {}
 for _, lista in pairs(BOTIN) do
 	for _, pieza in ipairs(lista) do
@@ -372,7 +378,7 @@ local function breaMuere(inst)
 	inst:encender(PL().luces.s2)
 	Cine.dialogo(inst:vivos(), "Brea", LOOK.brea, "El capitán... os hará encallar a todos...", 3000)
 	inst:avisar("Brea ha caído. La pasarela de la casa de botes, al este de la dársena, está abierta.")
-	botinJefe(inst, "Brea", { 60, 120 }, { { BRONCE, 1, 25 } }, 0)
+	botinJefe(inst, "Brea", { 60, 120 }, { { BRONCE, 1, 25 } }, 1) -- 30-oct: 1 pieza también (botín por tramos; en la heroica, 0: Heroica.SIN_PIEZAS)
 	inst:objetivos()
 end
 

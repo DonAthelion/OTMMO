@@ -465,12 +465,12 @@ AJUSTES.update(AJUSTES_RAIZ)
 AJUSTES_MICELIO = {
     # nivel 62 (rara: misiones de la cadena y secundarias)
     8040: {"tipo": "tela", "nivel": 62, "mana": 360, "vida": 120},                          # velvet mantle → manto de esporas
-    3571: {"tipo": "cuero", "nivel": 62, "vida": 260, "distancia": 6},                      # ranger's cloak → capa de cazador libre
+    3404: {"tipo": "cuero", "nivel": 62, "vida": 260, "distancia": 6},                      # leopard armor → capa de cazador libre (30-oct: era 3571, el de la Fortaleza)
     8862: {"tipo": "placas", "nivel": 62, "vida": 300, "escudo": 5},                        # yalahari armor → coraza de chitina
     3408: {"tipo": "placas", "nivel": 62, "vida": 140},                                     # bonelord helmet → yelmo de hueso de Candela
     16162: {"nivel": 62, "cuerpo": 7},                                                      # mycological mace → maza micológica
     7367: {"nivel": 62, "distancia": 7},                                                    # enchanted spear → lanza de hueso
-    3069: {"nivel": 62, "nivel_magico": 7},                                                 # necrotic rod → vara de micelio
+    47372: {"tipo": "arma", "clases": "2", "nivel": 62, "nivel_magico": 7},                 # amber wand → vara de micelio (30-oct: era 3069, la de Gorruk)
     25760: {"nivel": 62, "nivel_magico": 7},                                                # wand of darkness → varita de candela
     # nivel 68 (épica: «El Tasador» y el Archivo de los Nombres)
     8039: {"tipo": "tela", "nivel": 68, "mana": 400, "vida": 130},                          # dragon robe → túnica del Archivo
@@ -480,7 +480,7 @@ AJUSTES_MICELIO = {
     3389: {"tipo": "placas", "nivel": 68, "vida": 180, "armadura": 2},                      # demon legs → grebas de chitina
     7428: {"nivel": 68, "cuerpo": 8},                                                       # bonebreaker → quebrantahuesos
     16164: {"nivel": 68, "distancia": 8},                                                   # mycological bow → arco micológico
-    3066: {"nivel": 68, "nivel_magico": 8},                                                 # snakebite rod → vara de la Archivera
+    28717: {"tipo": "arma", "clases": "2", "nivel": 68, "nivel_magico": 8},                 # falcon wand → vara de la Archivera (30-oct: era 3066, la del kit)
     12603: {"nivel": 68, "nivel_magico": 8},                                                # wand of dimensions → varita del Recibo
 }
 AJUSTES.update(AJUSTES_MICELIO)
@@ -709,11 +709,11 @@ PAREJAS_TRAMOS = {
     25700: (16096, "arma", '1,11', None),   # Varita de Savia
     # Bóvedas de Micelio (oficio 12, personaje 60)
     29418: (8040, "tela", None, None),   # Túnica de Chitina
-    27648: (3571, "cuero", None, None),   # Jubón de Chitina
+    27648: (3404, "cuero", None, None),   # Jubón de Chitina
     8056: (8862, "placas", None, None),   # Coraza de Chitina
     7422: (16162, "arma", '4', None),   # Martillo de Chitina
     14246: (7367, "arma", '3', None),   # Arco de Chitina
-    49887: (3069, "arma", '2', None),   # Vara de Chitina
+    49887: (47372, "arma", '2', None),   # Vara de Chitina
     28825: (25760, "arma", '1,11', None),   # Varita de Chitina
     # Mesetas del Viento Roto (oficio 13, personaje 70)
     22535: (11687, "tela", None, None),   # Túnica del Vendaval
@@ -731,19 +731,134 @@ PAREJAS_TRAMOS = {
     22867: (20086, "arma", '3', None),   # Ballesta de la Puerta
     43886: (35521, "arma", '2', None),   # Vara de la Puerta
     28826: (35522, "arma", '1,11', None),   # Varita de la Puerta
+    # Umbral de Brasa (oficio 15, personaje 90; 30-oct, auditoría del botín: el tramo 90-100 no tenía equipo de crafteo)
+    22536: (22534, "tela", None, None),   # Túnica de Brasa (thundermind raiment)
+    16110: (22530, "cuero", None, None),   # Jubón de Brasa (prismatic armor)
+    22519: (22518, "placas", None, None),   # Coraza de Brasa (fireheart hauberk)
+    8097: (8096, "arma", '4', None),   # Hacha de Brasa (solar axe)
+    27456: (49520, "arma", '3', None),   # Ballesta de Brasa (crossbow of destruction)
+    49884: (49529, "arma", '2', None),   # Vara de Brasa (siphoning inferniarch wand)
+    49883: (49528, "arma", '1,11', None),   # Varita de Brasa (draining inferniarch wand)
 }
 for _c, (_p, _t, _cl, _n) in PAREJAS_TRAMOS.items():
     AJUSTES[_c] = {"tipo": _t, "nivel": _n or AJUSTES[_p]["nivel"]}
     if _cl:
         AJUSTES[_c]["clases"] = _cl
-MIGRACION = "raid-farero-120"  # 28-oct: añade las piezas de índice 120 de la raid (antes «crafteo-tramos»)
+# ── Botín por tramos (30-oct; vault OT-MMO/equipo/auditoria-botin.md, scripts/generar-botin.py) ─────────────────────
+# Escalera de cada tramo: monstruos < misiones ≈ crafteo < DUNGEON (fuente principal) < heroica 110 < raid 120.
+# 1) Un id = un nivel: 3571 (capa de la Fortaleza, 8), 3069 (vara de Gorruk, 19) y 3066 (vara del kit del Druida, 1) se
+#    usaban también en el Micelio y el Archivo con nivel 62/68 y quedaban sin poder equiparse donde se dan primero. Vuelven a
+#    su nivel; el Micelio y el Archivo usan piezas propias (AJUSTES_MICELIO: 3404, 47372, 28717).
+AJUSTES_BOTIN = {3571: dict(AJUSTES[3571]), 3066: dict(AJUSTES[3066]), 3069: {"nivel": 19}}
+# Daño de varitas y varas (va en items.xml): las de las dungeons suben con el tramo, como los instrumentos de Disonancia del
+# mismo nivel (arte/bardo/instrumentos.json). Las varas nuevas del Micelio y el Archivo (antes 3069, 23-37, y 3066, 8-18) y
+# las de Tibia que rompían la escalera: Cripta 23-37 (por debajo de las de misión de su región, 37-53), Fundición igual que
+# el Bastión, Archivo 44-62 (por debajo del Santuario) y Palacio por debajo de la Batería.
+DANIO_BOTIN = {47372: {"fromDamage": 80, "toDamage": 100}, 28717: {"fromDamage": 80, "toDamage": 100},
+               12603: {"fromDamage": 80, "toDamage": 100}, 8093: {"fromDamage": 40, "toDamage": 56}, 8083: {"fromDamage": 40, "toDamage": 56},
+               8094: {"fromDamage": 60, "toDamage": 80}, 12732: {"fromDamage": 60, "toDamage": 80},
+               27457: {"fromDamage": 88, "toDamage": 110}, 27458: {"fromDamage": 88, "toDamage": 110}}
+# 2) La Cripta del Rey Hueco (dungeon 22-26) soltaba piezas de nivel 20, por debajo de las de misión de su región (24):
+#    pasan a 24 (el centro de su rango, como el resto de dungeons) con vida y maná ×1,2.
+CRIPTA = [22757, 8037, 32618, 8093, 8083, 51260, 17846, 10387, 7378, 5741, 3381, 3382, 3441, 3324]
+
+
+def _r5(x):
+    return int(5 * round(x / 5)) if x > 0 else 0
+
+
+for _i in CRIPTA:
+    _a = dict(AJUSTES[_i])
+    _a["nivel"] = 24
+    for _k in ("vida", "mana"):
+        if _a.get(_k, 0) > 0:
+            _a[_k] = _r5(_a[_k] * 1.2)
+    AJUSTES_BOTIN[_i] = _a
+# 3) Cada dungeon da TODAS las ranuras a las 7 clases (Bardo y Gunslinger: el cuero del Cazador y su arma en lugar del
+#    arco, botin_dados.lua). Piezas nuevas por dungeon: (id, ranura, tipo). Pies, collar y anillo son para todas las clases
+#    (tipo «accesorio»): no hay botas de Tibia sin usar para dar unas por tipo de armadura en los 11 tramos. Los nombres en
+#    español van en el BOTIN de cada dungeon (server/scripts/<dungeon>/<dungeon>.lua).
+#    Bonus = proporción de los de la pieza de cuerpo de su tipo en ese mismo botín (ref: tela, cuero, placas).
+DUNGEON_NUEVAS = {
+    "fortaleza": (8, (7991, 3571, 3359), [(3556, "pies", "accesorio"), (3009, "collar", "accesorio"), (3063, "anillo", "accesorio")]),
+    "gorruk": (17, (8043, 7463, 3357), [(5461, "pies", "accesorio"), (3015, "collar", "accesorio"), (30279, "anillo", "accesorio")]),
+    "cripta": (24, (8037, 17846, 3381), [(19374, "pies", "accesorio"), (3018, "collar", "accesorio"), (18935, "anillo", "accesorio")]),
+    "abadia": (28, (3567, 8063, 21166), [(9383, "piernas", "tela"), (5918, "piernas", "cuero"), (3425, "escudo", "escudo"),
+                                         (32098, "pies", "accesorio"), (3016, "collar", "accesorio"), (21955, "anillo", "accesorio")]),
+    "bastion": (38, (10438, 10384, 8050), [(822, "piernas", "tela"), (6096, "cabeza", "cuero"), (24404, "piernas", "cuero"),
+                                           (645, "piernas", "placas"), (6131, "escudo", "escudo"), (3554, "pies", "accesorio"),
+                                           (3014, "collar", "accesorio"), (3006, "anillo", "accesorio")]),
+    "fundicion": (48, (811, 8052, 8049), [(3407, "cabeza", "tela"), (16106, "piernas", "tela"), (3395, "cabeza", "cuero"),
+                                          (14087, "piernas", "cuero"), (3384, "cabeza", "placas"), (3445, "escudo", "escudo"),
+                                          (4033, "pies", "accesorio"), (3013, "collar", "accesorio"), (3007, "anillo", "accesorio")]),
+    "santuario": (58, (824, 3394, 3360), [(9013, "cabeza", "tela"), (13996, "piernas", "tela"), (3406, "cabeza", "cuero"),
+                                          (35517, "piernas", "cuero"), (3432, "escudo", "escudo"), (22086, "pies", "accesorio"),
+                                          (3021, "collar", "accesorio"), (22170, "anillo", "accesorio")]),
+    "archivo": (68, (8039, 8060, 8061), [(12599, "cabeza", "tela"), (40595, "piernas", "tela"), (32630, "cabeza", "cuero"),
+                                         (40590, "piernas", "cuero"), (3418, "escudo", "escudo"), (21981, "pies", "accesorio"),
+                                         (3019, "collar", "accesorio"), (31306, "anillo", "accesorio")]),
+    "bateria": (78, (44623, 44622, 22526), [(21165, "cabeza", "tela"), (51266, "piernas", "tela"), (32100, "cabeza", "cuero"),
+                                            (16111, "piernas", "cuero"), (3433, "escudo", "escudo"), (10200, "pies", "accesorio"),
+                                            (21170, "collar", "accesorio"), (34080, "anillo", "accesorio")]),
+    "palacio": (88, (29423, 13994, 13993), [(8864, "cabeza", "tela"), (34092, "piernas", "tela"), (29427, "cabeza", "cuero"),
+                                            (8863, "piernas", "cuero"), (3419, "escudo", "escudo"), (3555, "pies", "accesorio"),
+                                            (3055, "collar", "accesorio"), (3245, "anillo", "accesorio")]),
+    "camara": (98, (39164, 8058, 8053), [(49533, "cabeza", "tela"), (22087, "piernas", "cuero"), (3439, "escudo", "escudo"),
+                                         (10201, "pies", "accesorio"), (22767, "collar", "accesorio"), (20182, "anillo", "accesorio")]),
+}
+
+
+def _bonus_nueva(nivel, ranura, tipo, ref):
+    """Bonus de una pieza nueva de dungeon a partir de las piezas de cuerpo de su botín (PROVISIONAL: medir con jugadores)."""
+    t, c, p = (AJUSTES_BOTIN.get(i) or AJUSTES[i] for i in ref)
+    b = {}
+    if tipo == "tela":
+        if ranura == "cabeza":
+            b = {"nivel_magico": max(1, round(nivel / 10)), "mana": _r5(t.get("mana", 0) * 0.2)}
+        else:  # piernas
+            b = {"mana": _r5(t.get("mana", 0) * 0.55), "vida": _r5(t.get("vida", 0) * 0.6)}
+    elif tipo == "cuero":
+        if ranura == "cabeza":
+            b = {"vida": _r5(c.get("vida", 0) * 0.5), "distancia": max(1, round(c.get("distancia", 0) * 0.4))}
+        else:
+            b = {"vida": _r5(c.get("vida", 0) * 0.55), "distancia": round(c.get("distancia", 0) * 0.25)}
+    elif tipo == "placas":
+        if ranura == "cabeza":
+            b = {"vida": _r5(p.get("vida", 0) * 0.48)}
+        else:
+            b = {"vida": _r5(p.get("vida", 0) * 0.52), "armadura": 2 if nivel >= 38 else 1}
+    elif tipo == "escudo":
+        b = {"escudo": max(1, round(p.get("escudo", 0) * 0.6)), "vida": _r5(p.get("vida", 0) * 0.25)}
+    elif ranura == "pies":
+        b = {"vida": max(5, _r5(c.get("vida", 0) * 0.2)), "mana": _r5(t.get("mana", 0) * 0.2), "velocidad": 2 + nivel // 25}
+    elif ranura == "collar":
+        b = {"vida": max(5, _r5(c.get("vida", 0) * 0.25)), "mana": max(5, _r5(t.get("mana", 0) * 0.25))}
+    elif ranura == "anillo":
+        b = {"vida": max(5, _r5(c.get("vida", 0) * 0.15)), "mana": max(5, _r5(t.get("mana", 0) * 0.15))}
+    return {k: v for k, v in b.items() if v}
+
+
+for _d, (_niv, _ref, _piezas) in DUNGEON_NUEVAS.items():
+    for _i, _ran, _tipo in _piezas:
+        assert _i not in AJUSTES, (_d, _i)
+        AJUSTES_BOTIN[_i] = {"tipo": _tipo, "clases": TIPO_CLASES[_tipo], "nivel": _niv, **_bonus_nueva(_niv, _ran, _tipo, _ref)}
+AJUSTES.update(AJUSTES_BOTIN)
+# 4) Índice de objeto para la puntuación (Equipo.puntuacion): heroicas y crafteo del Crisol 110, raid 120; el resto, su nivel.
+INDICE_OBJETO = {**dict.fromkeys(AJUSTES_HEROICA, 110), **dict.fromkeys(PAREJAS_CRAFTEO, 110), **dict.fromkeys(AJUSTES_RAID, 120)}
+# 5) Instrumentos del Bardo y armas del Gunslinger: su escalera (arte/bardo/instrumentos.json, arte/gunslinger/armas.json,
+#    Bardo.TRAMOS y Gunslinger.TRAMOS) pasa a los niveles de las piezas de dungeon (1, 8, 13, 17, 28, 38 … 88, 98, 100):
+#    antes el dungeon de nivel 36 les daba un arma de 30, por debajo del arco del Cazador (38) del mismo botín.
+
+MIGRACION = "botin-tramos"  # 30-oct: auditoría del botín por tramos (antes «raid-farero-120»)  # 28-oct: añade las piezas de índice 120 de la raid (antes «crafteo-tramos»)
 # semilla.lua tiene UNA sola EquipoMigracion: lleva las piezas de la Costa, la Cicatriz, la Raíz, el Micelio, las Mesetas y
 # Ardamar además de las del Umbral, para que una base que aún no aplicó «costa-30-40», «cicatriz-40-50», «raiz-50-60»,
 # «micelio-60-70», «mesetas-70-80» o «ardamar-80-90» las reciba igual (equipo.lua solo toca las filas que nadie ha editado:
 # en una base que ya las aplicó, esas filas tienen actualizado_por y no se repiten)
 # (desde «heroicas-110» también las del Umbral, «umbral-90-100», por la misma razón; desde «crafteo-110», las heroicas)
 MIGRACION_FILAS = {**AJUSTES_COSTA, **AJUSTES_CICATRIZ, **AJUSTES_RAIZ, **AJUSTES_MICELIO, **AJUSTES_MESETAS, **AJUSTES_ARDAMAR, **AJUSTES_UMBRAL,
-                   **AJUSTES_HEROICA, **dict.fromkeys(PAREJAS_CRAFTEO), **dict.fromkeys(PAREJAS_TRAMOS), **AJUSTES_RAID}
+                   **AJUSTES_HEROICA, **dict.fromkeys(PAREJAS_CRAFTEO), **dict.fromkeys(PAREJAS_TRAMOS), **AJUSTES_RAID,
+                   **AJUSTES_BOTIN}
+# (desde «botin-tramos» también los instrumentos y armas de clase, que cambian de nivel: se añaden en escribir_semilla)
 
 
 def clases_de(voc):
@@ -865,11 +980,14 @@ def escribir_semilla(filas):
     cols = ["tipo", "clases", "nivel", *COLUMNAS]
     lineas.append(f'EquipoMigracion = {{ nombre = "{MIGRACION}", filas = {{')
     por_id = {f["id"]: f for f in filas}
-    for item_id in sorted(MIGRACION_FILAS):   # las de la Etapa B y Cenagal («cenagal-20-30») ya se aplicaron
+    clase = {f["id"] for f in filas if 60100 <= f["id"] <= 60199}  # instrumentos y armas del Gunslinger (botin-tramos)
+    for item_id in sorted(set(MIGRACION_FILAS) | clase):   # las de la Etapa B y Cenagal («cenagal-20-30») ya se aplicaron
         f = por_id[item_id]
         lineas.append("\t{ " + ", ".join([str(item_id)] + [f'"{f[c]}"' if isinstance(f[c], str) else str(f[c]) for c in cols]) + " },")
     lineas.append("} }")
     lineas.append("-- Orden de EquipoMigracion.filas: id, " + ", ".join(cols))
+    # Índice de objeto (Equipo.puntuacion): solo las piezas cuyo índice no es su nivel para equipar.
+    lineas.append("EquipoIndice = { " + ", ".join(f"[{i}] = {n}" for i, n in sorted(INDICE_OBJETO.items())) + " }")
     SEMILLA.parent.mkdir(parents=True, exist_ok=True)
     SEMILLA.write_text("\n".join(lineas) + "\n", encoding="utf-8")
 
@@ -988,9 +1106,11 @@ def main():
     for c, (h, _t, _cl, _n) in PAREJAS_TRAMOS.items():
         m = re.search(rf'<item id="{h}"[^>]*(?<!/)>.*?</item>', xml, flags=re.S)
         d = dict(re.findall(r'key="(fromDamage|toDamage)" value="(\d+)"', m.group(0))) if m else {}
+        if h not in CRIPTA:  # la Cripta es pareja de las armas de nivel 17 de las Tierras Altas: su daño nuevo no se les pasa
+            d = {**d, **DANIO_BOTIN.get(h, {})}
         if len(d) == 2:
             danio_tramos[c] = {k: max(1, int(int(v) * FACTOR_TRAMOS + 0.5)) for k, v in d.items()}
-    for item_id, attrs in {**DANIO_CRAFTEO, **danio_tramos, **DANIO_RAID}.items():
+    for item_id, attrs in {**DANIO_CRAFTEO, **danio_tramos, **DANIO_RAID, **DANIO_BOTIN}.items():
         def danio(m, attrs=attrs):
             s = m.group(0)
             for k, v in attrs.items():
