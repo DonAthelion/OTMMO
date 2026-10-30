@@ -14,7 +14,7 @@
 -- Permisos (bits): 1 invitar, 2 expulsar, 4 editar rangos (nombres, permisos y cambiar el rango de otros), 8 carta.
 -- El Líder los tiene todos y no se le pueden quitar.
 --
--- Opcode extendido 140:
+-- Opcode extendido 142:
 --   servidor → «G|gid^nombre^carta^fundado^miRango^misPermisos^lider|id^nombre^nivel^permisos~...|nombre^nivel^voc^rango^enLinea~...|invitado~...»
 --              «N|gid^nombre^miembros^lider~...|coste^nivel»  sin gremio: invitaciones y requisitos para fundar
 --              «M|texto»  aviso para la ventana          «S»  ya no estás en el gremio (el cliente cierra el canal)
@@ -31,7 +31,7 @@
 Gremios = Gremios or {}
 local G = Gremios
 
-G.OPCODE = 140
+G.OPCODE = 142 -- 30-oct: el 140 es del Admin Panel (admin.lua)
 G.NIVEL = 20 -- nivel del líder para fundar
 G.COSTE = 5000 -- oro (mochila y banco), lo paga el líder al cerrar el acta
 G.FIRMAS = 2 -- fundadores además del líder
