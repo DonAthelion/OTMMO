@@ -270,7 +270,8 @@ function consoleController:onInit()
 
     -- tibia like hotkeys
     local gameRootPanel = modules.game_interface.getRootPanel()
-    Keybind.new("Chat Channel", "Next Channel", "Tab", "")
+    -- OT-MMO: Tab y Shift+Tab apuntan (game_apuntar); el canal se cambia con Av Pág / Re Pág o las flechas de la barra
+    Keybind.new("Chat Channel", "Next Channel", "PageDown", "")
     Keybind.bind("Chat Channel", "Next Channel", {
         {
           type = KEY_PRESS,
@@ -278,7 +279,7 @@ function consoleController:onInit()
         }
       }, consolePanel)
 
-    Keybind.new("Chat Channel", "Previous Channel", "Shift+Tab", "")
+    Keybind.new("Chat Channel", "Previous Channel", "PageUp", "")
     Keybind.bind("Chat Channel", "Previous Channel", {
         {
           type = KEY_PRESS,
@@ -1918,7 +1919,9 @@ function onTalk(name, level, mode, message, channelId, creaturePos)
         end
     else
         local channel = channels[channelId]
-        if not channel and (defaultMessage or channelId == 0) then
+        -- OT-MMO: lo hablado en el mapa (decir, gritar, NPC, monstruos) siempre al chat local. El canal de gremio de
+        -- Canary también es el 0: sin esto, al abrirlo, el chat local iba a la pestaña del gremio.
+        if (not channel and (defaultMessage or channelId == 0)) or (channelId == 0 and (defaultMessage or creaturePos)) then
             channel = tr('Local Chat')
         end
 

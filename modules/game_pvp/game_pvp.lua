@@ -398,10 +398,20 @@ local function filas(texto)
     return l
 end
 
+local rivales = {} -- [nombre] = true mientras dura la partida (game_apuntar: el Tab los incluye)
+
+function esRival(nombre)
+    return rivales[nombre] == true
+end
+
 local function pintarHud(p)
     local cab = partir(p[1], '^')
     local fase, seg, ceniza = cab[3], tonumber(cab[4]) or 0, cab[5] == '1'
     local mios, suyos = filas(p[2]), filas(p[3])
+    rivales = {}
+    if fase ~= 'F' then
+        for _, r in ipairs(suyos) do rivales[r.nombre] = true end
+    end
     local function vivos(l)
         local n = 0
         for _, x in ipairs(l) do if x.vivo then n = n + 1 end end
@@ -532,6 +542,7 @@ end
 
 local function onHud(protocol, opcode, buffer)
     if buffer:sub(1, 1) == 'S' then
+        rivales = {}
         return ocultar(hud, 300)
     end
     pintarHud(partir(buffer:sub(3), '|'))

@@ -1,0 +1,9 @@
+Module
+  name: game_consejos
+  description: OT-MMO - consejos del tutorial (la primera vez que pasa algo) y Libro de la Vigia (K)
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ catalogo, game_consejos ]
+  @onLoad: consejosController:init()
+  @onUnload: consejosController:terminate()

@@ -1,0 +1,9 @@
+Module
+  name: game_correo
+  description: OT-MMO - correo de la Liga del Puerto: buzones, bandeja, cartas con objetos y oro, aviso de carta nueva
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_correo ]
+  @onLoad: correoController:init()
+  @onUnload: correoController:terminate()

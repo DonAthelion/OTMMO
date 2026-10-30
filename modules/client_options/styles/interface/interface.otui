@@ -11,6 +11,29 @@ UIWidget
       id: enableHighlightMouseTarget
       !text: tr('Highlight mouse target')
 
+  // OT-MMO: consejos del tutorial (game_consejos). Se guardan por cuenta en el servidor.
+  SmallReversedQtPanel
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 7
+    height: 22
+
+    OptionCheckBox
+      id: consejosTutorial
+      !text: tr('Consejos del tutorial')
+      !tooltip: tr('Ventanitas que explican cada cosa la primera vez que pasa. Todas quedan en el Libro de la Vigía (K).')
+
+    QtButton
+      id: consejosReiniciar
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 4
+      width: 180
+      height: 18
+      !text: tr('Volver a ver los consejos')
+      @onClick: if modules.game_consejos then modules.game_consejos.reiniciar() end
+
   SmallReversedQtPanel
     anchors.left: parent.left
     anchors.right: parent.right

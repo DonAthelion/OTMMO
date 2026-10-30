@@ -1,0 +1,9 @@
+Module
+  name: game_tiendas
+  description: OT-MMO - tiendas de mercader: puestos del mercado, tiendas de venta y de compra, tienda sin conexión
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_tiendas ]
+  @onLoad: tiendasController:init()
+  @onUnload: tiendasController:terminate()

@@ -63,7 +63,7 @@ ValdrenVentana
   id: ventanaRaid
   size: 812 576
   text: Raid
-  @onEscape: modules.game_raid.toggle()
+  @onEscape: modules.game_raid.cerrar()
 
   ValdrenArte
     id: arte

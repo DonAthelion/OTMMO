@@ -1,7 +1,9 @@
 // OT-MMO: el Gunslinger (server/scripts/clases/gunslinger.lua, opcode 138). Pixel art de arte/gunslinger/hud.py.
 // Recámara: placa de hierro abajo al centro, sobre la barra de acción, solo con un arma de fuego en las manos. A la
 // izquierda el arma; en medio, una bala por hueco (cargada = latón, gastada = contorno hueco, dorada = latón claro con
-// rombo); a la derecha, la cuenta. Debajo, el estado en una línea. La placa cambia de canto: brasa vacía, rojo
+// rombo); a la derecha, la cuenta. 28-oct: la metralleta (30+) es un cargador de segmentos en grupos de 5; la recámara
+// dorada pone el canto de la placa, las balas y la cuenta en oro saturado, con un rombo y «Recámara dorada» en la línea.
+// Debajo, el estado en una línea. La placa cambia de canto: brasa vacía, rojo
 // encasquillada. Barra de recarga activa encima: carril con la zona blanca (baja) y la dorada (alta, sobresale) y la
 // aguja; la tecla a la izquierda y el resultado debajo. Se distingue por forma además de por color (PRODUCT.md).
 GunslingerBala < UIWidget
@@ -35,11 +37,6 @@ GunslingerHud < UIWidget
     margin-top: 7
     size: 108 22
     phantom: true
-    layout:
-      type: grid
-      cell-size: 7 16
-      cell-spacing: 2
-      num-columns: 12
 
   Label
     id: cuenta
@@ -51,6 +48,17 @@ GunslingerHud < UIWidget
     ttf-font-size: $otmmo-size-md
     color: $otmmo-text
     text-auto-resize: true
+    phantom: true
+
+  UIWidget
+    id: rombo
+    size: 9 9
+    anchors.left: arma.left
+    anchors.bottom: parent.bottom
+    margin-bottom: 8
+    image-source: /modules/game_gunslinger/images/rombo
+    image-smooth: false
+    visible: false
     phantom: true
 
   Label
@@ -111,7 +119,6 @@ GunslingerRecarga < UIWidget
       id: blanca
       anchors.left: parent.left
       anchors.verticalCenter: parent.verticalCenter
-      margin-left: 4
       size: 40 12
       image-source: /modules/game_gunslinger/images/zona-blanca
       image-border: 2
@@ -128,14 +135,19 @@ GunslingerRecarga < UIWidget
       image-smooth: false
       phantom: true
 
+    // Encasquillada (28-oct): un solo estado. Las zonas y la aguja se ocultan y el carril se llena de rayado rojo que
+    // se vacía de derecha a izquierda durante los 2 s (cuenta atrás); el texto de debajo dice los segundos que faltan.
     UIWidget
       id: rayado
-      anchors.fill: parent
-      margin: 2
+      anchors.left: parent.left
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      margin-top: 2
+      margin-bottom: 2
+      width: 220
       image-source: /modules/game_gunslinger/images/rayado
       image-repeated: true
       image-smooth: false
-      opacity: 0.85
       visible: false
       phantom: true
 

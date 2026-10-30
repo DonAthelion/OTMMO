@@ -824,6 +824,13 @@ function createThingMenu(menuPosition, lookThing, useThing, creatureThing)
                 shortcut = nil
             end
             if creatureThing:getPosition().z == localPosition.z then
+                local tienda = modules.game_tiendas and modules.game_tiendas.tiendaDe(creatureThing)
+                if tienda then
+                    menu:addOption('Ver tienda: ' .. tienda.titulo, function()
+                        modules.game_tiendas.ver(tienda.id)
+                    end)
+                    menu:addSeparator()
+                end
                 if creatureThing:isNpc() then
                     menu:addOption(tr('Talk'), function()
                         g_game.talk("hi")

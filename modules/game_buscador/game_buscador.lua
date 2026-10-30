@@ -1,8 +1,11 @@
 -- OT-MMO: buscador de grupo por rol (como el «Dungeon Finder» de WoW). Solo dibuja y pide: el servidor
 -- (server/scripts/buscador.lua) arma los grupos, pregunta a los cuatro y los mete en la mazmorra. Opcode 112:
---   «E|clase^permitidos^sugerido|id^nombre^tipo^nivelMin^nivelMax^motivo~…|segundos^roles^ids^fP^fS^fD^enGrupo^esLider»
+--   «E|clase^permitidos^sugerido^nivel^emblemas^porDescubrir|id^nombre^tipo^nivelMin^nivelMax^motivo^región~…|segundos^roles^ids^fP^fS^fD^enGrupo^esLider»
 --   «L|actividad^segundos^aceptado|nombre^vocación^nivel^rol^A/E~…»  ¡Grupo listo! · «X» lo cierra · «M|texto» rechazo
+--   «D|nombre^región^id»  mazmorra descubierta (cartel arriba al centro)
 --   El cliente envía «P» (estado), «B|roles|ids» (buscar), «Q» (salir de la cola), «S» / «N» (aceptar / rechazar).
+-- Solo llegan las mazmorras descubiertas (las demás, solo cuántas faltan). Pestañas: Mazmorras (por tramo de nivel) y
+-- Heroicas (nivel 100, bloqueo de 24 h, Emblemas del Faro). La selección es una sola para las dos pestañas.
 local OPCODE = 112
 -- íconos = objetos de Tibia, como el micromenú: escudo de acero, ankh, espada
 local ROLES = {
@@ -13,12 +16,18 @@ local ROLES = {
 local NOMBRE_ROL = { P = 'Protector', S = 'Sanador', D = 'Daño' }
 local CLASE = { [1] = 'Hechicero', [2] = 'Druida', [3] = 'Cazador', [4] = 'Guardián', [11] = 'Brujo', [12] = 'Bardo', [13] = 'Gunslinger' } -- getId: 5-8 = promoción
 local ORO, APAGADO, BLANCO, VERDE, OXIDO = OtmmoTheme.color.accent, OtmmoTheme.color.text2, OtmmoTheme.color.text, OtmmoTheme.color.ok, OtmmoTheme.color.warn -- tokens
+local NIVEL_HEROICA = 100
+local HOLGURA = 5 -- «Para tu nivel»: de su nivel mínimo hasta 5 por encima del máximo
+local TRAMOS = { { 1, 30 }, { 31, 60 }, { 61, 100 } }
+local PESTANAS = { { 'M', 'Mazmorras' }, { 'H', 'Heroicas' } }
 
 buscadorController = Controller:new()
 
-local ventana, listo, pastilla = nil, nil, nil
-local estado = nil          -- último «E»: { clase, permitidos, sugerido, acts = {…}, cola = {…} o nil }
+local ventana, listo, pastilla, cartel = nil, nil, nil, nil
+local cartelEv = nil
+local estado = nil          -- último «E»: { clase, permitidos, sugerido, nivel, emblemas, porDescubrir, acts = {…}, cola = {…} o nil }
 local elegidos = nil        -- selección local antes de buscar: { roles = { P = true }, acts = { fortaleza = true } }
+local pestana = 'M'
 local colaDesde = nil       -- g_clock.seconds() en que empezó la espera
 local listoFin, listoTotal = nil, 30
 local ciclo = nil
@@ -52,9 +61,35 @@ local function reloj(s)
     return string.format('%02d:%02d', math.floor(s / 60), s % 60)
 end
 
+local function plural(n, uno, varios)
+    return n .. ' ' .. (n == 1 and uno or varios)
+end
+
 -- Ventana ----------------------------------------------------------------------------------------------------------------
 local function enCola()
     return estado and estado.cola ~= nil
+end
+
+local function esHeroica(a)
+    return a.tipo == 'Heroica'
+end
+
+local function deLaPestana(p)
+    local l = {}
+    for _, a in ipairs(estado.acts) do
+        if esHeroica(a) == (p == 'H') then l[#l + 1] = a end
+    end
+    table.sort(l, function(x, y) return x.min < y.min end)
+    return l
+end
+
+local function recomendada(a)
+    return not esHeroica(a) and a.motivo == '' and estado.nivel >= a.min and estado.nivel <= a.max + HOLGURA
+end
+
+local function nivelTexto(a)
+    if esHeroica(a) then return 'nivel ' .. a.min end
+    return a.max >= 999 and ('nivel ' .. a.min .. '+') or ('nivel ' .. a.min .. '-' .. a.max)
 end
 
 local function faltaTexto(c)
@@ -67,81 +102,224 @@ local function faltaTexto(c)
     return #partes > 0 and ('Faltan: ' .. table.concat(partes, ' · ')) or 'Grupo completo: avisando a todos...'
 end
 
-local function pintar()
+-- Selección efectiva (en la cola manda lo apuntado; si no, lo que el jugador va marcando).
+local function seleccion()
+    local c = estado.cola
+    if not c then return elegidos.roles, elegidos.acts end
+    local roles, acts = {}, {}
+    for r in c.roles:gmatch('.') do roles[r] = true end
+    for id in c.ids:gmatch('[^,]+') do acts[id] = true end
+    return roles, acts
+end
+
+local function cuentaMarcadas(acts, p)
+    local n = 0
+    for _, a in ipairs(estado.acts) do
+        if acts[a.id] and esHeroica(a) == (p == 'H') and (a.motivo == '' or enCola()) then n = n + 1 end
+    end
+    return n
+end
+
+local function nombresRoles(roles)
+    local l = {}
+    for _, r in ipairs(ROLES) do
+        if roles[r.id] then l[#l + 1] = r.nombre end
+    end
+    if #l <= 1 then return l[1] or '' end
+    return table.concat(l, ', ', 1, #l - 1) .. ' o ' .. l[#l]
+end
+
+local function vacio(titulo, texto)
+    local w = g_ui.createWidget('BuVacio', ventana.actividades)
+    w.titulo:setText(titulo)
+    w.texto:setText(texto)
+    w:setHeight(texto ~= '' and 72 or 40)
+    return w
+end
+
+local function filaActividad(a, acts, c)
+    local w = g_ui.createWidget('BuActividad', ventana.actividades)
+    local puede = a.motivo == ''
+    local marcada = acts[a.id] == true and (puede or c ~= nil)
+    local base = a.id:gsub('_heroica$', '')
+    w.nombre:setText(esHeroica(a) and a.nombre:gsub('%s*%(heroica%)$', '') or a.nombre)
+    if modules.game_viaje and modules.game_viaje.ponerArte then
+        modules.game_viaje.ponerArte(w.arte, base, 0, 180)
+        w.arte:setOpacity(puede and 1 or 0.4)
+    end
+    w.nombre:setColor(puede and BLANCO or APAGADO)
+    w.meta:setText((a.region ~= '' and (a.region .. '  ·  ') or '') .. nivelTexto(a))
+    if not puede then
+        w.etiqueta:setText(a.motivo)
+        w.etiqueta:setColor(OXIDO)
+    elseif recomendada(a) then
+        w.etiqueta:setText('Para tu nivel')
+        w.etiqueta:setColor(ORO)
+    else
+        w.etiqueta:setText('')
+    end
+    w.casilla:setBackgroundColor(marcada and ORO or 'alpha')
+    w.casilla:setBorderColor(marcada and ORO or (puede and OtmmoTheme.color.borderHover or OtmmoTheme.color.border))
+    w.casilla:setOpacity((puede or marcada) and 1 or 0.4)
+    w:setChecked(marcada)
+    w:setEnabled((puede and not c) or (c ~= nil and marcada))
+    w.onClick = function()
+        if c then return end
+        elegidos.acts[a.id] = not elegidos.acts[a.id] or nil
+        mensaje = nil
+        pintar()
+    end
+end
+
+local function pintarLista(acts, c)
+    local lista = ventana.actividades
+    lista:destroyChildren()
+    local filas = deLaPestana(pestana)
+    if pestana == 'M' then
+        if #filas == 0 then
+            vacio(estado.porDescubrir > 0 and plural(estado.porDescubrir, 'mazmorra por descubrir', 'mazmorras por descubrir')
+                    or 'No hay mazmorras abiertas ahora.',
+                'Cada mazmorra tiene un portal en algún lugar de Valdren. Cuando llegues a uno, la mazmorra aparece aquí y puedes buscar grupo para ella.')
+        else
+            for _, t in ipairs(TRAMOS) do
+                local cabecera = false
+                for _, a in ipairs(filas) do
+                    if a.min >= t[1] and a.min <= t[2] then
+                        if not cabecera then
+                            local h = g_ui.createWidget('BuTramo', lista)
+                            h.texto:setText(('Nivel %d-%d'):format(t[1], t[2]))
+                            cabecera = true
+                        end
+                        filaActividad(a, acts, c)
+                    end
+                end
+            end
+            if estado.porDescubrir > 0 then
+                vacio(plural(estado.porDescubrir, 'mazmorra más por descubrir', 'mazmorras más por descubrir'),
+                    'Explora Valdren: al llegar a su portal, se añade aquí.')
+            end
+        end
+    else
+        if estado.nivel < NIVEL_HEROICA then
+            vacio(('Las heroicas se abren a nivel %d.'):format(NIVEL_HEROICA),
+                ('Son las mismas mazmorras, más duras: equipo de nivel 110 y Emblemas del Faro. Te faltan %s.'):format(
+                    plural(NIVEL_HEROICA - estado.nivel, 'nivel', 'niveles')))
+        elseif #filas == 0 then
+            vacio('Ninguna heroica abierta todavía.', 'La heroica de una mazmorra se abre cuando la descubres.')
+        else
+            for _, a in ipairs(filas) do filaActividad(a, acts, c) end
+        end
+    end
+end
+
+function pintar()
     if not ventana or not estado then
         return
     end
     local c = estado.cola
-    -- en la cola manda lo apuntado; si no, lo que el jugador va marcando
-    local roles = c and {} or elegidos.roles
-    local acts = c and {} or elegidos.acts
-    if c then
-        for r in c.roles:gmatch('.') do roles[r] = true end
-        for id in c.ids:gmatch('[^,]+') do acts[id] = true end
-    end
+    local roles, acts = seleccion()
 
     ventana.roles:destroyChildren()
     for _, r in ipairs(ROLES) do
         local w = g_ui.createWidget('BuRol', ventana.roles)
         local puede = estado.permitidos:find(r.id) ~= nil
+        local marcado = roles[r.id] == true
         w.item:setItemId(r.item)
         w.nombre:setText(r.nombre)
-        w.nota:setText(not puede and 'No es de tu clase' or (r.id == estado.sugerido and 'Sugerido' or ''))
+        w.nota:setText(not puede and 'Tu clase no puede' or (r.id == estado.sugerido and 'Sugerido para ti' or ''))
         w.nota:setColor(r.id == estado.sugerido and puede and ORO or APAGADO)
-        w:setChecked(roles[r.id] == true)
+        w.casilla:setBackgroundColor(marcado and ORO or 'alpha')
+        w.casilla:setBorderColor(marcado and ORO or OtmmoTheme.color.borderHover)
+        w:setChecked(marcado)
         -- en la cola lo apuntado se ve entero (sin clic) y el resto apagado
-        w:setEnabled(puede and (not c or roles[r.id] == true))
+        w:setEnabled(puede and (not c or marcado))
         w.onClick = function()
             if c then return end
             elegidos.roles[r.id] = not elegidos.roles[r.id] or nil
+            mensaje = nil
             pintar()
         end
     end
 
-    ventana.actividades:destroyChildren()
-    ventana:setHeight(325 + 46 * #estado.acts)
-    for _, a in ipairs(estado.acts) do
-        local w = g_ui.createWidget('BuActividad', ventana.actividades)
-        local puede = a.motivo == ''
-        local marcada = acts[a.id] == true and (puede or c ~= nil)
-        w.nombre:setText(a.nombre)
-        if modules.game_viaje and modules.game_viaje.ponerArte then modules.game_viaje.ponerArte(w.arte, a.id, 0, 180) w.arte:setOpacity(puede and 1 or 0.45) end
-        w.nombre:setColor(puede and BLANCO or OtmmoTheme.color.textDisabled)
-        w.meta:setText(a.tipo .. '  ·  ' .. (a.max >= 99 and ('nivel ' .. a.min .. '+') or ('nivel ' .. a.min .. '-' .. a.max)))
-        w.motivo:setText(a.motivo)
-        w.motivo:setWidth(a.motivo == '' and 1 or 90) -- sin motivo, el nombre usa todo el ancho
-        w.casilla:setBackgroundColor(marcada and ORO or 'alpha')
-        w.casilla:setBorderColor(marcada and ORO or OtmmoTheme.color.borderHover)
-        w:setChecked(marcada)
-        w:setEnabled((puede and not c) or (c ~= nil and marcada))
-        w.onClick = function()
-            if c then return end
-            elegidos.acts[a.id] = not elegidos.acts[a.id] or nil
-            pintar()
+    -- pestañas: «Heroicas (2)» si hay marcadas fuera de la vista
+    for _, tab in ipairs(ventana.pestanas:getChildren()) do
+        local n = cuentaMarcadas(acts, tab.clave)
+        tab:setText(tab.nombre .. (n > 0 and (' (' .. n .. ')') or ''))
+        tab:setChecked(tab.clave == pestana)
+    end
+    local heroicaAbierta = pestana == 'H' and estado.nivel >= NIVEL_HEROICA
+    ventana.emblemas:setText(pestana == 'H' and ('Emblemas del Faro  ' .. estado.emblemas) or '')
+    local hayFilas = #deLaPestana(pestana) > 0
+    if pestana == 'M' then
+        ventana.nota:setText(hayFilas and 'Marca en qué mazmorras quieres entrar.' or '')
+    else
+        ventana.nota:setText(heroicaAbierta and 'Una vez cada 24 h por mazmorra, desde que cae su primer jefe.' or '')
+    end
+    local libres, todasMarcadas = 0, true
+    for _, a in ipairs(deLaPestana(pestana)) do
+        if a.motivo == '' then
+            libres = libres + 1
+            if not elegidos.acts[a.id] then todasMarcadas = false end
         end
     end
+    ventana.todas:setVisible(libres > 1 and not c)
+    ventana.todas:setText(todasMarcadas and 'Quitar todas' or 'Marcar todas')
 
+    pintarLista(acts, c)
+
+    local aviso = mensaje and g_clock.seconds() < mensajeHasta
     if c then
         ventana.estado:setText('Buscando grupo  ·  ' .. reloj(math.max(0, g_clock.seconds() - colaDesde)))
         ventana.falta:setText(faltaTexto(c) .. (c.enGrupo and (c.esLider and '  (con tu grupo)' or '  (te apuntó tu líder)') or ''))
-        ventana.falta:setColor(APAGADO)
         ventana.principal:setText('Salir de la cola')
         ventana.principal:setEnabled(true)
     else
-        local hayRol, hayAct = next(elegidos.roles) ~= nil, false
-        for _, a in ipairs(estado.acts) do
-            if elegidos.acts[a.id] and a.motivo == '' then hayAct = true end
+        local nM, nH = cuentaMarcadas(elegidos.acts, 'M'), cuentaMarcadas(elegidos.acts, 'H')
+        local hayRol = next(elegidos.roles) ~= nil
+        if not hayRol then
+            ventana.estado:setText('Elige tu rol')
+            ventana.falta:setText('Marca al menos un rol en la columna de la izquierda.')
+        elseif #estado.acts == 0 then
+            ventana.estado:setText('Sin mazmorras todavía')
+            ventana.falta:setText('Descubre el portal de una mazmorra para buscar grupo.')
+        elseif nM + nH == 0 then
+            ventana.estado:setText('Elige dónde entrar')
+            ventana.falta:setText('Marca al menos una mazmorra de la lista.')
+        else
+            local donde = {}
+            if nM > 0 then donde[#donde + 1] = plural(nM, 'mazmorra', 'mazmorras') end
+            if nH > 0 then donde[#donde + 1] = plural(nH, 'heroica', 'heroicas') end
+            ventana.estado:setText('Como ' .. nombresRoles(elegidos.roles) .. ' en ' .. table.concat(donde, ' y '))
+            ventana.falta:setText('Te avisamos cuando el grupo esté listo; puedes seguir jugando.')
         end
-        ventana.estado:setText('Sin buscar')
-        ventana.falta:setText(not hayRol and 'Marca al menos un rol.' or (not hayAct and 'Elige al menos una mazmorra.' or 'Te avisamos cuando haya grupo.'))
-        local aviso = mensaje and g_clock.seconds() < mensajeHasta
-        if aviso then
-            ventana.falta:setText(mensaje)
-        end
-        ventana.falta:setColor(aviso and OXIDO or APAGADO)
         ventana.principal:setText('Buscar grupo')
-        ventana.principal:setEnabled(hayRol and hayAct)
+        ventana.principal:setEnabled(hayRol and nM + nH > 0)
     end
+    if aviso then
+        ventana.falta:setText(mensaje)
+    end
+    ventana.falta:setColor(aviso and OXIDO or APAGADO)
+end
+
+function cambiarPestana(p)
+    pestana = p
+    pintar()
+end
+
+-- «Marcar todas» / «Quitar todas» las que se pueden de la pestaña.
+function marcarTodas()
+    if not estado or enCola() then return end
+    local libres, todas = {}, true
+    for _, a in ipairs(deLaPestana(pestana)) do
+        if a.motivo == '' then
+            libres[#libres + 1] = a.id
+            if not elegidos.acts[a.id] then todas = false end
+        end
+    end
+    for _, id in ipairs(libres) do
+        elegidos.acts[id] = (not todas) or nil
+    end
+    pintar()
 end
 
 local function pintarPastilla()
@@ -208,7 +386,7 @@ local function pintarListo(nombre, segundos, aceptado, miembros)
     listo.aceptar:setEnabled(not aceptado)
     listo.aceptar:setText(aceptado and 'Aceptado' or 'Aceptar')
     listo.rechazar:setEnabled(not aceptado)
-    listo.meta:setText(('Mazmorra  ·  %d de %d aceptaron'):format(nAcepta, #miembros))
+    listo.meta:setText(('%s  ·  %d de %d aceptaron'):format(nombre:find('heroica') and 'Heroica' or 'Mazmorra', nAcepta, #miembros))
     if not listo:isVisible() then
         if ventana then ventana:hide() end
         listo:show()
@@ -238,11 +416,34 @@ local function cerrarListo()
     listoFin = nil
 end
 
+-- Mazmorra descubierta: cartel 3 s arriba al centro (algo más tarde que el de logro o zona, para no pisarse).
+local function mostrarCartel(nombre, region, id)
+    if not cartel then return end
+    cartel.nombre:setText(nombre)
+    cartel.sub:setText('Ya puedes buscar grupo para ella en el buscador (O)' .. (region ~= '' and ('  ·  ' .. region) or ''))
+    local k = modules.game_viaje and modules.game_viaje.ponerArte and modules.game_viaje.ponerArte(cartel.arte, id ~= '' and id or nombre, 0, 180)
+    cartel.arte:setVisible(k ~= nil)
+    if cartelEv then removeEvent(cartelEv) end
+    cartelEv = scheduleEvent(function()
+        cartel:setOpacity(0)
+        cartel:show()
+        cartel:raise()
+        g_effects.fadeIn(cartel, 400)
+        cartelEv = scheduleEvent(function()
+            g_effects.fadeOut(cartel, 700)
+            cartelEv = scheduleEvent(function() cartel:hide() cartelEv = nil end, 750)
+        end, 3400)
+    end, 900)
+end
+
 -- Opcode -----------------------------------------------------------------------------------------------------------------
 local function onOpcode(protocol, opcode, buffer)
     local tipo = buffer:sub(1, 1)
     if tipo == 'X' then
         return cerrarListo()
+    elseif tipo == 'D' then
+        local d = partir(buffer:sub(3), '^')
+        return mostrarCartel(d[1] or '', d[2] or '', d[3] or '')
     elseif tipo == 'M' then
         mensaje, mensajeHasta = buffer:sub(3), g_clock.seconds() + 6
         return pintar()
@@ -250,11 +451,13 @@ local function onOpcode(protocol, opcode, buffer)
     local p = partir(buffer:sub(3), '|')
     if tipo == 'E' then
         local cab = partir(p[1] or '', '^')
-        local nuevo = { clase = cab[1], permitidos = cab[2] or '', sugerido = cab[3] or '', acts = {} }
+        local nuevo = { clase = cab[1], permitidos = cab[2] or '', sugerido = cab[3] or '', nivel = tonumber(cab[4]) or 1,
+            emblemas = tonumber(cab[5]) or 0, porDescubrir = tonumber(cab[6]) or 0, acts = {} }
         for _, linea in ipairs(partir(p[2] or '', '~')) do
             local a = partir(linea, '^')
             if a[1] ~= '' then
-                nuevo.acts[#nuevo.acts + 1] = { id = a[1], nombre = a[2], tipo = a[3], min = tonumber(a[4]) or 1, max = tonumber(a[5]) or 99, motivo = a[6] or '' }
+                nuevo.acts[#nuevo.acts + 1] = { id = a[1], nombre = a[2], tipo = a[3], min = tonumber(a[4]) or 1, max = tonumber(a[5]) or 99,
+                    motivo = a[6] or '', region = a[7] or '' }
             end
         end
         if p[3] and p[3] ~= '' then
@@ -263,14 +466,25 @@ local function onOpcode(protocol, opcode, buffer)
                 enGrupo = c[7] == '1', esLider = c[8] == '1' }
             colaDesde = g_clock.seconds() - (tonumber(c[1]) or 0)
         end
-        -- primera vez (o cambió la clase): el rol sugerido y todas las mazmorras que puede
-        if not elegidos or not estado or estado.permitidos ~= nuevo.permitidos then
+        -- primera vez (o cambió la clase): el rol sugerido, las mazmorras para tu nivel (si no hay, todas las que puedes)
+        -- y todas las heroicas libres. Lo que se descubre después llega sin marcar.
+        local primera = not elegidos or not estado or estado.permitidos ~= nuevo.permitidos
+        estado = nuevo
+        if primera then
             elegidos = { roles = { [nuevo.sugerido] = true }, acts = {} }
+            local alguna = false
             for _, a in ipairs(nuevo.acts) do
-                if a.motivo == '' then elegidos.acts[a.id] = true end
+                if recomendada(a) or (esHeroica(a) and a.motivo == '') then
+                    elegidos.acts[a.id] = true
+                    alguna = alguna or not esHeroica(a)
+                end
+            end
+            if not alguna then
+                for _, a in ipairs(nuevo.acts) do
+                    if not esHeroica(a) and a.motivo == '' then elegidos.acts[a.id] = true end
+                end
             end
         end
-        estado = nuevo
         pintar()
         pintarPastilla()
     elseif tipo == 'L' then
@@ -286,7 +500,7 @@ local function onOpcode(protocol, opcode, buffer)
     end
 end
 
--- Para probar sin servidor: modules.game_buscador.probar('E|Guardián^PD^P|fortaleza^La Fortaleza^Mazmorra^8^12^~cripta^La Cripta^Mazmorra^1^99^|')
+-- Para probar sin servidor: modules.game_buscador.probar('E|Guardián^PD^P^24^0^9|fortaleza^La Fortaleza^Mazmorra^8^12^^Bosque del Tuerto~cripta^La Cripta^Mazmorra^22^26^^Puerto de Vigilia|')
 function probar(texto)
     onOpcode(nil, OPCODE, texto)
 end
@@ -311,6 +525,12 @@ function buscadorController:onInit()
     ventana = g_ui.displayUI('buscador')
     OtmmoVentanas.recordar(ventana, 'buscador') -- posición entre sesiones (fase 4)
     ventana:hide()
+    for _, t in ipairs(PESTANAS) do
+        local tab = g_ui.createWidget('GameTab', ventana.pestanas)
+        tab.clave, tab.nombre = t[1], t[2]
+        tab:setText(t[2])
+        tab.onClick = function() cambiarPestana(t[1]) end
+    end
     listo = g_ui.displayUI('listo')
     listo:hide()
     -- arriba al centro, como el ojo del buscador de WoW: con clic abre la ventana
@@ -320,6 +540,10 @@ function buscadorController:onInit()
     pastilla:setMarginTop(8)
     pastilla.onClick = function() toggle() end
     pastilla:hide()
+    cartel = g_ui.createWidget('BuCartel', modules.game_interface.getRootPanel())
+    cartel:addAnchor(AnchorTop, 'parent', AnchorTop)
+    cartel:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+    cartel:setMarginTop(150)
     ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
     Keybind.new('Ventanas', 'Buscador de grupo', { [CHAT_MODE.ON] = '', [CHAT_MODE.OFF] = 'O' }, '')
     Keybind.bind('Ventanas', 'Buscador de grupo', { { type = KEY_DOWN, callback = function() if not escribiendo() then toggle() end end } })
@@ -351,8 +575,9 @@ function buscadorController:onTerminate()
     self:onGameEnd()
     ProtocolGame.unregisterExtendedOpcode(OPCODE)
     Keybind.delete('Ventanas', 'Buscador de grupo')
-    for _, w in ipairs({ ventana, listo, pastilla }) do
+    if cartelEv then removeEvent(cartelEv) cartelEv = nil end
+    for _, w in ipairs({ ventana, listo, pastilla, cartel }) do
         if w then w:destroy() end
     end
-    ventana, listo, pastilla = nil, nil, nil
+    ventana, listo, pastilla, cartel = nil, nil, nil, nil
 end

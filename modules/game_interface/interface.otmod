@@ -39,9 +39,14 @@ Module
     - game_libro
     - game_maestro
     - game_mercado
+    - game_correo
+    - game_gremio
+    - game_tiendas
     - game_avisos
+    - game_raid
     - game_elite
     - game_objetivo
+    - game_apuntar
     - game_estados
     - game_botin
     - game_autobotin
@@ -49,6 +54,7 @@ Module
     - game_cine
     - game_zonas
     - game_impacto
+    - game_consejos
     - game_outfit
     - game_skills
     - game_containers
