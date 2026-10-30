@@ -4,6 +4,9 @@
 --   la derecha.
 -- · Ventana de Personaje (I): reutiliza el panel de equipo de game_inventory (se reubica dentro), con nivel,
 --   clase, vida, maná y capacidad. La C ya es la diagonal sureste al caminar con WASD, por eso es la I.
+-- · 29-oct: Personaje y Bolsas son UNA ventana (estilo WoW): stats (opcode 141, server/scripts/equipo/equipo.lua) a la
+--   izquierda, equipo al centro y la bolsa a la derecha; I y B la abren. Comparar al pasar el ratón y equipar con clic
+--   derecho en la bolsa. «bolsas» apunta a la misma ventana: el código de la bolsa sigue igual.
 -- · Bolsa unificada (B): una cuadrícula con todas las casillas de la mochila de la espalda y de las bolsas
 --   que lleva dentro. Es solo presentación sobre los contenedores abiertos del protocolo de Tibia (cada
 --   casilla tiene su posición real, así arrastrar, usar y equipar van al servidor como siempre); las
@@ -44,8 +47,7 @@ end
 
 -- Fila del micromenú (A.6b: unos 6). id, texto del tooltip (con su tecla), ícono, acción.
 local BOTONES = {
-    { 'personaje', 'Personaje (I)', 'personaje', function() togglePersonaje() end },
-    { 'bolsas', 'Bolsas (B)', 'bolsas', function() toggleBolsas() end },
+    { 'personaje', 'Personaje (I / B)', 'personaje', function() togglePersonaje() end },
     { 'hechizos', 'Hechizos (P)', 'hechizos', function() modules.game_libro.toggle() end },
     { 'talentos', 'Talentos (N)', 'talentos', function() modules.game_talentos.toggle() end },
     { 'enemigos', 'Enemigos (Ctrl+B)', 'enemigos', function() modules.game_battle.toggle() end },
@@ -155,42 +157,23 @@ function acomodarDerecha()
     if not marcoMapa or not micromenu then return end
     local abajoTibia, anchoTibia = columnaTibia()
     local bajoMapa = marcoMapa:getMarginTop() + marcoMapa:getHeight() + 8
-    local arriba = micromenu:getY() - 8 - (bolsas and bolsas:getHeight() or 0)
-    local choca = abajoTibia ~= nil and abajoTibia > arriba
     local seg = modules.game_interface.getRootPanel():getChildById('seguimientoMisiones')
-    local personajeVisible = personaje and personaje:isVisible() and not personaje.movida
-    local clave = table.concat({ tostring(abajoTibia ~= nil), tostring(anchoTibia), tostring(choca), bajoMapa,
-        tostring(personaje and personaje.movida), tostring(bolsas and bolsas.movida), tostring(personajeVisible),
-        tostring(seg and seg:isVisible()) }, '|')
+    local clave = table.concat({ tostring(abajoTibia ~= nil), tostring(anchoTibia), bajoMapa,
+        tostring(personaje and personaje.movida), tostring(seg and seg:isVisible()) }, '|')
     if clave == ultimoAcomodo then return end -- cada segundo: solo se reancla si algo cambió
     ultimoAcomodo = clave
     if personaje and not personaje.movida then
         personaje:breakAnchors()
-        personaje:addAnchor(AnchorTop, 'parent', AnchorTop)
-        personaje:addAnchor(AnchorRight, 'parent', AnchorRight)
-        personaje:setMarginTop(bajoMapa)
-        personaje:setMarginRight(abajoTibia and anchoTibia or 0)
+        personaje:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+        personaje:addAnchor(AnchorVerticalCenter, 'parent', AnchorVerticalCenter)
     end
-    -- el seguimiento de misiones va a la izquierda del minimapa; si Personaje está abierto a la izquierda de la columna
-    -- de Tibia (le taparía), el seguimiento se corre a la izquierda de Personaje
+    -- el seguimiento de misiones va a la izquierda del minimapa
     if seg and not seg.movida then
         seg:breakAnchors()
         seg:addAnchor(AnchorTop, 'marcoMinimapa', AnchorTop)
-        if personajeVisible and abajoTibia then
-            seg:addAnchor(AnchorRight, 'parent', AnchorRight)
-            seg:setMarginRight(anchoTibia + personaje:getWidth() + 8)
-        else
-            seg:addAnchor(AnchorRight, 'marcoMinimapa', AnchorLeft)
-            seg:setMarginRight(8)
-        end
+        seg:addAnchor(AnchorRight, 'marcoMinimapa', AnchorLeft)
+        seg:setMarginRight(8)
         seg:setMarginTop(0)
-    end
-    if bolsas and not bolsas.movida then
-        bolsas:breakAnchors()
-        bolsas:addAnchor(AnchorBottom, 'micromenu', AnchorTop)
-        bolsas:addAnchor(AnchorRight, 'parent', AnchorRight)
-        bolsas:setMarginBottom(8)
-        bolsas:setMarginRight(choca and anchoTibia or 0)
     end
 end
 
@@ -256,6 +239,8 @@ end
 
 -- Personaje -------------------------------------------------------------------------------------
 
+local contenedores, abrirSubBolsas, asegurarMochila, programarPintado -- de la bolsa, más abajo
+
 local function refrescarPersonaje()
     local p = g_game.getLocalPlayer()
     if not personaje or not p or not personaje:isVisible() then
@@ -263,10 +248,104 @@ local function refrescarPersonaje()
     end
     personaje.nombre:setText(p:getName())
     personaje.clase:setText(string.format('Nivel %d · %s', p:getLevel(), CLASES[p:getVocation()] or 'Aventurero'))
-    personaje.vida.etiqueta:setText('Vida')
-    personaje.vida.valor:setText(string.format('%d / %d', p:getHealth(), p:getMaxHealth()))
-    personaje.mana.etiqueta:setText('Maná')
-    personaje.mana.valor:setText(string.format('%d / %d', p:getMana(), p:getMaxMana()))
+end
+
+-- Stats y comparación (opcode 141) --------------------------------------------------------------
+
+local OPCODE = 141
+-- Orden de la columna de stats. false = separador. [3] = tooltip.
+local STATS = {
+    { 'vida', 'Vida' }, { 'mana', 'Maná' }, { 'velocidad', 'Velocidad' }, false,
+    { 'nivel_magico', 'Nivel mágico' }, { 'distancia', 'Distancia' }, { 'cuerpo', 'Cuerpo a cuerpo' },
+    { 'escudo', 'Escudo' }, false,
+    { 'armadura', 'Armadura', 'Suma de la armadura de tus piezas.' }, { 'defensa', 'Defensa' }, { 'ataque', 'Ataque' }, false,
+    { 'templanza', 'Templanza', 'Contra jugadores: % menos de daño recibido.' },
+    { 'ferocidad', 'Ferocidad', 'Contra jugadores: % más de daño causado.' },
+}
+local NOMBRE = {} -- [col] = etiqueta
+for _, s in ipairs(STATS) do if s then NOMBRE[s[1]] = s[2] end end
+local PIEZA = { 'armadura', 'defensa', 'ataque' }
+local RANURA = { cabeza = { InventorySlotHead }, collar = { InventorySlotNeck }, cuerpo = { InventorySlotBody },
+    piernas = { InventorySlotLeg }, pies = { InventorySlotFeet }, anillo = { InventorySlotFinger },
+    mano = { InventorySlotLeft, InventorySlotRight }, municion = { InventorySlotAmmo } }
+local catalogo, calidades = {}, {} -- del servidor: [id] = { r, n, k, b, v } · [calidad] = { m, x }
+
+local function pedirStats()
+    local protocolo = g_game.getProtocolGame()
+    if protocolo and personaje and personaje:isVisible() then protocolo:sendExtendedOpcode(OPCODE, 'P') end
+end
+
+local function pintarStats(d)
+    if not personaje then return end
+    for col, v in pairs(d.s or {}) do
+        local fila = personaje.stats:getChildById(col)
+        if fila then
+            local esPieza = col == 'armadura' or col == 'defensa' or col == 'ataque'
+            fila.valor:setText(tostring(v.t))
+            -- en armadura/defensa/ataque todo viene de las piezas: no se repite la cifra en verde
+            fila.extra:setText((not esPieza and v.e ~= 0) and string.format('%+d', v.e) or '')
+            if not esPieza then
+                fila:setTooltip(string.format('Base %d · equipo %+d', v.t - v.e, v.e))
+            end
+        end
+    end
+    personaje.puntuacion:setText(tostring(d.p or 0))
+end
+
+-- Lo que da una pieza con su calidad (igual que bonusDe/ajustarPieza del servidor: entero, redondeo, sin agrandar castigos).
+local function valoresDe(item)
+    local f = item and catalogo[tostring(item:getId())]
+    if not f then return nil end
+    local c = calidades[tostring(item:getTier() or 0)]
+    local m = c and c.m or 100
+    local t = {}
+    for col, v in pairs(f.b) do t[col] = v > 0 and math.floor((v * m + 50) / 100) or v end
+    for _, col in ipairs(PIEZA) do
+        local v = (f.v[col] or 0) + ((c and f.v.p == col) and c.x or 0)
+        if v ~= 0 then t[col] = v end
+    end
+    return t, f
+end
+
+-- Lo que lleva puesto en la ranura de esa pieza. En las manos: la que suma a lo mismo (arma con arma, escudo con escudo).
+local function puestoPara(f)
+    local p = g_game.getLocalPlayer()
+    for _, slot in ipairs(RANURA[f.r] or {}) do
+        local it = p and p:getInventoryItem(slot)
+        local g = it and catalogo[tostring(it:getId())]
+        if it and (f.r ~= 'mano' or (g and g.v.p == f.v.p)) then return it end
+    end
+end
+
+local function textoComparar(item)
+    local t, f = valoresDe(item)
+    if not t then return nil end
+    local puesto = puestoPara(f)
+    local otro = puesto and valoresDe(puesto) or {}
+    local lineas = { f.n > 0 and ('Nivel ' .. f.n) or nil }
+    for _, s in ipairs(STATS) do
+        local col = s and s[1]
+        if col and ((t[col] or 0) ~= 0 or (otro[col] or 0) ~= 0) then
+            local dif = (t[col] or 0) - (otro[col] or 0)
+            lineas[#lineas + 1] = string.format('%s %d%s', NOMBRE[col], t[col] or 0, dif ~= 0 and string.format('  (%+d)', dif) or '')
+        end
+    end
+    lineas[#lineas + 1] = puesto and 'Entre paréntesis: contra lo que llevas puesto.' or 'No llevas nada en esa ranura.'
+    lineas[#lineas + 1] = 'Clic derecho: equipar.'
+    return table.concat(lineas, '\n')
+end
+
+local function onOpcode(protocol, opcode, buffer)
+    local tipo, resto = buffer:match('^(%a)|(.*)$')
+    local ok, d = pcall(json.decode, resto or '')
+    if not ok or type(d) ~= 'table' then return end
+    if tipo == 'C' then
+        if d.q then calidades = d.q end
+        for id, f in pairs(d.i or {}) do catalogo[id] = f end
+        programarPintado() -- los tooltips de la bolsa dependen del catálogo
+    elseif tipo == 'D' then
+        pintarStats(d)
+    end
 end
 
 -- Decisión del usuario (guía E): el muñeco de Personaje queda solo con el equipo. Fuera posturas, modos de
@@ -317,13 +396,16 @@ function togglePersonaje()
         personaje:raise()
         acomodarDerecha()
         refrescarPersonaje()
+        pedirStats()
+        if #contenedores() == 0 then asegurarMochila() else abrirSubBolsas() end
+        programarPintado()
     end
     marcar('personaje', personaje:isVisible())
 end
 
 -- Bolsa unificada -------------------------------------------------------------------------------
 
-local function contenedores()
+function contenedores()
     local lista = {}
     for _, c in pairs(nuestros) do -- guardamos los objetos: g_game.getContainers() no llega bien a Lua
         lista[#lista + 1] = c
@@ -337,7 +419,7 @@ local function claveDe(pos)
 end
 
 -- Abre las bolsas que hay dentro de las nuestras (una vez cada una).
-local function abrirSubBolsas()
+function abrirSubBolsas()
     local total = #contenedores()
     for _, c in ipairs(contenedores()) do
         for _, it in ipairs(c:getItems()) do
@@ -355,11 +437,11 @@ local function abrirSubBolsas()
     end
 end
 
-local mochilaEspalda, asegurarMochila, programarPintado -- definidas más abajo
+local mochilaEspalda -- definida más abajo
 
 local function pintarBolsas()
     refrescoProgramado = nil
-    if not bolsas or not bolsas:isVisible() or bolsas.otmmoPlegados then return end
+    if not bolsas or not bolsas:isVisible() then return end
     local panel = bolsas.casillas
     -- 23-oct: no se rehace la cuadrícula con una casilla arrastrándose (se destruiría a medio arrastre y el ícono podía
     -- quedarse pegado al ratón): se repinta al soltar.
@@ -390,6 +472,15 @@ local function pintarBolsas()
                     end
                     w:setBorderWidth(1)
                     w:setBorderColor(OtmmoTheme.color.borderHover)
+                elseif catalogo[tostring(it:getId())] then
+                    w:setTooltip(textoComparar(it))
+                    w.onMouseRelease = function(self, pos, boton)
+                        if boton == MouseRightButton then
+                            g_game.equipItem(it) -- el servidor decide (clase, nivel) y avisa si no puede
+                            return true
+                        end
+                        return UIItem.onMouseRelease(self, pos, boton)
+                    end
                 end
             else
                 w:setOpacity(0.55)
@@ -398,7 +489,6 @@ local function pintarBolsas()
     end
     local columnas = math.max(3, math.floor(panel:getWidth() / 36))
     panel:getLayout():setNumColumns(columnas)
-    local filas = math.max(1, math.ceil(total / columnas))
     bolsas.vacio:setVisible(#lista == 0)
     if #lista == 0 and mochilaEspalda() then
         bolsas.vacio:setText('Abriendo tu mochila...')
@@ -413,10 +503,6 @@ local function pintarBolsas()
     end
     bolsas.oro:setText(tostring(oro))
     bolsas.cuenta:setText(string.format('%d / %d', usadas, total))
-    if not bolsas.otmmoResized and not bolsas.otmmoPlegados then
-        bolsas:setHeight(math.min(480, 36 + (#lista == 0 and 44 or filas * 36) + 8 + 18 + 12))
-    end
-    acomodarDerecha() -- pegada encima del micromenú mientras el jugador no la arrastre
 end
 
 function programarPintado()
@@ -472,22 +558,8 @@ function asegurarMochila()
     g_game.open(espalda, nil)
 end
 
-function toggleBolsas()
-    if not bolsas then return end
-    if bolsas:isVisible() then
-        bolsas:hide()
-        marcar('bolsas', false)
-        return
-    end
-    bolsas:show()
-    bolsas:raise()
-    marcar('bolsas', true)
-    if #contenedores() == 0 then
-        asegurarMochila()
-    else
-        abrirSubBolsas()
-    end
-    pintarBolsas()
+function toggleBolsas() -- B: la bolsa vive en la ventana Personaje
+    togglePersonaje()
 end
 
 local function esperado(container)
@@ -517,10 +589,6 @@ local function onOpen(container, previous)
     scheduleEvent(function()
         if container.window then container.window:hide() end
     end, 1)
-    if bolsas and not bolsas:isVisible() then
-        bolsas:show()
-        marcar('bolsas', true)
-    end
     abrirSubBolsas()
     programarPintado()
 end
@@ -695,6 +763,7 @@ end
 
 function hudController:onInit()
     g_ui.importStyle('hud')
+    ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
     connect(Container, { onOpen = onOpen, onClose = onClose, onSizeChange = onCambio, onUpdateItem = onCambio,
                          onAddItem = onCambio, onRemoveItem = onCambio })
     Keybind.new('Ventanas', 'Personaje', { [CHAT_MODE.ON] = '', [CHAT_MODE.OFF] = 'I' }, '')
@@ -712,10 +781,11 @@ end
 function hudController:onTerminate()
     disconnect(Container, { onOpen = onOpen, onClose = onClose, onSizeChange = onCambio, onUpdateItem = onCambio,
                             onAddItem = onCambio, onRemoveItem = onCambio })
+    ProtocolGame.unregisterExtendedOpcode(OPCODE)
     Keybind.delete('Ventanas', 'Personaje')
     Keybind.delete('Ventanas', 'Bolsas')
     removeEvent(contadoresEvento)
-    for _, w in ipairs({ personaje, bolsas, micromenu, marcoMapa }) do
+    for _, w in ipairs({ personaje, micromenu, marcoMapa }) do
         if w then w:destroy() end
     end
 end
@@ -726,17 +796,20 @@ function hudController:onGameStart()
         personaje = g_ui.createWidget('VentanaPersonaje', raiz)
         personaje.cerrar.onClick = togglePersonaje
         personaje:hide()
-        bolsas = g_ui.createWidget('VentanaBolsas', raiz)
-        bolsas.cerrar.onClick = toggleBolsas
-        bolsas:hide()
+        bolsas = personaje -- la bolsa es la columna derecha de Personaje
+        for _, s in ipairs(STATS) do
+            if s then
+                local fila = g_ui.createWidget('FilaStat', personaje.stats)
+                fila:setId(s[1])
+                fila.etiqueta:setText(s[2])
+                fila.valor:setText('-')
+                if s[3] then fila:setTooltip(s[3]) end
+            else
+                g_ui.createWidget('GameDivider', personaje.stats):setMarginTop(4)
+            end
+        end
         soloTitulo(personaje)
-        soloTitulo(bolsas)
         OtmmoVentanas.recordar(personaje, 'personaje')
-        OtmmoVentanas.recordar(bolsas, 'bolsas', { tamano = true })
-        OtmmoVentanas.redimensionar(bolsas, 180, 150, programarPintado)
-        bolsas.onUnfold = programarPintado
-        personaje.otmmoClose:hide()
-        bolsas.otmmoClose:hide()
         micromenu = g_ui.createWidget('Micromenu', raiz)
         -- grupo aparte abajo a la derecha, pegado al borde (23-oct) y a la altura de la barra principal
         micromenu:addAnchor(AnchorRight, 'parent', AnchorRight)
@@ -770,10 +843,15 @@ function hudController:onGameStart()
     removeEvent(contadoresEvento)
     contadoresEvento = cycleEvent(refrescarContadores, 1000)
     -- 23-oct: una vez, las posiciones guardadas de Personaje y Bolsas se olvidan para que entren en la columna nueva
+    -- 29-oct: Personaje creció (equipo + stats + bolsa) y va centrada: se olvida la posición vieja una vez
+    if not g_settings.getBoolean('otmmoPersonajeUnificado', false) then
+        OtmmoVentanas.olvidar('personaje')
+        personaje.movida = nil
+        g_settings.set('otmmoPersonajeUnificado', true)
+    end
     if not g_settings.getBoolean('otmmoColumnaDerecha', false) then
         OtmmoVentanas.olvidar('personaje')
-        OtmmoVentanas.olvidar('bolsas')
-        personaje.movida, bolsas.movida = nil, nil
+        personaje.movida = nil
         g_settings.set('otmmoColumnaDerecha', true)
     end
     -- colocar las ventanas: personaje bajo el minimapa, bolsas sobre el micromenú, pegadas al borde derecho
@@ -783,12 +861,11 @@ function hudController:onGameStart()
     scheduleEvent(montar, 300)
     scheduleEvent(montar, 1500) -- algunos módulos rehacen su panel al arrancar
     hudController:registerEvents(LocalPlayer, {
-        onLevelChange = refrescarPersonaje, onHealthChange = refrescarPersonaje, onManaChange = refrescarPersonaje,
+        onLevelChange = function() refrescarPersonaje() pedirStats() end,
         onInventoryChange = function(_, slot)
-            if slot == InventorySlotBack and bolsas and bolsas:isVisible() then
-                asegurarMochila()
-                programarPintado()
-            end
+            if not (bolsas and bolsas:isVisible()) then return end
+            if slot == InventorySlotBack then asegurarMochila() end
+            programarPintado() -- la comparación de los tooltips depende de lo equipado
         end,
     })
 end
@@ -797,6 +874,7 @@ function hudController:onGameEnd()
     removeEvent(contadoresEvento)
     if modules.client_topmenu then modules.client_topmenu.show() end
     nuestros, pendientes, abiertasPorBolsa, todos = {}, {}, {}, {}
+    catalogo, calidades = {}, {} -- el servidor lo manda otra vez en la sesión nueva
     if personaje then personaje:hide() end
     if bolsas then bolsas:hide() end
     for id in pairs(botones) do marcar(id, false) end

@@ -97,36 +97,8 @@ MarcoMinimapa < GameHudPanel
 
 CasillaBolsa < GameItemSlot
 
-// Ventanas del HUD (Personaje, Bolsas): marco Window de la piel, contenido con las clases de 50-otmmo.
-VentanaHud < Window
-  size: 220 200
-  focusable: false
-  padding-top: 36
-  padding-left: 12
-  padding-right: 12
-  padding-bottom: 12
-
-  UIButton
-    id: cerrar
-    anchors.top: parent.top
-    anchors.right: parent.right
-    margin-top: -30
-    margin-right: -4
-    size: 20 20
-    text: ×
-    text-align: center
-    ttf-font: $otmmo-font
-    ttf-font-size: $otmmo-size-lg
-    color: $otmmo-text-2
-    change-cursor-image: true
-    cursor: pointer
-    $hover:
-      color: $otmmo-text
-    $pressed:
-      text-offset: 0 1
-
-// Fila etiqueta + cifra (Vida 325 / 325): etiqueta Geist text-2, cifra Geist Mono a la derecha.
-FilaDato < Panel
+// Fila de stat (Armadura 34 +6): etiqueta, lo que pone el equipo en verde y el total en Geist Mono. Tooltip: base + equipo.
+FilaStat < Panel
   height: 20
 
   GameTextMuted
@@ -141,88 +113,158 @@ FilaDato < Panel
     anchors.verticalCenter: parent.verticalCenter
     phantom: true
 
-VentanaPersonaje < VentanaHud
+  GameNumber
+    id: extra
+    anchors.right: valor.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 6
+    color: $otmmo-ok
+    ttf-font-size: $otmmo-size-xs
+    phantom: true
+
+// 29-oct (pedido del usuario): Personaje unificado como en WoW, estilo ventana de viaje v2 (marco de hierro y oro de
+// game_viaje, fondo de armería de PixelLab tras el muñeco). Stats a la izquierda (opcode 141, server equipo.lua),
+// equipo al centro (el panel de game_inventory reubicado) y la bolsa unificada a la derecha. I y B abren esta ventana.
+VentanaPersonaje < UIWidget
   id: personaje
-  text: Personaje
-  size: 212 296
+  size: 820 560
+  image-source: /modules/game_viaje/images/marco
+  image-border: 96
+  image-smooth: false
+  focusable: false
+
+  UIButton
+    id: cerrar
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 30
+    margin-right: 30
+    size: 22 22
+    text: X
+    text-align: center
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: 14
+    color: $otmmo-text-2
+    change-cursor-image: true
+    cursor: pointer
+    $hover:
+      color: #C7A86B
 
   GameTitle
     id: nombre
     anchors.top: parent.top
     anchors.left: parent.left
+    margin-top: 60
+    margin-left: 96
     phantom: true
 
   GameTextMuted
     id: clase
     anchors.top: nombre.bottom
-    anchors.left: parent.left
+    anchors.left: nombre.left
     margin-top: 4
     phantom: true
 
-  GamePanel
-    id: equipo
-    anchors.top: clase.bottom
-    anchors.left: parent.left
+  GameNumber
+    id: puntuacion
+    anchors.top: parent.top
     anchors.right: parent.right
-    margin-top: 12
-    height: 160
+    margin-top: 58
+    margin-right: 96
+    ttf-font-size: $otmmo-size-xl
+    color: #C7A86B
+    tooltip: Puntuación de equipo: media del nivel de tus piezas según su calidad.
+
+  GameTextMuted
+    id: puntuacionEtiqueta
+    anchors.right: puntuacion.left
+    anchors.verticalCenter: puntuacion.verticalCenter
+    margin-right: 8
+    text: Puntuación de equipo
     phantom: true
 
-  FilaDato
-    id: vida
-    anchors.top: equipo.bottom
+  // Stats ---------------------------------------------------------------------------------------
+  GamePanel
+    id: stats
+    anchors.top: clase.bottom
     anchors.left: parent.left
-    anchors.right: parent.right
-    margin-top: 8
+    anchors.bottom: parent.bottom
+    margin-top: 16
+    margin-left: 60
+    margin-bottom: 60
+    width: 196
+    padding: 10
+    layout:
+      type: verticalBox
+      spacing: 2
 
-  FilaDato
-    id: mana
-    anchors.top: vida.bottom
-    anchors.left: parent.left
-    anchors.right: parent.right
+  // Muñeco --------------------------------------------------------------------------------------
+  UIWidget
+    id: fondo
+    anchors.top: stats.top
+    anchors.bottom: stats.bottom
+    anchors.left: stats.right
+    margin-left: 12
+    width: 200
+    image-source: images/armeria
+    image-smooth: false
+    border-width: 1
+    border-color: $otmmo-border
+    phantom: true
 
-VentanaBolsas < VentanaHud
-  id: bolsas
-  text: Bolsas
-  size: 316 120
+  // el equipo va sobre el suelo de la armería: el maniquí queda a la vista
+  UIWidget
+    id: equipo
+    anchors.bottom: fondo.bottom
+    anchors.horizontalCenter: fondo.horizontalCenter
+    margin-bottom: 10
+    size: 140 162
+    background-color: #10161CB0
+    border-width: 1
+    border-color: #C7A86B66
+    phantom: true
 
+  // Bolsa ---------------------------------------------------------------------------------------
   ScrollablePanel
     id: casillas
-    anchors.top: parent.top
-    anchors.left: parent.left
+    anchors.top: stats.top
+    anchors.left: fondo.right
     anchors.right: scrollBolsas.left
     anchors.bottom: oroEtiqueta.top
+    margin-left: 12
     margin-bottom: 8
     vertical-scrollbar: scrollBolsas
     layout:
       type: grid
       cell-size: 34 34
       cell-spacing: 2
-      num-columns: 8
+      num-columns: 7
       flow: true
 
   VerticalScrollBar
     id: scrollBolsas
-    anchors.top: parent.top
+    anchors.top: stats.top
     anchors.right: parent.right
     anchors.bottom: oroEtiqueta.top
+    margin-right: 60
     margin-bottom: 8
     step: 36
     pixels-scroll: true
 
   GameParagraph
     id: vacio
-    anchors.top: parent.top
-    anchors.left: parent.left
-    anchors.right: parent.right
+    anchors.top: casillas.top
+    anchors.left: casillas.left
+    anchors.right: casillas.right
     text-auto-resize: false
     height: 40
     visible: false
 
   GameTextMuted
     id: oroEtiqueta
-    anchors.bottom: parent.bottom
-    anchors.left: parent.left
+    anchors.bottom: stats.bottom
+    anchors.left: fondo.right
+    margin-left: 12
     text: Oro
     phantom: true
 
@@ -235,9 +277,11 @@ VentanaBolsas < VentanaHud
 
   GameNumber
     id: cuenta
-    anchors.bottom: parent.bottom
-    anchors.right: parent.right
+    anchors.verticalCenter: oroEtiqueta.verticalCenter
+    anchors.left: oro.right
+    margin-left: 24
     color: $otmmo-text-2
+    tooltip: Casillas ocupadas / total
     phantom: true
 
 Micromenu < GameHudPanel
