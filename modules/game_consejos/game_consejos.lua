@@ -476,10 +476,22 @@ function consejosController:onInit()
     g_ui.importStyle('consejos')
     local raiz = modules.game_interface.getRootPanel()
     ventana = g_ui.createWidget('ConsejoVentana', raiz)
-    ventana:addAnchor(AnchorRight, 'parent', AnchorRight)
-    ventana:addAnchor(AnchorVerticalCenter, 'parent', AnchorVerticalCenter)
-    ventana:setMarginRight(20)
-    ventana:setMarginTop(90)
+    -- 31-oct: a la derecha, a media altura (NORMAL); en el HUD COMPACTO (ventana baja) abajo a la derecha, sobre el
+    -- micromenú, lejos del personaje y del minimapa. La animación de entrada solo mueve el margen derecho.
+    OtmmoHud.alCambiar('consejos', function(e)
+        if not ventana or ventana:isDestroyed() then return end
+        ventana:breakAnchors()
+        ventana:addAnchor(AnchorRight, 'parent', AnchorRight)
+        if e.compacto then
+            ventana:addAnchor(AnchorBottom, 'parent', AnchorBottom)
+            ventana:setMarginBottom(100) -- micromenú (52 px de abajo) y la flecha que lo señala (40)
+        else
+            ventana:addAnchor(AnchorVerticalCenter, 'parent', AnchorVerticalCenter)
+            ventana:setMarginTop(90)
+            ventana:setMarginBottom(0)
+        end
+        if not anim then ventana:setMarginRight(20) end
+    end)
     ventana:hide()
     flecha = g_ui.createWidget('ConsejoFlecha', rootWidget)
     flecha:hide()

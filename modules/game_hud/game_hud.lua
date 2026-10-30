@@ -91,6 +91,10 @@ local function alternarBloqueo()
     end
 end
 
+-- «Más > Interfaz»: automática (según el tamaño de la ventana), compacta o normal.
+local NOMBRE_MODO = { auto = 'autom\225tica', compacto = 'compacta', normal = 'normal' }
+local SIGUIENTE_MODO = { auto = 'compacto', compacto = 'normal', normal = 'auto' }
+
 -- Menú «Más»: lo que salió de la fila. Se abre encima del botón.
 function abrirMas(boton)
     local menu = g_ui.createWidget('PopupMenu')
@@ -109,10 +113,17 @@ function abrirMas(boton)
     menu:addSeparator()
     menu:addOption(barraBloqueada() and 'Desbloquear las barras' or 'Bloquear las barras', alternarBloqueo)
     local ab = modules.game_actionbar
-    if ab and ab.segundaBarraVisible then
+    if ab and ab.segundaBarraVisible and OtmmoHud.modo == 'compacto' and ab.segundaBarraVisible() then
+        -- HUD compacto: la barra 2 sigue encendida pero plegada tras el botón de la barra 1
+        menu:addOption(ab.barra2Desplegada() and 'Plegar la segunda barra' or 'Desplegar la segunda barra',
+            function() ab.alternarBarra2Compacta() end)
+    elseif ab and ab.segundaBarraVisible then
         menu:addOption(ab.segundaBarraVisible() and 'Ocultar la segunda barra' or 'Mostrar la segunda barra',
             function() ab.alternarSegundaBarra() end)
     end
+    local pref = OtmmoHud.preferencia()
+    menu:addOption('Interfaz: ' .. NOMBRE_MODO[pref], function() OtmmoHud.fijar(SIGUIENTE_MODO[pref]) end)
+    menu:addOption('Recolocar el HUD', recolocarHud)
     menu:addOption('Opciones', function() modules.client_options.toggle() end)
     menu:addSeparator()
     menu:addOption('Salir', function() modules.game_interface.tryLogout(true) end)
@@ -165,13 +176,22 @@ function acomodarDerecha()
     local bajoMapa = marcoMapa:getMarginTop() + marcoMapa:getHeight() + 8
     local seg = modules.game_interface.getRootPanel():getChildById('seguimientoMisiones')
     local clave = table.concat({ tostring(abajoTibia ~= nil), tostring(anchoTibia), bajoMapa,
-        tostring(personaje and personaje.movida), tostring(seg and seg:isVisible()) }, '|')
+        tostring(personaje and personaje.movida), tostring(seg and seg:isVisible()), OtmmoHud.modo,
+        rootWidget:getHeight() }, '|')
     if clave == ultimoAcomodo then return end -- cada segundo: solo se reancla si algo cambió
     ultimoAcomodo = clave
     if personaje and not personaje.movida then
         personaje:breakAnchors()
         personaje:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
-        personaje:addAnchor(AnchorVerticalCenter, 'parent', AnchorVerticalCenter)
+        if OtmmoHud.modo == 'compacto' then
+            -- 31-oct: en una ventana baja, centrada en el hueco que deja la barra de abajo (70 px), no en toda la altura:
+            -- así no tapa las habilidades mientras está abierta
+            personaje:addAnchor(AnchorTop, 'parent', AnchorTop)
+            personaje:setMarginTop(math.max(4, math.floor((rootWidget:getHeight() - 70 - personaje:getHeight()) / 2)))
+        else
+            personaje:addAnchor(AnchorVerticalCenter, 'parent', AnchorVerticalCenter)
+            personaje:setMarginTop(0)
+        end
     end
     -- el seguimiento de misiones va a la izquierda del minimapa
     if seg and not seg.movida then
@@ -713,6 +733,57 @@ local function soloTitulo(w)
     end
 end
 
+-- 31-oct: medidas del minimapa y del micromenú según el modo del HUD (OtmmoHud, corelib/ui/hudmodo.lua). En COMPACTO el
+-- marco baja de 264 x 192 a 220 x 152 (minimapa de 140) y los botones del micromenú de 32 a 28: en una ventana baja el
+-- mapa del mundo es lo que importa.
+local MEDIDAS = {
+    normal = { marco = { width = 264, height = 192 }, borde = 176, aro = 12, micro = 32, microAlto = 46, microPad = 7 },
+    compacto = { marco = { width = 220, height = 152 }, borde = 140, aro = 10, micro = 28, microAlto = 40, microPad = 6 },
+}
+local function adaptar(e)
+    local m = MEDIDAS[e and e.compacto and 'compacto' or 'normal']
+    if marcoMapa then
+        marcoMapa:setSize(m.marco)
+        marcoMapa.hueco:setSize({ width = m.borde, height = m.borde })
+        local mc = modules.game_minimap and modules.game_minimap.mapController
+        local borde = mc and mc.ui and mc.ui.minimapBorder
+        if borde and borde:getParent() == marcoMapa then
+            borde:setSize({ width = m.borde, height = m.borde })
+            borde.minimap:setMargin(m.aro)
+        end
+        local panel = modules.game_interface.getMainRightPanel()
+        if panel then panel:setMarginTop(marcoMapa:getMarginTop() + m.marco.height + 8) end
+        if marcoMapa.movida then marcoMapa:bindRectToParent() end
+    end
+    if micromenu then
+        micromenu:setHeight(m.microAlto)
+        micromenu:setPadding(m.microPad)
+        for _, b in ipairs(micromenu:getChildren()) do b:setSize({ width = m.micro, height = m.micro }) end
+    end
+    ultimoAcomodo = nil
+    acomodarDerecha()
+end
+
+-- «Más > Recolocar el HUD»: olvida lo arrastrado (barras, vida y maná, minimapa) y todo vuelve a su sitio por defecto.
+function recolocarHud()
+    local raiz = modules.game_interface.getRootPanel()
+    for clave, id in pairs({ ['barra-1'] = 'barraFlotante1', ['barra-2'] = 'barraFlotante2', vitales = 'vitals',
+                             minimapa = 'marcoMinimapa' }) do
+        OtmmoVentanas.olvidar(clave)
+        local w = raiz:recursiveGetChildById(id)
+        if w then w.movida = nil end
+    end
+    g_settings.save()
+    if marcoMapa then
+        marcoMapa:breakAnchors()
+        marcoMapa:addAnchor(AnchorTop, 'parent', AnchorTop)
+        marcoMapa:addAnchor(AnchorRight, 'parent', AnchorRight)
+        marcoMapa:setMarginTop(8)
+        marcoMapa:setMarginRight(0)
+    end
+    OtmmoHud.revisar(true)
+end
+
 local function montar()
     -- el panel de botones de Tibia (VIP, habilidades...) lo sustituye el micromenú
     local oc = modules.game_mainpanel and modules.game_mainpanel.optionsController
@@ -763,8 +834,7 @@ local function montar()
     if vip and vip:isVisible() ~= (guardado.amigos == true) then modules.game_viplist.toggle() end
     refrescarEstados()
     refrescarZoom()
-    ultimoAcomodo = nil
-    acomodarDerecha()
+    OtmmoHud.alCambiar('hud', adaptar) -- también coloca la columna derecha
 end
 
 function hudController:onInit()

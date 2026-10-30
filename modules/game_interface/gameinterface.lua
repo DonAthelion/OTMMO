@@ -2041,6 +2041,9 @@ end
 -- con el ancho de 10 botones y el chat flota abajo a la izquierda (se puede arrastrar).
 local HUD_BAR_WIDTH = 10 * 46 + 8 -- 10 botones de 46 px y el margen del contenedor (las flechas de Tibia van ocultas)
 local HUD_CHAT_SIZE = { width = 400, height = 170 }
+-- 31-oct: en el modo COMPACTO del HUD (OtmmoHud, ventana baja o estrecha) el chat es más pequeño; sigue desvaneciéndose
+-- cuando no se usa.
+local HUD_CHAT_SIZE_COMPACTO = { width = 360, height = 136 }
 function layoutFloatingHud()
     bottomSplitter:hide() -- la divisiÃ³n fija de la vista clÃ¡sica no tiene sentido sobre el mapa
     gameBottomActionPanel:breakAnchors()
@@ -2055,7 +2058,14 @@ function layoutFloatingHud()
     gameBottomPanel:addAnchor(AnchorBottom, 'parent', AnchorBottom)
     gameBottomPanel:setMarginLeft(10)
     gameBottomPanel:setMarginBottom(10)
-    gameBottomPanel:setSize(HUD_CHAT_SIZE)
+    OtmmoHud.alCambiar('chat', function(e)
+        local t = e.compacto and HUD_CHAT_SIZE_COMPACTO or HUD_CHAT_SIZE
+        -- nunca debajo de las barras de habilidades centradas (408, 468 o las dos lado a lado, 940): en ventanas
+        -- estrechas el chat se estrecha
+        local barra = e.compacto and 408 or (e.ancha and 940 or 468)
+        local ancho = math.max(240, math.min(t.width, math.floor((e.ancho - barra) / 2) - 18))
+        gameBottomPanel:setSize({ width = ancho, height = t.height })
+    end)
     startChatFade()
     scheduleEvent(hideDevButtons, 500) -- algunos módulos crean su botón al entrar al juego
 end

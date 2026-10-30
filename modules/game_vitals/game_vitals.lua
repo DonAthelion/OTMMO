@@ -242,15 +242,42 @@ function vitalsController:onTerminate()
     end
 end
 
+-- 31-oct: el bloque va encima de la pila de barras (la barra 2 si está desplegada encima de la 1; la 1 si van lado a
+-- lado o la 2 está plegada), con anclas: sigue a las barras cuando cambia el tamaño de la ventana o el modo del HUD
+-- (OtmmoHud). Mismo ancho que una barra. Si el jugador lo arrastró, manda su posición guardada; si arrastró las barras,
+-- vuelve a su sitio de siempre sobre el borde de abajo.
+local ANCHO = { normal = 468, compacto = 408 }
+local function hostLibre(id)
+    local w = modules.game_interface.getRootPanel():getChildById(id)
+    if w and w:isVisible() and not w.movida then return w end
+end
+
+function acomodar()
+    local ui = vitalsController.ui
+    if not ui or ui:isDestroyed() then return end
+    local compacto = OtmmoHud and OtmmoHud.modo == 'compacto'
+    ui:setWidth(compacto and ANCHO.compacto or ANCHO.normal)
+    if ui.movida then
+        ui:bindRectToParent()
+        return
+    end
+    ui:breakAnchors()
+    ui:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+    local b1, b2 = hostLibre('barraFlotante1'), hostLibre('barraFlotante2')
+    local ancha = OtmmoHud and OtmmoHud.ancha
+    local base = (not ancha and b2) or b1 or (ancha and b2)
+    if base then
+        ui:addAnchor(AnchorBottom, base:getId(), AnchorTop)
+        ui:setMarginBottom(6)
+    else
+        ui:addAnchor(AnchorBottom, 'parent', AnchorBottom)
+        ui:setMarginBottom(compacto and 74 or 90)
+    end
+    if refresh then scheduleEvent(function() refresh() refreshExp() end, 50) end
+end
+
 function vitalsController:onGameStart()
     local ui = self.ui
-    ui:breakAnchors()
-    -- Las habilidades flotantes ya no viven en gameBottomActionPanel.
-    -- Mantener vitales independientes evita que el panel vacio los oculte.
-    ui:setWidth(470)
-    ui:addAnchor(AnchorBottom, 'parent', AnchorBottom)
-    ui:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
-    ui:setMarginBottom(174)
     ui.nivel:setPhantom(false)
     ui.nivel:setTooltip('Arrastra el bloque para moverlo')
     -- Todo el bloque (insignia, experiencia, vida y maná) agarra y arrastra, no solo la insignia «Nv»: antes nadie
@@ -261,6 +288,7 @@ function vitalsController:onGameStart()
     ui:show()
     ui:raise()
     OtmmoVentanas.aplicar(ui) -- posición guardada (si la movió); al reconectar el anclaje por defecto la pisaba
+    OtmmoHud.alCambiar('vitales', acomodar)
     pintarBarras(ui)
 
     self:registerEvents(LocalPlayer, {

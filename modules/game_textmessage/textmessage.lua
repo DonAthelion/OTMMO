@@ -386,7 +386,19 @@ local function base()
     local vit = raiz:recursiveGetChildById('vitals')
     if vit and vit:isVisible() and vit:getHeight() > 0 then
         local v = vit:getRect()
-        return v.x + math.floor(v.width / 2), v.y - SOBRE_BARRAS
+        -- 31-oct: por encima también de lo que va pegado encima del bloque (franja del Gunslinger, tira del Bardo):
+        -- antes la tarjeta de abajo quedaba tapada por la recámara
+        local tope = v.y
+        for _, w in ipairs(raiz:getChildren()) do
+            if w ~= vit and w:isVisible() and w ~= avisosPanel and w:getHeight() > 0 and w:getHeight() < 120 then
+                local r = w:getRect()
+                local bajo = r.y + r.height
+                if bajo <= v.y + 1 and bajo >= v.y - 12 and r.x < v.x + v.width and v.x < r.x + r.width then
+                    tope = math.min(tope, r.y)
+                end
+            end
+        end
+        return v.x + math.floor(v.width / 2), tope - SOBRE_BARRAS
     end
     return r.x + math.floor(r.width / 2), r.y + r.height - 240
 end
@@ -478,7 +490,9 @@ local function mostrarAviso(tipo, text, colorTexto, coloreado)
     local a = { widget = w, clave = clave, veces = 1, ancho = medir(w) }
     w:setOpacity(0)
     table.insert(avisos, 1, a)
-    while #avisos > MAX_VISIBLES do
+    -- en el HUD compacto (ventana baja) como mucho dos: la tercera llegaba a la altura del personaje
+    local maximo = (OtmmoHud and OtmmoHud.modo == 'compacto') and 2 or MAX_VISIBLES
+    while #avisos > maximo do
         local viejo = table.remove(avisos)
         if viejo.ev then removeEvent(viejo.ev) end
         if viejo.widget.fundido then removeEvent(viejo.widget.fundido) end

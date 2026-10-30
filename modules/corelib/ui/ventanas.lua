@@ -61,12 +61,22 @@ function OtmmoVentanas.recordar(w, clave, opciones)
     return w
 end
 
--- Cambio de resolución: las ventanas abiertas vuelven dentro de su padre.
+-- Cambio de resolución: las ventanas abiertas vuelven dentro de su padre. 31-oct: desde su posición GUARDADA, no desde
+-- la ya encajada: al achicar la ventana y volver a agrandarla, cada una vuelve donde la dejó el jugador (antes se
+-- quedaba en el borde al que la empujó el tamaño pequeño, y dos barras podían acabar una encima de otra). Con una
+-- espera corta: arrastrar el borde del navegador da muchos cambios de tamaño seguidos.
+local recolocar = nil
 connect(rootWidget, {
     onGeometryChange = function()
-        for _, w in pairs(registradas) do
-            if not w:isDestroyed() and w:isVisible() then w:bindRectToParent() end
-        end
+        removeEvent(recolocar)
+        recolocar = scheduleEvent(function()
+            recolocar = nil
+            for _, w in pairs(registradas) do
+                if not w:isDestroyed() and w:isVisible() then
+                    if not OtmmoVentanas.aplicar(w) then w:bindRectToParent() end
+                end
+            end
+        end, 160)
     end,
 })
 
