@@ -632,3 +632,39 @@ TiendaCartel < ValdrenMarco
     height: 26
     text: Montar una tienda
     @onClick: modules.game_tiendas.montar()
+
+// Cartel de una tienda abierta encima del vendedor (o del NPC que lo sustituye), como el «vending» de Ragnarok Online:
+// icono del tipo (bolsa = vende, monedas = compra; images/venta y images/compra) y el título. Lo coloca game_tiendas.lua sobre la casilla cada fotograma.
+// Clic: abre la tienda.
+TiendaRotulo < UIWidget
+  height: 20
+  padding-left: 3
+  padding-right: 6
+  background-color: #10161CD9
+  border-width: 1
+  border-color: #C7A86BB3
+  focusable: false
+
+  $hover:
+    background-color: #192127F0
+    border-color: #E8D3A2
+
+  UIWidget
+    id: icono
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 2
+    size: 14 14
+    image-smooth: false
+    phantom: true
+
+  Label
+    id: titulo
+    anchors.left: icono.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    ttf-font: geistsemibold
+    ttf-font-size: 12
+    color: #E8D3A2
+    text-auto-resize: true
+    phantom: true

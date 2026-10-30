@@ -131,7 +131,7 @@ ConsejosCatalogo = {
           texto = 'Aquí compras y vendes objetos a otros jugadores, aunque no estén conectados.' },
         { id = 'tienda', grupo = 'Oficios', icono = 'tablon', cuando = 'Al pisar un puesto de mercader', servidor = true,
           titulo = 'Tiendas de mercader',
-          texto = 'Estás en un puesto de la plaza del mercado. Con un puesto de mercader, que vende Oren en el banco, montas aquí tu tienda para vender lo tuyo o comprar lo que pidas, aunque no estés conectado. Para ver la tienda de otro, haz clic derecho sobre el vendedor.' },
+          texto = 'Estás en un puesto de la plaza del mercado. Con un puesto de mercader, que vende Oren en el banco, montas aquí tu tienda para vender lo tuyo o comprar lo que pidas, aunque no estés conectado. Para ver la tienda de otro, haz clic en el cartel que lleva encima.' },
         { id = 'guia', grupo = 'Primeros pasos', icono = 'guia', cuando = 'Tras tus tres primeros consejos',
           titulo = 'El Libro de la Vigía',
           texto = 'Cada consejo que ves queda guardado aquí. Ábrelo con K cuando quieras repasarlos.',

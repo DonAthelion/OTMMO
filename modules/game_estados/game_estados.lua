@@ -50,6 +50,14 @@ local ESTADOS = {
     cargas_arcanas = { 'Cargas Arcanas', 'Cada carga: +20 % de daño y +50 % de coste a Descarga Arcana.', hechizo(21) },
     comida_regen = { 'Caldo de huesos', 'Recuperas 8 de vida cada 2 segundos.', { objeto = 9079 } },
     comida_vigor = { 'Asado del cazador', '+10 % de vida máxima.', { objeto = 22187 } },
+    -- del propio cliente (fijarLocal): no los manda el opcode 121
+    autobotin = { 'Botín automático', 'Lo que sueltan las criaturas va directo a tu mochila.\nClic para apagarlo.',
+                  { imagen = '/images/game/hud/iconos/botin', chico = true } },
+    correo = { 'Cartas sin leer', '', { imagen = '/game_correo/images/sobre', pixel = true } },
+}
+-- Al hacer clic en el ícono de un estado local
+local CLIC = {
+    autobotin = function() if modules.game_autobotin then modules.game_autobotin.alternar() end end,
 }
 local DESCONOCIDO = { 'Efecto', '', cond('12'), GRIS }
 
@@ -57,6 +65,7 @@ estadosController = Controller:new()
 
 local panel = nil
 local lista = {} -- { clave, c, fin (g_clock.millis), total, extra }
+local locales = {} -- [clave] = extra (número o true): estados que pone el propio cliente (autobotín, correo)
 local reloj = nil
 
 -- «12 s», «3 m», «2 h»: redondeando hacia arriba, como WoW.
@@ -75,6 +84,10 @@ end
 
 local function tooltip(e, resta)
     local d = ESTADOS[e.clave] or DESCONOCIDO
+    if e.clave == 'correo' then
+        local n = tonumber(e.extra) or 1
+        return n == 1 and '1 carta sin leer: ve a un buzón de la Liga' or (n .. ' cartas sin leer: ve a un buzón de la Liga')
+    end
     local t = d[1]
     if d[2] ~= '' then
         t = t .. '\n' .. d[2]
@@ -108,10 +121,13 @@ local function pintarIcono(w, e)
         else
             c.imagen:setImageSource(ic.imagen)
         end
+        c.imagen:setMargin(ic.chico and 6 or 1) -- íconos de línea de 18 px del HUD: centrados, sin estirar
+        c.imagen:setImageSmooth(not (ic.chico or ic.pixel))
+        c.imagen:setImageColor(ic.chico and C.accent or '#FFFFFF') -- el ícono de línea, en el oro de la guía
     end
     -- perjuicios: borde del color de su tipo; beneficios, el borde neutro de la guía
     c:setBorderColor(e.c ~= 'b' and (d[4] or ROJO) or BORDE)
-    c.cuenta:setText(e.clave == 'cargas_arcanas' and e.extra and tostring(e.extra) or '')
+    c.cuenta:setText((e.clave == 'cargas_arcanas' or e.clave == 'correo') and e.extra and tostring(e.extra) or '')
 end
 
 -- Tiempo, barrido y parpadeo. Lo llama el reloj cada 100 ms.
@@ -180,6 +196,10 @@ local function colocarFila(fila, estados, max)
         w:setMarginTop(math.floor((i - 1) / porFila) * (ALTO + 4))
         pintarIcono(w, e)
         w:setTooltip(tooltip(e, e.fin and math.max(0, e.fin - g_clock.millis()) or -1))
+        if CLIC[e.clave] then
+            w:setPhantom(false)
+            w.onClick = CLIC[e.clave]
+        end
     end
     local filas = math.ceil(#estados / porFila)
     fila:setWidth(math.max(1, math.min(#estados, porFila) * PASO - 4))
@@ -194,6 +214,9 @@ local function dibujar()
     local buenos, malos = {}, {}
     for _, e in ipairs(lista) do
         table.insert(e.c == 'b' and buenos or malos, e)
+    end
+    for clave, extra in pairs(locales) do
+        buenos[#buenos + 1] = { clave = clave, c = 'b', extra = tonumber(extra) }
     end
     -- primero los que tienen tiempo (de menos a más), después los permanentes; WoW los ordena parecido
     local function orden(a, b)
@@ -211,9 +234,20 @@ local function dibujar()
     panel.perjuicios:setMarginTop(#buenos > 0 and 4 or 0)
     local alto = panel.beneficios:getHeight() + panel.perjuicios:getHeight() + (#buenos > 0 and #malos > 0 and 4 or 0)
     panel:setSize({ width = math.max(panel.beneficios:getWidth(), panel.perjuicios:getWidth()), height = math.max(1, alto) })
-    panel:setVisible(#lista > 0)
-    ajustarGrupo(MARGEN + (#lista > 0 and alto or 0))
+    local hay = #buenos + #malos > 0
+    panel:setVisible(hay)
+    ajustarGrupo(MARGEN + (hay and alto or 0))
     avanzar()
+end
+
+-- Estados que no vienen del servidor por el 121 sino de otros módulos del cliente: fijarLocal('correo', 3) lo pone (o
+-- cambia su número), fijarLocal('correo', nil) lo quita. Permanentes (sin tiempo), en la fila de beneficios.
+function fijarLocal(clave, extra)
+    if locales[clave] == extra then
+        return
+    end
+    locales[clave] = extra
+    dibujar()
 end
 
 local function onOpcode(protocol, opcode, buffer)

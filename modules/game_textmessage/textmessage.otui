@@ -1,41 +1,44 @@
-TextMessageLabel < UILabel
-  font: verdana-11px-rounded
-  text-align: center
-  text-wrap: true
-  text-auto-resize: true
-  margin-bottom: 2
-  visible: false
-
-Panel
-  anchors.fill: gameMapPanel
+// OT-MMO: avisos de media pantalla (los mensajes del servidor que OTClient pintaba en texto plano con contorno en el
+// centro del mapa). Ahora son tarjetas pequeñas apiladas encima de las barras de vida y maná: icono del tipo a la
+// izquierda (botín, error, sistema, misión, mirar, privado), texto de 13 px y desaparición suave. game_textmessage.lua
+// las crea, las apila (la más nueva abajo, junto a las barras) y las quita. Los avisos de jefe (game_avisos) son otra cosa.
+AvisoTarjeta < UIWidget
+  background-color: #10161CF0
+  border-width: 1
+  border-color: #39444C
+  phantom: true
   focusable: false
 
-  Panel
-    id: centerTextMessagePanel
-    layout:
-      type: verticalBox
-      fit-children: true
-    width: 303
-    anchors.centerIn: parent
-
-    TextMessageLabel
-      id: highCenterLabel
-    TextMessageLabel
-      id: middleCenterLabel
-    TextMessageLabel
-      id: lowCenterLabel
-
-  TextMessageLabel
-    id: privateLabel
+  UIWidget
+    id: icono
     anchors.top: parent.top
-    anchors.bottom: centerTextMessagePanel.top
-    anchors.horizontalCenter: parent.horizontalCenter
-    text-auto-resize: false
-    width: 290
+    anchors.left: parent.left
+    margin-top: 5
+    margin-left: 9
+    size: 16 16
+    image-smooth: false
+    phantom: true
 
-  TextMessageLabel
-    id: statusLabel
-    anchors.bottom: parent.bottom
-    anchors.horizontalCenter: parent.horizontalCenter
-    margin-bottom: 7
-    width: 300
+  Label
+    id: texto
+    anchors.top: parent.top
+    anchors.left: icono.right
+    margin-top: 5
+    margin-left: 8
+    ttf-font: geist
+    ttf-font-size: 13
+    color: #E2E5E6
+    text-align: left
+    phantom: true
+
+  Label
+    id: veces
+    anchors.verticalCenter: icono.verticalCenter
+    anchors.right: parent.right
+    margin-right: 8
+    ttf-font: geistmono
+    ttf-font-size: 11
+    color: #9AA7AE
+    text-auto-resize: true
+    phantom: true
+

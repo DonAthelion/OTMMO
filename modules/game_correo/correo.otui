@@ -781,30 +781,6 @@ UIWindow
     color: #52A674
     phantom: true
 
-// Icono de cartas sin leer, en la esquina del minimapa. Quieto salvo al llegar una carta (un pulso).
-CorreoIcono < UIWidget
-  size: 32 32
-  image-source: /game_correo/images/sobre
-  image-smooth: false
-  focusable: false
-  visible: false
-
-  Label
-    id: n
-    anchors.top: parent.top
-    anchors.right: parent.right
-    margin-top: -2
-    margin-right: -4
-    height: 14
-    padding-left: 3
-    padding-right: 3
-    ttf-font: geistmono
-    ttf-font-size: 11
-    color: #1B1408
-    background-color: #C7A86B
-    text-auto-resize: true
-    phantom: true
-
 // «Carta nueva»: debajo del cartel de zona, el mismo lenguaje que «Destino descubierto».
 CartelCarta < UIWidget
   size: 520 112

@@ -2,10 +2,11 @@
 -- servidor comprueba el puesto, los objetos, el oro y la comisión, y guarda todo.
 --   servidor -> «P|n^x^y^z^estado^dueno^titulo^tipo^id~...» puestos · «S|n» estás en el puesto libre n (0 = ya no)
 --               «E|n^oro^puestos^comision^maxV^maxC|v~...|c~...» editor · «V|cab|l~...» una tienda · «G|...» la tuya
---               «M|texto» aviso · «X» cerrar todo
+--               «M|texto» aviso · «X» cerrar todo · «H|1»/«H|0» llevas (o no) un puesto de mercader
 --   cliente  -> «P» · «E|n» · «O|n|tipo|titulo|l~...» · «V|id» · «C|id|linea|n» · «S|id|linea|n» · «Q» · «D»
--- Sobre la cabeza del vendedor (o del NPC que lo sustituye sin conexión) va el nombre de su tienda; en los puestos
--- libres, «Puesto libre» en el suelo. Clic derecho sobre el vendedor: «Ver tienda» (gameinterface.lua).
+-- Sobre la cabeza del vendedor (o del NPC que lo sustituye sin conexión) va un rótulo con el título de su tienda (clic:
+-- verla); los puestos libres solo se marcan en el suelo si llevas un puesto de mercader («H|1»). Clic derecho sobre el
+-- vendedor: «Ver tienda» (gameinterface.lua).
 local OPCODE = 141
 local ORO, CLARO, TEXTO, TEXTO2, OK, ERROR = '#C7A86B', '#E8D3A2', '#E2E5E6', '#9AA7AE', '#52A674', '#DC6B6B'
 
@@ -75,18 +76,103 @@ local function ponerObjeto(w, id, n)
     w:setItemCount(n and n > 1 and n or 1)
 end
 
--- Carteles: el nombre de la tienda sobre el vendedor y «Puesto libre» en el suelo ---------------------------------------
+-- Carteles ------------------------------------------------------------------------------------------------------------
+-- Tienda abierta: un rótulo clicable sobre la cabeza del vendedor (TiendaRotulo, estilo «vending» de Ragnarok Online).
+-- Es un widget del HUD que se recoloca cada fotograma sobre la casilla (UIMap:getTileRect sigue a la cámara al andar y
+-- al hacer zoom; attachWidget daba coordenadas malas en el cliente web). Puesto libre: nada en el suelo, salvo cuando
+-- llevas un puesto de mercader («H|1» del servidor); entonces «Puesto libre» discreto en las casillas libres.
+local ICONO_VENTA, ICONO_COMPRA = '/game_tiendas/images/venta', '/game_tiendas/images/compra' -- bolsa · monedas
+local VER = 4 -- distancia para abrir una tienda (T.VER del servidor)
+local llevoPuesto = false
+local rotulos = {} -- [id de tienda] = widget
+local recolocarEv = nil
+
+local function quitarSuelos()
+    for _, pos in pairs(suelos) do
+        local tile = g_map.getTile(pos)
+        if tile then tile:setText('', ORO) end
+    end
+    suelos = {}
+end
+
 local function quitarCarteles()
     for cid in pairs(marcados) do
         local c = g_map.getCreatureById(cid)
         if c then c:setText('', ORO) end
     end
     marcados = {}
-    for _, pos in pairs(suelos) do
-        local tile = g_map.getTile(pos)
-        if tile then tile:setText('', ORO) end
+    quitarSuelos()
+    for _, w in pairs(rotulos) do w:destroy() end
+    rotulos = {}
+end
+
+local function abrirDesdeRotulo(s)
+    local yo = g_game.getLocalPlayer()
+    if not (yo and cerca(yo:getPosition(), { x = s.x, y = s.y, z = s.z }, VER)) then
+        modules.game_textmessage.displayFailureMessage('Acércate a la tienda para verla.')
+        return
     end
-    suelos = {}
+    enviar('V|' .. s.id)
+end
+
+local function rotuloDe(s)
+    local w = rotulos[s.id]
+    if not w then
+        local raiz = modules.game_interface.getRootPanel()
+        w = g_ui.createWidget('TiendaRotulo', raiz)
+        -- justo encima del mapa y debajo del resto del HUD (barras, ventanas): no tapa la interfaz
+        local mapa = modules.game_interface.getMapPanel()
+        if mapa and mapa:getParent() == raiz then
+            raiz:moveChildToIndex(w, raiz:getChildIndex(mapa) + 1)
+        end
+        rotulos[s.id] = w
+    end
+    w.tienda = s
+    w.icono:setImageSource(s.tipo == 'C' and ICONO_COMPRA or ICONO_VENTA)
+    w.titulo:setText(s.titulo ~= '' and s.titulo or (s.tipo == 'C' and 'Compro' or 'Vendo'))
+    w:setTooltip((s.tipo == 'C' and 'Tienda de compra' or 'Tienda') .. ' de ' .. s.dueno .. '. Clic para verla.')
+    w.onClick = function() abrirDesdeRotulo(w.tienda) end
+    w:setWidth(3 + 2 + 14 + 4 + w.titulo:getWidth() + 6)
+    return w
+end
+
+-- Coloca los rótulos sobre sus casillas; si dos se pisan, el de más arriba sube lo justo.
+local function recolocar()
+    local mapa = modules.game_interface.getMapPanel()
+    local yo = g_game.isOnline() and g_game.getLocalPlayer()
+    if not mapa or not yo then return end
+    local p = yo:getPosition()
+    local puestos = {}
+    for _, w in pairs(rotulos) do
+        local s = w.tienda
+        local r = s and p and s.z == p.z and mapa:getTileRect({ x = s.x, y = s.y, z = s.z })
+        if r and r.width and r.width > 1 then
+            local k = r.width / 32 -- escala del mapa (32 px por casilla a zoom 1)
+            -- encima del nombre y la barra de vida (unos 24 px de casilla por encima del borde de arriba)
+            local x = math.floor(r.x + r.width / 2 - w:getWidth() / 2)
+            local y = math.floor(r.y - 26 * k - w:getHeight())
+            puestos[#puestos + 1] = { w = w, x = x, y = y }
+        else
+            w:hide()
+        end
+    end
+    table.sort(puestos, function(a, b) return a.y > b.y end) -- de abajo arriba
+    local hechos = {}
+    for _, q in ipairs(puestos) do
+        local y = q.y
+        for _, h in ipairs(hechos) do
+            local ancho = q.x < h.x + h.w:getWidth() + 2 and h.x < q.x + q.w:getWidth() + 2
+            if ancho and y + q.w:getHeight() + 2 > h.y and y < h.y + h.w:getHeight() + 2 then
+                y = h.y - q.w:getHeight() - 2
+            end
+        end
+        q.y = y
+        hechos[#hechos + 1] = q
+        local area = mapa:getRect()
+        q.y = math.max(q.y, area.y + 4) -- vendedor en el borde de arriba del mapa: el rótulo no se sale
+        q.w:setPosition({ x = q.x, y = q.y })
+        q.w:setVisible(q.y + q.w:getHeight() <= area.y + area.height)
+    end
 end
 
 local function pintarCarteles()
@@ -96,31 +182,40 @@ local function pintarCarteles()
     local siguen = {}
     for _, s in ipairs(puestos) do
         local pos = { x = s.x, y = s.y, z = s.z }
-        local tile = cerca(p, pos, 12) and g_map.getTile(pos)
-        if tile then
-            local k = s.x .. ',' .. s.y .. ',' .. s.z
-            if s.abierta then
-                if suelos[k] then tile:setText('', ORO) suelos[k] = nil end
-                for _, c in ipairs(tile:getCreatures()) do
-                    if c:getName() == s.dueno then
-                        c:setText(s.titulo, ORO)
-                        siguen[c:getId()] = true
-                    end
+        local k = s.x .. ',' .. s.y .. ',' .. s.z
+        if s.abierta and s.id > 0 then
+            if suelos[k] then
+                local tile = g_map.getTile(pos)
+                if tile then tile:setText('', ORO) end
+                suelos[k] = nil
+            end
+            siguen[s.id] = true
+            rotuloDe(s)
+        else
+            local tile = cerca(p, pos, 12) and g_map.getTile(pos)
+            if tile and llevoPuesto then
+                if tile:getText() ~= 'Puesto libre' then
+                    tile:setText('Puesto libre', TEXTO2)
+                    suelos[k] = pos
                 end
-            elseif tile:getText() ~= 'Puesto libre' then
-                tile:setText('Puesto libre', ORO)
-                suelos[k] = pos
+            elseif tile and suelos[k] then
+                tile:setText('', ORO)
+                suelos[k] = nil
             end
         end
     end
-    -- quien ya no está en su puesto (o cerró) pierde el cartel
-    for cid in pairs(marcados) do
-        if not siguen[cid] then
-            local c = g_map.getCreatureById(cid)
-            if c then c:setText('', ORO) end
+    for id, w in pairs(rotulos) do
+        if not siguen[id] then
+            w:destroy()
+            rotulos[id] = nil
         end
     end
-    marcados = siguen
+    if next(rotulos) and not recolocarEv then
+        recolocarEv = cycleEvent(recolocar, 16)
+    elseif not next(rotulos) and recolocarEv then
+        removeEvent(recolocarEv)
+        recolocarEv = nil
+    end
 end
 
 -- La tienda que tiene montada esta criatura (para el menú del clic derecho).
@@ -424,6 +519,9 @@ local function onOpcode(protocol, opcode, buffer)
     elseif c == 'X' then
         cerrarTienda()
         cerrarEditor()
+    elseif c == 'H' then
+        llevoPuesto = buffer:sub(3, 3) == '1'
+        pcall(pintarCarteles)
     end
 end
 
@@ -466,6 +564,8 @@ end
 
 function tiendasController:onGameEnd()
     quitarCarteles()
+    llevoPuesto = false
+    if recolocarEv then removeEvent(recolocarEv) recolocarEv = nil end
     puestos, viendo, ed, libre, abiertoEn = {}, nil, nil, 0, nil
     for _, w in ipairs({ ventana, editor, panelMia, cartel }) do
         if w then w:hide() end

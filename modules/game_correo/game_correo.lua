@@ -12,14 +12,14 @@ local MAX_ADJ = 6
 
 correoController = Controller:new()
 
-local ventana, icono, cartel = nil, nil, nil
+local ventana, cartel = nil, nil
 local datos = nil            -- última bandeja
 local abierta = nil          -- carta abierta { id, ... , adj }
 local elegida = nil          -- id elegido en la lista
 local modo = 'nada'          -- 'nada' | 'leer' | 'escribir'
 local borrador = { adj = {} } -- adj[i] = { cid, slot, id, n, item }
 local destino = nil          -- última comprobación { nombre, ok, cuenta }
-local comprobarEv, mensajeEv, cartelEv, pulsoEv, lejosEv = nil, nil, nil, nil, nil
+local comprobarEv, mensajeEv, cartelEv, lejosEv = nil, nil, nil, nil
 local abiertoEn = nil        -- posición del jugador al abrir (se cierra al alejarse)
 local sinLeer = 0
 
@@ -453,41 +453,12 @@ local function vaciarBorrador()
 end
 
 -- Icono y aviso de carta nueva ------------------------------------------------------------------------------------------
-local function colocarIcono()
-    if not icono then return end
-    -- a la izquierda del minimapa, a la altura de su borde de abajo (se mueve con él)
-    local marco = rootWidget:recursiveGetChildById('marcoMinimapa')
-    local padre = marco and marco:getParent()
-    if padre and icono:getParent() ~= padre then
-        icono:setParent(padre)
-        icono:breakAnchors()
-        icono:addAnchor(AnchorBottom, 'marcoMinimapa', AnchorBottom)
-        icono:addAnchor(AnchorRight, 'marcoMinimapa', AnchorLeft)
-        icono:setMarginBottom(4)
-        icono:setMarginRight(8)
-    end
-end
-
-local function pintarIcono(n, pulso)
+-- Las cartas sin leer se ven como un estado más, arriba a la izquierda (game_estados): icono de carta con el número.
+local function pintarIcono(n)
     sinLeer = n
-    if not icono then return end
-    colocarIcono()
-    icono:setVisible(n > 0)
-    icono.n:setText(tostring(n))
-    icono:setTooltip(n == 1 and 'Una carta sin leer. Ábrela en un buzón de la Liga del Puerto.'
-        or (n .. ' cartas sin leer. Ábrelas en un buzón de la Liga del Puerto.'))
-    if pulso and n > 0 then
-        if pulsoEv then removeEvent(pulsoEv) end
-        local t0 = g_clock.millis()
-        local function paso()
-            pulsoEv = nil
-            if not icono or icono:isDestroyed() then return end
-            local t = (g_clock.millis() - t0) / 1000
-            if t >= 1.6 then icono:setOpacity(1) return end
-            icono:setOpacity(0.55 + 0.45 * math.cos(t * math.pi * 2.5) ^ 2)
-            pulsoEv = scheduleEvent(paso, 33)
-        end
-        paso()
+    local est = modules.game_estados
+    if est and est.fijarLocal then
+        est.fijarLocal('correo', n > 0 and n or nil)
     end
 end
 
@@ -508,33 +479,6 @@ local function mostrarCartel(de, asunto)
             cartelEv = scheduleEvent(function() cartelEv = nil ocultar(cartel, 700) end, 3200)
         end)
     end, 400)
-end
-
--- Buzones del mapa («P»): encima del buzón de siempre (3501) se pega el de la Liga en pixel art como efecto adjunto con
--- textura propia (como los portales de game_viaje): no hace falta tocar las apariencias. Usar sigue siendo el 3501.
-local BUZON_EFECTO = 1550
-local buzones = {}
-
-local function pegarBuzones()
-    local yo = g_game.isOnline() and g_game.getLocalPlayer()
-    if not yo or #buzones == 0 or not g_attachedEffects then return end
-    if not g_attachedEffects.getById(BUZON_EFECTO) then
-        local e = g_attachedEffects.registerByImage(BUZON_EFECTO, 'Buzon de la Liga', IMG .. 'buzon-mapa')
-        if not e then return end
-        e:setSize({ width = 64, height = 64 })
-        e:setOffset(16, 32)
-        e:setPermanent(true)
-    end
-    local p = yo:getPosition()
-    if not p then return end
-    for _, b in ipairs(buzones) do
-        if b.z == p.z and math.abs(b.x - p.x) <= 10 and math.abs(b.y - p.y) <= 8 then
-            local tile = g_map.getTile(b)
-            if tile and not tile:getAttachedEffectById(BUZON_EFECTO) then
-                tile:attachEffect(g_attachedEffects.getById(BUZON_EFECTO))
-            end
-        end
-    end
 end
 
 -- Opcode ----------------------------------------------------------------------------------------------------------------
@@ -590,20 +534,13 @@ local function onOpcode(protocol, opcode, buffer)
         mensaje(buffer:sub(3), OK)
     elseif c == 'N' then
         local m = partir(buffer:sub(3), '^')
-        pintarIcono(tonumber(m[1]) or sinLeer, true)
+        pintarIcono(tonumber(m[1]) or sinLeer)
         -- con el buzón abierto la carta ya aparece en la lista: sin cartel encima
         if not (ventana and ventana:isVisible()) then mostrarCartel(m[2], m[3]) end
     elseif c == 'I' then
-        pintarIcono(tonumber(buffer:sub(3)) or 0, false)
+        pintarIcono(tonumber(buffer:sub(3)) or 0)
     elseif c == 'X' then
         cerrar()
-    elseif c == 'P' then
-        buzones = {}
-        for _, l in ipairs(partir(buffer:sub(3), '~')) do
-            local m = partir(l, '^')
-            if tonumber(m[3]) then buzones[#buzones + 1] = { x = tonumber(m[1]), y = tonumber(m[2]), z = tonumber(m[3]) } end
-        end
-        pcall(pegarBuzones)
     end
 end
 
@@ -636,41 +573,33 @@ function correoController:onInit()
         if s ~= t then w:setText(s) return end
         pintarFranqueo()
     end
-    icono = g_ui.createWidget('CorreoIcono', rootWidget)
-    icono:addAnchor(AnchorTop, 'parent', AnchorTop)
-    icono:addAnchor(AnchorRight, 'parent', AnchorRight)
-    icono:setMarginTop(210)
-    icono:setMarginRight(12)
     cartel = g_ui.createWidget('CartelCarta', rootWidget)
     cartel:addAnchor(AnchorTop, 'parent', AnchorTop)
     cartel:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
     cartel:setMarginTop(150)
     verModo('nada')
     ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
-    lejosEv = cycleEvent(function() vigilar() pcall(pegarBuzones) end, 600)
+    lejosEv = cycleEvent(vigilar, 600)
 end
 
-function correoController:onGameStart()
-    scheduleEvent(colocarIcono, 1500)
-end
 
 function correoController:onGameEnd()
     datos, abierta, elegida, destino, abiertoEn = nil, nil, nil, nil, nil
     borrador.adj = {}
-    sinLeer = 0
-    for _, w in ipairs({ ventana, cartel, icono }) do
+    pintarIcono(0)
+    for _, w in ipairs({ ventana, cartel }) do
         if w then w:hide() w:setOpacity(1) end
     end
 end
 
 function correoController:onTerminate()
     self:onGameEnd()
-    for _, ev in ipairs({ comprobarEv, mensajeEv, cartelEv, pulsoEv, lejosEv }) do
+    for _, ev in ipairs({ comprobarEv, mensajeEv, cartelEv, lejosEv }) do
         if ev then removeEvent(ev) end
     end
     ProtocolGame.unregisterExtendedOpcode(OPCODE)
-    for _, w in ipairs({ ventana, cartel, icono }) do
+    for _, w in ipairs({ ventana, cartel }) do
         if w then w:destroy() end
     end
-    ventana, cartel, icono = nil, nil, nil
+    ventana, cartel = nil, nil
 end

@@ -200,6 +200,7 @@ MessageTypes = {
 }
 
 messagesPanel = nil
+avisosPanel = nil
 
 function init()
     for messageMode, _ in pairs(MessageTypes) do
@@ -207,7 +208,13 @@ function init()
     end
 
     connect(g_game, 'onGameEnd', clearMessages)
-    messagesPanel = g_ui.loadUI('textmessage', modules.game_interface.getRootPanel())
+    g_ui.importStyle('textmessage')
+    messagesPanel = g_ui.createWidget('UIWidget', modules.game_interface.getRootPanel())
+    messagesPanel:setId('avisosPanel')
+    messagesPanel:fill('parent')
+    messagesPanel:setPhantom(true)
+    messagesPanel:setFocusable(false)
+    avisosPanel = messagesPanel
 end
 
 function terminate()
@@ -219,6 +226,7 @@ function terminate()
     clearMessages()
     messagesPanel:destroy()
     messagesPanel = nil
+    avisosPanel = nil
 end
 
 function calculateVisibleTime(text)
@@ -329,6 +337,171 @@ function traducirServidor(text)
     return text
 end
 
+-- Avisos en pantalla (OT-MMO) -------------------------------------------------------------------------------------------
+-- Lo que OTClient pintaba en el centro del mapa (texto plano con contorno, tres alturas) va ahora a una pila de
+-- tarjetas pequeñas encima de las barras de vida y maná (widget «vitals»): no tapan al personaje ni se pisan. La más
+-- nueva abajo; como mucho MAX_VISIBLES; un aviso repetido no se duplica (cuenta «×2» y vuelve a empezar su tiempo).
+local IMG = '/game_textmessage/images/'
+local ANCHO_MAX = 440      -- px de texto antes de partir en dos líneas
+local ANCHO_MIN = 240      -- ancho mínimo de la columna
+local MAX_VISIBLES = 3
+local HUECO = 4            -- entre tarjetas
+local SOBRE_BARRAS = 12    -- de la tarjeta de abajo al borde de arriba de las barras
+local ENTRA, SALE = 140, 380 -- ms de la aparición y de la desaparición (solo opacidad)
+
+-- tipo -> icono, color del icono, borde
+local TIPOS = {
+    sistema = { 'sistema', '#C7A86B', '#39444C' },
+    error = { 'error', '#DC6B6B', '#7A3436' },
+    botin = { 'botin', '#C7A86B', '#6E5B37' },
+    mision = { 'mision', '#E8D3A2', '#A88B55' },
+    mirar = { 'mirar', '#9AA7AE', '#39444C' },
+    privado = { 'privado', '#7FB2E5', '#2F4F70' },
+}
+
+local avisos = {} -- { widget, clave, ev, veces } de abajo arriba (1 = la más nueva)
+
+local function fundir(w, desde, hasta, ms, alFinal)
+    local t0 = g_clock.millis()
+    local function paso()
+        if w:isDestroyed() then return end
+        local t = math.min(1, (g_clock.millis() - t0) / ms)
+        local e = 1 - (1 - t) ^ 3 -- ease-out
+        w:setOpacity(desde + (hasta - desde) * e)
+        if t < 1 then
+            w.fundido = scheduleEvent(paso, 16)
+        else
+            w.fundido = nil
+            if alFinal then alFinal() end
+        end
+    end
+    if w.fundido then removeEvent(w.fundido) end
+    paso()
+end
+
+-- Dónde va la pila: encima de las barras si se ven; si no, a esa altura sobre el borde de abajo del mapa.
+local function base()
+    local raiz = modules.game_interface.getRootPanel()
+    local r = modules.game_interface.getMapPanel():getRect()
+    local vit = raiz:recursiveGetChildById('vitals')
+    if vit and vit:isVisible() and vit:getHeight() > 0 then
+        local v = vit:getRect()
+        return v.x + math.floor(v.width / 2), v.y - SOBRE_BARRAS
+    end
+    return r.x + math.floor(r.width / 2), r.y + r.height - 240
+end
+
+-- Todas del mismo ancho (el de la más larga): una columna limpia, con los iconos y el texto alineados a la izquierda.
+local function apilar()
+    if #avisos == 0 then return end
+    local cx, y = base()
+    local ancho = ANCHO_MIN
+    for _, a in ipairs(avisos) do ancho = math.max(ancho, a.ancho) end
+    for _, a in ipairs(avisos) do
+        local w = a.widget
+        w:setWidth(ancho)
+        y = y - w:getHeight()
+        w:setPosition({ x = cx - math.floor(ancho / 2), y = y })
+        y = y - HUECO
+    end
+end
+
+local function quitar(a, rapido)
+    if a.quitando then return end
+    a.quitando = true
+    if a.ev then removeEvent(a.ev) a.ev = nil end
+    fundir(a.widget, a.widget:getOpacity(), 0, rapido and 120 or SALE, function()
+        for i, x in ipairs(avisos) do
+            if x == a then table.remove(avisos, i) break end
+        end
+        a.widget:destroy()
+        apilar()
+    end)
+end
+
+local function programar(a, ms)
+    if a.ev then removeEvent(a.ev) end
+    a.ev = scheduleEvent(function() a.ev = nil quitar(a) end, ms)
+end
+
+-- Ajusta el ancho al texto (una línea hasta ANCHO_MAX; más, en varias líneas de ese ancho).
+local function ponerTexto(w)
+    if w.coloreado then
+        w.texto:setColoredText(w.coloreado)
+    else
+        w.texto:setText(w.plano)
+    end
+end
+
+local function medir(w)
+    local l = w.texto
+    l:setTextWrap(false)
+    l:setTextAutoResize(true)
+    if l:getWidth() > ANCHO_MAX then
+        -- partir en líneas: primero el ancho y el ajuste, después el texto (así recalcula el alto)
+        l:setTextAutoResize(false)
+        l:setTextWrap(true)
+        l:setTextVerticalAutoResize(true)
+        l:setWidth(ANCHO_MAX)
+        l:setText('')
+        ponerTexto(w)
+    end
+    local extra = w.veces:getText() ~= '' and (w.veces:getWidth() + 8) or 0
+    w:setHeight(math.max(26, l:getHeight() + 10))
+    return 9 + 16 + 8 + l:getWidth() + 12 + extra
+end
+
+local function mostrarAviso(tipo, text, colorTexto, coloreado)
+    if not avisosPanel then return end
+    local t = TIPOS[tipo] or TIPOS.sistema
+    local clave = tipo .. '|' .. text
+    local ms = calculateVisibleTime(text)
+    if tipo == 'error' then ms = math.min(ms, 3500) end
+    for _, a in ipairs(avisos) do
+        if a.clave == clave and not a.quitando then -- repetido: cuenta y vuelve a empezar
+            a.veces = a.veces + 1
+            a.widget.veces:setText('\215' .. a.veces)
+            a.ancho = medir(a.widget)
+            apilar()
+            programar(a, ms)
+            return
+        end
+    end
+    local w = g_ui.createWidget('AvisoTarjeta', avisosPanel)
+    w.icono:setImageSource(IMG .. t[1])
+    w.icono:setImageColor(t[2])
+    w:setBorderColor(t[3])
+    w.texto:setColor(colorTexto or (tipo == 'mision' and '#E8D3A2' or '#E2E5E6'))
+    w.plano, w.coloreado = text, coloreado
+    ponerTexto(w)
+    w.veces:setText('')
+    local a = { widget = w, clave = clave, veces = 1, ancho = medir(w) }
+    w:setOpacity(0)
+    table.insert(avisos, 1, a)
+    while #avisos > MAX_VISIBLES do
+        local viejo = table.remove(avisos)
+        if viejo.ev then removeEvent(viejo.ev) end
+        if viejo.widget.fundido then removeEvent(viejo.widget.fundido) end
+        viejo.widget:destroy()
+    end
+    apilar()
+    fundir(w, 0, 1, ENTRA)
+    programar(a, ms)
+end
+
+-- Qué tarjeta lleva cada mensaje. Los textos del servidor llegan en cp1252 (como este archivo).
+local function tipoDe(mode, msgtype, text)
+    if msgtype == MessageSettings.loot or msgtype == MessageSettings.valuableLoot then return 'botin' end
+    if msgtype == MessageSettings.private then return 'privado' end
+    if msgtype == MessageSettings.centerRed or msgtype == MessageSettings.statusSmall then return 'error' end
+    if mode == MessageModes.Look then return 'mirar' end
+    if text:find('^Misi\243n') or text:find('^%W*Contrato') or text:find('^Objetivo cumplido') or text:find('^Encargo') then
+        return 'mision'
+    end
+    if text:find('^Tu bot\237n') or text:find('^Bot\237n de') or text:find('^Recoges') then return 'botin' end
+    return 'sistema'
+end
+
 function displayMessage(mode, text)
     text = traducirServidor(text)
     if text == '' then -- OT-MMO: mensaje de un sistema de Tibia que no usamos (TROZOS lo vació)
@@ -372,12 +545,8 @@ function displayMessage(mode, text)
             modules.game_console.addText(coloreado, tipo, tr(msgtype.consoleTab))
         end
         if msgtype.screenTarget then
-            local label = messagesPanel:recursiveGetChildById(msgtype.screenTarget)
-            label:setColor(msgtype.color)
-            label:setColoredText(coloreado)
-            label:setVisible(true)
-            removeEvent(label.hideEvent)
-            label.hideEvent = scheduleEvent(function() label:setVisible(false) end, calculateVisibleTime(text))
+            local plano = text:gsub('{q%d|(.-)}', '%1')
+            mostrarAviso(tipoDe(mode, msgtype, plano), plano, nil, coloreado)
         end
         return
     end
@@ -395,22 +564,13 @@ function displayMessage(mode, text)
     end
 
     if msgtype.screenTarget then
-        local label = messagesPanel:recursiveGetChildById(msgtype.screenTarget)
         if msgtype == MessageSettings.loot and not modules.client_options.getOption('showLootMessagesOnScreen') then
             return
         elseif msgtype == MessageSettings.loot or msgtype == MessageSettings.valuableLoot then
-            local coloredText = ItemsDatabase.setColorLootMessage(text)
-            label:setColoredText(coloredText)
+            mostrarAviso('botin', text, nil, ItemsDatabase.setColorLootMessage(text))
         else
-            label:setText(text)
-            label:setColor(msgtype.color)
+            mostrarAviso(tipoDe(mode, msgtype, text), text, msgtype == MessageSettings.private and '#BFD8F0' or nil)
         end
-
-        label:setVisible(true)
-        removeEvent(label.hideEvent)
-        label.hideEvent = scheduleEvent(function()
-            label:setVisible(false)
-        end, calculateVisibleTime(text))
     end
 end
 
@@ -418,24 +578,7 @@ function displayPrivateMessage(text)
     if not g_game.isOnline() then
         return
     end
-    
-    local msgtype = MessageSettings.private
-    if not msgtype or not msgtype.screenTarget then
-        return
-    end
-    
-    local label = messagesPanel:recursiveGetChildById(msgtype.screenTarget)
-    if not label then
-        return
-    end
-    
-    label:setText(text)
-    label:setColor(msgtype.color)
-    label:setVisible(true)
-    removeEvent(label.hideEvent)
-    label.hideEvent = scheduleEvent(function()
-        label:setVisible(false)
-    end, calculateVisibleTime(text))
+    mostrarAviso('privado', text, '#BFD8F0')
 end
 
 function displayStatusMessage(text)
@@ -454,13 +597,18 @@ function displayBroadcastMessage(text)
     displayMessage(MessageModes.Warning, text)
 end
 
+-- Para probar sin servidor: modules.game_textmessage.probarAviso('mision', 'Misión aceptada: ...')
+function probarAviso(tipo, text)
+    mostrarAviso(tipo, text)
+end
+
 function clearMessages()
-    for _i, child in pairs(messagesPanel:recursiveGetChildren()) do
-        if child:getId():match('Label') then
-            child:hide()
-            removeEvent(child.hideEvent)
-        end
+    for _, a in ipairs(avisos) do
+        if a.ev then removeEvent(a.ev) end
+        if a.widget.fundido then removeEvent(a.widget.fundido) end
+        a.widget:destroy()
     end
+    avisos = {}
 end
 
 function LocalPlayer:onAutoWalkFail(player)

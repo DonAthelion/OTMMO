@@ -1,6 +1,7 @@
 -- OT-MMO: botín automático. El servidor (server/scripts/autobotin.lua) guarda el interruptor por personaje y manda por
 -- el opcode 126 «A|1» (activo) o «A|0». El botón vive en el micromenú de game_hud; aquí solo se guarda el estado y se pide
--- el cambio: «T» alterna. Comando de respaldo: !botin [on|off].
+-- el cambio: «T» alterna. Comando de respaldo: !botin [on|off]. Encendido se ve como un estado (game_estados).
+-- Clic sobre ese estado lo apaga (game_estados llama a alternar()).
 local OPCODE = 126
 
 local activoAhora = false
@@ -11,6 +12,11 @@ local function avisarHud()
     local hud = modules.game_hud
     if hud and hud.marcarAutobotin then
         hud.marcarAutobotin(activoAhora)
+    end
+    -- encendido = un estado más arriba a la izquierda (game_estados); apagado, sin ícono
+    local est = modules.game_estados
+    if est and est.fijarLocal then
+        est.fijarLocal('autobotin', activoAhora or nil)
     end
 end
 
