@@ -1,12 +1,12 @@
 -- OT-MMO: ventana de gremio (G), paso 1 «Base» de los gremios (vault OT-MMO/gremios/plan-gremios.md). Solo dibuja y
--- pide: el servidor (server/scripts/gremios/gremios.lua) decide permisos, rangos y quién entra o sale. Opcode 140:
+-- pide: el servidor (server/scripts/gremios/gremios.lua) decide permisos, rangos y quién entra o sale. Opcode 142:
 --   servidor -> «G|gid^nombre^carta^fundado^miRango^misPermisos^lider|id^nombre^nivel^permisos~...|nombre^nivel^voc^rango^enLinea~...|invitado~...»
 --              «N|gid^nombre^miembros^lider~...|coste^nivel» (sin gremio) · «M|texto» · «S» (fuera: cerrar canal) · «K» (dentro: abrir canal)
 --   cliente  -> «P» · «V|nombre» · «Q|nombre» · «X|nombre» · «R|nombre^rango» · «E|rango^nombre^permisos» · «C|texto»
 --              «A|gid» · «D|gid» · «L»
 -- El canal es el de gremio del motor (id 0): el servidor solo lo crea al pedir la lista de canales, así que «Canal del
 -- gremio» la pide, cierra la ventana de canales que abre la consola y entra en el canal.
-local OPCODE = 140
+local OPCODE = 142 -- 30-oct: el 140 es del Admin Panel (game_admin)
 local INVITAR, EXPULSAR, RANGOS, CARTA = 1, 2, 4, 8
 local CLASE = { [1] = 'Hechicero', [2] = 'Druida', [3] = 'Cazador', [4] = 'Guardián', [11] = 'Brujo', [12] = 'Bardo', [13] = 'Gunslinger' }
 local VERDE, GRIS = '#52A674', '#52606A'
