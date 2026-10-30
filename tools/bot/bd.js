@@ -84,10 +84,14 @@ async function abrir() {
   return pool;
 }
 
-// Personajes públicos: el filtro de la web (otmmo_filtro_publico) más los de prueba (otmmo_filtro_clasificacion),
-// con la lista de ajustes.js, que copia la de web/portada/config.portada.php.
-function filtroPublico(a = 'p') {
-  let sql = `\`${a}\`.group_id = 1 AND \`${a}\`.account_id <> 1 AND \`${a}\`.deletion = 0 AND \`${a}\`.hide = 0`;
+// Personajes públicos: el filtro de la web (web/portada/plugin/otmmo/lib.php, otmmo_filtro_publico). Lo usa /jugador,
+// igual que la ficha de personaje de la web.
+const filtroPublico = (a = 'p') => `\`${a}\`.group_id = 1 AND \`${a}\`.account_id <> 1 AND \`${a}\`.deletion = 0 AND \`${a}\`.hide = 0`;
+
+// Además, fuera los personajes de prueba (otmmo_filtro_clasificacion), con la lista de ajustes.js, que copia la de
+// web/portada/config.portada.php. Lo usan las crónicas.
+function filtroClasificacion(a = 'p') {
+  let sql = filtroPublico(a);
   for (const patron of ajustes.EXCLUIR_PATRONES) {
     const like = patron.replace(/[\\%_]/g, (c) => '\\' + c).replace(/\*/g, '%');
     sql += ` AND \`${a}\`.name NOT LIKE ${mysql.escape(like)}`;
@@ -105,4 +109,4 @@ async function kv(bd, clave, valor) {
   return valor;
 }
 
-module.exports = { abrir, filtroPublico, kv, TABLAS };
+module.exports = { abrir, filtroPublico, filtroClasificacion, kv, TABLAS };

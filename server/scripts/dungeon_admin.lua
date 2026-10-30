@@ -87,6 +87,9 @@ function A.completada(id, inst)
 	if not ok then
 		logger.error("[DungeonAdmin] completada({}): {}", tostring(id), tostring(err))
 	end
+	if Discord and Discord.dungeon then -- discord/discord.lua: crónica para #crónicas (el bot decide si es la primera)
+		pcall(Discord.dungeon, id, inst)
+	end
 end
 
 local function leerEstado()

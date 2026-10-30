@@ -6,6 +6,7 @@
 //   node probar.js miembros
 //   node probar.js comando NOMBRE [--como ID_USUARIO] [--canal NOMBRE_CANAL] [clave=valor ...]
 //   node probar.js boton CUSTOM_ID --mensaje ID_MENSAJE [--como ID] [--canal NOMBRE]
+//   node probar.js autocompletar NOMBRE foco=TEXTO
 //   node probar.js modal CUSTOM_ID [--como ID] [--canal NOMBRE] [campo=valor ...]
 //   node probar.js borrar --canal NOMBRE ID_MENSAJE ...     (limpieza de mensajes de prueba)
 //   node probar.js tarea NOMBRE_MODULO.FUNCION              (llama a una función exportada en «pruebas» del módulo)
@@ -78,7 +79,8 @@ async function interaccion({ client, guild, member, canal, accion, nombre, valor
   const i = {
     client, guild, guildId: guild.id, member, user: member.user, channel: canal, channelId: canal.id,
     commandName: nombre, customId: nombre, message: mensaje, deferred: false, replied: false, createdTimestamp: Date.now(),
-    isChatInputCommand: () => accion === 'comando', isAutocomplete: () => false,
+    isChatInputCommand: () => accion === 'comando', isAutocomplete: () => accion === 'autocompletar',
+    async respond(l) { console.log(`── sugerencias ──\n${l.map((x) => `  ${x.name} → ${x.value}`).join('\n')}\n`); },
     isButton: () => accion === 'boton', isModalSubmit: () => accion === 'modal',
     async reply(p) { this.replied = true; respuesta = await publicar('respuesta', p); return respuesta; },
     async deferReply(p) { this.deferred = true; if (p && efimera(p)) this._efimera = true; },
@@ -96,7 +98,7 @@ async function interaccion({ client, guild, member, canal, accion, nombre, valor
       getUser: (k) => (valores[k] ? client.users.cache.get(valores[k]) : null),
       getMember: (k) => (valores[k] ? guild.members.cache.get(valores[k]) : null),
       getSubcommand: () => valores._sub || null,
-      getFocused: () => '',
+      getFocused: () => valores.foco ?? '',
     },
   };
   for (const [k, v] of Object.entries(valores)) {

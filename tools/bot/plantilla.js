@@ -37,7 +37,8 @@ const CATEGORIAS = [
     { nombre: 'elige-tus-roles', tipo: T.GuildText, soloLectura: true, tema: 'Elige tu clase y qué avisos quieres recibir.' },
     { nombre: 'anuncios', tipo: T.GuildAnnouncement, soloLectura: true, tema: 'Anuncios oficiales del Equipo de Valdren.' },
     { nombre: 'novedades', tipo: T.GuildText, soloLectura: true, tema: 'Novedades del juego (se publican desde la web).' },
-    { nombre: 'estado-del-servidor', tipo: T.GuildText, soloLectura: true, tema: 'Estado del servidor de juego.' },
+    { nombre: 'estado-del-servidor', tipo: T.GuildText, soloLectura: true, tema: 'Estado del servidor de juego (se actualiza cada minuto).' },
+    { nombre: 'crónicas', tipo: T.GuildText, soloLectura: true, tema: 'Hazañas del juego: primeros nivel 100 de cada clase, jefes de mundo y primeras victorias en dungeons.' },
   ] },
   { nombre: 'LA TABERNA', acceso: 'publico', canales: [
     { nombre: 'general', tipo: T.GuildText, reutilizar: true, tema: 'Charla general de Valdren.' },

@@ -12,9 +12,11 @@ module.exports = {
   ESTADO_CADA_MS: 60_000,
   MANIFIESTO_CADA_MS: 10 * 60_000,
 
-  // ⚠ INTERRUPTOR: /vincular solo da códigos cuando el juego ya tenga «!discord» (server/scripts/discord/discord.lua,
-  // Discord.ACTIVO = true y servidor reiniciado). Mientras sea false, /vincular avisa de que llega con la próxima actualización.
-  VINCULAR: process.env.FARO_VINCULAR === '1',
+  // ⚠ INTERRUPTOR: /vincular solo da códigos cuando el juego ya tiene «!discord» (server/scripts/discord/discord.lua con
+  // Discord.ACTIVO = true, tras reiniciar el servidor). Por defecto ('auto') lo detecta solo: el juego deja «juego_discord»
+  // en otmmo_discord_kv al arrancar. FARO_VINCULAR=1 lo fuerza y FARO_VINCULAR=0 lo apaga. Apagado, /vincular avisa de que
+  // llega con la próxima actualización.
+  VINCULAR: process.env.FARO_VINCULAR === '1' ? true : process.env.FARO_VINCULAR === '0' ? false : 'auto',
   CODIGO_MINUTOS: 10,
   ROLES_CADA_MS: 5 * 60_000, // repaso de roles de clase de las cuentas vinculadas
   VINCULOS_CADA_MS: 15_000, // vínculos nuevos hechos en el juego
