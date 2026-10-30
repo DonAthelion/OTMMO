@@ -4,7 +4,7 @@ Module
   author: edubart
   website: https://github.com/edubart/otclient
   sandboxed: true
-  scripts: [ background ]
+  scripts: [ background, faro ]
   dependencies: [ client_topmenu ]
   @onLoad: init()
   @onUnload: terminate()

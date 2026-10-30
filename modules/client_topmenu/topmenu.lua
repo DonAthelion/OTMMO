@@ -521,8 +521,11 @@ function extendedView(extendedView)
         topMenu:setWidth(1020)
         topMenu.topLeftDiscord:setWidth(110)
         topMenu.topLeftYoutube:setWidth(100)
-        topMenu.topLeftOnlinePlayers:show()
-        topMenu.topLeftDiscord:show()
-        topMenu.topLeftYoutube:show()
+        -- OT-MMO (30-oct): sin Discord, YouTube ni «players online» de Tibia ni su losa; solo quedan los iconos de la derecha.
+        topMenu.topLeftOnlinePlayers:hide()
+        topMenu.topLeftDiscord:hide()
+        topMenu.topLeftYoutube:hide()
+        topMenu:setImageSource('')
+        topMenu:setBackgroundColor('alpha')
     end
 end
