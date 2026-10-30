@@ -9,6 +9,7 @@ const ITEMS: Item[] = [
   { href: "/cuentas", texto: "Cuentas", min: "viewer" },
   { href: "/baneos", texto: "Baneos", min: "viewer" },
   { href: "/equipo", texto: "Equipo", min: "viewer" },
+  { href: "/botin", texto: "Botín", min: "viewer" },
   { href: "/mapas", texto: "Mapas", min: "viewer" },
   { href: "/mapas/publicar", texto: "Publicar mapa", min: "mapper" },
   { href: "/sprites", texto: "Sprites", min: "viewer" },

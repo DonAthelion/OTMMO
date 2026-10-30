@@ -247,7 +247,7 @@ def jefes_de(archivo, ficha_nivel):
     texto = (SCRIPTS / archivo).read_text(encoding="utf-8", errors="replace")
     k = constantes(texto)
     jefes = []
-    for m in re.finditer(r'(?:botinJefe|botinMenor)\(inst, "([^"]+)", \{ ?(\d+), ?(\d+) ?\}(.*?)(?:, (\d+|BotinDados\.cuantas\(inst\.tamano\)))\)\s*$', texto, re.M):
+    for m in re.finditer(r'(?:botinJefe|botinMenor)\(inst, "([^"]+)", \{ ?(\d+), ?(\d+) ?\}(.*?)(?:, (\d+|BotinDados\.cuantas\(inst\.tamano\)))\)\s*(?:--.*)?$', texto, re.M):
         nombre, o1, o2, resto, piezas = m.groups()
         mats = []
         for a in re.finditer(r"\{ ?([A-Z_]+), ?(\d+), ?(\d+) ?\}", resto):

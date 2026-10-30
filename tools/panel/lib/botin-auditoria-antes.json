@@ -1,0 +1,786 @@
+{
+"fecha": "2026-10-30",
+"nota": "Desbalances de la auditoría antes del balance (commit 697c276f6, docs/botin-por-tramo.csv de esa versión). Los genera scripts/generar-botin.py; este archivo es una foto fija.",
+"desbalances": [
+{
+"tramo": "1-10",
+"gravedad": "alta",
+"texto": "La Fortaleza de los Bandidos da piezas de un tramo superior: capa de explorador (índice 62).",
+"regla": "tramo-alto"
+},
+{
+"tramo": "1-10",
+"gravedad": "alta",
+"texto": "El Tuerto da piezas de un tramo superior: capa de explorador (índice 62).",
+"regla": "tramo-alto"
+},
+{
+"tramo": "1-10",
+"gravedad": "media",
+"texto": "La dungeon no da a Guardián: pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "1-10",
+"gravedad": "media",
+"texto": "La dungeon no da a Cazador: pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "1-10",
+"gravedad": "media",
+"texto": "La dungeon no da a Bardo: pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "1-10",
+"gravedad": "media",
+"texto": "La dungeon no da a Gunslinger: pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "1-10",
+"gravedad": "media",
+"texto": "La dungeon no da a Hechicero: pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "1-10",
+"gravedad": "media",
+"texto": "La dungeon no da a Brujo: pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "1-10",
+"gravedad": "media",
+"texto": "La dungeon no da a Druida: pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "1-10",
+"gravedad": "media",
+"texto": "El crafteo (rating medio 8.2) queda muy por debajo de las misiones (62.0).",
+"regla": "escalera"
+},
+{
+"tramo": "10-20",
+"gravedad": "alta",
+"texto": "El salón de Gorruk da piezas de un tramo superior: vara necrótica (índice 62).",
+"regla": "tramo-alto"
+},
+{
+"tramo": "10-20",
+"gravedad": "alta",
+"texto": "Gorruk Rompehielos da piezas de un tramo superior: vara necrótica (índice 62).",
+"regla": "tramo-alto"
+},
+{
+"tramo": "10-20",
+"gravedad": "media",
+"texto": "La dungeon no da a Guardián: pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "10-20",
+"gravedad": "media",
+"texto": "La dungeon no da a Cazador: collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "10-20",
+"gravedad": "media",
+"texto": "La dungeon no da a Bardo: collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "10-20",
+"gravedad": "media",
+"texto": "La dungeon no da a Gunslinger: collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "10-20",
+"gravedad": "media",
+"texto": "La dungeon no da a Hechicero: pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "10-20",
+"gravedad": "media",
+"texto": "La dungeon no da a Brujo: pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "10-20",
+"gravedad": "media",
+"texto": "La dungeon no da a Druida: pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "10-20",
+"gravedad": "alta",
+"texto": "La misión «Garra Blanca» da garantizada, rara y a elegir una pieza de la propia dungeon (6 opciones por clase en total); en la dungeon solo el 25 % de las piezas sale rara.",
+"regla": "mision-pieza-dungeon"
+},
+{
+"tramo": "10-20",
+"gravedad": "alta",
+"texto": "La misión «El salón del Rompehielos» da garantizada, rara y a elegir una pieza de la propia dungeon (6 opciones por clase en total); en la dungeon solo el 25 % de las piezas sale rara.",
+"regla": "mision-pieza-dungeon"
+},
+{
+"tramo": "10-20",
+"gravedad": "alta",
+"texto": "La misión «Gorruk Rompehielos» da garantizada, épica y a elegir una pieza de la propia dungeon (7 opciones por clase en total); en la dungeon solo el 5 % de las piezas sale épica.",
+"regla": "mision-pieza-dungeon"
+},
+{
+"tramo": "10-20",
+"gravedad": "alta",
+"texto": "Las misiones (rating medio 93.0) superan a la dungeon (67.4).",
+"regla": "escalera"
+},
+{
+"tramo": "10-20",
+"gravedad": "media",
+"texto": "El crafteo (rating medio 17.4) queda muy por debajo de las misiones (93.0).",
+"regla": "escalera"
+},
+{
+"tramo": "10-20",
+"gravedad": "baja",
+"texto": "Los monstruos de la zona no sueltan equipo (regla del 21-oct: solo oro, materiales y trofeos).",
+"regla": "monstruos"
+},
+{
+"tramo": "20-30",
+"gravedad": "media",
+"texto": "La Cripta del Rey Hueco (nivel 22): el arma del Bardo y del Gunslinger es de nivel 20 (escalera 1, 8, 13, 20, 30, 40…), por debajo del arma del Cazador del mismo botín.",
+"regla": "bardo-gunslinger"
+},
+{
+"tramo": "20-30",
+"gravedad": "media",
+"texto": "La Cripta del Rey Hueco (nivel 22) suelta piezas de nivel 20 (tramo anterior).",
+"regla": "tramo-bajo"
+},
+{
+"tramo": "20-30",
+"gravedad": "media",
+"texto": "La Abadía Sumergida (nivel 26): el arma del Bardo y del Gunslinger es de nivel 20 (escalera 1, 8, 13, 20, 30, 40…), por debajo del arma del Cazador del mismo botín.",
+"regla": "bardo-gunslinger"
+},
+{
+"tramo": "20-30",
+"gravedad": "media",
+"texto": "La dungeon no da a Guardián: pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "20-30",
+"gravedad": "media",
+"texto": "La dungeon no da a Cazador: pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "20-30",
+"gravedad": "media",
+"texto": "La dungeon no da a Bardo: pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "20-30",
+"gravedad": "media",
+"texto": "La dungeon no da a Gunslinger: pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "20-30",
+"gravedad": "media",
+"texto": "La dungeon no da a Hechicero: pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "20-30",
+"gravedad": "media",
+"texto": "La dungeon no da a Brujo: pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "20-30",
+"gravedad": "media",
+"texto": "La dungeon no da a Druida: pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "20-30",
+"gravedad": "alta",
+"texto": "La misión «Los ojos del fango» da garantizada, rara y a elegir una pieza de la propia dungeon (2 opciones por clase en total); en la dungeon solo el 25 % de las piezas sale rara.",
+"regla": "mision-pieza-dungeon"
+},
+{
+"tramo": "20-30",
+"gravedad": "alta",
+"texto": "La misión «La Madre Sorda» da garantizada, épica y a elegir una pieza de la propia dungeon (7 opciones por clase en total); en la dungeon solo el 5 % de las piezas sale épica.",
+"regla": "mision-pieza-dungeon"
+},
+{
+"tramo": "20-30",
+"gravedad": "alta",
+"texto": "La misión «Tragajuncos» da garantizada, rara y a elegir una pieza de la propia dungeon (3 opciones por clase en total); en la dungeon solo el 25 % de las piezas sale rara.",
+"regla": "mision-pieza-dungeon"
+},
+{
+"tramo": "20-30",
+"gravedad": "alta",
+"texto": "Las misiones (rating medio 42.0) superan a la dungeon (30.4).",
+"regla": "escalera"
+},
+{
+"tramo": "20-30",
+"gravedad": "media",
+"texto": "El crafteo (rating medio 24.7) queda muy por debajo de las misiones (42.0).",
+"regla": "escalera"
+},
+{
+"tramo": "20-30",
+"gravedad": "baja",
+"texto": "Los monstruos de la zona no sueltan equipo (regla del 21-oct: solo oro, materiales y trofeos).",
+"regla": "monstruos"
+},
+{
+"tramo": "30-40",
+"gravedad": "media",
+"texto": "El Bastión del Campanario Hundido (nivel 36): el arma del Bardo y del Gunslinger es de nivel 30 (escalera 1, 8, 13, 20, 30, 40…), por debajo del arma del Cazador del mismo botín.",
+"regla": "bardo-gunslinger"
+},
+{
+"tramo": "30-40",
+"gravedad": "media",
+"texto": "La dungeon no da a Guardián: piernas, pies, collar, anillo, escudo.",
+"regla": "cobertura"
+},
+{
+"tramo": "30-40",
+"gravedad": "media",
+"texto": "La dungeon no da a Cazador: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "30-40",
+"gravedad": "media",
+"texto": "La dungeon no da a Bardo: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "30-40",
+"gravedad": "media",
+"texto": "La dungeon no da a Gunslinger: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "30-40",
+"gravedad": "media",
+"texto": "La dungeon no da a Hechicero: piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "30-40",
+"gravedad": "media",
+"texto": "La dungeon no da a Brujo: piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "30-40",
+"gravedad": "media",
+"texto": "La dungeon no da a Druida: piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "30-40",
+"gravedad": "alta",
+"texto": "La misión «El Capitán Neral» da garantizada, épica y a elegir una pieza de la propia dungeon (7 opciones por clase en total); en la dungeon solo el 5 % de las piezas sale épica.",
+"regla": "mision-pieza-dungeon"
+},
+{
+"tramo": "30-40",
+"gravedad": "alta",
+"texto": "Las misiones (rating medio 57.0) superan a la dungeon (41.3).",
+"regla": "escalera"
+},
+{
+"tramo": "30-40",
+"gravedad": "media",
+"texto": "El crafteo (rating medio 35.0) queda muy por debajo de las misiones (57.0).",
+"regla": "escalera"
+},
+{
+"tramo": "30-40",
+"gravedad": "baja",
+"texto": "Los monstruos de la zona no sueltan equipo (regla del 21-oct: solo oro, materiales y trofeos).",
+"regla": "monstruos"
+},
+{
+"tramo": "40-50",
+"gravedad": "media",
+"texto": "La Fundición del Sol Roto (nivel 46): el arma del Bardo y del Gunslinger es de nivel 40 (escalera 1, 8, 13, 20, 30, 40…), por debajo del arma del Cazador del mismo botín.",
+"regla": "bardo-gunslinger"
+},
+{
+"tramo": "40-50",
+"gravedad": "media",
+"texto": "La dungeon no da a Guardián: cabeza, pies, collar, anillo, escudo.",
+"regla": "cobertura"
+},
+{
+"tramo": "40-50",
+"gravedad": "media",
+"texto": "La dungeon no da a Cazador: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "40-50",
+"gravedad": "media",
+"texto": "La dungeon no da a Bardo: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "40-50",
+"gravedad": "media",
+"texto": "La dungeon no da a Gunslinger: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "40-50",
+"gravedad": "media",
+"texto": "La dungeon no da a Hechicero: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "40-50",
+"gravedad": "media",
+"texto": "La dungeon no da a Brujo: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "40-50",
+"gravedad": "media",
+"texto": "La dungeon no da a Druida: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "40-50",
+"gravedad": "alta",
+"texto": "La misión «Maese Urd» da garantizada, épica y a elegir una pieza de la propia dungeon (7 opciones por clase en total); en la dungeon solo el 5 % de las piezas sale épica.",
+"regla": "mision-pieza-dungeon"
+},
+{
+"tramo": "40-50",
+"gravedad": "alta",
+"texto": "Las misiones (rating medio 72.0) superan a la dungeon (52.2).",
+"regla": "escalera"
+},
+{
+"tramo": "40-50",
+"gravedad": "media",
+"texto": "El crafteo (rating medio 45.4) queda muy por debajo de las misiones (72.0).",
+"regla": "escalera"
+},
+{
+"tramo": "40-50",
+"gravedad": "baja",
+"texto": "Los monstruos de la zona no sueltan equipo (regla del 21-oct: solo oro, materiales y trofeos).",
+"regla": "monstruos"
+},
+{
+"tramo": "50-60",
+"gravedad": "media",
+"texto": "El Santuario de los Juramentos (nivel 56): el arma del Bardo y del Gunslinger es de nivel 50 (escalera 1, 8, 13, 20, 30, 40…), por debajo del arma del Cazador del mismo botín.",
+"regla": "bardo-gunslinger"
+},
+{
+"tramo": "50-60",
+"gravedad": "media",
+"texto": "La dungeon no da a Guardián: cabeza, pies, collar, anillo, escudo.",
+"regla": "cobertura"
+},
+{
+"tramo": "50-60",
+"gravedad": "media",
+"texto": "La dungeon no da a Cazador: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "50-60",
+"gravedad": "media",
+"texto": "La dungeon no da a Bardo: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "50-60",
+"gravedad": "media",
+"texto": "La dungeon no da a Gunslinger: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "50-60",
+"gravedad": "media",
+"texto": "La dungeon no da a Hechicero: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "50-60",
+"gravedad": "media",
+"texto": "La dungeon no da a Brujo: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "50-60",
+"gravedad": "media",
+"texto": "La dungeon no da a Druida: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "50-60",
+"gravedad": "alta",
+"texto": "La misión «Guardián de Corteza» da garantizada, épica y a elegir una pieza de la propia dungeon (7 opciones por clase en total); en la dungeon solo el 5 % de las piezas sale épica.",
+"regla": "mision-pieza-dungeon"
+},
+{
+"tramo": "50-60",
+"gravedad": "alta",
+"texto": "Las misiones (rating medio 87.0) superan a la dungeon (63.1).",
+"regla": "escalera"
+},
+{
+"tramo": "50-60",
+"gravedad": "media",
+"texto": "El crafteo (rating medio 55.8) queda muy por debajo de las misiones (87.0).",
+"regla": "escalera"
+},
+{
+"tramo": "50-60",
+"gravedad": "baja",
+"texto": "Los monstruos de la zona no sueltan equipo (regla del 21-oct: solo oro, materiales y trofeos).",
+"regla": "monstruos"
+},
+{
+"tramo": "60-70",
+"gravedad": "media",
+"texto": "El Archivo de los Nombres (nivel 66): el arma del Bardo y del Gunslinger es de nivel 60 (escalera 1, 8, 13, 20, 30, 40…), por debajo del arma del Cazador del mismo botín.",
+"regla": "bardo-gunslinger"
+},
+{
+"tramo": "60-70",
+"gravedad": "media",
+"texto": "La dungeon no da a Guardián: pies, collar, anillo, escudo.",
+"regla": "cobertura"
+},
+{
+"tramo": "60-70",
+"gravedad": "media",
+"texto": "La dungeon no da a Cazador: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "60-70",
+"gravedad": "media",
+"texto": "La dungeon no da a Bardo: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "60-70",
+"gravedad": "media",
+"texto": "La dungeon no da a Gunslinger: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "60-70",
+"gravedad": "media",
+"texto": "La dungeon no da a Hechicero: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "60-70",
+"gravedad": "media",
+"texto": "La dungeon no da a Brujo: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "60-70",
+"gravedad": "media",
+"texto": "La dungeon no da a Druida: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "60-70",
+"gravedad": "alta",
+"texto": "La misión «El Tasador» da garantizada, épica y a elegir una pieza de la propia dungeon (7 opciones por clase en total); en la dungeon solo el 5 % de las piezas sale épica.",
+"regla": "mision-pieza-dungeon"
+},
+{
+"tramo": "60-70",
+"gravedad": "alta",
+"texto": "Las misiones (rating medio 102.0) superan a la dungeon (74.0).",
+"regla": "escalera"
+},
+{
+"tramo": "60-70",
+"gravedad": "media",
+"texto": "El crafteo (rating medio 64.1) queda muy por debajo de las misiones (102.0).",
+"regla": "escalera"
+},
+{
+"tramo": "60-70",
+"gravedad": "baja",
+"texto": "Los monstruos de la zona no sueltan equipo (regla del 21-oct: solo oro, materiales y trofeos).",
+"regla": "monstruos"
+},
+{
+"tramo": "70-80",
+"gravedad": "media",
+"texto": "La Batería del Cielo (nivel 76): el arma del Bardo y del Gunslinger es de nivel 70 (escalera 1, 8, 13, 20, 30, 40…), por debajo del arma del Cazador del mismo botín.",
+"regla": "bardo-gunslinger"
+},
+{
+"tramo": "70-80",
+"gravedad": "media",
+"texto": "La dungeon no da a Guardián: pies, collar, anillo, escudo.",
+"regla": "cobertura"
+},
+{
+"tramo": "70-80",
+"gravedad": "media",
+"texto": "La dungeon no da a Cazador: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "70-80",
+"gravedad": "media",
+"texto": "La dungeon no da a Bardo: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "70-80",
+"gravedad": "media",
+"texto": "La dungeon no da a Gunslinger: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "70-80",
+"gravedad": "media",
+"texto": "La dungeon no da a Hechicero: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "70-80",
+"gravedad": "media",
+"texto": "La dungeon no da a Brujo: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "70-80",
+"gravedad": "media",
+"texto": "La dungeon no da a Druida: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "70-80",
+"gravedad": "alta",
+"texto": "La misión «El Mariscal» da garantizada, épica y a elegir una pieza de la propia dungeon (7 opciones por clase en total); en la dungeon solo el 5 % de las piezas sale épica.",
+"regla": "mision-pieza-dungeon"
+},
+{
+"tramo": "70-80",
+"gravedad": "alta",
+"texto": "Las misiones (rating medio 117.0) superan a la dungeon (84.8).",
+"regla": "escalera"
+},
+{
+"tramo": "70-80",
+"gravedad": "media",
+"texto": "El crafteo (rating medio 74.7) queda muy por debajo de las misiones (117.0).",
+"regla": "escalera"
+},
+{
+"tramo": "70-80",
+"gravedad": "baja",
+"texto": "Los monstruos de la zona no sueltan equipo (regla del 21-oct: solo oro, materiales y trofeos).",
+"regla": "monstruos"
+},
+{
+"tramo": "80-90",
+"gravedad": "media",
+"texto": "El Palacio de las Voces (nivel 86): el arma del Bardo y del Gunslinger es de nivel 80 (escalera 1, 8, 13, 20, 30, 40…), por debajo del arma del Cazador del mismo botín.",
+"regla": "bardo-gunslinger"
+},
+{
+"tramo": "80-90",
+"gravedad": "media",
+"texto": "La dungeon no da a Guardián: pies, collar, anillo, escudo.",
+"regla": "cobertura"
+},
+{
+"tramo": "80-90",
+"gravedad": "media",
+"texto": "La dungeon no da a Cazador: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "80-90",
+"gravedad": "media",
+"texto": "La dungeon no da a Bardo: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "80-90",
+"gravedad": "media",
+"texto": "La dungeon no da a Gunslinger: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "80-90",
+"gravedad": "media",
+"texto": "La dungeon no da a Hechicero: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "80-90",
+"gravedad": "media",
+"texto": "La dungeon no da a Brujo: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "80-90",
+"gravedad": "media",
+"texto": "La dungeon no da a Druida: cabeza, piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "80-90",
+"gravedad": "alta",
+"texto": "La misión «El Regente de los Ecos» da garantizada, épica y a elegir una pieza de la propia dungeon (7 opciones por clase en total); en la dungeon solo el 5 % de las piezas sale épica.",
+"regla": "mision-pieza-dungeon"
+},
+{
+"tramo": "80-90",
+"gravedad": "alta",
+"texto": "Las misiones (rating medio 132.0) superan a la dungeon (95.7).",
+"regla": "escalera"
+},
+{
+"tramo": "80-90",
+"gravedad": "media",
+"texto": "El crafteo (rating medio 85.3) queda muy por debajo de las misiones (132.0).",
+"regla": "escalera"
+},
+{
+"tramo": "80-90",
+"gravedad": "baja",
+"texto": "Los monstruos de la zona no sueltan equipo (regla del 21-oct: solo oro, materiales y trofeos).",
+"regla": "monstruos"
+},
+{
+"tramo": "90-100",
+"gravedad": "media",
+"texto": "La dungeon no da a Guardián: pies, collar, anillo, escudo.",
+"regla": "cobertura"
+},
+{
+"tramo": "90-100",
+"gravedad": "media",
+"texto": "La dungeon no da a Cazador: piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "90-100",
+"gravedad": "media",
+"texto": "La dungeon no da a Bardo: piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "90-100",
+"gravedad": "media",
+"texto": "La dungeon no da a Gunslinger: piernas, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "90-100",
+"gravedad": "media",
+"texto": "La dungeon no da a Hechicero: cabeza, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "90-100",
+"gravedad": "media",
+"texto": "La dungeon no da a Brujo: cabeza, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "90-100",
+"gravedad": "media",
+"texto": "La dungeon no da a Druida: cabeza, pies, collar, anillo.",
+"regla": "cobertura"
+},
+{
+"tramo": "90-100",
+"gravedad": "alta",
+"texto": "La misión «El Portaascuas» da garantizada, épica y a elegir una pieza de la propia dungeon (7 opciones por clase en total); en la dungeon solo el 5 % de las piezas sale épica.",
+"regla": "mision-pieza-dungeon"
+},
+{
+"tramo": "90-100",
+"gravedad": "alta",
+"texto": "Las misiones (rating medio 147.0) superan a la dungeon (106.6).",
+"regla": "escalera"
+},
+{
+"tramo": "90-100",
+"gravedad": "media",
+"texto": "Sin equipo de crafteo en el tramo.",
+"regla": "crafteo"
+},
+{
+"tramo": "90-100",
+"gravedad": "baja",
+"texto": "Los monstruos de la zona no sueltan equipo (regla del 21-oct: solo oro, materiales y trofeos).",
+"regla": "monstruos"
+},
+{
+"tramo": "1-10",
+"gravedad": "alta",
+"texto": "El objeto 3571 (ranger's cloak) se usa en los tramos 1-10, 60-70 (fuentes: Cobrador Mayor, Cobro desde el otro lado del mar, El Tuerto, El nombre de mi madre…); la tabla le da nivel 62: en el tramo bajo no se puede equipar.",
+"regla": "id-repetido"
+},
+{
+"tramo": "10-20",
+"gravedad": "alta",
+"texto": "El objeto 3069 (necrotic rod) se usa en los tramos 10-20, 60-70 (fuentes: Cobrador Mayor, Cobro desde el otro lado del mar, El primer recibo, El salón de Gorruk…); la tabla le da nivel 62: en el tramo bajo no se puede equipar.",
+"regla": "id-repetido"
+},
+{
+"tramo": "60-70",
+"gravedad": "media",
+"texto": "La varita del Hechicero de la dungeon hace 53 de daño medio, menos que la del tramo 50-60 (85): el daño de las varitas no sigue la escalera (items.xml de Tibia).",
+"regla": "danio"
+},
+{
+"tramo": "60-70",
+"gravedad": "media",
+"texto": "La vara del Druida de la dungeon hace 13 de daño medio, menos que la del tramo 50-60 (85): el daño de las varitas no sigue la escalera (items.xml de Tibia).",
+"regla": "danio"
+},
+{
+"tramo": "80-90",
+"gravedad": "media",
+"texto": "La varita del Hechicero de la dungeon hace 95 de daño medio, menos que la del tramo 70-80 (99): el daño de las varitas no sigue la escalera (items.xml de Tibia).",
+"regla": "danio"
+},
+{
+"tramo": "110",
+"gravedad": "alta",
+"texto": "Equipo.puntuacion usa el nivel para equipar: una pieza heroica o del Crisol (índice 110, nivel 100) puntúa igual que una de nivel 100 y menos que una épica de la Cámara (98 × 1,5 = 147).",
+"regla": "indice"
+}
+]
+}
