@@ -13,3 +13,7 @@ arte/criaturas-descartadas/*/*.png
 web/portada/**/config.local.php
 web/portada/config.local.php
 tools/bot/.env.local
+
+# Bot de Discord: dependencias y ids guardados por construir.js
+tools/bot/node_modules/
+tools/bot/estado.json

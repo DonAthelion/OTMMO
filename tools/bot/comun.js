@@ -1,0 +1,33 @@
+// Utilidades compartidas: lee .env.local (sin imprimirlo nunca) y abre el cliente de Discord.
+const path = require('node:path');
+const fs = require('node:fs');
+const { Client, GatewayIntentBits } = require('discord.js');
+
+const DIR = __dirname;
+const ESTADO = path.join(DIR, 'estado.json');
+
+function cargarEntorno() {
+  const archivo = path.join(DIR, '.env.local');
+  if (!process.env.DISCORD_BOT_TOKEN && fs.existsSync(archivo)) process.loadEnvFile(archivo);
+  for (const k of ['DISCORD_BOT_TOKEN', 'DISCORD_GUILD_ID']) {
+    if (!process.env[k]) throw new Error(`Falta ${k} (tools/bot/.env.local o variable de entorno)`);
+  }
+}
+
+async function conectar() {
+  cargarEntorno();
+  const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+  await client.login(process.env.DISCORD_BOT_TOKEN);
+  await new Promise((ok) => (client.isReady() ? ok() : client.once('clientReady', ok)));
+  const guild = await client.guilds.fetch(process.env.DISCORD_GUILD_ID);
+  await guild.channels.fetch();
+  await guild.roles.fetch();
+  return { client, guild };
+}
+
+function leerEstado() {
+  try { return JSON.parse(fs.readFileSync(ESTADO, 'utf8')); } catch { return { roles: {}, canales: {}, mensajes: {} }; }
+}
+function guardarEstado(e) { fs.writeFileSync(ESTADO, JSON.stringify(e, null, 2) + '\n'); }
+
+module.exports = { conectar, leerEstado, guardarEstado };

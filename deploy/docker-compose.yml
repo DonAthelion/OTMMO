@@ -212,6 +212,20 @@ services:
       db:
         condition: service_healthy
 
+  # Bot de Discord «El Faro» (tools/bot): atiende los botones de reglas, roles y tickets. Solo sale a la API de Discord;
+  # sin puertos ni redes extra. Va en el perfil «bot» para que un «up -d» general no lo arranque.
+  # Levantar SOLO este servicio: docker compose -p otmmo -f deploy/docker-compose.yml --env-file deploy/.env --profile bot up -d --no-deps --build bot
+  bot:
+    build: ../tools/bot
+    profiles: [bot]
+    restart: unless-stopped
+    env_file: ../tools/bot/.env.local          # DISCORD_BOT_TOKEN y DISCORD_GUILD_ID: fuera de git y de la imagen
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ../tools/bot/estado.json:/bot/estado.json:ro   # ids que guardó construir.js
+
 networks:
   canary:
     external: true

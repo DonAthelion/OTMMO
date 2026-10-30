@@ -1,0 +1,18 @@
+{
+  "name": "el-faro",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bot de Discord «El Faro»: construye y administra el servidor «Valdren : El Ultimo Faro».",
+  "type": "commonjs",
+  "scripts": {
+    "plan": "node construir.js --plan",
+    "aplicar": "node construir.js --aplicar",
+    "bot": "node bot.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "discord.js": "14.26.4"
+  }
+}
