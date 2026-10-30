@@ -1,5 +1,7 @@
 // OT-MMO: el Bardo (server/scripts/clases/bardo.lua, opcode 137). Pixel art de arte/bardo/hud.py.
-// HUD «partitura»: aparece al marcar la primera flecha con Ctrl pulsado, abajo al centro, sobre la barra de acción.
+// HUD «partitura»: aparece al marcar la primera flecha con Ctrl pulsado. 30-oct (aprobado por el usuario): ya no flota
+// en el centro; es una tira COMPACTA pegada encima de la barra de experiencia (game_vitals, id «vitals»), de su mismo
+// ancho y que se mueve con ese bloque. El mismo sitio que la recámara del Gunslinger.
 // Cinco casillas para las flechas; debajo, el pulso (un rombo de oro que late bajo la casilla que toca); a la
 // derecha, la canción que estás formando. Al soltar Ctrl: el nombre que sonó, «Afinada» en oro con destello, o el
 // motivo en rojo. Piel pizarra de la guía (DESIGN.md) y el oro #C7A86B solo donde algo importa.
@@ -22,7 +24,7 @@ BardoMarca < UIWidget
   phantom: true
 
 BardoHud < UIWidget
-  size: 470 76
+  height: 50
   image-source: /modules/game_bardo/images/placa
   image-clip: 0 0 32 32
   image-border: 6
@@ -41,8 +43,8 @@ BardoHud < UIWidget
     id: casillas
     anchors.top: parent.top
     anchors.left: parent.left
-    margin-top: 10
-    margin-left: 12
+    margin-top: 4
+    margin-left: 8
     size: 194 34
     phantom: true
     layout:
@@ -53,7 +55,7 @@ BardoHud < UIWidget
     id: pulsos
     anchors.top: casillas.bottom
     anchors.left: casillas.left
-    margin-top: 8
+    margin-top: 3
     size: 194 6
     phantom: true
     layout:
@@ -65,8 +67,8 @@ BardoHud < UIWidget
     size: 13 16
     anchors.top: parent.top
     anchors.left: casillas.right
-    margin-top: 11
-    margin-left: 16
+    margin-top: 6
+    margin-left: 14
     image-source: /modules/game_bardo/images/nota
     phantom: true
 
@@ -88,14 +90,14 @@ BardoHud < UIWidget
     anchors.top: titulo.bottom
     anchors.left: nota.left
     anchors.right: parent.right
-    margin-top: 6
-    margin-right: 10
+    margin-top: 3
+    margin-right: 8
     ttf-font: $otmmo-font
     ttf-font-size: $otmmo-size-xs
     color: $otmmo-text-2
     text-wrap: true
     text-auto-resize: false
-    height: 30
+    height: 26
     phantom: true
 
   UIWidget

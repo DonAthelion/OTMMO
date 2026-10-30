@@ -1,18 +1,19 @@
 // OT-MMO: el Gunslinger (server/scripts/clases/gunslinger.lua, opcode 138). Pixel art de arte/gunslinger/hud.py.
-// Recámara: placa de hierro abajo al centro, sobre la barra de acción, solo con un arma de fuego en las manos. A la
-// izquierda el arma; en medio, una bala por hueco (cargada = latón, gastada = contorno hueco, dorada = latón claro con
-// rombo); a la derecha, la cuenta. 28-oct: la metralleta (30+) es un cargador de segmentos en grupos de 5; la recámara
-// dorada pone el canto de la placa, las balas y la cuenta en oro saturado, con un rombo y «Recámara dorada» en la línea.
-// Debajo, el estado en una línea. La placa cambia de canto: brasa vacía, rojo
-// encasquillada. Barra de recarga activa encima: carril con la zona blanca (baja) y la dorada (alta, sobresale) y la
-// aguja; la tecla a la izquierda y el resultado debajo. Se distingue por forma además de por color (PRODUCT.md).
+// 30-oct (aprobado por el usuario): la recámara ya no es una placa en el centro de la pantalla, es una FRANJA FINA pegada
+// encima de la barra de experiencia (game_vitals, id «vitals»), del mismo ancho que ese bloque y que se mueve con él.
+// A la izquierda el arma y su nombre en pequeño (o el estado: vacía, recargando, encasquillada, dorada); a la derecha,
+// una bala por hueco (cargada = latón, gastada = contorno hueco, dorada = latón claro), la cuenta y la tecla R si falta
+// alguna. La metralleta (30+) es un cargador de segmentos en grupos de 5. La placa cambia de canto: brasa vacía, rojo
+// encasquillada, oro dorada (forma + color, PRODUCT.md). Se ve en combate, si no está llena o mientras recarga o está
+// encasquillada; fuera de combate y llena se desvanece. La barra de recarga activa ocupa ESE MISMO sitio mientras
+// recargas: tecla, carril con la zona blanca (baja) y la dorada (alta, sobresale), la aguja y el resultado a la derecha.
 GunslingerBala < UIWidget
   phantom: true
   image-smooth: false
 
 GunslingerHud < UIWidget
   id: gunslingerHud
-  size: 284 48
+  height: 26
   image-source: /modules/game_gunslinger/images/placa
   image-border: 6
   image-smooth: false
@@ -23,39 +24,17 @@ GunslingerHud < UIWidget
     id: arma
     size: 22 14
     anchors.left: parent.left
-    anchors.top: parent.top
-    margin-left: 9
-    margin-top: 9
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
     image-smooth: false
-    phantom: true
-
-  UIWidget
-    id: balas
-    anchors.left: arma.right
-    anchors.top: parent.top
-    margin-left: 9
-    margin-top: 7
-    size: 108 22
-    phantom: true
-
-  Label
-    id: cuenta
-    anchors.right: parent.right
-    anchors.top: parent.top
-    margin-right: 10
-    margin-top: 8
-    ttf-font: $otmmo-font-num
-    ttf-font-size: $otmmo-size-md
-    color: $otmmo-text
-    text-auto-resize: true
     phantom: true
 
   UIWidget
     id: rombo
     size: 9 9
-    anchors.left: arma.left
-    anchors.bottom: parent.bottom
-    margin-bottom: 8
+    anchors.left: arma.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
     image-source: /modules/game_gunslinger/images/rombo
     image-smooth: false
     visible: false
@@ -63,9 +42,9 @@ GunslingerHud < UIWidget
 
   Label
     id: estado
-    anchors.left: arma.left
-    anchors.bottom: parent.bottom
-    margin-bottom: 6
+    anchors.left: arma.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
     ttf-font: $otmmo-font
     ttf-font-size: $otmmo-size-xs
     color: $otmmo-text-2
@@ -76,16 +55,34 @@ GunslingerHud < UIWidget
     id: tecla
     size: 20 20
     anchors.right: parent.right
-    anchors.bottom: parent.bottom
-    margin-right: 6
-    margin-bottom: 3
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 4
     image-source: /modules/game_gunslinger/images/tecla-r
     image-smooth: false
     phantom: true
 
+  Label
+    id: cuenta
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 30
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-md
+    color: $otmmo-text
+    text-auto-resize: true
+    phantom: true
+
+  UIWidget
+    id: balas
+    anchors.right: cuenta.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 10
+    size: 108 22
+    phantom: true
+
 GunslingerRecarga < UIWidget
   id: gunslingerRecarga
-  size: 284 52
+  height: 26
   image-source: /modules/game_gunslinger/images/placa
   image-border: 6
   image-smooth: false
@@ -96,19 +93,18 @@ GunslingerRecarga < UIWidget
     id: tecla
     size: 20 20
     anchors.left: parent.left
-    anchors.top: parent.top
-    margin-left: 10
-    margin-top: 9
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
     image-source: /modules/game_gunslinger/images/tecla-r
     image-smooth: false
     phantom: true
 
   UIWidget
     id: pista
-    size: 228 18
+    size: 268 18
     anchors.left: tecla.right
-    anchors.verticalCenter: tecla.verticalCenter
-    margin-left: 10
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
     image-source: /modules/game_gunslinger/images/pista
     image-border: 5
     image-smooth: false
@@ -136,7 +132,7 @@ GunslingerRecarga < UIWidget
       phantom: true
 
     // Encasquillada (28-oct): un solo estado. Las zonas y la aguja se ocultan y el carril se llena de rayado rojo que
-    // se vacía de derecha a izquierda durante los 2 s (cuenta atrás); el texto de debajo dice los segundos que faltan.
+    // se vacía de derecha a izquierda durante los 2 s (cuenta atrás); el texto de la derecha dice los segundos que faltan.
     UIWidget
       id: rayado
       anchors.left: parent.left
@@ -144,7 +140,7 @@ GunslingerRecarga < UIWidget
       anchors.bottom: parent.bottom
       margin-top: 2
       margin-bottom: 2
-      width: 220
+      width: 260
       image-source: /modules/game_gunslinger/images/rayado
       image-repeated: true
       image-smooth: false
@@ -173,9 +169,9 @@ GunslingerRecarga < UIWidget
 
   Label
     id: resultado
-    anchors.left: pista.left
-    anchors.bottom: parent.bottom
-    margin-bottom: 6
+    anchors.left: pista.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
     ttf-font: $otmmo-font-strong
     ttf-font-size: $otmmo-size-xs
     color: $otmmo-text-2

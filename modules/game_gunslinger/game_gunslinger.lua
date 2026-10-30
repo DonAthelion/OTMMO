@@ -13,13 +13,15 @@ local ORO, BRASA, HUESO = '#C7A86B', '#D99A45', '#D6D0C2'
 local DORADO = '#F0C24A' -- recámara dorada (28-oct): oro saturado, el mismo de las balas (arte/gunslinger/hud.py)
 local TAM = { pistolas = { 7, 16, 2 }, rifle = { 9, 22, 3 }, metralleta = { 5, 11, 1 } } -- ancho, alto, separación
 local NOMBRE = { pistolas = 'Pistolas', rifle = 'Rifle', metralleta = 'Metralleta' }
-local ANCHO_PISTA = 220
+local ANCHO_PISTA = 260 -- 30-oct: la barra vive en la franja ancha de encima de la experiencia
 -- Las zonas y el rayado se anclan al carril (parent): otclient los pone dentro de su padding (4 px). La aguja se ancla
 -- a pista.left (un hermano, sin padding): sin sumarle esos 4 px iba por detrás de las zonas y el final de cada franja
 -- (lo que más se pulsa) era ya fallo en el servidor. Aguja de 7 px: su centro está 3 px a la derecha de su borde.
 local PADDING_PISTA = 4
 local ATASCO_MS = 2000 -- server: G.ATASCO
-local ANCHO_BALAS = 186 -- hueco entre el arma y la cuenta (placa de 284)
+local ANCHO_BALAS = 186 -- ancho del cargador de la metralleta en la franja
+local ESPERA_OCULTAR = 2000 -- ms fuera de combate y con el arma llena antes de desvanecerse
+local FUNDIDO_ENTRA, FUNDIDO_SALE = 120, 600 -- ms
 local SEG_ALTO = 14 -- segmento del cargador de la metralleta
 
 gunslingerController = Controller:new()
@@ -29,6 +31,7 @@ local estado = { fam = nil, balas = 0, cap = 0, dorada = false, st = '-' }
 local recarga = nil -- { t0, dur, ba, bb, da, db, enviado }
 local atasco = nil -- { hasta } mientras la barra muestra el encasquillado (un solo estado: cuenta atrás)
 local ciclo, ocultarBarra = nil, nil
+local alfa, activaHasta, ultimoTic = 0, 0, nil -- fundido de la franja (tic)
 
 local function enviar(texto)
     local protocol = g_game.getProtocolGame()
@@ -109,9 +112,9 @@ local function pintarHud()
     if not hud then return end
     if not estado.fam or not esGunslinger() then
         hud:hide()
+        alfa = 0
         return
     end
-    hud:show()
     hud.arma:setImageSource('/modules/game_gunslinger/images/arma-' .. estado.fam)
     hud.cuenta:setText(string.format('%d/%d', estado.balas, estado.cap))
     pintarBalas()
@@ -132,11 +135,46 @@ local function pintarHud()
     end
     hud:setImageSource('/modules/game_gunslinger/images/' .. placa)
     hud.rombo:setVisible(dorada and estado.st == 'L')
-    hud.estado:setMarginLeft(hud.rombo:isVisible() and 13 or 0)
+    hud.estado:setMarginLeft(hud.rombo:isVisible() and 22 or 8)
     hud.estado:setText(texto)
     hud.estado:setColor(color)
     hud.cuenta:setColor(estado.balas <= 0 and BRASA or (dorada and DORADO or C.text))
     hud.tecla:setVisible(estado.balas < estado.cap and estado.st == 'L')
+    hud.cuenta:setMarginRight(hud.tecla:isVisible() and 30 or 9)
+end
+
+-- ¿Debe verse la franja? En combate, si falta alguna bala o mientras recarga o está encasquillada. Fuera de combate y
+-- llena, se desvanece (el centro de la pantalla es del juego). Mientras la barra de recarga está a la vista, la franja
+-- le cede el sitio.
+local function enCombate()
+    local p = g_game.getLocalPlayer()
+    return g_game.isAttacking() or (p and bit.band(p:getStates(), PlayerStates.Swords) ~= 0)
+end
+
+local function fundirHud(t)
+    if not hud then return end
+    local dt = ultimoTic and (t - ultimoTic) or 16
+    ultimoTic = t
+    if not estado.fam or not esGunslinger() or barra:isVisible() then
+        if hud:isVisible() then hud:hide() end
+        alfa = 0
+        return
+    end
+    if enCombate() or estado.balas < estado.cap or estado.st ~= 'L' then
+        activaHasta = t + ESPERA_OCULTAR
+    end
+    local objetivo = t < activaHasta and 1 or 0
+    if objetivo == 1 then
+        alfa = math.min(1, alfa + dt / FUNDIDO_ENTRA)
+    else
+        alfa = math.max(0, alfa - dt / FUNDIDO_SALE)
+    end
+    if alfa <= 0 then
+        if hud:isVisible() then hud:hide() end
+        return
+    end
+    if not hud:isVisible() then hud:show() end
+    hud:setOpacity(alfa)
 end
 
 -- Barra de recarga activa ----------------------------------------------------------------------------------------
@@ -241,6 +279,7 @@ end
 
 local function tic()
     if not barra then return end
+    fundirHud(ahora())
     if atasco then
         local resto = atasco.hasta - ahora()
         barra.pista.rayado:setWidth(math.max(0, math.floor(ANCHO_PISTA * resto / ATASCO_MS + 0.5)))
@@ -301,16 +340,17 @@ end
 function gunslingerController:onInit()
     local raiz = modules.game_interface.getRootPanel()
     g_ui.importStyle('gunslinger')
+    -- 30-oct: franja pegada encima del bloque de vida, maná y experiencia (game_vitals, id «vitals»), de su mismo ancho;
+    -- si el jugador arrastra ese bloque, la franja va con él. Antes era una placa de 284 a 232 px del borde, en el centro.
     hud = g_ui.createWidget('GunslingerHud', raiz)
-    hud:addAnchor(AnchorBottom, 'parent', AnchorBottom)
-    hud:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
-    hud:setMarginBottom(232) -- 27-oct: a 108 quedaba TAPADA por las barras de hechizos (y 612-660); ahora sobre la barra de nivel/vida
-    hud:hide()
     barra = g_ui.createWidget('GunslingerRecarga', raiz)
-    barra:addAnchor(AnchorBottom, hud:getId(), AnchorTop)
-    barra:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
-    barra:setMarginBottom(6)
-    barra:hide()
+    for _, w in ipairs({ hud, barra }) do
+        w:addAnchor(AnchorBottom, 'vitals', AnchorTop)
+        w:addAnchor(AnchorLeft, 'vitals', AnchorLeft)
+        w:addAnchor(AnchorRight, 'vitals', AnchorRight)
+        w:setMarginBottom(4)
+        w:hide()
+    end
     ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
     Keybind.new('Combate', 'Recargar (Gunslinger)', { [CHAT_MODE.ON] = 'Alt+R', [CHAT_MODE.OFF] = 'R' }, '')
     Keybind.bind('Combate', 'Recargar (Gunslinger)', { { type = KEY_DOWN, callback = pulsarR } })
@@ -333,6 +373,7 @@ function gunslingerController:onGameEnd()
         ciclo = nil
     end
     recarga, ocultarBarra, atasco = nil, nil, nil
+    alfa, activaHasta, ultimoTic = 0, 0, nil
     estado = { fam = nil, balas = 0, cap = 0, dorada = false, st = '-' }
     if hud then hud:hide() end
     if barra then barra:hide() end

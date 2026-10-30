@@ -664,9 +664,14 @@ function bardoController:onInit()
     local raiz = modules.game_interface.getRootPanel()
     g_ui.importStyle('bardo')
     hud = g_ui.createWidget('BardoHud', raiz)
-    hud:addAnchor(AnchorBottom, 'parent', AnchorBottom)
-    hud:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
-    hud:setMarginBottom(240) -- por encima de las barras de vida y maná y de las barras de acción
+    -- 30-oct: pegada encima de la experiencia (bloque «vitals» de game_vitals), de su ancho; se mueve con ese bloque
+    hud:addAnchor(AnchorBottom, 'vitals', AnchorTop)
+    hud:addAnchor(AnchorLeft, 'vitals', AnchorLeft)
+    hud:addAnchor(AnchorRight, 'vitals', AnchorRight)
+    hud:setMarginBottom(4)
+    -- el juicio («¡A tiempo!», «Pronto», «Tarde») sube por encima de la tira, sobre el mapa: con contorno para leerse en
+    -- suelo claro (templo, arena)
+    pcall(function() hud.juicio:setTTFFont(OtmmoTheme.font.strong, OtmmoTheme.size.md, 1, OtmmoTheme.color.bg) end)
     for i = 1, MAX do
         g_ui.createWidget('BardoCasilla', hud.casillas)
         g_ui.createWidget('BardoMarca', hud.pulsos)
