@@ -212,3 +212,7 @@ Tibia/CipSoft. No se retocó a mano.
 Los iconos de las marcas (ciudad, pueblo, faro, dungeon, cueva, raid, barco, carreta) son SVG de 9×9 casillas dibujados en
 `web/portada/plugin/otmmo/atlas.php`. Gasto: unas 225 generaciones (dos mapas candidatos de 25, pruebas de conversión
 y texturas de terreno descartadas).
+
+Fondo de la ventana Personaje (`client/otclient/modules/game_hud/images/armeria.png`, 200×400): hornacina de armería
+con un maniquí y armas, generado con [PixelLab](https://pixellab.ai) Create Image (pixflux) el 29-oct-2026, con brillo
++25 %. Gasto: 1 generación.

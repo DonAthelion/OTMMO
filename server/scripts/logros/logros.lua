@@ -275,7 +275,7 @@ function Logros.enviarPerfil(player, target)
 		total = (function() local n = 0 for _ in pairs(e) do n = n + 1 end return n end)(), de = #Logros.LISTA,
 		mostrar = muestra, propio = target:getId() == player:getId(),
 		atuendo = { o.lookType, o.lookHead, o.lookBody, o.lookLegs, o.lookFeet, o.lookAddons, o.lookMount or 0 },
-		equipo = equipo,
+		equipo = equipo, puntuacion = muestra and Equipo.puntuacion(target) or nil,
 	})
 end
 

@@ -49,6 +49,8 @@ local version = nil
 local firmas = {} -- [creature id] = firma del equipo ya aplicado
 local aplicado = {} -- [creature id] = { [col] = total }
 local pendiente = {} -- [creature id] = true si hay una revisión programada
+local suscritos = {} -- [creature id] = true: abrió la ventana Personaje (opcode 141, al final del archivo)
+local enviarStats -- se define con el opcode 141
 
 local function limpio(s)
 	return Cine and Cine.limpio(s) or s
@@ -397,6 +399,12 @@ local function aplicar(player)
 		end
 	end
 	aplicado[pid] = t
+	if suscritos[pid] then
+		addEvent(function() -- tras aplicar las condiciones, para que los totales ya las incluyan
+			local p = Player(pid)
+			if p then enviarStats(p) end
+		end, 0)
+	end
 end
 
 --- Templanza y ferocidad que lleva puestas (las piezas que puede usar, con su calidad). pvp/pvp.lua lo usa en el combate.
@@ -585,6 +593,7 @@ alCambiar:register()
 local entrar = CreatureEvent("EquipoLogin")
 function entrar.onLogin(player)
 	firmas[player:getId()], aplicado[player:getId()] = nil, nil
+	player:registerEvent("EquipoOpcode")
 	programar(player)
 	return true
 end
@@ -593,7 +602,7 @@ entrar:register()
 local salir = CreatureEvent("EquipoLogout")
 function salir.onLogout(player)
 	local pid = player:getId()
-	firmas[pid], aplicado[pid], pendiente[pid] = nil, nil, nil
+	firmas[pid], aplicado[pid], pendiente[pid], suscritos[pid] = nil, nil, nil, nil
 	return true
 end
 salir:register()
@@ -639,6 +648,141 @@ function revision.onThink(interval)
 end
 revision:interval(REVISION)
 revision:register()
+
+-- Ventana Personaje (cliente game_hud) -------------------------------------------------------------------------
+-- Opcode extendido 141. Cliente → «P» (pedir). Servidor → «C|<json>» catálogo para comparar al pasar el ratón (en trozos:
+-- un mensaje no pasa de 64 KB), una vez por sesión; «D|<json>» stats con lo que pone el equipo y la puntuación, al pedirlo
+-- y cada vez que cambia lo equipado.
+local OPCODE = 141
+local TROZO = 300 -- piezas por mensaje del catálogo
+
+local function json(v)
+	local t = type(v)
+	if t == "table" then
+		local partes = {}
+		if v[1] ~= nil then
+			for _, x in ipairs(v) do
+				partes[#partes + 1] = json(x)
+			end
+			return "[" .. table.concat(partes, ",") .. "]"
+		end
+		for k, x in pairs(v) do
+			partes[#partes + 1] = '"' .. tostring(k) .. '":' .. json(x)
+		end
+		return "{" .. table.concat(partes, ",") .. "}"
+	elseif t == "number" then
+		return tostring(math.floor(v))
+	end
+	return '"' .. tostring(v):gsub('[%c"\\]', "") .. '"'
+end
+
+-- Armadura, defensa o ataque de una pieza tal como la lleva (con lo que le escribió ajustarPieza).
+local function valorPieza(item, s)
+	if item:hasAttribute(s.attr) then
+		return item:getAttribute(s.attr)
+	end
+	local tipo = ItemType(item:getId())
+	return tipo[s.base](tipo)
+end
+
+-- Puntuación de equipo (como el nivel de objeto de WoW): media de nivel de pieza × calidad de lo que lleva puesto y puede
+-- usar. Sin piezas de la tabla, 0. ponytail: fórmula provisional; si se queda corta, pesar por ranura.
+function Equipo.puntuacion(player)
+	local suma, n = 0, 0
+	for _, slot in ipairs(SLOTS) do
+		local item = player:getSlotItem(slot)
+		local f = item and datos[item:getId()]
+		if f and RANURAS[f.ranura] and RANURAS[f.ranura][slot] and Equipo.permite(player, item:getId()) then
+			local c = calidadDe(item)
+			suma, n = suma + f.nivel * (c and c.multiplicador or 100) / 100, n + 1
+		end
+	end
+	return n > 0 and math.floor(suma / n + 0.5) or 0
+end
+
+function enviarStats(player)
+	local e = cuenta(player)
+	local cuerpo = 0
+	for _, sk in ipairs({ SKILL_SWORD, SKILL_AXE, SKILL_CLUB, SKILL_FIST }) do
+		cuerpo = math.max(cuerpo, player:getEffectiveSkillLevel(sk))
+	end
+	-- t = total, e = lo que pone el equipo (el cliente saca la base restando)
+	local s = {
+		nivel_magico = { t = player:getMagicLevel(), e = e.nivel_magico or 0 },
+		distancia = { t = player:getEffectiveSkillLevel(SKILL_DISTANCE), e = e.distancia or 0 },
+		cuerpo = { t = cuerpo, e = e.cuerpo or 0 },
+		escudo = { t = player:getEffectiveSkillLevel(SKILL_SHIELD), e = e.escudo or 0 },
+		vida = { t = player:getMaxHealth(), e = e.vida or 0 },
+		mana = { t = player:getMaxMana(), e = e.mana or 0 },
+		velocidad = { t = player:getSpeed(), e = e.velocidad or 0 },
+		templanza = { t = e.templanza or 0, e = e.templanza or 0 },
+		ferocidad = { t = e.ferocidad or 0, e = e.ferocidad or 0 },
+	}
+	for _, p in ipairs(PIEZA) do
+		local v = 0
+		for _, slot in ipairs(SLOTS) do
+			local item = player:getSlotItem(slot)
+			if item then
+				v = v + valorPieza(item, p)
+			end
+		end
+		s[p.col] = { t = v, e = v }
+	end
+	player:sendExtendedOpcode(OPCODE, "D|" .. json({ s = s, p = Equipo.puntuacion(player) }))
+end
+
+-- Catálogo: [id] = { r = ranura, n = nivel, k = clases ("1,3"), b = bonus base (sin calidad), v = armadura/defensa/ataque
+-- de la pieza sin calidad } y q = { [calidad] = { m = multiplicador %, x = extra } }. Solo piezas con algo que comparar.
+local function enviarCatalogo(player)
+	local q = {}
+	for n, c in pairs(calidades) do
+		q[tostring(n)] = { m = c.multiplicador, x = c.extra }
+	end
+	player:sendExtendedOpcode(OPCODE, "C|" .. json({ q = q }))
+	local trozo, n = {}, 0
+	local function soltar()
+		if n > 0 then
+			player:sendExtendedOpcode(OPCODE, "C|" .. json({ i = trozo }))
+			trozo, n = {}, 0
+		end
+	end
+	for id, f in pairs(datos) do
+		local b, v, algo = {}, {}, false
+		for _, s in ipairs(STATS) do
+			if f[s.col] ~= 0 then b[s.col], algo = f[s.col], true end
+		end
+		for _, s in ipairs(PVP) do
+			if (f[s.col] or 0) ~= 0 then b[s.col], algo = f[s.col], true end
+		end
+		local tipo = ItemType(id)
+		for _, s in ipairs(PIEZA) do
+			local x = tipo[s.base](tipo) + f[s.col]
+			if x ~= 0 then v[s.col], algo = x, true end
+		end
+		v.p = principal(tipo) -- a cuál de los tres suma el extra de la calidad
+		if algo then
+			local k = {}
+			for c in pairs(f.clases) do k[#k + 1] = c end
+			trozo[tostring(id)] = { r = f.ranura, n = f.nivel, k = table.concat(k, ","), b = b, v = v }
+			n = n + 1
+			if n >= TROZO then soltar() end
+		end
+	end
+	soltar()
+end
+
+local opcode = CreatureEvent("EquipoOpcode")
+function opcode.onExtendedOpcode(player, op, buffer)
+	if op ~= OPCODE or buffer ~= "P" then
+		return
+	end
+	if not suscritos[player:getId()] then
+		suscritos[player:getId()] = true
+		enviarCatalogo(player)
+	end
+	enviarStats(player)
+end
+opcode:register()
 
 -- Para probar (quitar antes de abrir): !equipo recargar | !equipo <id> (la fila tal como la ve el servidor)
 -- | !equipo dar <id> [calidad 1-3]. Solo Prueba Uno/Dos y los personajes de las cuentas kit-*.
