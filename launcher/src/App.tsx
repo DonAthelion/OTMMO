@@ -4,7 +4,7 @@ import icono from "./arte/icono-32.png";
 import { abrirWeb, bytes, enTauri, invoke, onProgreso, type Estado, type Plan, type Portada, type Progreso } from "./lib/api";
 import { autoActualizar, type EstadoLauncher } from "./lib/autoupdate";
 
-const WEB = "https://cacas.duckhosting.com.mx";
+const WEB = "https://valdren-online.com";
 
 type Fase =
   | { k: "comprobando"; reparar: boolean }

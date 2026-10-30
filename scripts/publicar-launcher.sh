@@ -16,7 +16,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../launcher"
 CLAVE=${VALDREN_UPDATER_KEY:-/root/.config/valdren-launcher/updater.key}
 DESTINO=${DESTINO:-/srv/skymp-updates/valdren/launcher}
-BASE_URL=https://cacas.duckhosting.com.mx/skymp/valdren/launcher
+BASE_URL=https://valdren-online.com/descargas/launcher
 
 COMPILAR=1
 if [[ "${1:-}" == "--sin-compilar" ]]; then COMPILAR=0; shift; fi

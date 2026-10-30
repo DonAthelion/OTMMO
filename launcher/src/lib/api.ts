@@ -26,8 +26,8 @@ export const muestra = new URLSearchParams(location.search).get("estado") ?? "li
 
 const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const NOTICIAS: Noticia[] = [
-  { fecha: "2026-10-22", fecha_txt: "22 oct 2026", titulo: "Llega el Brujo", resumen: "Una clase nueva que roba vida, la guarda como Reserva de Ceniza y la gasta en sus demonios. También: aggro con medidor, intercambio entre jugadores, logros con títulos y el mapa pulido.", url: "https://cacas.duckhosting.com.mx/novedades/2" },
-  { fecha: "2026-10-21", fecha_txt: "21 oct 2026", titulo: "Monturas y pociones con espera", resumen: "Caballos en el establo de Gaspar desde nivel 10 y monturas raras de jefe desde nivel 30. Las pociones comparten una espera de 60 segundos en combate.", url: "https://cacas.duckhosting.com.mx/novedades/1" },
+  { fecha: "2026-10-22", fecha_txt: "22 oct 2026", titulo: "Llega el Brujo", resumen: "Una clase nueva que roba vida, la guarda como Reserva de Ceniza y la gasta en sus demonios. También: aggro con medidor, intercambio entre jugadores, logros con títulos y el mapa pulido.", url: "https://valdren-online.com/novedades/2" },
+  { fecha: "2026-10-21", fecha_txt: "21 oct 2026", titulo: "Monturas y pociones con espera", resumen: "Caballos en el establo de Gaspar desde nivel 10 y monturas raras de jefe desde nivel 30. Las pociones comparten una espera de 60 segundos en combate.", url: "https://valdren-online.com/novedades/1" },
 ];
 const listeners: ((p: Progreso) => void)[] = [];
 

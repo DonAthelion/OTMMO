@@ -3,11 +3,11 @@
 //! carpetas que el launcher posee al 100 % (lo que sobre ahí se borra tras actualizar).
 use serde::{Deserialize, Serialize};
 
-/// Raíz servida por el Caddy compartido: /srv/skymp-updates/valdren → https://cacas.duckhosting.com.mx/skymp/valdren/
-pub const BASE_URL: &str = "https://cacas.duckhosting.com.mx/skymp/valdren";
-pub const MANIFEST_URL: &str = "https://cacas.duckhosting.com.mx/skymp/valdren/manifest.json";
+/// Raíz servida por el Caddy compartido: /srv/skymp-updates/valdren → https://valdren-online.com/descargas/ (y, para launchers viejos, cacas…/skymp/valdren/)
+pub const BASE_URL: &str = "https://valdren-online.com/descargas";
+pub const MANIFEST_URL: &str = "https://valdren-online.com/descargas/manifest.json";
 /// Web de VALDREN (MyAAC). Las noticias salen de /novedades.
-pub const WEB_URL: &str = "https://cacas.duckhosting.com.mx";
+pub const WEB_URL: &str = "https://valdren-online.com";
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct ManifestFile {

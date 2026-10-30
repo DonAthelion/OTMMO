@@ -17,7 +17,7 @@ otmmo_cabecera('Jugar', 'El juego se abre en el navegador, sin instalar nada. So
 	<section class="jugar-opcion" aria-labelledby="t-win">
 		<h2 id="t-win">Windows</h2>
 		<p>ValdrenLauncher instala el cliente y lo mantiene al día solo. Windows puede avisar de que es una aplicación desconocida: pulsa «Más información» y «Ejecutar de todas formas».</p>
-		<p><a class="boton" href="https://cacas.duckhosting.com.mx/skymp/valdren/launcher/ValdrenLauncher-setup.exe" download>Descargar para Windows</a></p>
+		<p><a class="boton" href="https://valdren-online.com/descargas/launcher/ValdrenLauncher-setup.exe" download>Descargar para Windows</a></p>
 	</section>
 </div>
 

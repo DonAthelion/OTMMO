@@ -10,7 +10,7 @@ $config['otmmo_nombre'] = 'VALDREN';
 
 // Enlace de «Jugar en el navegador». Hoy el cliente vive en /ot/otclient.html. Con la opción A de publicación pasa a
 // /jugar/ (deploy/web/caddy-compartido-portada.txt): se cambia con PORTADA_URL_CLIENTE en deploy/.env, no aquí.
-$config['otmmo_url_cliente'] = getenv('PORTADA_URL_CLIENTE') ?: 'https://cacas.duckhosting.com.mx/ot/otclient.html';
+$config['otmmo_url_cliente'] = getenv('PORTADA_URL_CLIENTE') ?: 'https://play.valdren-online.com/';
 
 // Etiqueta de temporada junto al nombre del juego en la cabecera.
 $config['otmmo_temporada'] = 'Temporada 0';
