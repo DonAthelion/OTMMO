@@ -412,3 +412,97 @@ function otmmo_cabecera(string $titulo, string $bajada = '', ?string $arte = nul
 		. ($bajada !== '' ? '<p class="bajada">' . oe($bajada) . '</p>' : '')
 		. '</header>';
 }
+
+// --- Launcher de Windows y noticias ---------------------------------------------------------------------------------
+
+/**
+ * ValdrenLauncher: versión, tamaño, fecha y URL del instalador, leídos del mismo latest.json con el que el launcher se
+ * actualiza solo (así la web nunca se queda vieja). Primero de la carpeta de descargas montada en /srv/descargas/launcher
+ * (deploy/docker-compose.yml); si no está, de la URL pública. Cache de 10 min en la cache de MyAAC (1 min si falla).
+ * Sin datos, devuelve al menos la URL fija del instalador.
+ */
+function otmmo_launcher(): array
+{
+	static $info = null;
+	if ($info !== null) {
+		return $info;
+	}
+	$base = rtrim((string)(config('otmmo_url_descargas') ?: 'https://valdren-online.com/descargas/launcher'), '/');
+	$info = ['url' => $base . '/ValdrenLauncher-setup.exe', 'version' => null, 'tamano' => null, 'fecha' => null];
+	$cache = CACHE . 'otmmo-launcher.json';
+	if (is_file($cache)) {
+		$d = json_decode((string)file_get_contents($cache), true);
+		if (is_array($d) && filemtime($cache) > time() - (!empty($d['version']) ? 600 : 60)) {
+			return $info = $d + $info;
+		}
+	}
+	$dir = '/srv/descargas/launcher/';
+	$ctx = stream_context_create(['http' => ['timeout' => 3, 'user_agent' => 'valdren-portada']]);
+	$json = is_file($dir . 'latest.json') ? file_get_contents($dir . 'latest.json') : @file_get_contents($base . '/latest.json', false, $ctx);
+	$latest = $json ? json_decode($json, true) : null;
+	if (is_array($latest) && !empty($latest['version'])) {
+		$info['version'] = (string)$latest['version'];
+		$info['fecha'] = !empty($latest['pub_date']) ? (strtotime($latest['pub_date']) ?: null) : null;
+		$url = (string)($latest['platforms']['windows-x86_64']['url'] ?? '');
+		if (preg_match('#^https://#', $url)) {
+			$info['url'] = $url;
+		}
+		$archivo = basename((string)parse_url($info['url'], PHP_URL_PATH));
+		if (is_file($dir . $archivo)) {
+			$info['tamano'] = filesize($dir . $archivo);
+		} else {
+			$h = @get_headers($info['url'], true, stream_context_create(['http' => ['method' => 'HEAD', 'timeout' => 3]]));
+			$largo = is_array($h) ? ($h['Content-Length'] ?? $h['content-length'] ?? null) : null;
+			$info['tamano'] = is_array($largo) ? (int)end($largo) : ($largo !== null ? (int)$largo : null);
+		}
+	}
+	@file_put_contents($cache, json_encode($info));
+	return $info;
+}
+
+/** «6,5 MB». */
+function otmmo_megas(?int $bytes): string
+{
+	return $bytes ? number_format($bytes / 1048576, 1, ',', '.') . ' MB' : '';
+}
+
+/** Datos del launcher en una línea: «Windows 10 y 11 · versión 0.2.0 · 6,5 MB». */
+function otmmo_launcher_linea(): string
+{
+	$l = otmmo_launcher();
+	return implode(' · ', array_filter(['Windows 10 y 11', $l['version'] ? 'versión ' . $l['version'] : '', otmmo_megas($l['tamano'])]));
+}
+
+/**
+ * Imagen y extracto de una noticia. Las que llegan de Discord (tools/bot/noticias.js) traen article_image (ruta de la
+ * primera imagen, servida desde la web) y article_text (extracto); las antiguas, solo el cuerpo.
+ */
+function otmmo_noticia_imagen(array $n): ?string
+{
+	$img = (string)($n['article_image'] ?? '');
+	return preg_match('#^/images/noticias/[A-Za-z0-9._-]+$#', $img) ? $img : null;
+}
+
+/** Miniatura de 720 px que el bot guarda junto a cada imagen («-m.webp»); si no está, la imagen entera. */
+function otmmo_noticia_miniatura(array $n): ?string
+{
+	$img = otmmo_noticia_imagen($n);
+	if (!$img) {
+		return null;
+	}
+	$mini = preg_replace('/\.[a-z]+$/', '-m.webp', $img);
+	return is_file(BASE . ltrim($mini, '/')) ? $mini : $img;
+}
+
+function otmmo_noticia_extracto(array $n, int $max = 240): string
+{
+	$t = trim((string)($n['article_text'] ?? ''));
+	if ($t === '') {
+		$t = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string)$n['body']), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+	}
+	if (mb_strlen($t) > $max) {
+		$t = mb_substr($t, 0, $max - 1);
+		$t = preg_replace('/\s+\S*$/u', '', $t) . '…';
+	}
+	return $t;
+}

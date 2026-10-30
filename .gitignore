@@ -16,4 +16,5 @@ tools/bot/.env.local
 
 # Bot de Discord: dependencias y ids guardados por construir.js
 tools/bot/node_modules/
+tools/bot/noticias-img/
 tools/bot/estado.json

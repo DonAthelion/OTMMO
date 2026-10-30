@@ -115,7 +115,7 @@ if ($seccion === 'clases') {
 			<?php if ($r['activas']): ?>
 			<ul class="rama-activas">
 				<?php foreach ($r['activas'] as $a): ?>
-				<li><span class="cifra tenue">nv <?= (int)$a['nivel'] ?></span> <span class="fuerte"><?= oe($a['nombre']) ?></span> <span class="tenue">— <?= oe($a['texto']) ?></span></li>
+				<li><span class="cifra tenue">nv <?= (int)$a['nivel'] ?></span> <span class="fuerte"><?= oe($a['nombre']) ?>:</span> <span class="tenue"><?= oe($a['texto']) ?></span></li>
 				<?php endforeach; ?>
 			</ul>
 			<?php endif; ?>
@@ -249,7 +249,7 @@ if ($seccion === 'dungeons') {
 			<?php endforeach; ?>
 		</ol>
 		<?php endif; ?>
-		<?php if ($d['jefe']): ?><p class="dungeon-jefe"><span class="fuerte"><?= oe($d['jefe']) ?></span><?php if ($d['mecanicas']): ?> <span class="tenue">— <?= oe($d['mecanicas']) ?></span><?php endif; ?></p><?php endif; ?>
+		<?php if ($d['jefe']): ?><p class="dungeon-jefe"><span class="fuerte"><?= oe($d['jefe']) ?></span><?php if ($d['mecanicas']): ?><span class="fuerte">:</span> <span class="tenue"><?= oe($d['mecanicas']) ?></span><?php endif; ?></p><?php endif; ?>
 		<?php if (isset($w['bestiario']['dungeons'])): ?><p class="dungeon-mas"><a href="<?= oe(getLink('wiki/bestiario/' . $d['id'])) ?>">Élites y jefes en el Bestiario</a></p><?php endif; ?>
 	</li>
 	<?php endforeach; ?>

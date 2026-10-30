@@ -64,7 +64,7 @@ a { color: var(--text); text-decoration: underline; text-decoration-color: var(-
 a:hover { text-decoration-color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-1); }
 
-.cifra { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 0.9em; letter-spacing: 0; }
+.cifra { font-variant-numeric: tabular-nums lining-nums; letter-spacing: 0; }
 .tenue { color: var(--text-2); }
 .fuerte { font-weight: 600; color: var(--text); }
 .sub { display: block; font-size: 12px; color: var(--text-2); font-weight: 400; line-height: 1.4; }
@@ -282,7 +282,9 @@ a:hover { text-decoration-color: var(--accent); }
 .bajada { color: var(--text-2); margin-top: 8px; max-width: 64ch; }
 .miga { font-size: 12px; margin-bottom: 8px; color: var(--text-2); }
 .miga a { color: var(--text-2); }
-.cab-ficha { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.cab-ficha { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 16px; }
+.cab-ficha::after { grid-column: 1 / -1; }
+.cab-ficha .estado-pj { margin: 0 0 6px; }
 .estado-pj { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); border: 1px solid var(--border); border-radius: var(--r-2); padding: 4px 8px; white-space: nowrap; margin-top: 20px; }
 .estado-pj.es-arriba { color: var(--ok-text); }
 
@@ -313,7 +315,7 @@ a:hover { text-decoration-color: var(--accent); }
 .rumbos a::after { content: "→"; grid-column: 3; grid-row: 1 / 3; align-self: center; color: var(--accent); opacity: 0; translate: -8px 0; transition: opacity 300ms var(--salida), translate 400ms var(--salida); }
 .rumbos a:hover { background: linear-gradient(90deg, rgb(199 168 107 / 0.06), rgb(199 168 107 / 0)); }
 .rumbos a:hover::after { opacity: 1; translate: 0 0; }
-.rumbo-cifra { grid-row: 1 / 3; font-size: 44px; line-height: 1; color: var(--accent); align-self: center; transition: translate 400ms var(--salida); }
+.rumbo-cifra { grid-row: 1 / 3; font: 600 44px/1 var(--fantasia); color: var(--accent); align-self: center; transition: translate 400ms var(--salida); }
 .rumbos a:hover .rumbo-cifra { translate: 4px 0; }
 .rumbo-nombre { font: 600 18px/1.3 var(--fantasia); letter-spacing: 0.04em; color: var(--titulo); }
 .rumbo-texto { font-size: 14px; color: var(--text-2); margin-top: 2px; }
@@ -517,7 +519,7 @@ a:hover { text-decoration-color: var(--accent); }
 .jugar-opcion h2 { font: 600 20px/1.2 var(--fantasia); letter-spacing: 0.04em; color: var(--titulo); }
 .pasos { display: grid; gap: 0; }
 .pasos li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--divider); align-items: baseline; }
-.paso-num { color: var(--accent); font-size: 22px; line-height: 1; }
+.paso-num { color: var(--accent); font: 600 22px/1 var(--fantasia); }
 
 /* --- Lore ---------------------------------------------------------------------------------------------------------- */
 .lore { max-width: 760px; }
@@ -595,8 +597,8 @@ fieldset + fieldset { border-top: 1px solid var(--border); padding-top: 24px; }
 .campo > label, .etiqueta { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
 input[type="text"], input[type="email"], input[type="password"], input[type="search"] {
 	width: 100%; height: 36px; padding: 0 12px;
-	background: var(--bg-2); color: var(--text);
-	border: 1px solid var(--border); border-radius: var(--r-2);
+	background: color-mix(in oklab, var(--bg-2) 55%, var(--surface)); color: var(--text);
+	border: 1px solid color-mix(in oklab, var(--border) 80%, var(--text-2)); border-radius: var(--r-2);
 	font: 400 14px/1 var(--sans);
 	transition: border-color 120ms var(--salida);
 }
@@ -959,7 +961,7 @@ html:not(.js) .ficha-region, .atlas:not(.con-vida) .ficha-region { margin-top: 4
 .bst-tipo-bestia { color: var(--warn); }
 .bst-tipo-ninguna { color: var(--accent); }
 .bst-hab { font-weight: 600; color: var(--text); }
-.bst-grito { font-family: var(--mono); font-size: 0.86em; letter-spacing: 0.02em; color: var(--titulo); }
+.bst-grito { font-weight: 600; font-size: 0.92em; letter-spacing: 0.03em; color: var(--titulo); }
 .bst-sep { color: var(--border); }
 .bst-camino { margin-top: 12px; display: grid; gap: 6px; font-size: 13px; }
 
@@ -989,7 +991,7 @@ html:not(.js) .ficha-region, .atlas:not(.con-vida) .ficha-region { margin-top: 4
 .bst-pantalla ul { display: grid; gap: 6px; }
 .bst-pantalla li { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: 13px; }
 .bst-aviso {
-	display: inline-block; justify-self: start; font: 600 11px/1.5 var(--mono); letter-spacing: 0.03em; white-space: nowrap;
+	display: inline-block; justify-self: start; font: 600 11px/1.5 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: 0.03em; white-space: nowrap;
 	color: var(--titulo); padding: 1px 7px; border: 1px solid var(--border); border-radius: var(--r-1); background: var(--surface);
 }
 .bst-aviso-muevete, .bst-aviso-al_verde { color: color-mix(in oklab, var(--hp) 55%, var(--text)); border-color: color-mix(in oklab, var(--hp) 50%, var(--border)); }
@@ -1053,4 +1055,108 @@ html:not(.js) .ficha-region, .atlas:not(.con-vida) .ficha-region { margin-top: 4
 }
 @media (prefers-reduced-motion: reduce) {
 	.bst-silueta .ojo { animation: none; opacity: 0.8; }
+}
+
+/* --- Pulido del 30-oct-2026 ---------------------------------------------------------------------------------------
+ * «Jugar» de la cabecera con elección (navegador / Windows), launcher en la portada y en /jugar, noticias con imagen
+ * (las publica el bot desde #novedades de Discord), cifras en Geist tabular (sin monoespaciada). */
+.jugar-menu { position: relative; }
+.jugar-menu > summary { list-style: none; }
+.jugar-menu > summary::-webkit-details-marker { display: none; }
+.jugar-menu > summary::after { content: ""; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; rotate: 45deg; translate: 0 -2px; transition: rotate 240ms var(--salida), translate 240ms var(--salida); }
+.jugar-menu[open] > summary::after { rotate: 225deg; translate: 0 2px; }
+.jugar-menu-panel { position: absolute; right: 0; top: calc(100% + 10px); width: 304px; z-index: 25; display: grid; gap: 2px; padding: 6px; background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--r-3); box-shadow: 0 18px 40px rgb(0 0 0 / 0.5); }
+.jugar-menu[open] .jugar-menu-panel { animation: menu-abre 260ms var(--salida) both; }
+.jugar-menu-op { display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--r-2); color: var(--text); text-decoration: none; transition: background-color 160ms var(--salida); }
+.jugar-menu-op:hover { background: var(--surface); }
+.jugar-menu-op .fuerte { color: var(--titulo); }
+.jugar-menu-op:hover .fuerte { color: var(--accent); }
+.jugar-menu-pie { margin-top: 4px; padding: 10px 12px 6px; border-top: 1px solid var(--divider); font-size: 13px; color: var(--text-2); text-decoration: none; }
+.jugar-menu-pie:hover { color: var(--accent); }
+
+.heroe-nota { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin-top: 14px; font-size: 13px; color: var(--text-2); }
+.heroe-nota a { color: var(--text); }
+.heroe-nota-cuenta { color: var(--text-2); }
+.heroe-estado { margin-top: 32px; }
+.cierre p a { color: var(--accent); }
+.cierre-acciones { max-width: 460px; }
+.cierre .cierre-nota { flex-basis: 100%; margin-top: 0; font-size: 13px; }
+.pie-acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.cierre h2 { max-width: 22ch; }
+.cierre .cierre-nota a { color: var(--text); }
+/* En pantallas anchas (1920) el dibujo se centraba en alto y la linterna del faro quedaba bajo la cabecera: se baja lo
+ * justo para que la luz (12,6 % del alto del dibujo) caiga por debajo de los 112 px, sin dejar hueco arriba. */
+@media (min-width: 760px) {
+	.heroe-lienzo { top: min(0px, max(calc((100cqh - var(--w) * 0.5581) * 0.45), calc(112px - var(--w) * 0.0703))); }
+}
+/* El escenario de la clase ocupa todo el alto de la lista de clases (antes quedaba un hueco debajo). */
+@media (min-width: 1100px) { .selector-clases { align-items: stretch; } }
+
+/* Noticias: miniatura 16:9 a la izquierda, fecha, título y extracto. */
+.lista-novedades .novedad { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 24px 0; align-items: start; }
+.lista-novedades .novedad.con-imagen { grid-template-columns: 232px minmax(0, 1fr); }
+.novedad-miniatura { display: block; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--border); border-radius: var(--r-2); background: var(--bg-2); }
+.novedad-miniatura img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 700ms var(--salida), filter 400ms var(--salida); filter: saturate(0.92); }
+.novedad:hover .novedad-miniatura img { scale: 1.04; filter: none; }
+.novedad-fecha { display: block; padding: 0; margin-bottom: 6px; font-size: 12px; color: var(--accent); letter-spacing: 0.02em; }
+.lista-novedades .novedad-titulo { font-size: 20px; line-height: 1.3; }
+.novedad-extracto { color: var(--text-2); max-width: 62ch; }
+
+.lista-novedades-portada .novedad { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; padding: 18px 0; }
+.lista-novedades-portada .novedad.con-imagen:not(.novedad-destacada) { grid-template-columns: 136px minmax(0, 1fr); gap: 18px; }
+.lista-novedades-portada .novedad:not(.novedad-destacada) .novedad-titulo { font-size: 16px; margin-bottom: 4px; }
+.lista-novedades-portada .novedad:not(.novedad-destacada) .novedad-extracto { font-size: 14px; }
+.lista-novedades-portada .novedad-destacada, .lista-novedades-portada .novedad-destacada.con-imagen { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-top: 22px; }
+.lista-novedades-portada .novedad-destacada .novedad-titulo { margin: 0 0 12px; }
+.lista-novedades-portada .novedad-destacada .novedad-extracto { color: var(--text); font-size: 16px; line-height: 1.7; }
+.lista-novedades-portada .novedad-destacada .novedad-miniatura { border-radius: var(--r-3); }
+
+/* Una noticia: imagen principal, cuerpo y las demás imágenes. */
+.novedad-imagen { margin: 28px 0 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--r-3); background: var(--bg-2); }
+.novedad-imagen img { display: block; width: 100%; height: auto; }
+.prosa-noticia { max-width: none; margin-top: 28px; font-size: 16px; line-height: 1.75; }
+.prosa-noticia > :not(figure) { max-width: 68ch; }
+.prosa h2, .prosa h3, .prosa h4 { font: 600 19px/1.3 var(--fantasia); letter-spacing: 0.03em; color: var(--titulo); margin-top: 28px; }
+.prosa h3, .prosa h4 { font-size: 17px; }
+.prosa blockquote { margin-top: 14px; padding: 12px 16px; background: var(--bg-2); border-radius: var(--r-2); color: var(--text-2); }
+.prosa code { font-family: ui-monospace, "Cascadia Mono", monospace; font-size: 0.9em; padding: 1px 5px; background: var(--surface); border-radius: var(--r-1); }
+.prosa pre { margin-top: 14px; padding: 12px 14px; background: var(--bg-2); border-radius: var(--r-2); overflow-x: auto; }
+.prosa pre code { padding: 0; background: none; }
+.prosa .nota { font-size: 13px; }
+.novedad-volver { margin-top: 36px; }
+.enlace-atras::after { content: none; }
+.enlace-atras::before { content: "←"; display: inline-block; margin-right: 6px; transition: translate 300ms var(--salida); }
+.enlace-atras:hover::before { translate: -4px 0; }
+
+/* Jugar: Windows primero, con requisitos, versión, tamaño y el aviso de SmartScreen. */
+.jugar { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; }
+.jugar-opcion { scroll-margin-top: calc(var(--cab-alto) + 16px); }
+.jugar-cab p { margin-top: 6px; color: var(--text-2); }
+.jugar-opcion-pri .jugar-cab p { color: var(--text); }
+.jugar-accion { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.jugar-datos { display: flex; flex-wrap: wrap; gap: 10px 36px; padding: 14px 0; border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider); }
+.jugar-datos dt { font-size: 12px; color: var(--text-2); }
+.jugar-datos dd { margin-top: 2px; }
+.aviso-smartscreen { padding: 14px 16px; font-size: 14px; background: color-mix(in oklab, var(--warn) 6%, var(--bg)); border: 1px solid color-mix(in oklab, var(--warn) 28%, var(--border)); border-radius: var(--r-2); }
+.aviso-smartscreen h3 { font: 600 14px/1.35 var(--sans); color: var(--titulo); }
+.aviso-smartscreen p { margin-top: 4px; color: var(--text-2); }
+.aviso-smartscreen ol { margin-top: 8px; padding-left: 20px; list-style: decimal; display: grid; gap: 2px; }
+.aviso-smartscreen li::marker { color: var(--warn); font-weight: 600; }
+
+@media (max-width: 759px) {
+	.jugar-menu-panel { position: fixed; left: 16px; right: 16px; top: calc(var(--cab-alto) + 4px); width: auto; }
+	.jugar { grid-template-columns: minmax(0, 1fr); }
+	.jugar-opcion { padding: 22px 18px; }
+	.heroe-nota { gap: 4px 14px; }
+	.lista-novedades .novedad.con-imagen { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+	.lista-novedades-portada .novedad.con-imagen:not(.novedad-destacada) { grid-template-columns: 104px minmax(0, 1fr); gap: 14px; }
+	.lista-novedades .novedad-titulo { font-size: 18px; }
+	.cab-ficha { grid-template-columns: minmax(0, 1fr); }
+	.cab-ficha .estado-pj { justify-self: start; grid-row: 2; margin: 8px 0 0; }
+	.jugar-datos { gap: 10px 24px; }
+	.cierre-acciones { max-width: none; }
+	.pie-acciones .boton { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.novedad:hover .novedad-miniatura img { scale: 1; }
 }

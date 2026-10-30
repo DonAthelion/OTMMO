@@ -208,23 +208,40 @@ services:
     volumes:
       - ./server/config.lua:/srv/config-canary.lua:ro   # el entrypoint genera una copia que MyAAC sepa leer
       - ../server/scripts/logros/logros.lua:/srv/servidor/logros.lua:ro
+      # Imágenes de las noticias que el bot baja de #novedades (las escribe el servicio bot; aquí solo se sirven).
+      - /var/lib/otmmo-noticias:/var/www/html/images/noticias:ro
+      # Launcher de Windows: latest.json + instalador, para mostrar versión y tamaño sin salir a internet.
+      - /srv/skymp-updates/valdren/launcher:/srv/descargas/launcher:ro
     depends_on:
       db:
         condition: service_healthy
 
-  # Bot de Discord «El Faro» (tools/bot): atiende los botones de reglas, roles y tickets. Solo sale a la API de Discord;
-  # sin puertos ni redes extra. Va en el perfil «bot» para que un «up -d» general no lo arranque.
+  # Bot de Discord «El Faro» (tools/bot): atiende los botones de reglas, roles y tickets, y pasa #novedades a la web
+  # (tools/bot/noticias.js: escribe myaac_news en la BD y las imágenes en /var/lib/otmmo-noticias, que sirve la portada).
+  # Sin puertos. Va en el perfil «bot» para que un «up -d» general no lo arranque.
+  # Antes de la primera vez: install -d -o 1000 -g 1000 -m 755 /var/lib/otmmo-noticias   (uid del usuario node)
   # Levantar SOLO este servicio: docker compose -p otmmo -f deploy/docker-compose.yml --env-file deploy/.env --profile bot up -d --no-deps --build bot
   bot:
     build: ../tools/bot
     profiles: [bot]
     restart: unless-stopped
     env_file: ../tools/bot/.env.local          # DISCORD_BOT_TOKEN y DISCORD_GUILD_ID: fuera de git y de la imagen
+    environment:
+      DB_HOST: db
+      DB_NAME: otmmo
+      DB_USER: otmmo
+      DB_PASSWORD: ${DB_PASSWORD}
+      NOTICIAS_DIR: /noticias
+      NOTICIAS_URL: /images/noticias/
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     volumes:
       - ../tools/bot/estado.json:/bot/estado.json:ro   # ids que guardó construir.js
+      - /var/lib/otmmo-noticias:/noticias
+    depends_on:
+      db:
+        condition: service_healthy
 
 networks:
   canary:

@@ -1,14 +1,17 @@
-// El Faro en marcha: atiende los botones (reglas, roles, tickets) y registra en #registro-bot.
+// El Faro en marcha: atiende los botones (reglas, roles, tickets), pasa #novedades a la web (noticias.js) y registra en
+// #registro-bot. Las noticias solo se activan si hay BD (DB_HOST): sin ella el bot sigue con lo demás.
 //   node bot.js
 const { MessageFlags, ChannelType, PermissionFlagsBits: P, EmbedBuilder } = require('discord.js');
 const { conectar, leerEstado } = require('./comun');
 const { STAFF, CLASES, AVISOS } = require('./plantilla');
 const { ID, DORADO, cerrarTicketFila } = require('./mensajes');
+const { enchufarAlBot } = require('./noticias');
 
 const efimero = { flags: MessageFlags.Ephemeral };
 
 (async () => {
-  const { client, guild } = await conectar();
+  const conNoticias = !!process.env.DB_HOST;
+  const { client, guild } = await conectar({ mensajes: conNoticias });
   const estado = leerEstado();
   const rol = (n) => guild.roles.cache.get(estado.roles[n]) || guild.roles.cache.find((r) => r.name === n);
   const canal = (n) => guild.channels.cache.get(estado.canales[n]) || guild.channels.cache.find((c) => c.name === n);
@@ -107,6 +110,13 @@ const efimero = { flags: MessageFlags.Ephemeral };
       await registrar(`⚠️ Error en ${i.customId} (${i.user.username}): ${e.message}`);
     }
   });
+
+  if (conNoticias) {
+    await enchufarAlBot({ client, guild, estado, registrar }).catch(async (e) => {
+      console.error('[noticias] no arrancaron:', e.message);
+      await registrar(`⚠️ Las noticias de #novedades no se pasan a la web: ${e.message}`);
+    });
+  }
 
   const parar = async () => { await client.destroy(); process.exit(0); };
   process.on('SIGINT', parar);

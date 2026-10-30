@@ -192,7 +192,7 @@ otmmo_cabecera($g['name'], 'Fundado el ' . otmmo_fecha((int)$g['creationdata']) 
 	.gr-ancho { grid-column: 1 / -1; max-width: 68ch; }
 	.gr-fila { display: flex; gap: 8px; }
 	.gr-fila input { flex: 1; }
-	.gr-cuenta { font: 400 12px/1 var(--mono); color: var(--text-2); }
+	.gr-cuenta { font: 400 12px/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--text-2); }
 	.gr-pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
 	.gr-invitados { margin-top: 14px; }
 	.gr-invitados li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; border-top: 1px solid var(--border); font-size: 14px; }

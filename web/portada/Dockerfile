@@ -37,12 +37,16 @@ COPY --chmod=755 entrypoint.sh /usr/local/bin/portada-entrypoint
 COPY plugin/otmmo.json /var/www/html/plugins/otmmo.json
 COPY plugin/otmmo /var/www/html/plugins/otmmo
 COPY tema/otmmo /var/www/html/templates/otmmo
+# Los navegadores piden /favicon.ico aunque la página enlace otro: el faro también en la raíz.
+COPY tema/otmmo/icono/favicon.ico /var/www/html/favicon.ico
 
 # config.local.php solo apunta a la config versionada (que lee las credenciales con getenv). Es de root y de solo
 # lectura: si alguien guarda ajustes «de config» desde el panel de MyAAC, falla en vez de escribir la contraseña en disco.
 RUN set -eux; \
     printf '<?php\nrequire "/opt/portada/config.portada.php";\n' > /var/www/html/config.local.php; \
     chown -R root:root /var/www/html; \
+    # El tarball de MyAAC trae todo en 777: sin esto www-data podría reescribir el código PHP. Solo escribe donde se le da.
+    chmod -R go-w /var/www/html; \
     chmod 444 /var/www/html/config.local.php; \
     chown -R www-data:www-data /var/www/html/system/cache /var/www/html/system/logs \
         /var/www/html/system/php_sessions /var/www/html/images/guilds /var/www/html/images/gallery \

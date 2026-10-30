@@ -32,6 +32,9 @@ $otmmoActual = function (string ...$prefijos) use ($otmmoPagina): string {
 	return '';
 };
 $otmmoCliente = (string)config('otmmo_url_cliente');
+$otmmoLauncher = otmmo_launcher();
+$otmmoLauncherLinea = otmmo_launcher_linea();
+$otmmoTema = BASE_URL . $template_path;
 
 // Columna lateral: estado del mundo, cuenta y top 5 (mismos filtros que en-linea.php y clasificacion.php).
 $otmmoEnLinea = (int)$db->query('SELECT COUNT(*) FROM `players_online` `o` JOIN `players` `p` ON `p`.`id` = `o`.`player_id` WHERE ' . otmmo_filtro_publico())->fetchColumn();
@@ -59,7 +62,7 @@ $otmmoEnlacesNav = function (bool $extra) use ($otmmoNav, $otmmoActual, $logged,
 	}
 	if ($extra) {
 		$h .= '<li><a href="' . oe(getLink('en-linea')) . '"' . $otmmoActual('en-linea') . '>En línea</a></li>';
-		$h .= '<li><a href="' . oe(getLink('jugar')) . '"' . $otmmoActual('jugar') . '>Jugar y descargas</a></li>';
+		$h .= '<li><a href="' . oe(getLink('jugar')) . '"' . $otmmoActual('jugar') . '>Jugar y descargar</a></li>';
 		if ($otmmoReglas) {
 			$h .= '<li><a href="' . oe(getLink('rules')) . '"' . $otmmoActual('rules') . '>Reglas</a></li>';
 		}
@@ -79,12 +82,21 @@ $otmmoHeroe = otmmo_arte('faro-vigilia.png');
 	<title><?= oe($otmmoTitulo) ?></title>
 	<meta name="description" content="<?= oe(setting('core.meta_description')) ?>">
 	<meta name="theme-color" content="#0E1216">
+	<link rel="icon" type="image/png" sizes="16x16" href="<?= oe($otmmoTema) ?>/icono/favicon-16.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="<?= oe($otmmoTema) ?>/icono/favicon-32.png">
+	<link rel="icon" href="<?= oe($otmmoTema) ?>/icono/favicon.ico" sizes="16x16 32x32 48x48">
+	<link rel="apple-touch-icon" href="<?= oe($otmmoTema) ?>/icono/apple-touch-icon.png">
+	<link rel="manifest" href="<?= oe($otmmoTema) ?>/icono/site.webmanifest">
+	<meta property="og:site_name" content="<?= oe($otmmoNombre) ?>">
+	<meta property="og:title" content="<?= oe($otmmoTitulo) ?>">
+	<meta property="og:description" content="<?= oe(setting('core.meta_description')) ?>">
+	<?php if ($otmmoHeroe): ?><meta property="og:image" content="<?= oe($otmmoHeroe) ?>"><?php endif; ?>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="<?= oe(BASE_URL . $template_path) ?>/style.css?v=6">
+	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="<?= oe(BASE_URL . $template_path) ?>/style.css?v=7">
 	<script>document.documentElement.classList.add('js');window.__otmmoVida=setTimeout(function(){document.documentElement.classList.add('sin-vida');},2500);</script>
-	<script src="<?= oe(BASE_URL . $template_path) ?>/vida.js?v=1" defer></script>
+	<script src="<?= oe(BASE_URL . $template_path) ?>/vida.js?v=2" defer></script>
 	<?php if ($otmmoHeroe && $otmmoEsPortada): ?><link rel="preload" as="image" href="<?= oe($otmmoHeroe) ?>"><?php endif; ?>
 	<?= template_place_holder('head_end') ?>
 </head>
@@ -100,7 +112,14 @@ $otmmoHeroe = otmmo_arte('faro-vigilia.png');
 			<div class="cab-der">
 				<a class="cab-estado" href="<?= oe(getLink('en-linea')) ?>"><span class="luz<?= $otmmoArriba ? ' es-arriba' : '' ?>" aria-hidden="true"></span><?php if ($otmmoArriba): ?><span class="cifra"><?= $otmmoEnLinea ?></span> en línea<?php else: ?>Fuera de línea<?php endif; ?></a>
 				<a class="cab-cuenta" href="<?= oe(getLink('account/manage')) ?>"><?= $logged ? 'Mi cuenta' : 'Entrar' ?></a>
-				<a class="boton boton-pri" href="<?= oe($otmmoCliente) ?>">Jugar</a>
+				<details class="jugar-menu">
+					<summary class="boton boton-pri">Jugar</summary>
+					<div class="jugar-menu-panel">
+						<a class="jugar-menu-op" href="<?= oe($otmmoCliente) ?>"><span class="fuerte">En el navegador</span><span class="sub">Sin instalar nada</span></a>
+						<a class="jugar-menu-op" href="<?= oe($otmmoLauncher['url']) ?>" download><span class="fuerte">Descargar para Windows</span><span class="sub"><?= oe($otmmoLauncherLinea) ?></span></a>
+						<a class="jugar-menu-pie" href="<?= oe(getLink('jugar')) ?>">Requisitos y cómo instalar</a>
+					</div>
+				</details>
 				<details class="menu-movil">
 					<summary><span class="oculto-visual">Abrir el </span>Menú</summary>
 					<nav aria-label="Menú"><ul><?= $otmmoEnlacesNav(true) ?></ul></nav>
@@ -132,9 +151,10 @@ $otmmoHeroe = otmmo_arte('faro-vigilia.png');
 			<p class="heroe-texto entra" style="--i: 3">Ocho faros se apagaron una noche, más allá del mar. El de Vigilia sigue encendido. Nadie en el puerto sabe muy bien por qué importa tanto, pero todos han notado la ceniza gris.</p>
 			<div class="heroe-acciones entra" style="--i: 4">
 				<a class="boton boton-pri boton-grande" href="<?= oe($otmmoCliente) ?>">Jugar en el navegador</a>
-				<?php if (!$logged): ?><a class="boton boton-sec boton-grande" href="<?= oe(getLink('account/create')) ?>">Crear cuenta</a><?php else: ?><a class="boton boton-sec boton-grande" href="<?= oe(getLink('account/manage')) ?>">Mi cuenta</a><?php endif; ?>
+				<a class="boton boton-sec boton-grande" href="<?= oe($otmmoLauncher['url']) ?>" download>Descargar para Windows</a>
 			</div>
-			<dl class="heroe-estado entra" style="--i: 5">
+			<p class="heroe-nota entra" style="--i: 5"><?= oe($otmmoLauncherLinea) ?> · <a href="<?= oe(getLink('jugar')) ?>#windows">Cómo instalar</a><?php if (!$logged): ?><span class="heroe-nota-cuenta">¿Primera vez? <a href="<?= oe(getLink('account/create')) ?>">Crea tu cuenta</a></span><?php endif; ?></p>
+			<dl class="heroe-estado entra" style="--i: 6">
 				<div><dt>Mundo</dt><dd class="<?= $otmmoArriba ? 'es-arriba' : '' ?>"><span class="luz" aria-hidden="true"></span><?= $otmmoArriba ? 'En línea' : 'Fuera de línea' ?></dd></div>
 				<?php if ($otmmoArriba): ?><div><dt>Jugando ahora</dt><dd class="cifra"><?= $otmmoEnLinea ?></dd></div><?php endif; ?>
 				<?php if ($otmmoReinicio): ?><div><dt>Reinicio diario</dt><dd><span class="cifra"><?= oe($otmmoReinicio) ?></span> <span class="tenue">centro de México</span></dd></div><?php endif; ?>
@@ -243,12 +263,16 @@ $otmmoHeroe = otmmo_arte('faro-vigilia.png');
 		<div class="pie-fila">
 			<div class="pie-marca">
 				<a class="marca" href="<?= oe(BASE_URL) ?>"><span class="marca-nombre"><?= oe($otmmoNombre) ?></span><span class="marca-sub">El Último Faro</span></a>
-				<p class="tenue">Un MMORPG de grupo que se juega en el navegador. <?= oe(config('otmmo_temporada')) ?>, Campaña I.</p>
-				<a class="boton boton-pri" href="<?= oe($otmmoCliente) ?>">Jugar</a>
+				<p class="tenue">Un MMORPG de grupo, en el navegador o en Windows. <?= oe(config('otmmo_temporada')) ?>, Campaña I.</p>
+				<div class="pie-acciones">
+					<a class="boton boton-pri" href="<?= oe($otmmoCliente) ?>">Jugar en el navegador</a>
+					<a class="boton boton-sec" href="<?= oe($otmmoLauncher['url']) ?>" download>Descargar para Windows</a>
+				</div>
 			</div>
 			<nav class="pie-columnas" aria-label="Pie">
 				<div><h2>El juego</h2><ul>
-					<li><a href="<?= oe(getLink('jugar')) ?>">Jugar y descargas</a></li>
+					<li><a href="<?= oe(getLink('jugar')) ?>">Jugar y descargar</a></li>
+					<li><a href="<?= oe($otmmoLauncher['url']) ?>" download>Descargar para Windows</a></li>
 					<li><a href="<?= oe(getLink('wiki')) ?>">Wiki</a></li>
 					<li><a href="<?= oe(getLink('lore')) ?>">Lore</a></li>
 					<li><a href="<?= oe(getLink('atlas')) ?>">Atlas</a></li>

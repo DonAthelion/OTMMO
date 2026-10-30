@@ -1,7 +1,7 @@
 // Utilidades compartidas: lee .env.local (sin imprimirlo nunca) y abre el cliente de Discord.
 const path = require('node:path');
 const fs = require('node:fs');
-const { Client, GatewayIntentBits } = require('discord.js');
+const { Client, GatewayIntentBits, Partials } = require('discord.js');
 
 const DIR = __dirname;
 const ESTADO = path.join(DIR, 'estado.json');
@@ -14,9 +14,13 @@ function cargarEntorno() {
   }
 }
 
-async function conectar() {
+// mensajes = true: además lee los mensajes de los canales (para #novedades → web). Necesita el intent privilegiado
+// «Message Content» activado en el portal de desarrolladores (lo está: ver discord/bot.md).
+async function conectar({ mensajes = false } = {}) {
   cargarEntorno();
-  const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+  const intents = [GatewayIntentBits.Guilds];
+  if (mensajes) intents.push(GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent);
+  const client = new Client({ intents, partials: mensajes ? [Partials.Message, Partials.Channel] : [] });
   await client.login(process.env.DISCORD_BOT_TOKEN);
   await new Promise((ok) => (client.isReady() ? ok() : client.once('clientReady', ok)));
   const guild = await client.guilds.fetch(process.env.DISCORD_GUILD_ID);

@@ -11,8 +11,16 @@ $title = '';
 $otmmoPortada = true;
 $w = otmmo_wiki();
 
-$novedades = $db->query('SELECT `id`, `title`, `body`, `date` FROM `myaac_news` WHERE `type` = 1 AND `hide` = 0 ORDER BY `date` DESC LIMIT 3')
+$novedades = $db->query('SELECT `id`, `title`, `body`, `date`, `article_text`, `article_image` FROM `myaac_news` WHERE `type` = 1 AND `hide` = 0 ORDER BY `date` DESC, `id` DESC LIMIT 4')
 	->fetchAll(PDO::FETCH_ASSOC);
+
+// La destacada es la más reciente que tiene imagen (las que no tienen quedan en la columna, en su orden).
+foreach ($novedades as $k => $n) {
+	if (otmmo_noticia_imagen($n)) {
+		array_unshift($novedades, ...array_splice($novedades, $k, 1));
+		break;
+	}
+}
 
 $logrosInfo = otmmo_logros_info();
 $logros = [];
@@ -30,12 +38,13 @@ $nHeroicas = count(array_filter($w['dungeons'], fn($d) => $d['heroica']));
 $top = $db->query('SELECT `p`.`name`, `p`.`level`, `p`.`vocation` FROM `players` `p` WHERE ' . otmmo_filtro_clasificacion()
 	. ' ORDER BY `p`.`level` DESC, `p`.`experience` DESC LIMIT 5')->fetchAll(PDO::FETCH_ASSOC);
 $cliente = (string)config('otmmo_url_cliente');
+$launcher = otmmo_launcher();
 ?>
 <section class="pilares revela" aria-labelledby="t-pilares">
 	<div class="pilares-texto">
 		<p class="antetitulo">Cooperativo por clases y roles</p>
-		<h2 id="t-pilares" class="titulo-seccion">Un MMORPG de grupo, en el navegador</h2>
-		<p class="pilares-lema">Cinco clases que se necesitan entre sí. Forma grupo con un tanque, un sanador y dos de daño, y baja a sitios donde un error se paga caro.</p>
+		<h2 id="t-pilares" class="titulo-seccion">Un MMORPG para jugar en grupo</h2>
+		<p class="pilares-lema">Siete clases que se necesitan entre sí. Forma grupo con un tanque, un sanador y dos de daño, y baja a sitios donde un error se paga caro. En el navegador o en Windows, con la misma cuenta.</p>
 	</div>
 	<ul class="rumbos">
 		<li><a href="<?= oe(getLink('wiki/regiones')) ?>"><span class="rumbo-cifra cifra"><?= count($w['regiones']) ?></span><span class="rumbo-nombre">Regiones</span><span class="rumbo-texto">Del nivel 1 al 100, de los bosques de Vigilia al Umbral de Brasa.</span></a></li>
@@ -114,12 +123,13 @@ $cliente = (string)config('otmmo_url_cliente');
 	<p class="vacio">Todavía no hay noticias publicadas.</p>
 	<?php else: ?>
 	<ol class="lista-novedades lista-novedades-portada">
-		<?php foreach ($novedades as $k => $n): ?>
-		<li class="novedad<?= $k === 0 ? ' novedad-destacada' : '' ?>">
-			<time class="novedad-fecha cifra" datetime="<?= date('Y-m-d', (int)$n['date']) ?>"><?= otmmo_fecha((int)$n['date']) ?></time>
-			<div>
-				<h3 class="novedad-titulo"><a href="<?= oe(getLink('novedades/' . (int)$n['id'])) ?>"><?= oe($n['title']) ?></a></h3>
-				<div class="prosa"><?= $n['body'] /* HTML escrito por el staff desde el panel de MyAAC */ ?></div>
+		<?php foreach ($novedades as $k => $n): $img = otmmo_noticia_miniatura($n); $url = getLink('novedades/' . (int)$n['id']); ?>
+		<li class="novedad<?= $k === 0 ? ' novedad-destacada' : '' ?><?= $img ? ' con-imagen' : '' ?>">
+			<?php if ($img): ?><a class="novedad-miniatura" href="<?= oe($url) ?>" tabindex="-1" aria-hidden="true"><img src="<?= oe($img) ?>" alt="" loading="lazy"></a><?php endif; ?>
+			<div class="novedad-texto">
+				<time class="novedad-fecha" datetime="<?= date('Y-m-d', (int)$n['date']) ?>"><?= otmmo_fecha((int)$n['date']) ?></time>
+				<h3 class="novedad-titulo"><a href="<?= oe($url) ?>"><?= oe($n['title']) ?></a></h3>
+				<p class="novedad-extracto"><?= oe(otmmo_noticia_extracto($n, $k === 0 ? 240 : 120)) ?></p>
 			</div>
 		</li>
 		<?php endforeach; ?>
@@ -171,10 +181,11 @@ $cliente = (string)config('otmmo_url_cliente');
 <section class="cierre revela" aria-labelledby="t-cierre"<?= ($f = otmmo_arte('faro-vigilia.png')) ? ' style="--arte: url(\'' . oe($f) . '\')"' : '' ?>>
 	<div class="cierre-texto">
 		<h2 id="t-cierre">El faro sigue encendido. Por ahora.</h2>
-		<p>Crea tu cuenta, elige una clase y entra en Vigilia desde el navegador.</p>
+		<p>Crea tu cuenta, elige una clase y entra en Vigilia: desde el navegador o con el launcher de Windows.<?php if (!$logged): ?> <a href="<?= oe(getLink('account/create')) ?>">Crear cuenta</a><?php endif; ?></p>
 	</div>
 	<div class="cierre-acciones">
 		<a class="boton boton-pri boton-grande" href="<?= oe($cliente) ?>">Jugar en el navegador</a>
-		<?php if (!$logged): ?><a class="boton boton-sec boton-grande" href="<?= oe(getLink('account/create')) ?>">Crear cuenta</a><?php endif; ?>
+		<a class="boton boton-sec boton-grande" href="<?= oe($launcher['url']) ?>" download>Descargar para Windows</a>
+		<p class="cierre-nota"><?= oe(otmmo_launcher_linea()) ?> · <a href="<?= oe(getLink('jugar')) ?>#windows">Cómo instalar</a></p>
 	</div>
 </section>

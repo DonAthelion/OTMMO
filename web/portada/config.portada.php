@@ -12,6 +12,10 @@ $config['otmmo_nombre'] = 'VALDREN';
 // /jugar/ (deploy/web/caddy-compartido-portada.txt): se cambia con PORTADA_URL_CLIENTE en deploy/.env, no aquí.
 $config['otmmo_url_cliente'] = getenv('PORTADA_URL_CLIENTE') ?: 'https://play.valdren-online.com/';
 
+// Carpeta pública del launcher de Windows (latest.json + instalador). La web lee de ahí versión y tamaño (otmmo_launcher en
+// plugin/otmmo/lib.php; primero de /srv/descargas/launcher si está montada).
+$config['otmmo_url_descargas'] = 'https://valdren-online.com/descargas/launcher';
+
 // Etiqueta de temporada junto al nombre del juego en la cabecera.
 $config['otmmo_temporada'] = 'Temporada 0';
 

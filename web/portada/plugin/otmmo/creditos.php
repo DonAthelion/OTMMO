@@ -80,7 +80,7 @@ uksort($porAutor, 'strcasecmp');
 			<a href="https://pixellab.ai" rel="noopener">PixelLab</a> para <?= oe(config('otmmo_nombre') ?: 'VALDREN') ?>. No usan arte de Tibia.</li>
 		<li>Tipografía <span class="fuerte">Cinzel</span> (Natanael Gama), licencia
 			<a href="https://openfontlicense.org/" rel="noopener license">SIL Open Font License 1.1</a>.</li>
-		<li>Tipografía <span class="fuerte">Geist</span> y <span class="fuerte">Geist Mono</span> (Vercel), licencia
+		<li>Tipografía <span class="fuerte">Geist</span> (Vercel), licencia
 			<a href="https://openfontlicense.org/" rel="noopener license">SIL Open Font License 1.1</a>.</li>
 	</ul>
 </section>

@@ -68,3 +68,20 @@
 	}, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
 	vistos.forEach(function (el) { obs.observe(el); });
 })();
+
+// Menús desplegables de la cabecera (Jugar y Menú): se cierran al pulsar fuera, al elegir o con Esc.
+(function () {
+	'use strict';
+	var menus = document.querySelectorAll('.jugar-menu, .menu-movil');
+	if (!menus.length) return;
+	function cerrar(salvo) { menus.forEach(function (m) { if (m !== salvo && m.open) m.open = false; }); }
+	document.addEventListener('click', function (e) {
+		var dentro = e.target.closest && e.target.closest('.jugar-menu, .menu-movil');
+		cerrar(dentro);
+		if (dentro && e.target.closest('a')) dentro.open = false;
+	});
+	document.addEventListener('keydown', function (e) {
+		if (e.key !== 'Escape') return;
+		menus.forEach(function (m) { if (m.open) { m.open = false; var s = m.querySelector('summary'); if (s) s.focus(); } });
+	});
+})();
