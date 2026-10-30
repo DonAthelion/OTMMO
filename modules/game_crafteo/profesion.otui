@@ -1,0 +1,120 @@
+// OT-MMO: ventana de profesión (30-oct). Una sola por personaje entre Herrería, Alquimia, Carpintería y Sastrería; la
+// Cocina es libre. La abre el servidor (crafteo.lua, opcode 103 «P|modo|precio|actual|filas»): al entrar sin profesión
+// (crear), si ya tenía varias (conservar: se queda con una y olvida las otras) o con Telmo, el maestro de oficios
+// (cambiar, pagando oro). Estilo VALDREN (game_viaje/valdren.otui).
+FilaOficio < UIWidget
+  height: 56
+  focusable: true
+  padding: 6 10
+  border-width: 1
+  border-color: #39444C
+  background-color: #10161CE6
+  margin-bottom: 6
+  $hover !disabled:
+    border-color: #6E5B37
+  $checked:
+    background-color: #2A2418
+    border-color: #C7A86B
+  $disabled:
+    border-color: #6E5B37
+    background-color: #1B1408
+
+  UIItem
+    id: icono
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    size: 32 32
+    virtual: true
+    phantom: true
+
+  Label
+    id: nombre
+    anchors.top: parent.top
+    anchors.left: icono.right
+    margin-left: 12
+    margin-top: 2
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-md
+    color: #E8D3A2
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: nivel
+    anchors.verticalCenter: nombre.verticalCenter
+    anchors.right: parent.right
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: resumen
+    anchors.bottom: parent.bottom
+    anchors.left: nombre.left
+    anchors.right: parent.right
+    margin-bottom: 2
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    text-auto-resize: false
+    phantom: true
+
+ValdrenVentana
+  id: profesion
+  text: Profesión
+  size: 460 456
+  @onEscape: modules.game_crafteo.cerrarProfesion()
+
+  Label
+    id: texto
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text
+    text-wrap: true
+    text-auto-resize: true
+
+  Panel
+    id: opciones
+    anchors.top: texto.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 12
+    layout:
+      type: verticalBox
+      fit-children: true
+
+  Label
+    id: nota
+    anchors.top: opciones.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 2
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    text-wrap: true
+    text-auto-resize: true
+
+  ValdrenBoton
+    id: luego
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    width: 120
+    !text: tr('Luego')
+    color: #E8D3A2
+    background-color: #232C32
+    border-color: #6E5B37
+    @onClick: modules.game_crafteo.cerrarProfesion()
+
+  ValdrenBoton
+    id: elegir
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    anchors.left: luego.right
+    margin-left: 10
+    @onClick: modules.game_crafteo.confirmarProfesion()

@@ -4,6 +4,8 @@
 --   receta: id^nombre^nivel^resultado^cantidad^ingredientes^xp^equipo^nivelPj^calidadMin^indice^tramo (los cuatro últimos y el
 --   nombre de cada ingrediente «id:necesita:tiene:nombre», desde el 27-oct; con un servidor viejo faltan y no pasa nada)
 --   El cliente envía «F|receta|veces».
+--   Profesión (30-oct): «P|modo|precio|actual|clave^nombre^nivel^resumen~...» abre la ventana de profesión
+--   (profesion.otui); el cliente envía «E|clave» (elegir o conservar) o «C|clave» (cambiar con Telmo).
 local OPCODE = 103
 -- Nombres en español de los materiales (los de Tibia vienen en inglés).
 local NOMBRES = { [5880] = 'Mineral de hierro', [5901] = 'Madera', [3736] = 'Hierba estrella', [3115] = 'Hueso',
@@ -164,10 +166,93 @@ local function abrir(partes)
     end
 end
 
+-- Profesión (30-oct): «P|modo|precio|actual|clave^nombre^nivel^resumen~...», «P|hecho» y «P|cerrar».
+local ESTACION = { herreria = 3458, alquimia = 8995, carpinteria = 2743, sastreria = 24414 }
+local ventanaProf, modoProf, eleccion, filasProf = nil, nil, nil, {}
+
+function cerrarProfesion()
+    if ventanaProf then
+        ventanaProf:destroy()
+        ventanaProf = nil
+    end
+end
+
+local function pintarEleccion(precio, actual)
+    for clave, w in pairs(filasProf) do
+        w:setChecked(clave == eleccion)
+    end
+    local b = ventanaProf.elegir
+    local nombre = eleccion and filasProf[eleccion].nombre:getText() or nil
+    b:setEnabled(eleccion ~= nil)
+    if modoProf == 'cambiar' then
+        b:setText(nombre and string.format('Cambiar a %s (%d de oro)', nombre, precio) or 'Elige la nueva')
+    elseif modoProf == 'conservar' then
+        b:setText(nombre and ('Quedarme con ' .. nombre) or 'Elige una')
+    else
+        b:setText(nombre and ('Ser de ' .. nombre) or 'Elige una')
+    end
+end
+
+local function abrirProfesion(partes)
+    modoProf = partes[2]
+    local precio, actual = tonumber(partes[3]) or 0, partes[4] or ''
+    cerrarProfesion()
+    g_ui.importStyle('/game_viaje/valdren')
+    ventanaProf = g_ui.displayUI('profesion')
+    eleccion, filasProf = nil, {}
+    local textos = {
+        crear = { 'Elige tu profesión', 'Cada personaje ejerce un solo oficio. Lo que no fabriques tú se lo compras a quien lo fabrica: por correo, en mano o en las tiendas de la plaza. La Cocina es libre para todos.' },
+        conservar = { 'Elige con cuál te quedas', 'Desde ahora cada personaje ejerce un solo oficio. Conservas el nivel del que elijas y olvidas los demás. La Cocina no cambia.' },
+        cambiar = { 'Cambiar de profesión', string.format('Telmo te enseña otro oficio por %d de oro. Olvidas todo lo que sabes del tuyo y empiezas el nuevo en el nivel 1.', precio) },
+    }
+    local t = textos[modoProf] or textos.crear
+    ventanaProf:setText(t[1])
+    ventanaProf.texto:setText(t[2])
+    ventanaProf.nota:setText(modoProf == 'crear' and 'Se puede cambiar más tarde con Telmo, en los Talleres de Vigilia, pagando oro.' or '')
+    for _, fila in ipairs((partes[5] or ''):split('~')) do
+        local c = fila:split('^')
+        local clave, nombre, nivel, resumen = c[1], c[2], c[3], c[4]
+        if clave and nombre then
+            local w = g_ui.createWidget('FilaOficio', ventanaProf.opciones)
+            w.icono:setItemId(ESTACION[clave] or 0)
+            w.nombre:setText(nombre)
+            nivel = tonumber(nivel) or 0
+            local suya = clave == actual
+            w.nivel:setText(suya and string.format('Tu profesión · nivel %d', nivel) or (nivel > 0 and ('Nivel ' .. nivel) or ''))
+            w.resumen:setText(resumen or '')
+            w:setEnabled(not suya)
+            w.onClick = function()
+                eleccion = clave
+                pintarEleccion(precio, actual)
+            end
+            filasProf[clave] = w
+        end
+    end
+    pintarEleccion(precio, actual)
+    ventanaProf:show()
+    ventanaProf:raise()
+    ventanaProf:focus()
+end
+
+function confirmarProfesion()
+    local protocol = g_game.getProtocolGame()
+    if protocol and eleccion then
+        protocol:sendExtendedOpcode(OPCODE, (modoProf == 'cambiar' and 'C|' or 'E|') .. eleccion)
+    end
+end
+
 local function onOpcode(protocol, opcode, buffer)
     local partes = buffer:split('|')
     if partes[1] == 'R' then
         abrir(partes)
+    elseif partes[1] == 'P' then
+        if partes[2] == 'hecho' or partes[2] == 'cerrar' then
+            cerrarProfesion()
+        else
+            -- split('|') se salta los campos vacíos («actual» va vacío si aún no tiene): se parte a mano
+            local modo, precio, actual, filas = buffer:match('^P|([^|]*)|([^|]*)|([^|]*)|(.*)$')
+            abrirProfesion({ 'P', modo, precio, actual, filas })
+        end
     end
 end
 
@@ -195,6 +280,7 @@ end
 
 function crafteoController:onTerminate()
     ProtocolGame.unregisterExtendedOpcode(OPCODE)
+    cerrarProfesion()
     if ventana then
         ventana:destroy()
         ventana = nil
@@ -203,4 +289,5 @@ end
 
 function crafteoController:onGameEnd()
     cerrar()
+    cerrarProfesion()
 end

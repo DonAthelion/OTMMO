@@ -145,6 +145,25 @@ CPColor < UIWidget
   $checked:
     border-color: $otmmo-text
 
+// Profesión (30-oct): una de las cuatro, elegida al crear (la Cocina es libre). Botón conmutable con el icono de su estación.
+CPOficio < Button
+  size: 124 32
+  text-align: left
+  text-offset: 34 0
+  margin-right: 8
+  $checked:
+    border-color: $otmmo-accent
+    color: $otmmo-accent
+
+  UIItem
+    id: icono
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 2
+    size: 28 28
+    virtual: true
+    phantom: true
+
 // Baldosa del suelo bajo el personaje (ver CrearPersonaje.pintarSuelo).
 CPBaldosa < UIItem
   size: 96 96
@@ -548,6 +567,30 @@ UIWidget
     height: 88
     border-width-top: 1
     border-color-top: $otmmo-border
+
+    UIWidget
+      id: oficio
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 24
+      size: 528 52
+
+      FieldLabel
+        id: etiqueta
+        anchors.left: parent.left
+        anchors.top: parent.top
+        width: 300
+        !text: tr('Profesión')
+        !tooltip: tr('Una por personaje. Se cambia con Telmo, en los Talleres de Vigilia, pagando oro y perdiendo el nivel de la anterior. La Cocina es libre para todos.')
+
+      UIWidget
+        id: botones
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        height: 32
+        layout:
+          type: horizontalBox
 
     UIWidget
       id: centro

@@ -83,6 +83,15 @@ local T = { acento = '#C1A16B', borde = '#39444C', hp = '#C94242', mana = '#347C
 
 local ventana, botones, opciones, giro
 local elegida, sexo, raza = CLASES[1], 'hombre', RAZAS[1]
+-- Profesión (30-oct): una por personaje; server/cuentas/cuentas.py la guarda y crafteo.lua la hace cumplir.
+local OFICIOS = {
+    { id = 'herreria', nombre = 'Herrería', estacion = 3458, texto = 'Armaduras de placas, armas del Guardián y lingotes.' },
+    { id = 'alquimia', nombre = 'Alquimia', estacion = 8995, texto = 'Pociones y esencias: las piden todas las demás.' },
+    { id = 'carpinteria', nombre = 'Carpintería', estacion = 2743, texto = 'Arcos, varas, varitas, instrumentos y armas de fuego.' },
+    { id = 'sastreria', nombre = 'Sastrería', estacion = 24414, texto = 'Túnicas de tela y jubones de cuero.' },
+}
+local oficio = nil
+local botonesOficio = {}
 local function atuendos()
     if raza.atuendos then
         return raza.atuendos
@@ -238,6 +247,7 @@ local function ajustar()
     ventana.tituloLista:setMarginLeft(lado)
     ventana.ficha:setMarginRight(lado - 24)
     ventana.pie.centro:setMarginRight(lado)
+    ventana.pie.oficio:setMarginLeft(lado)
     -- Figura a 4x si la escena da para suelo + apariencia lado a lado; si no, 3x (1366x768).
     local esc = ventana.escena
     local g = esc.grupo
@@ -303,6 +313,19 @@ function CrearPersonaje.abrir(opts)
         g_ui.createWidget('CPBaldosa', ventana.escena.grupo.suelo):setItemId(SUELO)
     end
     crearApariencia()
+    oficio, botonesOficio = nil, {}
+    for _, o in ipairs(OFICIOS) do
+        local b = g_ui.createWidget('CPOficio', ventana.pie.oficio.botones)
+        b:setText(o.nombre)
+        b.icono:setItemId(o.estacion)
+        b:setTooltip(o.texto .. ' ' .. tr('La Cocina es libre para todos.'))
+        b.onClick = function()
+            oficio = o
+            for _, x in ipairs(botonesOficio) do x:setChecked(x == b) end
+            avisar(nil)
+        end
+        table.insert(botonesOficio, b)
+    end
     ventana.pie.centro.nombre.onTextChange = function() avisar(nil) end
     ventana.onGeometryChange = ajustar
     ajustar()
@@ -341,11 +364,16 @@ function CrearPersonaje.crear()
     local o = opciones
     local boton = ventana.pie.centro.crear
     local nombre = ventana.pie.centro.nombre:getText():trim()
+    if not oficio then
+        avisar(tr('Elige tu profesión (abajo a la izquierda).'))
+        return
+    end
     boton:disable()
     post({
         type = o.modo == 'cuenta' and 'createaccountandcharacter' or 'createcharacter',
         EMail = o.email, Password = o.password,
         CharacterName = nombre, CharacterSex = sexo, CharacterVocation = elegida.id, CharacterRace = raza.id,
+        CharacterProfession = oficio.id,
         LookType = atuendos()[look.atuendo][1],
         LookHead = look.head, LookBody = look.body, LookLegs = look.legs, LookFeet = look.feet,
     }, function(r)
