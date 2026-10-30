@@ -132,7 +132,7 @@ services:
     restart: unless-stopped
     env_file: ../tools/panel/.env.local        # secretos (Discord, AUTH_SECRET, BD): fuera de git y de la imagen
     environment:
-      AUTH_URL: https://cacas.duckhosting.com.mx/ot-admin/api/auth
+      AUTH_URL: https://admin.valdren-online.com/ot-admin/api/auth
       DB_HOST: db
       GAME_STATUS_HOST: server
       PANEL_LOCAL_LOGIN: "0"
