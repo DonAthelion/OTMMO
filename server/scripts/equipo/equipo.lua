@@ -49,8 +49,8 @@ local version = nil
 local firmas = {} -- [creature id] = firma del equipo ya aplicado
 local aplicado = {} -- [creature id] = { [col] = total }
 local pendiente = {} -- [creature id] = true si hay una revisión programada
-local suscritos = {} -- [creature id] = true: abrió la ventana Personaje (opcode 141, al final del archivo)
-local enviarStats -- se define con el opcode 141
+local suscritos = {} -- [creature id] = true: abrió la ventana Personaje (opcode 143, al final del archivo)
+local enviarStats -- se define con el opcode 143
 
 local function limpio(s)
 	return Cine and Cine.limpio(s) or s
@@ -651,10 +651,10 @@ revision:interval(REVISION)
 revision:register()
 
 -- Ventana Personaje (cliente game_hud) -------------------------------------------------------------------------
--- Opcode extendido 141. Cliente → «P» (pedir). Servidor → «C|<json>» catálogo para comparar al pasar el ratón (en trozos:
+-- Opcode extendido 143 (el 141 es de tiendas/tiendas.lua). Cliente → «P» (pedir). Servidor → «C|<json>» catálogo para comparar al pasar el ratón (en trozos:
 -- un mensaje no pasa de 64 KB), una vez por sesión; «D|<json>» stats con lo que pone el equipo y la puntuación, al pedirlo
 -- y cada vez que cambia lo equipado.
-local OPCODE = 141
+local OPCODE = 143
 local TROZO = 300 -- piezas por mensaje del catálogo
 
 local function json(v)
