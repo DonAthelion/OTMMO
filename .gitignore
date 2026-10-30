@@ -12,3 +12,4 @@ arte/criaturas-descartadas/*/*.png
 # Portada (MyAAC): la config real vive en la imagen; nunca versionar un config.local.php
 web/portada/**/config.local.php
 web/portada/config.local.php
+tools/bot/.env.local
