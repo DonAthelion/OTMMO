@@ -380,7 +380,9 @@ function op.onExtendedOpcode(player, opcode, buffer)
 		return
 	end
 	local c, resto = buffer:match("^(%a)|?(.*)$")
-	if c == "T" then
+	if c == "C" then -- 31-oct: el cliente pide la configuración (la del login se pierde si llega antes del saludo de opcodes)
+		enviar(player, ("C|%s^%d^%d"):format(F.URL, F.MARCO, F.LIMITE))
+	elseif c == "T" then
 		permiso(player)
 	elseif c == "L" then
 		lista(player, nil)
