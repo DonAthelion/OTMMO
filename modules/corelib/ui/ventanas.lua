@@ -80,6 +80,25 @@ connect(rootWidget, {
     end,
 })
 
+-- Ventanas altas (Correo 612, Mapa 604; 31-oct): en una pantalla más baja que eso, la ventana toma el alto disponible
+-- (lo anclado arriba y abajo se estira o encoge: listas con scroll, el mapa) y el módulo compacta lo de alto fijo con
+-- alAjustar(falta) (falta = px por debajo del alto de diseño; 0 si cabe). Se recalcula al abrirla y en cada cambio de
+-- tamaño de la pantalla (OtmmoHud.alCambiar, que corre antes del recolocado de arriba). Nunca baja de minimo.
+local MARGEN_ALTO = 6
+function OtmmoVentanas.ajustarAlto(w, clave, alto, minimo, alAjustar)
+    local function ajustar()
+        if not w or w:isDestroyed() or w.otmmoPlegados then return end
+        local padre = w:getParent()
+        if not padre then return end
+        local h = math.max(minimo or 0, math.min(alto, padre:getHeight() - 2 * MARGEN_ALTO))
+        if w:getHeight() ~= h then w:setHeight(h) end
+        if alAjustar then alAjustar(alto - h) end
+        if w:isVisible() then w:bindRectToParent() end
+    end
+    connect(w, { onVisibilityChange = function(self, visible) if visible then ajustar() end end })
+    if OtmmoHud then OtmmoHud.alCambiar('alto-' .. clave, ajustar) else ajustar() end
+    return ajustar
+end
 
 function OtmmoVentanas.bloqueada()
     return g_settings.getBoolean('otmmo-ui-locked', false)

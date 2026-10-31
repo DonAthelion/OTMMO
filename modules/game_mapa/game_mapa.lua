@@ -384,6 +384,8 @@ function mapaController:onInit()
     ventana = g_ui.displayUI('mapa')
     OtmmoVentanas.recordar(ventana, 'mapa') -- posición entre sesiones (fase 4)
     ventana:hide()
+    -- en pantallas de menos de ~610 px de alto toma el alto que hay: el mapa y la lista (con scroll) se encogen
+    if OtmmoVentanas.ajustarAlto then OtmmoVentanas.ajustarAlto(ventana, 'mapa', 604, 360) end
     mapa = ventana.mapa
     for _, id in ipairs({ 'floorUpButton', 'floorDownButton', 'zoomInButton', 'zoomOutButton', 'resetButton' }) do
         local b = mapa:getChildById(id)

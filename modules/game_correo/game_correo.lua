@@ -565,6 +565,14 @@ function correoController:onInit()
     ventana = g_ui.displayUI('correo')
     if OtmmoVentanas then OtmmoVentanas.recordar(ventana, 'correo') end
     ventana:hide()
+    -- Pantallas de menos de ~620 px de alto: la ventana (612) toma el alto que hay y el texto de la carta y el del
+    -- borrador ceden lo que falta, después del hueco libre que ya tiene cada columna (unos 60 y 50 px).
+    if OtmmoVentanas and OtmmoVentanas.ajustarAlto then
+        OtmmoVentanas.ajustarAlto(ventana, 'correo', 612, 440, function(falta)
+            ventana.leer.cuerpo:setHeight(math.max(48, 178 - math.max(0, falta - 60)))
+            ventana.escribirPanel.cuerpo:setHeight(math.max(48, 124 - math.max(0, falta - 50)))
+        end)
+    end
     local e = ventana.escribirPanel
     e.para.onTextChange = function() comprobarDestino() end
     e.cuerpo.onTextChange = function() pintarFranqueo() end
