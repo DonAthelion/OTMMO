@@ -41,6 +41,7 @@ Module
     - game_mercado
     - game_correo
     - game_fotos
+    - game_tocadiscos
     - game_gremio
     - game_tiendas
     - game_avisos

@@ -1,0 +1,9 @@
+Module
+  name: game_tocadiscos
+  description: OT-MMO - tocadiscos de las casas: música de YouTube por proximidad (web: capa HTML; Windows: launcher)
+  author: Equipo OT-MMO
+  website: https://valdren-online.com
+  sandboxed: true
+  scripts: [ game_tocadiscos ]
+  @onLoad: tocadiscosController:init()
+  @onUnload: tocadiscosController:terminate()
