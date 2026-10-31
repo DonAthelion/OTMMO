@@ -12,18 +12,21 @@ local OPCODE = 124
 -- { x1, y1, x2, y2, z1, z2, prioridad, nombre, subtítulo, cartel }
 local ZONAS = {
 	-- Vigilia
-	{ 1452, 1292, 1616, 1481, 4, 7, 1, "Vigilia", "Ciudad del Último Faro", 1 },
+	{ 1370, 1292, 1645, 1495, 4, 7, 1, "Vigilia", "Ciudad del Último Faro", 1 },
 	{ 1546, 1336, 1608, 1406, 4, 6, 2, "Ciudad Alta", "Vigilia", 1 },
-	{ 1503, 1388, 1521, 1404, 7, 7, 3, "Templo del Último Faro", "Vigilia", 1 },
-	{ 1501, 1405, 1525, 1419, 7, 7, 3, "Plaza del Faro", "Vigilia", 1 },
+	{ 1500, 1380, 1524, 1401, 7, 7, 3, "Templo del Último Faro", "Vigilia", 1 },
+	{ 1500, 1402, 1524, 1421, 7, 7, 3, "Plaza del Faro", "Vigilia", 1 },
+	{ 1515, 1426, 1537, 1452, 7, 7, 3, "Mercado", "Vigilia · tablón del mercado", 1 },
+	{ 1372, 1318, 1414, 1356, 6, 7, 3, "Coliseo de Vigilia", "Campo de Armas · arenas PvP", 1 },
 	{ 1527, 1403, 1539, 1422, 7, 8, 3, "Banco de Oren", "Vigilia", 1 },
 	{ 1561, 1412, 1571, 1423, 6, 7, 3, "Taberna del Faro", "Vigilia", 1 },
-	{ 1466, 1344, 1484, 1362, 7, 7, 3, "Talleres", "Vigilia · estaciones de crafteo", 1 },
+	{ 1427, 1336, 1500, 1365, 7, 7, 2, "Barrio de los Oficios", "Vigilia · un taller por oficio", 1 },
 	{ 1603, 1464, 1609, 1470, 4, 7, 3, "El Último Faro", "Vigilia", 1 },
 	{ 1467, 1370, 1523, 1446, 8, 8, 2, "Cloaca de Vigilia", "Niveles 1 a 5", 1 },
 	-- Campos y Aldea del Molino
 	{ 1312, 1306, 1451, 1486, 7, 7, 1, "Campos de Vigilia", "Alrededores de la ciudad", 1 },
-	{ 1355, 1370, 1445, 1420, 7, 7, 2, "Aldea del Molino", "Pueblo del Camino del Molino", 1 },
+	{ 1355, 1370, 1445, 1420, 7, 7, 2, "Arrabal del Molino", "Vigilia · Camino del Molino", 1 },
+	{ 1378, 1402, 1414, 1480, 7, 7, 2, "Arrabal del Molino", "Vigilia", 1 },
 	-- Bosque del Tuerto
 	{ 1142, 1327, 1311, 1474, 7, 7, 1, "Bosque del Tuerto", "Niveles 1 a 10", 1 },
 	{ 1263, 1340, 1311, 1470, 7, 7, 2, "Linde del Bosque", "Bosque del Tuerto", 1 },

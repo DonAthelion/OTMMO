@@ -41,11 +41,11 @@ local function cp(s)
 end
 
 local PROFESIONES = {
-	herreria = { nombre = "Herrería", storage = 47100, estacion = { item = 3458, pos = Position(1468, 1347, 7), aid = 46101 } },
-	alquimia = { nombre = "Alquimia", storage = 47101, estacion = { item = 8995, pos = Position(1470, 1358, 7), aid = 46102 } },
-	carpinteria = { nombre = "Carpintería", storage = 47102, estacion = { item = 2743, pos = Position(1474, 1347, 7), aid = 46103 } },
-	sastreria = { nombre = "Sastrería", storage = 47103, estacion = { item = 24414, pos = Position(1480, 1347, 7), aid = 46104 } },
-	cocina = { nombre = "Cocina", storage = 47104, estacion = { item = 2535, pos = Position(1480, 1358, 7), aid = 46105 } },
+	herreria = { nombre = "Herrería", storage = 47100, estacion = { item = 3458, pos = Position(1433, 1344, 7), aid = 46101 } },
+	alquimia = { nombre = "Alquimia", storage = 47101, estacion = { item = 8995, pos = Position(1463, 1344, 7), aid = 46102 } },
+	carpinteria = { nombre = "Carpintería", storage = 47102, estacion = { item = 2743, pos = Position(1443, 1344, 7), aid = 46103 } },
+	sastreria = { nombre = "Sastrería", storage = 47103, estacion = { item = 24414, pos = Position(1453, 1344, 7), aid = 46104 } },
+	cocina = { nombre = "Cocina", storage = 47104, estacion = { item = 2535, pos = Position(1473, 1344, 7), aid = 46105 } },
 }
 
 -- Puertas de los talleres (maps/vigilia/construccion.json «puertas_publicas»): se abren al arrancar para que

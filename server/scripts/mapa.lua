@@ -12,17 +12,18 @@ local OPCODE = 113
 
 local LUGARES = {
 	-- Vigilia
-	{ 1512, 1397, 7, "templo", "Templo del Último Faro", "Hermana Lys cura y guía; Corvo, maestro de clase, reinicia talentos", "Hermana Lys" },
+	{ 1512, 1391, 7, "templo", "Templo del Último Faro", "Hermana Lys cura y guía; Corvo, maestro de clase, reinicia talentos", "Hermana Lys" },
 	{ 1534, 1406, 7, "banco", "Banco de Oren", "Guarda tu oro", "Oren" },
 	{ 1570, 1416, 7, "posada", "Taberna del Faro", "Brann: comida, cama y hogar para la Piedra de Hogar", "Brann" },
 	{ 1578, 1416, 7, "tienda", "Tienda de Maren", "Pociones y provisiones", "Maren" },
-	{ 1504, 1417, 7, "tablon", "Tablón del mercado", "Compra y vende con otros jugadores" },
-	{ 1475, 1353, 7, "taller", "Talleres", "Las cinco estaciones de crafteo; Brunna, la zapadora, al lado", "Brunna" },
+	{ 1526, 1428, 7, "tablon", "Tablón del mercado", "Compra y vende con otros jugadores" },
+	{ 1484, 1345, 7, "taller", "Barrio de los Oficios", "Un taller por oficio alrededor del Patio de los Oficios; Telmo y Brunna en el patio", "Telmo" },
 	{ 1492, 1328, 7, "portal", "Paso del Norte", "El derrumbe que lleva a las Tierras Altas: lo abre Brunna (desde nivel 10)" },
 	{ 1552, 1432, 7, "portal", "Portal de expediciones", "Tablón de expediciones a las Tierras Grises" },
 	{ 1556, 1432, 7, "portal", "Portal de la Cripta", "Dungeon de nivel 22-26, de 1 a 4 jugadores, una vez al día" },
 	{ 1560, 1432, 7, "portal", "Sala de prueba", "Prueba tu daño contra el Centinela" },
 	{ 1606, 1467, 7, "faro", "El Último Faro", "La luz que da nombre a la ciudad" },
+	{ 1395, 1348, 7, "portal", "Coliseo de Vigilia", "Arenas 2v2, 3v3 y 4v4: Dagna te apunta a la cola", "Dagna" },
 	{ 1490, 1386, 7, "cueva", "Cloaca de Vigilia", "Ratas para los primeros niveles: usa la rejilla para bajar" },
 	-- Aldea del Molino
 	{ 1386, 1379, 7, "posada", "Posada del Molino", "Aldo: comida, cama y hogar para la Piedra de Hogar", "Aldo" },

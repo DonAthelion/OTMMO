@@ -12,7 +12,7 @@
 local OPCODE = 104
 local CIUDAD = "refugio" -- ponytail: clave histórica de las filas de otmmo_mercado; no se renombra
 local ITEM = 23548 -- «arena leaderboard», el mismo tablero de pie que el tablón de contratos
-local POS = Position(1504, 1417, 7) -- tablón del mercado en la Plaza del Faro (lo crea este script)
+local POS = Position(1526, 1428, 7) -- tablón del mercado en la Plaza del Mercado (lo crea este script)
 local AID = 46201
 local COMISION = 5 -- %
 local MAX_OFERTAS = 10

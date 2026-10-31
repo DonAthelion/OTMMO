@@ -60,7 +60,7 @@ C.NO_VIAJA = { [8827] = true } -- Piedra de Hogar
 -- Buzones junto a cada agente de la Liga (viaje.lua, mismo orden que Viaje.DESTINOS). nil = no hace falta (ya hay uno
 -- en el mapa cerca). La casilla se busca al arrancar alrededor de `cerca`: libre, junto a una pared y sin tapar paso
 -- (ver buscarHueco). ponytail: posiciones a confirmar con el usuario; cuando estén en el mapa, se quitan de aquí.
-C.EN_MAPA = { { 1528, 1414, 7 } } -- buzones que ya están en el mapa publicado (el 3501 de Tibia, sin arte encima)
+C.EN_MAPA = { { 1528, 1414, 7 }, { 1526, 1415, 7 }, { 1517, 1452, 7 }, { 1480, 1339, 7 }, { 1560, 1423, 7 }, { 1577, 1474, 7 }, { 1434, 1399, 7 }, { 1450, 1446, 7 }, { 1395, 1440, 7 }, { 1403, 1352, 7 }, { 1494, 1371, 7 }, { 1467, 1427, 7 }, { 1441, 1420, 7 }, { 1429, 1352, 7 }, { 1476, 1396, 7 }, { 1395, 1404, 7 }, { 1485, 1446, 7 }, { 1495, 1414, 7 }, { 1395, 1471, 7 }, { 1456, 1352, 7 }, { 1453, 1399, 7 } } -- buzones que ya están en el mapa publicado (generar_vigilia_barrios.mts) (el 3501 de Tibia, sin arte encima)
 C.posiciones = C.posiciones or {}  -- los de C.EN_MAPA + los que pone este script al arrancar
 C.BUZONES = {
 	vigilia = false,              -- el 3501 de la Plaza del Faro (1528, 1414, 7) ya está en el mapa

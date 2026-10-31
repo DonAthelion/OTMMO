@@ -18,7 +18,8 @@ from PIL import Image, ImageDraw, ImageFont
 import tibia, render
 
 RAIZ = Path(__file__).resolve().parents[3]
-DUMP = RAIZ / 'tools/map-editor/data/referencia/vigilia-dump'
+import os
+DUMP = Path(os.environ.get('VIGILIA_DUMP', RAIZ / 'tools/map-editor/data/referencia/vigilia-dump'))
 CAJA = (1360, 1270, 1700, 1530)
 ESC = 4
 FUENTE = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
@@ -66,7 +67,8 @@ def actual(salida):
     im = Image.fromarray(img.astype(np.uint8)).resize(((CAJA[2] - CAJA[0] + 1) * ESC, (CAJA[3] - CAJA[1] + 1) * ESC), Image.NEAREST).convert('RGBA')
     capa = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(capa)
     inv = servicios()
-    duenos = {26: 'Popo'}   # otmmo_casas/houses (solo lectura, 31-oct): única casa con dueño
+    duenos = {26: 'Popo'}
+    inv['casas'] = inv['casas']   # otmmo_casas/houses (solo lectura, 31-oct): única casa con dueño
     for h in inv['casas']:
         ys, xs = np.nonzero(casa7 == h['id'])
         col = (255, 60, 60, 200) if h['id'] in duenos else ((255, 215, 0, 110) if h['sede'] else (80, 170, 255, 90))
@@ -76,12 +78,12 @@ def actual(salida):
         if h['id'] in duenos: etiqueta(d, h['entrada'][0] + 2, h['entrada'][1] - 1, f"casa {h['id']} ({duenos[h['id']]})", (255, 120, 120), 12)
     marcas = []
     for c in inv['codigo']:
-        if 'pos' not in c or 'house.xml' in c['archivo']: continue
+        if 'pos' not in c or 'house.xml' in c['archivo'] or 'rediseno-plano' in c['archivo']: continue
         t = c['texto']; a = c['archivo'].split('/')[-1].replace('.lua', '')
         import re
         m = re.search(r'nombre = "([^"]+)"', t)
         nom = m.group(1) if m else {'crafteo': re.search(r'(\w+) = \{ nombre', t).group(1) if re.search(r'(\w+) = \{ nombre', t) else 'estación'}.get(a, a)
-        marcas.append((c['pos'], nom))
+        marcas.append((c['pos'], 'buzón' if a == 'correo' else nom))
     for m in inv['mapa']:
         if m['depot']: marcas.append((m['pos'], 'taquilla'))
     vistos = set()
@@ -93,12 +95,13 @@ def actual(salida):
         vistos.add(clave); etiqueta(d, x + 1.5, y - 0.5, nom, (255, 255, 255), 11, False)
     im = Image.alpha_composite(im, capa); d = ImageDraw.Draw(im)
     # rótulos de zona (zonas.lua: los nombres que ve el jugador)
-    for (x, y, txt) in [(1508, 1380, 'TEMPLO'), (1503, 1420, 'Plaza del Faro'), (1528, 1426, 'Banco/Depósito'), (1466, 1340, 'Talleres'),
+    rotulos = [(b['rotulo'][0], b['rotulo'][1], b['nombre']) for b in json.loads((RAIZ / 'maps/vigilia/rediseno-plano.json').read_text())['barrios']] if os.environ.get('TITULO') else None
+    for (x, y, txt) in rotulos or [(1508, 1380, 'TEMPLO'), (1503, 1420, 'Plaza del Faro'), (1528, 1426, 'Banco/Depósito'), (1466, 1340, 'Talleres'),
                         (1560, 1350, 'CIUDAD ALTA (piso 6)'), (1560, 1440, 'Puerto / malecón'), (1598, 1478, 'Último Faro'), (1380, 1394, 'Aldea del Molino'),
                         (1490, 1300, 'Paso del Norte'), (1446, 1400, 'Puerta Oeste')]:
         etiqueta(d, x, y, txt, (255, 240, 160), 14)
     leyenda(d, im.size, [((80, 170, 255), 'casa en alquiler'), ((255, 215, 0), 'sede de gremio'), ((255, 60, 60), 'casa con dueño (no se toca)'), ((255, 255, 255), 'servicio / NPC / estación (del código)')],
-            'VIGILIA HOY (piso 7; Ciudad Alta = piso 6 aclarado) — 55 casas, 1 buzón, servicios en 2 calles')
+            os.environ.get('TITULO', 'VIGILIA HOY (piso 7; Ciudad Alta = piso 6 aclarado) — 55 casas, 1 buzón, servicios en 2 calles'))
     rejilla(d, im.size)
     im.convert('RGB').save(salida); print(salida, im.size)
 

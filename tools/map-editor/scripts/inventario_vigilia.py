@@ -112,6 +112,7 @@ def casas():
 
 
 if __name__ == '__main__':
-    dump = RAIZ / 'tools/map-editor/data/referencia/vigilia-dump'
+    import os
+    dump = Path(os.environ.get('VIGILIA_DUMP', RAIZ / 'tools/map-editor/data/referencia/vigilia-dump'))
     R = dict(caja=CAJA, codigo=codigo(), mapa=mapa(dump), casas=casas(), **zonas_y_spawns(dump))
     json.dump(R, sys.stdout, ensure_ascii=False, indent=0)

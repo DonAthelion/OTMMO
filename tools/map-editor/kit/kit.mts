@@ -361,9 +361,9 @@ export const EXTERIORES: Record<string, (p: P, e: Estilo, a: Azar) => Plan> = {
    *  barandilla, 2 puertas enfrentadas a 2 antesalas (equipos), gradas de 3 filas un piso arriba (z+1) con bancos,
    *  palco del juez al norte, NPC del coliseo y tablón de duelos fuera. */
   coliseo(p, e, a) {
-    const W = p.w ?? 35, H = p.h ?? 27, o = new Obra('coliseo', e, a, W, H, 2)
+    const W = p.w ?? 39, H = p.h ?? 31, o = new Obra('coliseo', e, a, W, H, 2)
     const cx = (W - 1) / 2, cy = (H - 1) / 2, rx = 12, ry = 8
-    const dentroE = (x: number, y: number, ax: number, ay: number) => ((x - cx) / ax) ** 2 + ((y - cy) / ay) ** 2 <= 1
+    const dentroE = (x: number, y: number, ax: number, ay: number) => Math.abs(x - cx) <= ax && Math.abs(y - cy) <= ay   // rectángulo (un óvalo deja postes sueltos: validar_orientacion)
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       if (dentroE(x, y, rx, ry)) o.piso([x, y, x, y], 0, 'sand')
       else if (dentroE(x, y, rx + 1.2, ry + 1.2)) { o.piso([x, y, x, y], 0, e.suelo_servicio); o.muro(x, y, 0, 'stone wall') }   // barandilla/muro bajo de la arena
@@ -373,9 +373,14 @@ export const EXTERIORES: Record<string, (p: P, e: Estilo, a: Azar) => Plan> = {
     const yy = Math.round(cy)
     o.hueco(Math.round(cx - rx - 1), yy, 0, 'stone wall', false, false); o.hueco(Math.round(cx + rx + 1), yy, 0, 'stone wall', false, false)   // puertas a la arena
     o.ancla(Math.round(cx - rx - 3), yy, 0, 'antesala:equipo_a'); o.ancla(Math.round(cx + rx + 3), yy, 0, 'antesala:equipo_b')
-    o.hueco(Math.round(cx), H - 1 - 0, 0, e.muro_noble); o.hueco(Math.round(cx), 0, 0, e.muro_noble)   // entradas del público N y S
+    const xc = Math.round(cx)
+    const yN = [...Array(H).keys()].find(y => o.muros.has(o.k(xc, y, 0)))!, yS = [...Array(H).keys()].reverse().find(y => o.muros.has(o.k(xc, y, 0)))!
+    o.hueco(xc, yS, 0, e.muro_noble); o.hueco(xc, yN, 0, e.muro_noble)   // entradas del público N y S (primer muro del óvalo)
+    for (let y = yS + 1; y < H; y++) o.piso([xc - 1, y, xc + 1, y], 0, e.suelo_plaza)   // explanada hasta el borde
+    for (let y = 0; y < yN; y++) o.piso([xc - 1, y, xc + 1, y], 0, e.suelo_plaza)
+    o.escalera(xc - 4, yS - 2, 0); o.escalera(xc + 4, yN + 3, 0)   // a las gradas, dentro del pasillo
     o.ancla(Math.round(cx) + 2, H - 3, 0, 'npc:maestro_coliseo'); o.ancla(Math.round(cx), Math.round(cy), 0, 'centro_arena')
-    o.escalera(Math.round(cx) - 4, H - 3, 0); o.escalera(Math.round(cx) + 4, 3, 0)
+    // (las escaleras a las gradas se ponen tras las entradas, cuando se conoce dónde está el óvalo)
     for (let i = 0; i < 360; i += 30) {   // antorchas en el anillo (Kazordoon: 40 en 834 casillas ≈ 1 cada 21)
       const x = Math.round(cx + (rx + 1) * Math.cos(i * Math.PI / 180)), y = Math.round(cy + (ry + 1) * Math.sin(i * Math.PI / 180))
       if (o.muros.has(o.k(x, y, 0)) && y < cy) o.ops.push({ t: 'colgar', x, y, z: 0, que: 'antorcha', lado: 'N' })

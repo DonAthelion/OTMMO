@@ -15,7 +15,7 @@ local function sinAcentos(s)
 end
 
 local NOMBRE = "Aurelia"
-local POS = Position(1520, 1400, 7) -- templo de Vigilia, pared este (lejos de Hermana Lys y Corvo: «hola» no saluda a dos)
+local POS = Position(1519, 1386, 7) -- templo de Vigilia, nave este (lejos de Hermana Lys y Corvo: «hola» no saluda a dos)
 local RANURAS = { "cabeza", "cuerpo", "piernas", "pies", "arma", "escudo", "anillo", "amuleto" }
 local oferta = {} -- [player id] = pieza que espera el «sí»
 

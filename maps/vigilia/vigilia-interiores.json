@@ -134,21 +134,21 @@
   },
   {
    "id": "herreria",
-   "nombre": "Talleres: Herrería",
+   "nombre": "Barrio de los Oficios: Herrería",
    "tipo": "taller",
    "semillas": [
     {
-     "x": 1469,
-     "y": 1350,
+     "x": 1433,
+     "y": 1346,
      "z": 7
     }
    ],
    "estaciones": [
     {
-     "nombre": "yunque (herrería, aid 46101)",
+     "nombre": "yunque (herreria, aid 46101)",
      "pos": {
-      "x": 1468,
-      "y": 1347,
+      "x": 1433,
+      "y": 1344,
       "z": 7
      },
      "item": 3458
@@ -157,21 +157,21 @@
   },
   {
    "id": "carpinteria",
-   "nombre": "Talleres: Carpintería",
+   "nombre": "Barrio de los Oficios: Carpintería",
    "tipo": "taller",
    "semillas": [
     {
-     "x": 1475,
-     "y": 1350,
+     "x": 1443,
+     "y": 1346,
      "z": 7
     }
    ],
    "estaciones": [
     {
-     "nombre": "tajo (carpintería, aid 46103)",
+     "nombre": "tajo (carpinteria, aid 46103)",
      "pos": {
-      "x": 1474,
-      "y": 1347,
+      "x": 1443,
+      "y": 1344,
       "z": 7
      },
      "item": 2743
@@ -180,21 +180,21 @@
   },
   {
    "id": "sastreria",
-   "nombre": "Talleres: Sastrería",
+   "nombre": "Barrio de los Oficios: Sastrería",
    "tipo": "taller",
    "semillas": [
     {
-     "x": 1481,
-     "y": 1350,
+     "x": 1453,
+     "y": 1346,
      "z": 7
     }
    ],
    "estaciones": [
     {
-     "nombre": "mesa de costura (sastrería, aid 46104)",
+     "nombre": "mesa de costura (sastreria, aid 46104)",
      "pos": {
-      "x": 1480,
-      "y": 1347,
+      "x": 1453,
+      "y": 1344,
       "z": 7
      },
      "item": 24414
@@ -203,21 +203,21 @@
   },
   {
    "id": "alquimia",
-   "nombre": "Talleres: Alquimia",
+   "nombre": "Barrio de los Oficios: Alquimia",
    "tipo": "taller",
    "semillas": [
     {
-     "x": 1471,
-     "y": 1356,
+     "x": 1463,
+     "y": 1346,
      "z": 7
     }
    ],
    "estaciones": [
     {
-     "nombre": "aparato alquímico (alquimia, aid 46102)",
+     "nombre": "aparato (alquimia, aid 46102)",
      "pos": {
-      "x": 1470,
-      "y": 1358,
+      "x": 1463,
+      "y": 1344,
       "z": 7
      },
      "item": 8995
@@ -226,12 +226,12 @@
   },
   {
    "id": "cocina",
-   "nombre": "Talleres: Cocina",
+   "nombre": "Barrio de los Oficios: Cocina",
    "tipo": "taller",
    "semillas": [
     {
-     "x": 1479,
-     "y": 1356,
+     "x": 1473,
+     "y": 1346,
      "z": 7
     }
    ],
@@ -239,8 +239,8 @@
     {
      "nombre": "horno (cocina, aid 46105)",
      "pos": {
-      "x": 1480,
-      "y": 1358,
+      "x": 1473,
+      "y": 1344,
       "z": 7
      },
      "item": 2535
@@ -254,7 +254,7 @@
    "semillas": [
     {
      "x": 1512,
-     "y": 1400,
+     "y": 1391,
      "z": 7
     }
    ],
@@ -263,15 +263,15 @@
      "nombre": "Hermana Lys",
      "pos": {
       "x": 1512,
-      "y": 1389,
+      "y": 1381,
       "z": 7
      }
     },
     {
      "nombre": "Corvo",
      "pos": {
-      "x": 1506,
-      "y": 1390,
+      "x": 1505,
+      "y": 1386,
       "z": 7
      }
     }
@@ -281,16 +281,16 @@
      "nombre": "punto del pueblo (templo)",
      "pos": {
       "x": 1512,
-      "y": 1397,
+      "y": 1391,
       "z": 7
      }
     }
    ],
    "caja": {
-    "x0": 1504,
-    "y0": 1389,
-    "x1": 1520,
-    "y1": 1403
+    "x0": 1501,
+    "y0": 1381,
+    "x1": 1523,
+    "y1": 1399
    }
   },
   {

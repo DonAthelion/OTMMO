@@ -214,7 +214,7 @@ local function cerrar(m)
 		A.porGuid[guid] = nil
 	end
 	A.partidas[m.id] = nil
-	Instancias.cerrar(m.copia, Position(1512, 1397, 7))
+	Instancias.cerrar(m.copia, Position(1512, 1391, 7))
 	log("partida {} cerrada", m.id)
 end
 

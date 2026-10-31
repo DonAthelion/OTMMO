@@ -29,7 +29,7 @@ const muertas: string[] = []
     let n = 0
     for (let k = 0; k < 5; k++) for (const [x, y] of [[ox + k, oy], [ox + k, oy + 4], [ox, oy + k], [ox + 4, oy + k]]) pruebaMuros.mut.paintWall(x, y, 7, L.wb(b))
     for (let y = oy; y < oy + 5; y++) for (let x = ox; x < ox + 5; x++) n += (pruebaMuros.T(x, y, 7)?.items ?? []).filter((it: any) => L.reg.isWallItem(it.id)).length
-    if (n < 12) muertas.push(`${b} (${n} piezas de 16)`)
+    if (n < 16) muertas.push(`${b} (${n} piezas de 16)`)
   })
 }
 if (muertas.length) { errores += muertas.length; console.log('  ERROR brochas de muro que no pintan bien:', muertas.join('; ')) }

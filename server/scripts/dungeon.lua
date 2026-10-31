@@ -72,7 +72,7 @@ end
 
 local function templo(player)
 	local town = player:getTown()
-	return town and town:getTemplePosition() or Position(1512, 1397, 7)
+	return town and town:getTemplePosition() or Position(1512, 1391, 7)
 end
 
 -- ── Copia en juego ──────────────────────────────────────────────────────────────────────────────────────────────

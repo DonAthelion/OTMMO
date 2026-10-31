@@ -142,7 +142,7 @@ local establo = {} -- [playerId] = clave de Monturas.BASICAS que Gaspar espera c
 
 local NPCS = {
 	crear({
-		nombre = "Hermana Lys", descripcion = "la Hermana Lys, guardiana del Último Faro", pos = Position(1512, 1389, 7),
+		nombre = "Hermana Lys", descripcion = "la Hermana Lys, guardiana del Último Faro", pos = Position(1512, 1381, 7),
 		outfit = { lookType = 138, lookHead = 0, lookBody = 0, lookLegs = 0, lookFeet = 0 },
 		voz = "La llama del Faro guía a los que vuelven.",
 		saludo = "La luz te reciba, |PLAYERNAME|. Puedo {sanarte} o contarte del {faro}.",
@@ -263,7 +263,7 @@ local NPCS = {
 	-- Al decir «hechizos» (botón de la ventana del NPC; no al saludar, 26-oct) abre la ventana de entrenador (opcode 125, clases/maestro.lua); por texto,
 	-- «aprender <nombre>» lo ofrece y «sí» lo compra. Esos textos ya vienen en cp1252.
 	crear({
-		nombre = "Corvo", descripcion = "Corvo, maestro de clase del templo", pos = Position(1506, 1390, 7),
+		nombre = "Corvo", descripcion = "Corvo, maestro de clase del templo", pos = Position(1505, 1386, 7),
 		outfit = { lookType = 130, lookHead = 95, lookBody = 94, lookLegs = 95, lookFeet = 115, lookAddons = 1 },
 		voz = "Cada camino se puede desandar. Tiene su precio.",
 		saludo = "Hola, |PLAYERNAME|. Conozco los caminos de cada clase. Te enseño {hechizos} de tu clase y puedo ayudarte a {olvidar} tus {talentos}.",
@@ -311,9 +311,9 @@ local NPCS = {
 			return false
 		end,
 	}),
-	-- Establo, fuera de la Puerta Oeste junto al camino (monturas/monturas.lua): vende las monturas básicas
+	-- Establo, a la entrada del Arrabal del Molino junto al camino (monturas/monturas.lua): vende las monturas básicas
 	crear({
-		nombre = "Gaspar", descripcion = "Gaspar, el caballerizo", pos = Position(1452, 1406, 7),
+		nombre = "Gaspar", descripcion = "Gaspar, el caballerizo", pos = Position(1399, 1404, 7),
 		outfit = { lookType = 128, lookHead = 78, lookBody = 59, lookLegs = 58, lookFeet = 95 },
 		voz = "¡Caballos sanos y un burro con paciencia! A 20 pasos de aquí ya irás más rápido.",
 		saludo = "Buenas, |PLAYERNAME|. ¿Buscas un {caballo} o un {burro}? También te explico cómo {montar}.",
@@ -414,7 +414,7 @@ local NPCS = {
 	}),
 	-- Paso del Norte: Brunna da la misión que abre el derrumbe (misiones/datos_tierras_altas.lua, paso_norte.lua)
 	crear({
-		nombre = "Brunna", descripcion = "Brunna, la zapadora de los Talleres", pos = Position(1486, 1352, 7),
+		nombre = "Brunna", descripcion = "Brunna, la zapadora del Barrio de los Oficios", pos = Position(1488, 1342, 7),
 		outfit = { lookType = 136, lookHead = 115, lookBody = 76, lookLegs = 58, lookFeet = 115 },
 		voz = "Un poco de pólvora y paciencia: así se abren las montañas.",
 		saludo = "¿Qué hay, |PLAYERNAME|? Si es por el {paso}, el {derrumbe} sigue ahí.",
@@ -432,7 +432,7 @@ local NPCS = {
 	-- Maestro de oficios de los Talleres (30-oct, profesión única: crafteo/crafteo.lua). Cambia la profesión por oro y
 	-- con ella se pierde todo el nivel de la anterior; la ventana (opcode 103 «P|cambiar») confirma la elección.
 	crear({
-		nombre = "Telmo", descripcion = "Telmo, el maestro de oficios de los Talleres", pos = Position(1477, 1350, 7),
+		nombre = "Telmo", descripcion = "Telmo, el maestro de oficios del Barrio de los Oficios", pos = Position(1484, 1345, 7),
 		outfit = { lookType = 128, lookHead = 58, lookBody = 76, lookLegs = 58, lookFeet = 95, lookAddons = 0 },
 		voz = "Un oficio se aprende en años y se olvida en un día. Piénsalo bien.",
 		saludo = "Hola, |PLAYERNAME|. Cada uno ejerce un {oficio}: herrería, alquimia, carpintería o sastrería. La cocina es de todos. ¿Quieres {cambiar} el tuyo?",
@@ -453,6 +453,25 @@ local NPCS = {
 				return decir(npc, player, h, ("Elige el nuevo en la ventana. Te cuesta %d de oro y olvidas todo lo que sabes del tuyo: empiezas en el nivel 1."):format(Crafteo.PRECIO_CAMBIO))
 			elseif msg:find("oficio") then
 				return decir(npc, player, h, "Un oficio por cabeza: lo que no fabriques tú, cómpralo a quien lo fabrica, por correo, en mano o en las tiendas de la plaza. Si te equivocaste, lo puedes {cambiar}.")
+			end
+			return false
+		end,
+	}),
+	-- Coliseo de Vigilia (Campo de Armas, al oeste del arroyo; generar_vigilia_barrios.mts): la maestra de armas abre la
+	-- ventana de la cola PvP (pvp/cola.lua, opcode 133). Las partidas siguen siendo instancias (pvp/arena.lua).
+	crear({
+		nombre = "Dagna", descripcion = "Dagna, la maestra del Coliseo", pos = Position(1395, 1348, 7),
+		outfit = { lookType = 139, lookHead = 95, lookBody = 113, lookLegs = 95, lookFeet = 113, lookAddons = 0 },
+		voz = "¡Arena limpia y gradas llenas! Quien quiera sangre, que se apunte.",
+		saludo = "Bienvenido al Coliseo, |PLAYERNAME|. ¿Quieres entrar en la {cola} de las {arenas}?",
+		adios = "Que la ceniza no te ahogue.",
+		responder = function(npc, player, msg, h)
+			if msg:find("cola") or msg:find("arena") or msg:find("pvp") or msg:find("apunt") then
+				if Pvp and Pvp.enviarEstado then
+					Pvp.enviarEstado(player)
+					return decir(npc, player, h, "Ahí tienes la ventana: elige modo y te aviso cuando haya rivales.")
+				end
+				return decir(npc, player, h, "Hoy no hay arenas abiertas.")
 			end
 			return false
 		end,

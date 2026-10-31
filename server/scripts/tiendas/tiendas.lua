@@ -43,7 +43,7 @@ T.MAX_TITULO = 30
 T.PRECIO_MAX = 1000000
 T.ALCANCE = 3 -- el dueño conectado, a más de esto de su puesto: la tienda se cierra
 T.VER = 4 -- distancia al puesto para ver una tienda
-T.CENTRO = Position(1504, 1417, 7) -- tablón del mercado de la Plaza del Faro (mercado/mercado.lua)
+T.CENTRO = Position(1526, 1428, 7) -- tablón del mercado de la Plaza del Mercado (mercado/mercado.lua)
 T.N_PUESTOS = 6
 -- Lo que se puede pedir en una tienda de compra además de lo que lleves encima (materiales de oficio y pociones).
 T.CATALOGO = { 5880, 3110, 5901, 3736, 3115, 5878, 3577, 5941, 266, 268, 7876, 3003, 3457 }

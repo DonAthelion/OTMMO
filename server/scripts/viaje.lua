@@ -40,7 +40,7 @@ end
 -- masa: tierra firme en la que esta (para decir si el viaje es por mar o por camino). puerto: el agente es barquero.
 V.DESTINOS = {
 	{ id = "vigilia", nombre = "Vigilia", region = "Bosque del Tuerto", niveles = "1-10", masa = "isla", puerto = true, inicial = true,
-		area = { 1452, 1292, 1622, 1481, 4, 7 }, npc = { 1612, 1468, 7 }, llegada = { 1611, 1470, 7 },
+		area = { 1370, 1292, 1645, 1495, 4, 7 }, npc = { 1612, 1468, 7 }, llegada = { 1611, 1470, 7 },
 		agente = "Tomasa", descripcion = "Tomasa, barquera de la Liga del Puerto en el Muelle del Faro", outfit = ropa(136, 0),
 		voz = "La Liga lleva a quien sepa d\243nde quiere bajar. Del Faro sale todo.",
 		saludo = "Liga del Puerto, |PLAYERNAME|. Del Muelle del Faro sale barco a toda la costa que conozcas. Di {viajar} o {destinos}." },
