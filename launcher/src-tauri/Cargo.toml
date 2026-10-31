@@ -1,6 +1,6 @@
 [package]
 name = "valdren-launcher"
-version = "0.2.0"
+version = "0.3.0"
 description = "ValdrenLauncher: instala, actualiza y abre el cliente de VALDREN"
 authors = ["VALDREN"]
 edition = "2021"

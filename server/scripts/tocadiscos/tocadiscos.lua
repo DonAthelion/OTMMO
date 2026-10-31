@@ -45,7 +45,7 @@
 Tocadiscos = Tocadiscos or {}
 local T = Tocadiscos
 
-T.ACTIVO = false -- 31-oct: construido y probado en el arnés; sin publicar (ver cabecera)
+T.ACTIVO = true -- 31-oct: publicado
 T.OPCODE = 165
 T.PARADO = 20313
 T.SONANDO = 20314
