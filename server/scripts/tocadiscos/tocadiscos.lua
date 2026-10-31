@@ -674,6 +674,14 @@ ronda:register()
 -- Usar: el dueño o un subinquilino abre la ventana; los demás ven qué suena.
 local usar = Action()
 function usar.onUse(player, item, fromPosition)
+	-- 31-oct: un 20313 sin la marca (p. ej. llegado por correo, que no guarda atributos propios) la recibe al usarlo en el
+	-- suelo de una casa donde quien lo usa puede editar; fuera de una casa sigue siendo la caja de música de Tibia
+	if item and item.getId and item:getId() == T.PARADO and item:getCustomAttribute("tocadiscos") == nil then
+		local p = item:getPosition()
+		if p.x ~= CONTAINER_POSITION and puedeEditar(player, p) then
+			T.marcar(item)
+		end
+	end
 	if not T.esTocadiscos(item) then
 		return false
 	end
