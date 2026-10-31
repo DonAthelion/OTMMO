@@ -1,0 +1,29 @@
+// OT-MMO: barra del espectador de la bola de cristal (arriba, centrada). Solo se ve mirando o esperando.
+BolaBarra < UIWidget
+  size: 460 34
+  anchors.top: parent.top
+  anchors.horizontalCenter: parent.horizontalCenter
+  margin-top: 8
+  background-color: #10161CE8
+  border-width: 1
+  border-color: #C9A45C
+  focusable: false
+
+  Label
+    id: texto
+    anchors.left: parent.left
+    anchors.right: salir.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
+    margin-right: 8
+    color: #E8DFC8
+    text-auto-resize: false
+    text-align: left
+
+  Button
+    id: salir
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 6
+    size: 110 22
+    !text: tr('Volver')

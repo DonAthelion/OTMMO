@@ -1,0 +1,9 @@
+Module
+  name: game_bola
+  description: OT-MMO - bola de cristal (PRUEBA TÉCNICA): mirar a quien transmite, con el retraso que impone el servidor
+  author: Equipo OT-MMO
+  website: https://valdren-online.com
+  sandboxed: true
+  scripts: [ game_bola ]
+  @onLoad: bolaController:init()
+  @onUnload: bolaController:terminate()
