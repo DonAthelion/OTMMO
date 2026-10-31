@@ -1,0 +1,1310 @@
+{
+ "fuente": "otservbr.otbm (Canary v3.6.1), medido por medir_ciudades.py",
+ "ciudades": {
+  "Vigilia": {
+   "ciudad": "Vigilia",
+   "caja": [
+    1440,
+    1300,
+    1665,
+    1500
+   ],
+   "templo": [
+    1512,
+    1397,
+    7
+   ],
+   "pisos": {
+    "4": 832,
+    "5": 2850,
+    "6": 7471,
+    "7": 40405,
+    "8": 1196
+   },
+   "subsuelo_vs_superficie": 0.02,
+   "piso_principal": 7,
+   "ocupacion": {
+    "casillas": 40405,
+    "edificio": 7542,
+    "casa": 1306,
+    "calle": 7358,
+    "construido_sobre_urbano": 0.506
+   },
+   "terreno_exterior": {
+    "hierba": 0.439,
+    "agua": 0.43,
+    "roca": 0.07,
+    "otro": 0.059,
+    "tierra": 0.002,
+    "arena": 0.0
+   },
+   "calle": {
+    "ancho": {
+     "p10": 1.0,
+     "p25": 3.0,
+     "p50": 6.0,
+     "p75": 9.0,
+     "p90": 12.0
+    },
+    "pct": {
+     "1": 0.116,
+     "2": 0.089,
+     "3": 0.094,
+     "4": 0.08,
+     "5": 0.074,
+     "6": 0.242,
+     "7": 0.036,
+     "8": 0.014
+    }
+   },
+   "plazas": [
+    86,
+    85,
+    81,
+    75,
+    56,
+    56
+   ],
+   "manzanas": {
+    "n": 51,
+    "area": {
+     "p10": 36.0,
+     "p25": 48.0,
+     "p50": 63.0,
+     "p75": 105.5,
+     "p90": 160.0
+    }
+   },
+   "casas": {
+    "n": 55,
+    "sedes": 3,
+    "tam": {
+     "p10": 24.0,
+     "p25": 28.0,
+     "p50": 40.0,
+     "p75": 56.0,
+     "p90": 71.8
+    },
+    "camas_por_casa": {
+     "p10": 0.0,
+     "p25": 0.0,
+     "p50": 0.0,
+     "p75": 0.0,
+     "p90": 0.0
+    },
+    "pisos_por_casa": {
+     "1": 23,
+     "2": 32
+    }
+   },
+   "paleta": {
+    "suelo_calle": [
+     [
+      4515,
+      "grass",
+      2573
+     ],
+     [
+      7761,
+      "grass",
+      2525
+     ],
+     [
+      7598,
+      "brown pavement",
+      228
+     ],
+     [
+      7593,
+      "brown pavement",
+      221
+     ],
+     [
+      7597,
+      "brown pavement",
+      200
+     ],
+     [
+      7601,
+      "brown pavement",
+      196
+     ]
+    ],
+    "suelo_interior": [
+     [
+      408,
+      "wooden floor",
+      619
+     ],
+     [
+      15596,
+      "wooden floor",
+      524
+     ],
+     [
+      486,
+      "wooden floor",
+      324
+     ],
+     [
+      409,
+      "white marble floor",
+      228
+     ],
+     [
+      7355,
+      "stone floor",
+      183
+     ],
+     [
+      4515,
+      "grass",
+      126
+     ]
+    ],
+    "muros": [
+     [
+      1294,
+      "stone wall",
+      220
+     ],
+     [
+      1295,
+      "stone wall",
+      213
+     ],
+     [
+      1271,
+      "brick wall",
+      158
+     ],
+     [
+      1270,
+      "brick wall",
+      150
+     ],
+     [
+      1282,
+      "framework wall",
+      139
+     ],
+     [
+      1281,
+      "framework wall",
+      125
+     ],
+     [
+      2174,
+      "fence",
+      53
+     ],
+     [
+      5153,
+      "framework wall",
+      47
+     ]
+    ],
+    "puertas": [
+     [
+      1629,
+      "closed door",
+      13
+     ],
+     [
+      6249,
+      "closed door",
+      12
+     ],
+     [
+      5107,
+      "closed door",
+      10
+     ],
+     [
+      6252,
+      "closed door",
+      8
+     ],
+     [
+      1632,
+      "closed door",
+      8
+     ]
+    ],
+    "tejados": [
+     [
+      9967,
+      "scale roof",
+      1415
+     ],
+     [
+      486,
+      "wooden floor",
+      1193
+     ],
+     [
+      408,
+      "wooden floor",
+      1079
+     ],
+     [
+      7761,
+      "grass",
+      882
+     ],
+     [
+      4515,
+      "grass",
+      847
+     ],
+     [
+      15596,
+      "wooden floor",
+      744
+     ]
+    ],
+    "vegetacion": [
+     [
+      3622,
+      "poplar",
+      433
+     ],
+     [
+      3617,
+      "plum tree",
+      417
+     ],
+     [
+      3621,
+      "beech",
+      398
+     ],
+     [
+      3614,
+      "fir tree",
+      394
+     ],
+     [
+      3619,
+      "pear tree",
+      380
+     ],
+     [
+      3615,
+      "sycamore",
+      368
+     ],
+     [
+      3681,
+      "bush",
+      255
+     ],
+     [
+      3682,
+      "small fir tree",
+      201
+     ],
+     [
+      6227,
+      "flowers",
+      68
+     ],
+     [
+      3656,
+      "white flower",
+      59
+     ]
+    ]
+   },
+   "urbano": {
+    "farola": {
+     "n": 51,
+     "por_100_calle": 0.69,
+     "junto_muro": 0.16,
+     "junto_puerta": 0.06,
+     "ids": [
+      [
+       2109,
+       "street lamp",
+       51
+      ]
+     ]
+    },
+    "cartel": {
+     "n": 11,
+     "por_100_calle": 0.15,
+     "junto_muro": 0.55,
+     "junto_puerta": 0.55,
+     "ids": [
+      [
+       2012,
+       "sign",
+       8
+      ],
+      [
+       5381,
+       "sign",
+       1
+      ],
+      [
+       5366,
+       "sign",
+       1
+      ],
+      [
+       5362,
+       "sign",
+       1
+      ]
+     ]
+    },
+    "banco_asiento": {
+     "n": 8,
+     "por_100_calle": 0.11,
+     "junto_muro": 0.0,
+     "junto_puerta": 0.0,
+     "ids": [
+      [
+       2370,
+       "bench",
+       4
+      ],
+      [
+       2371,
+       "bench",
+       4
+      ]
+     ]
+    },
+    "barril": {
+     "n": 4,
+     "por_100_calle": 0.05,
+     "junto_muro": 0.0,
+     "junto_puerta": 0.0,
+     "ids": [
+      [
+       8550,
+       "rain barrel",
+       2
+      ],
+      [
+       137,
+       "water cask",
+       1
+      ],
+      [
+       2525,
+       "small cask",
+       1
+      ]
+     ]
+    },
+    "caja": {
+     "n": 2,
+     "por_100_calle": 0.03,
+     "junto_muro": 0.0,
+     "junto_puerta": 0.0,
+     "ids": [
+      [
+       2471,
+       "crate",
+       2
+      ]
+     ]
+    },
+    "flores": {
+     "n": 85,
+     "por_100_calle": 1.16,
+     "junto_muro": 0.09,
+     "junto_puerta": 0.0,
+     "ids": [
+      [
+       6227,
+       "flowers",
+       25
+      ],
+      [
+       3654,
+       "moon flowers",
+       21
+      ],
+      [
+       3656,
+       "white flower",
+       21
+      ],
+      [
+       3655,
+       "moon flower",
+       18
+      ]
+     ]
+    },
+    "fuente": {
+     "n": 4,
+     "por_100_calle": 0.05,
+     "junto_muro": 0.0,
+     "junto_puerta": 0.0,
+     "ids": [
+      [
+       1922,
+       "fountain",
+       1
+      ],
+      [
+       1923,
+       "fountain",
+       1
+      ],
+      [
+       1924,
+       "fountain",
+       1
+      ],
+      [
+       1925,
+       "fountain",
+       1
+      ]
+     ]
+    },
+    "arbol": {
+     "n": 416,
+     "por_100_calle": 5.65,
+     "junto_muro": 0.01,
+     "junto_puerta": 0.0,
+     "ids": [
+      [
+       3621,
+       "beech",
+       75
+      ],
+      [
+       3614,
+       "fir tree",
+       70
+      ],
+      [
+       3617,
+       "plum tree",
+       56
+      ],
+      [
+       3622,
+       "poplar",
+       56
+      ]
+     ]
+    },
+    "arbusto": {
+     "n": 63,
+     "por_100_calle": 0.86,
+     "junto_muro": 0.06,
+     "junto_puerta": 0.0,
+     "ids": [
+      [
+       3681,
+       "bush",
+       63
+      ]
+     ]
+    }
+   },
+   "luz_exterior": {
+    "n": 52,
+    "desde_calle": {
+     "p50": 3.0,
+     "p90": 24.1,
+     "p99": 41.7
+    },
+    "max": 43,
+    "vecina_mas_cercana": {
+     "p25": 7.0,
+     "p50": 7.0,
+     "p75": 9.0
+    }
+   },
+   "buzones": {
+    "n": 1,
+    "casas_por_buzon": 55.0,
+    "pasos_desde_puerta_de_casa": {
+     "p50": 51.5,
+     "p90": 77.1
+    },
+    "max_desde_casa": 95,
+    "pasos_templo": 21,
+    "pasos_deposito": 4,
+    "junto_muro": 1.0,
+    "en_calle": 0.0,
+    "bajo_techo": 1.0
+   },
+   "salas": {
+    "tienda": {
+     "n": 12,
+     "area": {
+      "p25": 35.0,
+      "p50": 40.0,
+      "p75": 56.0
+     },
+     "objetos_por_casilla": {
+      "p25": 0.2,
+      "p50": 0.3,
+      "p75": 0.3
+     },
+     "casillas_por_luz": {
+      "p25": 12.0,
+      "p50": 14.0,
+      "p75": 17.5
+     },
+     "sin_luz": 0.25,
+     "categorias": {
+      "mostrador": {
+       "en_pct_salas": 1.0,
+       "media": 4.1,
+       "ids": [
+        [
+         2318,
+         "counter",
+         18
+        ],
+        [
+         2317,
+         "counter",
+         12
+        ],
+        [
+         2320,
+         "counter",
+         11
+        ],
+        [
+         2321,
+         "counter",
+         5
+        ],
+        [
+         2343,
+         "counter",
+         2
+        ]
+       ]
+      },
+      "antorcha_pared": {
+       "en_pct_salas": 0.75,
+       "media": 2.8,
+       "ids": [
+        [
+         2908,
+         "lit wall lamp",
+         15
+        ],
+        [
+         2910,
+         "lit wall lamp",
+         14
+        ],
+        [
+         2941,
+         "lit torch bearer",
+         2
+        ],
+        [
+         2929,
+         "lit torch bearer",
+         2
+        ]
+       ]
+      },
+      "barril": {
+       "en_pct_salas": 0.67,
+       "media": 1.2,
+       "ids": [
+        [
+         2525,
+         "small cask",
+         6
+        ],
+        [
+         2520,
+         "beer cask",
+         4
+        ],
+        [
+         2521,
+         "wine cask",
+         3
+        ],
+        [
+         8550,
+         "rain barrel",
+         2
+        ]
+       ]
+      },
+      "cartel": {
+       "en_pct_salas": 0.58,
+       "media": 0.6,
+       "ids": [
+        [
+         2602,
+         "blackboard",
+         5
+        ],
+        [
+         2597,
+         "blackboard",
+         2
+        ]
+       ]
+      },
+      "caja": {
+       "en_pct_salas": 0.42,
+       "media": 0.7,
+       "ids": [
+        [
+         116,
+         "crate",
+         5
+        ],
+        [
+         8771,
+         "crate",
+         3
+        ]
+       ]
+      },
+      "cuadro": {
+       "en_pct_salas": 0.25,
+       "media": 0.3,
+       "ids": [
+        [
+         2596,
+         "painting",
+         2
+        ],
+        [
+         2601,
+         "painting",
+         2
+        ]
+       ]
+      },
+      "silla": {
+       "en_pct_salas": 0.25,
+       "media": 1.9,
+       "ids": [
+        [
+         2360,
+         "wooden chair",
+         12
+        ],
+        [
+         2358,
+         "wooden chair",
+         11
+        ]
+       ]
+      },
+      "banco_asiento": {
+       "en_pct_salas": 0.25,
+       "media": 1.0,
+       "ids": [
+        [
+         2370,
+         "bench",
+         6
+        ],
+        [
+         2371,
+         "bench",
+         6
+        ]
+       ]
+      },
+      "estanteria": {
+       "en_pct_salas": 0.17,
+       "media": 0.5,
+       "ids": [
+        [
+         2435,
+         "bookcase",
+         2
+        ],
+        [
+         2436,
+         "bookcase",
+         2
+        ],
+        [
+         2437,
+         "bookcase",
+         1
+        ],
+        [
+         7189,
+         "stone shelf",
+         1
+        ]
+       ]
+      },
+      "estandarte": {
+       "en_pct_salas": 0.17,
+       "media": 0.5,
+       "ids": [
+        [
+         2599,
+         "tapestry",
+         4
+        ],
+        [
+         2600,
+         "tapestry",
+         2
+        ]
+       ]
+      },
+      "lampara": {
+       "en_pct_salas": 0.17,
+       "media": 0.2,
+       "ids": [
+        [
+         8523,
+         "large candelabrum",
+         2
+        ]
+       ]
+      },
+      "horno": {
+       "en_pct_salas": 0.17,
+       "media": 0.2,
+       "ids": [
+        [
+         2535,
+         "oven",
+         2
+        ]
+       ]
+      },
+      "cama": {
+       "en_pct_salas": 0.08,
+       "media": 0.2,
+       "ids": [
+        [
+         2487,
+         "bed",
+         1
+        ],
+        [
+         2488,
+         "bed",
+         1
+        ]
+       ]
+      },
+      "armario": {
+       "en_pct_salas": 0.08,
+       "media": 0.1,
+       "ids": [
+        [
+         2427,
+         "wardrobe",
+         1
+        ]
+       ]
+      }
+     }
+    },
+    "dormitorio": {
+     "n": 1,
+     "area": {
+      "p25": 40.0,
+      "p50": 40.0,
+      "p75": 40.0
+     },
+     "objetos_por_casilla": {
+      "p25": 0.2,
+      "p50": 0.2,
+      "p75": 0.2
+     },
+     "casillas_por_luz": {
+      "p25": 13.3,
+      "p50": 13.3,
+      "p75": 13.3
+     },
+     "sin_luz": 0.0,
+     "categorias": {
+      "antorcha_pared": {
+       "en_pct_salas": 1.0,
+       "media": 3.0,
+       "ids": [
+        [
+         2908,
+         "lit wall lamp",
+         2
+        ],
+        [
+         2910,
+         "lit wall lamp",
+         1
+        ]
+       ]
+      },
+      "silla": {
+       "en_pct_salas": 1.0,
+       "media": 1.0,
+       "ids": [
+        [
+         8521,
+         "heavy wooden chair",
+         1
+        ]
+       ]
+      },
+      "cama": {
+       "en_pct_salas": 1.0,
+       "media": 4.0,
+       "ids": [
+        [
+         2487,
+         "bed",
+         2
+        ],
+        [
+         2488,
+         "bed",
+         2
+        ]
+       ]
+      },
+      "armario": {
+       "en_pct_salas": 1.0,
+       "media": 2.0,
+       "ids": [
+        [
+         2427,
+         "wardrobe",
+         2
+        ]
+       ]
+      }
+     }
+    },
+    "herreria": {
+     "n": 1,
+     "area": {
+      "p25": 35.0,
+      "p50": 35.0,
+      "p75": 35.0
+     },
+     "objetos_por_casilla": {
+      "p25": 0.2,
+      "p50": 0.2,
+      "p75": 0.2
+     },
+     "casillas_por_luz": {
+      "p25": 11.7,
+      "p50": 11.7,
+      "p75": 11.7
+     },
+     "sin_luz": 0.0,
+     "categorias": {
+      "barril": {
+       "en_pct_salas": 1.0,
+       "media": 2.0,
+       "ids": [
+        [
+         30304,
+         "barrel filled with hammers",
+         1
+        ],
+        [
+         8550,
+         "rain barrel",
+         1
+        ]
+       ]
+      },
+      "yunque": {
+       "en_pct_salas": 1.0,
+       "media": 1.0,
+       "ids": [
+        [
+         3458,
+         "anvil",
+         1
+        ]
+       ]
+      },
+      "antorcha_pared": {
+       "en_pct_salas": 1.0,
+       "media": 2.0,
+       "ids": [
+        [
+         2910,
+         "lit wall lamp",
+         1
+        ],
+        [
+         2908,
+         "lit wall lamp",
+         1
+        ]
+       ]
+      },
+      "cartel": {
+       "en_pct_salas": 1.0,
+       "media": 1.0,
+       "ids": [
+        [
+         2602,
+         "blackboard",
+         1
+        ]
+       ]
+      },
+      "estanteria": {
+       "en_pct_salas": 1.0,
+       "media": 1.0,
+       "ids": [
+        [
+         5852,
+         "weapon rack",
+         1
+        ]
+       ]
+      }
+     }
+    },
+    "deposito": {
+     "n": 1,
+     "area": {
+      "p25": 42.0,
+      "p50": 42.0,
+      "p75": 42.0
+     },
+     "objetos_por_casilla": {
+      "p25": 0.3,
+      "p50": 0.3,
+      "p75": 0.3
+     },
+     "casillas_por_luz": {
+      "p25": 42.0,
+      "p50": 42.0,
+      "p75": 42.0
+     },
+     "sin_luz": 0.0,
+     "categorias": {
+      "buzon": {
+       "en_pct_salas": 1.0,
+       "media": 1.0,
+       "ids": [
+        [
+         3501,
+         "mailbox",
+         1
+        ]
+       ]
+      },
+      "deposito": {
+       "en_pct_salas": 1.0,
+       "media": 4.0,
+       "ids": [
+        [
+         3499,
+         "locker",
+         4
+        ]
+       ]
+      },
+      "cubo_basura": {
+       "en_pct_salas": 1.0,
+       "media": 1.0,
+       "ids": [
+        [
+         2526,
+         "dustbin",
+         1
+        ]
+       ]
+      },
+      "antorcha_pared": {
+       "en_pct_salas": 1.0,
+       "media": 1.0,
+       "ids": [
+        [
+         2908,
+         "lit wall lamp",
+         1
+        ]
+       ]
+      },
+      "cartel": {
+       "en_pct_salas": 1.0,
+       "media": 1.0,
+       "ids": [
+        [
+         2602,
+         "blackboard",
+         1
+        ]
+       ]
+      },
+      "mesa": {
+       "en_pct_salas": 1.0,
+       "media": 6.0,
+       "ids": [
+        [
+         2326,
+         "table",
+         2
+        ],
+        [
+         2323,
+         "table",
+         2
+        ],
+        [
+         2327,
+         "table",
+         2
+        ]
+       ]
+      }
+     }
+    },
+    "almacen": {
+     "n": 1,
+     "area": {
+      "p25": 49.0,
+      "p50": 49.0,
+      "p75": 49.0
+     },
+     "objetos_por_casilla": {
+      "p25": 0.3,
+      "p50": 0.3,
+      "p75": 0.3
+     },
+     "casillas_por_luz": {
+      "p25": 16.3,
+      "p50": 16.3,
+      "p75": 16.3
+     },
+     "sin_luz": 0.0,
+     "categorias": {
+      "antorcha_pared": {
+       "en_pct_salas": 1.0,
+       "media": 3.0,
+       "ids": [
+        [
+         2910,
+         "lit wall lamp",
+         2
+        ],
+        [
+         2908,
+         "lit wall lamp",
+         1
+        ]
+       ]
+      },
+      "caja": {
+       "en_pct_salas": 1.0,
+       "media": 10.0,
+       "ids": [
+        [
+         116,
+         "crate",
+         4
+        ],
+        [
+         8771,
+         "crate",
+         3
+        ],
+        [
+         12763,
+         "crate",
+         2
+        ],
+        [
+         14166,
+         "crate",
+         1
+        ]
+       ]
+      },
+      "barril": {
+       "en_pct_salas": 1.0,
+       "media": 4.0,
+       "ids": [
+        [
+         8550,
+         "rain barrel",
+         2
+        ],
+        [
+         2521,
+         "wine cask",
+         1
+        ],
+        [
+         2520,
+         "beer cask",
+         1
+        ]
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "salas_global": {},
+ "arenas": [],
+ "categorias": [
+  [
+   "buzon",
+   "^(ornate )?mailbox$"
+  ],
+  [
+   "farola",
+   "^street lamp$|lamp ?post|^lantern post"
+  ],
+  [
+   "antorcha_pared",
+   "wall torch|torch bearer|wall lamp"
+  ],
+  [
+   "lampara",
+   "\\blamp\\b|candelabrum|candlestick|chandelier|lantern"
+  ],
+  [
+   "cartel",
+   "^(street |advertisement |warning )?sign$|signpost|^notice board|blackboard"
+  ],
+  [
+   "fuente",
+   "fountain"
+  ],
+  [
+   "pozo",
+   "^(draw |marble |large |antic )?well$"
+  ],
+  [
+   "banco_asiento",
+   "^(venorean |knightly )?bench$"
+  ],
+  [
+   "silla",
+   "chair|throne|stool|sofa"
+  ],
+  [
+   "mesa",
+   "\\btable\\b"
+  ],
+  [
+   "barril",
+   "barrel|keg|cask"
+  ],
+  [
+   "caja",
+   "^(old |supply |food |weapons |marked )?crate$|^box$|^chest$|trunk"
+  ],
+  [
+   "flores",
+   "flower|blossom|^(potted|pot of)|plant$|^flowerpot|tulip|rose\\b|lily|sunflower|petunia|bonsai|^christmas tree"
+  ],
+  [
+   "arbol",
+   "\\b(tree|fir|beech|willow|poplar|sycamore|pine|maple|birch|palm|cypress|mangrove|bamboo)\\b"
+  ],
+  [
+   "arbusto",
+   "\\bbush\\b|shrub|hedge|fern|reed"
+  ],
+  [
+   "estatua",
+   "statue|bust\\b|monument|obelisk"
+  ],
+  [
+   "estandarte",
+   "banner|flag|tapestry"
+  ],
+  [
+   "mostrador",
+   "^counter$|^(market )?stand$|stall|^shop counter|vendor"
+  ],
+  [
+   "cama",
+   "(^| )bed$|^bed |bunk"
+  ],
+  [
+   "armario",
+   "wardrobe|cupboard|dresser|drawers|cabinet|chest of drawers"
+  ],
+  [
+   "estanteria",
+   "bookcase|shelf|shelves|rack"
+  ],
+  [
+   "chimenea",
+   "fireplace|chimney"
+  ],
+  [
+   "horno",
+   "^oven|stove|kitchen"
+  ],
+  [
+   "alfombra",
+   "carpet|rug\\b|^mat$"
+  ],
+  [
+   "cuadro",
+   "painting|picture|portrait|mirror"
+  ],
+  [
+   "yunque",
+   "anvil|forge$|smelter|grindstone|bellows"
+  ],
+  [
+   "altar",
+   "altar|\\bpew|prayer|incense|holy water|offering"
+  ],
+  [
+   "deposito",
+   "^locker$|^depot (chest|box)"
+  ],
+  [
+   "libro",
+   "^book|scroll|parchment|inkwell"
+  ],
+  [
+   "cofre_valor",
+   "^(golden |treasure )?chest$|coin|safe"
+  ],
+  [
+   "ancla_barco",
+   "anchor|hawser|bollard|rope|net$|fishing|oar|boat|buoy"
+  ],
+  [
+   "valla",
+   "fence|railing|bollard"
+  ],
+  [
+   "cubo_basura",
+   "dustbin|trash"
+  ],
+  [
+   "maceta",
+   "^(empty )?flower pot|bowl of|flower bowl|basin with"
+  ],
+  [
+   "herramienta",
+   "hammer|saw|pick|shovel|scythe|pitchfork|axe$|hoe"
+  ],
+  [
+   "cuerpo",
+   "dead |remains|skeleton|bones"
+  ]
+ ]
+}

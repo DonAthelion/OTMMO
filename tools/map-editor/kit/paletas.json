@@ -1,0 +1,3454 @@
+{
+ "fuente": "generar_paletas.py sobre reglas-tibia.json",
+ "ciudades": {
+  "Thais": {
+   "muro": [
+    "framework wall",
+    "stone wall",
+    "brick wall"
+   ],
+   "suelo_calle": [
+    "cobblestone",
+    "dirt"
+   ],
+   "suelo_interior": [
+    "wooden floor",
+    "gray stone tiles",
+    "white marble floor"
+   ],
+   "tejado": [
+    "wooden floor",
+    "flat roof",
+    "brick roof, left"
+   ],
+   "tejado_ids": [
+    1152,
+    1158,
+    1159
+   ],
+   "vegetacion": [
+    3681,
+    3682,
+    3617,
+    3614,
+    3688,
+    3657,
+    3892,
+    957
+   ],
+   "vegetacion_brochas": [
+    "alternate trees",
+    "green trees",
+    "birch trees"
+   ],
+   "urbano": {
+    "farola": [
+     2109,
+     2108
+    ],
+    "buzon": [
+     3501
+    ],
+    "cartel": [
+     2021,
+     2017,
+     2022,
+     2012
+    ],
+    "banco_asiento": [
+     2370,
+     2371
+    ],
+    "barril": [
+     8551
+    ],
+    "caja": [
+     2473,
+     2471,
+     116
+    ],
+    "flores": [
+     3657,
+     3654,
+     3656,
+     2981
+    ],
+    "fuente": [
+     1922,
+     1924,
+     1923,
+     1925
+    ],
+    "pozo": [
+     8673,
+     8679,
+     8675,
+     8677
+    ],
+    "arbol": [
+     3682,
+     3617,
+     3614,
+     3620
+    ],
+    "arbusto": [
+     3681,
+     3699,
+     3688,
+     3694
+    ],
+    "estatua": [
+     2026,
+     746
+    ],
+    "estandarte": [
+     8533,
+     22796
+    ],
+    "mostrador": [
+     2342,
+     2343,
+     2317
+    ],
+    "cubo_basura": [
+     2526
+    ],
+    "ancla_barco": [
+     5777,
+     6981
+    ],
+    "mesa": [
+     2319
+    ],
+    "silla": [
+     8519,
+     2360,
+     2358
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 4.0,
+    "construido": 0.505,
+    "casa_p50": 22.0,
+    "manzana_p50": 72.0,
+    "por_100_calle": {
+     "farola": 0.56,
+     "buzon": 0.04,
+     "cartel": 0.76,
+     "banco_asiento": 0.04,
+     "barril": 0.01,
+     "caja": 0.14,
+     "flores": 1.32,
+     "fuente": 0.21,
+     "pozo": 0.46,
+     "arbol": 4.89,
+     "arbusto": 3.24,
+     "estatua": 0.03,
+     "estandarte": 0.14,
+     "mostrador": 0.05,
+     "cubo_basura": 0.18,
+     "ancla_barco": 0.04,
+     "mesa": 0.05,
+     "silla": 0.08
+    },
+    "buzones": 6,
+    "luz_desde_calle_p90": 33.0,
+    "terreno": {
+     "hierba": 0.553,
+     "agua": 0.199,
+     "tierra": 0.158,
+     "otro": 0.069,
+     "arena": 0.018,
+     "roca": 0.003
+    },
+    "piso_principal": 7,
+    "subsuelo_vs_superficie": 2.07
+   }
+  },
+  "Rookgaard": {
+   "muro": [
+    "stone wall",
+    "fence",
+    "alabaster wall",
+    "framework wall"
+   ],
+   "suelo_calle": [
+    "dirt",
+    "cobblestone"
+   ],
+   "suelo_interior": [
+    "wooden floor",
+    "cobblestone",
+    "svargrond wooden floor"
+   ],
+   "tejado": [
+    "wooden floor",
+    "mountain ground",
+    "flat roof"
+   ],
+   "tejado_ids": [
+    1152
+   ],
+   "vegetacion": [
+    3681,
+    3682,
+    3614,
+    3699,
+    3617,
+    3688,
+    957,
+    3626
+   ],
+   "vegetacion_brochas": [
+    "alternate trees",
+    "green trees",
+    "birch trees"
+   ],
+   "urbano": {
+    "farola": [
+     2109
+    ],
+    "cartel": [
+     2014,
+     2016,
+     2017,
+     5343
+    ],
+    "flores": [
+     3655,
+     3654,
+     3892,
+     3683
+    ],
+    "pozo": [
+     1930,
+     1931
+    ],
+    "arbol": [
+     3682,
+     3614,
+     3617,
+     3626
+    ],
+    "arbusto": [
+     3681,
+     3699,
+     3688,
+     3694
+    ],
+    "cubo_basura": [
+     2526
+    ],
+    "ancla_barco": [
+     222
+    ],
+    "silla": [
+     620,
+     623,
+     621
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 4.0,
+    "construido": 0.408,
+    "casa_p50": null,
+    "manzana_p50": 60.0,
+    "por_100_calle": {
+     "farola": 0.28,
+     "cartel": 0.37,
+     "flores": 1.84,
+     "pozo": 0.11,
+     "arbol": 10.0,
+     "arbusto": 4.41,
+     "cubo_basura": 0.03,
+     "ancla_barco": 0.03,
+     "silla": 0.2
+    },
+    "buzones": 0,
+    "luz_desde_calle_p90": 29.0,
+    "terreno": {
+     "hierba": 0.5,
+     "agua": 0.29,
+     "tierra": 0.157,
+     "otro": 0.026,
+     "roca": 0.022,
+     "arena": 0.005
+    },
+    "piso_principal": 7,
+    "subsuelo_vs_superficie": 2.3
+   }
+  },
+  "Ab'Dendriel": {
+   "muro": [
+    "wood wall"
+   ],
+   "suelo_calle": [
+    "forest floor",
+    "dirt"
+   ],
+   "suelo_interior": [
+    "dirt",
+    "forest floor",
+    "grass"
+   ],
+   "tejado": [
+    "grimy wooden plank horizontal",
+    "tree leaves",
+    "branch floor"
+   ],
+   "tejado_ids": [],
+   "vegetacion": [
+    3682,
+    3681,
+    3614,
+    18437,
+    3654,
+    18436,
+    3657,
+    3617
+   ],
+   "vegetacion_brochas": [
+    "green trees",
+    "alternate trees"
+   ],
+   "urbano": {
+    "cartel": [
+     2012,
+     2014
+    ],
+    "flores": [
+     3654,
+     3657,
+     3656,
+     3683
+    ],
+    "fuente": [
+     1922,
+     1923,
+     1924,
+     1925
+    ],
+    "arbol": [
+     3682,
+     3614,
+     3617,
+     3616
+    ],
+    "arbusto": [
+     3681,
+     18437,
+     18436,
+     3688
+    ],
+    "estatua": [
+     8008
+    ],
+    "cubo_basura": [
+     2526
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 2.0,
+    "construido": 0.6,
+    "casa_p50": 30.5,
+    "manzana_p50": 122.0,
+    "por_100_calle": {
+     "cartel": 0.09,
+     "flores": 5.15,
+     "fuente": 0.25,
+     "arbol": 17.5,
+     "arbusto": 6.71,
+     "estatua": 0.03,
+     "cubo_basura": 0.06
+    },
+    "buzones": 1,
+    "luz_desde_calle_p90": 97.0,
+    "terreno": {
+     "agua": 0.479,
+     "hierba": 0.285,
+     "otro": 0.13,
+     "tierra": 0.097,
+     "roca": 0.01
+    },
+    "piso_principal": 7,
+    "subsuelo_vs_superficie": 4.17
+   }
+  },
+  "Carlin": {
+   "muro": [
+    "dark framework wall",
+    "stone wall",
+    "limestone wall"
+   ],
+   "suelo_calle": [
+    "dirt",
+    "yellow pavement"
+   ],
+   "suelo_interior": [
+    "carlin wooden floor",
+    "sandstone",
+    "grass"
+   ],
+   "tejado": [
+    "carlin wooden floor",
+    "grass (dark)",
+    "sandstone"
+   ],
+   "tejado_ids": [
+    5034
+   ],
+   "vegetacion": [
+    3682,
+    3681,
+    3614,
+    3621,
+    3617,
+    3615,
+    3622,
+    3616
+   ],
+   "vegetacion_brochas": [
+    "green trees",
+    "alternate trees",
+    "jungle fern"
+   ],
+   "urbano": {
+    "farola": [
+     2109,
+     2108
+    ],
+    "antorcha_pared": [
+     2907,
+     2930,
+     2928
+    ],
+    "buzon": [
+     3501
+    ],
+    "cartel": [
+     2021,
+     2012,
+     2022,
+     2017
+    ],
+    "banco_asiento": [
+     2373,
+     2370,
+     2371,
+     2372
+    ],
+    "barril": [
+     2519,
+     8550,
+     8551
+    ],
+    "caja": [
+     2473,
+     2471
+    ],
+    "flores": [
+     3654,
+     3657,
+     3892,
+     3656
+    ],
+    "fuente": [
+     1922,
+     1923,
+     1924,
+     1925
+    ],
+    "pozo": [
+     8679,
+     8675,
+     1930,
+     1931
+    ],
+    "arbol": [
+     3682,
+     3614,
+     3617,
+     3621
+    ],
+    "arbusto": [
+     3681,
+     3754,
+     3745,
+     3698
+    ],
+    "estatua": [
+     9435,
+     9432,
+     2106,
+     2105
+    ],
+    "estandarte": [
+     9292,
+     2599
+    ],
+    "mostrador": [
+     2342,
+     2343,
+     2317
+    ],
+    "cubo_basura": [
+     2526
+    ],
+    "ancla_barco": [
+     4985,
+     4972
+    ],
+    "mesa": [
+     2319
+    ],
+    "silla": [
+     2358
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 4.0,
+    "construido": 0.445,
+    "casa_p50": 28.0,
+    "manzana_p50": 98.0,
+    "por_100_calle": {
+     "farola": 0.41,
+     "antorcha_pared": 0.04,
+     "buzon": 0.06,
+     "cartel": 0.44,
+     "banco_asiento": 0.13,
+     "barril": 0.08,
+     "caja": 0.06,
+     "flores": 1.86,
+     "fuente": 0.12,
+     "pozo": 0.15,
+     "arbol": 8.07,
+     "arbusto": 4.8,
+     "estatua": 0.19,
+     "estandarte": 0.03,
+     "mostrador": 0.05,
+     "cubo_basura": 0.04,
+     "ancla_barco": 0.02,
+     "mesa": 0.01,
+     "silla": 0.02
+    },
+    "buzones": 10,
+    "luz_desde_calle_p90": 67.0,
+    "terreno": {
+     "hierba": 0.626,
+     "agua": 0.189,
+     "tierra": 0.129,
+     "otro": 0.049,
+     "arena": 0.007,
+     "roca": 0.001
+    },
+    "piso_principal": 7,
+    "subsuelo_vs_superficie": 2.53
+   }
+  },
+  "Kazordoon": {
+   "muro": [
+    "alabaster wall"
+   ],
+   "suelo_calle": [
+    "black marble floor",
+    "white marble floor",
+    "drawbridge"
+   ],
+   "suelo_interior": [
+    "gray stone tiles",
+    "cave",
+    "drab tiled stone floor"
+   ],
+   "tejado": [
+    "mountain",
+    "earth",
+    "grass"
+   ],
+   "tejado_ids": [],
+   "vegetacion": [
+    3698
+   ],
+   "vegetacion_brochas": [],
+   "urbano": {
+    "estatua": [
+     2032
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 2.0,
+    "construido": 0.982,
+    "casa_p50": 27.5,
+    "manzana_p50": 7606.5,
+    "por_100_calle": {
+     "estatua": 0.35
+    },
+    "buzones": 1,
+    "luz_desde_calle_p90": 39.0,
+    "terreno": {
+     "tierra": 0.82,
+     "otro": 0.084,
+     "lava": 0.075,
+     "roca": 0.021
+    },
+    "piso_principal": 9,
+    "subsuelo_vs_superficie": 2.09
+   }
+  },
+  "Venore": {
+   "muro": [
+    "venore brick wall",
+    "venore wall"
+   ],
+   "suelo_calle": [
+    "mossy floor",
+    "muddy floor",
+    "venore muddy floor"
+   ],
+   "suelo_interior": [
+    "drab tiled stone floor",
+    "dark tiled stone floor",
+    "mossy floor"
+   ],
+   "tejado": [
+    "dark tiled stone floor",
+    "parquet floor",
+    "wooden floor"
+   ],
+   "tejado_ids": [],
+   "vegetacion": [
+    3691,
+    3688,
+    3683,
+    3692,
+    3694,
+    3698,
+    3669,
+    3671
+   ],
+   "vegetacion_brochas": [],
+   "urbano": {
+    "cartel": [
+     2012,
+     2016,
+     2013
+    ],
+    "barril": [
+     8551,
+     8552,
+     2519,
+     8553
+    ],
+    "caja": [
+     2471
+    ],
+    "flores": [
+     3691,
+     3683,
+     3692,
+     3657
+    ],
+    "arbol": [
+     3682,
+     15121,
+     958,
+     3619
+    ],
+    "arbusto": [
+     3694,
+     3688,
+     3698,
+     3681
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 2.0,
+    "construido": 0.784,
+    "casa_p50": 99.0,
+    "manzana_p50": 64.0,
+    "por_100_calle": {
+     "cartel": 0.23,
+     "barril": 0.45,
+     "caja": 0.38,
+     "flores": 8.93,
+     "arbol": 1.2,
+     "arbusto": 5.14
+    },
+    "buzones": 4,
+    "luz_desde_calle_p90": 88.4,
+    "terreno": {
+     "agua": 0.479,
+     "selva": 0.226,
+     "hierba": 0.153,
+     "tierra": 0.118,
+     "otro": 0.023,
+     "roca": 0.0
+    },
+    "piso_principal": 7,
+    "subsuelo_vs_superficie": 1.61
+   }
+  },
+  "Ankrahmun": {
+   "muro": [
+    "egypt wall",
+    "egypt stone wall"
+   ],
+   "suelo_calle": [
+    "sand",
+    "dark sandstone",
+    "sandstone"
+   ],
+   "suelo_interior": [
+    "dark tiled sandstone",
+    "sand",
+    "sandstone"
+   ],
+   "tejado": [
+    "dark tiled sandstone",
+    "stairs",
+    "wooden floor"
+   ],
+   "tejado_ids": [],
+   "vegetacion": [
+    3698,
+    3639,
+    3669,
+    3671,
+    3670,
+    3672
+   ],
+   "vegetacion_brochas": [
+    "palm trees"
+   ],
+   "urbano": {
+    "buzon": [
+     3501
+    ],
+    "flores": [
+     3669
+    ],
+    "fuente": [
+     1922,
+     1923,
+     1924,
+     1925
+    ],
+    "arbol": [
+     3639
+    ],
+    "arbusto": [
+     3698
+    ],
+    "estatua": [
+     2189,
+     2034,
+     2033
+    ],
+    "estandarte": [
+     22796
+    ],
+    "cubo_basura": [
+     2526
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 5.0,
+    "construido": 0.502,
+    "casa_p50": 26.0,
+    "manzana_p50": 182.0,
+    "por_100_calle": {
+     "buzon": 0.06,
+     "flores": 0.01,
+     "fuente": 0.08,
+     "arbol": 0.2,
+     "arbusto": 0.23,
+     "estatua": 0.28,
+     "estandarte": 0.01,
+     "cubo_basura": 0.17
+    },
+    "buzones": 18,
+    "luz_desde_calle_p90": null,
+    "terreno": {
+     "arena": 0.807,
+     "agua": 0.176,
+     "otro": 0.015,
+     "hierba": 0.002,
+     "roca": 0.0
+    },
+    "piso_principal": 7,
+    "subsuelo_vs_superficie": 3.42
+   }
+  },
+  "Edron": {
+   "muro": [
+    "framework wall",
+    "stone wall",
+    "marble wall"
+   ],
+   "suelo_calle": [
+    "dark cobblestone",
+    "dirt"
+   ],
+   "suelo_interior": [
+    "wooden floor",
+    "gray stone tiles",
+    "white marble floor"
+   ],
+   "tejado": [
+    "gray stone tiles",
+    "mountain",
+    "wooden floor"
+   ],
+   "tejado_ids": [
+    1152
+   ],
+   "vegetacion": [
+    3681,
+    3682,
+    3614,
+    3615,
+    3616,
+    3617,
+    3622,
+    3619
+   ],
+   "vegetacion_brochas": [
+    "green trees",
+    "alternate trees"
+   ],
+   "urbano": {
+    "farola": [
+     2109,
+     2108
+    ],
+    "buzon": [
+     3501
+    ],
+    "cartel": [
+     2022,
+     2012,
+     2021,
+     2014
+    ],
+    "banco_asiento": [
+     2372,
+     2373,
+     2370,
+     2371
+    ],
+    "flores": [
+     3657,
+     3892,
+     3667,
+     3654
+    ],
+    "fuente": [
+     1922,
+     1924,
+     1925,
+     1923
+    ],
+    "pozo": [
+     1930,
+     1931
+    ],
+    "arbol": [
+     3682,
+     3616,
+     3619,
+     3614
+    ],
+    "arbusto": [
+     3681,
+     3698,
+     3699,
+     3694
+    ],
+    "estatua": [
+     8008,
+     7951,
+     7588,
+     7589
+    ],
+    "mostrador": [
+     2342,
+     2343,
+     2317
+    ],
+    "cubo_basura": [
+     2526
+    ],
+    "ancla_barco": [
+     5777,
+     3003
+    ],
+    "silla": [
+     2359,
+     2361
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 3.0,
+    "construido": 0.597,
+    "casa_p50": 24.0,
+    "manzana_p50": 78.5,
+    "por_100_calle": {
+     "farola": 0.46,
+     "buzon": 0.03,
+     "cartel": 0.24,
+     "banco_asiento": 0.27,
+     "flores": 2.23,
+     "fuente": 0.28,
+     "pozo": 0.06,
+     "arbol": 10.43,
+     "arbusto": 6.12,
+     "estatua": 0.16,
+     "mostrador": 0.04,
+     "cubo_basura": 0.21,
+     "ancla_barco": 0.06,
+     "silla": 0.03
+    },
+    "buzones": 7,
+    "luz_desde_calle_p90": 40.0,
+    "terreno": {
+     "agua": 0.518,
+     "hierba": 0.314,
+     "otro": 0.085,
+     "tierra": 0.071,
+     "arena": 0.01,
+     "roca": 0.002
+    },
+    "piso_principal": 7,
+    "subsuelo_vs_superficie": 2.76
+   }
+  },
+  "Darashia": {
+   "muro": [
+    "marble wall",
+    "framework wall"
+   ],
+   "suelo_calle": [
+    "dry earth",
+    "sand",
+    "grass (dark)"
+   ],
+   "suelo_interior": [
+    "white marble floor",
+    "dry earth",
+    "wooden floor"
+   ],
+   "tejado": [
+    "white marble floor",
+    "flat roof",
+    "wooden floor"
+   ],
+   "tejado_ids": [
+    1152,
+    1153,
+    1154
+   ],
+   "vegetacion": [
+    3639,
+    3640,
+    3657,
+    3654,
+    3718,
+    2984,
+    5091,
+    2985
+   ],
+   "vegetacion_brochas": [
+    "palm trees",
+    "banana trees"
+   ],
+   "urbano": {
+    "antorcha_pared": [
+     2931
+    ],
+    "buzon": [
+     3501
+    ],
+    "cartel": [
+     2017
+    ],
+    "banco_asiento": [
+     2370,
+     2371
+    ],
+    "flores": [
+     3657,
+     3654,
+     3656,
+     3667
+    ],
+    "fuente": [
+     1925,
+     1923,
+     1922,
+     1924
+    ],
+    "pozo": [
+     1930,
+     1931
+    ],
+    "arbol": [
+     3639,
+     3640,
+     5091,
+     5095
+    ],
+    "arbusto": [
+     3718,
+     3712,
+     3722
+    ],
+    "estatua": [
+     2028
+    ],
+    "mostrador": [
+     2342,
+     2317
+    ],
+    "cubo_basura": [
+     2526
+    ],
+    "mesa": [
+     2319
+    ],
+    "silla": [
+     2360,
+     2358,
+     2359,
+     2361
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 5.0,
+    "construido": 0.504,
+    "casa_p50": 31.0,
+    "manzana_p50": 122.5,
+    "por_100_calle": {
+     "antorcha_pared": 0.05,
+     "buzon": 0.07,
+     "cartel": 0.05,
+     "banco_asiento": 0.05,
+     "flores": 0.67,
+     "fuente": 0.22,
+     "pozo": 0.19,
+     "arbol": 1.15,
+     "arbusto": 0.17,
+     "estatua": 0.1,
+     "mostrador": 0.07,
+     "cubo_basura": 0.19,
+     "mesa": 0.05,
+     "silla": 0.1
+    },
+    "buzones": 3,
+    "luz_desde_calle_p90": 63.0,
+    "terreno": {
+     "arena": 0.929,
+     "hierba": 0.03,
+     "agua": 0.02,
+     "otro": 0.019,
+     "roca": 0.003
+    },
+    "piso_principal": 7,
+    "subsuelo_vs_superficie": 1.94
+   }
+  },
+  "Liberty Bay": {
+   "muro": [
+    "ruin wall",
+    "marble wall",
+    "croft wall"
+   ],
+   "suelo_calle": [
+    "cobblestone",
+    "dirt",
+    "sand"
+   ],
+   "suelo_interior": [
+    "wooden floor",
+    "white marble floor",
+    "dirt"
+   ],
+   "tejado": [
+    "wooden floor",
+    "flat roof",
+    "white marble floor"
+   ],
+   "tejado_ids": [
+    1152,
+    1197
+   ],
+   "vegetacion": [
+    3639,
+    3747,
+    3754,
+    5396,
+    3744,
+    3681,
+    3743,
+    3748
+   ],
+   "vegetacion_brochas": [
+    "jungle plants",
+    "palm trees",
+    "jungle trees",
+    "jungle fern"
+   ],
+   "urbano": {
+    "farola": [
+     2109,
+     2108
+    ],
+    "buzon": [
+     3501
+    ],
+    "cartel": [
+     2021,
+     2022,
+     5368,
+     5365
+    ],
+    "flores": [
+     3892,
+     3891,
+     3893,
+     3894
+    ],
+    "fuente": [
+     1922,
+     1924,
+     3750,
+     1923
+    ],
+    "pozo": [
+     1930,
+     1931
+    ],
+    "arbol": [
+     3639,
+     3743,
+     5396,
+     5395
+    ],
+    "arbusto": [
+     3747,
+     3754,
+     3744,
+     3681
+    ],
+    "estatua": [
+     2107
+    ],
+    "cubo_basura": [
+     2526
+    ],
+    "ancla_barco": [
+     222,
+     221,
+     1758,
+     1757
+    ],
+    "silla": [
+     623,
+     621
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 4.0,
+    "construido": 0.553,
+    "casa_p50": 26.0,
+    "manzana_p50": 104.0,
+    "por_100_calle": {
+     "farola": 0.36,
+     "buzon": 0.13,
+     "cartel": 0.28,
+     "flores": 0.99,
+     "fuente": 0.09,
+     "pozo": 0.05,
+     "arbol": 1.23,
+     "arbusto": 2.19,
+     "estatua": 0.03,
+     "cubo_basura": 0.13,
+     "ancla_barco": 0.15,
+     "silla": 0.11
+    },
+    "buzones": 12,
+    "luz_desde_calle_p90": 22.0,
+    "terreno": {
+     "hierba": 0.596,
+     "agua": 0.139,
+     "tierra": 0.128,
+     "otro": 0.105,
+     "arena": 0.031,
+     "roca": 0.001
+    },
+    "piso_principal": 7,
+    "subsuelo_vs_superficie": 1.85
+   }
+  },
+  "Port Hope": {
+   "muro": [
+    "bamboo wall"
+   ],
+   "suelo_calle": [
+    "dark wooden floor"
+   ],
+   "suelo_interior": [
+    "dark wooden floor",
+    "wooden floor",
+    "stairs"
+   ],
+   "tejado": [
+    "brown bamboo roof",
+    "dark wooden floor"
+   ],
+   "tejado_ids": [
+    1197,
+    1199,
+    1204,
+    1202
+   ],
+   "vegetacion": [
+    1523,
+    1524,
+    2242,
+    3798,
+    2250,
+    2245,
+    2252,
+    2249
+   ],
+   "vegetacion_brochas": [],
+   "urbano": {
+    "antorcha_pared": [
+     2910
+    ],
+    "buzon": [
+     3508
+    ],
+    "arbol": [
+     1523,
+     1526,
+     1524,
+     1527
+    ],
+    "cubo_basura": [
+     2526
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 2.0,
+    "construido": 0.847,
+    "casa_p50": 34.5,
+    "manzana_p50": 82.5,
+    "por_100_calle": {
+     "antorcha_pared": 0.43,
+     "buzon": 0.14,
+     "arbol": 1.88,
+     "cubo_basura": 0.58
+    },
+    "buzones": 2,
+    "luz_desde_calle_p90": 22.0,
+    "terreno": {
+     "otro": 0.825,
+     "hierba": 0.175
+    },
+    "piso_principal": 6,
+    "subsuelo_vs_superficie": 2.07
+   }
+  },
+  "Svargrond": {
+   "muro": [
+    "wooden wall",
+    "ornamented wooden wall",
+    "fur wall"
+   ],
+   "suelo_calle": [
+    "snow",
+    "dirt",
+    "ice"
+   ],
+   "suelo_interior": [
+    "wooden floor",
+    "dirt",
+    "dark wooden floor"
+   ],
+   "tejado": [
+    "mountain",
+    "wooden floor",
+    "snow"
+   ],
+   "tejado_ids": [
+    1152,
+    1180
+   ],
+   "vegetacion": [
+    6231,
+    6174,
+    6230
+   ],
+   "vegetacion_brochas": [],
+   "urbano": {
+    "buzon": [
+     3508
+    ],
+    "cartel": [
+     5355,
+     5347,
+     5350,
+     5338
+    ],
+    "pozo": [
+     1930,
+     1931
+    ],
+    "cubo_basura": [
+     2526
+    ],
+    "ancla_barco": [
+     6982,
+     6981,
+     1756,
+     4982
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 3.0,
+    "construido": 0.65,
+    "casa_p50": 36.0,
+    "manzana_p50": 113.0,
+    "por_100_calle": {
+     "buzon": 0.26,
+     "cartel": 0.19,
+     "pozo": 0.14,
+     "cubo_basura": 0.14,
+     "ancla_barco": 0.91
+    },
+    "buzones": 16,
+    "luz_desde_calle_p90": 12.0,
+    "terreno": {
+     "agua": 0.428,
+     "nieve": 0.356,
+     "otro": 0.136,
+     "tierra": 0.079,
+     "arena": 0.001,
+     "roca": 0.0
+    },
+    "piso_principal": 7,
+    "subsuelo_vs_superficie": 1.77
+   }
+  },
+  "Yalahar": {
+   "muro": [
+    "marble wall",
+    "stone wall4"
+   ],
+   "suelo_calle": [
+    "sandstone",
+    "dirt"
+   ],
+   "suelo_interior": [
+    "shiny white marble floor3",
+    "shiny white marble floor2",
+    "shiny white marble floor1"
+   ],
+   "tejado": [
+    "mountain",
+    "shiny white marble floor1",
+    "shiny white marble floor3"
+   ],
+   "tejado_ids": [],
+   "vegetacion": [
+    3618,
+    3620,
+    3619,
+    3654,
+    957,
+    3626,
+    3617,
+    3667
+   ],
+   "vegetacion_brochas": [
+    "alternate trees",
+    "birch trees",
+    "green trees",
+    "tree stubs"
+   ],
+   "urbano": {
+    "farola": [
+     8666,
+     8662,
+     8660,
+     8664
+    ],
+    "antorcha_pared": [
+     8834,
+     8832
+    ],
+    "buzon": [
+     3501
+    ],
+    "cartel": [
+     2024,
+     2015,
+     2012,
+     2014
+    ],
+    "banco_asiento": [
+     2372,
+     2373,
+     2370,
+     2371
+    ],
+    "barril": [
+     2523
+    ],
+    "caja": [
+     2472,
+     2471
+    ],
+    "flores": [
+     3654,
+     3667,
+     3666,
+     3656
+    ],
+    "fuente": [
+     1938,
+     1939,
+     1936,
+     1937
+    ],
+    "pozo": [
+     8673,
+     8677,
+     8679,
+     8675
+    ],
+    "arbol": [
+     3620,
+     3618,
+     3619,
+     957
+    ],
+    "arbusto": [
+     3688
+    ],
+    "estatua": [
+     8836,
+     8837
+    ],
+    "estandarte": [
+     8533
+    ],
+    "mostrador": [
+     9101
+    ],
+    "cubo_basura": [
+     2526
+    ],
+    "ancla_barco": [
+     4972,
+     5000,
+     4998,
+     4983
+    ],
+    "silla": [
+     2362,
+     2364,
+     2365,
+     2363
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 4.0,
+    "construido": 0.591,
+    "casa_p50": 138.5,
+    "manzana_p50": 172.0,
+    "por_100_calle": {
+     "farola": 1.56,
+     "antorcha_pared": 0.07,
+     "buzon": 0.07,
+     "cartel": 0.31,
+     "banco_asiento": 0.26,
+     "barril": 0.09,
+     "caja": 0.06,
+     "flores": 0.7,
+     "fuente": 0.4,
+     "pozo": 0.47,
+     "arbol": 4.03,
+     "arbusto": 0.03,
+     "estatua": 0.11,
+     "estandarte": 0.01,
+     "mostrador": 0.03,
+     "cubo_basura": 0.07,
+     "ancla_barco": 0.13,
+     "silla": 0.11
+    },
+    "buzones": 12,
+    "luz_desde_calle_p90": 19.0,
+    "terreno": {
+     "hierba": 0.45,
+     "arena": 0.357,
+     "agua": 0.093,
+     "tierra": 0.04,
+     "roca": 0.033,
+     "otro": 0.026
+    },
+    "piso_principal": 7,
+    "subsuelo_vs_superficie": 1.24
+   }
+  },
+  "Gray Beach": {
+   "muro": [],
+   "suelo_calle": [
+    "deepling marble floor",
+    "blue sea floor",
+    "stairs"
+   ],
+   "suelo_interior": [
+    "deepling marble floor"
+   ],
+   "tejado": [
+    "mountain",
+    "muddy floor",
+    "sea"
+   ],
+   "tejado_ids": [],
+   "vegetacion": [
+    13676,
+    13674
+   ],
+   "vegetacion_brochas": [
+    "deepling plants",
+    "deepling shrubbery"
+   ],
+   "urbano": {
+    "arbol": [
+     13676,
+     13674
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 2.0,
+    "construido": 0.979,
+    "casa_p50": 699.0,
+    "manzana_p50": 87.0,
+    "por_100_calle": {
+     "arbol": 5.56
+    },
+    "buzones": 0,
+    "luz_desde_calle_p90": 6.0,
+    "terreno": {
+     "otro": 0.95,
+     "tierra": 0.025,
+     "agua": 0.025
+    },
+    "piso_principal": 10,
+    "subsuelo_vs_superficie": 2.56
+   }
+  },
+  "Krailos": {
+   "muro": [
+    "fence"
+   ],
+   "suelo_calle": [
+    "krailos dirt"
+   ],
+   "suelo_interior": [
+    "brown sand",
+    "krailos dirt"
+   ],
+   "tejado": [
+    "rock soil"
+   ],
+   "tejado_ids": [],
+   "vegetacion": [
+    22291,
+    22290,
+    22299,
+    22643,
+    22298,
+    22648,
+    3698,
+    22292
+   ],
+   "vegetacion_brochas": [
+    "cactus trees",
+    "tuft palm trees"
+   ],
+   "urbano": {
+    "barril": [
+     2519
+    ],
+    "caja": [
+     2471,
+     2352,
+     2469,
+     12642
+    ],
+    "flores": [
+     22648,
+     22643,
+     22298,
+     22644
+    ],
+    "arbol": [
+     22290,
+     22291,
+     22295,
+     22294
+    ],
+    "arbusto": [
+     3698
+    ],
+    "ancla_barco": [
+     2752
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 5.0,
+    "construido": 0.141,
+    "casa_p50": null,
+    "manzana_p50": 20.0,
+    "por_100_calle": {
+     "barril": 0.13,
+     "caja": 0.56,
+     "flores": 1.69,
+     "arbol": 2.13,
+     "arbusto": 0.31,
+     "ancla_barco": 0.06
+    },
+    "buzones": 0,
+    "luz_desde_calle_p90": 40.0,
+    "terreno": {
+     "otro": 0.598,
+     "hierba": 0.369,
+     "agua": 0.015,
+     "arena": 0.011,
+     "tierra": 0.005,
+     "roca": 0.001
+    },
+    "piso_principal": 7,
+    "subsuelo_vs_superficie": 1.42
+   }
+  },
+  "Rathleton": {
+   "muro": [
+    "oramond wall",
+    "oramond railing2"
+   ],
+   "suelo_calle": [
+    "oramond pavement",
+    "gray stone tiles"
+   ],
+   "suelo_interior": [
+    "dark parquet floor",
+    "oramond marble floor2",
+    "pink stone floor"
+   ],
+   "tejado": [
+    "dark parquet floor",
+    "pink stone floor",
+    "grimy wooden plank vertical"
+   ],
+   "tejado_ids": [
+    20818,
+    20822
+   ],
+   "vegetacion": [
+    3619,
+    7024,
+    3617,
+    17373,
+    3618,
+    18445,
+    3622
+   ],
+   "vegetacion_brochas": [
+    "alternate trees",
+    "venorean flower pots",
+    "ab'dendriel trees",
+    "green trees"
+   ],
+   "urbano": {
+    "barril": [
+     8552,
+     8551,
+     8550
+    ],
+    "caja": [
+     2471
+    ],
+    "arbol": [
+     3619,
+     7024,
+     3617,
+     3618
+    ],
+    "ancla_barco": [
+     3003
+    ],
+    "mesa": [
+     2353
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 4.0,
+    "construido": 0.845,
+    "casa_p50": 169.0,
+    "manzana_p50": 70.0,
+    "por_100_calle": {
+     "barril": 1.79,
+     "caja": 0.18,
+     "arbol": 3.05,
+     "ancla_barco": 0.18,
+     "mesa": 0.54
+    },
+    "buzones": 0,
+    "luz_desde_calle_p90": 62.0,
+    "terreno": {
+     "otro": 0.562,
+     "roca": 0.375,
+     "hierba": 0.042,
+     "tierra": 0.022
+    },
+    "piso_principal": 5,
+    "subsuelo_vs_superficie": 1.88
+   }
+  },
+  "Roshamuul": {
+   "muro": [],
+   "suelo_calle": [
+    "muddy sand"
+   ],
+   "suelo_interior": [
+    "muddy sand",
+    "roshamuul pavement"
+   ],
+   "tejado": [
+    "mountain",
+    "terracotta",
+    "rock soil"
+   ],
+   "tejado_ids": [],
+   "vegetacion": [
+    19677,
+    19737,
+    19741,
+    19716,
+    19676,
+    19739,
+    19692,
+    19690
+   ],
+   "vegetacion_brochas": [
+    "gloomy cy press trees",
+    "dusky cypress trees",
+    "dark cypress trees",
+    "green trees"
+   ],
+   "urbano": {
+    "cartel": [
+     2013,
+     5350,
+     5351
+    ],
+    "caja": [
+     2471
+    ],
+    "arbol": [
+     19677,
+     19737,
+     19741,
+     19716
+    ],
+    "estatua": [
+     19807,
+     19806
+    ],
+    "mostrador": [
+     2343,
+     2342
+    ],
+    "cubo_basura": [
+     3140,
+     3137
+    ],
+    "ancla_barco": [
+     1753,
+     6391
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 3.0,
+    "construido": 0.45,
+    "casa_p50": null,
+    "manzana_p50": 59.0,
+    "por_100_calle": {
+     "cartel": 0.14,
+     "caja": 0.09,
+     "arbol": 4.61,
+     "estatua": 0.18,
+     "mostrador": 0.14,
+     "cubo_basura": 0.09,
+     "ancla_barco": 0.09
+    },
+    "buzones": 0,
+    "luz_desde_calle_p90": 9.0,
+    "terreno": {
+     "agua": 0.618,
+     "arena": 0.184,
+     "otro": 0.065,
+     "tierra": 0.04,
+     "roca": 0.032,
+     "hierba": 0.031,
+     "selva": 0.03
+    },
+    "piso_principal": 7,
+    "subsuelo_vs_superficie": 2.46
+   }
+  },
+  "Issavi": {
+   "muro": [
+    "stone wall (bege)",
+    "egypt wall",
+    "blue blocks railing 2",
+    "framework wall"
+   ],
+   "suelo_calle": [
+    "tiled sandstone floor",
+    "sandstone",
+    "ancient paving"
+   ],
+   "suelo_interior": [
+    "tiled sandstone floor",
+    "sandstone",
+    "ancient paving"
+   ],
+   "tejado": [
+    "dark sandstone",
+    "sandstone",
+    "tiled sandstone floor"
+   ],
+   "tejado_ids": [
+    1152
+   ],
+   "vegetacion": [
+    30976,
+    3639,
+    3688,
+    30973,
+    30620,
+    5093,
+    5092,
+    3742
+   ],
+   "vegetacion_brochas": [
+    "palm trees",
+    "banana trees",
+    "jungle trees",
+    "large pearl flower"
+   ],
+   "urbano": {
+    "buzon": [
+     3508
+    ],
+    "cartel": [
+     17730,
+     2012,
+     17797,
+     17733
+    ],
+    "banco_asiento": [
+     2372,
+     2373,
+     2370,
+     2371
+    ],
+    "barril": [
+     8550
+    ],
+    "caja": [
+     2471
+    ],
+    "flores": [
+     30620,
+     30622,
+     3900,
+     30621
+    ],
+    "fuente": [
+     1936,
+     1937,
+     1938,
+     1939
+    ],
+    "pozo": [
+     1930,
+     1931
+    ],
+    "arbol": [
+     3639,
+     5093,
+     5092,
+     3742
+    ],
+    "arbusto": [
+     30976,
+     30973,
+     3688
+    ],
+    "estatua": [
+     30455,
+     30454,
+     2189,
+     30459
+    ],
+    "cubo_basura": [
+     2526
+    ],
+    "ancla_barco": [
+     4972,
+     6391,
+     5000,
+     4979
+    ],
+    "mesa": [
+     2316
+    ],
+    "silla": [
+     2358,
+     2359,
+     2361,
+     10978
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 4.0,
+    "construido": 0.549,
+    "casa_p50": 130.0,
+    "manzana_p50": 118.0,
+    "por_100_calle": {
+     "buzon": 0.08,
+     "cartel": 0.23,
+     "banco_asiento": 0.31,
+     "barril": 0.03,
+     "caja": 0.05,
+     "flores": 0.5,
+     "fuente": 0.23,
+     "pozo": 0.16,
+     "arbol": 1.1,
+     "arbusto": 2.92,
+     "estatua": 0.81,
+     "cubo_basura": 0.16,
+     "ancla_barco": 0.39,
+     "mesa": 0.03,
+     "silla": 0.44
+    },
+    "buzones": 6,
+    "luz_desde_calle_p90": 33.0,
+    "terreno": {
+     "arena": 0.351,
+     "otro": 0.307,
+     "agua": 0.302,
+     "hierba": 0.023,
+     "tierra": 0.015,
+     "roca": 0.002
+    },
+    "piso_principal": 7,
+    "subsuelo_vs_superficie": 0.87
+   }
+  },
+  "Cobra Bastion": {
+   "muro": [],
+   "suelo_calle": [
+    "sand",
+    "rock soil"
+   ],
+   "suelo_interior": [
+    "rock soil"
+   ],
+   "tejado": [
+    "ornamented stone floor 1",
+    "mountain",
+    "drab tiled stone floor"
+   ],
+   "tejado_ids": [],
+   "vegetacion": [
+    3639,
+    5397,
+    3760,
+    3756,
+    5393,
+    5394,
+    5398,
+    5091
+   ],
+   "vegetacion_brochas": [
+    "palm trees",
+    "mangrove tree (dead on water)",
+    "jungle umbrella plants",
+    "mangrove tree (on water)"
+   ],
+   "urbano": {
+    "flores": [
+     3760
+    ],
+    "fuente": [
+     3750
+    ],
+    "arbol": [
+     3639,
+     5398,
+     5397,
+     5394
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 4.0,
+    "construido": 0.654,
+    "casa_p50": null,
+    "manzana_p50": 52.0,
+    "por_100_calle": {
+     "flores": 0.24,
+     "fuente": 0.36,
+     "arbol": 3.52
+    },
+    "buzones": 0,
+    "luz_desde_calle_p90": null,
+    "terreno": {
+     "agua": 0.856,
+     "tierra": 0.081,
+     "arena": 0.059,
+     "roca": 0.003,
+     "otro": 0.001
+    },
+    "piso_principal": 7,
+    "subsuelo_vs_superficie": 2.12
+   }
+  },
+  "Bounac": {
+   "muro": [
+    "ruin wall"
+   ],
+   "suelo_calle": [
+    "grass"
+   ],
+   "suelo_interior": [
+    "cave",
+    "drab tiled stone floor"
+   ],
+   "tejado": [
+    "mountain",
+    "drab tiled stone floor",
+    "dark tiled stone floor"
+   ],
+   "tejado_ids": [],
+   "vegetacion": [
+    3681,
+    3682,
+    3614,
+    3617,
+    957,
+    3626,
+    3699,
+    3656
+   ],
+   "vegetacion_brochas": [
+    "green trees",
+    "alternate trees",
+    "birch trees"
+   ],
+   "urbano": {
+    "banco_asiento": [
+     2370,
+     2371
+    ],
+    "barril": [
+     8552,
+     2519
+    ],
+    "caja": [
+     8745
+    ],
+    "flores": [
+     3656,
+     3654
+    ],
+    "arbol": [
+     3614,
+     3682,
+     3617,
+     3626
+    ],
+    "arbusto": [
+     3681
+    ],
+    "ancla_barco": [
+     5778,
+     4986
+    ],
+    "silla": [
+     27899
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 4.0,
+    "construido": 0.717,
+    "casa_p50": null,
+    "manzana_p50": 33.5,
+    "por_100_calle": {
+     "banco_asiento": 0.18,
+     "barril": 0.27,
+     "caja": 0.18,
+     "flores": 0.18,
+     "arbol": 3.97,
+     "arbusto": 0.72,
+     "ancla_barco": 0.18,
+     "silla": 0.09
+    },
+    "buzones": 1,
+    "luz_desde_calle_p90": 100.0,
+    "terreno": {
+     "agua": 0.685,
+     "hierba": 0.271,
+     "tierra": 0.025,
+     "roca": 0.011,
+     "arena": 0.005,
+     "otro": 0.004
+    },
+    "piso_principal": 7,
+    "subsuelo_vs_superficie": 1.62
+   }
+  },
+  "Feyrist": {
+   "muro": [
+    "light stones with grass railing"
+   ],
+   "suelo_calle": [
+    "lush meadow",
+    "stone path grass 1",
+    "lush meadow 2"
+   ],
+   "suelo_interior": [
+    "grass",
+    "stone path grass 1",
+    "lush meadow"
+   ],
+   "tejado": [
+    "mountain",
+    "tree leaves"
+   ],
+   "tejado_ids": [],
+   "vegetacion": [
+    25474,
+    25473,
+    25472,
+    25471,
+    25475,
+    25469,
+    25470,
+    25467
+   ],
+   "vegetacion_brochas": [
+    "tree (beech)",
+    "magical tree (colours)",
+    "fairy tree"
+   ],
+   "urbano": {
+    "flores": [
+     25503,
+     9225,
+     25348,
+     25499
+    ],
+    "fuente": [
+     25411
+    ],
+    "arbol": [
+     25474,
+     25472,
+     25471,
+     25473
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 5.0,
+    "construido": 0.171,
+    "casa_p50": null,
+    "manzana_p50": 58.0,
+    "por_100_calle": {
+     "flores": 2.63,
+     "fuente": 0.04,
+     "arbol": 11.58
+    },
+    "buzones": 0,
+    "luz_desde_calle_p90": 6.0,
+    "terreno": {
+     "hierba": 0.627,
+     "agua": 0.219,
+     "otro": 0.075,
+     "roca": 0.052,
+     "arena": 0.025,
+     "tierra": 0.002
+    },
+    "piso_principal": 7,
+    "subsuelo_vs_superficie": 2.41
+   }
+  },
+  "Marapur": {
+   "muro": [],
+   "suelo_calle": [
+    "rock soil",
+    "stairs"
+   ],
+   "suelo_interior": [
+    "grass (jungle)"
+   ],
+   "tejado": [
+    "mountain"
+   ],
+   "tejado_ids": [],
+   "vegetacion": [
+    38528,
+    38456,
+    38457,
+    5390,
+    5156,
+    3743,
+    38618,
+    38621
+   ],
+   "vegetacion_brochas": [
+    "jungle trees"
+   ],
+   "urbano": {
+    "flores": [
+     38528,
+     3873,
+     3670
+    ],
+    "arbol": [
+     5390,
+     5156,
+     3743
+    ],
+    "arbusto": [
+     3744,
+     3747,
+     3748
+    ],
+    "estatua": [
+     38571
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 2.0,
+    "construido": 0.653,
+    "casa_p50": null,
+    "manzana_p50": 16.5,
+    "por_100_calle": {
+     "flores": 3.41,
+     "arbol": 1.46,
+     "arbusto": 1.46,
+     "estatua": 0.49
+    },
+    "buzones": 0,
+    "luz_desde_calle_p90": null,
+    "terreno": {
+     "otro": 0.61,
+     "tierra": 0.265,
+     "roca": 0.096,
+     "hierba": 0.029
+    },
+    "piso_principal": 6,
+    "subsuelo_vs_superficie": 0.11
+   }
+  },
+  "Candia": {
+   "muro": [
+    "rope wall"
+   ],
+   "suelo_calle": [
+    "grass"
+   ],
+   "suelo_interior": [
+    "wooden floor"
+   ],
+   "tejado": [
+    "wooden floor"
+   ],
+   "tejado_ids": [],
+   "vegetacion": [],
+   "vegetacion_brochas": [],
+   "urbano": {
+    "cartel": [
+     2015,
+     2012,
+     2022,
+     2017
+    ],
+    "mostrador": [
+     24472,
+     24474,
+     24475,
+     24462
+    ],
+    "mesa": [
+     13874,
+     13893,
+     13876,
+     13891
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 4.0,
+    "construido": 0.49,
+    "casa_p50": 130.0,
+    "manzana_p50": 110.0,
+    "por_100_calle": {
+     "cartel": 0.25,
+     "mostrador": 0.37,
+     "mesa": 0.56
+    },
+    "buzones": 0,
+    "luz_desde_calle_p90": 29.0,
+    "terreno": {
+     "agua": 0.713,
+     "otro": 0.212,
+     "hierba": 0.071,
+     "roca": 0.004
+    },
+    "piso_principal": 7,
+    "subsuelo_vs_superficie": 3.38
+   }
+  },
+  "Silvertides": {
+   "muro": [],
+   "suelo_calle": [
+    "crystal dirt",
+    "sand"
+   ],
+   "suelo_interior": [
+    "grass (jungle)"
+   ],
+   "tejado": [
+    "mountain",
+    "grass (jungle)",
+    "terracotta"
+   ],
+   "tejado_ids": [],
+   "vegetacion": [
+    3748,
+    3743,
+    3744,
+    3670,
+    3639,
+    3671,
+    3669,
+    3672
+   ],
+   "vegetacion_brochas": [
+    "jungle trees",
+    "jungle plants",
+    "palm trees",
+    "jungle umbrella plants"
+   ],
+   "urbano": {
+    "antorcha_pared": [
+     38533,
+     38623,
+     38529
+    ],
+    "cartel": [
+     2017
+    ],
+    "flores": [
+     3670,
+     3755,
+     3671,
+     3672
+    ],
+    "fuente": [
+     3750
+    ],
+    "arbol": [
+     3743,
+     3639,
+     29332,
+     5092
+    ],
+    "arbusto": [
+     3748,
+     3744,
+     3747
+    ],
+    "mostrador": [
+     2345
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 5.0,
+    "construido": 0.504,
+    "casa_p50": 132.5,
+    "manzana_p50": 216.0,
+    "por_100_calle": {
+     "antorcha_pared": 0.11,
+     "cartel": 0.04,
+     "flores": 2.09,
+     "fuente": 0.26,
+     "arbol": 2.16,
+     "arbusto": 1.16,
+     "mostrador": 0.04
+    },
+    "buzones": 1,
+    "luz_desde_calle_p90": 31.2,
+    "terreno": {
+     "hierba": 0.33,
+     "agua": 0.324,
+     "otro": 0.267,
+     "roca": 0.039,
+     "arena": 0.037,
+     "tierra": 0.004,
+     "lava": 0.0
+    },
+    "piso_principal": 7,
+    "subsuelo_vs_superficie": 0.95
+   }
+  },
+  "Moonfall": {
+   "muro": [],
+   "suelo_calle": [
+    "terracotta",
+    "rock soil"
+   ],
+   "suelo_interior": [
+    "terracotta"
+   ],
+   "tejado": [
+    "mountain",
+    "terracotta"
+   ],
+   "tejado_ids": [],
+   "vegetacion": [
+    3751,
+    30622,
+    38453,
+    38456,
+    38457,
+    38615,
+    38616,
+    38452
+   ],
+   "vegetacion_brochas": [
+    "jungle plants",
+    "bamboo shelf"
+   ],
+   "urbano": {
+    "antorcha_pared": [
+     38531,
+     38529
+    ],
+    "flores": [
+     30622
+    ],
+    "arbol": [
+     38456
+    ],
+    "arbusto": [
+     3751
+    ],
+    "mesa": [
+     2316
+    ]
+   },
+   "cifras": {
+    "ancho_calle_p50": 2.0,
+    "construido": 0.876,
+    "casa_p50": 203.0,
+    "manzana_p50": 78.0,
+    "por_100_calle": {
+     "antorcha_pared": 2.34,
+     "flores": 0.78,
+     "arbol": 0.78,
+     "arbusto": 3.91,
+     "mesa": 0.78
+    },
+    "buzones": 1,
+    "luz_desde_calle_p90": null,
+    "terreno": {
+     "otro": 0.668,
+     "tierra": 0.165,
+     "roca": 0.138,
+     "hierba": 0.027,
+     "agua": 0.003
+    },
+    "piso_principal": 3,
+    "subsuelo_vs_superficie": 0.37
+   }
+  }
+ },
+ "muebles": {
+  "deposito": {
+   "deposito": [
+    3499,
+    3497,
+    3498,
+    3500
+   ],
+   "mostrador": [
+    2321,
+    2318,
+    17389,
+    2342
+   ],
+   "cubo_basura": [
+    2526
+   ],
+   "antorcha_pared": [
+    2908,
+    2910,
+    2907,
+    2931
+   ],
+   "buzon": [
+    3501,
+    3508
+   ],
+   "cartel": [
+    2602,
+    5371,
+    2597,
+    5372
+   ],
+   "flores": [
+    3683,
+    3691,
+    6228,
+    6230
+   ],
+   "estandarte": [
+    17346,
+    17349,
+    8533,
+    17347
+   ],
+   "cofre_valor": [
+    5674,
+    3031,
+    5675,
+    3043
+   ],
+   "caja": [
+    2471,
+    2472,
+    116,
+    2481
+   ],
+   "mesa": [
+    2323,
+    2322,
+    2326,
+    2324
+   ],
+   "estanteria": [
+    6111,
+    5853,
+    6369,
+    2435
+   ],
+   "libro": [
+    2831,
+    3509
+   ],
+   "lampara": [
+    38522,
+    2927
+   ]
+  },
+  "banco": {
+   "mostrador": [
+    2318,
+    17385,
+    17378,
+    2317
+   ],
+   "antorcha_pared": [
+    2910,
+    2908,
+    2931,
+    2929
+   ],
+   "mesa": [
+    2322,
+    2323,
+    2319,
+    2324
+   ],
+   "cartel": [
+    2597,
+    2602,
+    2012,
+    2014
+   ],
+   "cubo_basura": [
+    2526
+   ],
+   "caja": [
+    2472,
+    2471,
+    2469,
+    2473
+   ],
+   "silla": [
+    2358,
+    2360,
+    2359,
+    2419
+   ],
+   "barril": [
+    2523,
+    2520,
+    2519,
+    2522
+   ],
+   "ancla_barco": [
+    3003,
+    3483,
+    4985,
+    4972
+   ],
+   "lampara": [
+    2117,
+    2927,
+    2914,
+    2912
+   ],
+   "estatua": [
+    2026,
+    2199,
+    9438,
+    2189
+   ],
+   "libro": [
+    127,
+    3124,
+    2831,
+    2825
+   ],
+   "flores": [
+    2983,
+    2985,
+    2981,
+    3659
+   ],
+   "armario": [
+    2433,
+    2434,
+    2442
+   ]
+  },
+  "tienda": {
+   "mostrador": [
+    2320,
+    2318,
+    2321,
+    17378
+   ],
+   "antorcha_pared": [
+    2908,
+    2910,
+    2929,
+    8834
+   ],
+   "cartel": [
+    2597,
+    2602,
+    2012,
+    5362
+   ],
+   "silla": [
+    2358,
+    8522,
+    2360,
+    2362
+   ],
+   "mesa": [
+    2319,
+    2346,
+    2350,
+    2316
+   ],
+   "caja": [
+    2472,
+    2471,
+    2473,
+    2469
+   ],
+   "flores": [
+    2983,
+    2981,
+    2985,
+    3655
+   ],
+   "cubo_basura": [
+    2526,
+    3135
+   ],
+   "armario": [
+    2434,
+    2433,
+    17356,
+    2429
+   ],
+   "libro": [
+    3509,
+    127,
+    3124,
+    2816
+   ],
+   "lampara": [
+    2927,
+    12431,
+    2911,
+    2934
+   ],
+   "horno": [
+    2535,
+    2536,
+    2541,
+    3472
+   ],
+   "estandarte": [
+    2652,
+    2599,
+    2600,
+    2606
+   ],
+   "barril": [
+    2523,
+    2525,
+    2519,
+    2522
+   ]
+  },
+  "dormitorio": {
+   "cama": [
+    2487,
+    2488,
+    2493,
+    2494
+   ],
+   "armario": [
+    2434,
+    2433,
+    2427,
+    2428
+   ],
+   "mesa": [
+    2319,
+    2316,
+    2315,
+    17367
+   ],
+   "antorcha_pared": [
+    2908,
+    2910,
+    2909,
+    2907
+   ],
+   "caja": [
+    2472,
+    2469,
+    2473,
+    2471
+   ],
+   "silla": [
+    2360,
+    2359,
+    2358,
+    2361
+   ],
+   "horno": [
+    2535,
+    2536,
+    2540,
+    2538
+   ],
+   "lampara": [
+    2927,
+    2911,
+    2917,
+    2919
+   ],
+   "flores": [
+    2983,
+    2981,
+    2985,
+    3658
+   ],
+   "cuadro": [
+    2596,
+    2601,
+    2614,
+    2615
+   ],
+   "estandarte": [
+    17346,
+    2599,
+    2600,
+    17349
+   ],
+   "estanteria": [
+    2439,
+    2435,
+    2438,
+    2440
+   ],
+   "libro": [
+    127,
+    2827,
+    3124,
+    2830
+   ],
+   "arbol": [
+    1523,
+    1524,
+    2459,
+    2464
+   ]
+  },
+  "almacen": {
+   "caja": [
+    2471,
+    2473,
+    2469,
+    2472
+   ],
+   "barril": [
+    2519,
+    2523,
+    2520,
+    2529
+   ],
+   "antorcha_pared": [
+    2910,
+    2908,
+    2929,
+    2909
+   ],
+   "mesa": [
+    2319,
+    2302,
+    2304,
+    2305
+   ],
+   "ancla_barco": [
+    3003,
+    5777,
+    1755,
+    6391
+   ],
+   "cubo_basura": [
+    2526,
+    3139,
+    3137,
+    3136
+   ],
+   "flores": [
+    2983,
+    2984,
+    2981,
+    3655
+   ],
+   "herramienta": [
+    3460,
+    3461,
+    3462,
+    5789
+   ],
+   "silla": [
+    2358,
+    2360,
+    2354
+   ],
+   "estandarte": [
+    2600,
+    17349,
+    2599
+   ],
+   "lampara": [
+    2927,
+    12431,
+    12434
+   ],
+   "estatua": [
+    2189,
+    30631
+   ],
+   "arbusto": [
+    3754,
+    30973
+   ],
+   "arbol": [
+    3614
+   ]
+  },
+  "cocina": {
+   "horno": [
+    2535,
+    2541,
+    2537,
+    2536
+   ],
+   "mesa": [
+    2319,
+    2303,
+    2302,
+    2306
+   ],
+   "antorcha_pared": [
+    2908,
+    2929,
+    2910,
+    2928
+   ],
+   "caja": [
+    2471,
+    2469,
+    2473,
+    2426
+   ],
+   "barril": [
+    2523,
+    2522,
+    2525,
+    2520
+   ],
+   "silla": [
+    2360,
+    2358,
+    2361,
+    2359
+   ],
+   "arbol": [
+    2466,
+    2459,
+    2465
+   ],
+   "armario": [
+    2433,
+    2434
+   ],
+   "cubo_basura": [
+    2526
+   ],
+   "cuadro": [
+    15524,
+    15526,
+    2622,
+    2596
+   ],
+   "estanteria": [
+    17872,
+    2438,
+    17870
+   ],
+   "herramienta": [
+    3318,
+    5789
+   ],
+   "lampara": [
+    12431
+   ],
+   "ancla_barco": [
+    5542
+   ]
+  },
+  "taberna": {
+   "mesa": [
+    2319,
+    2322,
+    2323,
+    2314
+   ],
+   "mostrador": [
+    2320,
+    2321,
+    17378,
+    17385
+   ],
+   "antorcha_pared": [
+    2908,
+    2910,
+    2929,
+    2931
+   ],
+   "barril": [
+    2523,
+    2519,
+    2525,
+    2522
+   ],
+   "cartel": [
+    2597,
+    2602,
+    5378,
+    5388
+   ],
+   "silla": [
+    2358,
+    2360,
+    2359,
+    2361
+   ],
+   "cubo_basura": [
+    2526
+   ],
+   "caja": [
+    2471,
+    2426,
+    2472,
+    2473
+   ],
+   "horno": [
+    2535,
+    2541,
+    2536,
+    3472
+   ],
+   "armario": [
+    2434,
+    2429,
+    2430,
+    2433
+   ],
+   "lampara": [
+    2927,
+    12434,
+    12431,
+    2917
+   ],
+   "flores": [
+    6225,
+    2983,
+    3668,
+    11462
+   ],
+   "arbol": [
+    17373,
+    2461,
+    6232,
+    6175
+   ],
+   "cama": [
+    2487,
+    2488,
+    2493,
+    2494
+   ]
+  },
+  "herreria": {
+   "yunque": [
+    3458,
+    7843
+   ],
+   "antorcha_pared": [
+    2931,
+    2910,
+    2928,
+    2907
+   ],
+   "caja": [
+    2472,
+    2471
+   ],
+   "cartel": [
+    2597,
+    17736,
+    5385,
+    5383
+   ],
+   "mesa": [
+    2319,
+    12020,
+    12021,
+    12022
+   ],
+   "cubo_basura": [
+    2526
+   ],
+   "mostrador": [
+    2320,
+    2321,
+    2317,
+    2318
+   ],
+   "horno": [
+    2537,
+    2539
+   ],
+   "herramienta": [
+    3274
+   ],
+   "lampara": [
+    2927
+   ],
+   "estanteria": [
+    5853
+   ]
+  },
+  "biblioteca": {
+   "estanteria": [
+    2439,
+    2436,
+    2438,
+    2435
+   ],
+   "antorcha_pared": [
+    2910,
+    2908,
+    2907,
+    28221
+   ],
+   "silla": [
+    2358,
+    2360,
+    17366,
+    2361
+   ],
+   "mesa": [
+    2319,
+    2303,
+    11056,
+    2306
+   ],
+   "armario": [
+    2433,
+    2434,
+    17354
+   ],
+   "lampara": [
+    2927,
+    2911,
+    12431
+   ],
+   "libro": [
+    127,
+    2827,
+    2831,
+    2826
+   ],
+   "flores": [
+    30620,
+    6229,
+    6225,
+    6228
+   ],
+   "cartel": [
+    2023,
+    2597,
+    5333,
+    2017
+   ],
+   "cuadro": [
+    2596,
+    2614,
+    2615,
+    2618
+   ],
+   "arbol": [
+    6178,
+    6180,
+    2460
+   ],
+   "caja": [
+    2471,
+    2473,
+    2469,
+    2472
+   ],
+   "estandarte": [
+    17346,
+    17349,
+    2606,
+    17350
+   ],
+   "estatua": [
+    2026,
+    2063,
+    30458
+   ]
+  },
+  "templo": {
+   "antorcha_pared": [
+    2910,
+    2908,
+    2929,
+    2931
+   ],
+   "estatua": [
+    2189,
+    2034,
+    2033,
+    2027
+   ],
+   "mesa": [
+    2303,
+    2306,
+    2308,
+    2309
+   ],
+   "silla": [
+    2358,
+    2359,
+    2361,
+    2360
+   ],
+   "altar": [
+    3517,
+    3518,
+    3515,
+    3516
+   ],
+   "lampara": [
+    2927,
+    2913,
+    2917
+   ],
+   "flores": [
+    3656,
+    2981,
+    2987,
+    3654
+   ],
+   "estandarte": [
+    8543,
+    9466,
+    2600,
+    2599
+   ],
+   "mostrador": [
+    17378,
+    17385,
+    2321,
+    2318
+   ],
+   "cubo_basura": [
+    2526
+   ],
+   "armario": [
+    2434,
+    2433,
+    2427,
+    2428
+   ],
+   "estanteria": [
+    2435,
+    2437,
+    2436,
+    2438
+   ],
+   "caja": [
+    2472,
+    2469,
+    2471
+   ],
+   "cama": [
+    2487,
+    2488,
+    740,
+    741
+   ]
+  },
+  "sala_estar": {
+   "mesa": [
+    2319,
+    2310,
+    2311,
+    2303
+   ],
+   "silla": [
+    2358,
+    2360,
+    2361,
+    2359
+   ],
+   "antorcha_pared": [
+    2908,
+    2910,
+    2929,
+    2931
+   ],
+   "caja": [
+    2471,
+    2472,
+    2469,
+    2473
+   ],
+   "armario": [
+    2433,
+    2434,
+    2441,
+    17354
+   ],
+   "lampara": [
+    2927,
+    12434,
+    2911
+   ],
+   "cuadro": [
+    2596,
+    2601,
+    2622,
+    2627
+   ],
+   "flores": [
+    2981,
+    2984,
+    6228
+   ],
+   "libro": [
+    127,
+    2825,
+    2826,
+    2816
+   ],
+   "estanteria": [
+    2435,
+    2437,
+    17870
+   ],
+   "estandarte": [
+    9463,
+    9473,
+    9466,
+    2600
+   ],
+   "barril": [
+    2519,
+    2522,
+    2525
+   ],
+   "cartel": [
+    2597
+   ],
+   "alfombra": [
+    4860,
+    4861,
+    4862,
+    4854
+   ]
+  },
+  "gremio": {
+   "antorcha_pared": [
+    2910,
+    2908,
+    2929,
+    2943
+   ],
+   "mostrador": [
+    2320,
+    2318,
+    2345,
+    2321
+   ],
+   "mesa": [
+    2319,
+    2302,
+    2303,
+    2304
+   ],
+   "cartel": [
+    2597,
+    5387
+   ],
+   "silla": [
+    2359,
+    2361,
+    2423
+   ],
+   "arbol": [
+    2456,
+    2455,
+    2463,
+    2457
+   ],
+   "caja": [
+    2473,
+    11810
+   ],
+   "lampara": [
+    12434,
+    2911
+   ],
+   "horno": [
+    2536,
+    2535
+   ],
+   "estandarte": [
+    9476
+   ],
+   "cubo_basura": [
+    2526
+   ],
+   "armario": [
+    2434
+   ],
+   "estanteria": [
+    2435,
+    2436,
+    2437,
+    2438
+   ],
+   "cuadro": [
+    2453
+   ]
+  },
+  "muelle_viaje": {
+   "antorcha_pared": [
+    2908,
+    2937
+   ],
+   "caja": [
+    2471,
+    2469,
+    2480,
+    2485
+   ],
+   "flores": [
+    2981
+   ],
+   "mesa": [
+    2319
+   ],
+   "cama": [
+    2487,
+    2488
+   ],
+   "estanteria": [
+    2435,
+    2436,
+    2437
+   ],
+   "cuadro": [
+    2596
+   ],
+   "silla": [
+    2359
+   ],
+   "horno": [
+    2537
+   ],
+   "libro": [
+    127
+   ],
+   "estandarte": [
+    2600
+   ]
+  }
+ }
+}
