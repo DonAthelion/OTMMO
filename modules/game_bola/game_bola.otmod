@@ -1,6 +1,6 @@
 Module
   name: game_bola
-  description: OT-MMO - bola de cristal (PRUEBA TÉCNICA): mirar a quien transmite, con el retraso que impone el servidor
+  description: OT-MMO - bola de cristal: mirar a quien transmite (con el retraso que impone el servidor) y transmitir
   author: Equipo OT-MMO
   website: https://valdren-online.com
   sandboxed: true

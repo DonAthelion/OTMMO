@@ -42,6 +42,7 @@ Module
     - game_correo
     - game_fotos
     - game_tocadiscos
+    - game_bola
     - game_gremio
     - game_tiendas
     - game_avisos

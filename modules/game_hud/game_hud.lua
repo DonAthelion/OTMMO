@@ -110,6 +110,9 @@ function abrirMas(boton)
     if modules.game_consejos then
         menu:addOption('Libro de la Vigía', function() modules.game_consejos.toggleLibro() end, 'K')
     end
+    if modules.game_bola and modules.game_bola.estaDisponible and modules.game_bola.estaDisponible() then
+        menu:addOption('Bola de cristal: transmitir', function() modules.game_bola.toggleTransmitir() end)
+    end
     menu:addSeparator()
     menu:addOption(barraBloqueada() and 'Desbloquear las barras' or 'Bloquear las barras', alternarBloqueo)
     local ab = modules.game_actionbar
