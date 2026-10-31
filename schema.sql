@@ -780,7 +780,8 @@ CREATE TABLE IF NOT EXISTS `player_rewards` (
 -- Table structure `player_spells`
 CREATE TABLE IF NOT EXISTS `player_spells` (
     `player_id` int(11) NOT NULL,
-    `name` varchar(255) NOT NULL,
+    -- OT-MMO: nombres de hechizo en cp1252 («R\xE9quiem»); en VARCHAR utf8 se rechazaban y se perdía todo el guardado
+    `name` varbinary(255) NOT NULL,
     INDEX `player_id` (`player_id`),
     CONSTRAINT `player_spells_players_fk`
         FOREIGN KEY (`player_id`) REFERENCES `players` (`id`)
