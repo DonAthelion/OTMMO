@@ -35,7 +35,7 @@
 Casas = Casas or {}
 local C = Casas
 
-C.ACTIVAS = false
+C.ACTIVAS = true -- 31-oct: encendidas al publicar el mapa con las casas
 C.NIVEL = 15
 C.DURACION = 3 * 24 * 3600
 C.PRORROGA = 5 * 60

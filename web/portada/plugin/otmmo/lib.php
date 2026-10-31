@@ -21,13 +21,13 @@ function otmmo_clases(): array
 			'rol' => 'Sanador · Apoyo · Daño', 'texto' => 'Mantiene vivo al grupo o hace caer la tormenta.'],
 		'hechicero' => ['vocation' => 1, 'vida' => 180, 'mana' => 180, 'cap' => 400, 'nombre' => 'Hechicero',
 			'rol' => 'Daño mágico', 'texto' => 'Fuego, hielo o maná puro: frágil de cerca, devastador de lejos.'],
-		'cazador' => ['vocation' => 3, 'vida' => 220, 'mana' => 110, 'cap' => 440, 'nombre' => 'Cazador',
+		'cazador' => ['vocation' => 3, 'vida' => 210, 'mana' => 120, 'cap' => 440, 'nombre' => 'Cazador',
 			'rol' => 'Distancia · Mascota', 'texto' => 'Arco, flechas y un lobo fiel. La clase más amable para empezar.'],
 		'brujo' => ['vocation' => 11, 'vida' => 180, 'mana' => 180, 'cap' => 400, 'nombre' => 'Brujo',
 			'rol' => 'Daño en el tiempo · Invocaciones', 'texto' => 'Roba vida, la guarda como ceniza y la gasta en manifestaciones del Pozo.'],
 		'bardo' => ['vocation' => 12, 'vida' => 200, 'mana' => 140, 'cap' => 420, 'nombre' => 'Bardo',
 			'rol' => 'Cuerpo a cuerpo · Distancia · Sanador', 'texto' => 'Sus hechizos son canciones: Ctrl y flechas al pulso. Golpea, hiere a distancia o cura.'],
-		'gunslinger' => ['vocation' => 13, 'vida' => 210, 'mana' => 110, 'cap' => 430, 'nombre' => 'Gunslinger',
+		'gunslinger' => ['vocation' => 13, 'vida' => 220, 'mana' => 100, 'cap' => 440, 'nombre' => 'Gunslinger',
 			'rol' => 'Distancia · Pólvora de ceniza', 'texto' => 'Pistolas, rifle o metralleta. Cuenta las balas y recarga a tiempo: en la franja dorada, pega más.'],
 	];
 }
