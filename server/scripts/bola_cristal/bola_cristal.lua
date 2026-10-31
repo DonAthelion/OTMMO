@@ -45,7 +45,7 @@
 BolaCristal = BolaCristal or {}
 local B = BolaCristal
 
-B.ACTIVO = false
+B.ACTIVO = true -- 31-oct: publicada
 B.OPCODE = 166
 B.ITEM = 3076
 B.RETRASO = 25          -- s; igual para todos, lo impone el servidor
