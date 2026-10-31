@@ -7,6 +7,8 @@
 // ve (términos de la API de YouTube):
 //   · Chrome y Edge: en un <iframe credentialless> encima del lienzo, arriba a la derecha bajo el minimapa. «credentialless» es lo que
 //     deja meter YouTube en una página con COEP require-corp (la que necesita SharedArrayBuffer para el wasm).
+//     El jugador puede plegarlo (solo el vídeo, 200×200, semitransparente), arrastrarlo (se recuerda en localStorage de la
+//     página del juego: el iframe «credentialless» no guarda nada) y cerrarlo (= silenciar ese tocadiscos para él).
 //   · Firefox y Safari no tienen iframes credentialless: aviso pequeño encima del lienzo con «Abrir reproductor», que
 //     abre el mismo reproductor en una ventana aparte (un clic: si no, el navegador la bloquea). Hablan por
 //     BroadcastChannel («valdren-tocadiscos»).
@@ -19,6 +21,19 @@
   var marco = null, listoMarco = false, pendiente = null;
   var canal = null, ventana = null, ventanaViva = 0;
   var aviso = null;
+  var CLAVE_LS = "valdren.tocadiscos.v1";
+  var aj = { plegado: false, pos: null }; // pos: { h: "l"|"r", ox, v: "t"|"b", oy } = esquina más cercana y distancia a ella
+  var cerrado = null;                       // { clave, desde, visto }: el jugador lo cerró; no vuelve hasta que lo use de nuevo
+  var arrastre = null;
+  try {
+    var g = JSON.parse(localStorage.getItem(CLAVE_LS) || "null");
+    if (g && typeof g === "object") {
+      aj.plegado = g.plegado === true;
+      var p = g.pos;
+      if (p && (p.h === "l" || p.h === "r") && (p.v === "t" || p.v === "b") && isFinite(p.ox) && isFinite(p.oy)) aj.pos = { h: p.h, ox: +p.ox, v: p.v, oy: +p.oy };
+    }
+  } catch (e) {}
+  function guardar() { try { localStorage.setItem(CLAVE_LS, JSON.stringify(aj)); } catch (e) {} }
 
   function fs() { return window.FS || (window.Module && window.Module.FS); }
   function canvas() { return document.getElementById("canvas"); }
@@ -36,6 +51,41 @@
       "#tocadiscos-aviso button:hover{background:#D6BA80}";
     document.head.appendChild(s);
   }
+
+  // ── Posición del marco: pegado a la esquina más cercana, siempre dentro de la ventana ─────────────────────────────
+  function vistaAncho() { return document.documentElement.clientWidth || window.innerWidth; }
+  function vistaAlto() { return document.documentElement.clientHeight || window.innerHeight; }
+  function colocar() {
+    if (!marco || arrastre) return;
+    var s = marco.style, p = aj.pos;
+    if (!p) { s.left = s.right = s.top = s.bottom = ""; return; } // sitio de siempre (bajo el minimapa)
+    var r = marco.getBoundingClientRect();
+    p.ox = Math.max(0, Math.min(p.ox, vistaAncho() - r.width));
+    p.oy = Math.max(0, Math.min(p.oy, vistaAlto() - r.height));
+    s.left = p.h === "l" ? p.ox + "px" : "auto"; s.right = p.h === "r" ? p.ox + "px" : "auto";
+    s.top = p.v === "t" ? p.oy + "px" : "auto"; s.bottom = p.v === "b" ? p.oy + "px" : "auto";
+  }
+  function mover(m) {
+    if (!marco) return;
+    var s = marco.style;
+    if (!arrastre) { // al empezar se pasa a left/top en píxeles
+      var r0 = marco.getBoundingClientRect();
+      arrastre = { x: r0.left, y: r0.top };
+      s.right = "auto"; s.bottom = "auto";
+    }
+    var r = marco.getBoundingClientRect();
+    arrastre.x = Math.max(0, Math.min(arrastre.x + (+m.dx || 0), vistaAncho() - r.width));
+    arrastre.y = Math.max(0, Math.min(arrastre.y + (+m.dy || 0), vistaAlto() - r.height));
+    s.left = arrastre.x + "px"; s.top = arrastre.y + "px";
+    if (m.fin) {
+      var w = vistaAncho(), h = vistaAlto(), a = arrastre;
+      arrastre = null;
+      var der = a.x + r.width / 2 > w / 2, aba = a.y + r.height / 2 > h / 2;
+      aj.pos = { h: der ? "r" : "l", ox: der ? w - a.x - r.width : a.x, v: aba ? "b" : "t", oy: aba ? h - a.y - r.height : a.y };
+      guardar(); colocar();
+    }
+  }
+  window.addEventListener("resize", colocar);
 
   // ── Leer y escribir en el FS del juego ───────────────────────────────────────────────────────────────────────
   function leerEstado() {
@@ -77,9 +127,10 @@
     marco.src = PAG + "?modo=iframe";
     listoMarco = false;
     document.body.appendChild(marco);
+    colocar();
   }
   function cerrarMarco() {
-    if (marco) { marco.remove(); marco = null; listoMarco = false; }
+    if (marco) { marco.remove(); marco = null; listoMarco = false; arrastre = null; }
   }
   function aMarco(m) {
     if (!marco) return;
@@ -110,9 +161,16 @@
   // ── Mensajes del reproductor ─────────────────────────────────────────────────────────────────────────────────
   function recibir(m) {
     if (!m || typeof m !== "object") return;
-    if (m.tipo === "hola") { listoMarco = true; ventanaViva = Date.now(); if (estado) enviarEstado(); else if (pendiente) aMarco(pendiente); pendiente = null; }
+    if (m.tipo === "hola") {
+      listoMarco = true; ventanaViva = Date.now();
+      if (marco) marco.contentWindow.postMessage({ tipo: "ajustes", plegado: aj.plegado }, location.origin);
+      if (estado) enviarEstado(); else if (pendiente) aMarco(pendiente); pendiente = null;
+    }
     else if (m.tipo === "orden") orden(m.texto);
-    else if (m.tipo === "tamano" && marco) { marco.style.width = Math.min(420, m.w | 0) + "px"; marco.style.height = Math.min(480, m.h | 0) + "px"; }
+    else if (m.tipo === "tamano" && marco) { marco.style.width = Math.min(420, m.w | 0) + "px"; marco.style.height = Math.min(480, m.h | 0) + "px"; colocar(); }
+    else if (m.tipo === "plegar") { aj.plegado = m.valor === true; guardar(); }
+    else if (m.tipo === "mover" && conIframe) mover(m);
+    else if (m.tipo === "cerrar" && conIframe) { cerrado = { clave: String(m.clave || ""), desde: Date.now(), visto: false }; cerrarMarco(); }
     else if (m.tipo === "foco") { var c = canvas(); if (c) c.focus(); }
     else if (m.tipo === "adios") { ventana = null; ventanaViva = 0; pintarAviso(estado); }
   }
@@ -141,6 +199,13 @@
       if (e) {
         estado = e;
         var hay = e.estado === "suena" || e.estado === "silenciado" || e.estado === "otros";
+        if (e.estado === "nada") cerrado = null;
+        else if (cerrado) {
+          // cerrado = silenciado para él: vuelve cuando lo oye otra vez (Opciones › Sound › Tocadiscos) o usa otro tocadiscos
+          if (e.estado !== "suena") { cerrado.visto = true; hay = false; }
+          else if (cerrado.visto || e.clave !== cerrado.clave || Date.now() - cerrado.desde > 8000) cerrado = null;
+          else hay = false; // todavía el «suena» de antes de que el juego aplicara el silencio
+        }
         if (conIframe) {
           if (hay) { abrirMarco(); enviarEstado(); }
           else cerrarMarco(); // sin canción no hay reproductor (ni escondido)
