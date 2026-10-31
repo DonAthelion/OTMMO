@@ -28,6 +28,11 @@
 --                      «N|motivo» no se puede
 -- Canary no carga los scripts en orden: Talentos, Lanzamiento, Magia, Control, Abatido, Maestro y Cine solo se usan
 -- dentro de funciones.
+--
+-- Identidad frente al Cazador (31-oct, vault OT-MMO/clases/gunslinger.md): RÁFAGA Y RIESGO. Pega en ventanas (recámara
+-- llena, dorada, Duelo, Posición), genera un 25 % más de amenaza (amenaza.lua; el talento de vida de la fila 1 de cada rama
+-- lo quita) y queda expuesto al recargar. NO GASTA MUNICIÓN: su coste es el tiempo de recarga y el encasquillado (nada de aquí quita objetos).
+-- Su aporte al grupo son las BALAS PERFORANTES de sus firmas (Control.perforar: armadura rota, más daño físico para todos).
 
 Gunslinger = Gunslinger or {}
 local G = Gunslinger
@@ -192,6 +197,9 @@ local function terminar(p, res, ms)
 		llenar(p, r.fam, res == "D")
 		if res == "D" then
 			pos:sendMagicEffect(G.EF.dorada)
+			if p:hasLearnedSpell("Carrera del Forajido") then
+				G.carrera(p) -- Carrera del Forajido: la dorada te deja salir corriendo
+			end
 		end
 		enviar(p, ("E|%s|%d"):format(res, ms or 0))
 	end
@@ -295,7 +303,27 @@ local function sangra(p, t, golpes, v)
 	t:getPosition():sendMagicEffect(CONST_ME_DRAWBLOOD)
 end
 
--- Un disparo entero (min, max) con el arma que empuña: como el arco y la flecha de Tibia.
+-- Pólvora por nivel y por familia (31-oct, medido con el duelo de tools/map-editor/balance.sh contra el Cazador del mismo
+-- nivel y tramo; tabla en el vault OT-MMO/clases/gunslinger.md). El disparo de Tibia (0,09 × distancia × ataque) crece
+-- con el cuadrado del nivel, porque la habilidad y el ataque del arma suben a la vez, y los hechizos del Cazador con el
+-- nivel: sin esto, a nivel 90 el Gunslinger hacía 2,1-4,4 veces su daño sostenido. Entre los puntos se interpola. El
+-- rifle, con crítico seguro a 7 casillas, va aparte. Toca a TODOS los disparos (ataque y habilidades «% de un disparo»).
+G.POLVORA = { { 1, 1.0 }, { 20, 0.90 }, { 50, 0.72 }, { 90, 0.42 }, { 100, 0.40 } }
+G.POLVORA_FAMILIA = { pistolas = 1.0, rifle = 0.58, metralleta = 1.0 }
+
+function G.factorPolvora(nivel, fam)
+	local t, f = G.POLVORA, G.POLVORA[#G.POLVORA][2]
+	for i = 1, #t - 1 do
+		if nivel <= t[i + 1][1] then
+			local a, b = t[i], t[i + 1]
+			f = a[2] + (b[2] - a[2]) * math.max(0, nivel - a[1]) / (b[1] - a[1])
+			break
+		end
+	end
+	return f * (G.POLVORA_FAMILIA[fam] or 1)
+end
+
+-- Un disparo entero (min, max) con el arma que empuña: como el arco y la flecha de Tibia, por la pólvora de su nivel.
 function G.danio(p)
 	local it = G.empunada(p)
 	local atk = it and ItemType(it:getId()):getAttack() or 0
@@ -304,8 +332,9 @@ function G.danio(p)
 		atk = it and ATAQUE[it:getId() - G.BASE[fam] + 1] or ATAQUE[1]
 	end
 	local skill = p:getEffectiveSkillLevel(SKILL_DISTANCE)
-	local min = math.floor(p:getLevel() / 5)
-	return min, math.max(min + 1, math.floor(0.09 * skill * atk + p:getLevel() / 5))
+	local f = G.factorPolvora(p:getLevel(), it and G.FAMILIA_ID[it:getId()])
+	local min = math.floor(p:getLevel() / 5 * f)
+	return min, math.max(min + 1, math.floor((0.09 * skill * atk + p:getLevel() / 5) * f))
 end
 
 local function quieto(p, e)
@@ -596,7 +625,7 @@ end
 
 habilidad({ id = 386, nombre = "Doble Tiro", palabras = "doble tiro", nivel = 10, mana = 15, espera = 6, grupo = "attack",
 	alcance = 5, objetivo = true, balas = true, rama = "pistolero", firma = true,
-	texto = "Dos disparos al objetivo y uno a otro enemigo a 3 casillas de él. Gasta 3 balas.",
+	texto = "Dos disparos al objetivo y uno a otro enemigo a 3 casillas de él. Balas Perforantes: cada bala que entra le rompe la armadura (1 carga). Gasta 3 balas.",
 	f = function(p, t)
 		if not deRama(p, "pistolero") then return false, "No conoces esa habilidad." end
 		local o = { mult = Talentos.mult(p, "doble_filo", 0.04) }
@@ -704,6 +733,26 @@ habilidad({ id = 393, nombre = "Cartucho Incendiario", palabras = "cartucho ince
 	f = function(p)
 		estado(p).incendiario = 6
 		p:getPosition():sendMagicEffect(CONST_ME_FIREATTACK)
+		return true
+	end })
+
+-- 394 Carrera del Forajido (31-oct, rediseñada: antes era la Prisa del Cazador con otro nombre): un arranque corto, para
+-- salir de la línea de fuego mientras el arma está lista. Al recargar en la franja dorada sale sola (G.carrera), gratis.
+local SUB_CARRERA = 4979
+function G.carrera(p)
+	local c = Condition(CONDITION_HASTE)
+	c:setParameter(CONDITION_PARAM_SUBID, SUB_CARRERA)
+	c:setParameter(CONDITION_PARAM_TICKS, 3000)
+	c:setParameter(CONDITION_PARAM_SPEED, math.floor(p:getBaseSpeed() * 0.45))
+	p:addCondition(c)
+	p:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+end
+
+habilidad({ id = 394, nombre = "Carrera del Forajido", palabras = "carrera del forajido", nivel = 20, mana = 20, espera = 15,
+	grupo = "support", aprende = true, rama = "",
+	texto = "Corres un 45 % más rápido 3 s. Si la sabes, cada recarga en la franja dorada te la da sola, sin maná ni espera.",
+	f = function(p)
+		G.carrera(p)
 		return true
 	end })
 

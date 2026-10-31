@@ -1,7 +1,9 @@
 -- Sistema de amenaza (aggro), controlado por el servidor.
 --
 -- Cada monstruo con el evento "Amenaza" guarda una tabla jugador -> amenaza y ataca al que más tiene.
---   * Daño:      amenaza = daño × multiplicador de clase (Guardián ×2).
+--   * Daño:      amenaza = daño × multiplicador de clase (Guardián ×2; Gunslinger ×1,25 desde el 31-oct: la pólvora hace
+--                ruido y el que dispara ráfagas se expone; el talento de vida de la fila 1 de cada rama, Cuero de Forajido, Abrigo
+--                de Lona o Mandil de Fundición, lo quita: -7/-14/-20 %).
 --   * Curación:  amenaza = curación efectiva × 0,75 para CADA monstruo que pelea con el curado (22-oct, «los healers
 --                deben generar mucho aggro al curar»; en WoW es ×0,5 repartida: aquí curar pesa más y el tanque
 --                tiene que trabajar para sujetar a los monstruos).
@@ -13,8 +15,9 @@
 
 Amenaza = {}
 
-local GUARDIAN = 4
-local MULT_CLASE = { [GUARDIAN] = 2.0 }
+local GUARDIAN, GUNSLINGER = 4, 13
+local MULT_CLASE = { [GUARDIAN] = 2.0, [GUNSLINGER] = 1.25 }
+local SORDA = { 1, 0.93, 0.86, 0.80 } -- por rango del talento de la fila 1 del Gunslinger (1,25 × 0,8 = 1)
 local MULT_CURACION = 0.75
 local MARGEN_CAMBIO, MARGEN_DISTANCIA = 1.10, 1.30
 local BLOQUEO_PROVOCAR = 4000 -- ms
@@ -159,11 +162,26 @@ function alRecibirDanio.onHealthChange(creature, attacker, primaryDamage, primar
 		-- críticos y «% más daño» de los talentos (server/scripts/talentos/efectos.lua)
 		primaryDamage, secondaryDamage = Talentos.alGolpear(attacker, creature, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
 	end
+	-- Balas Perforantes del Gunslinger (clases/control.lua): la armadura rota sube el daño FÍSICO de todo el grupo y de
+	-- sus mascotas. Va aparte de las marcas (Marca del Cazador: todo el daño, de todos).
+	if creature:isMonster() and attacker and primaryType ~= COMBAT_HEALING and Control and Control.multPerforado then
+		local fp = Control.multPerforado(creature)
+		if fp ~= 1 then
+			if primaryType == COMBAT_PHYSICALDAMAGE then primaryDamage = math.floor(primaryDamage * fp) end
+			if secondaryType == COMBAT_PHYSICALDAMAGE then secondaryDamage = math.floor(secondaryDamage * fp) end
+		end
+	end
+	if not (amo and amo:isPlayer()) and attacker and attacker:isPlayer() and creature:isMonster() and origin ~= ORIGIN_CONDITION
+		and Cazador and Cazador.alGolpear then
+		Cazador.alGolpear(attacker) -- Paso del Rastreador: golpear (no el lobo ni un veneno) le quita la velocidad un momento
+	end
 	if creature:isMonster() and attacker and attacker:isPlayer() and primaryType ~= COMBAT_HEALING then
 		local danio = math.abs(primaryDamage) + math.abs(secondaryDamage)
 		local voz = Talentos and Talentos.mult(attacker, "voz_mando", 0.06) or 1 -- talento Voz de Mando
 		if Talentos then -- Voz de Alarma (Centinela, +6 %/rango) y Paso Silencioso (Trampero, -5 %/rango)
 			voz = voz * Talentos.mult(attacker, "voz_alarma", 0.06) * Talentos.mult(attacker, "paso_silencioso", -0.05)
+				* SORDA[math.min(3, Talentos.rango(attacker, "cuero_forajido") + Talentos.rango(attacker, "abrigo_lona")
+					+ Talentos.rango(attacker, "mandil_fundicion")) + 1] -- la fila 1 de vida de cada rama del Gunslinger
 			if Talentos.multAmenaza then -- Calma de la Tormenta, Bastión Inquebrantable (talentos/efectos.lua)
 				voz = voz * Talentos.multAmenaza(attacker, origin) * extra
 			end

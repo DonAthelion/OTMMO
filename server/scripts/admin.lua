@@ -235,11 +235,12 @@ end
 
 -- Cambio de clase -----------------------------------------------------------------------------------------------------
 -- Base de cada clase a nivel 1: copia de CLASES en server/cuentas/cuentas.py (si cambia allí, cambiar aquí).
+-- (Cazador y Gunslinger también en clases/estadisticas.lua, la migración del 31-oct.)
 local BASE_CLASE = {
 	[1] = { "Hechicero", vida = 180, mana = 180, cap = 400 }, [2] = { "Druida", vida = 200, mana = 160, cap = 420 },
-	[3] = { "Cazador", vida = 220, mana = 110, cap = 440 }, [4] = { "Guardi\225n", vida = 300, mana = 40, cap = 470 },
+	[3] = { "Cazador", vida = 210, mana = 120, cap = 440 }, [4] = { "Guardi\225n", vida = 300, mana = 40, cap = 470 },
 	[11] = { "Brujo", vida = 180, mana = 180, cap = 400 }, [12] = { "Bardo", vida = 200, mana = 140, cap = 420 },
-	[13] = { "Gunslinger", vida = 210, mana = 110, cap = 430 },
+	[13] = { "Gunslinger", vida = 220, mana = 100, cap = 440 },
 }
 
 local function cambiarClase(player, id)
@@ -259,12 +260,15 @@ local function cambiarClase(player, id)
 	end
 	-- 2) clase nueva y vida/maná/capacidad como si hubiera subido con ella (capacidad en centésimas, como Canary)
 	player:setVocation(id)
-	local voc, n = player:getVocation(), player:getLevel() - 1
-	player:setMaxHealth(b.vida + n * voc:getHealthGain())
+	-- Canary da los niveles 2 a 8 con la ganancia de «sin clase» (vocación 0) y desde el 9 la de la clase (31-oct: antes
+	-- se contaban todos con la de la clase y salía de más)
+	local voc, sin = player:getVocation(), Vocation(0)
+	local r, n = math.min(player:getLevel() - 1, 7), math.max(player:getLevel() - 8, 0)
+	player:setMaxHealth(b.vida + r * sin:getHealthGain() + n * voc:getHealthGain())
 	player:addHealth(player:getMaxHealth())
-	player:setMaxMana(b.mana + n * voc:getManaGain())
+	player:setMaxMana(b.mana + r * sin:getManaGain() + n * voc:getManaGain())
 	player:addMana(player:getMaxMana())
-	player:setCapacity(b.cap * 100 + n * voc:getCapacityGain())
+	player:setCapacity(b.cap * 100 + r * sin:getCapacityGain() + n * voc:getCapacityGain())
 	player:save()
 	logger.info("[Admin] {} cambió de clase {} -> {}", player:getName(), antes, id)
 	player:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)

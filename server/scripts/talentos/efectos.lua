@@ -265,7 +265,7 @@ function Talentos.alGolpear(player, target, primary, ptipo, secondary, stipo, or
 	-- Recuperar Flechas (Puntería): la flecha del arco vuelve a la aljaba.
 	local rf = origin == ORIGIN_RANGED and Talentos.rango(player, "recuperar_flechas") or 0
 	if rf > 0 and math.random(100) <= 10 * rf then
-		local aljaba = player:getSlotItem(CONST_SLOT_AMMO)
+		local aljaba = Cazador and Cazador.flechaCargada and Cazador.flechaCargada(player) -- la pila del carcaj (31-oct)
 		if aljaba and aljaba:getCount() < 100 and ItemType(aljaba:getId()):getAmmoType() ~= 0 then
 			aljaba:transform(aljaba:getId(), aljaba:getCount() + 1)
 		end

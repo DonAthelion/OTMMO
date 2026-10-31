@@ -41,10 +41,10 @@ CLASES = {
     "guardian": {"vocation": 4, "vida": 300, "mana": 40, "cap": 470},
     "druida": {"vocation": 2, "vida": 200, "mana": 160, "cap": 420},
     "hechicero": {"vocation": 1, "vida": 180, "mana": 180, "cap": 400},
-    "cazador": {"vocation": 3, "vida": 220, "mana": 110, "cap": 440},
+    "cazador": {"vocation": 3, "vida": 210, "mana": 120, "cap": 440},
     "brujo": {"vocation": 11, "vida": 180, "mana": 180, "cap": 400},
     "bardo": {"vocation": 12, "vida": 200, "mana": 140, "cap": 420},
-    "gunslinger": {"vocation": 13, "vida": 210, "mana": 110, "cap": 430},
+    "gunslinger": {"vocation": 13, "vida": 220, "mana": 100, "cap": 440},
 }
 # El cliente manda el TEXTO del botón elegido: «male/female» o, traducido en es.lua, «hombre/mujer».
 LOOKTYPE = {"male": 128, "female": 136, "hombre": 128, "mujer": 136}

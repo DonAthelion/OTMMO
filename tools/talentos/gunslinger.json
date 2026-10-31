@@ -15,8 +15,8 @@
     "espera_s": 6,
     "carga_ms": 0,
     "alcance": 5,
-    "efecto": "Dos disparos al objetivo y uno a otro enemigo a 3 casillas de él. Gasta 3 balas.",
-    "implementacion": "clases/gunslinger.lua: 386; cada disparo 80 % de un disparo entero."
+    "efecto": "Dos disparos al objetivo y uno a otro enemigo a 3 casillas de él. Balas Perforantes: cada bala que entra rompe 1 carga de armadura. Gasta 3 balas.",
+    "implementacion": "clases/gunslinger.lua: 386; cada disparo 80 % de un disparo entero. Balas Perforantes: Control.perforar (clases/control.lua), +3 % de daño físico de todos por carga, hasta 5, 10 s."
    },
    "talentos": [
     {
@@ -54,9 +54,9 @@
      "tipo": "atributo",
      "icono": 95,
      "requiere": null,
-     "efecto": "Vida máxima +{3/6/10} %.",
+     "efecto": "Vida máxima +{3/6/10} % y generas {7/14/20} % menos amenaza: quita el ruido de la pólvora.",
      "activa": null,
-     "implementacion": "ATRIBUTOS de efectos.lua."
+     "implementacion": "ATRIBUTOS de efectos.lua. Amenaza (31-oct): amenaza.lua, el Gunslinger genera ×1,25 y con 3 rangos vuelve a ×1,0."
     },
     {
      "id": "desenfundar",
@@ -248,8 +248,8 @@
     "espera_s": 8,
     "carga_ms": 1000,
     "alcance": 9,
-    "efecto": "Apuntas 1 s y disparas: gran daño, crítico seguro a 7 casillas o más. Gasta 1 bala.",
-    "implementacion": "clases/gunslinger.lua: 387; 3 disparos enteros."
+    "efecto": "Apuntas 1 s y disparas: gran daño, crítico seguro a 7 casillas o más. Balas Perforantes: 3 cargas de armadura rota. Gasta 1 bala.",
+    "implementacion": "clases/gunslinger.lua: 387; 3 disparos enteros. Balas Perforantes: Control.perforar (clases/control.lua), +3 % de daño físico de todos por carga, hasta 5, 10 s."
    },
    "talentos": [
     {
@@ -287,9 +287,9 @@
      "tipo": "atributo",
      "icono": 131,
      "requiere": null,
-     "efecto": "Vida máxima +{3/6/10} %.",
+     "efecto": "Vida máxima +{3/6/10} % y generas {7/14/20} % menos amenaza: quita el ruido de la pólvora.",
      "activa": null,
-     "implementacion": "ATRIBUTOS de efectos.lua."
+     "implementacion": "ATRIBUTOS de efectos.lua. Amenaza (31-oct): amenaza.lua, el Gunslinger genera ×1,25 y con 3 rangos vuelve a ×1,0."
     },
     {
      "id": "mira_larga",
@@ -481,8 +481,8 @@
     "espera_s": 8,
     "carga_ms": 0,
     "alcance": 0,
-    "efecto": "Barres con la metralleta a los enemigos a 3 casillas: un disparo a cada uno, hasta 6. Gasta una bala por enemigo.",
-    "implementacion": "clases/gunslinger.lua: 388; 90 % de un disparo entero."
+    "efecto": "Barres con la metralleta a los enemigos a 3 casillas: un disparo a cada uno, hasta 6. Balas Perforantes: 2 cargas a cada uno. Gasta una bala por enemigo.",
+    "implementacion": "clases/gunslinger.lua: 388; 90 % de un disparo entero. Balas Perforantes: Control.perforar (clases/control.lua), +3 % de daño físico de todos por carga, hasta 5, 10 s."
    },
    "talentos": [
     {
@@ -520,9 +520,9 @@
      "tipo": "atributo",
      "icono": 104,
      "requiere": null,
-     "efecto": "Vida máxima +{3/6/10} %.",
+     "efecto": "Vida máxima +{3/6/10} % y generas {7/14/20} % menos amenaza: quita el ruido de la pólvora.",
      "activa": null,
-     "implementacion": "ATRIBUTOS de efectos.lua."
+     "implementacion": "ATRIBUTOS de efectos.lua. Amenaza (31-oct): amenaza.lua, el Gunslinger genera ×1,25 y con 3 rangos vuelve a ×1,0."
     },
     {
      "id": "gatillo_largo",

@@ -39,7 +39,7 @@
 		<skill id="5" multiplier="1.5" />
 		<skill id="6" multiplier="1.1" />
 	</vocation>
-	<vocation id="3" clientid="2" baseid="3" name="Cazador" description="un cazador" magicshield="0" gaincap="20" gainhp="10" gainmana="15" gainhpticks="8000" gainhpamount="1" gainmanaticks="4000" gainmanaamount="2" manamultiplier="1.4" attackspeed="2000" basespeed="110" soulmax="100" gainsoulticks="120000" fromvoc="3" avatarlooktype="1594">
+	<vocation id="3" clientid="2" baseid="3" name="Cazador" description="un cazador" magicshield="0" gaincap="20" gainhp="9" gainmana="17" gainhpticks="8000" gainhpamount="1" gainmanaticks="4000" gainmanaamount="2" manamultiplier="1.4" attackspeed="2000" basespeed="110" soulmax="100" gainsoulticks="120000" fromvoc="3" avatarlooktype="1594">
 		<formula meleeDamage="1.0" distDamage="1.0" defense="1.0" armor="1.0" />
 		<mitigation multiplier="1.28" primaryShield="2.08" secondaryShield="1.2" />
 		<pvp damageReceivedMultiplier="1.0" damageDealtMultiplier ="1.0"/>
@@ -177,7 +177,7 @@
 		<skill id="6" multiplier="1.1" />
 	</vocation>
 	<!-- OT-MMO: el Gunslinger (27-oct), como el Cazador: daño a distancia con pólvora de ceniza; server/scripts/clases/gunslinger.lua -->
-	<vocation id="13" clientid="8" baseid="13" name="Gunslinger" description="un gunslinger" magicshield="0" gaincap="20" gainhp="10" gainmana="15" gainhpticks="8000" gainhpamount="1" gainmanaticks="4000" gainmanaamount="2" manamultiplier="1.4" attackspeed="2000" basespeed="110" soulmax="100" gainsoulticks="120000" fromvoc="13" avatarlooktype="1594">
+	<vocation id="13" clientid="8" baseid="13" name="Gunslinger" description="un gunslinger" magicshield="0" gaincap="22" gainhp="11" gainmana="12" gainhpticks="8000" gainhpamount="1" gainmanaticks="4000" gainmanaamount="2" manamultiplier="1.4" attackspeed="2000" basespeed="110" soulmax="100" gainsoulticks="120000" fromvoc="13" avatarlooktype="1594">
 		<formula meleeDamage="1.0" distDamage="1.0" defense="1.0" armor="1.0" />
 		<mitigation multiplier="1.28" primaryShield="2.08" secondaryShield="1.2" />
 		<pvp damageReceivedMultiplier="1.0" damageDealtMultiplier ="1.0"/>

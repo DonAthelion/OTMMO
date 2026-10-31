@@ -1140,7 +1140,20 @@
      "id": 211,
      "precio": null,
      "mision": false,
-     "texto": "30 flechas desde nivel 1 para que el Cazador no se quede sin munición. Van a la aljaba si ya lleva flechas ahí (hasta 100); si no, a la mochila."
+     "texto": "30 flechas desde nivel 1 para que el Cazador no se quede sin munición. Van al carcaj (31-oct) si lo lleva; si no, a la mochila."
+    },
+    {
+     "nombre": "Trampa de Lazo",
+     "palabras": "trampa de lazo",
+     "nivel": 12,
+     "mana": 20,
+     "espera": 15,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 414,
+     "precio": 300,
+     "mision": false,
+     "texto": "Dejas a tus pies un lazo (30 s). El primer enemigo que lo pisa queda inmóvil 2,5 s; a un jefe no lo sujeta: lo frena un 50 % 3 s. No hace daño: es para que la presa no llegue."
     },
     {
      "nombre": "Salto Atrás",
@@ -1169,6 +1182,19 @@
      "texto": "El objetivo recibe un 15 % más de daño de todos durante 10 s."
     },
     {
+     "nombre": "Paso del Rastreador",
+     "palabras": "paso del rastreador",
+     "nivel": 20,
+     "mana": 40,
+     "espera": 2,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 416,
+     "precio": 420,
+     "mision": false,
+     "texto": "La «prisa» del Cazador. 30 s en los que corres un 50 % más rápido MIENTRAS NO GOLPEAS: cada flecha o hechizo que hace daño te quita la velocidad y vuelve 1,5 s después del último golpe (el lobo y los venenos no cuentan). Para recolocarte entre disparos, no para huir disparando."
+    },
+    {
      "nombre": "Disparo Conmocionante",
      "palabras": "disparo conmocionante",
      "nivel": 25,
@@ -1193,6 +1219,19 @@
      "precio": 600,
      "mision": false,
      "texto": "Reemplaza a Disparo Certero (más daño, mismo coste y espera)."
+    },
+    {
+     "nombre": "Trampa de Veneno",
+     "palabras": "trampa de veneno",
+     "nivel": 35,
+     "mana": 30,
+     "espera": 18,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 415,
+     "precio": 525,
+     "mision": false,
+     "texto": "Una trampa a tus pies (30 s). Al pisarla revienta en una nube que envenena el suelo en 3×3 durante 6 s: cada segundo, daño de tierra a cada enemigo que esté dentro (también a los jefes)."
     },
     {
      "nombre": "Disparo Múltiple",
@@ -2112,7 +2151,7 @@
       "palabras": "doble tiro",
       "mana": 15,
       "espera": 6,
-      "texto": "Dos disparos al objetivo y uno a otro enemigo a 3 casillas de él. Gasta 3 balas."
+      "texto": "Dos disparos al objetivo y uno a otro enemigo a 3 casillas de él. Balas Perforantes: cada bala que entra rompe 1 carga de armadura. Gasta 3 balas."
      },
      "activas": [
       {
@@ -2151,7 +2190,7 @@
       "palabras": "disparo de precision",
       "mana": 20,
       "espera": 8,
-      "texto": "Apuntas 1 s y disparas: gran daño, crítico seguro a 7 casillas o más. Gasta 1 bala."
+      "texto": "Apuntas 1 s y disparas: gran daño, crítico seguro a 7 casillas o más. Balas Perforantes: 3 cargas de armadura rota. Gasta 1 bala."
      },
      "activas": [
       {
@@ -2190,7 +2229,7 @@
       "palabras": "barrido",
       "mana": 25,
       "espera": 8,
-      "texto": "Barres con la metralleta a los enemigos a 3 casillas: un disparo a cada uno, hasta 6. Gasta una bala por enemigo."
+      "texto": "Barres con la metralleta a los enemigos a 3 casillas: un disparo a cada uno, hasta 6. Balas Perforantes: 2 cargas a cada uno. Gasta una bala por enemigo."
      },
      "activas": [
       {
@@ -2341,6 +2380,19 @@
      "texto": "Tus 6 próximos disparos llevan pólvora viva: queman al objetivo."
     },
     {
+     "nombre": "Carrera del Forajido",
+     "palabras": "carrera del forajido",
+     "nivel": 20,
+     "mana": 20,
+     "espera": 15,
+     "rama": null,
+     "fuente": "maestro",
+     "id": 394,
+     "precio": 420,
+     "mision": false,
+     "texto": "Corres un 45 % más rápido 3 s. Si la sabes, cada recarga en la franja dorada te la da sola, sin maná ni espera."
+    },
+    {
      "nombre": "Abanico",
      "palabras": "abanico",
      "nivel": 25,
@@ -2478,8 +2530,7 @@
    "nombre": "Prisa",
    "palabras": "prisa",
    "clases": [
-    "guardian",
-    "cazador"
+    "guardian"
    ]
   },
   {
@@ -2508,13 +2559,6 @@
    "palabras": "paso de danza",
    "clases": [
     "bardo"
-   ]
-  },
-  {
-   "nombre": "Carrera del Forajido",
-   "palabras": "carrera del forajido",
-   "clases": [
-    "gunslinger"
    ]
   }
  ],

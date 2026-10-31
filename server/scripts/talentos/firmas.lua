@@ -215,7 +215,8 @@ do
 		if not player or not deRama(player, "punteria") then
 			return false
 		end
-		local municion = player:getSlotItem(CONST_SLOT_AMMO)
+		-- la flecha va en el carcaj (31-oct: antes se miraba la ranura de munición, siempre vacía, y no salía nunca)
+		local municion = Cazador and Cazador.flechaCargada and Cazador.flechaCargada(player)
 		if not municion then
 			player:sendCancelMessage("No te quedan flechas.")
 			return false
@@ -223,7 +224,7 @@ do
 		local id = variant:getNumber()
 		local ms = 2000 - 200 * Talentos.rango(player, "respiracion_contenida")
 		return Lanzamiento.iniciar(player, 204, 20, "Tiro Tensado", ms, function(p)
-			local f = p:getSlotItem(CONST_SLOT_AMMO)
+			local f = Cazador and Cazador.flechaCargada and Cazador.flechaCargada(p)
 			if not f then
 				p:addMana(20)
 				return p:sendCancelMessage("No te quedan flechas.")

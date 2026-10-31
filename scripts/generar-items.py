@@ -625,6 +625,9 @@ FACTOR_RAID = 1.1
 # Daño de las varitas: el de su pareja heroica ×1,1 (va en items.xml).
 DANIO_RAID = {36668: {"fromDamage": 124, "toDamage": 138}, 36669: {"fromDamage": 110, "toDamage": 136}}
 ALCANCE_RAID = {36668: 6, 36669: 6}  # las varitas eldritch de Tibia no traen «range» (se añade)
+# Arcos y ballestas del Cazador (31-oct, vault OT-MMO/clases/cazador.md): +1 casilla de alcance sobre el de Tibia. El
+# Cazador es la clase de la distancia (las pistolas llegan a 5, la metralleta a 4); el rifle del Gunslinger no es arco.
+ALCANCE_ARCO_EXTRA = 1
 # Crafteo de índice 110 (27-oct; vault OT-MMO/equipo/crafteo-110.md): la tercera vía hacia la raid, junto a las heroicas y
 # Aurelia. Cada pieza crafteada vale lo MISMO que su pareja heroica (mismos bonus; armadura/defensa/ataque corregidos para
 # que el total sea igual aunque la base de Tibia cambie): pieza crafteada -> pieza heroica. Las recetas están en
@@ -1126,6 +1129,8 @@ def main():
     for item_id, nuevo in PROPIOS.items():
         xml, n = re.subn(rf'<item id="{item_id}"[^>]*(?<!/)>.*?</item>', lambda m: nuevo, xml, count=1, flags=re.S)
         assert n == 1, item_id
+
+
     xml_otsp, filas_otsp = otsp()
     if xml_otsp:
         corte = xml.rindex("</items>")
@@ -1141,12 +1146,22 @@ def main():
         corte = xml.rindex("</items>")
         xml = xml[:corte] + xml_gs + xml[corte:]
         filas += filas_gs
+    def arco(m):  # arma de distancia que dispara flechas o virotes
+        s = m.group(0)
+        if not re.search(r'key="weaponType" value="distance"', s) or not re.search(r'key="ammo[tT]ype" value="(arrow|bolt)"', s):
+            return s
+        return re.sub(r'(<attribute key="range" value=")(\d+)(")', lambda r: f"{r.group(1)}{int(r.group(2)) + ALCANCE_ARCO_EXTRA}{r.group(3)}", s, count=1)
+
+    antes = xml
+    xml = re.sub(r'<item id="\d+"[^>]*(?<!/)>.*?</item>', arco, xml, flags=re.S)
+    n_arcos = sum(1 for a, b in zip(re.findall(r'key="range" value="(\d+)"', antes), re.findall(r'key="range" value="(\d+)"', xml)) if a != b)
     DESTINO.write_text(xml, encoding="utf-8")
     escribir_semilla(filas)
     tipos = {}
     for f in filas:
         tipos[f["tipo"] or "sin tipo"] = tipos.get(f["tipo"] or "sin tipo", 0) + 1
     print(f"{DESTINO}: {n_equipo} piezas de equipo sin vocación/nivel/bonus de Tibia, {n_est} estaciones fijas, {n_peso} pesos")
+    print(f"Arcos y ballestas: {n_arcos} con +{ALCANCE_ARCO_EXTRA} de alcance")
     print(f"OTSP: {len(filas_otsp)} piezas de equipo, {xml_otsp.count('<item ')} objetos en total")
     print(f"Bardo: {len(filas_bardo)} instrumentos")
     print(f"Gunslinger: {len(filas_gs)} armas")

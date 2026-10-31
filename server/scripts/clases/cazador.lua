@@ -2,6 +2,9 @@
 -- ranura de munición; Maren las vende y Carpintería las fabrica).
 -- Los id de hechizo reutilizan los de Tibia solo para que el cliente muestre icono y tiempo de espera.
 -- Diseño: vault OT-MMO/area-1-10 (decisiones del 21-oct: cazador con mascota, lobo, flechas que se gastan).
+-- Identidad frente al Gunslinger (31-oct, vault OT-MMO/clases/cazador.md): CONSTANCIA Y CONTROL. Daño parejo y paciente
+-- desde más lejos (+1 de alcance con sus arcos, scripts/generar-items.py), trampas que sujetan y envenenan el suelo
+-- (Trampa de Lazo, Trampa de Veneno), la Marca para el grupo y el Paso del Rastreador para recolocarse.
 
 local LOBO = "Lobo Companero"
 
@@ -190,6 +193,34 @@ function Cazador.factorLobo(amo)
 	return (1 + amo:getLevel() / 9) * Talentos.mult(amo, "colmillos_afilados", 0.04)
 end
 
+-- Mordisco de las bestias (31-oct). Antes era el melee del motor (6-16 el lobo, 8-18 el oso), que la armadura del
+-- objetivo resta ANTES de que amenaza.lua lo escale con el nivel del amo: contra armadura 15 o más (los monstruos desde
+-- el nivel 30) el lobo no hacía nada. Ahora muerde por script cada 2 s si está al lado de su objetivo, y la armadura se
+-- resta DESPUÉS de escalar, como a cualquier golpe de un jugador: final = crudo × factor - armadura.
+local MORDISCO = { [LOBO] = { 6, 16 }, [OSO] = { 8, 18 } }
+local ultimoMordisco = {} -- [summonId] = ms
+function Cazador.morder(bestia, amo)
+	local d = MORDISCO[bestia:getName()]
+	local t = d and bestia:getTarget()
+	if not t or t:getHealth() <= 0 or (ultimoMordisco[bestia:getId()] or 0) + 2000 > systemTime() then
+		return
+	end
+	local a, b = bestia:getPosition(), t:getPosition()
+	if a.z ~= b.z or math.max(math.abs(a.x - b.x), math.abs(a.y - b.y)) > 1 then
+		return
+	end
+	ultimoMordisco[bestia:getId()] = systemTime()
+	local armadura = t:isMonster() and t:getType():armor() or 0
+	local bloqueo = armadura > 3 and math.random(math.floor(armadura / 2), armadura - (armadura % 2 + 1)) or (armadura > 0 and 1 or 0)
+	local f = math.max(1, Cazador.factorLobo(amo)) -- amenaza.lua multiplica por esto: se le quita aquí la armadura escalada
+	local crudo = math.max(0, math.random(d[1], d[2]) - bloqueo / f)
+	if crudo >= 1 then
+		doTargetCombatHealth(bestia, t, COMBAT_PHYSICALDAMAGE, -math.floor(crudo), -math.floor(crudo), CONST_ME_BITE, ORIGIN_MELEE)
+	else
+		b:sendMagicEffect(CONST_ME_BLOCKHIT)
+	end
+end
+
 function Cazador.ajustarLobo(lobo, player)
 	local vida = math.floor((60 + player:getLevel() * 12) * Talentos.mult(player, "pelaje_grueso", 0.06))
 	lobo:setMaxHealth(vida)
@@ -247,8 +278,33 @@ do
 	spell:register()
 end
 
--- Crear Flechas: 30 flechas desde nivel 1 para que el Cazador no se quede sin munición (pedido del 22-oct). Van a la
--- aljaba si ya lleva flechas ahí (hasta 100); si no, a la mochila.
+-- Flechas del arco: el motor solo las busca en el CARCAJ de la mano derecha (Player::getQuiverAmmoOfType; con
+-- enablePlayerPutItemInAmmoSlot = false no caben en la ranura de munición). Antes del 31-oct Tiro Tensado, Recuperar
+-- Flechas y Crear Flechas miraban la ranura de munición, que siempre está vacía: Tiro Tensado no salía nunca.
+function Cazador.carcaj(p)
+	local q = p:getSlotItem(CONST_SLOT_RIGHT)
+	if q and q:isContainer() and ItemType(q:getId()):isQuiver() then
+		return q
+	end
+end
+
+-- La pila de munición que dispara el arco (la de la ranura de munición, si alguna vez la hay, o la primera del carcaj).
+function Cazador.flechaCargada(p)
+	local a = p:getSlotItem(CONST_SLOT_AMMO)
+	if a and ItemType(a:getId()):getWeaponType() == WEAPON_AMMO then
+		return a
+	end
+	local q = Cazador.carcaj(p)
+	for i = 0, q and q:getSize() - 1 or -1 do
+		local it = q:getItem(i)
+		if it and ItemType(it:getId()):getWeaponType() == WEAPON_AMMO then
+			return it
+		end
+	end
+end
+
+-- Crear Flechas: 30 flechas desde nivel 1 para que el Cazador no se quede sin munición (pedido del 22-oct). Van al
+-- carcaj (31-oct) si lo lleva; si no, a la mochila.
 do
 	local FLECHA, N = 3447, 30
 	local spell = Spell("instant")
@@ -258,9 +314,9 @@ do
 		if not player then
 			return false
 		end
-		local aljaba = player:getSlotItem(CONST_SLOT_AMMO)
-		if aljaba and aljaba:getId() == FLECHA and aljaba:getCount() + N <= 100 then
-			aljaba:transform(FLECHA, aljaba:getCount() + N)
+		local carcaj = Cazador.carcaj(player)
+		if carcaj and carcaj:addItem(FLECHA, N) then
+			-- al carcaj (se junta con la pila que ya hubiera)
 		elseif not player:addItem(FLECHA, N, false) then
 			player:sendCancelMessage(Cine.limpio("No te caben más flechas."))
 			player:getPosition():sendMagicEffect(CONST_ME_POFF)
@@ -307,7 +363,7 @@ do
 		light = { level = 0, color = 0 },
 		voices = { interval = 8000, chance = 8, { text = "Grrr...", yell = false } },
 		loot = {},
-		attacks = { { name = "melee", interval = 2000, chance = 100, minDamage = -6, maxDamage = -16 } },
+		attacks = {}, -- muerde por script (Cazador.morder): el melee del motor lo paraba la armadura
 		defenses = { defense = 8, armor = 6 },
 		elements = {},
 		immunities = {},
@@ -349,6 +405,11 @@ do
 			if (conLobo[p:getId()] or false) ~= (lobo ~= nil) then
 				conLobo[p:getId()] = lobo ~= nil or nil
 				avisarMascota(p)
+			end
+			for _, s in ipairs(p:getSummons()) do -- las bestias del Cazador muerden por script (Cazador.morder)
+				if Cazador.esBestia(s:getName()) then
+					Cazador.morder(s, p)
+				end
 			end
 			local modo = lobo and modoDe(p)
 			if lobo and modo ~= 1 and not lobo:getTarget() and not p:getTarget() then
@@ -667,6 +728,108 @@ do
 	regC(spell, { nombre = "Flecha del \218ltimo Faro", palabras = "flecha del ultimo faro", id = 241, nivel = 100, espera = 120, mana = 80, alcance = 7 })
 end
 
+-- 414 Trampa de Lazo (nv 12): dejas a tus pies un lazo (30 s). El primer enemigo que lo pisa queda inmóvil 2,5 s; a un
+-- jefe no lo sujeta: lo frena un 50 % 3 s. No hace daño: es para que la presa no llegue (los cepos los arma
+-- talentos/ramas_nuevas.lua, con los del Trampero: hasta 5 por jugador entre todos).
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local p = creature:getPlayer()
+		if not p or not Talentos.ponerTrampa or not Talentos.ponerTrampa(p, p:getPosition(), "lazo", 30000) then
+			creature:sendCancelMessage("Aqu\237 no se puede poner una trampa.")
+			creature:getPosition():sendMagicEffect(CONST_ME_POFF)
+			return false
+		end
+		return true
+	end
+	regC(spell, { nombre = "Trampa de Lazo", palabras = "trampa de lazo", grupo = "support", id = 414, nivel = 12, espera = 15, mana = 20, solo = true })
+end
+
+-- 415 Trampa de Veneno (nv 35): una trampa a tus pies (30 s). Al pisarla revienta en una nube que envenena el suelo en
+-- 3×3 durante 6 s: cada segundo, daño de tierra a cada enemigo que esté dentro (también a los jefes).
+do
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local p = creature:getPlayer()
+		if not p or not Talentos.ponerTrampa or not Talentos.ponerTrampa(p, p:getPosition(), "veneno", 30000) then
+			creature:sendCancelMessage("Aqu\237 no se puede poner una trampa.")
+			creature:getPosition():sendMagicEffect(CONST_ME_POFF)
+			return false
+		end
+		return true
+	end
+	regC(spell, { nombre = "Trampa de Veneno", palabras = "trampa de veneno", grupo = "support", id = 415, nivel = 35, espera = 18, mana = 30, solo = true })
+end
+
+-- 416 Paso del Rastreador (nv 20): la «prisa» del Cazador. 30 s en los que corres un 50 % más rápido MIENTRAS NO
+-- GOLPEAS: cada flecha o hechizo que hace daño te quita la velocidad y vuelve 1,5 s después del último golpe (el lobo y
+-- los venenos no cuentan). Para recolocarte entre disparos, no para huir disparando.
+do
+	local SUB, DURA, F, PAUSA = 4978, 30000, 0.5, 1500
+	local paso = {} -- [pid] = { hasta, golpe, on, vigila }
+
+	local function quitar(p)
+		p:removeCondition(CONDITION_HASTE, CONDITIONID_COMBAT, SUB)
+	end
+
+	function Cazador.alGolpear(p)
+		local e = paso[p:getId()]
+		if e then
+			e.golpe = systemTime()
+			if e.on then
+				quitar(p)
+				e.on = false
+			end
+		end
+	end
+
+	local function vigilar(pid)
+		local p, e = Player(pid), paso[pid]
+		if not p or not e then
+			paso[pid] = nil
+			return
+		end
+		local ahora = systemTime()
+		if ahora >= e.hasta then
+			if e.on then quitar(p) end
+			paso[pid] = nil
+			return
+		end
+		if not e.on and ahora - e.golpe >= PAUSA then
+			local c = Condition(CONDITION_HASTE)
+			c:setParameter(CONDITION_PARAM_SUBID, SUB)
+			c:setParameter(CONDITION_PARAM_TICKS, e.hasta - ahora)
+			c:setParameter(CONDITION_PARAM_SPEED, math.floor(p:getBaseSpeed() * F))
+			p:addCondition(c)
+			e.on = true
+		end
+		addEvent(vigilar, 250, pid)
+	end
+
+	local spell = Spell("instant")
+	function spell.onCastSpell(creature, variant)
+		if not Lanzamiento.permitir(creature) then return false end
+		local p = creature:getPlayer()
+		if not p then return false end
+		local e = paso[p:getId()]
+		if e then
+			e.hasta = systemTime() + DURA
+			if e.on then -- renueva la duración de la que ya corre
+				quitar(p)
+				e.on = false
+			end
+		else
+			paso[p:getId()] = { hasta = systemTime() + DURA, golpe = 0, on = false }
+			addEvent(vigilar, 0, p:getId())
+		end
+		p:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+		return true
+	end
+	regC(spell, { nombre = "Paso del Rastreador", palabras = "paso del rastreador", grupo = "support", id = 416, nivel = 20, espera = 2, mana = 40, solo = true })
+end
+
 -- Puntería · 327 Salva Implacable (activa de la fila 7; antes se llamaba «Andanada», igual que el hechizo de clase 240):
 -- canalizada 6 s, quieto: una flecha por segundo a tu objetivo, cada una como un Disparo Certero al 70 %. Cada una gasta
 -- una flecha (de la aljaba o de la mochila). Moverte, perder el objetivo o quedarte sin flechas la corta (lo disparado se queda).
@@ -756,7 +919,7 @@ do
 			canWalkOnEnergy = true, canWalkOnFire = true, canWalkOnPoison = true,
 		},
 		light = { level = 0, color = 0 }, voices = { interval = 8000, chance = 8, { text = "GRRROAR!", yell = true } },
-		loot = {}, attacks = { { name = "melee", interval = 2000, chance = 100, minDamage = -8, maxDamage = -18 } },
+		loot = {}, attacks = {}, -- muerde por script, como el lobo (Cazador.morder)
 		defenses = { defense = 14, armor = 12 }, elements = {}, immunities = {}, events = {},
 	})
 end

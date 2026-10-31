@@ -6,10 +6,10 @@ local CLASES = {
 	guardian = { vocacion = 4, nombre = "Guardi\225n", vida = 300, mana = 40, arma = 7773, escudo = 3425 }, -- steel axe, dwarven shield
 	druida = { vocacion = 2, nombre = "Druida", vida = 200, mana = 160, arma = 3066 }, -- snakebite rod
 	hechicero = { vocacion = 1, nombre = "Hechicero", vida = 180, mana = 180, arma = 3074 }, -- wand of vortex
-	cazador = { vocacion = 3, nombre = "Cazador", vida = 220, mana = 110, arma = 3350, municion = 3447 }, -- bow + 100 flechas
+	cazador = { vocacion = 3, nombre = "Cazador", vida = 210, mana = 120, arma = 3350, municion = 3447 }, -- bow + 100 flechas
 	brujo = { vocacion = 11, nombre = "Brujo", vida = 180, mana = 180, arma = 3074 }, -- wand of vortex (como el Hechicero)
 	bardo = { vocacion = 12, nombre = "Bardo", vida = 200, mana = 140, arma = 60113 }, -- flauta de caña (instrumento de nivel 1)
-	gunslinger = { vocacion = 13, nombre = "Gunslinger", vida = 210, mana = 110, arma = 60140 }, -- pistolas de chispa (nivel 1)
+	gunslinger = { vocacion = 13, nombre = "Gunslinger", vida = 220, mana = 100, arma = 60140 }, -- pistolas de chispa (nivel 1)
 }
 
 local elegirClase = TalkAction("!clase")

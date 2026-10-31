@@ -161,6 +161,62 @@ function Control.multMarcas(atacante, objetivo)
 	return f
 end
 
+-- Balas Perforantes (Gunslinger, 31-oct; vault OT-MMO/clases/gunslinger.md): las firmas de las tres ramas le rompen la
+-- armadura al objetivo. Cada carga sube un PERFORADO.paso el daño FÍSICO que recibe de TODOS (jugadores y mascotas), hasta
+-- PERFORADO.tope cargas, durante PERFORADO.ms (cada carga nueva lo renueva). Es UNA sola cuenta por monstruo: dos
+-- Gunslinger no la suben al doble, la llenan antes. No hay otras reducciones de armadura en el juego (31-oct); va aparte
+-- de las marcas (la Marca del Cazador sube todo el daño, también el mágico), así que como mucho se multiplican
+-- ×1,15 (marca) × PERFORADO (físico). Lo ve todo el mundo: chispas de armadura al sumar y cada 2 s mientras dura.
+Control.PERFORADO = { paso = 0.03, tope = 5, ms = 10000 }
+local perforados = {} -- [creatureId] = { cargas, hasta }
+
+function Control.perforar(c, n)
+	if not c or not c:isMonster() or c:getHealth() <= 0 then
+		return 0
+	end
+	local P, id, ahora = Control.PERFORADO, c:getId(), systemTime()
+	local e = perforados[id]
+	local nueva = not e or ahora >= e.hasta
+	if nueva then
+		e = { cargas = 0 }
+		perforados[id] = e
+	end
+	e.cargas = math.min(P.tope, e.cargas + (n or 1))
+	e.hasta = ahora + P.ms
+	c:getPosition():sendMagicEffect(e.cargas >= P.tope and CONST_ME_EXPLOSIONHIT or CONST_ME_BLOCKHIT)
+	if nueva then
+		local function latido()
+			local m, x = Creature(id), perforados[id]
+			if not m or not x or systemTime() >= x.hasta then
+				perforados[id] = nil
+				return
+			end
+			m:getPosition():sendMagicEffect(CONST_ME_BLOCKHIT)
+			addEvent(latido, 2000)
+		end
+		addEvent(latido, 2000)
+	end
+	return e.cargas
+end
+
+-- Multiplicador del daño físico que recibe c por las Balas Perforantes (1 si no tiene).
+function Control.multPerforado(c)
+	local e = perforados[c:getId()]
+	if not e then
+		return 1
+	end
+	if systemTime() >= e.hasta then
+		perforados[c:getId()] = nil
+		return 1
+	end
+	return 1 + Control.PERFORADO.paso * e.cargas
+end
+
+function Control.cargasPerforado(c)
+	local e = perforados[c:getId()]
+	return e and systemTime() < e.hasta and e.cargas or 0
+end
+
 -- Pone la espera de otro hechizo (spellId) en ms: las versiones «Gran …» comparten espera con la vieja.
 function Control.espera(player, spellId, ms)
 	if Talentos and Talentos.acortarEspera then

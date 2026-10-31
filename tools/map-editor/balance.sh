@@ -7,6 +7,12 @@
 #   DESDE=N tools/map-editor/balance.sh pasada …          # empieza en el paso N de la ruta (los anteriores, muertos)
 #   tools/map-editor/balance.sh recargar                  # vuelve a copiar server/scripts + bots y reinicia el Canary
 #   tools/map-editor/balance.sh resultado                 # líneas [BOT] de la última pasada
+#   tools/map-editor/balance.sh duelo NIVEL [SEG]          # Cazador (Puntería, Bestias) y Gunslinger (las 3 ramas) del
+#                                                         # mismo nivel contra un muñeco (sonda/bot_duelo.lua); luego
+#                                                         # «resultado». SKILL=N fija la distancia (por defecto 10 + nivel)
+#   tools/map-editor/balance.sh grupo NIVEL [SEG]          # Cazador y dos Pistoleros (uno con Cuero de Forajido, -20 % de amenaza) a UN muñeco
+#                                                         # que dispara al de más amenaza
+#   PROYECTO=otmmo-juego-x tools/map-editor/balance.sh …   # otro arnés a la vez (como probar-juego.sh)
 #
 # Los bots están en sonda/bot_balance.lua; la cabecera sonda/bot_cabecera.lua se antepone en la copia temporal a
 # los scripts que definen hechizos para que los bots puedan lanzarlos sin cliente. El resultado va al log con «[BOT]».
@@ -14,14 +20,17 @@ set -euo pipefail
 AQUI="$(cd "$(dirname "$0")" && pwd)"
 RAIZ="$(cd "$AQUI/../.." && pwd)"
 PJ="$AQUI/probar-juego.sh"
-ESTADO="$AQUI/data/juego-actual"
-dc() { docker compose -p otmmo-juego -f "$(cat "$ESTADO")/compose.yml" "$@"; }
+export PROYECTO="${PROYECTO:-otmmo-juego}"
+ESTADO="$AQUI/data/juego-actual${PROYECTO#otmmo-juego}"
+CLIENTE="otmmo-bot-cliente${PROYECTO#otmmo-juego}"
+dc() { docker compose -p "$PROYECTO" -f "$(cat "$ESTADO")/compose.yml" "$@"; }
 
 preparar() {
   local RUN; RUN="$(cat "$ESTADO")"
   rm -rf "$RUN/scripts"; cp -r "$RAIZ/server/scripts" "$RUN/scripts"
   cp "$AQUI/sonda/prueba_juego.lua" "$RUN/scripts/zz_prueba_juego.lua"
   cp "$AQUI/sonda/bot_balance.lua" "$RUN/scripts/zz_bot_balance.lua"
+  cp "$AQUI/sonda/bot_duelo.lua" "$RUN/scripts/zz_bot_duelo.lua"
   grep -rl 'Spell("instant")' "$RUN/scripts" | while read -r f; do
     { cat "$AQUI/sonda/bot_cabecera.lua"; cat "$f"; } > "$f.tmp" && mv "$f.tmp" "$f"
   done
@@ -51,7 +60,7 @@ recargar)
   echo "recargado" ;;
 pasada)
   D="${2:?dungeon}"; L="${3:?nivel}"; DESDE="${DESDE:-}"
-  docker rm -f otmmo-bot-cliente >/dev/null 2>&1 || true
+  docker rm -f $CLIENTE >/dev/null 2>&1 || true
   [[ "${4:-}" == "--sin-reinicio" ]] || { reiniciar; }
   "$PJ" jugadores >/dev/null
   # habilidades de un personaje que llegó jugando a ese nivel (armas y escudo ~ 10 + 2/nivel)
@@ -87,16 +96,45 @@ for _ in range(20):  # Canary echa a quien no hace nada en 15 min: un «!bot pin
     pasos += [["*", "esperar", 240]] + [[n, "decir", "!bot ping"] for n in ses]
 print(json.dumps({"jugadores": [{"nombre": n, "sesion": f"sesion-qa-{i}"} for n, i in ses.items()], "pasos": pasos, "pausa": 0.8}))
 EOF
-  docker rm -f otmmo-bot-cliente >/dev/null 2>&1 || true
+  docker rm -f $CLIENTE >/dev/null 2>&1 || true
   N="$(openssl rsa -in "$RAIZ/server/canary/key.pem" -noout -modulus 2>/dev/null | cut -d= -f2)"
-  docker run -d --name otmmo-bot-cliente --network otmmo-juego_aislada -v "$AQUI/scripts/cliente_prueba.py:/c/cliente_prueba.py:ro" \
+  docker run -d --name $CLIENTE --network "${PROYECTO}_aislada" -v "$AQUI/scripts/cliente_prueba.py:/c/cliente_prueba.py:ro" \
     -v "$ESC:/c/escenario.json:ro" python:3.12.12-slim python3 -I /c/cliente_prueba.py /c/escenario.json server 7172 "$N" >/dev/null
   date +%s > "$AQUI/data/balance-desde"
-  echo "pasada $D nivel $L en marcha (cliente: otmmo-bot-cliente)" ;;
+  echo "pasada $D nivel $L en marcha (cliente: $CLIENTE)" ;;
+duelo|grupo)
+  MODO="$1"; L="${2:?nivel}"; SEG="${3:-60}"; S="${SKILL:-$((10 + L))}"
+  docker rm -f "$CLIENTE" >/dev/null 2>&1 || true
+  preparar  # copia server/scripts tal como están ahora
+  reiniciar
+  "$PJ" jugadores >/dev/null
+  # tres más: Qa Ocho (Cazador), Qa Nueve y Qa Diez (Gunslinger)
+  for v in "Ocho 3 8" "Nueve 13 9" "Diez 13 10"; do
+    set -- $v
+    "$PJ" sql "INSERT INTO accounts (name, password, email, type, premdays) VALUES ('qa-$3', SHA1('qa'), 'qa-$3@prueba.local', 1, 30);
+      INSERT INTO account_sessions (id, account_id, expires) SELECT SHA2('sesion-qa-$3', 256), id, UNIX_TIMESTAMP() + 86400 FROM accounts WHERE name = 'qa-$3';
+      INSERT INTO players (name, group_id, account_id, level, vocation, health, healthmax, experience, looktype, mana, manamax, town_id, posx, posy, posz, conditions, cap, sex)
+        SELECT 'Qa $1', 1, id, 1, $2, 150, 150, 0, 128, 50, 50, 1, 1512, 1396, 7, '', 400, 1 FROM accounts WHERE name = 'qa-$3';" >/dev/null
+  done
+  "$PJ" sql "UPDATE players SET skill_dist=$S WHERE name LIKE 'Qa %';" >/dev/null
+  ESC="$AQUI/data/duelo-$MODO-$L.json"
+  python3 - "$MODO" "$L" "$SEG" > "$ESC" <<'EOF'
+import json, sys
+modo, L, seg = ("solo" if sys.argv[1] == "duelo" else "grupo"), int(sys.argv[2]), int(sys.argv[3])
+ses = {"Qa Cuatro": 4, "Qa Siete": 7, "Qa Ocho": 8, "Qa Nueve": 9, "Qa Diez": 10}
+pasos = [[n, "decir", f"!qa nivel {L}"] for n in ses]
+pasos += [["*", "esperar", 4], ["Qa Cuatro", "decir", f"!duelo {modo} {L} {seg}"], ["*", "esperar", seg + 20]]
+print(json.dumps({"jugadores": [{"nombre": n, "sesion": f"sesion-qa-{i}"} for n, i in ses.items()], "pasos": pasos, "pausa": 0.8}))
+EOF
+  N="$(openssl rsa -in "$RAIZ/server/canary/key.pem" -noout -modulus 2>/dev/null | cut -d= -f2)"
+  date +%s > "$AQUI/data/balance-desde"
+  docker run --rm --name "$CLIENTE" --network "${PROYECTO}_aislada" -v "$AQUI/scripts/cliente_prueba.py:/c/cliente_prueba.py:ro" \
+    -v "$ESC:/c/escenario.json:ro" python:3.12.12-slim python3 -I /c/cliente_prueba.py /c/escenario.json server 7172 "$N" >/dev/null
+  dc logs --no-color --since "$(( $(date +%s) - $(cat "$AQUI/data/balance-desde") + 5 ))s" server 2>&1 | grep -E "\[BOT\] (DUELO|GRUPO)|attempt to|traceback" | sed 's/^[^|]*| //' ;;
 resultado)
   dc logs --no-color --since "$(( $(date +%s) - $(cat "$AQUI/data/balance-desde") + 5 ))s" server 2>&1 | grep -E "\[BOT\]|attempt to|traceback|\[Dungeon\]" | sed 's/^[^|]*| //' ;;
 parar)
-  docker rm -f otmmo-bot-cliente >/dev/null 2>&1 || true ;;
+  docker rm -f $CLIENTE >/dev/null 2>&1 || true ;;
 *)
   sed -n '2,10p' "$0"; exit 2 ;;
 esac

@@ -37,16 +37,18 @@ Maestro.HECHIZOS = {
 		{ nombre = "Prisa", nivel = 20, precio = 420 },                               -- 15 min × 28/min (la suave)
 	},
 	cazador = {
+		{ nombre = "Trampa de Lazo", nivel = 12, precio = 300 },                       -- 31-oct: 15 min × 20/min
 		{ nombre = "Salto Atr\225s", nivel = 15, precio = 400 },
 		{ nombre = "Marca del Cazador", nivel = 20, precio = 550, mision = true },
 		{ nombre = "Disparo Conmocionante", nivel = 25, precio = 450 },
 		{ nombre = "Gran Disparo Certero", nivel = 30, precio = 600, reemplaza = "Disparo Certero" },
+		{ nombre = "Trampa de Veneno", nivel = 35, precio = 525 },                     -- 31-oct: 15 min × 35/min
 		{ nombre = "Disparo M\250ltiple", nivel = 40, precio = 800, mision = true },
 		{ nombre = "Flecha Envenenada", nivel = 50, precio = 750 },
 		{ nombre = "Ojo de Halc\243n", nivel = 60, precio = 1200, mision = true },
 		{ nombre = "Andanada", nivel = 80, precio = 1200 },
 		{ nombre = "Flecha del \218ltimo Faro", nivel = 100, precio = 3000, mision = true },
-		{ nombre = "Prisa", nivel = 20, precio = 420 },                               -- 15 min × 28/min
+		{ nombre = "Paso del Rastreador", nivel = 20, precio = 420 },                 -- su «prisa» (31-oct; antes la Prisa)
 	},
 	druida = {
 		{ nombre = "Alimento Silvestre", nivel = 5, precio = 100 },                   -- 15 min × 7/min

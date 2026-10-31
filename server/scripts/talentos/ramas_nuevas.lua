@@ -276,8 +276,11 @@ end
 -- Trampero: trampas en el suelo ------------------------------------------------------------------------------------
 -- Un objeto «trap» (3482) con actionid propio (no se puede coger ni mover) y un repaso cada 200 ms mientras haya alguna:
 -- el primer monstruo hostil que está en su casilla la hace saltar. Hasta 5 por jugador: la sexta quita la más vieja.
+-- Desde el 31-oct también las de clase del Cazador (clases/cazador.lua, Talentos.ponerTrampa): «lazo» (inmoviliza 2,5 s,
+-- a los jefes los frena) y «veneno» (nube de 3×3 que envenena el suelo 6 s). Los jefes no se quedan clavados en ninguna
+-- trampa: el cepo también los frena en vez de sujetarlos.
 local TRAMPA, CERRADA, AID = 3482, 3481, 47310
-local trampas = {} -- lista de { pos, dueno, tipo = "cepo"|"explosiva", hasta }
+local trampas = {} -- lista de { pos, dueno, tipo = "cepo"|"explosiva"|"lazo"|"veneno", hasta }
 local repasando = false
 
 local function quitar(t, cerrar)
@@ -299,11 +302,58 @@ local function quitar(t, cerrar)
 	end
 end
 
+-- Presa Atrapada (Trampero): los presos de tus trampas reciben más daño tuyo.
+local function presa(p, m, ms)
+	local pa = p and Talentos.rango(p, "presa_atrapada") or 0
+	if pa > 0 then
+		Control.marcar(m, "trampa", ms, 1 + 0.04 * pa, p:getId())
+	end
+end
+
+-- Nube de veneno de la Trampa de Veneno: 6 golpes, uno por segundo, a los enemigos de 3×3.
+local function nube(t, p)
+	local pid, centro, l = t.dueno, t.pos, p and p:getLevel() or 10
+	local f = p and Talentos.mult(p, "dientes_hierro", 0.06) or 1
+	local min, max = math.floor((5 + l * 0.7) * f), math.floor((9 + l * 1.0) * f)
+	for i = 0, 5 do
+		addEvent(function()
+			local a = Player(pid)
+			for dx = -1, 1 do
+				for dy = -1, 1 do
+					local c = Position(centro.x + dx, centro.y + dy, centro.z)
+					c:sendMagicEffect(CONST_ME_POISONAREA)
+					local tile = Tile(c)
+					for _, x in ipairs(tile and tile:getCreatures() or {}) do
+						if x:isMonster() and not x:getMaster() and x:getHealth() > 0 then
+							doTargetCombatHealth(a or 0, x, COMBAT_EARTHDAMAGE, -min, -max, CONST_ME_HITBYPOISON)
+						end
+					end
+				end
+			end
+		end, i * 1000)
+	end
+end
+
 local function saltar(t, m)
 	local p = Player(t.dueno)
 	local l = p and p:getLevel() or 10
 	local dientes = p and Talentos.mult(p, "dientes_hierro", 0.06) or 1
 	logger.info("[Trampero] {} de {} salta con {}", t.tipo, p and p:getName() or "?", m:getName())
+	if t.tipo == "lazo" then
+		if Control.esJefe(m) then
+			Control.lento(m, 3000, 0.5)
+			m:getPosition():sendMagicEffect(CONST_ME_ROOTS)
+		elseif Control.inmovil(m, 2500, CONST_ME_ROOTS) then
+			presa(p, m, 2500)
+		end
+		quitar(t, true)
+		return
+	elseif t.tipo == "veneno" then
+		t.pos:sendMagicEffect(CONST_ME_GREEN_RINGS)
+		nube(t, p)
+		quitar(t, false)
+		return
+	end
 	if t.tipo == "explosiva" then
 		local f = dientes * (p and Talentos.mult(p, "mecha_corta", 0.06) or 1)
 		t.pos:sendMagicEffect(CONST_ME_EXPLOSIONAREA)
@@ -327,11 +377,12 @@ local function saltar(t, m)
 	doTargetCombatHealth(p or 0, m, COMBAT_PHYSICALDAMAGE, -math.floor(min), -math.floor(max), CONST_ME_DRAWBLOOD)
 	local ms = 3000 + (p and 500 * Talentos.rango(p, "muelles_tensos") or 0)
 	if m:getHealth() > 0 then
-		Control.inmovil(m, ms, CONST_ME_STUN)
-		local pa = p and Talentos.rango(p, "presa_atrapada") or 0
-		if pa > 0 then
-			Control.marcar(m, "trampa", ms, 1 + 0.04 * pa, p:getId())
+		if Control.esJefe(m) then -- 31-oct: a un jefe el cepo lo frena, no lo clava
+			Control.lento(m, ms, 0.5)
+		else
+			Control.inmovil(m, ms, CONST_ME_STUN)
 		end
+		presa(p, m, ms)
 		local puas = p and Talentos.rango(p, "puas") or 0
 		if puas > 0 then -- Púas: 10-50 % del golpe en 3 sangrados (6 s)
 			local c = Condition(CONDITION_BLEEDING, CONDITIONID_COMBAT)
@@ -405,6 +456,8 @@ local function poner(p, pos, tipo, ms)
 	end
 	return true
 end
+
+Talentos.ponerTrampa = poner -- trampas de clase del Cazador (clases/cazador.lua)
 
 -- Las trampas no se cogen, no se mueven y no se usan.
 local noMover = EventCallback("TramperoNoMover")
