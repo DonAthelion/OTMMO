@@ -187,7 +187,8 @@ local function onLanzamiento(protocol, opcode, buffer)
         local c = { barra = barra, ancho = ancho, inicio = g_clock.millis(), ms = tonumber(partes[4]) or 1000 }
         local mapa = modules.game_interface.getMapPanel()
         local function paso()
-            local r = mapa:getTileRect(criatura:getPosition())
+            local p = criatura:getPosition() -- nil si la criatura ya no está a la vista
+            local r = p and mapa:getTileRect(p)
             if r then
                 -- el personaje se dibuja desplazado 1/4 de casilla arriba a la izquierda; el nombre va encima
                 local d = r.width / 4

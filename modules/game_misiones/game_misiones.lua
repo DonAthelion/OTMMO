@@ -267,8 +267,11 @@ local function colocarMarcas()
     end
     local vaiven = math.sin(g_clock.millis() / 380) * 2
     for id, w in pairs(capas) do
+        -- tras un teletransporte el NPC sigue en la caché pero sin posición (nil): getTileRect(nil) lanzaba un error (en el
+        -- cliente web, «Lua exception:» sin mensaje) cada 40 ms hasta que pintarMarcas quitaba la marca
         local c = g_map.getCreatureById(id)
-        local r = c and mapa:getTileRect(c:getPosition())
+        local p = c and c:getPosition()
+        local r = p and mapa:getTileRect(p)
         if r and r.width > 0 then
             local ancho = math.floor(r.width * 0.3) -- era 0.6: el usuario la vio muy grande (22-oct)
             local alto = math.floor(ancho * 1.6)
