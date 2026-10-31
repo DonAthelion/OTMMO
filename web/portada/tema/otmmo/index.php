@@ -54,6 +54,7 @@ $otmmoNav = [
 	['clasificacion', 'Clasificación', ['clasificacion', 'highscores']],
 	['personajes', 'Personajes', ['personajes', 'characters']],
 	['gremios', 'Gremios', ['gremios', 'guilds']],
+	['casas', 'Casas', ['casas', 'houses']],
 ];
 $otmmoEnlacesNav = function (bool $extra) use ($otmmoNav, $otmmoActual, $logged, $otmmoReglas): string {
 	$h = '';
@@ -281,6 +282,7 @@ $otmmoHeroe = otmmo_arte('faro-vigilia.png');
 					<li><a href="<?= oe(getLink('clasificacion')) ?>">Clasificación</a></li>
 					<li><a href="<?= oe(getLink('personajes')) ?>">Personajes</a></li>
 					<li><a href="<?= oe(getLink('gremios')) ?>">Gremios</a></li>
+					<li><a href="<?= oe(getLink('casas')) ?>">Casas</a></li>
 					<li><a href="<?= oe(getLink('en-linea')) ?>">En línea</a></li>
 				</ul></div>
 				<div><h2>Novedades</h2><ul>

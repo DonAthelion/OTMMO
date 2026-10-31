@@ -402,7 +402,10 @@ toggleCyclopediaHouseAuction = true
 daysToCloseBid = 7
 housePriceRentMultiplier = 0.0
 housePriceEachSQM = 1000
-houseRentPeriod = "monthly"
+-- VALDREN: el alquiler (semanal, del banco) y las subastas son de server/scripts/casas/casas.lua; el de Canary se apaga
+-- para que no cobre dos veces ni mande cartas en inglés. toggleCyclopediaHouseAuction = true deja sin registrar
+-- !buyhouse, !sellhouse y !leavehouse (las casas solo cambian de dueño por casas.lua).
+houseRentPeriod = "never"
 houseRentRate = 1.0
 houseOwnedByAccount = false
 houseBuyLevel = 100

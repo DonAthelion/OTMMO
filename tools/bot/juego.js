@@ -322,7 +322,21 @@ module.exports = function juego(ctx) {
     return r.affectedRows === 1;
   }
 
+  // Casas (server/scripts/casas/casas.lua): subasta abierta (primera puja), casa ganada y casa que vuelve a estar libre.
+  async function cronicaCasa(b, f) {
+    const [[c]] = await b.query('SELECT nombre, ciudad, alquiler, solo_portador FROM otmmo_casas WHERE id = ?', [Number(f.clave)]).catch(() => [[null]]);
+    const nombre = c?.nombre || f.nombre || `casa ${f.clave}`;
+    const url = `${ajustes.WEB}/casas/${encodeURIComponent(f.clave)}`;
+    const datos = c ? ` · ${c.ciudad} · ${c.alquiler} de oro a la semana${c.solo_portador ? ' · solo Portadores de Luz' : ''}` : '';
+    const e = embed().setURL(url).setThumbnail(`${ajustes.WEB}/templates/otmmo/casas/${encodeURIComponent(f.clave)}-fachada.webp`);
+    if (f.tipo === 'casa_subasta') return e.setTitle(`Casa en subasta: ${nombre}`).setDescription(`Ya hay una primera puja: la subasta dura 3 días.${datos}`);
+    if (f.tipo === 'casa_libre') return e.setTitle(`Casa libre: ${nombre}`).setDescription(`Vuelve a estar en alquiler: la primera puja abre la subasta.${datos}`);
+    const gente = await publicos(b, [String(f.jugadores || '').trim()]);
+    return e.setTitle(`Casa ganada: ${nombre}`).setDescription(`${gente.length ? `**${gente[0]}** se queda la casa` : 'La casa ya tiene dueño'}.${datos}`);
+  }
+
   async function cronica(b, f) {
+    if (String(f.tipo).startsWith('casa_')) return cronicaCasa(b, f);
     const gente = await publicos(b, String(f.jugadores || '').split(',').map((s) => s.trim()));
     if (!gente.length) return null; // solo personajes de prueba o del staff
     const nombres = gente.map((n) => `**${n}**`);

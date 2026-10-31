@@ -12,6 +12,7 @@ Escenario: {"jugadores": [{"nombre": "Qa Uno", "sesion": "token"}], "pasos": [[q
   ["Qa Uno", "op", 111, "A|faro1"]                    opcode extendido (misiones 111, botín 122)
   ["Qa Uno", "usar", x, y, z, item_id]                usa el objeto de esa casilla (nodos de «recoger», portales)
   ["*", "esperar", segundos]                          pausa
+  ["Qa Uno", "andar", "n"]                            un paso (n, e, s, o), como las flechas del cliente
   ["Qa Uno", "salir"] / ["Qa Uno", "entrar"]          cierra / vuelve a abrir su conexión
 Formato de cada paquete (protocolo actual): [u16 bloques de 8][u32 secuencia][XTEA(u8 relleno, datos, relleno)].
 """
@@ -125,6 +126,9 @@ class Cliente:
     def op(self, opcode, texto):
         self.enviar(b"\x32" + bytes([opcode]) + cadena(texto))
 
+    def andar(self, d):
+        self.enviar(bytes([{"n": 0x65, "e": 0x66, "s": 0x67, "o": 0x68}[d]]))
+
     def usar(self, x, y, z, item):
         # El servidor busca el objeto por su posición en la pila (suelo, bordes, criaturas, objetos) y este cliente no
         # dibuja el mapa: se prueba de la 1 a la 4; las que caen en un borde no hacen nada.
@@ -166,6 +170,8 @@ def main():
             c.op(int(resto[0]), resto[1])
         elif accion == "usar":
             c.usar(*[int(v) for v in resto])
+        elif accion == "andar":
+            c.andar(resto[0])
         elif accion == "salir":
             c.salir()
         elif accion == "entrar":

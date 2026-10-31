@@ -712,6 +712,10 @@ function C.cartaSistema(guid, nombre, asunto, cuerpo, lineas, oro)
 			q(table.concat(lineas or {}, "\n")), math.max(0, math.floor(oro or 0)), ahora, ahora))
 end
 
+-- Una línea de adjunto (formato de `adjuntos`) para un objeto: la usa casas/casas.lua para mandar al correo lo que había
+-- en una casa al dejarla o al desalojarla (con C.cartaSistema).
+C.serializar = serializar
+
 -- -- Eventos ------------------------------------------------------------------------------------------------------
 local usar = Action()
 function usar.onUse(player, item)
