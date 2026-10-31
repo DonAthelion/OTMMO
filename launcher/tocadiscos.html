@@ -5,17 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>VALDREN · Tocadiscos</title>
     <style>
-      html, body { margin: 0; height: 100%; background: #10161c; overflow: hidden; }
-      /* barra para arrastrar la ventana (sin bordes del sistema) */
-      #barra { height: 24px; display: flex; align-items: center; padding: 0 10px; gap: 8px; background: #161e25;
-        color: #9aa7ae; font: 500 11px/1 system-ui, sans-serif; user-select: none; cursor: default; }
+      /* la ventana es transparente (tocadiscos.rs): el fondo oscuro lo pone #todo, para poder bajarle la opacidad plegado */
+      html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+      #todo { height: 100%; background: #10161c; transition: opacity 0.15s; }
+      /* barra para arrastrar la ventana (sin bordes del sistema) y con los botones del jugador */
+      #barra { height: 24px; box-sizing: border-box; display: flex; align-items: center; padding: 0 4px 0 10px; gap: 8px; background: #161e25;
+        color: #9aa7ae; font: 500 11px/1 system-ui, sans-serif; user-select: none; cursor: default; position: relative; }
       #barra b { color: #c7a86b; font-weight: 600; }
+      #barra .relleno { flex: 1; }
+      #barra button { height: 18px; padding: 0 8px; font: inherit; cursor: pointer; background: transparent; color: #9aa7ae; border: 1px solid #c7a86b40; position: relative; }
+      #barra button:hover, #barra button:focus-visible { color: #e8d3a2; border-color: #c7a86b; background: #c7a86b1f; outline: none; }
+      #barra button:active { transform: translateY(1px); }
+      /* qué hace «Cerrar» (el title nativo tarda y no sale con el teclado) */
+      #cerrar::after { content: attr(data-tip); position: absolute; right: 0; top: 24px; width: 250px; padding: 8px 10px; z-index: 3; box-sizing: border-box;
+        background: #161e25; color: #e2e5e6; border: 1px solid #6e5b37; font: 400 12px/1.4 system-ui, sans-serif; text-align: left; white-space: normal;
+        opacity: 0; transform: translateY(-3px); pointer-events: none; transition: opacity 0.12s, transform 0.12s; }
+      #cerrar:hover::after, #cerrar:focus-visible::after { opacity: 1; transform: none; transition-delay: 0.35s; }
       #marco { display: block; width: 100%; height: calc(100% - 24px); border: 0; }
+      /* plegado: solo el vídeo; 55 % hasta que el ratón está encima */
+      body.plegado #nombre, body.plegado #cerrar { display: none; }
+      body.plegado #todo { opacity: 0.55; }
+      body.plegado #todo:hover { opacity: 1; }
+      @media (prefers-reduced-motion: reduce) { #todo, #cerrar::after { transition: none; } }
     </style>
   </head>
   <body>
-    <div id="barra" data-tauri-drag-region><b data-tauri-drag-region>VALDREN</b><span data-tauri-drag-region>Tocadiscos</span></div>
-    <iframe id="marco" title="Tocadiscos" allow="autoplay; encrypted-media"></iframe>
+    <div id="todo">
+      <div id="barra" data-tauri-drag-region>
+        <b data-tauri-drag-region>VALDREN</b><span id="nombre" data-tauri-drag-region>Tocadiscos</span><span class="relleno" data-tauri-drag-region></span>
+        <button id="plegar" type="button" aria-expanded="true" aria-label="Plegar el tocadiscos">Plegar</button>
+        <button id="cerrar" type="button" aria-label="Cerrar: dejar de oír este tocadiscos"
+          data-tip="Dejas de oír este tocadiscos y la ventana se va. Para volver: Opciones › Sound › Tocadiscos, o usa el tocadiscos otra vez.">Cerrar</button>
+      </div>
+      <iframe id="marco" title="Tocadiscos" allow="autoplay; encrypted-media"></iframe>
+    </div>
     <script type="module" src="/src/tocadiscos.ts"></script>
   </body>
 </html>

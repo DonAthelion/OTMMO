@@ -2,6 +2,7 @@
 // web (mismo origen https que el juego: YouTube no pone pegas) y hace de puente:
 //   Rust → evento «tocadiscos-estado» → postMessage al reproductor (con los ms al día)
 //   reproductor → postMessage → invoke("tocadiscos_orden" | "tocadiscos_tamano")
+//   barra de esta página: Plegar/Desplegar (se recuerda aquí) y Cerrar (= silenciar ese tocadiscos + invoke("tocadiscos_cerrar"))
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 
@@ -13,6 +14,41 @@ type Estado = Record<string, string>;
 let listo = false;
 let ultimo: Estado | null = null;
 let leido = 0;
+
+const CLAVE_LS = "tocadiscos.plegado";
+let plegado = false;
+try {
+  plegado = localStorage.getItem(CLAVE_LS) === "1";
+} catch {
+  /* sin almacenamiento: se abre desplegado */
+}
+const btnPlegar = document.getElementById("plegar") as HTMLButtonElement;
+
+function ajustes() {
+  document.body.classList.toggle("plegado", plegado);
+  btnPlegar.textContent = plegado ? "Desplegar" : "Plegar";
+  btnPlegar.setAttribute("aria-expanded", plegado ? "false" : "true");
+  btnPlegar.setAttribute("aria-label", plegado ? "Desplegar el tocadiscos" : "Plegar el tocadiscos");
+  if (listo) marco.contentWindow?.postMessage({ tipo: "ajustes", plegado }, ORIGEN);
+}
+
+btnPlegar.onclick = () => {
+  plegado = !plegado;
+  try {
+    localStorage.setItem(CLAVE_LS, plegado ? "1" : "0");
+  } catch {
+    /* no se recuerda */
+  }
+  ajustes();
+};
+
+// Cerrar = dejar de oír ESTE tocadiscos: la misma orden que «Silenciar este tocadiscos», y la ventana se va.
+(document.getElementById("cerrar") as HTMLButtonElement).onclick = () => {
+  const clave = ultimo?.clave;
+  if (!clave) return;
+  invoke("tocadiscos_orden", { texto: `silenciar|${clave}` }).catch(() => {});
+  invoke("tocadiscos_cerrar", { clave }).catch(() => {});
+};
 
 function enviar() {
   if (!listo || !ultimo || !marco.contentWindow) return;
@@ -32,6 +68,7 @@ window.addEventListener("message", (ev) => {
   const m = ev.data as { tipo?: string; texto?: string; w?: number; h?: number };
   if (m.tipo === "hola") {
     listo = true;
+    ajustes();
     invoke<Estado | null>("tocadiscos_ultimo").then((e) => {
       if (e) {
         ultimo = e;
@@ -45,3 +82,5 @@ window.addEventListener("message", (ev) => {
     invoke("tocadiscos_tamano", { w: m.w, h: m.h }).catch(() => {});
   }
 });
+
+ajustes();

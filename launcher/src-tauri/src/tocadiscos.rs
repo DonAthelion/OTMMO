@@ -18,11 +18,12 @@
 
 use std::collections::HashMap;
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::Mutex;
 use std::time::{Duration, Instant, SystemTime};
 
 use serde_json::{json, Value};
-use tauri::{AppHandle, Emitter, LogicalSize, Manager, PhysicalPosition, WebviewUrl, WebviewWindowBuilder};
+use tauri::{AppHandle, Emitter, LogicalSize, Manager, PhysicalPosition, WebviewUrl, WebviewWindowBuilder, WindowEvent};
 
 pub const ETIQUETA: &str = "tocadiscos";
 /// Las mismas para TODAS las ventanas (WebView2 no deja mezclar argumentos en un mismo proceso): las de Tauri por
@@ -32,9 +33,89 @@ pub const ARGS_NAVEGADOR: &str =
     "--disable-features=msWebOoUI,msPdfOOUI,msSmartScreenProtection --autoplay-policy=no-user-gesture-required";
 const BARRA: f64 = 24.0; // barra para arrastrar la ventana (tocadiscos.html)
 
+/// El jugador pulsó «Cerrar» (= silenciar ese tocadiscos para él): la ventana no vuelve hasta que lo oiga otra vez
+/// (Opciones › Sound › Tocadiscos) o use otro tocadiscos, o se aleje del todo (`nada`).
+struct Cerrado {
+    clave: String,
+    desde: Instant,
+    visto_silencio: bool,
+}
+
 #[derive(Default)]
 pub struct Estado {
     ultimo: Mutex<Option<(HashMap<String, String>, Instant)>>,
+    cerrado: Mutex<Option<Cerrado>>,
+    /// La ventana ya no está en su sitio de fábrica (la arrastró el jugador o se leyó su posición guardada): al
+    /// cambiar de tamaño se queda la esquina de arriba a la izquierda en vez de la de abajo a la derecha.
+    libre: AtomicBool,
+    /// Última posición que pusimos nosotros (el evento Moved que devuelve no es del jugador).
+    propia: Mutex<Option<(i32, i32)>>,
+    /// Contador para guardar la posición un momento después de que deje de arrastrar.
+    movs: AtomicU64,
+}
+
+/// ¿Sigue cerrado para este estado? Se actualiza según lo que vuelve a escribir el juego.
+fn bloqueado(st: &Estado, m: &HashMap<String, String>) -> bool {
+    let mut c = st.cerrado.lock().unwrap();
+    let Some(x) = c.as_mut() else { return false };
+    match m.get("estado").map(String::as_str) {
+        Some("suena") => {
+            // si todavía es el «suena» de antes de que el juego aplicara el silencio, sigue cerrado (máx. 8 s)
+            if x.visto_silencio || m.get("clave").map(String::as_str) != Some(x.clave.as_str()) || x.desde.elapsed() > Duration::from_secs(8) {
+                *c = None;
+                false
+            } else {
+                true
+            }
+        }
+        Some("silenciado" | "otros") => {
+            x.visto_silencio = true;
+            true
+        }
+        _ => {
+            *c = None;
+            false
+        }
+    }
+}
+
+/// Dónde se guarda la posición de la ventana (dos enteros). VALDREN_TOCADISCOS (pruebas) la deja junto a esa carpeta.
+fn ruta_posicion(app: &AppHandle) -> Option<PathBuf> {
+    if let Some(p) = std::env::var_os("VALDREN_TOCADISCOS") {
+        return Some(PathBuf::from(p).with_extension("posicion"));
+    }
+    Some(app.path().app_config_dir().ok()?.join("tocadiscos-posicion.txt"))
+}
+
+fn leer_posicion(app: &AppHandle) -> Option<(i32, i32)> {
+    let t = std::fs::read_to_string(ruta_posicion(app)?).ok()?;
+    let (x, y) = t.trim().split_once(' ')?;
+    Some((x.parse().ok()?, y.parse().ok()?))
+}
+
+fn guardar_posicion(app: &AppHandle, x: i32, y: i32) {
+    if let Some(r) = ruta_posicion(app) {
+        if let Some(d) = r.parent() {
+            let _ = std::fs::create_dir_all(d);
+        }
+        let _ = std::fs::write(r, format!("{x} {y}"));
+    }
+}
+
+/// Mueve la ventana apuntando que la posición es nuestra (no del jugador).
+fn poner(app: &AppHandle, win: &tauri::WebviewWindow, x: i32, y: i32) {
+    if let Some(st) = app.try_state::<Estado>() {
+        *st.propia.lock().unwrap() = Some((x, y));
+    }
+    let _ = win.set_position(PhysicalPosition::new(x, y));
+}
+
+/// Deja la ventana (w×h físicos) dentro del área útil del monitor donde está.
+fn dentro(win: &tauri::WebviewWindow, x: i32, y: i32, w: i32, h: i32) -> (i32, i32) {
+    let Ok(Some(mon)) = win.current_monitor().or_else(|_| win.primary_monitor()) else { return (x, y) };
+    let a = mon.work_area();
+    let (ax, ay, aw, ah) = (a.position.x, a.position.y, a.size.width as i32, a.size.height as i32);
+    (x.min(ax + aw - w).max(ax), y.min(ay + ah - h).max(ay))
 }
 
 /// Carpeta del puente. VALDREN_TOCADISCOS la cambia (pruebas).
@@ -103,25 +184,62 @@ fn abrir_ventana(app: &AppHandle) {
         .skip_taskbar(true)
         .focused(false) // que no le quite el teclado al juego
         .visible(true)
-        .background_color(tauri::window::Color(16, 22, 28, 255));
+        // transparente para el modo plegado (55 % de opacidad: lo hace la página); el fondo oscuro lo pone el CSS
+        .transparent(true)
+        .background_color(tauri::window::Color(0, 0, 0, 0));
     #[cfg(windows)]
     {
         b = b.additional_browser_args(ARGS_NAVEGADOR);
     }
     match b.build() {
-        Ok(win) => colocar(&win, w, h),
+        Ok(win) => {
+            // la posición que dejó el jugador, si sigue dentro de algún monitor; si no, abajo a la derecha
+            let guardada = leer_posicion(app).filter(|(x, y)| {
+                app.available_monitors().map(|ms| ms.iter().any(|m| {
+                    let a = m.work_area();
+                    *x >= a.position.x - 40 && *y >= a.position.y - 40 && *x < a.position.x + a.size.width as i32 - 80 && *y < a.position.y + a.size.height as i32 - 80
+                })).unwrap_or(false)
+            });
+            match guardada {
+                Some((x, y)) => {
+                    if let Some(st) = app.try_state::<Estado>() {
+                        st.libre.store(true, Ordering::Relaxed);
+                    }
+                    poner(app, &win, x, y);
+                }
+                None => colocar(app, &win, w, h),
+            }
+            // el jugador la arrastra por su barra: se recuerda dónde la deja
+            let app2 = app.clone();
+            win.on_window_event(move |ev| {
+                let WindowEvent::Moved(p) = ev else { return };
+                let Some(st) = app2.try_state::<Estado>() else { return };
+                if *st.propia.lock().unwrap() == Some((p.x, p.y)) {
+                    return;
+                }
+                st.libre.store(true, Ordering::Relaxed);
+                let n = st.movs.fetch_add(1, Ordering::Relaxed) + 1;
+                let (app3, x, y) = (app2.clone(), p.x, p.y);
+                std::thread::spawn(move || {
+                    std::thread::sleep(Duration::from_millis(700));
+                    if app3.try_state::<Estado>().map(|s| s.movs.load(Ordering::Relaxed)) == Some(n) {
+                        guardar_posicion(&app3, x, y);
+                    }
+                });
+            });
+        }
         Err(e) => log::error!("tocadiscos: no se pudo abrir la ventana: {e}"),
     }
 }
 
 /// Abajo a la derecha del monitor donde está (encima de la barra de tareas).
-fn colocar(win: &tauri::WebviewWindow, w: f64, h: f64) {
+fn colocar(app: &AppHandle, win: &tauri::WebviewWindow, w: f64, h: f64) {
     if let Ok(Some(mon)) = win.current_monitor().or_else(|_| win.primary_monitor()) {
         let f = mon.scale_factor();
         let area = mon.work_area();
         let x = area.position.x + area.size.width as i32 - ((w + 20.0) * f) as i32;
         let y = area.position.y + area.size.height as i32 - ((h + 20.0) * f) as i32;
-        let _ = win.set_position(PhysicalPosition::new(x, y));
+        poner(app, win, x, y);
     }
 }
 
@@ -169,9 +287,13 @@ pub fn arrancar(app: AppHandle) {
             // lo escrito hace un rato: se suma a los ms
             let leido = Instant::now().checked_sub(edad).unwrap_or_else(Instant::now);
             suena = m.get("estado").map(String::as_str) == Some("suena");
-            let musica = hay_musica(&m);
+            let mut musica = hay_musica(&m);
             if let Some(st) = app.try_state::<Estado>() {
                 *st.ultimo.lock().unwrap() = if musica { Some((m.clone(), leido)) } else { None };
+                // si el jugador lo cerró, la ventana no vuelve (aunque el juego siga contando que hay música)
+                if bloqueado(&st, &m) {
+                    musica = false;
+                }
             }
             let app2 = app.clone();
             let _ = app.run_on_main_thread(move || {
@@ -227,5 +349,20 @@ pub fn tocadiscos_tamano(app: AppHandle, w: f64, h: f64) {
     let (Ok(pos), Ok(antes)) = (win.outer_position(), win.inner_size()) else { return };
     let (nw, nh) = ((w * f) as i32, (h * f) as i32);
     let _ = win.set_size(LogicalSize::new(w, h));
-    let _ = win.set_position(PhysicalPosition::new(pos.x + antes.width as i32 - nw, pos.y + antes.height as i32 - nh));
+    let libre = app.try_state::<Estado>().map(|s| s.libre.load(Ordering::Relaxed)).unwrap_or(false);
+    // de fábrica se queda la esquina de abajo a la derecha; si el jugador la movió, la de arriba a la izquierda
+    let (x, y) = if libre { (pos.x, pos.y) } else { (pos.x + antes.width as i32 - nw, pos.y + antes.height as i32 - nh) };
+    let (x, y) = dentro(&win, x, y, nw, nh);
+    if (x, y) != (pos.x, pos.y) {
+        poner(&app, &win, x, y);
+    }
+}
+
+/// «Cerrar» en la barra: el jugador deja de oír este tocadiscos (la página ya mandó la orden «silenciar») y la
+/// ventana se va. Vuelve con «Volver a oír» de Opciones o al usar otro tocadiscos.
+#[tauri::command]
+pub fn tocadiscos_cerrar(app: AppHandle, estado: tauri::State<'_, Estado>, clave: String) {
+    *estado.cerrado.lock().unwrap() = Some(Cerrado { clave, desde: Instant::now(), visto_silencio: false });
+    let app2 = app.clone();
+    let _ = app.run_on_main_thread(move || cerrar_ventana(&app2));
 }

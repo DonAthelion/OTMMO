@@ -129,7 +129,8 @@ pub fn run() {
             portada,
             tocadiscos::tocadiscos_ultimo,
             tocadiscos::tocadiscos_orden,
-            tocadiscos::tocadiscos_tamano
+            tocadiscos::tocadiscos_tamano,
+            tocadiscos::tocadiscos_cerrar
         ])
         .run(tauri::generate_context!())
         .expect("no se pudo arrancar ValdrenLauncher");
