@@ -56,16 +56,21 @@ public:
 	void broadcastPacket(const std::shared_ptr<Player> &caster, const ProtocolGame_ptr &owner, NetworkMessage &message);
 	void updateViewerStorage(const std::shared_ptr<Player> &caster) const;
 
-	// OT-MMO (bola de cristal): retraso impuesto por el servidor, invitaciones de un solo uso y espectadores mudos.
-	// Valores por defecto = comportamiento de upstream (sin retraso, contraseña, chat de espectadores).
-	void setOptions(uint32_t delayMs, bool ticketOnly, bool viewerChat);
+	// OT-MMO (bola de cristal): retraso impuesto por el servidor, invitaciones de un solo uso, espectadores mudos y
+	// límites por transmisión y por cuenta. POR DEFECTO ya es el modo de la bola de cristal (retraso 25 s, solo
+	// invitaciones, sin chat): el camino de serie de upstream (contraseña, canal «Livestream», «!livestream») queda
+	// cerrado aunque nadie llame a setLivestreamOptions. maxViewers/maxPerAccount = 0: sin límite propio.
+	void setOptions(uint32_t delayMs, bool ticketOnly, bool viewerChat, uint32_t maxViewers, uint32_t maxPerAccount);
 	[[nodiscard]] uint32_t getDelayMs() const {
 		return delayMs;
 	}
 	[[nodiscard]] bool isViewerChatEnabled() const {
 		return viewerChat;
 	}
-	[[nodiscard]] std::string createTicket(const std::shared_ptr<Player> &caster, const std::string &viewerName);
+	[[nodiscard]] bool isTicketOnly() const {
+		return ticketOnly;
+	}
+	[[nodiscard]] std::string createTicket(const std::shared_ptr<Player> &caster, const std::string &viewerName, uint32_t viewerAccountId);
 	// true = el paquete queda en la cola del espectador y saldrá dentro de delayMs (no escribirlo ahora)
 	bool delayViewerPacket(const ProtocolGame_ptr &viewer, const NetworkMessage &message);
 
@@ -109,7 +114,12 @@ private:
 	struct Ticket {
 		uint32_t casterGuid = 0;
 		std::string viewerName;
+		uint32_t viewerAccountId = 0;
 		int64_t expires = 0;
+	};
+	struct PendingViewer {
+		std::string name;
+		uint32_t accountId = 0;
 	};
 	struct DelayedPacket {
 		int64_t due = 0;
@@ -124,11 +134,14 @@ private:
 	void flushViewerPackets(const ProtocolGame_ptr &viewer);
 	void scheduleFlush(const ProtocolGame_ptr &viewer, DelayQueue &queue);
 
-	uint32_t delayMs = 0;
-	bool ticketOnly = false;
-	bool viewerChat = true;
+	uint32_t delayMs = 25000;
+	bool ticketOnly = true;
+	bool viewerChat = false;
+	uint32_t maxViewers = 0;
+	uint32_t maxPerAccount = 0;
 	mutable std::unordered_map<std::string, Ticket> tickets;
-	mutable std::unordered_map<ProtocolGame*, std::string> pendingViewerNames;
+	mutable std::unordered_map<ProtocolGame*, PendingViewer> pendingViewers;
+	std::unordered_map<ProtocolGame*, uint32_t> viewerAccounts;
 	std::unordered_map<ProtocolGame*, DelayQueue> delayQueues;
 };
 

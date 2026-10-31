@@ -39,21 +39,22 @@
 #include "lua/functions/lua_functions_loader.hpp"
 
 namespace {
-	// OT-MMO (bola de cristal): player:createLivestreamTicket(nombreEspectador) -> invitación de un solo uso (60 s)
+	// OT-MMO (bola de cristal): caster:createLivestreamTicket(nombreEspectador, cuentaEspectador) -> invitación de un
+	// solo uso (60 s) para mirar a `caster`; la cuenta cuenta para el límite por cuenta
 	int luaPlayerCreateLivestreamTicket(lua_State* L) {
 		const auto &player = Lua::getUserdataShared<Player>(L, 1, "Player");
 		if (!player) {
 			lua_pushnil(L);
 			return 1;
 		}
-		Lua::pushString(L, g_livestream().createTicket(player, Lua::getString(L, 2)));
+		Lua::pushString(L, g_livestream().createTicket(player, Lua::getString(L, 2), Lua::getNumber<uint32_t>(L, 3, 0)));
 		return 1;
 	}
 
-	// OT-MMO: setLivestreamOptions(segundosRetraso, soloInvitaciones, chatEspectadores)
+	// OT-MMO: setLivestreamOptions(segundosRetraso, soloInvitaciones, chatEspectadores, maxPorTransmision, maxPorCuenta)
 	int luaSetLivestreamOptions(lua_State* L) {
-		const auto seconds = Lua::getNumber<uint32_t>(L, 1, 0);
-		g_livestream().setOptions(seconds * 1000, Lua::getBoolean(L, 2, false), Lua::getBoolean(L, 3, true));
+		const auto seconds = Lua::getNumber<uint32_t>(L, 1, 25);
+		g_livestream().setOptions(seconds * 1000, Lua::getBoolean(L, 2, true), Lua::getBoolean(L, 3, false), Lua::getNumber<uint32_t>(L, 4, 0), Lua::getNumber<uint32_t>(L, 5, 0));
 		Lua::pushBoolean(L, true);
 		return 1;
 	}

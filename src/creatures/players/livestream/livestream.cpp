@@ -273,7 +273,7 @@ void LivestreamManager::applyState(const std::shared_ptr<Player> &caster, const 
 	if (!wasBroadcasting && state.broadcast) {
 		session.broadcastStarted = OTSYS_TIME();
 		session.owner = caster->getClient();
-		if (auto owner = session.owner.lock()) {
+		if (auto owner = session.owner.lock(); owner && viewerChat) {
 			owner->sendChannel(CHANNEL_LIVESTREAM, "Livestream", nullptr, nullptr);
 		}
 	}
@@ -314,18 +314,18 @@ void LivestreamManager::stopBroadcast(const std::shared_ptr<Player> &caster, boo
 
 bool LivestreamManager::canWatch(const std::shared_ptr<Player> &caster, const ProtocolGame_ptr &viewer, const std::string &password, std::string &reason) const {
 	if (!caster || caster->isRemoved()) {
-		reason = "Livestream unavailable.";
+		reason = "Esa transmision ya no existe.";
 		return false;
 	}
 
 	const auto* session = getSession(caster);
 	if (!session || !session->broadcasting) {
-		reason = "This player is not currently streaming.";
+		reason = "Ese personaje no esta transmitiendo.";
 		return false;
 	}
 
 	if (!caster->getClient()) {
-		reason = "This player is no longer broadcasting.";
+		reason = "Ese personaje ya no esta transmitiendo.";
 		return false;
 	}
 
@@ -334,34 +334,56 @@ bool LivestreamManager::canWatch(const std::shared_ptr<Player> &caster, const Pr
 		return viewerIP != 0 && ban.second == viewerIP;
 	});
 	if (bannedByIP) {
-		reason = "Access denied: You are banned from viewing this livestream.";
+		reason = "No puedes mirar esta transmision.";
 		return false;
 	}
 
-	// OT-MMO: invitación de un solo uso (la crea el script de la bola de cristal tras mirar la privacidad)
-	bool ticketAccepted = false;
+	// OT-MMO: invitación de un solo uso (la crea el script de la bola de cristal tras mirar la privacidad). Se gasta
+	// aunque luego falle un límite: para volver a intentarlo hay que pedir otra.
+	const Ticket* ticket = nullptr;
+	Ticket ticketCopy;
 	if (!password.empty()) {
 		const auto now = OTSYS_TIME();
 		std::erase_if(tickets, [now](const auto &entry) { return entry.second.expires < now; });
 		const auto ticketIt = tickets.find(password);
 		if (ticketIt != tickets.end() && ticketIt->second.casterGuid == caster->getGUID()) {
-			ticketAccepted = true;
-			if (viewer) {
-				pendingViewerNames[viewer.get()] = ticketIt->second.viewerName;
-			}
+			ticketCopy = ticketIt->second;
+			ticket = &ticketCopy;
 			(void)tickets.erase(ticketIt);
 		}
 	}
-	if (ticketOnly && !ticketAccepted) {
+	if (ticketOnly && !ticket) {
 		reason = "Necesitas una invitacion valida para mirar por la bola de cristal.";
 		return false;
 	}
 
-	if (!ticketAccepted && !session->password.empty()) {
+	if (ticket) {
+		// límites de la bola de cristal: por transmisión y por CUENTA (tras websockify todos tienen la misma IP)
+		if (maxViewers > 0 && session->viewers.size() >= maxViewers) {
+			reason = "Esa transmision esta llena. Prueba mas tarde.";
+			return false;
+		}
+		if (maxPerAccount > 0 && ticket->viewerAccountId != 0) {
+			const auto byAccount = std::ranges::count_if(viewerAccounts, [ticket](const auto &entry) {
+				return entry.second == ticket->viewerAccountId;
+			});
+			if (static_cast<uint32_t>(byAccount) >= maxPerAccount) {
+				reason = "Tu cuenta ya esta mirando otra transmision.";
+				return false;
+			}
+		}
+		if (viewer) {
+			pendingViewers[viewer.get()] = PendingViewer { ticket->viewerName, ticket->viewerAccountId };
+		}
+		return true;
+	}
+
+	// camino de serie de upstream (solo con setLivestreamOptions(..., soloInvitaciones = false, ...))
+	if (!session->password.empty()) {
 		auto trimmedPassword = password;
 		trimString(trimmedPassword);
 		if (trimmedPassword != session->password) {
-			reason = "Incorrect password. Access to this livestream is protected.";
+			reason = "Contrasena incorrecta.";
 			return false;
 		}
 	}
@@ -375,19 +397,19 @@ bool LivestreamManager::canWatch(const std::shared_ptr<Player> &caster, const Pr
 
 	const auto maxViewersPerIP = g_configManager().getNumber(LIVESTREAM_MAXIMUM_VIEWERS_PER_IP);
 	if (maxViewersPerIP > 0 && viewersByIP >= maxViewersPerIP) {
-		reason = "Livestream viewer limit per IP reached. Please try again later.";
+		reason = "Demasiados espectadores desde tu conexion.";
 		return false;
 	}
 
-	const auto maxViewers = caster->isPremium() ? g_configManager().getNumber(LIVESTREAM_PREMIUM_MAXIMUM_VIEWERS) : g_configManager().getNumber(LIVESTREAM_MAXIMUM_VIEWERS);
-	if (maxViewers > 0 && static_cast<int32_t>(session->viewers.size()) >= maxViewers) {
-		reason = "Livestream viewer limit reached. Please try again later.";
+	const auto configMaxViewers = caster->isPremium() ? g_configManager().getNumber(LIVESTREAM_PREMIUM_MAXIMUM_VIEWERS) : g_configManager().getNumber(LIVESTREAM_MAXIMUM_VIEWERS);
+	if (configMaxViewers > 0 && static_cast<int32_t>(session->viewers.size()) >= configMaxViewers) {
+		reason = "Esa transmision esta llena. Prueba mas tarde.";
 		return false;
 	}
 
 	const auto casterMinLevel = g_configManager().getNumber(LIVESTREAM_CASTER_MIN_LEVEL);
 	if (casterMinLevel > 0 && caster->getLevel() < static_cast<uint32_t>(casterMinLevel)) {
-		reason = "The caster does not meet the minimum level requirement to broadcast.";
+		reason = "Ese personaje no puede transmitir.";
 		return false;
 	}
 
@@ -405,17 +427,22 @@ void LivestreamManager::addViewer(const std::shared_ptr<Player> &caster, const P
 	}
 
 	++session.viewerCounter;
-	auto viewerName = fmt::format("Viewer-{}", session.viewerCounter);
-	if (const auto pendingIt = pendingViewerNames.find(viewer.get()); pendingIt != pendingViewerNames.end()) {
-		if (!pendingIt->second.empty()) {
-			viewerName = pendingIt->second;
+	auto viewerName = fmt::format("Espectador-{}", session.viewerCounter);
+	if (const auto pendingIt = pendingViewers.find(viewer.get()); pendingIt != pendingViewers.end()) {
+		if (!pendingIt->second.name.empty()) {
+			viewerName = pendingIt->second.name;
 		}
-		(void)pendingViewerNames.erase(pendingIt);
+		if (pendingIt->second.accountId != 0) {
+			viewerAccounts[viewer.get()] = pendingIt->second.accountId;
+		}
+		(void)pendingViewers.erase(pendingIt);
 	}
 	(void)session.viewers.try_emplace(viewer, LivestreamViewerInfo { viewerName, session.viewerCounter, viewer->getIP() });
 	viewerToCaster[viewer.get()] = caster->getGUID();
 
-	if (spy) {
+	// OT-MMO (bola de cristal): sin canal «Livestream», sin «X joined» ni «New record» (el cliente lo cuenta en su
+	// indicador «Te están mirando», que manda el script)
+	if (spy || !viewerChat) {
 		return;
 	}
 
@@ -437,7 +464,8 @@ void LivestreamManager::removeViewer(const ProtocolGame_ptr &viewer, bool spy) {
 	}
 
 	(void)delayQueues.erase(viewer.get());
-	(void)pendingViewerNames.erase(viewer.get());
+	(void)pendingViewers.erase(viewer.get());
+	(void)viewerAccounts.erase(viewer.get());
 	const auto indexIt = viewerToCaster.find(viewer.get());
 	if (indexIt == viewerToCaster.end()) {
 		return;
@@ -461,13 +489,21 @@ void LivestreamManager::removeViewer(const ProtocolGame_ptr &viewer, bool spy) {
 	(void)session.viewers.erase(viewerIt);
 	(void)viewerToCaster.erase(indexIt);
 
-	if (!spy) {
+	if (!spy && viewerChat) {
 		sendChannelEvent(session, viewerName, CHANNELEVENT_LEAVE);
 	}
 }
 
 void LivestreamManager::handleChat(const ProtocolGame_ptr &client, const std::string &text) {
 	if (!client || text.empty()) {
+		return;
+	}
+
+	// OT-MMO (bola de cristal): sin canal en ningún sentido (ni espectadores ni el que transmite)
+	if (!viewerChat) {
+		if (viewerToCaster.contains(client.get())) {
+			client->sendTextMessage(TextMessage(MESSAGE_FAILURE, "Los espectadores no pueden escribir."));
+		}
 		return;
 	}
 
@@ -489,11 +525,6 @@ void LivestreamManager::handleChat(const ProtocolGame_ptr &client, const std::st
 	auto &session = sessionIt->second;
 	auto viewerIt = session.viewers.find(client);
 	if (viewerIt == session.viewers.end()) {
-		return;
-	}
-
-	if (!viewerChat) {
-		client->sendTextMessage(TextMessage(MESSAGE_FAILURE, "Los espectadores no pueden escribir."));
 		return;
 	}
 
@@ -851,14 +882,16 @@ void LivestreamManager::handleViewerMessage(const ProtocolGame_ptr &client, cons
 }
 
 // ── OT-MMO: bola de cristal ─────────────────────────────────────────────────────────────────────────────────────────
-void LivestreamManager::setOptions(uint32_t newDelayMs, bool newTicketOnly, bool newViewerChat) {
+void LivestreamManager::setOptions(uint32_t newDelayMs, bool newTicketOnly, bool newViewerChat, uint32_t newMaxViewers, uint32_t newMaxPerAccount) {
 	delayMs = std::min<uint32_t>(newDelayMs, 120000);
 	ticketOnly = newTicketOnly;
 	viewerChat = newViewerChat;
-	g_logger().info("[Livestream] opciones: retraso {} ms, solo invitaciones {}, chat de espectadores {}", delayMs, ticketOnly, viewerChat);
+	maxViewers = newMaxViewers;
+	maxPerAccount = newMaxPerAccount;
+	g_logger().info("[Livestream] opciones: retraso {} ms, solo invitaciones {}, chat de espectadores {}, maximo {} por transmision y {} por cuenta", delayMs, ticketOnly, viewerChat, maxViewers, maxPerAccount);
 }
 
-std::string LivestreamManager::createTicket(const std::shared_ptr<Player> &caster, const std::string &viewerName) {
+std::string LivestreamManager::createTicket(const std::shared_ptr<Player> &caster, const std::string &viewerName, uint32_t viewerAccountId) {
 	if (!caster) {
 		return {};
 	}
@@ -866,7 +899,7 @@ std::string LivestreamManager::createTicket(const std::shared_ptr<Player> &caste
 	static std::mt19937_64 generator(device());
 	std::uniform_int_distribution<uint64_t> distribution;
 	const auto token = fmt::format("{:016x}{:016x}", distribution(generator), distribution(generator));
-	tickets[token] = Ticket { caster->getGUID(), viewerName, OTSYS_TIME() + 60000 };
+	tickets[token] = Ticket { caster->getGUID(), viewerName, viewerAccountId, OTSYS_TIME() + 60000 };
 	return token;
 }
 

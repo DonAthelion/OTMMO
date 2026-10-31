@@ -2751,7 +2751,7 @@ void ProtocolGame::parseSay(NetworkMessage &msg) {
 	}
 
 	if (m_isLivestreamViewer) {
-		sendTextMessage(TextMessage(MESSAGE_LOOK, "You only can talk in the Livestream channel."));
+		sendTextMessage(TextMessage(MESSAGE_FAILURE, "Los espectadores no pueden escribir."));
 		return;
 	}
 

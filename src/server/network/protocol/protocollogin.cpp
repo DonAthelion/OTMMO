@@ -302,6 +302,11 @@ void ProtocolLogin::onRecvFirstMessage(NetworkMessage &msg) {
 }
 
 void ProtocolLogin::getLivestreamCharacterList(const std::string &password) const {
+	// OT-MMO (bola de cristal): sin lista pública de quién transmite; se entra solo con una invitación del juego
+	if (g_livestream().isTicketOnly()) {
+		disconnectClient("Las transmisiones se miran desde una bola de cristal, dentro del juego.");
+		return;
+	}
 	const auto casters = g_livestream().getBroadcastingCasters(password);
 	if (casters.empty()) {
 		disconnectClient("There are no players with the livestream on.");

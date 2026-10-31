@@ -5,6 +5,8 @@ end
 local playerLoginGlobal = CreatureEvent("PlayerLoginGlobal")
 
 function playerLoginGlobal.onLogin(player)
+	-- OT-MMO (bola de cristal): quien vuelve de mirar a otro jugador no recibe otra vez la bienvenida ni los avisos
+	local vuelve = BolaCristal and BolaCristal.vuelve and BolaCristal.vuelve(player)
 	-- Welcome
 	local loginStr
 	if player:getLastLoginSaved() == 0 then
@@ -19,7 +21,9 @@ function playerLoginGlobal.onLogin(player)
 	else
 		loginStr = string.format("Tu última visita a %s: %s.", SERVER_NAME, os.date("%d %b %Y %X", player:getLastLoginSaved()))
 	end
-	player:sendTextMessage(MESSAGE_LOGIN, loginStr)
+	if not vuelve then
+		player:sendTextMessage(MESSAGE_LOGIN, loginStr)
+	end
 
 	-- Promotion
 	local vocation = player:getVocation()
@@ -34,8 +38,10 @@ function playerLoginGlobal.onLogin(player)
 	end
 
 	-- Boosted
-	player:sendTextMessage(MESSAGE_BOOSTED_CREATURE, string.format("Today's boosted creature: %s.", Game.getBoostedCreature()))
-	player:sendTextMessage(MESSAGE_BOOSTED_CREATURE, string.format("Today's boosted boss: %s.", Game.getBoostedBoss()))
+	if not vuelve then
+		player:sendTextMessage(MESSAGE_BOOSTED_CREATURE, string.format("Today's boosted creature: %s.", Game.getBoostedCreature()))
+		player:sendTextMessage(MESSAGE_BOOSTED_CREATURE, string.format("Today's boosted boss: %s.", Game.getBoostedBoss()))
+	end
 
 	-- Rewards
 	local rewards = #player:getRewardList()
