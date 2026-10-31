@@ -180,9 +180,9 @@ local function refrescarVentana()
         fila.nombre:setText(f.nombre)
         fila.ficha:setText(('Nivel %d%s'):format(f.nivel, f.clase ~= '' and (' · ' .. f.clase) or ''))
         fila.donde:setText(f.donde)
-        fila.mirando:setText(('%d/%d %s'):format(f.n, f.max, 'mirando'))
+        fila.mirando:setText(f.max > 0 and ('%d/%d mirando'):format(f.n, f.max) or ('%d mirando'):format(f.n)) -- max 0 = sin límite
         fila.modo:setText(f.modo == 'publica' and 'Pública' or 'Te invitó')
-        local llena = f.n >= f.max
+        local llena = f.max > 0 and f.n >= f.max
         fila.mirar:setEnabled(not llena)
         fila.mirar:setText(llena and 'Llena' or 'Mirar')
         fila.mirar.onClick = function()
