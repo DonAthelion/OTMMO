@@ -49,7 +49,7 @@ B.ACTIVO = false
 B.OPCODE = 166
 B.ITEM = 3076
 B.RETRASO = 25          -- s; igual para todos, lo impone el servidor
-B.MAX_ESPECTADORES = 10 -- por transmisión
+B.MAX_ESPECTADORES = 0 -- por transmisión; 0 = sin límite (decisión del usuario, 31-oct)
 B.MAX_POR_CUENTA = 1    -- conexiones espectadoras a la vez por cuenta
 B.MAX_PERMITIDOS = 30
 B.RADIO = 2             -- casillas hasta la bola para mirar o refrescar la lista
@@ -412,7 +412,7 @@ local function mirar(player, nombre)
 	if enCombate(player) then
 		return aviso(player, "No puedes usar la bola de cristal en combate.")
 	end
-	if t:getLivestreamViewersCount() >= B.MAX_ESPECTADORES then
+	if B.MAX_ESPECTADORES > 0 and t:getLivestreamViewersCount() >= B.MAX_ESPECTADORES then
 		return aviso(player, "Esa transmisión está llena. Prueba más tarde.")
 	end
 	local ticket = t:createLivestreamTicket(player:getName(), player:getAccountId())
