@@ -211,6 +211,43 @@ local function descripcion(desc, clave)
 end
 N.descripcion = descripcion
 
+-- Los tipos de Canary que siguen cargados (data-canary/monster: «Wolf», «Rat»…) tienen la descripción en inglés («a wolf»):
+-- si un GM invoca uno (/m wolf) o lo crea un script, el aviso de botín salía «Botín de a wolf» y al mirarlo «Ves a wolf».
+-- Se les pone la descripción del monstruo de VALDREN con el mismo aspecto (lookType; si hay varios, el de menos
+-- experiencia: el lobo y no el Lobo del Coto) o, si no hay ninguno, «una criatura». Solo la descripción: el nombre (y con
+-- él las misiones, que cuentan por nombre) no cambia. Candidatos: descripciones de VALDREN que empiezan por «un/una».
+local function enIngles(d)
+	d = d:lower()
+	return d:find("^an? ") ~= nil or d:find("^the ") ~= nil
+end
+function N.descripcionesDeCanary(tipos)
+	local porAspecto, vistos = {}, {}
+	for _, mt in pairs(tipos) do
+		local d = mt:nameDescription() or ""
+		local o = mt:outfit()
+		local lt = o and o.lookType or 0
+		local e = mt:experience() or 0
+		if lt > 0 and e > 0 and (d:find("^un ") or d:find("^una ")) then -- sin experiencia: invocaciones y compañeros
+			local p = porAspecto[lt]
+			if not p or e < p.e or (e == p.e and d < p.d) then
+				porAspecto[lt] = { d = d, e = e }
+			end
+		end
+	end
+	local n = 0
+	for _, mt in pairs(tipos) do
+		local d = mt:nameDescription() or ""
+		if not vistos[mt:name()] and enIngles(d) then
+			vistos[mt:name()] = true
+			local o = mt:outfit()
+			local p = porAspecto[o and o.lookType or 0]
+			mt:nameDescription(p and p.d or "una criatura")
+			n = n + 1
+		end
+	end
+	return n
+end
+
 --- Aplica los nombres visibles a los tipos. Lo llama el arranque; se puede repetir sin efectos.
 function N.aplicar()
 	local tipos, n, nd = Game.getMonsterTypes(), 0, 0
@@ -236,6 +273,7 @@ function N.aplicar()
 			end
 		end
 	end
+	nd = nd + N.descripcionesDeCanary(tipos)
 	local npcs = 0
 	for clave, visible in pairs(N.NPCS) do
 		local t = Game.createNpcType(clave) -- devuelve el tipo ya creado por npcs/*.lua
