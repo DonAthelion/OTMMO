@@ -1,0 +1,9 @@
+Module
+  name: game_fotos
+  description: OT-MMO - fotos del juego: tecla para hacer la foto, subida al servicio, marcos con foto en las casas
+  author: Equipo OT-MMO
+  website: https://valdren-online.com
+  sandboxed: true
+  scripts: [ game_fotos ]
+  @onLoad: fotosController:init()
+  @onUnload: fotosController:terminate()
