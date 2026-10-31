@@ -56,6 +56,19 @@ public:
 	void broadcastPacket(const std::shared_ptr<Player> &caster, const ProtocolGame_ptr &owner, NetworkMessage &message);
 	void updateViewerStorage(const std::shared_ptr<Player> &caster) const;
 
+	// OT-MMO (bola de cristal): retraso impuesto por el servidor, invitaciones de un solo uso y espectadores mudos.
+	// Valores por defecto = comportamiento de upstream (sin retraso, contraseña, chat de espectadores).
+	void setOptions(uint32_t delayMs, bool ticketOnly, bool viewerChat);
+	[[nodiscard]] uint32_t getDelayMs() const {
+		return delayMs;
+	}
+	[[nodiscard]] bool isViewerChatEnabled() const {
+		return viewerChat;
+	}
+	[[nodiscard]] std::string createTicket(const std::shared_ptr<Player> &caster, const std::string &viewerName);
+	// true = el paquete queda en la cola del espectador y saldrá dentro de delayMs (no escribirlo ahora)
+	bool delayViewerPacket(const ProtocolGame_ptr &viewer, const NetworkMessage &message);
+
 private:
 	struct Session {
 		std::weak_ptr<Player> caster;
@@ -92,6 +105,31 @@ private:
 
 	std::unordered_map<uint32_t, Session> sessions;
 	std::unordered_map<ProtocolGame*, uint32_t> viewerToCaster;
+
+	struct Ticket {
+		uint32_t casterGuid = 0;
+		std::string viewerName;
+		int64_t expires = 0;
+	};
+	struct DelayedPacket {
+		int64_t due = 0;
+		std::vector<uint8_t> data;
+	};
+	struct DelayQueue {
+		std::deque<DelayedPacket> packets;
+		size_t bytes = 0;
+		bool scheduled = false;
+	};
+	static constexpr size_t MAX_DELAY_QUEUE_BYTES = 8 * 1024 * 1024;
+	void flushViewerPackets(const ProtocolGame_ptr &viewer);
+	void scheduleFlush(const ProtocolGame_ptr &viewer, DelayQueue &queue);
+
+	uint32_t delayMs = 0;
+	bool ticketOnly = false;
+	bool viewerChat = true;
+	mutable std::unordered_map<std::string, Ticket> tickets;
+	mutable std::unordered_map<ProtocolGame*, std::string> pendingViewerNames;
+	std::unordered_map<ProtocolGame*, DelayQueue> delayQueues;
 };
 
 [[nodiscard]] LivestreamManager &g_livestream();

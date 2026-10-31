@@ -1304,6 +1304,12 @@ void ProtocolGame::onRecvFirstMessage(NetworkMessage &msg) {
 		password = sessionKey.substr(pos + 1);
 	}
 
+	// OT-MMO (bola de cristal): con authType "session" el cliente manda «@livestream\n<invitación>» como sesión
+	if (accountDescriptor.starts_with("@livestream\n")) {
+		password = accountDescriptor.substr(12);
+		accountDescriptor = "@livestream";
+	}
+
 	if (!oldProtocol && operatingSystem == CLIENTOS_NEW_LINUX) {
 		// TODO: check what new info for linux is send
 		msg.getString();
@@ -1513,6 +1519,10 @@ void ProtocolGame::writeToOutputBuffer(NetworkMessage &msg) {
 	}
 
 	auto writeMessage = [self = getThis(), msg]() mutable {
+		// OT-MMO (bola de cristal): al espectador todo le llega con el retraso que impone el servidor
+		if (self->m_isLivestreamViewer && g_livestream().delayViewerPacket(self, msg)) {
+			return;
+		}
 		self->getOutputBuffer(msg.getLength())->append(msg);
 		if (self->m_isLivestreamBroadcaster && self->player && !self->m_isLivestreamViewer) {
 			g_livestream().broadcastPacket(self->player, self, msg);
@@ -12417,6 +12427,15 @@ void ProtocolGame::sendLivestreamViewerAppear(const std::shared_ptr<Player> &fou
 	g_livestream().addViewer(player, getThis());
 
 	const auto viewerCount = g_livestream().getViewerCount(player);
+	if (!g_livestream().isViewerChatEnabled()) {
+		// OT-MMO (bola de cristal): sin canal ni comandos; el espectador solo mira
+		sendTextMessage(TextMessage(MESSAGE_LOOK, fmt::format("Bola de cristal: miras a {} con {} s de retraso ({} mirando).", player->getName(), g_livestream().getDelayMs() / 1000, viewerCount)));
+		if (!oldProtocol) {
+			const std::unordered_set<PlayerIcon> iconSet { PlayerIcon::Rooted };
+			sendIcons(iconSet, IconBakragore::None);
+		}
+		return;
+	}
 	sendTextMessage(TextMessage(MESSAGE_LOOK, fmt::format("{} is broadcasting for {} people.\nLivestream time: {}", player->getName(), viewerCount, g_livestream().getBroadcastTimeString(player))));
 
 	const auto description = g_livestream().getDescription(player);

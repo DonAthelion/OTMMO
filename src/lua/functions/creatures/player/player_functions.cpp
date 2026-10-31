@@ -39,6 +39,25 @@
 #include "lua/functions/lua_functions_loader.hpp"
 
 namespace {
+	// OT-MMO (bola de cristal): player:createLivestreamTicket(nombreEspectador) -> invitación de un solo uso (60 s)
+	int luaPlayerCreateLivestreamTicket(lua_State* L) {
+		const auto &player = Lua::getUserdataShared<Player>(L, 1, "Player");
+		if (!player) {
+			lua_pushnil(L);
+			return 1;
+		}
+		Lua::pushString(L, g_livestream().createTicket(player, Lua::getString(L, 2)));
+		return 1;
+	}
+
+	// OT-MMO: setLivestreamOptions(segundosRetraso, soloInvitaciones, chatEspectadores)
+	int luaSetLivestreamOptions(lua_State* L) {
+		const auto seconds = Lua::getNumber<uint32_t>(L, 1, 0);
+		g_livestream().setOptions(seconds * 1000, Lua::getBoolean(L, 2, false), Lua::getBoolean(L, 3, true));
+		Lua::pushBoolean(L, true);
+		return 1;
+	}
+
 	const char* getLuaTypeName(int type) {
 		switch (type) {
 			case LUA_TSTRING:
@@ -516,6 +535,8 @@ void PlayerFunctions::init(lua_State* L) {
 	Lua::registerMethod(L, "Player", "getLivestreamViewers", PlayerFunctions::luaPlayerGetLivestreamViewers);
 	Lua::registerMethod(L, "Player", "setLivestreamViewers", PlayerFunctions::luaPlayerSetLivestreamViewers);
 	Lua::registerMethod(L, "Player", "isLivestreamViewer", PlayerFunctions::luaPlayerIsLivestreamViewer);
+	Lua::registerMethod(L, "Player", "createLivestreamTicket", luaPlayerCreateLivestreamTicket);
+	Lua::registerGlobalMethod(L, "setLivestreamOptions", luaSetLivestreamOptions);
 
 	// OTCR Features
 	Lua::registerMethod(L, "Player", "getMapShader", PlayerFunctions::luaPlayerGetMapShader);

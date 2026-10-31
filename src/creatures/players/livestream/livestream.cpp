@@ -18,6 +18,7 @@
 #include "enums/player_icons.hpp"
 #include "kv/kv.hpp"
 #include "server/network/message/networkmessage.hpp"
+#include "server/network/message/outputmessage.hpp"
 #include "utils/tools.hpp"
 
 namespace {
@@ -337,7 +338,26 @@ bool LivestreamManager::canWatch(const std::shared_ptr<Player> &caster, const Pr
 		return false;
 	}
 
-	if (!session->password.empty()) {
+	// OT-MMO: invitación de un solo uso (la crea el script de la bola de cristal tras mirar la privacidad)
+	bool ticketAccepted = false;
+	if (!password.empty()) {
+		const auto now = OTSYS_TIME();
+		std::erase_if(tickets, [now](const auto &entry) { return entry.second.expires < now; });
+		const auto ticketIt = tickets.find(password);
+		if (ticketIt != tickets.end() && ticketIt->second.casterGuid == caster->getGUID()) {
+			ticketAccepted = true;
+			if (viewer) {
+				pendingViewerNames[viewer.get()] = ticketIt->second.viewerName;
+			}
+			(void)tickets.erase(ticketIt);
+		}
+	}
+	if (ticketOnly && !ticketAccepted) {
+		reason = "Necesitas una invitacion valida para mirar por la bola de cristal.";
+		return false;
+	}
+
+	if (!ticketAccepted && !session->password.empty()) {
 		auto trimmedPassword = password;
 		trimString(trimmedPassword);
 		if (trimmedPassword != session->password) {
@@ -386,6 +406,12 @@ void LivestreamManager::addViewer(const std::shared_ptr<Player> &caster, const P
 
 	++session.viewerCounter;
 	auto viewerName = fmt::format("Viewer-{}", session.viewerCounter);
+	if (const auto pendingIt = pendingViewerNames.find(viewer.get()); pendingIt != pendingViewerNames.end()) {
+		if (!pendingIt->second.empty()) {
+			viewerName = pendingIt->second;
+		}
+		(void)pendingViewerNames.erase(pendingIt);
+	}
 	(void)session.viewers.try_emplace(viewer, LivestreamViewerInfo { viewerName, session.viewerCounter, viewer->getIP() });
 	viewerToCaster[viewer.get()] = caster->getGUID();
 
@@ -410,6 +436,8 @@ void LivestreamManager::removeViewer(const ProtocolGame_ptr &viewer, bool spy) {
 		return;
 	}
 
+	(void)delayQueues.erase(viewer.get());
+	(void)pendingViewerNames.erase(viewer.get());
 	const auto indexIt = viewerToCaster.find(viewer.get());
 	if (indexIt == viewerToCaster.end()) {
 		return;
@@ -461,6 +489,11 @@ void LivestreamManager::handleChat(const ProtocolGame_ptr &client, const std::st
 	auto &session = sessionIt->second;
 	auto viewerIt = session.viewers.find(client);
 	if (viewerIt == session.viewers.end()) {
+		return;
+	}
+
+	if (!viewerChat) {
+		client->sendTextMessage(TextMessage(MESSAGE_FAILURE, "Los espectadores no pueden escribir."));
 		return;
 	}
 
@@ -815,4 +848,85 @@ void LivestreamManager::handleViewerMessage(const ProtocolGame_ptr &client, cons
 	}
 
 	sendChannelMessage(session, viewer.name, text, TALKTYPE_CHANNEL_Y);
+}
+
+// ── OT-MMO: bola de cristal ─────────────────────────────────────────────────────────────────────────────────────────
+void LivestreamManager::setOptions(uint32_t newDelayMs, bool newTicketOnly, bool newViewerChat) {
+	delayMs = std::min<uint32_t>(newDelayMs, 120000);
+	ticketOnly = newTicketOnly;
+	viewerChat = newViewerChat;
+	g_logger().info("[Livestream] opciones: retraso {} ms, solo invitaciones {}, chat de espectadores {}", delayMs, ticketOnly, viewerChat);
+}
+
+std::string LivestreamManager::createTicket(const std::shared_ptr<Player> &caster, const std::string &viewerName) {
+	if (!caster) {
+		return {};
+	}
+	static std::random_device device;
+	static std::mt19937_64 generator(device());
+	std::uniform_int_distribution<uint64_t> distribution;
+	const auto token = fmt::format("{:016x}{:016x}", distribution(generator), distribution(generator));
+	tickets[token] = Ticket { caster->getGUID(), viewerName, OTSYS_TIME() + 60000 };
+	return token;
+}
+
+bool LivestreamManager::delayViewerPacket(const ProtocolGame_ptr &viewer, const NetworkMessage &message) {
+	if (!viewer || delayMs == 0 || message.getLength() == 0) {
+		return false;
+	}
+	const auto opcode = message.getBuffer()[NetworkMessage::INITIAL_BUFFER_POSITION];
+	if (opcode == 0x1D || opcode == 0x1E) {
+		return false; // ping: sin retraso (no dice nada del juego y mantiene viva la conexión)
+	}
+
+	auto &queue = delayQueues[viewer.get()];
+	const auto now = OTSYS_TIME();
+	auto due = now + delayMs;
+	if (!queue.packets.empty() && queue.packets.back().due > due) {
+		due = queue.packets.back().due;
+	}
+	const auto* begin = message.getBuffer() + NetworkMessage::INITIAL_BUFFER_POSITION;
+	queue.bytes += message.getLength();
+	(void)queue.packets.emplace_back(DelayedPacket { due, std::vector<uint8_t>(begin, begin + message.getLength()) });
+	if (queue.bytes > MAX_DELAY_QUEUE_BYTES) {
+		g_logger().warn("[Livestream] cola de retraso llena ({} bytes): se echa al espectador", queue.bytes);
+		(void)delayQueues.erase(viewer.get());
+		viewer->disconnect();
+		return true;
+	}
+	if (!queue.scheduled) {
+		scheduleFlush(viewer, queue);
+	}
+	return true;
+}
+
+void LivestreamManager::scheduleFlush(const ProtocolGame_ptr &viewer, DelayQueue &queue) {
+	if (queue.packets.empty()) {
+		queue.scheduled = false;
+		return;
+	}
+	queue.scheduled = true;
+	const auto wait = std::max<int64_t>(1, queue.packets.front().due - OTSYS_TIME());
+	(void)viewer->scheduleProtocolTask(static_cast<uint32_t>(wait), [viewer] { g_livestream().flushViewerPackets(viewer); }, "LivestreamManager::flushViewerPackets");
+}
+
+void LivestreamManager::flushViewerPackets(const ProtocolGame_ptr &viewer) {
+	const auto it = delayQueues.find(viewer.get());
+	if (it == delayQueues.end()) {
+		return;
+	}
+	if (!viewer->m_isLivestreamViewer || viewer->isConnectionExpired()) {
+		(void)delayQueues.erase(it);
+		return;
+	}
+	auto &queue = it->second;
+	const auto now = OTSYS_TIME();
+	while (!queue.packets.empty() && queue.packets.front().due <= now) {
+		const auto &packet = queue.packets.front();
+		const auto size = static_cast<int32_t>(packet.data.size());
+		viewer->getOutputBuffer(size)->addBytes(reinterpret_cast<const char*>(packet.data.data()), packet.data.size());
+		queue.bytes -= packet.data.size();
+		queue.packets.pop_front();
+	}
+	scheduleFlush(viewer, queue);
 }
