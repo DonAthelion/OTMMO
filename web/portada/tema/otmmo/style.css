@@ -282,11 +282,6 @@ a:hover { text-decoration-color: var(--accent); }
 .bajada { color: var(--text-2); margin-top: 8px; max-width: 64ch; }
 .miga { font-size: 12px; margin-bottom: 8px; color: var(--text-2); }
 .miga a { color: var(--text-2); }
-.cab-ficha { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 16px; }
-.cab-ficha::after { grid-column: 1 / -1; }
-.cab-ficha .estado-pj { margin: 0 0 6px; }
-.estado-pj { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); border: 1px solid var(--border); border-radius: var(--r-2); padding: 4px 8px; white-space: nowrap; margin-top: 20px; }
-.estado-pj.es-arriba { color: var(--ok-text); }
 
 .titulo-seccion { font: 600 clamp(26px, 3vw, 38px)/1.15 var(--fantasia); letter-spacing: 0.03em; color: var(--titulo); }
 .antetitulo { font: 500 11px/1.4 var(--sans); color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px; }
@@ -738,8 +733,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 	.fila-logro, .fila-muerte { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; }
 	.fila-que { grid-column: 1 / -1; grid-row: 2; font-size: 13px; }
 	.datos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	.cab-ficha { flex-direction: column; gap: 8px; }
-	.estado-pj { margin-top: 0; }
 	.opcion-clase { grid-template-columns: 16px minmax(0, 1fr) auto; row-gap: 4px; }
 	.opcion-clase-cifras { justify-content: flex-start; grid-column: 3; grid-row: 1; }
 	.opcion-clase-texto { grid-column: 2 / -1; grid-row: 2; }
@@ -1151,8 +1144,6 @@ html:not(.js) .ficha-region, .atlas:not(.con-vida) .ficha-region { margin-top: 4
 	.lista-novedades .novedad.con-imagen { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 	.lista-novedades-portada .novedad.con-imagen:not(.novedad-destacada) { grid-template-columns: 104px minmax(0, 1fr); gap: 14px; }
 	.lista-novedades .novedad-titulo { font-size: 18px; }
-	.cab-ficha { grid-template-columns: minmax(0, 1fr); }
-	.cab-ficha .estado-pj { justify-self: start; grid-row: 2; margin: 8px 0 0; }
 	.jugar-datos { gap: 10px 24px; }
 	.cierre-acciones { max-width: none; }
 	.pie-acciones .boton { flex: 1 1 auto; }
@@ -1247,9 +1238,9 @@ html:not(.js) .ficha-region, .atlas:not(.con-vida) .ficha-region { margin-top: 4
 .ar-rama { display: inline-flex; align-items: center; gap: 8px; font: 600 20px/1.2 var(--fantasia); letter-spacing: 0.04em; color: var(--titulo); }
 .ar-rama-marca { width: 10px; height: 10px; rotate: 45deg; background: var(--rama); }
 
-.ar-paneles { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr) minmax(0, 0.9fr); gap: clamp(24px, 3.5vw, 48px); margin-top: 48px; }
+.ar-paneles { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(24px, 3.5vw, 56px); margin-top: 48px; align-items: start; }
+.ar-columna { display: grid; gap: 40px; align-content: start; }
 .ar-panel-titulo { font: 600 19px/1.25 var(--fantasia); letter-spacing: 0.04em; color: var(--titulo); padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.ar-panel-titulo-2 { margin-top: 32px; }
 .ar-panel-nota { font: 400 13px/1 var(--sans); color: var(--text-2); letter-spacing: 0; }
 .ar-atributos { display: grid; }
 .ar-atributos div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--divider); }
@@ -1293,15 +1284,7 @@ html:not(.js) .ficha-region, .atlas:not(.con-vida) .ficha-region { margin-top: 4
 .ar-barra span { display: block; height: 100%; background: var(--accent); }
 .ar-privada { color: var(--text-2); font-size: 14px; margin-top: 32px; }
 
-/* Resumen en la ficha y celdas de las listas */
-.ar-resumen-cuerpo { display: flex; align-items: center; gap: clamp(16px, 3vw, 40px); flex-wrap: wrap; padding: 16px 0; text-decoration: none; }
-.ar-resumen-cuerpo:hover .ar-mini:not(.es-vacia) { translate: 0 -2px; }
-.ar-resumen-puntos { display: grid; }
-.ar-resumen-puntos .ar-puntos-cifra { font-size: 40px; }
-.ar-resumen-piezas { display: flex; flex-wrap: wrap; gap: 6px; }
-.ar-mini { width: 40px; height: 40px; display: grid; place-items: center; background: var(--bg-2); border: 2px solid color-mix(in oklab, var(--q) 85%, var(--bg)); border-radius: var(--r-2); transition: translate 260ms var(--salida); }
-.ar-mini.es-vacia { border: 1px dashed var(--border); background: transparent; }
-.ar-mini img { width: 32px; height: 32px; image-rendering: pixelated; }
+/* Celdas de la puntuación en las listas */
 .ar-celda { text-decoration: none; color: var(--accent); font-weight: 600; }
 .ar-celda:hover { color: var(--accent-hover); text-decoration: underline; }
 .col-equipo abbr { text-decoration: none; }
@@ -1315,8 +1298,7 @@ html:not(.js) .ficha-region, .atlas:not(.con-vida) .ficha-region { margin-top: 4
 @media (max-width: 1099px) {
 	.ar-muneco { grid-template-columns: minmax(0, 1fr) minmax(220px, 280px) minmax(0, 1fr); gap: 16px; }
 	.ar-escena-retrato { width: 192px; height: 192px; }
-	.ar-paneles { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-	.ar-panel-talentos { grid-column: 1 / -1; grid-row: 1; }
+	.ar-paneles { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
 }
 @media (max-width: 859px) {
 	.ar-muneco { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 16px; }
@@ -1333,7 +1315,10 @@ html:not(.js) .ficha-region, .atlas:not(.con-vida) .ficha-region { margin-top: 4
 }
 @media (max-width: 759px) {
 	.ar-cab { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
-	.ar-puntos { justify-items: start; text-align: left; grid-row: 2; }
+	.ar-puntos { display: flex; align-items: baseline; justify-items: start; gap: 12px; text-align: left; grid-row: 2; }
+	.ar-puntos-cifra { font-size: 40px; }
+	.ar-puntos-texto { margin-top: 0; }
+	.ar-escena { min-height: 200px; }
 	.ar-muneco { grid-template-columns: minmax(0, 1fr); margin-inline: -4px; }
 	.ar-col { grid-template-rows: none; }
 	.ar-paneles { grid-template-columns: minmax(0, 1fr); }
@@ -1344,4 +1329,13 @@ html:not(.js) .ficha-region, .atlas:not(.con-vida) .ficha-region { margin-top: 4
 }
 @media (prefers-reduced-motion: reduce) {
 	.ar-tip, .ar-mini { transition: none; translate: none; }
+}
+
+/* Ficha unida (antes Armería aparte) */
+.ficha-estado { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: var(--text-2); }
+.ficha-estado.es-arriba { color: var(--ok-text); }
+.datos-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 24px; }
+.ar-logros .ar-titulos { margin: 14px 0 4px; }
+@media (max-width: 759px) {
+	.datos-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

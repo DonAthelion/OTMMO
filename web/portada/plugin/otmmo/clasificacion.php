@@ -50,7 +50,7 @@ $enlace = function (string $c, int $pag = 1): string {
 <p class="vacio">Todavía no hay personajes de esta clase en la clasificación.</p>
 <?php else: ?>
 <table class="tabla tabla-clasificacion">
-	<thead><tr><th scope="col" class="num">#</th><th scope="col">Personaje</th><th scope="col" class="col-clase">Clase</th><th scope="col" class="num">Nivel</th><th scope="col" class="num col-equipo"><abbr title="Puntuación de equipo: abre la armería">Equipo</abbr></th><th scope="col" class="num col-exp">Experiencia</th></tr></thead>
+	<thead><tr><th scope="col" class="num">#</th><th scope="col">Personaje</th><th scope="col" class="col-clase">Clase</th><th scope="col" class="num">Nivel</th><th scope="col" class="num col-equipo"><abbr title="Puntuación de equipo: abre la ficha del personaje">Equipo</abbr></th><th scope="col" class="num col-exp">Experiencia</th></tr></thead>
 	<tbody>
 	<?php foreach ($filas as $i => $p): ?>
 		<tr<?= $desde + $i < 3 ? ' class="es-podio"' : '' ?>>

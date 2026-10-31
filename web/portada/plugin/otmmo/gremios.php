@@ -227,7 +227,7 @@ otmmo_cabecera($g['name'], 'Fundado el ' . otmmo_fecha((int)$g['creationdata']) 
 	<p class="vacio">Este gremio no tiene miembros visibles.</p>
 	<?php else: ?>
 	<table class="tabla">
-		<thead><tr><th scope="col">Rango</th><th scope="col">Personaje</th><th scope="col" class="col-clase">Clase</th><th scope="col" class="num">Nivel</th><th scope="col" class="num col-equipo"><abbr title="Puntuación de equipo: abre la armería">Equipo</abbr></th></tr></thead>
+		<thead><tr><th scope="col">Rango</th><th scope="col">Personaje</th><th scope="col" class="col-clase">Clase</th><th scope="col" class="num">Nivel</th><th scope="col" class="num col-equipo"><abbr title="Puntuación de equipo: abre la ficha del personaje">Equipo</abbr></th></tr></thead>
 		<tbody>
 		<?php $rangoAnterior = null; foreach ($miembros as $m): ?>
 			<tr>

@@ -107,7 +107,7 @@ function otmmo_ar_publicos(array $ids): array
 
 function otmmo_ar_enlace(string $nombre): string
 {
-	return getLink('armeria/' . rawurlencode($nombre));
+	return getLink('personajes/' . rawurlencode($nombre));
 }
 
 // --- Atributos de la pieza (blob de Canary) ------------------------------------------------------------------------
@@ -342,9 +342,9 @@ function otmmo_ar_puntuaciones(array $pjs): array
 function otmmo_ar_celda(string $nombre, ?int $puntos): string
 {
 	if ($puntos === null) {
-		return '<span class="tenue" title="Armería privada">·</span>';
+		return '<span class="tenue" title="Equipo privado">·</span>';
 	}
-	return '<a class="ar-celda cifra" href="' . oe(otmmo_ar_enlace($nombre)) . '" title="Armería de ' . oe($nombre) . '">'
+	return '<a class="ar-celda cifra" href="' . oe(otmmo_ar_enlace($nombre)) . '" title="Equipo de ' . oe($nombre) . '">'
 		. ($puntos > 0 ? $puntos : '<span class="tenue">0</span>') . '</a>';
 }
 
@@ -482,14 +482,14 @@ function otmmo_ar_bloque_cuenta(int $cuentaId): void
 	?>
 	<section class="bloque" aria-labelledby="t-armeria">
 		<header class="bloque-cab">
-			<h2 id="t-armeria">Armería</h2>
+			<h2 id="t-armeria">Equipo público</h2>
 		</header>
 		<?php if (isset($_GET['armeria'])): ?>
-		<p class="aviso aviso-exito" role="status">Preferencias de la armería guardadas.</p>
+		<p class="aviso aviso-exito" role="status">Preferencias guardadas.</p>
 		<?php endif; ?>
 		<form method="post" action="<?= oe(getLink('account/armeria')) ?>" class="ar-privacidad">
 			<?= otmmo_csrf() ?>
-			<p class="ar-privacidad-texto">Cualquiera puede ver en la web el equipo, los talentos y los logros de tus personajes. Quita la marca para mantener la armería de un personaje en privado; la ficha seguirá mostrando su nivel, su gremio y sus muertes.</p>
+			<p class="ar-privacidad-texto">Cualquiera puede ver en la ficha de tus personajes su equipo, sus atributos, sus talentos y su profesión. Quita la marca para mantenerlos en privado; la ficha seguirá mostrando su nivel, su gremio, sus logros y sus muertes.</p>
 			<ul class="ar-privacidad-lista">
 				<?php foreach ($pjs as $p): $pid = (int)$p['id']; $publico = isset($publicos[$pid]); ?>
 				<li>
@@ -498,9 +498,9 @@ function otmmo_ar_bloque_cuenta(int $cuentaId): void
 						<span><?= oe($p['name']) ?></span>
 					</label>
 					<?php if (!$publico): ?>
-					<span class="tenue ar-privacidad-nota">Sin armería pública: es un personaje del equipo o de prueba.</span>
+					<span class="tenue ar-privacidad-nota">Sin equipo público: es un personaje del equipo o de prueba.</span>
 					<?php elseif (!isset($ocultas[$pid])): ?>
-					<a class="ar-privacidad-nota" href="<?= oe(otmmo_ar_enlace($p['name'])) ?>">Ver su armería</a>
+					<a class="ar-privacidad-nota" href="<?= oe(otmmo_ar_enlace($p['name'])) ?>">Ver su ficha</a>
 					<?php endif; ?>
 				</li>
 				<?php endforeach; ?>
