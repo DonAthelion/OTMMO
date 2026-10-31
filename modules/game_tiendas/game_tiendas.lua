@@ -531,12 +531,30 @@ function probar(texto)
 end
 
 -- La ventana de una tienda se cierra al alejarse (el servidor también lo comprueba en cada compra).
+-- Fuera de la casilla del puesto libre (teletransporte, muerte, cambio de piso...) el aviso «Estás en un puesto de
+-- mercader libre» se quita aunque no llegue el «S|0» del servidor.
+local function salirDelPuesto()
+    if libre <= 0 then return end
+    local q
+    for _, x in ipairs(puestos) do
+        if x.n == libre then q = x break end
+    end
+    if not q then return end -- aún no sabemos dónde está ese puesto
+    local yo = g_game.getLocalPlayer()
+    local p = yo and yo:getPosition()
+    if p and p.x == q.x and p.y == q.y and p.z == q.z then return end
+    libre = 0
+    if cartel then cartel:hide() end
+    if editor and editor:isVisible() then cerrarEditor() end
+end
+
 local function vigilar()
     if ventana and ventana:isVisible() and abiertoEn then
         local yo = g_game.getLocalPlayer()
         local p = yo and yo:getPosition()
         if p and not cerca(p, abiertoEn, 5) then cerrarTienda() end
     end
+    salirDelPuesto()
     pcall(pintarCarteles)
 end
 
