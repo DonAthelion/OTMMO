@@ -541,6 +541,9 @@ function Player:onGainExperience(target, exp, rawExp)
 	if not target or target:isPlayer() then
 		return otmmoTope(self, exp)
 	end
+	-- OT-MMO (31-oct): multiplicador de la experiencia de monstruos (server/scripts/experiencia.lua, Experiencia.MONSTRUOS).
+	-- Antes estaba en un EventCallback cuyo valor Canary descarta: los monstruos daban el 100 %.
+	exp = exp * (Experiencia and Experiencia.MONSTRUOS or 1)
 
 	-- Soul regeneration
 	local vocation = self:getVocation()
