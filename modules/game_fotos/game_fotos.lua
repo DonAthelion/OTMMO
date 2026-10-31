@@ -289,7 +289,11 @@ end
 
 local function hacerFoto()
     if not activo then
-        return aviso('Las fotos aún no están disponibles.')
+        -- 31-oct: la configuración del login puede perderse; se pide y se reintenta una vez
+        enviar('C')
+        return scheduleEvent(function()
+            if activo then hacerFoto() else aviso('Las fotos aún no están disponibles.') end
+        end, 1200)
     end
     if not g_game.isOnline() or subiendo then return end
     local abierta = vista and vista:isVisible()
@@ -536,7 +540,8 @@ function fotosController:onInit()
 end
 
 function fotosController:onGameStart()
-    -- se enciende con «C» del servidor (Fotos.ACTIVAS)
+    -- se enciende con «C» del servidor (Fotos.ACTIVAS); 31-oct: se pide también, porque la del login puede perderse
+    scheduleEvent(function() if not activo and g_game.isOnline() then enviar('C') end end, 2500)
 end
 
 function fotosController:onGameEnd()
