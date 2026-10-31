@@ -11,8 +11,24 @@ local RENOMBRES = {
 	{ "Raices", "Ra\237ces" },
 }
 
+-- 31-oct: los nombres con tilde («R\233quiem») solo se guardan si `player_spells`.`name` es binaria. En VARCHAR utf8
+-- (schema.sql de Canary antes del 31-oct) MariaDB rechaza el byte y se deshace TODO el guardado del personaje. Aquí solo
+-- se avisa en el log; el arreglo es server/sql/20261031_player_spells_cp1252.sql (idempotente).
+local function comprobarColumna()
+	local q = db.storeQuery("SELECT `DATA_TYPE` AS `t` FROM information_schema.`COLUMNS` WHERE `TABLE_SCHEMA` = DATABASE() AND `TABLE_NAME` = 'player_spells' AND `COLUMN_NAME` = 'name'")
+	if not q then
+		return
+	end
+	local tipo = (Result.getString(q, "t") or ""):lower()
+	Result.free(q)
+	if tipo ~= "varbinary" and tipo ~= "binary" then
+		logger.error("[Migraciones] player_spells.name es {}: los hechizos con tilde harán fallar el guardado de quien los aprenda. Aplicar server/sql/20261031_player_spells_cp1252.sql", tipo)
+	end
+end
+
 local arranque = GlobalEvent("MigracionNombresHechizos")
 function arranque.onStartup()
+	comprobarColumna()
 	for _, r in ipairs(RENOMBRES) do
 		local viejo, nuevo = db.escapeString(r[1]), db.escapeString(r[2])
 		local q = db.storeQuery(("SELECT COUNT(*) AS `n` FROM `player_spells` WHERE `name` = %s"):format(viejo))
