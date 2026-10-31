@@ -140,6 +140,7 @@ services:
     volumes:
       - ./web/Caddyfile:/etc/caddy/Caddyfile:ro
       - ../web/dist-release:/srv/web:ro
+      - ../web/tocadiscos:/srv/tocadiscos:ro   # tocadiscos de las casas (handle /tocadiscos/* del Caddyfile)
       - web-data:/data
     depends_on: [login, ws, cuentas, fotos]
     networks:

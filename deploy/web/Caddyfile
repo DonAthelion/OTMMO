@@ -37,6 +37,18 @@
 		reverse_proxy fotos:8091
 	}
 
+	# Tocadiscos (web/tocadiscos): el puente que carga el juego y el reproductor de YouTube. SIN el aislamiento COEP del
+	# cliente: con «require-corp» YouTube no se deja meter (en Firefox/Safari el reproductor se abre como ventana aparte
+	# desde aquí). CSP propia: solo YouTube, y solo lo pueden enmarcar el juego y ValdrenLauncher.
+	handle /tocadiscos/* {
+		root * /srv
+		header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com https://s.ytimg.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; img-src 'self' data: https://i.ytimg.com; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; frame-ancestors 'self' tauri://localhost http://tauri.localhost https://tauri.localhost; base-uri 'none'; form-action 'none'"
+		header X-Content-Type-Options nosniff
+		header Referrer-Policy strict-origin-when-cross-origin
+		header Cache-Control "no-cache"
+		file_server
+	}
+
 	# login-server atiende /, /login y /login.php; exponemos solo /login*.
 	handle /login* {
 		reverse_proxy login:8088

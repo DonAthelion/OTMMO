@@ -23,11 +23,12 @@
         "center": true,
         "decorations": false,
         "shadow": true,
-        "backgroundColor": "#0e1216"
+        "backgroundColor": "#0e1216",
+        "additionalBrowserArgs": "--disable-features=msWebOoUI,msPdfOOUI,msSmartScreenProtection --autoplay-policy=no-user-gesture-required"
       }
     ],
     "security": {
-      "csp": "default-src 'self'; img-src 'self' data: asset:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src ipc: http://ipc.localhost"
+      "csp": "default-src 'self'; img-src 'self' data: asset:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src ipc: http://ipc.localhost; frame-src https://play.valdren-online.com"
     }
   },
   "bundle": {

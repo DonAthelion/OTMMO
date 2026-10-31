@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "tocadiscos",
+  "description": "Ventanita del tocadiscos: escucha el estado que manda el puente y se arrastra por su barra",
+  "windows": ["tocadiscos"],
+  "permissions": ["core:event:default", "core:window:allow-start-dragging"]
+}

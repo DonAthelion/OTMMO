@@ -2,6 +2,7 @@ mod error;
 mod hash;
 mod manifest;
 mod news;
+mod tocadiscos;
 mod updater;
 
 use std::path::PathBuf;
@@ -107,7 +108,29 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_process::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
-        .invoke_handler(tauri::generate_handler![estado, comprobar, aplicar, jugar, abrir_carpeta, portada])
+        .manage(tocadiscos::Estado::default())
+        .setup(|app| {
+            // Tocadiscos: el puente con el juego (archivos, sin red) y la ventanita con el reproductor de YouTube.
+            tocadiscos::arrancar(app.handle().clone());
+            Ok(())
+        })
+        // Al cerrar el launcher se cierra todo (también la ventanita del tocadiscos si sonaba algo).
+        .on_window_event(|w, ev| {
+            if w.label() == "main" && matches!(ev, tauri::WindowEvent::Destroyed) {
+                w.app_handle().exit(0);
+            }
+        })
+        .invoke_handler(tauri::generate_handler![
+            estado,
+            comprobar,
+            aplicar,
+            jugar,
+            abrir_carpeta,
+            portada,
+            tocadiscos::tocadiscos_ultimo,
+            tocadiscos::tocadiscos_orden,
+            tocadiscos::tocadiscos_tamano
+        ])
         .run(tauri::generate_context!())
         .expect("no se pudo arrancar ValdrenLauncher");
 }

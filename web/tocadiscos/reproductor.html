@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Tocadiscos · VALDREN</title>
+<!--
+  Reproductor de los tocadiscos de VALDREN (plan Portador de Luz, parte 5). Lo usan:
+    · el juego en el navegador: puente.js lo mete en un <iframe credentialless> encima del lienzo (Chrome, Edge) o lo
+      abre como ventana pequeña (Firefox, Safari: sin iframes «credentialless», el aislamiento COEP del juego no deja
+      meter YouTube); en ventana habla por BroadcastChannel.
+    · ValdrenLauncher en Windows: su ventana «tocadiscos» (launcher/tocadiscos.html) lo mete en un iframe.
+  Reglas de la API de YouTube: el reproductor SIEMPRE se ve, a 356×200 (mínimo 200×200), y nada lo tapa. Sin canción
+  (o silenciado) no hay reproductor: se destruye, no se esconde.
+  Mensajes: le llega {tipo:'estado', estado, seq, vid, ms, vol, general, autor, clave, dentro, yo}; manda
+  {tipo:'orden', texto} (silenciar|clave · escuchar|clave[|otros] · info|seq|segundos|título · error|seq|código ·
+  volumen|n) y {tipo:'tamano', w, h}.
+-->
+<style>
+  @font-face { font-family: "Geist"; src: url("geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root {
+    --pizarra: #10161C; --pizarra-2: #161E25; --hierro: #39444C; --oro: #C7A86B; --oro-claro: #E8D3A2; --oro-osc: #6E5B37;
+    --texto: #E2E5E6; --tenue: #9AA7AE; --rojo: #DC6B6B;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: transparent; color: var(--texto); font: 13px/1.35 "Geist", system-ui, sans-serif; overflow: hidden; }
+  body.ventana { background: var(--pizarra); }
+  body.ventana .tarjeta, body.ventana .chip { box-shadow: none; }
+  body.ventana:not(.launcher) .tarjeta, body.ventana:not(.launcher) .chip { margin: 12px auto; }
+  body.launcher .tarjeta, body.launcher .chip { border: 0; }
+  body.launcher .tarjeta::before, body.launcher .tarjeta::after { display: none; }
+  button { font: inherit; cursor: pointer; }
+  .tarjeta {
+    width: 388px; padding: 14px 16px 16px; background: var(--pizarra);
+    border: 1px solid var(--oro-osc); box-shadow: 0 10px 30px #00000080; /* taste-skill-ignore: flota encima del juego */
+    position: relative;
+  }
+  /* esquinas de hierro (el marco fino del juego en pequeño) */
+  .tarjeta::before, .tarjeta::after { content: ""; position: absolute; width: 10px; height: 10px; border: 2px solid var(--oro); pointer-events: none; }
+  .tarjeta::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+  .tarjeta::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+  .ceja { display: flex; align-items: baseline; gap: 6px; font-size: 12px; font-weight: 500; color: var(--oro); user-select: none; }
+  .ceja .lugar { color: var(--tenue); font-weight: 400; }
+  h1 { margin: 6px 0 0; font-size: 15px; font-weight: 600; color: var(--oro-claro); line-height: 1.3; max-height: 2.6em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .por { margin-top: 2px; color: var(--tenue); font-size: 12px; }
+  .por b { color: var(--texto); font-weight: 500; }
+  .pantalla { margin-top: 10px; width: 356px; height: 200px; background: #000; border: 1px solid var(--hierro); position: relative; }
+  .pantalla > div, .pantalla iframe { width: 356px; height: 200px; display: block; border: 0; }
+  .pista { margin-top: 8px; font-size: 12px; color: var(--oro-claro); display: none; }
+  .pista.ver { display: block; }
+  .volumen { margin-top: 12px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
+  .volumen label { color: var(--tenue); font-size: 12px; }
+  .volumen output { font-variant-numeric: tabular-nums; color: var(--tenue); font-size: 12px; min-width: 9ch; text-align: right; }
+  .volumen output b { color: var(--texto); font-weight: 500; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 18px; background: transparent; margin: 0; }
+  input[type=range]::-webkit-slider-runnable-track { height: 3px; background: linear-gradient(90deg, var(--oro) var(--v, 60%), var(--hierro) var(--v, 60%)); } /* taste-skill-ignore: relleno de dos tramos duro (progreso), no degradado */
+  input[type=range]::-moz-range-track { height: 3px; background: var(--hierro); }
+  input[type=range]::-moz-range-progress { height: 3px; background: var(--oro); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4.5px; background: var(--oro-claro); border: 2px solid var(--oro); border-radius: 50%; }
+  input[type=range]::-moz-range-thumb { width: 10px; height: 10px; background: var(--oro-claro); border: 2px solid var(--oro); border-radius: 50%; }
+  input[type=range]:focus-visible { outline: 1px solid var(--oro); outline-offset: 2px; }
+  .acciones { margin-top: 12px; display: flex; align-items: center; gap: 12px; }
+  .sec { height: 30px; padding: 0 14px; color: var(--oro-claro); background: transparent; border: 1px solid #C7A86B80; }
+  .sec:hover { background: #C7A86B1F; border-color: var(--oro); }
+  .sec:active { transform: translateY(1px); }
+  .texto { background: none; border: 0; padding: 4px 0; color: var(--tenue); font-size: 12px; text-decoration: underline; text-decoration-color: #9AA7AE55; text-underline-offset: 3px; }
+  .texto:hover { color: var(--oro-claro); text-decoration-color: currentColor; }
+  button:focus-visible { outline: 1px solid var(--oro); outline-offset: 2px; }
+  /* silenciado: una línea, sin reproductor */
+  .chip { width: 300px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; background: var(--pizarra); border: 1px solid var(--oro-osc); box-shadow: 0 6px 20px #00000080; } /* taste-skill-ignore: flota encima del juego */
+  .chip .que { flex: 1; min-width: 0; }
+  .chip .que div:first-child { font-size: 12px; color: var(--texto); }
+  .chip .que div:last-child { font-size: 11px; color: var(--tenue); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chip .sec { height: 26px; padding: 0 10px; font-size: 12px; white-space: nowrap; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<section class="tarjeta" id="tarjeta" hidden aria-label="Tocadiscos">
+  <div class="ceja">Tocadiscos <span class="lugar" id="lugar"></span></div>
+  <h1 id="titulo">Cargando…</h1>
+  <div class="por" id="por"></div>
+  <div class="pantalla"><div id="yt"></div></div>
+  <div class="pista" id="pista">Pulsa en el vídeo para que empiece a sonar.</div>
+  <div class="volumen">
+    <label for="general">Volumen</label>
+    <input type="range" id="general" min="0" max="100" step="5" value="60" aria-describedby="aqui">
+    <output id="aqui" for="general"></output>
+  </div>
+  <div class="acciones">
+    <button class="sec" id="silenciar">Silenciar este tocadiscos</button>
+    <button class="texto" id="otros">Silenciar los de otros</button>
+  </div>
+</section>
+<section class="chip" id="chip" hidden aria-live="polite">
+  <div class="que"><div id="chipQue">Tocadiscos silenciado</div><div id="chipSub"></div></div>
+  <button class="sec" id="escuchar">Volver a oír</button>
+</section>
+<script>
+(function () {
+  "use strict";
+  var q = new URLSearchParams(location.search);
+  var modo = q.get("modo") || "iframe";           // iframe (capa del juego o launcher) · ventana (Firefox/Safari)
+  // quién puede mandarle el estado: el juego (mismo origen) y ValdrenLauncher (Windows: http://tauri.localhost; Linux y
+  // macOS: tauri://localhost; «pnpm tauri dev»: http://localhost:1430). Además, solo el padre que lo enmarca.
+  var PADRES = [location.origin, "tauri://localhost", "http://tauri.localhost", "https://tauri.localhost", "http://localhost:1430"];
+  var canal = null;
+  if (modo === "launcher") document.body.classList.add("ventana", "launcher");
+  if (modo === "ventana") { document.body.classList.add("ventana"); try { canal = new BroadcastChannel("valdren-tocadiscos"); } catch (e) {} }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var est = null;            // último estado recibido
+  var base = null;           // { ms, t } para saber por dónde debería ir
+  var player = null, listo = false, cargado = null; // cargado = seq del vídeo puesto
+  var infoMandada = {}, sonoAlguna = false, pistaEv = null, fallo = false;
+
+  function mandar(m) {
+    if (canal) canal.postMessage(m);
+    else if (window.parent !== window) window.parent.postMessage(m, "*"); // el padre comprueba el origen
+  }
+  function orden(texto) { mandar({ tipo: "orden", texto: texto }); }
+  function tamano() {
+    var el = !$("tarjeta").hidden ? $("tarjeta") : (!$("chip").hidden ? $("chip") : null);
+    var r = el ? el.getBoundingClientRect() : { width: 0, height: 0 };
+    mandar({ tipo: "tamano", w: Math.ceil(r.width), h: Math.ceil(r.height) });
+  }
+  function esperado() { return base ? base.ms + (performance.now() - base.t) : 0; }
+
+  // ── YouTube ──────────────────────────────────────────────────────────────────────────────────────────────────
+  window.onYouTubeIframeAPIReady = function () { listo = true; aplicar(); };
+  function cargarApi() {
+    if (window.YT || document.getElementById("yt-api")) return;
+    var s = document.createElement("script"); s.id = "yt-api"; s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s);
+  }
+  function destruir() {
+    if (player) { try { player.destroy(); } catch (e) {} }
+    player = null; cargado = null;
+    var d = $("yt"); if (!d) { d = document.createElement("div"); d.id = "yt"; document.querySelector(".pantalla").appendChild(d); }
+    clearTimeout(pistaEv); $("pista").classList.remove("ver");
+  }
+  function crear(e) {
+    destruir();
+    cargado = e.seq; fallo = false;
+    player = new YT.Player("yt", {
+      width: 356, height: 200, videoId: e.vid, host: "https://www.youtube-nocookie.com",
+      playerVars: { autoplay: 1, controls: 0, disablekb: 1, rel: 0, playsinline: 1, fs: 0, iv_load_policy: 3, start: Math.floor(esperado() / 1000), origin: location.origin },
+      events: {
+        onReady: function (ev) {
+          ev.target.setVolume(est ? est.vol : 0);
+          ev.target.seekTo(esperado() / 1000, true);
+          ev.target.playVideo();
+          // si el navegador no deja sonar sin un clic, se pide uno (sobre el propio vídeo, que es de YouTube)
+          pistaEv = setTimeout(function () { if (!fallo && player && player.getPlayerState && player.getPlayerState() !== 1) $("pista").classList.add("ver"); }, 2500);
+        },
+        onStateChange: function (ev) {
+          if (ev.data === 1) {
+            $("pista").classList.remove("ver");
+            sonoAlguna = true;
+            // al arrancar se pierde lo que tardó en cargar: una corrección fina la primera vez
+            if (!infoMandada[cargado] && Math.abs(ev.target.getCurrentTime() * 1000 - esperado()) > 700) ev.target.seekTo(esperado() / 1000, true);
+            var d = ev.target.getVideoData ? ev.target.getVideoData() : {};
+            if (d && d.title) $("titulo").textContent = d.title;
+            if (!infoMandada[cargado]) {
+              infoMandada[cargado] = true;
+              orden("info|" + cargado + "|" + Math.round(ev.target.getDuration() || 0) + "|" + (d.title || "").replace(/[|\r\n]/g, " ").slice(0, 160));
+            }
+          }
+        },
+        onError: function (ev) {
+          fallo = true; clearTimeout(pistaEv); $("pista").classList.remove("ver");
+          orden("error|" + cargado + "|" + ev.data);
+          $("titulo").textContent = "Este vídeo no se puede oír fuera de YouTube";
+          $("por").textContent = "Su autor no lo deja. Pasa a la siguiente de la cola.";
+        }
+      }
+    });
+  }
+  // Cada 5 s: si va más de 1 s adelantado o atrasado respecto a los demás, se recoloca.
+  setInterval(function () {
+    if (!player || !player.getCurrentTime || !est || est.estado !== "suena") return;
+    if (player.getPlayerState() !== 1) return;
+    var dur = player.getDuration() * 1000, quiere = esperado();
+    if (dur > 0 && quiere > dur) return;
+    if (Math.abs(player.getCurrentTime() * 1000 - quiere) > 1000) player.seekTo(quiere / 1000, true);
+  }, 5000);
+
+  // ── Pintar ───────────────────────────────────────────────────────────────────────────────────────────────────
+  function pintar() {
+    var e = est;
+    var suena = e && e.estado === "suena", sil = e && (e.estado === "silenciado" || e.estado === "otros");
+    $("tarjeta").hidden = !suena; $("chip").hidden = !sil;
+    if (suena) {
+      $("lugar").textContent = e.dentro === "1" ? "· en la casa" : "· desde fuera";
+      $("por").innerHTML = ""; $("por").append("Puesta por ", Object.assign(document.createElement("b"), { textContent: e.autor || "alguien" }));
+      var g = +e.general || 0;
+      $("general").value = g; $("general").style.setProperty("--v", g + "%");
+      $("aqui").innerHTML = ""; $("aqui").append(Object.assign(document.createElement("b"), { textContent: (+e.vol || 0) + " %" }), " aquí");
+      $("otros").hidden = e.yo === "1";
+    }
+    if (sil) {
+      $("chipQue").textContent = e.estado === "otros" ? "Música de otros jugadores silenciada" : "Tocadiscos silenciado";
+      $("chipSub").textContent = e.titulo ? e.titulo : (e.autor ? "Puesta por " + e.autor : "");
+      $("escuchar").textContent = e.estado === "otros" ? "Oírla" : "Volver a oír";
+    }
+    tamano();
+  }
+  function aplicar() {
+    var e = est;
+    if (!e || e.estado !== "suena") { destruir(); pintar(); return; }
+    pintar();
+    if (!listo) { cargarApi(); return; }
+    if (cargado !== e.seq) { $("titulo").textContent = "Cargando…"; crear(e); }
+    else if (player && player.setVolume) player.setVolume(+e.vol || 0);
+  }
+
+  function recibir(m) {
+    if (!m || m.tipo !== "estado") return;
+    var antes = est;
+    est = m;
+    if (m.estado === "suena") {
+      if (!antes || antes.seq !== m.seq || !base) base = { ms: +m.ms || 0, t: performance.now() };
+      else base = { ms: +m.ms || 0, t: performance.now() }; // cada escritura trae el segundo al día
+    } else base = null;
+    aplicar();
+  }
+
+  if (canal) canal.onmessage = function (ev) { recibir(ev.data); };
+  window.addEventListener("message", function (ev) {
+    if (ev.source !== window.parent || PADRES.indexOf(ev.origin) < 0) return;
+    recibir(ev.data);
+  });
+
+  // ── Botones ──────────────────────────────────────────────────────────────────────────────────────────────────
+  $("silenciar").onclick = function () { if (est && est.clave) { orden("silenciar|" + est.clave); mandar({ tipo: "foco" }); } };
+  $("otros").onclick = function () { orden("silenciar||otros"); mandar({ tipo: "foco" }); };
+  $("escuchar").onclick = function () { if (est) { orden("escuchar|" + (est.clave || "") + (est.estado === "otros" ? "|otros" : "")); mandar({ tipo: "foco" }); } };
+  var volEv = null;
+  $("general").oninput = function () {
+    var v = +this.value; this.style.setProperty("--v", v + "%");
+    clearTimeout(volEv); volEv = setTimeout(function () { orden("volumen|" + v); }, 120);
+  };
+  $("general").onchange = function () { mandar({ tipo: "foco" }); };
+
+  // el título tarda en llegar y puede ocupar dos líneas: el padre ajusta el tamaño cada vez que cambia
+  if (window.ResizeObserver) { var ro = new ResizeObserver(tamano); ro.observe($("tarjeta")); ro.observe($("chip")); }
+  if (modo === "ventana") { cargarApi(); mandar({ tipo: "hola" }); }
+  else mandar({ tipo: "hola" });
+  window.addEventListener("beforeunload", function () { if (canal) canal.postMessage({ tipo: "adios" }); });
+})();
+</script>
+</body>
+</html>
