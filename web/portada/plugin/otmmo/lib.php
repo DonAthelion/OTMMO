@@ -506,3 +506,79 @@ function otmmo_noticia_extracto(array $n, int $max = 240): string
 	}
 	return $t;
 }
+
+// --- Portador de Luz (31-oct) -----------------------------------------------------------------------------------------
+// Fuente de verdad: accounts.lastday de Canary (días premium nativos). Misma regla de días que server/cuentas/cuentas.py
+// (SQL_SUMAR_DIAS) y tools/bot/portador.js; cada canje queda en otmmo_portador (UNIQUE origen+referencia).
+
+const OTMMO_PORTADOR_SQL_BASE = 'IF(`lastday` = 0 AND `premdays` > 0, UNIX_TIMESTAMP() + `premdays` * 86400, GREATEST(`lastday`, UNIX_TIMESTAMP()))';
+const OTMMO_PORTADOR_INTENTOS = 10; // canjes fallidos por cuenta (y por IP) y hora
+
+/** Fin del Portador de Luz de la cuenta (segundos UNIX; 0 = no lo es). Los días viejos puestos solo en premdays cuentan. */
+function otmmo_portador_hasta(int $cuentaId): int
+{
+	global $db;
+	$st = $db->prepare('SELECT `lastday`, `premdays` FROM `accounts` WHERE `id` = ?');
+	$st->execute([$cuentaId]);
+	$c = $st->fetch(PDO::FETCH_ASSOC);
+	if (!$c) return 0;
+	$hasta = (int)$c['lastday'];
+	if ($hasta === 0 && (int)$c['premdays'] > 0) $hasta = time() + (int)$c['premdays'] * 86400;
+	return $hasta > time() ? $hasta : 0;
+}
+
+/** «LUZ-ABCD-EFGH» tal como lo escriba el jugador (minúsculas, espacios, sin guiones). */
+function otmmo_portador_normalizar(string $codigo): string
+{
+	$c = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $codigo));
+	if (str_starts_with($c, 'LUZ')) $c = substr($c, 3);
+	return strlen($c) === 8 ? 'LUZ-' . substr($c, 0, 4) . '-' . substr($c, 4) : '';
+}
+
+/**
+ * Canjea un código de un solo uso. Devuelve [true, días] o [false, mensaje para el jugador].
+ * Límite: OTMMO_PORTADOR_INTENTOS fallos por hora por cuenta y por IP (otmmo_portador_intentos).
+ */
+function otmmo_portador_canjear(int $cuentaId, string $codigo, string $ip): array
+{
+	global $db;
+	try {
+		// Tabla propia de la web (las de pagos y códigos las crean cuentas.py y el bot; server/sql/20261031_portador.sql)
+		$db->exec('CREATE TABLE IF NOT EXISTS `otmmo_portador_intentos` (`id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,'
+			. ' `account_id` INT NOT NULL, `ip` VARCHAR(45) NOT NULL DEFAULT \'\', `fecha` INT NOT NULL,'
+			. ' KEY `account_id` (`account_id`, `fecha`), KEY `ip` (`ip`, `fecha`)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
+		$st = $db->prepare('SELECT COUNT(*) FROM `otmmo_portador_intentos` WHERE (`account_id` = ? OR `ip` = ?) AND `fecha` > ?');
+		$st->execute([$cuentaId, $ip, time() - 3600]);
+		if ((int)$st->fetchColumn() >= OTMMO_PORTADOR_INTENTOS) {
+			return [false, 'Demasiados intentos fallidos. Espera una hora y vuelve a intentarlo.'];
+		}
+		$fallo = function (string $msg) use ($db, $cuentaId, $ip): array {
+			if ($db->inTransaction()) $db->rollBack();
+			$db->prepare('INSERT INTO `otmmo_portador_intentos` (`account_id`, `ip`, `fecha`) VALUES (?, ?, ?)')->execute([$cuentaId, substr($ip, 0, 45), time()]);
+			return [false, $msg];
+		};
+		$codigo = otmmo_portador_normalizar($codigo);
+		if ($codigo === '') return $fallo('Ese código no es válido. Tiene la forma LUZ-XXXX-XXXX.');
+		$db->beginTransaction();
+		$st = $db->prepare('SELECT `dias`, `caduca`, `canjeado_por` FROM `otmmo_portador_codigos` WHERE `codigo` = ? FOR UPDATE');
+		$st->execute([$codigo]);
+		$c = $st->fetch(PDO::FETCH_ASSOC);
+		if (!$c) return $fallo('Ese código no existe. Revisa que esté bien escrito.');
+		if ($c['canjeado_por'] !== null) return $fallo('Ese código ya se usó.');
+		if ((int)$c['caduca'] <= time()) return $fallo('Ese código caducó. Abre un ticket en Discord si crees que es un error.');
+		$dias = (int)$c['dias'];
+		$db->prepare('UPDATE `otmmo_portador_codigos` SET `canjeado_por` = ?, `canjeado_en` = ? WHERE `codigo` = ?')->execute([$cuentaId, time(), $codigo]);
+		$db->prepare('INSERT INTO `otmmo_portador` (`account_id`, `origen`, `referencia`, `dias`, `fecha`, `detalle`) VALUES (?, \'codigo\', ?, ?, ?, ?)')
+			->execute([$cuentaId, $codigo, $dias, time(), 'web']);
+		$b = OTMMO_PORTADOR_SQL_BASE;
+		$db->prepare("UPDATE `accounts` SET `lastday` = IF($b + ? * 86400 > UNIX_TIMESTAMP(), $b + ? * 86400, 0),"
+			. ' `premdays` = IF(`lastday` > UNIX_TIMESTAMP(), FLOOR((`lastday` - UNIX_TIMESTAMP()) / 86400), 0),'
+			. ' `premdays_purchased` = `premdays_purchased` + GREATEST(?, 0) WHERE `id` = ?')->execute([$dias, $dias, $dias, $cuentaId]);
+		$db->commit();
+		return [true, $dias];
+	} catch (PDOException $e) {
+		if ($db->inTransaction()) $db->rollBack();
+		error_log('portador: canje fallido: ' . $e->getMessage());
+		return [false, 'Ahora mismo no se pueden canjear códigos. Inténtalo más tarde.'];
+	}
+}

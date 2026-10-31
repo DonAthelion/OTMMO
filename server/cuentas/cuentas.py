@@ -9,11 +9,14 @@ La autoridad es este servicio: el cliente solo propone; aquí se valida todo otr
 import hashlib
 import json
 import os
+import hmac
 import random
 import re
+import secrets
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs
 
 import pymysql
 
@@ -258,20 +261,24 @@ def create_character(email, password, name, sex, clase, req=None, raza="humano",
         with c.cursor() as cur:
             # FOR UPDATE: dos peticiones a la vez no pueden pasar las dos el límite.
             # Por email, como login-server: las cuentas hechas a mano (kits, admin) no tienen el name derivado.
-            cur.execute("SELECT id, premdays, type FROM accounts WHERE email = %s AND password = %s"
+            cur.execute("SELECT id, lastday, premdays, type FROM accounts WHERE email = %s AND password = %s"
                         " ORDER BY id LIMIT 1 FOR UPDATE", (email, pw_hash))
             row = cur.fetchone()
             if not row:
                 c.rollback()
                 return "Email o contraseña incorrectos."
-            account_id, premdays, tipo = row
-            # ponytail: «premium» = premdays de Canary (o cuenta de staff, type >= 3); un admin los da a mano.
-            limite = SLOTS_PREMIUM if premdays > 0 or tipo >= 3 else SLOTS
+            account_id, lastday, premdays, tipo = row
+            # Portador de Luz = días premium nativos de Canary: accounts.lastday en el futuro (premdays se deriva de él).
+            # Compatibilidad: días puestos a mano solo en premdays (lastday = 0) también cuentan, como antes; ver
+            # server/sql/20261031_portador.sql. El staff (type >= 3) también tiene 5.
+            portador = lastday > time.time() or (lastday == 0 and premdays > 0)
+            limite = SLOTS_PREMIUM if portador or tipo >= 3 else SLOTS
             cur.execute("SELECT COUNT(*) FROM players WHERE account_id = %s AND deletion = 0", (account_id,))
-            if cur.fetchone()[0] >= limite:
+            n = cur.fetchone()[0]
+            if n >= limite:
                 c.rollback()
-                return f"Tu cuenta ya tiene {limite} personajes, el máximo." + ("" if limite == SLOTS_PREMIUM else
-                       f" Con Premium son {SLOTS_PREMIUM}.")
+                return f"Tu cuenta ya tiene {n} personajes y el máximo es {limite}." + ("" if limite == SLOTS_PREMIUM else
+                       f" Con Portador de Luz son {SLOTS_PREMIUM}.")
             insert_player(cur, account_id, name, CLASES[clase], sex,
                           apariencia(req or {}, sex, CLASES[clase]["vocation"], raza), raza, profesion)
         c.commit()
@@ -397,8 +404,147 @@ def handle(req, ip):
     return {"errorCode": 400, "errorMessage": "Solicitud desconocida."}
 
 
+# --- Portador de Luz: webhook de Ko-fi (31-oct) ----------------------------------------------------------------------
+# Ko-fi avisa de cada pago con un POST form-urlencoded «data=<JSON>» (https://ko-fi.com/manage/webhooks). Se valida su
+# verification_token (KOFI_VERIFICATION_TOKEN, en server/cuentas/.env.local: fuera de git y de la imagen) y se registra
+# UNA vez por kofi_transaction_id en otmmo_portador (UNIQUE origen+referencia: Ko-fi reintenta si no recibe 200).
+# Si el email del pago es el de una cuenta, le suma los días; si no, genera un código de canje (otmmo_portador_codigos)
+# que el bot anuncia al staff en #registro-bot para que se lo mande al jugador (no hay servidor de correo propio).
+# Días: 30 por cada 10 USD (un solo nivel). La suscripción mensual de 10 USD = 30 días. Lo que no cuadre (otra moneda,
+# menos de 10, pedidos de tienda) queda registrado con 0 días para que el staff lo revise.
+# Misma regla de días que tools/bot/portador.js y web/portada/plugin/otmmo/lib.php (otmmo_portador_sumar).
+KOFI_TOKEN = os.environ.get("KOFI_VERIFICATION_TOKEN", "")
+KOFI_MONEDA = os.environ.get("KOFI_MONEDA", "USD")
+PORTADOR_PRECIO, PORTADOR_DIAS, PORTADOR_MAX_DIAS = 10.0, 30, 360
+CODIGO_CADUCA_DIAS = 180
+ALFABETO = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # sin 0/O ni 1/I, como /vincular
+
+TABLAS_PORTADOR = (
+    """CREATE TABLE IF NOT EXISTS otmmo_portador (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY, account_id INT NULL, origen VARCHAR(12) NOT NULL,
+  referencia VARCHAR(100) NOT NULL, dias INT NOT NULL, fecha INT NOT NULL, detalle VARCHAR(255) NOT NULL DEFAULT '',
+  UNIQUE KEY origen_ref (origen, referencia), KEY account_id (account_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4""",
+    """CREATE TABLE IF NOT EXISTS otmmo_portador_codigos (
+  codigo VARCHAR(20) NOT NULL PRIMARY KEY, dias INT NOT NULL, creado INT NOT NULL, caduca INT NOT NULL,
+  origen VARCHAR(12) NOT NULL, referencia VARCHAR(100) NOT NULL DEFAULT '', nota VARCHAR(255) NOT NULL DEFAULT '',
+  avisado TINYINT(1) NOT NULL DEFAULT 0, canjeado_por INT NULL, canjeado_en INT NULL,
+  KEY pendientes (canjeado_por, caduca)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4""",
+)
+
+# Suma (o resta) días al tiempo nativo de Canary. Las asignaciones de un UPDATE se aplican en orden: premdays y
+# premdays_purchased ya ven el lastday nuevo. Si el resultado no queda en el futuro, la cuenta queda sin días.
+# Base: lo que ya tenía (o ahora); los días viejos puestos solo en premdays (lastday = 0) se respetan.
+_BASE = "IF(lastday = 0 AND premdays > 0, UNIX_TIMESTAMP() + premdays * 86400, GREATEST(lastday, UNIX_TIMESTAMP()))"
+SQL_SUMAR_DIAS = (
+    f"UPDATE accounts SET lastday = IF({_BASE} + %s * 86400 > UNIX_TIMESTAMP(), {_BASE} + %s * 86400, 0),"
+    " premdays = IF(lastday > UNIX_TIMESTAMP(), FLOOR((lastday - UNIX_TIMESTAMP()) / 86400), 0),"
+    " premdays_purchased = premdays_purchased + GREATEST(%s, 0) WHERE id = %s")
+
+
+def crear_tablas_portador():
+    try:
+        with db() as c, c.cursor() as cur:
+            for t in TABLAS_PORTADOR:
+                cur.execute(t)
+            c.commit()
+    except pymysql.err.MySQLError as e:
+        print(f"portador: no se pudieron crear las tablas: {e}", flush=True)
+
+
+def nuevo_codigo():
+    parte = lambda: "".join(secrets.choice(ALFABETO) for _ in range(4))  # noqa: E731
+    return f"LUZ-{parte()}-{parte()}"
+
+
+def dias_kofi(d):
+    """Días que da un pago de Ko-fi (0 = registrar y que lo revise el staff)."""
+    try:
+        cantidad = float(str(d.get("amount", "0")).replace(",", "."))
+    except ValueError:
+        return 0
+    if str(d.get("currency", "")).upper() != KOFI_MONEDA or cantidad + 1e-9 < PORTADOR_PRECIO:
+        return 0
+    if d.get("type") not in ("Donation", "Subscription"):
+        return 0
+    return min(PORTADOR_MAX_DIAS, int(cantidad // PORTADOR_PRECIO + 1e-9) * PORTADOR_DIAS)
+
+
+def kofi(form):
+    """Devuelve (código HTTP, texto). 200 también para lo repetido: así Ko-fi deja de reintentar."""
+    if not KOFI_TOKEN:
+        return 503, "ko-fi sin configurar"
+    try:
+        d = json.loads((form.get("data") or [""])[0])
+        if not isinstance(d, dict):
+            raise ValueError
+    except ValueError:
+        return 400, "datos inválidos"
+    if not hmac.compare_digest(str(d.get("verification_token", "")).encode(), KOFI_TOKEN.encode()):
+        print("kofi: token incorrecto", flush=True)
+        return 403, "token incorrecto"
+    ref = str(d.get("kofi_transaction_id") or d.get("message_id") or "").strip()[:100]
+    if not ref:
+        return 400, "sin kofi_transaction_id"
+    email = str(d.get("email", "")).strip().lower()[:254]
+    dias = dias_kofi(d)
+    resumen = f"{d.get('type', '?')} {d.get('amount', '?')} {d.get('currency', '?')}"
+    ahora = int(time.time())
+    c = db()
+    try:
+        with c.cursor() as cur:
+            try:
+                cur.execute("INSERT INTO otmmo_portador (account_id, origen, referencia, dias, fecha, detalle)"
+                            " VALUES (NULL, 'kofi', %s, 0, %s, %s)", (ref, ahora, f"{resumen} · {email}"[:255]))
+            except pymysql.err.IntegrityError:
+                c.rollback()
+                print(f"kofi: pago {ref} repetido (ya registrado)", flush=True)
+                return 200, "repetido"
+            fila = cur.lastrowid
+            if dias <= 0:
+                cur.execute("UPDATE otmmo_portador SET detalle = %s WHERE id = %s",
+                            (f"REVISAR: {resumen} · {email}"[:255], fila))
+                c.commit()
+                print(f"kofi: pago {ref} registrado sin días ({resumen}): revisar", flush=True)
+                return 200, "registrado para revisar"
+            cuenta = None
+            if email and EMAIL_RE.match(email):
+                cur.execute("SELECT id FROM accounts WHERE LOWER(email) = %s ORDER BY id LIMIT 1", (email,))
+                r = cur.fetchone()
+                cuenta = r[0] if r else None
+            if cuenta:
+                cur.execute(SQL_SUMAR_DIAS, (dias, dias, dias, cuenta))
+                cur.execute("UPDATE otmmo_portador SET account_id = %s, dias = %s WHERE id = %s", (cuenta, dias, fila))
+                c.commit()
+                print(f"kofi: pago {ref} -> cuenta {cuenta}, +{dias} días", flush=True)
+                return 200, "días sumados"
+            for _ in range(5):
+                codigo = nuevo_codigo()
+                try:
+                    cur.execute("INSERT INTO otmmo_portador_codigos (codigo, dias, creado, caduca, origen, referencia, nota)"
+                                " VALUES (%s, %s, %s, %s, 'kofi', %s, %s)",
+                                (codigo, dias, ahora, ahora + CODIGO_CADUCA_DIAS * 86400, ref,
+                                 f"{email} · {str(d.get('from_name', ''))[:60]}"[:255]))
+                    break
+                except pymysql.err.IntegrityError:
+                    continue
+            else:
+                raise pymysql.err.MySQLError("no se pudo generar un código único")
+            cur.execute("UPDATE otmmo_portador SET detalle = %s WHERE id = %s",
+                        (f"{resumen} · {email} · sin cuenta: código {codigo}"[:255], fila))
+            c.commit()
+            print(f"kofi: pago {ref} sin cuenta: código generado para el staff (+{dias} días)", flush=True)
+            return 200, "código generado"
+    except pymysql.err.MySQLError:
+        c.rollback()
+        raise
+    finally:
+        c.close()
+
+
 class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
+        if self.path.split("?")[0].rstrip("/") == "/kofi":
+            return self.post_kofi()
         ip = client_ip(self.headers.get("X-Forwarded-For"), self.client_address[0])
         try:
             length = int(self.headers.get("Content-Length", 0))
@@ -426,9 +572,29 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def post_kofi(self):
+        try:
+            length = int(self.headers.get("Content-Length", 0))
+            if length > 65536:
+                code, text = 413, "cuerpo demasiado grande"
+            else:
+                code, text = kofi(parse_qs(self.rfile.read(length).decode("utf-8", errors="replace")))
+        except ValueError:
+            code, text = 400, "solicitud inválida"
+        except pymysql.err.MySQLError as e:
+            print(f"kofi: error de base de datos: {e}", flush=True)
+            code, text = 500, "error del servidor"  # Ko-fi reintenta
+        data = text.encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
     def log_message(self, fmt, *args):
         pass  # sin log por petición: solo eventos (cuentas creadas, errores)
 
 
 if __name__ == "__main__":
+    crear_tablas_portador()
     ThreadingHTTPServer(("0.0.0.0", 8090), Handler).serve_forever()

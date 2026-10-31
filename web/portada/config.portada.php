@@ -22,8 +22,9 @@ $config['otmmo_temporada'] = 'Temporada 0';
 // Zona horaria en la que se muestra la hora del reinicio diario (el servidor corre en UTC).
 $config['otmmo_zona_reinicio'] = 'America/Mexico_City';
 
-// Nombre provisional del estado de cuenta que permite más personajes (premdays > 0, lastday futuro o staff: plugins/otmmo/lib.php).
-$config['otmmo_premium_nombre'] = 'Premium';
+// Nombre del estado de cuenta que permite más personajes (premdays > 0, lastday futuro o staff: plugins/otmmo/lib.php).
+// 31-oct: «Portador de Luz». Nunca «Premium» en lo que ve el jugador.
+$config['otmmo_premium_nombre'] = 'Portador de Luz';
 $config['otmmo_limite_personajes'] = 2;
 $config['otmmo_limite_personajes_premium'] = 5;
 

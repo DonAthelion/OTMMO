@@ -47,6 +47,19 @@ if (!$logged) {
 }
 
 $cuentaId = (int)$account_logged->getId();
+// --- Portador de Luz: canje de códigos (bloque propio, 31-oct; funciones otmmo_portador_* al final de lib.php) ---
+$portadorAviso = null;
+if (isRequestMethod('post') && isset($_POST['portador_codigo'])) {
+	csrfProtect();
+	[$portadorOk, $portadorR] = otmmo_portador_canjear($cuentaId, (string)$_POST['portador_codigo'], otmmo_ip_cliente());
+	if ($portadorOk) {
+		header('Location: ' . getLink('account/manage') . '?portador=' . (int)$portadorR);
+		exit;
+	}
+	$portadorAviso = $portadorR;
+}
+$portadorHasta = otmmo_portador_hasta($cuentaId);
+// --- fin del bloque Portador de Luz ---
 $st = $db->prepare('SELECT `p`.`name`, `p`.`level`, `p`.`vocation`, (`o`.`player_id` IS NOT NULL) AS `en_linea` FROM `players` `p`'
 	. ' LEFT JOIN `players_online` `o` ON `o`.`player_id` = `p`.`id` WHERE `p`.`account_id` = ? AND `p`.`deletion` = 0 ORDER BY `p`.`id`');
 $st->execute([$cuentaId]);
@@ -67,12 +80,41 @@ $esPremium = otmmo_es_premium($cuentaId);
 	<p class="aviso aviso-exito" role="status">Personaje creado. Lo verás en la lista al entrar al juego.</p>
 	<?php elseif (isset($_GET['contrasena'])): ?>
 	<p class="aviso aviso-exito" role="status">Contraseña cambiada. Úsala la próxima vez que entres al juego.</p>
+	<?php elseif (isset($_GET['portador'])): ?>
+	<p class="aviso aviso-exito" role="status">Código canjeado: <?= (int)$_GET['portador'] ?> días más de Portador de Luz. Si estás en el juego, vuelve a entrar para verlo todo.</p>
 	<?php endif; ?>
 
 	<dl class="datos">
 		<div><dt>Tipo de cuenta</dt><dd><?php if ($esPremium): ?><?= oe(config('otmmo_premium_nombre')) ?><?php if ($premiumHasta > time()): ?> hasta el <?= otmmo_fecha($premiumHasta) ?><?php endif; ?><?php else: ?>Normal<?php endif; ?></dd></div>
 		<div><dt>Personajes</dt><dd><span class="cifra"><?= count($personajes) ?></span> de <span class="cifra"><?= $limite ?></span></dd></div>
 	</dl>
+
+	<?php /* --- Portador de Luz (bloque propio, 31-oct) --- */ ?>
+	<section class="bloque" aria-labelledby="t-portador">
+		<header class="bloque-cab">
+			<h2 id="t-portador">Portador de Luz</h2>
+		</header>
+		<?php if ($portadorHasta): ?>
+		<p>Eres Portador de Luz hasta el <strong><?= otmmo_fecha($portadorHasta) ?></strong>.</p>
+		<?php else: ?>
+		<p class="tenue">Con Portador de Luz tu cuenta tiene hasta <?= (int)config('otmmo_limite_personajes_premium') ?> personajes y +10 % de experiencia las 2 primeras horas de juego de cada día, para ti y tu grupo.</p>
+		<?php endif; ?>
+		<?php if ($portadorAviso): ?>
+		<p class="aviso aviso-error" role="alert"><?= oe($portadorAviso) ?></p>
+		<?php endif; ?>
+		<form method="post" action="<?= oe(getLink('account/manage')) ?>" class="formulario">
+			<?= otmmo_csrf() ?>
+			<div class="campo">
+				<label for="portador_codigo">Canjear un código</label>
+				<input id="portador_codigo" name="portador_codigo" type="text" required maxlength="20" autocomplete="off" spellcheck="false" placeholder="LUZ-XXXX-XXXX" aria-describedby="ayuda-portador">
+				<p class="ayuda" id="ayuda-portador">Lo recibes al pagar en Ko-fi con un email que no es el de tu cuenta, o del Equipo de Valdren. Suma los días a lo que ya tengas.</p>
+			</div>
+			<div class="acciones">
+				<button type="submit" class="boton boton-sec">Canjear</button>
+			</div>
+		</form>
+	</section>
+	<?php /* --- fin Portador de Luz --- */ ?>
 
 	<section class="bloque" aria-labelledby="t-personajes">
 		<header class="bloque-cab">

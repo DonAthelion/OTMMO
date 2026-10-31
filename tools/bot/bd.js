@@ -64,6 +64,19 @@ const TABLAS = [
     enviado TINYINT(1) NOT NULL DEFAULT 0,
     KEY pendientes (enviado, id)
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+  // Portador de Luz: registro de pagos y canjes y códigos de canje. Misma definición en server/sql/20261031_portador.sql
+  // y server/cuentas/cuentas.py (quien arranque primero las crea).
+  `CREATE TABLE IF NOT EXISTS otmmo_portador (
+    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY, account_id INT NULL, origen VARCHAR(12) NOT NULL,
+    referencia VARCHAR(100) NOT NULL, dias INT NOT NULL, fecha INT NOT NULL, detalle VARCHAR(255) NOT NULL DEFAULT '',
+    UNIQUE KEY origen_ref (origen, referencia), KEY account_id (account_id)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+  `CREATE TABLE IF NOT EXISTS otmmo_portador_codigos (
+    codigo VARCHAR(20) NOT NULL PRIMARY KEY, dias INT NOT NULL, creado INT NOT NULL, caduca INT NOT NULL,
+    origen VARCHAR(12) NOT NULL, referencia VARCHAR(100) NOT NULL DEFAULT '', nota VARCHAR(255) NOT NULL DEFAULT '',
+    avisado TINYINT(1) NOT NULL DEFAULT 0, canjeado_por INT NULL, canjeado_en INT NULL,
+    KEY pendientes (canjeado_por, caduca)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
   // «Primeros» ya anunciados (o que ya existían al encender las crónicas): nivel100:<clase>, dungeon:<id>.
   `CREATE TABLE IF NOT EXISTS otmmo_discord_primeros (
     clave VARCHAR(80) NOT NULL PRIMARY KEY,

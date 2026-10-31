@@ -123,6 +123,15 @@ local function leer(p)
 		poner(items, "cargas_arcanas", "b", math.max(1, (hasta - os.time()) * 1000), n)
 		items.cargas_arcanas.total = 15000
 	end
+	-- Bono de experiencia del Portador de Luz (portador/portador.lua; apagado con MOSTRAR_ESTADO = false)
+	local luz, luzTotal = nil, nil
+	if Portador and Portador.estado then
+		luz, luzTotal = Portador.estado(p)
+	end
+	if luz then
+		poner(items, "luz_portador", "b", luz)
+		items.luz_portador.total = luzTotal
+	end
 	return items
 end
 

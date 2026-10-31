@@ -30,6 +30,17 @@ module.exports = {
   CRONICAS: true,
   CRONICAS_CADA_MS: 5_000,
 
+  // Portador de Luz (portador.js). rolesPatreon: ids de los roles que da la integración oficial Patreon ↔ Discord (uno
+  // por nivel; con uno basta). Vacío = sin Patreon (no suma días ni escribe DMs). sincronizarRol: el rol «Portador de
+  // Luz» lo tiene quien tenga la cuenta vinculada con días, y se quita a quien no. Enlaces para /portador estado.
+  PORTADOR: {
+    rolesPatreon: (process.env.FARO_PATREON_ROLES || '').split(',').map((x) => x.trim()).filter(Boolean),
+    sincronizarRol: true,
+    CADA_MS: 10 * 60_000,
+    PATREON_URL: '',
+    KOFI_URL: '',
+  },
+
   // Anti-raid: aviso al staff si entran ENTRADAS cuentas en SEGUNDOS. Un aviso como mucho cada PAUSA_MIN minutos.
   ANTIRAID: { entradas: 8, segundos: 60, pausaMin: 10, cuentaNuevaDias: 7 },
 

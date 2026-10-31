@@ -84,6 +84,11 @@ services:
   cuentas:
     build: ../server/cuentas
     restart: unless-stopped
+    # KOFI_VERIFICATION_TOKEN (webhook de Ko-fi del Portador de Luz, POST /kofi): fuera de git y de la imagen. Sin el
+    # archivo el servicio arranca igual y /kofi responde 503. Ver server/cuentas/env.local.ejemplo.
+    env_file:
+      - path: ../server/cuentas/.env.local
+        required: false
     environment:
       DB_HOST: db
       DB_NAME: otmmo

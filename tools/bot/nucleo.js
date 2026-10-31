@@ -10,7 +10,7 @@ const bd = require('./bd');
 const ajustes = require('./ajustes');
 const { efimero } = require('./util');
 
-const MODULOS = ['./soporte', './moderacion', './juego', './comunidad'];
+const MODULOS = ['./soporte', './moderacion', './juego', './comunidad', './portador'];
 
 function crearContexto({ client, guild, estado, registrarEn = 'registro-bot' }) {
   const rol = (n) => guild.roles.cache.get(estado.roles[n]) || guild.roles.cache.find((r) => r.name === n);
