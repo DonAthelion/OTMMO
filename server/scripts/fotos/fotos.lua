@@ -427,6 +427,14 @@ ronda:register()
 -- Usar: el dueño o un subinquilino elige la foto; los demás la ven en grande.
 local usar = Action()
 function usar.onUse(player, item, fromPosition)
+	-- 31-oct: un 2639 sin la marca (p. ej. llegado por correo, que no guarda atributos propios) la recibe al usarlo colgado
+	-- en una casa donde quien lo usa puede editar; fuera de una casa sigue siendo el cuadro de Tibia
+	if item and item.getId and item:getId() == F.MARCO and item:getCustomAttribute("marco") == nil then
+		local p = item:getPosition()
+		if p.x ~= CONTAINER_POSITION and puedeEditar(player, p) then
+			F.marcar(item)
+		end
+	end
 	if not F.esMarco(item) then
 		return false
 	end
