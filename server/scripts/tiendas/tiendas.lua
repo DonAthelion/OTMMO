@@ -771,7 +771,9 @@ local function ronda()
 	end
 	local ocupados = {}
 	for _, t in ipairs(T.abiertas()) do ocupados[t.puesto] = true end
+	local vistos = {}
 	for _, p in ipairs(Game.getSpectators(T.CENTRO, false, true, 14, 14, 10, 10)) do
+		vistos[p:getGuid()] = true
 		local n = puestoDe(p:getPosition())
 		local libre = n and not ocupados[n] and n or 0
 		if enPuestoLibre[p:getGuid()] ~= libre then
@@ -784,6 +786,15 @@ local function ronda()
 		if llevaPuesto[p:getGuid()] ~= lleva then
 			llevaPuesto[p:getGuid()] = lleva
 			enviar(p, "H|" .. (lleva and "1" or "0"))
+		end
+	end
+	-- quien estaba en un puesto libre y ya no está en la plaza (teletransporte, muerte, otro piso): «S|0», o el aviso
+	-- «Estás en un puesto de mercader libre» se le quedaba en pantalla
+	for guid, n in pairs(enPuestoLibre) do
+		if not vistos[guid] then
+			enPuestoLibre[guid] = nil
+			local p = n > 0 and Player(guid)
+			if p then enviar(p, "S|0") end
 		end
 	end
 end
