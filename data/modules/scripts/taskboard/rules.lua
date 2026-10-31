@@ -648,7 +648,9 @@ return function(api)
 		local state = api.state.ensure(player, false)
 		local activeTask = state.bounty.tasks[1]
 		local bestiaryUnlocked = false
-		if type(player.isMonsterBestiaryUnlocked) == "function" then
+		-- OT-MMO: los monstruos propios no tienen raceId (0) ni entrada en el bestiario; preguntar por ellos escribe en el
+		-- log «Monster race id not exists» con traceback en cada muerte (el pcall no lo evita: lo informa la función de C++)
+		if type(player.isMonsterBestiaryUnlocked) == "function" and tonumber(raceId) > 0 and MonsterType(tonumber(raceId)) then
 			local checked, unlocked = pcall(player.isMonsterBestiaryUnlocked, player, tonumber(raceId))
 			bestiaryUnlocked = checked and unlocked == true
 		end
