@@ -6,6 +6,7 @@
 //     (server/scripts/discord/discord.lua). Con la cuenta vinculada, rol de la clase de su personaje de más nivel.
 //   · #crónicas: lee la cola otmmo_discord_cronicas que llena el juego (primer nivel 100 de cada clase, jefes de mundo,
 //     primera vez que se completa cada dungeon o heroica).
+//   · #capturas: las fotos del juego que el staff aprueba en el panel (cola otmmo_discord_cronicas, tipo «foto»).
 // Lo que necesita BD lo dice y no hace nada sin ella. Interruptores en ajustes.js.
 const net = require('node:net');
 const { SlashCommandBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
@@ -360,14 +361,41 @@ module.exports = function juego(ctx) {
     return null;
   }
 
+  // Fotos (31-oct): el panel encola «foto» al aprobarla (tools/panel/lib/fotos.ts); se publica en #capturas con la imagen de
+  // la galería de la web (galeria/imagen/ID.webp, solo sirve aprobadas). Si la foto se retiró entre medias, se descarta.
+  async function cronicaFoto(b, f) {
+    const [[x]] = await b.query('SELECT f.id, f.titulo, f.estado, p.name FROM otmmo_fotos f JOIN players p ON p.id = f.player_id WHERE f.id = ?', [Number(f.clave)])
+      .catch(() => [[null]]);
+    if (!x || x.estado !== 1) return null;
+    const [publico] = await publicos(b, [x.name]);
+    const url = `${ajustes.WEB}/galeria/${x.id}`;
+    return embed().setTitle(x.titulo || 'Foto sin título').setURL(url)
+      .setDescription(`Foto de ${publico ? `**${publico}**` : 'un aventurero'} en Valdren. [Vótala en la galería](${url}).`)
+      .setImage(`${ajustes.WEB}/galeria/imagen/${x.id}.webp`)
+      .setFooter({ text: 'Galería de Valdren · hecha en el juego con Ctrl+Mayús+S' });
+  }
+
+  async function leerFotos(b) {
+    const ch = canal('capturas');
+    if (!ch) return;
+    const [filas] = await b.query("SELECT * FROM otmmo_discord_cronicas WHERE enviado = 0 AND tipo = 'foto' ORDER BY id LIMIT 10");
+    for (const f of filas) {
+      const e = await cronicaFoto(b, f);
+      if (e) await ch.send({ embeds: [e.setTimestamp(f.fecha * 1000)], allowedMentions: { parse: [] } });
+      await b.query('UPDATE otmmo_discord_cronicas SET enviado = ? WHERE id = ?', [e ? 1 : 2, f.id]);
+    }
+  }
+
   let sembrado = false;
   async function leerCronicas() {
     if (!ajustes.CRONICAS) return;
     const b = await bdONada();
+    if (!b) return;
+    await leerFotos(b).catch((e) => console.error('[juego] fotos:', e.message));
     const ch = canal('crónicas');
-    if (!b || !ch) return;
+    if (!ch) return;
     if (!sembrado) { await sembrar(b); sembrado = true; }
-    const [filas] = await b.query('SELECT * FROM otmmo_discord_cronicas WHERE enviado = 0 ORDER BY id LIMIT 20');
+    const [filas] = await b.query("SELECT * FROM otmmo_discord_cronicas WHERE enviado = 0 AND tipo <> 'foto' ORDER BY id LIMIT 20");
     for (const f of filas) {
       const e = await cronica(b, f);
       if (e) await ch.send({ embeds: [e.setTimestamp(f.fecha * 1000)], allowedMentions: { parse: [] } });
@@ -390,7 +418,7 @@ module.exports = function juego(ctx) {
       await vinculosNuevos().catch(() => {});
     },
     parar() { temporizadores.forEach(clearInterval); },
-    pruebas: { vinculo: async (id) => { await rolesDe(await bd(), id, true); return claseVinculada(id); }, estado: actualizarEstado, estadoDosVeces: async () => { await actualizarEstado(); await actualizarEstado(); }, consultar: () => consultarJuego().then(JSON.stringify), cronicas: leerCronicas, vinculos: vinculosNuevos, roles: repasoRoles },
+    pruebas: { vinculo: async (id) => { await rolesDe(await bd(), id, true); return claseVinculada(id); }, estado: actualizarEstado, estadoDosVeces: async () => { await actualizarEstado(); await actualizarEstado(); }, consultar: () => consultarJuego().then(JSON.stringify), cronicas: leerCronicas, fotos: async () => leerFotos(await bd()), vinculos: vinculosNuevos, roles: repasoRoles },
   };
 };
 module.exports.consultarJuego = consultarJuego;

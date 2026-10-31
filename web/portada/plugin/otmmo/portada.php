@@ -39,6 +39,14 @@ $top = $db->query('SELECT `p`.`name`, `p`.`level`, `p`.`vocation` FROM `players`
 	. ' ORDER BY `p`.`level` DESC, `p`.`experience` DESC LIMIT 5')->fetchAll(PDO::FETCH_ASSOC);
 $cliente = (string)config('otmmo_url_cliente');
 $launcher = otmmo_launcher();
+// Foto de la semana (galeria-lib.php): la más votada de las publicadas en 7 días; si no hay, la última publicada.
+require_once __DIR__ . '/galeria-lib.php';
+$fotoSemana = otmmo_foto_semana();
+$fotoRotulo = 'Foto de la semana';
+if (!$fotoSemana && otmmo_fotos_hay()) {
+	$fotoSemana = otmmo_fotos_lista('recientes')[0][0] ?? null;
+	$fotoRotulo = 'Última foto de la galería';
+}
 ?>
 <section class="pilares revela" aria-labelledby="t-pilares">
 	<div class="pilares-texto">
@@ -136,6 +144,25 @@ $launcher = otmmo_launcher();
 	</ol>
 	<?php endif; ?>
 </section>
+
+<?php if ($fotoSemana): $urlFoto = getLink('galeria/' . (int)$fotoSemana['id']); ?>
+<section class="bloque bloque-foto revela" aria-labelledby="t-foto">
+	<header class="bloque-cab">
+		<div><p class="antetitulo">Galería</p><h2 id="t-foto"><?= oe($fotoRotulo) ?></h2></div>
+		<a class="bloque-mas" href="<?= oe(getLink('galeria')) ?>">Toda la galería</a>
+	</header>
+	<div class="foto-semana">
+		<a class="foto-semana-img" href="<?= oe($urlFoto) ?>" tabindex="-1" aria-hidden="true"><img src="<?= oe(otmmo_foto_url($fotoSemana)) ?>" alt="" loading="lazy" width="<?= (int)$fotoSemana['ancho'] ?>" height="<?= (int)$fotoSemana['alto'] ?>"></a>
+		<div class="foto-semana-texto">
+			<h3><a href="<?= oe($urlFoto) ?>"><?= oe(otmmo_foto_titulo($fotoSemana)) ?></a></h3>
+			<p class="ga-autor">Foto de <?= otmmo_foto_autor($fotoSemana) ?></p>
+			<p class="foto-semana-votos cifra"><?= otmmo_votos_texto((int)$fotoSemana['votos']) ?></p>
+			<p class="tenue">Hecha en el juego y colgada en su casa. Haz la tuya con <kbd>Ctrl</kbd> + <kbd>Mayús</kbd> + <kbd>S</kbd> y vota las de los demás.</p>
+			<a class="boton boton-sec" href="<?= oe($urlFoto) ?>">Ver y votar</a>
+		</div>
+	</div>
+</section>
+<?php endif; ?>
 
 <section class="bloque bloque-cronica revela" aria-labelledby="t-cronica">
 	<header class="bloque-cab">

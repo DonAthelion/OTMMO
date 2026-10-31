@@ -1,13 +1,15 @@
 // Roles del panel. La lista blanca vive en .env.local (ids de Discord separados por comas):
-//   PANEL_ADMINS, PANEL_MAPPERS, PANEL_VIEWERS. Quien no está en ninguna lista no entra.
+//   PANEL_ADMINS, PANEL_MAPPERS, PANEL_MODERADORES, PANEL_VIEWERS. Quien no está en ninguna lista no entra.
+// «moderador» (31-oct, fotos): ve lo mismo que un lector y además modera las fotos (puedeModerar); no publica mapas.
 // Se relee en cada petición (process.env), así que quitar a alguien de la lista + reiniciar el panel le corta el acceso
 // aunque su cookie siga viva.
-export type Rol = "viewer" | "mapper" | "admin";
+export type Rol = "viewer" | "moderador" | "mapper" | "admin";
 
-const NIVEL: Record<Rol, number> = { viewer: 1, mapper: 2, admin: 3 };
+const NIVEL: Record<Rol, number> = { viewer: 1, moderador: 1, mapper: 2, admin: 3 };
 
 export const NOMBRE_ROL: Record<Rol, string> = {
   viewer: "Lector",
+  moderador: "Moderador",
   mapper: "Mapeador",
   admin: "Administrador",
 };
@@ -23,6 +25,7 @@ export function rolDeDiscord(id: string): Rol | null {
   if (!id) return null;
   if (lista(process.env.PANEL_ADMINS).includes(id)) return "admin";
   if (lista(process.env.PANEL_MAPPERS).includes(id)) return "mapper";
+  if (lista(process.env.PANEL_MODERADORES).includes(id)) return "moderador";
   if (lista(process.env.PANEL_VIEWERS).includes(id)) return "viewer";
   return null;
 }
@@ -44,4 +47,9 @@ export function rolDeUsuario(u: { id?: string; proveedor?: string } | null | und
 
 export function puede(rol: Rol | null | undefined, minimo: Rol): boolean {
   return !!rol && NIVEL[rol] >= NIVEL[minimo];
+}
+
+/** Moderar fotos (aprobar, rechazar, borrar): administradores y moderadores. */
+export function puedeModerar(rol: Rol | null | undefined): boolean {
+  return rol === "admin" || rol === "moderador";
 }

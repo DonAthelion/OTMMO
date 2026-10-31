@@ -2,12 +2,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-type Item = { href: string; texto: string; min: "viewer" | "mapper" | "admin" };
+type Rol = "viewer" | "moderador" | "mapper" | "admin";
+// min «moderar»: solo administradores y moderadores (no es un nivel: un mapeador no modera)
+type Item = { href: string; texto: string; min: Rol | "moderar" };
 const ITEMS: Item[] = [
   { href: "/", texto: "Resumen", min: "viewer" },
   { href: "/personajes", texto: "Personajes", min: "viewer" },
   { href: "/cuentas", texto: "Cuentas", min: "viewer" },
   { href: "/baneos", texto: "Baneos", min: "viewer" },
+  { href: "/fotos", texto: "Fotos", min: "moderar" },
   { href: "/equipo", texto: "Equipo", min: "viewer" },
   { href: "/botin", texto: "Botín", min: "viewer" },
   { href: "/mapas", texto: "Mapas", min: "viewer" },
@@ -17,15 +20,16 @@ const ITEMS: Item[] = [
   { href: "/reinicios", texto: "Reinicios", min: "viewer" },
   { href: "/registro", texto: "Registro", min: "admin" },
 ];
-const NIVEL = { viewer: 1, mapper: 2, admin: 3 };
+const NIVEL: Record<Rol, number> = { viewer: 1, moderador: 1, mapper: 2, admin: 3 };
+const ve = (rol: Rol, min: Item["min"]) => (min === "moderar" ? rol === "admin" || rol === "moderador" : NIVEL[rol] >= NIVEL[min]);
 
-export function Navegacion({ rol }: { rol: "viewer" | "mapper" | "admin" }) {
+export function Navegacion({ rol }: { rol: Rol }) {
   const ruta = usePathname() || "/";
   const activo = (h: string) =>
     h === "/" ? ruta === "/" : h === "/mapas" ? ruta === "/mapas" : ruta === h || ruta.startsWith(h + "/");
   return (
     <nav aria-label="Secciones" className="flex gap-1 overflow-x-auto lg:flex-col lg:gap-0.5 lg:overflow-visible">
-      {ITEMS.filter((i) => NIVEL[rol] >= NIVEL[i.min]).map((i) => (
+      {ITEMS.filter((i) => ve(rol, i.min)).map((i) => (
         <Link
           key={i.href}
           href={i.href}

@@ -80,6 +80,8 @@ local RECETAS = {
 	{ id = 13, prof = "carpinteria", nombre = "Escudo de madera", nivel = 3, resultado = 3412, cantidad = 1, xp = 20, equipo = "escudo", ing = { { M.madera, 5 } } },
 	{ id = 15, prof = "carpinteria", nombre = "Flechas", nivel = 1, resultado = 3447, cantidad = 20, xp = 4, ing = { { M.madera, 1 }, { M.hueso, 1 } } }, -- munición del Cazador
 	{ id = 14, prof = "carpinteria", nombre = "Arco", nivel = 5, resultado = 3350, cantidad = 1, xp = 35, equipo = "arma", ing = { { M.madera, 6 }, { M.hierba, 1 } } },
+	-- Fotos (server/scripts/fotos/fotos.lua): el «picture» 2639 con el atributo de marco. Solo aparece con Fotos.ACTIVAS.
+	{ id = 16, prof = "carpinteria", nombre = "Marco de fotografía", nivel = 2, resultado = 2639, cantidad = 1, xp = 12, marco = true, ing = { { M.madera, 3 }, { M.tela, 1 } } },
 	{ id = 21, prof = "alquimia", nombre = "Poción de vida pequeña", nivel = 1, resultado = 7876, cantidad = 1, xp = 6, ing = { { M.hierba, 2 } } },
 	{ id = 22, prof = "alquimia", nombre = "Poción de vida", nivel = 4, resultado = 266, cantidad = 1, xp = 15, ing = { { M.hierba, 3 }, { M.hueso, 1 } } },
 	{ id = 23, prof = "alquimia", nombre = "Poción de maná", nivel = 4, resultado = 268, cantidad = 1, xp = 15, ing = { { M.hierba, 3 }, { M.mineral, 1 } } },
@@ -421,7 +423,7 @@ local function enviarRecetas(player, prof)
 	end
 	local filas = {}
 	for _, r in ipairs(RECETAS) do
-		if r.prof == prof then
+		if r.prof == prof and (not r.marco or (Fotos and Fotos.ACTIVAS)) then
 			local ing = {}
 			for _, i in ipairs(r.ing) do
 				ing[#ing + 1] = ("%d:%d:%d:%s"):format(i[1], i[2], cuenta(player, i[1]), NOMBRE_MAT[i[1]] or "")
@@ -471,6 +473,9 @@ local function aplicarCalidad(item, receta, calidad, autor)
 end
 
 local function puedeFabricar(player, receta)
+	if receta.marco and not (Fotos and Fotos.ACTIVAS) then
+		return false, "Esa receta todavía no está disponible."
+	end
 	if receta.prof ~= "cocina" then
 		local suya = Crafteo.profesion(player)
 		if not suya then
@@ -547,6 +552,9 @@ local function fabricarUna(player, receta)
 			item = player:getInbox():addItem(receta.resultado, receta.cantidad, INDEX_WHEREEVER, FLAG_NOLIMIT)
 			aviso(player, "No cabía en tu mochila: está en tu buzón.")
 		end
+	end
+	if item and receta.marco and Fotos and Fotos.marcar then
+		Fotos.marcar(item)
 	end
 	if item and receta.comida then
 		item:setActionId(receta.comida)

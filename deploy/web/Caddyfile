@@ -29,6 +29,14 @@
 		reverse_proxy cuentas:8090
 	}
 
+	# Fotos del juego (server/fotos): subida desde el cliente (con permiso del juego) y lo que pinta en los marcos.
+	handle /fotos/* {
+		request_body {
+			max_size 5MB
+		}
+		reverse_proxy fotos:8091
+	}
+
 	# login-server atiende /, /login y /login.php; exponemos solo /login*.
 	handle /login* {
 		reverse_proxy login:8088

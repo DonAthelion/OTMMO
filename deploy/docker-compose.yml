@@ -99,6 +99,29 @@ services:
       db:
         condition: service_healthy
 
+  # Fotos del juego (server/fotos): el cliente sube aquí (POST /fotos/subir con un permiso del juego) y descarga lo que
+  # pinta en los marcos. Archivos en /var/lib/otmmo-fotos (fuera de git); la portada y el panel los leen en solo lectura.
+  # Antes de la primera vez: install -d -o 65534 -g 65534 -m 755 /var/lib/otmmo-fotos   (uid de «nobody» en la imagen)
+  # Levantar SOLO este servicio: docker compose -p otmmo -f deploy/docker-compose.yml --env-file deploy/.env up -d --no-deps --build fotos
+  fotos:
+    build: ../server/fotos
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      DB_HOST: db
+      DB_NAME: otmmo
+      DB_USER: otmmo
+      DB_PASSWORD: ${DB_PASSWORD}
+      FOTOS_DIR: /fotos
+    volumes:
+      - /var/lib/otmmo-fotos:/fotos
+    depends_on:
+      db:
+        condition: service_healthy
+
   # Puente WebSocket -> TCP para el puerto de juego (los navegadores no abren TCP crudo).
   ws:
     build: ./ws
@@ -118,7 +141,7 @@ services:
       - ./web/Caddyfile:/etc/caddy/Caddyfile:ro
       - ../web/dist-release:/srv/web:ro
       - web-data:/data
-    depends_on: [login, ws, cuentas]
+    depends_on: [login, ws, cuentas, fotos]
     networks:
       default:
       # El Caddy compartido (/opt/canary) publica /ot/ y el WebSocket del juego hacia aquí.
@@ -156,6 +179,8 @@ services:
       - /var/lib/otmmo-panel/estado:/estado:ro
       # Catálogo del OpenTibia Sprite Pack (CC-BY 4.0) para /sprites: lo genera tools/sprites/otsp_catalogo.py en el host.
       - /var/lib/otmmo-panel/sprites-otsp:/sprites-otsp:ro
+      # Fotos del juego (moderación en /fotos): solo lectura; aprobar o rechazar es un UPDATE en la BD.
+      - /var/lib/otmmo-fotos:/fotos:ro
     depends_on:
       db:
         condition: service_healthy
@@ -217,6 +242,9 @@ services:
       - /var/lib/otmmo-noticias:/var/www/html/images/noticias:ro
       # Launcher de Windows: latest.json + instalador, para mostrar versión y tamaño sin salir a internet.
       - /srv/skymp-updates/valdren/launcher:/srv/descargas/launcher:ro
+      # Fotos del juego para la galería (las escribe el servicio fotos). FUERA de la raíz web: las sirve galeria-imagen.php
+      # y solo si la foto está aprobada.
+      - /var/lib/otmmo-fotos:/srv/fotos:ro
     depends_on:
       db:
         condition: service_healthy
