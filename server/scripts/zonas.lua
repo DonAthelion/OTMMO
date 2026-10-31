@@ -181,3 +181,21 @@ function entrar.onLogin(player)
 	return true
 end
 entrar:register()
+
+-- Zona de una posición (UTF-8): nombre y subtítulo de la de mayor prioridad (empate: la de menor área). La usa la bola de
+-- cristal (bola_cristal.lua) para decir dónde está quien transmite.
+Zonas = Zonas or {}
+function Zonas.en(pos)
+	local mejor, prio, area
+	for _, z in ipairs(ZONAS) do
+		if pos.x >= z[1] and pos.x <= z[3] and pos.y >= z[2] and pos.y <= z[4] and pos.z >= z[5] and pos.z <= z[6] then
+			local a = (z[3] - z[1] + 1) * (z[4] - z[2] + 1)
+			if not mejor or z[7] > prio or (z[7] == prio and a < area) then
+				mejor, prio, area = z, z[7], a
+			end
+		end
+	end
+	if mejor then
+		return mejor[8], mejor[9]
+	end
+end

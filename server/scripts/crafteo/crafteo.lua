@@ -88,6 +88,8 @@ local RECETAS = {
 	{ id = 21, prof = "alquimia", nombre = "Poción de vida pequeña", nivel = 1, resultado = 7876, cantidad = 1, xp = 6, ing = { { M.hierba, 2 } } },
 	{ id = 22, prof = "alquimia", nombre = "Poción de vida", nivel = 4, resultado = 266, cantidad = 1, xp = 15, ing = { { M.hierba, 3 }, { M.hueso, 1 } } },
 	{ id = 23, prof = "alquimia", nombre = "Poción de maná", nivel = 4, resultado = 268, cantidad = 1, xp = 15, ing = { { M.hierba, 3 }, { M.mineral, 1 } } },
+	-- Bola de cristal (server/scripts/bola_cristal/bola_cristal.lua): la «crystal ball» 3076. Solo aparece con BolaCristal.ACTIVO.
+	{ id = 24, prof = "alquimia", nombre = "Bola de cristal", nivel = 5, resultado = 3076, cantidad = 1, xp = 30, bola = true, ing = { { M.mineral, 4 }, { M.hierba, 3 }, { M.lingote, 1 } } },
 	-- Sastrería: armadura ligera (Druida y Hechicero). El cuero lo sueltan los Lobos Grises.
 	{ id = 31, prof = "sastreria", nombre = "Gorro de cuero", nivel = 1, resultado = 3355, cantidad = 1, xp = 10, equipo = "armadura", ing = { { M.cuero, 2 } } },
 	{ id = 32, prof = "sastreria", nombre = "Botas de cuero", nivel = 2, resultado = 3552, cantidad = 1, xp = 15, equipo = "armadura", ing = { { M.cuero, 3 } } },
@@ -426,7 +428,8 @@ local function enviarRecetas(player, prof)
 	end
 	local filas = {}
 	for _, r in ipairs(RECETAS) do
-		if r.prof == prof and (not r.marco or (Fotos and Fotos.ACTIVAS)) and (not r.tocadiscos or (Tocadiscos and Tocadiscos.ACTIVO)) then
+		if r.prof == prof and (not r.marco or (Fotos and Fotos.ACTIVAS)) and (not r.tocadiscos or (Tocadiscos and Tocadiscos.ACTIVO))
+			and (not r.bola or (BolaCristal and BolaCristal.ACTIVO)) then
 			local ing = {}
 			for _, i in ipairs(r.ing) do
 				ing[#ing + 1] = ("%d:%d:%d:%s"):format(i[1], i[2], cuenta(player, i[1]), NOMBRE_MAT[i[1]] or "")
@@ -480,6 +483,9 @@ local function puedeFabricar(player, receta)
 		return false, "Esa receta todavía no está disponible."
 	end
 	if receta.tocadiscos and not (Tocadiscos and Tocadiscos.ACTIVO) then
+		return false, "Esa receta todavía no está disponible."
+	end
+	if receta.bola and not (BolaCristal and BolaCristal.ACTIVO) then
 		return false, "Esa receta todavía no está disponible."
 	end
 	if receta.prof ~= "cocina" then
@@ -564,6 +570,9 @@ local function fabricarUna(player, receta)
 	end
 	if item and receta.tocadiscos and Tocadiscos and Tocadiscos.marcar then
 		Tocadiscos.marcar(item)
+	end
+	if item and receta.bola and BolaCristal and BolaCristal.marcar then
+		BolaCristal.marcar(item)
 	end
 	if item and receta.comida then
 		item:setActionId(receta.comida)

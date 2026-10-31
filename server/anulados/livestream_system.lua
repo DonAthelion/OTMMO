@@ -1,0 +1,5 @@
+-- OT-MMO: ANULA data/scripts/talkactions/player/livestream_system.lua de Canary (se monta ENCIMA en
+-- deploy/docker-compose.yml y en el arnés tools/map-editor/probar-juego.sh).
+-- Ese «!livestream» de serie transmitía SIN retraso, con canal «Livestream», textos en inglés y +15 % de experiencia
+-- (livestreamExperienceMultiplier). En Valdren solo se transmite por la bola de cristal (server/scripts/bola_cristal),
+-- con el retraso que impone el servidor. Vault: OT-MMO/premium/plan-portador-y-casas.md, parte 6.

@@ -654,7 +654,7 @@ function entrar.onLogin(player)
 		if n > 0 then
 			addEvent(function(pid)
 				local p = Player(pid)
-				if p then
+				if p and not (BolaCristal and BolaCristal.vuelve and BolaCristal.vuelve(p)) then -- vuelve de mirar: sin repetir
 					p:sendTextMessage(MESSAGE_EVENT_ADVANCE, G.cp(n == 1 and "Tienes una invitación de gremio. Pulsa G para verla."
 						or ("Tienes " .. n .. " invitaciones de gremio. Pulsa G para verlas.")))
 				end

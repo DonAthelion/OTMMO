@@ -79,6 +79,7 @@ services:
       - $RAIZ/server/xml/items.xml:/canary/data/items/items.xml:ro
       - $RAIZ/server/vacio:/canary/data/scripts/spells:ro
       - $RAIZ/server/anulados/custom_monster_loot.lua:/canary/data/scripts/systems/custom_monster_loot.lua:ro
+      - $RAIZ/server/anulados/livestream_system.lua:/canary/data/scripts/talkactions/player/livestream_system.lua:ro
       - $RUN/scripts:/canary/data-canary/scripts/otmmo:ro
     depends_on:
       db:

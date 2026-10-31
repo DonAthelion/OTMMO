@@ -769,6 +769,7 @@ function entrar.onLogin(player)
 		enviar(p, "I|" .. n)
 		if n > 0 then
 			enviar(p, "N|" .. n .. "^^")
+			if BolaCristal and BolaCristal.vuelve and BolaCristal.vuelve(p) then return end -- vuelve de mirar por la bola
 			p:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp(n == 1 and "Tienes una carta sin leer en la Liga del Puerto." or
 				("Tienes %d cartas sin leer en la Liga del Puerto."):format(n)))
 			if Consejos and Consejos.aviso then Consejos.aviso(p, "correo") end

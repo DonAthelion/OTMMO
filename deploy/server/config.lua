@@ -546,10 +546,10 @@ combatChainSkillFormulaSword = 1.1
 combatChainSkillFormulaFist = 1.1
 
 -- Livestream system
--- NOTE: set livestreamExperienceMultiplier to 1.0 to disable the experience bonus.
--- NOTE: set livestreamMaximumViewers to 0 for no global viewer limit.
--- NOTE: use livestreamPremiumMaximumViewers or a positive livestreamMaximumViewers value to restrict viewer counts.
-livestreamExperienceMultiplier = 1.15
+-- OT-MMO (31-oct): el «!livestream» de serie está anulado (server/anulados/livestream_system.lua) y el binario con la
+-- bola de cristal solo deja mirar con invitación, con retraso y con SUS límites (server/scripts/bola_cristal). Estos
+-- valores solo cuentan para el camino de serie: sin bono de experiencia (1.0) y nivel 200 como cerrojo de más.
+livestreamExperienceMultiplier = 1.0
 livestreamMaximumViewersPerIP = 2
 livestreamMaximumViewers = 10
 livestreamPremiumMaximumViewers = 20

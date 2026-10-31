@@ -50,6 +50,8 @@ services:
       - ../server/xml/items.xml:/canary/data/items/items.xml:ro
       - ../server/vacio:/canary/data/scripts/spells:ro
       - ../server/anulados/custom_monster_loot.lua:/canary/data/scripts/systems/custom_monster_loot.lua:ro
+      # Sin «!livestream» de serie (sin retraso): solo se transmite por la bola de cristal (server/scripts/bola_cristal).
+      - ../server/anulados/livestream_system.lua:/canary/data/scripts/talkactions/player/livestream_system.lua:ro
       - ../server/scripts:/canary/data-canary/scripts/otmmo:ro
     depends_on:
       db:

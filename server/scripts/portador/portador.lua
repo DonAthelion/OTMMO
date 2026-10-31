@@ -258,11 +258,14 @@ function entrar.onLogin(player)
 		return true
 	end
 	if P.es(player, true) then
+		local vuelve = BolaCristal and BolaCristal.vuelve and BolaCristal.vuelve(player) -- vuelve de mirar: sin repetir el aviso
 		local acc = player:getAccountId()
 		local b = cargarBono(acc)
 		local resta = P.bonoPropio(player)
 		local hasta = os.date("%d/%m/%Y", P.hastaCuenta(acc))
-		if resta > 0 then
+		if vuelve then
+			-- nada
+		elseif resta > 0 then
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, ("Portador de Luz hasta el %s. Bono de experiencia: +10 %% para ti y tu grupo, te quedan %s hoy."):format(hasta, texto(resta)))
 		else
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, ("Portador de Luz hasta el %s. Ya usaste el bono de experiencia de hoy: vuelve con el próximo reinicio diario."):format(hasta))
