@@ -27,7 +27,7 @@
 Fotos = Fotos or {}
 local F = Fotos
 
-F.ACTIVAS = false -- 31-oct: construido y probado en el arnés; encender al publicar (ver la nota del plan)
+F.ACTIVAS = true -- 31-oct: publicado
 F.OPCODE = 160
 F.URL = "https://play.valdren-online.com/fotos" -- servicio de fotos (deploy/web/Caddyfile: handle /fotos/*)
 F.MARCO = 2639           -- «picture» de Tibia: colgable, con variantes para gancho al sur y al este
