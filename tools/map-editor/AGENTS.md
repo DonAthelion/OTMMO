@@ -15,3 +15,5 @@ Aplicar estas reglas en toda edición o generación, también dentro de casas:
 Referencias: `docs/DETALLES_VIGILIA.md`, `docs/MOBILIARIO_VIGILIA.md`, scripts de validación y catálogo de composiciones.
 
 - Comprobar también lo que Lua crea al arrancar: los nodos vegetales exteriores no deben reaparecer dentro de casas, sobre pavimento o bajo techos después de un rediseño. Reubicar sus coordenadas, validar el suelo y probar el arranque real.
+
+- Conservar apoyos intencionados: una taquilla sobre su mostrador no es un apilado erróneo. Mantener el depotId y el acceso. El altar debe llevar sus remates y centro nativos completos. Los seis puestos del mercado de Vigilia van sin toldos ni postes (decisión del usuario).

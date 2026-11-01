@@ -65,6 +65,9 @@ export function revisar(c: Ctx, reparar = false): { hallazgos: Hallazgo[]; arreg
     const H = muroEn(x - 1, y, z) || muroEn(x + 1, y, z), V = muroEn(x, y - 1, z) || muroEn(x, y + 1, z)
     const enMuro = t.items.some((i: any) => esMuroId(i.id))
     if(z===7&&x>=1500&&x<=1524&&y>=1380&&y<=1400&&t.items.some((i:any)=>/grass|moss/.test(c.nombre(i.id)))) hall.push({codigo:'cesped_en_templo',pos:[x,y,z],id:0})
+    const bloqueantes=t.items.filter((i:any)=>bloquea(i.id)&&!c.esCambioPiso(i.id))
+    const apoyoDepot=bloqueantes.length===2&&bloqueantes.some((i:any)=>c.tipo(i.id)==='depot')&&bloqueantes.some((i:any)=>[2326,2323,2327].includes(i.id))
+    if(z===7&&x>=1527&&x<=1541&&y>=1402&&y<=1424&&t.items.some((i:any)=>c.tipo(i.id)==='depot')&&!apoyoDepot)hall.push({codigo:'depot_sin_base',pos:[x,y,z],id:0})
     const vistos = new Set<number>()
     let bloqueos = 0
     for (let k = t.items.length - 1; k >= 0; k--) {
@@ -78,7 +81,7 @@ export function revisar(c: Ctx, reparar = false): { hallazgos: Hallazgo[]; arreg
       // duplicado y apilado
       if (vistos.has(id)) { add('duplicado', () => quitar(t, k, 'duplicado')); continue }
       vistos.add(id)
-      if (bloquea(id) && !c.esCambioPiso(id)) { bloqueos++; if (bloqueos > 1) { add('apilado', () => quitar(t, k, 'apilado')); continue } }
+      if (bloquea(id) && !c.esCambioPiso(id)) { bloqueos++; if (bloqueos > 1 && !apoyoDepot) { add('apilado', () => quitar(t, k, 'apilado')); continue } }
       // Las mitades de armarios, sofás y otros compuestos deben tener pareja.
       const composiciones = POR_PIEZA.get(id)
       if (composiciones && !composiciones.some(({r,p}) => r.tiles.every((q:any) => q.ids.every((otro:number) => T(x-p.dx+q.dx,y-p.dy+q.dy,z)?.items.some((i:any)=>i.id===otro))))) {
@@ -173,6 +176,9 @@ export function revisar(c: Ctx, reparar = false): { hallazgos: Hallazgo[]; arreg
         if (bloquea(id) || c.flags(id).unmove === undefined) { hall.push({ codigo: 'escalera_tapada', pos: [x, y, z], id }); if (fix) quitar(t, k, 'escalera_tapada') }
       }
     }
+  }
+  if(T(1511,1382,7)||T(1512,1382,7)||T(1513,1382,7))for(const [x,id]of [[1511,3517],[1512,3524],[1513,3518]]) {
+    if(!T(x,1382,7)?.items.some((i:any)=>i.id===id))hall.push({codigo:'altar_incompleto',pos:[x,1382,7],id})
   }
   return { hallazgos: hall, arreglos }
 }

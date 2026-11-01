@@ -278,7 +278,7 @@ export const PLANTILLAS: Record<string, (p: P, e: Estilo, a: Azar) => Plan> = {
     for (const x of [cx - 1, cx, cx + 1]) o.vano(x, o.h - 1, 0, e.suelo_noble)   // entrada de 3, abierta
     // tarima del altar al fondo (3 filas) con el altar, braseros y estatuas
     o.piso([cx - 5, 1, cx + 5, 3], 0, 'black marble floor')
-    for (const x of [cx - 1, cx, cx + 1]) { o.ops.push({ t: 'mesa', x, y: 2, z: 0, b: 'stone altar' }); o.ocupado.add(o.k(x, 2, 0)) }
+    for (const x of [cx - 1, cx, cx + 1]) { o.ops.push({ t: 'mesa', x, y: 2, z: 0, b: 'decorative altar' }); o.ocupado.add(o.k(x, 2, 0)) }
     o.ancla(cx, 1, 0, 'npc:sacerdote')
     for (const x of [cx - 3, cx + 3]) o.obj(x, 2, 0, 2110, 'brasero')
     for (const x of [cx - 5, cx + 5]) { o.ops.push({ t: 'doodad', x, y: 1, z: 0, b: e.estatua, huella: [[0, 0]], cat: 'estatua' }); o.ocupado.add(o.k(x, 1, 0)) }

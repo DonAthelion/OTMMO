@@ -835,30 +835,15 @@ function plaza(r: R, fuente: boolean) {
 }
 plazaFaro(); plaza(PLAZAS[2].r, true); plaza(PLAZAS[3].r, true); plaza(PLAZAS[4].r, true); plaza(PLAZAS[5].r, true)
 { const w = [1484, 1346]; if (soloSuelo(w[0], w[1])) { try { doodad(w[0], w[1], 7, 'water well'); ocupadoCalle.add(k2(w[0], w[1])); suma('pozos') } catch { } } }
-// Plaza del Mercado (U12): 6 puestos con toldo de colores (3 × 2, en z6 con faldón y postes) y el tablón del mercado
+// Plaza del Mercado: seis puestos abiertos, sin toldos, y tablón del mercado.
 const TABLON_MERCADO: P = [1526, 1428, 7]
 {
-  const TOLDOS = [['striped marquee red white (horizontal)', 215, 5186], ['striped marquee blue yellow (horizontal)', 217, 5202], ['marquee green (horizontal)', 219, 5227]] as const
-  const BORDES: Record<number, Record<string, number>> = {}
-  for (const m of leer(path.join(MAT, 'borders/borders.xml')).matchAll(/<border id="(\d+)"[^>]*>(.*?)<\/border>/gs)) {
-    if (![215, 217, 219].includes(+m[1])) continue
-    BORDES[+m[1]] = {}; for (const b of m[2].matchAll(/<borderitem edge="(\w+)"\s+item="(\d+)"/g)) BORDES[+m[1]][b[1]] = +b[2]
-  }
   const GENERO = [[116, 2525], [8550, 9164], [2520, 8771], [2471, 2523], [3605, 2525], [8550, 2520]]
   let n = 0
   for (const [px, py] of [[1517, 1432], [1524, 1432], [1531, 1432], [1517, 1442], [1524, 1442], [1531, 1442]]) {
-    const [toldo, borde, poste] = TOLDOS[n % 3]
     if (![0, 1, 2].every(dx => soloSuelo(px + dx, py) && soloSuelo(px + dx, py - 1))) continue
     for (let dx = 0; dx < 3; dx++) { mesa(px + dx, py, 7, 'wooden counter'); ocupadoCalle.add(k2(px + dx, py)) }
     poner(px, py - 1, 7, GENERO[n][0]); poner(px + 2, py - 1, 7, GENERO[n][1]); ocupadoCalle.add(k2(px, py - 1)); ocupadoCalle.add(k2(px + 2, py - 1))
-    const A = { x0: px + 1, y0: py, x1: px + 3, y1: py + 1 }
-    for (let y = A.y0; y <= A.y1; y++) for (let x = A.x0; x <= A.x1; x++) mut.setTileItems(x, y, 6, [{ id: reg.pickRandomItem(gb(toldo)) }])
-    const B = BORDES[borde]
-    const pieza = (x: number, y: number, e: string) => { const t = mut.getOrCreateTile(x, y, 6)!; if (B?.[e] && !t.items.some(i => i.id === B[e])) t.items.push({ id: B[e] }) }
-    for (let x = A.x0; x <= A.x1; x++) { pieza(x, A.y0 - 1, 's'); pieza(x, A.y1 + 1, 'n') }
-    for (let y = A.y0; y <= A.y1; y++) { pieza(A.x0 - 1, y, 'e'); pieza(A.x1 + 1, y, 'w') }
-    pieza(A.x0 - 1, A.y0 - 1, 'cse'); pieza(A.x1 + 1, A.y0 - 1, 'csw'); pieza(A.x0 - 1, A.y1 + 1, 'cne'); pieza(A.x1 + 1, A.y1 + 1, 'cnw')
-    for (const x of [A.x0, A.x1]) { const t = mut.getOrCreateTile(x, A.y1 + 1, 6)!; if (!t.items.some(i => i.id === poste)) t.items.push({ id: poste }) }
     n++; suma('puestos')
   }
   ocupadoCalle.add(k2(TABLON_MERCADO[0], TABLON_MERCADO[1]))   // lo pone mercado.lua al arrancar
@@ -910,6 +895,8 @@ const mobiliarioOrdenado = pulirMobiliario(map, { ...ctxMuebles, calles: CALLES.
 for (const [k, n] of Object.entries(mobiliarioOrdenado.cuenta)) suma(k, n as number)
 const { orientarCiudad } = await import('./orientacion_vigilia.mts')
 orientarCiudad(map, { ...ctxMuebles, calles: CALLES.map(c => [c.r.x0,c.r.y0,c.r.x1,c.r.y1]), plazas: PLAZAS.map(c => [c.r.x0,c.r.y0,c.r.x1,c.r.y1]) })
+const { corregirTemploDepotMercado } = await import('./templo_depot_mercado.mts')
+corregirTemploDepotMercado(map, ctxMuebles)
 const pendientesMuebles = revisar(ctxMuebles, false).hallazgos
 {
   const { vecinos } = crearRevisor(map, reg, { flags })

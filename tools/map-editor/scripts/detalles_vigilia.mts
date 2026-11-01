@@ -44,15 +44,6 @@ export function repararDetalles(map: any, c: any) {
       add('pavimentos_rejilla')
     }
   }
-  // Continuación de los postes al suelo. El tramo de z6 se proyecta (-1,-1);
-  // su pie de z7 va en (x-1,y), justo un tramo más abajo en pantalla.
-  for(const [x,y,poste] of [[1517,1432,5186],[1524,1432,5202],[1531,1432,5227],[1517,1442,5186],[1524,1442,5202],[1531,1442,5227]]) {
-    for(const a of [x,x+2]) {
-      const t=T(a,y+2,7)
-      if(!t||t.houseId||t.items.some((i:any)=>c.reg.isWallItem(i.id)||c.tipo(i.id)==='door'||i.actionId))throw new Error('Apoyo de toldo ocupado')
-      if(!t.items.some((i:any)=>i.id===poste)){t.items.push({id:poste});add('apoyos_toldos')}
-    }
-  }
   // Todos los muebles compuestos conocidos, incluyendo interiores de casas.
   const faltan:any[]=[]
   for(const t of local)for(const i of t.items){
