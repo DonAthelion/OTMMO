@@ -13,7 +13,7 @@ const nombres = new Map<number, string>()
 for (const m of fs.readFileSync(`${L.RAIZ}/server/xml/items.xml`, 'utf8').matchAll(/<item id="(\d+)"[^>]*name="([^"]*)"/g)) nombres.set(+m[1], m[2])
 const existeId = (id: number) => L.objetos.has(id)
 const existeBrocha = (n: string, tipo: string) => {
-  try { if (tipo === 'muro' || tipo === 'puerta' || tipo === 'ventana') L.wb(n); else if (tipo === 'doodad') L.db(n); else if (tipo === 'mesa') L.reg.getTableBrushByName?.(n) ?? (() => { throw 0 })(); else { try { L.gb(n) } catch { L.db(n) } } return true } catch { return false }
+  try { if (tipo === 'alfombra') { if (!L.reg.getCarpetBrushByName(n)) throw 0 } else if (tipo === 'muro' || tipo === 'puerta' || tipo === 'ventana') L.wb(n); else if (tipo === 'doodad') L.db(n); else if (tipo === 'mesa') L.reg.getTableBrushByName?.(n) ?? (() => { throw 0 })(); else { try { L.gb(n) } catch { L.db(n) } } return true } catch { return false }
 }
 const todas = { ...PLANTILLAS, ...EXTERIORES }
 let errores = 0

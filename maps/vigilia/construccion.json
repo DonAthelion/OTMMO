@@ -992,155 +992,243 @@
   },
   {
    "sube": [
-    1483,
-    1391,
+    1443,
+    1403,
     7
    ],
    "llega": [
-    1483,
-    1390,
+    1443,
+    1402,
     6
    ],
    "baja": [
-    1483,
-    1391,
-    6
-   ],
-   "vuelve": [
-    1483,
-    1392,
-    7
-   ]
-  },
-  {
-   "sube": [
-    1443,
-    1404,
-    7
-   ],
-   "llega": [
     1443,
     1403,
     6
    ],
-   "baja": [
+   "vuelve": [
     1443,
     1404,
-    6
-   ],
-   "vuelve": [
-    1443,
-    1405,
-    7
-   ]
-  },
-  {
-   "sube": [
-    1484,
-    1370,
-    7
-   ],
-   "llega": [
-    1484,
-    1369,
-    6
-   ],
-   "baja": [
-    1484,
-    1370,
-    6
-   ],
-   "vuelve": [
-    1484,
-    1371,
     7
    ]
   },
   {
    "sube": [
     1469,
+    1405,
+    7
+   ],
+   "llega": [
+    1469,
+    1404,
+    6
+   ],
+   "baja": [
+    1469,
+    1405,
+    6
+   ],
+   "vuelve": [
+    1469,
+    1406,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1469,
+    1417,
+    7
+   ],
+   "llega": [
+    1469,
+    1416,
+    6
+   ],
+   "baja": [
+    1469,
+    1417,
+    6
+   ],
+   "vuelve": [
+    1469,
+    1418,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1443,
+    1428,
+    7
+   ],
+   "llega": [
+    1443,
+    1427,
+    6
+   ],
+   "baja": [
+    1443,
+    1428,
+    6
+   ],
+   "vuelve": [
+    1443,
+    1429,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1443,
     1442,
     7
    ],
    "llega": [
-    1469,
+    1443,
     1441,
     6
    ],
    "baja": [
-    1469,
+    1443,
     1442,
     6
    ],
    "vuelve": [
-    1469,
+    1443,
     1443,
     7
    ]
   },
   {
    "sube": [
-    1438,
-    1455,
+    1469,
+    1440,
     7
    ],
    "llega": [
-    1438,
-    1454,
+    1469,
+    1439,
     6
    ],
    "baja": [
-    1438,
-    1455,
+    1469,
+    1440,
     6
    ],
    "vuelve": [
-    1438,
-    1456,
+    1469,
+    1441,
     7
    ]
   },
   {
    "sube": [
+    1447,
+    1408,
+    7
+   ],
+   "llega": [
+    1447,
+    1407,
+    6
+   ],
+   "baja": [
+    1447,
+    1408,
+    6
+   ],
+   "vuelve": [
+    1447,
+    1409,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1461,
     1438,
+    7
+   ],
+   "llega": [
+    1461,
+    1437,
+    6
+   ],
+   "baja": [
+    1461,
+    1438,
+    6
+   ],
+   "vuelve": [
+    1461,
+    1439,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1454,
     1361,
     7
    ],
    "llega": [
-    1438,
+    1454,
     1360,
     6
    ],
    "baja": [
-    1438,
+    1454,
     1361,
     6
    ],
    "vuelve": [
-    1438,
+    1454,
     1362,
     7
    ]
   },
   {
    "sube": [
-    1403,
-    1414,
+    1390,
+    1404,
     7
    ],
    "llega": [
+    1390,
     1403,
-    1413,
     6
    ],
    "baja": [
-    1403,
-    1414,
+    1390,
+    1404,
     6
    ],
    "vuelve": [
-    1403,
-    1415,
+    1390,
+    1405,
+    7
+   ]
+  },
+  {
+   "sube": [
+    1402,
+    1452,
+    7
+   ],
+   "llega": [
+    1402,
+    1451,
+    6
+   ],
+   "baja": [
+    1402,
+    1452,
+    6
+   ],
+   "vuelve": [
+    1402,
+    1453,
     7
    ]
   },
@@ -22686,29 +22774,39 @@
    "casillas_calle": 3666,
    "torres": 8,
    "muralla_casillas": 189,
-   "cogibles_evitados": 52,
+   "cogibles_evitados": 35,
    "muelles_abiertos": 4,
-   "esquinas_sin_tarima": 166,
+   "esquinas_sin_tarima": 174,
    "muros_sueltos_quitados": 1,
-   "casas_nuevas": 107,
+   "casas_nuevas": 108,
    "casas_nobles": 6,
-   "farolas": 87,
+   "farolas": 91,
    "buzones": 20,
-   "papeleras": 14,
-   "carteles": 15,
+   "papeleras": 13,
+   "carteles": 13,
    "fuentes": 6,
    "bancos": 7,
+   "macetas": 1,
    "pozos": 1,
-   "puestos": 5,
-   "barriles": 5,
-   "cajas": 4,
-   "flores": 56,
-   "arboles": 269,
-   "arbustos": 470
+   "puestos": 6,
+   "barriles": 6,
+   "cajas": 6,
+   "flores": 47,
+   "arboles": 276,
+   "arbustos": 445,
+   "muros_enderezados": 17,
+   "mueble_colgado_orientacion": 23,
+   "mueble_pared_orientacion": 19,
+   "mueble_paso_cortado": 22,
+   "mueble_silla_orientacion": 1,
+   "mueble_calle_sin_muro": 9,
+   "mueble_apilado": 4,
+   "mueble_colgado_sin_muro": 1,
+   "mueble_silla_sin_mesa": 2
   },
   "medidas": {
-   "depot": 28,
-   "banco_oren": 32,
+   "depot": 27,
+   "banco_oren": 31,
    "brann": 73,
    "maren": 83,
    "portal_expedicion": 56,
@@ -22722,27 +22820,27 @@
    "tablon_misiones": 26,
    "tablon_mercado": 37,
    "registrador": 107,
-   "cloaca": 38,
-   "rejilla_1": 36,
-   "rejilla_2": 53,
+   "cloaca": 39,
+   "rejilla_1": 37,
+   "rejilla_2": 65,
    "rejilla_3": 39,
-   "aldea_aldo": 130,
-   "paso_norte": 92,
+   "aldea_aldo": 131,
+   "paso_norte": 93,
    "casa_26": 44,
    "templo:npc:sacerdote": 10,
-   "npc:Corvo": 7,
-   "npc:vendedor_heroicas": 7,
+   "npc:Corvo": 10,
+   "npc:vendedor_heroicas": 10,
    "npc:Hermana Lys": 10,
-   "taller_herreria:estacion:herreria": 130,
-   "taller_carpinteria:estacion:carpinteria": 123,
-   "taller_sastreria:estacion:sastreria": 114,
-   "taller_alquimia:estacion:alquimia": 103,
-   "taller_cocina:estacion:cocina": 94,
-   "npc:Telmo": 77,
-   "npc:Brunna": 80,
-   "coliseo:npc:maestro_coliseo": 151,
-   "npc:maestro_coliseo": 151,
-   "npc:Gaspar": 122
+   "taller_herreria:estacion:herreria": 132,
+   "taller_carpinteria:estacion:carpinteria": 124,
+   "taller_sastreria:estacion:sastreria": 115,
+   "taller_alquimia:estacion:alquimia": 104,
+   "taller_cocina:estacion:cocina": 95,
+   "npc:Telmo": 78,
+   "npc:Brunna": 81,
+   "coliseo:npc:maestro_coliseo": 152,
+   "npc:maestro_coliseo": 152,
+   "npc:Gaspar": 123
   },
   "casas": [
    {
@@ -22751,8 +22849,34 @@
     "calle": "Calle Mayor",
     "barrio": "Thais",
     "rect": {
-     "x0": 1455,
+     "x0": 1434,
      "y0": 1387,
+     "x1": 1439,
+     "y1": 1395
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1436,
+     1395,
+     7
+    ],
+    "entrada": [
+     1436,
+     1396,
+     7
+    ],
+    "tamano": 28,
+    "noble": false
+   },
+   {
+    "id": 5,
+    "nombre": "Calle Mayor 2",
+    "calle": "Calle Mayor",
+    "barrio": "Thais",
+    "rect": {
+     "x0": 1455,
+     "y0": 1390,
      "x1": 1460,
      "y1": 1395
     },
@@ -22768,33 +22892,7 @@
      1396,
      7
     ],
-    "tamano": 28,
-    "noble": false
-   },
-   {
-    "id": 5,
-    "nombre": "Calle Mayor 2",
-    "calle": "Calle Mayor",
-    "barrio": "Thais",
-    "rect": {
-     "x0": 1460,
-     "y0": 1388,
-     "x1": 1465,
-     "y1": 1395
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1462,
-     1395,
-     7
-    ],
-    "entrada": [
-     1462,
-     1396,
-     7
-    ],
-    "tamano": 24,
+    "tamano": 16,
     "noble": false
    },
    {
@@ -22803,24 +22901,24 @@
     "calle": "Calle Mayor",
     "barrio": "Thais",
     "rect": {
-     "x0": 1465,
-     "y0": 1387,
-     "x1": 1470,
+     "x0": 1460,
+     "y0": 1388,
+     "x1": 1468,
      "y1": 1395
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1467,
+     1464,
      1395,
      7
     ],
     "entrada": [
-     1467,
+     1464,
      1396,
      7
     ],
-    "tamano": 28,
+    "tamano": 42,
     "noble": false
    },
    {
@@ -22829,24 +22927,24 @@
     "calle": "Calle Mayor",
     "barrio": "Thais",
     "rect": {
-     "x0": 1470,
-     "y0": 1388,
-     "x1": 1475,
+     "x0": 1468,
+     "y0": 1389,
+     "x1": 1473,
      "y1": 1395
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1472,
+     1470,
      1395,
      7
     ],
     "entrada": [
-     1472,
+     1470,
      1396,
      7
     ],
-    "tamano": 24,
+    "tamano": 20,
     "noble": false
    },
    {
@@ -22855,7 +22953,7 @@
     "calle": "Calle Mayor",
     "barrio": "Thais",
     "rect": {
-     "x0": 1475,
+     "x0": 1473,
      "y0": 1390,
      "x1": 1481,
      "y1": 1395
@@ -22863,16 +22961,16 @@
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1478,
+     1477,
      1395,
      7
     ],
     "entrada": [
-     1478,
+     1477,
      1396,
      7
     ],
-    "tamano": 20,
+    "tamano": 28,
     "noble": false
    },
    {
@@ -22883,22 +22981,22 @@
     "rect": {
      "x0": 1482,
      "y0": 1389,
-     "x1": 1490,
+     "x1": 1487,
      "y1": 1395
     },
     "z": 7,
-    "plantas": 2,
+    "plantas": 1,
     "puerta": [
-     1486,
+     1484,
      1395,
      7
     ],
     "entrada": [
-     1486,
+     1484,
      1396,
      7
     ],
-    "tamano": 70,
+    "tamano": 20,
     "noble": false
    },
    {
@@ -22910,7 +23008,7 @@
      "x0": 1433,
      "y0": 1400,
      "x1": 1439,
-     "y1": 1406
+     "y1": 1408
     },
     "z": 7,
     "plantas": 1,
@@ -22924,7 +23022,7 @@
      1399,
      7
     ],
-    "tamano": 25,
+    "tamano": 35,
     "noble": false
    },
    {
@@ -22935,22 +23033,22 @@
     "rect": {
      "x0": 1442,
      "y0": 1400,
-     "x1": 1450,
-     "y1": 1406
+     "x1": 1448,
+     "y1": 1405
     },
     "z": 7,
     "plantas": 2,
     "puerta": [
-     1446,
+     1445,
      1400,
      7
     ],
     "entrada": [
-     1446,
+     1445,
      1399,
      7
     ],
-    "tamano": 70,
+    "tamano": 40,
     "noble": false
    },
    {
@@ -22959,24 +23057,24 @@
     "calle": "Calle Mayor",
     "barrio": "Thais",
     "rect": {
-     "x0": 1451,
+     "x0": 1449,
      "y0": 1400,
-     "x1": 1459,
+     "x1": 1456,
      "y1": 1406
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1455,
+     1452,
      1400,
      7
     ],
     "entrada": [
-     1455,
+     1452,
      1399,
      7
     ],
-    "tamano": 35,
+    "tamano": 30,
     "noble": false
    },
    {
@@ -22985,24 +23083,24 @@
     "calle": "Calle Mayor",
     "barrio": "Thais",
     "rect": {
-     "x0": 1460,
+     "x0": 1457,
      "y0": 1400,
-     "x1": 1465,
-     "y1": 1405
+     "x1": 1462,
+     "y1": 1408
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1462,
+     1459,
      1400,
      7
     ],
     "entrada": [
-     1462,
+     1459,
      1399,
      7
     ],
-    "tamano": 16,
+    "tamano": 28,
     "noble": false
    },
    {
@@ -23013,22 +23111,22 @@
     "rect": {
      "x0": 1468,
      "y0": 1400,
-     "x1": 1476,
+     "x1": 1474,
      "y1": 1407
     },
     "z": 7,
-    "plantas": 1,
+    "plantas": 2,
     "puerta": [
-     1472,
+     1471,
      1400,
      7
     ],
     "entrada": [
-     1472,
+     1471,
      1399,
      7
     ],
-    "tamano": 42,
+    "tamano": 60,
     "noble": false
    },
    {
@@ -23037,24 +23135,24 @@
     "calle": "Calle Mayor",
     "barrio": "Thais",
     "rect": {
-     "x0": 1477,
+     "x0": 1474,
      "y0": 1400,
-     "x1": 1482,
-     "y1": 1405
+     "x1": 1480,
+     "y1": 1408
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1479,
+     1477,
      1400,
      7
     ],
     "entrada": [
-     1479,
+     1477,
      1399,
      7
     ],
-    "tamano": 16,
+    "tamano": 35,
     "noble": false
    },
    {
@@ -23063,20 +23161,20 @@
     "calle": "Calle Mayor",
     "barrio": "Thais",
     "rect": {
-     "x0": 1482,
+     "x0": 1481,
      "y0": 1400,
-     "x1": 1487,
+     "x1": 1486,
      "y1": 1408
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1484,
+     1483,
      1400,
      7
     ],
     "entrada": [
-     1484,
+     1483,
      1399,
      7
     ],
@@ -23089,24 +23187,24 @@
     "calle": "Calle Mayor",
     "barrio": "Thais",
     "rect": {
-     "x0": 1488,
+     "x0": 1487,
      "y0": 1400,
-     "x1": 1494,
-     "y1": 1406
+     "x1": 1492,
+     "y1": 1408
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1491,
+     1489,
      1400,
      7
     ],
     "entrada": [
-     1491,
+     1489,
      1399,
      7
     ],
-    "tamano": 25,
+    "tamano": 28,
     "noble": false
    },
    {
@@ -23115,7 +23213,7 @@
     "calle": "Calle del Norte",
     "barrio": "Thais",
     "rect": {
-     "x0": 1483,
+     "x0": 1484,
      "y0": 1355,
      "x1": 1490,
      "y1": 1361
@@ -23132,7 +23230,7 @@
      1358,
      7
     ],
-    "tamano": 30,
+    "tamano": 25,
     "noble": false
    },
    {
@@ -23144,21 +23242,21 @@
      "x0": 1483,
      "y0": 1368,
      "x1": 1490,
-     "y1": 1376
+     "y1": 1373
     },
     "z": 7,
-    "plantas": 2,
+    "plantas": 1,
     "puerta": [
      1490,
-     1372,
+     1370,
      7
     ],
     "entrada": [
      1491,
-     1372,
+     1370,
      7
     ],
-    "tamano": 84,
+    "tamano": 24,
     "noble": false
    },
    {
@@ -23167,24 +23265,24 @@
     "calle": "Calle del Norte",
     "barrio": "Thais",
     "rect": {
-     "x0": 1495,
-     "y0": 1344,
-     "x1": 1500,
-     "y1": 1349
+     "x0": 1482,
+     "y0": 1375,
+     "x1": 1490,
+     "y1": 1380
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1495,
-     1346,
+     1490,
+     1377,
      7
     ],
     "entrada": [
-     1494,
-     1346,
+     1491,
+     1377,
      7
     ],
-    "tamano": 16,
+    "tamano": 28,
     "noble": false
    },
    {
@@ -23194,23 +23292,23 @@
     "barrio": "Thais",
     "rect": {
      "x0": 1495,
-     "y0": 1352,
+     "y0": 1338,
      "x1": 1500,
-     "y1": 1359
+     "y1": 1343
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
      1495,
-     1355,
+     1340,
      7
     ],
     "entrada": [
      1494,
-     1355,
+     1340,
      7
     ],
-    "tamano": 24,
+    "tamano": 16,
     "noble": false
    },
    {
@@ -23220,58 +23318,110 @@
     "barrio": "Thais",
     "rect": {
      "x0": 1495,
-     "y0": 1370,
+     "y0": 1351,
      "x1": 1500,
-     "y1": 1377
+     "y1": 1356
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
      1495,
-     1373,
+     1353,
      7
     ],
     "entrada": [
      1494,
-     1373,
+     1353,
+     7
+    ],
+    "tamano": 16,
+    "noble": false
+   },
+   {
+    "id": 23,
+    "nombre": "Calle del Norte 6",
+    "calle": "Calle del Norte",
+    "barrio": "Thais",
+    "rect": {
+     "x0": 1495,
+     "y0": 1357,
+     "x1": 1500,
+     "y1": 1364
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1495,
+     1360,
+     7
+    ],
+    "entrada": [
+     1494,
+     1360,
      7
     ],
     "tamano": 24,
     "noble": false
    },
    {
-    "id": 23,
+    "id": 24,
+    "nombre": "Calle del Norte 7",
+    "calle": "Calle del Norte",
+    "barrio": "Thais",
+    "rect": {
+     "x0": 1495,
+     "y0": 1370,
+     "x1": 1502,
+     "y1": 1378
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1495,
+     1374,
+     7
+    ],
+    "entrada": [
+     1494,
+     1374,
+     7
+    ],
+    "tamano": 42,
+    "noble": false
+   },
+   {
+    "id": 25,
     "nombre": "Bajada de la Plaza 1",
     "calle": "Bajada de la Plaza",
     "barrio": "Thais",
     "rect": {
-     "x0": 1486,
+     "x0": 1488,
      "y0": 1408,
      "x1": 1494,
-     "y1": 1413
+     "y1": 1414
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
      1494,
-     1410,
+     1411,
      7
     ],
     "entrada": [
      1495,
-     1410,
+     1411,
      7
     ],
-    "tamano": 28,
+    "tamano": 25,
     "noble": false
    },
    {
-    "id": 24,
+    "id": 27,
     "nombre": "Bajada de la Plaza 2",
     "calle": "Bajada de la Plaza",
     "barrio": "Thais",
     "rect": {
-     "x0": 1487,
+     "x0": 1486,
      "y0": 1414,
      "x1": 1494,
      "y1": 1419
@@ -23288,55 +23438,81 @@
      1416,
      7
     ],
-    "tamano": 24,
+    "tamano": 28,
     "noble": false
    },
    {
-    "id": 25,
+    "id": 28,
     "nombre": "Calle Ancha 1",
     "calle": "Calle Ancha",
     "barrio": "Thais",
     "rect": {
      "x0": 1430,
      "y0": 1416,
-     "x1": 1435,
+     "x1": 1438,
      "y1": 1421
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1432,
+     1434,
      1421,
      7
     ],
     "entrada": [
-     1432,
+     1434,
      1422,
      7
     ],
-    "tamano": 16,
+    "tamano": 28,
     "noble": false
    },
    {
-    "id": 27,
+    "id": 29,
     "nombre": "Calle Ancha 2",
     "calle": "Calle Ancha",
     "barrio": "Thais",
     "rect": {
      "x0": 1442,
-     "y0": 1416,
-     "x1": 1447,
+     "y0": 1414,
+     "x1": 1448,
      "y1": 1421
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1444,
+     1445,
      1421,
      7
     ],
     "entrada": [
-     1444,
+     1445,
+     1422,
+     7
+    ],
+    "tamano": 30,
+    "noble": false
+   },
+   {
+    "id": 41,
+    "nombre": "Calle Ancha 3",
+    "calle": "Calle Ancha",
+    "barrio": "Thais",
+    "rect": {
+     "x0": 1448,
+     "y0": 1416,
+     "x1": 1453,
+     "y1": 1421
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1450,
+     1421,
+     7
+    ],
+    "entrada": [
+     1450,
      1422,
      7
     ],
@@ -23344,182 +23520,104 @@
     "noble": false
    },
    {
-    "id": 28,
-    "nombre": "Calle Ancha 3",
-    "calle": "Calle Ancha",
-    "barrio": "Thais",
-    "rect": {
-     "x0": 1447,
-     "y0": 1414,
-     "x1": 1455,
-     "y1": 1421
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1451,
-     1421,
-     7
-    ],
-    "entrada": [
-     1451,
-     1422,
-     7
-    ],
-    "tamano": 42,
-    "noble": false
-   },
-   {
-    "id": 29,
+    "id": 42,
     "nombre": "Calle Ancha 4",
     "calle": "Calle Ancha",
     "barrio": "Thais",
     "rect": {
-     "x0": 1455,
-     "y0": 1413,
-     "x1": 1462,
+     "x0": 1453,
+     "y0": 1415,
+     "x1": 1460,
      "y1": 1421
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1458,
+     1456,
      1421,
      7
     ],
     "entrada": [
-     1458,
+     1456,
      1422,
      7
     ],
-    "tamano": 42,
-    "noble": false
-   },
-   {
-    "id": 41,
-    "nombre": "Calle Ancha 5",
-    "calle": "Calle Ancha",
-    "barrio": "Thais",
-    "rect": {
-     "x0": 1468,
-     "y0": 1416,
-     "x1": 1476,
-     "y1": 1421
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1472,
-     1421,
-     7
-    ],
-    "entrada": [
-     1472,
-     1422,
-     7
-    ],
-    "tamano": 28,
-    "noble": false
-   },
-   {
-    "id": 42,
-    "nombre": "Calle Ancha 6",
-    "calle": "Calle Ancha",
-    "barrio": "Thais",
-    "rect": {
-     "x0": 1476,
-     "y0": 1416,
-     "x1": 1484,
-     "y1": 1421
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1480,
-     1421,
-     7
-    ],
-    "entrada": [
-     1480,
-     1422,
-     7
-    ],
-    "tamano": 28,
+    "tamano": 30,
     "noble": false
    },
    {
     "id": 43,
-    "nombre": "Calle Ancha 7",
+    "nombre": "Calle Ancha 5",
     "calle": "Calle Ancha",
     "barrio": "Thais",
     "rect": {
-     "x0": 1430,
-     "y0": 1425,
-     "x1": 1437,
-     "y1": 1430
+     "x0": 1460,
+     "y0": 1413,
+     "x1": 1465,
+     "y1": 1421
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1433,
-     1425,
+     1462,
+     1421,
      7
     ],
     "entrada": [
-     1433,
-     1424,
+     1462,
+     1422,
      7
     ],
-    "tamano": 24,
+    "tamano": 28,
     "noble": false
    },
    {
     "id": 44,
-    "nombre": "Calle Ancha 8",
+    "nombre": "Calle Ancha 6",
     "calle": "Calle Ancha",
     "barrio": "Thais",
     "rect": {
-     "x0": 1442,
-     "y0": 1425,
-     "x1": 1447,
-     "y1": 1432
+     "x0": 1468,
+     "y0": 1415,
+     "x1": 1475,
+     "y1": 1421
     },
     "z": 7,
-    "plantas": 1,
+    "plantas": 2,
     "puerta": [
-     1444,
-     1425,
+     1471,
+     1421,
      7
     ],
     "entrada": [
-     1444,
-     1424,
+     1471,
+     1422,
      7
     ],
-    "tamano": 24,
+    "tamano": 60,
     "noble": false
    },
    {
     "id": 45,
-    "nombre": "Calle Ancha 9",
+    "nombre": "Calle Ancha 7",
     "calle": "Calle Ancha",
     "barrio": "Thais",
     "rect": {
-     "x0": 1447,
-     "y0": 1425,
-     "x1": 1455,
-     "y1": 1430
+     "x0": 1475,
+     "y0": 1416,
+     "x1": 1483,
+     "y1": 1421
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1451,
-     1425,
+     1479,
+     1421,
      7
     ],
     "entrada": [
-     1451,
-     1424,
+     1479,
+     1422,
      7
     ],
     "tamano": 28,
@@ -23527,102 +23625,102 @@
    },
    {
     "id": 46,
-    "nombre": "Calle Ancha 10",
+    "nombre": "Calle Ancha 8",
     "calle": "Calle Ancha",
     "barrio": "Thais",
     "rect": {
-     "x0": 1455,
+     "x0": 1430,
      "y0": 1425,
-     "x1": 1461,
-     "y1": 1432
+     "x1": 1438,
+     "y1": 1431
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1458,
+     1434,
      1425,
      7
     ],
     "entrada": [
-     1458,
+     1434,
      1424,
      7
     ],
-    "tamano": 30,
+    "tamano": 35,
     "noble": false
    },
    {
     "id": 47,
-    "nombre": "Calle Ancha 11",
+    "nombre": "Calle Ancha 9",
     "calle": "Calle Ancha",
     "barrio": "Thais",
     "rect": {
-     "x0": 1468,
+     "x0": 1442,
      "y0": 1425,
-     "x1": 1475,
-     "y1": 1431
+     "x1": 1451,
+     "y1": 1430
     },
     "z": 7,
-    "plantas": 1,
+    "plantas": 2,
     "puerta": [
-     1471,
+     1446,
      1425,
      7
     ],
     "entrada": [
-     1471,
+     1446,
      1424,
      7
     ],
-    "tamano": 30,
+    "tamano": 64,
     "noble": false
    },
    {
     "id": 48,
-    "nombre": "Calle Ancha 12",
+    "nombre": "Calle Ancha 10",
     "calle": "Calle Ancha",
     "barrio": "Thais",
     "rect": {
-     "x0": 1476,
+     "x0": 1451,
      "y0": 1425,
-     "x1": 1481,
-     "y1": 1431
+     "x1": 1456,
+     "y1": 1433
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1478,
+     1453,
      1425,
      7
     ],
     "entrada": [
-     1478,
+     1453,
      1424,
      7
     ],
-    "tamano": 20,
+    "tamano": 28,
     "noble": false
    },
    {
     "id": 49,
-    "nombre": "Calle Ancha 13",
+    "nombre": "Calle Ancha 11",
     "calle": "Calle Ancha",
     "barrio": "Thais",
     "rect": {
-     "x0": 1481,
+     "x0": 1456,
      "y0": 1425,
-     "x1": 1486,
-     "y1": 1431
+     "x1": 1462,
+     "y1": 1430
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1483,
+     1459,
      1425,
      7
     ],
     "entrada": [
-     1483,
+     1459,
      1424,
      7
     ],
@@ -23631,24 +23729,50 @@
    },
    {
     "id": 50,
-    "nombre": "Calle Ancha 14",
+    "nombre": "Calle Ancha 12",
     "calle": "Calle Ancha",
     "barrio": "Thais",
     "rect": {
-     "x0": 1486,
+     "x0": 1468,
      "y0": 1425,
-     "x1": 1493,
+     "x1": 1476,
      "y1": 1432
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1489,
+     1472,
      1425,
      7
     ],
     "entrada": [
-     1489,
+     1472,
+     1424,
+     7
+    ],
+    "tamano": 42,
+    "noble": false
+   },
+   {
+    "id": 51,
+    "nombre": "Calle Ancha 13",
+    "calle": "Calle Ancha",
+    "barrio": "Thais",
+    "rect": {
+     "x0": 1478,
+     "y0": 1425,
+     "x1": 1488,
+     "y1": 1430
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1483,
+     1425,
+     7
+    ],
+    "entrada": [
+     1483,
      1424,
      7
     ],
@@ -23656,51 +23780,25 @@
     "noble": false
    },
    {
-    "id": 51,
-    "nombre": "Calle Ancha 15",
-    "calle": "Calle Ancha",
-    "barrio": "Thais",
-    "rect": {
-     "x0": 1493,
-     "y0": 1425,
-     "x1": 1499,
-     "y1": 1431
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1496,
-     1425,
-     7
-    ],
-    "entrada": [
-     1496,
-     1424,
-     7
-    ],
-    "tamano": 25,
-    "noble": false
-   },
-   {
     "id": 52,
-    "nombre": "Calle Ancha 16",
+    "nombre": "Calle Ancha 14",
     "calle": "Calle Ancha",
     "barrio": "Thais",
     "rect": {
-     "x0": 1499,
+     "x0": 1488,
      "y0": 1425,
-     "x1": 1509,
+     "x1": 1498,
      "y1": 1430
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1504,
+     1493,
      1425,
      7
     ],
     "entrada": [
-     1504,
+     1493,
      1424,
      7
     ],
@@ -23709,76 +23807,50 @@
    },
    {
     "id": 53,
-    "nombre": "Calle de la Ribera 1",
-    "calle": "Calle de la Ribera",
+    "nombre": "Calle Ancha 15",
+    "calle": "Calle Ancha",
     "barrio": "Thais",
     "rect": {
-     "x0": 1431,
-     "y0": 1438,
-     "x1": 1436,
-     "y1": 1445
+     "x0": 1499,
+     "y0": 1425,
+     "x1": 1504,
+     "y1": 1430
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1433,
-     1445,
+     1501,
+     1425,
      7
     ],
     "entrada": [
-     1433,
-     1446,
-     7
-    ],
-    "tamano": 24,
-    "noble": false
-   },
-   {
-    "id": 54,
-    "nombre": "Calle de la Ribera 2",
-    "calle": "Calle de la Ribera",
-    "barrio": "Thais",
-    "rect": {
-     "x0": 1442,
-     "y0": 1440,
-     "x1": 1447,
-     "y1": 1445
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1444,
-     1445,
-     7
-    ],
-    "entrada": [
-     1444,
-     1446,
+     1501,
+     1424,
      7
     ],
     "tamano": 16,
     "noble": false
    },
    {
-    "id": 55,
-    "nombre": "Calle de la Ribera 3",
+    "id": 54,
+    "nombre": "Calle de la Ribera 1",
     "calle": "Calle de la Ribera",
     "barrio": "Thais",
     "rect": {
-     "x0": 1448,
-     "y0": 1440,
-     "x1": 1456,
+     "x0": 1430,
+     "y0": 1437,
+     "x1": 1435,
      "y1": 1445
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1452,
+     1432,
      1445,
      7
     ],
     "entrada": [
-     1452,
+     1432,
      1446,
      7
     ],
@@ -23786,40 +23858,66 @@
     "noble": false
    },
    {
-    "id": 65,
-    "nombre": "Calle de la Ribera 4",
+    "id": 55,
+    "nombre": "Calle de la Ribera 2",
     "calle": "Calle de la Ribera",
     "barrio": "Thais",
     "rect": {
-     "x0": 1456,
+     "x0": 1442,
+     "y0": 1440,
+     "x1": 1451,
+     "y1": 1445
+    },
+    "z": 7,
+    "plantas": 2,
+    "puerta": [
+     1446,
+     1445,
+     7
+    ],
+    "entrada": [
+     1446,
+     1446,
+     7
+    ],
+    "tamano": 64,
+    "noble": false
+   },
+   {
+    "id": 65,
+    "nombre": "Calle de la Ribera 3",
+    "calle": "Calle de la Ribera",
+    "barrio": "Thais",
+    "rect": {
+     "x0": 1452,
      "y0": 1437,
-     "x1": 1462,
+     "x1": 1459,
      "y1": 1445
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1459,
+     1455,
      1445,
      7
     ],
     "entrada": [
-     1459,
+     1455,
      1446,
      7
     ],
-    "tamano": 35,
+    "tamano": 42,
     "noble": false
    },
    {
     "id": 66,
-    "nombre": "Calle de la Ribera 5",
+    "nombre": "Calle de la Ribera 4",
     "calle": "Calle de la Ribera",
     "barrio": "Thais",
     "rect": {
      "x0": 1468,
-     "y0": 1440,
-     "x1": 1477,
+     "y0": 1438,
+     "x1": 1476,
      "y1": 1445
     },
     "z": 7,
@@ -23834,29 +23932,29 @@
      1446,
      7
     ],
-    "tamano": 64,
+    "tamano": 84,
     "noble": false
    },
    {
     "id": 67,
-    "nombre": "Calle de la Ribera 6",
+    "nombre": "Calle de la Ribera 5",
     "calle": "Calle de la Ribera",
     "barrio": "Thais",
     "rect": {
-     "x0": 1477,
+     "x0": 1476,
      "y0": 1439,
-     "x1": 1485,
+     "x1": 1484,
      "y1": 1445
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1481,
+     1480,
      1445,
      7
     ],
     "entrada": [
-     1481,
+     1480,
      1446,
      7
     ],
@@ -23865,50 +23963,50 @@
    },
    {
     "id": 68,
-    "nombre": "Calle de la Ribera 7",
+    "nombre": "Calle de la Ribera 6",
     "calle": "Calle de la Ribera",
     "barrio": "Thais",
     "rect": {
-     "x0": 1486,
-     "y0": 1439,
-     "x1": 1491,
+     "x0": 1484,
+     "y0": 1438,
+     "x1": 1489,
      "y1": 1445
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1488,
+     1486,
      1445,
      7
     ],
     "entrada": [
-     1488,
+     1486,
      1446,
      7
     ],
-    "tamano": 20,
+    "tamano": 24,
     "noble": false
    },
    {
     "id": 69,
-    "nombre": "Calle de la Ribera 8",
+    "nombre": "Calle de la Ribera 7",
     "calle": "Calle de la Ribera",
     "barrio": "Thais",
     "rect": {
-     "x0": 1491,
-     "y0": 1439,
-     "x1": 1499,
+     "x0": 1489,
+     "y0": 1437,
+     "x1": 1495,
      "y1": 1445
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1495,
+     1492,
      1445,
      7
     ],
     "entrada": [
-     1495,
+     1492,
      1446,
      7
     ],
@@ -23917,206 +24015,76 @@
    },
    {
     "id": 70,
+    "nombre": "Calle de la Ribera 8",
+    "calle": "Calle de la Ribera",
+    "barrio": "Thais",
+    "rect": {
+     "x0": 1495,
+     "y0": 1437,
+     "x1": 1500,
+     "y1": 1445
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1497,
+     1445,
+     7
+    ],
+    "entrada": [
+     1497,
+     1446,
+     7
+    ],
+    "tamano": 28,
+    "noble": false
+   },
+   {
+    "id": 71,
     "nombre": "Calle de la Ribera 9",
     "calle": "Calle de la Ribera",
     "barrio": "Thais",
     "rect": {
      "x0": 1430,
      "y0": 1449,
-     "x1": 1436,
+     "x1": 1438,
      "y1": 1456
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1433,
+     1434,
      1449,
      7
     ],
     "entrada": [
-     1433,
+     1434,
      1448,
      7
     ],
-    "tamano": 30,
-    "noble": false
-   },
-   {
-    "id": 71,
-    "nombre": "Calle de la Ribera 10",
-    "calle": "Calle de la Ribera",
-    "barrio": "Thais",
-    "rect": {
-     "x0": 1437,
-     "y0": 1449,
-     "x1": 1443,
-     "y1": 1457
-    },
-    "z": 7,
-    "plantas": 2,
-    "puerta": [
-     1440,
-     1449,
-     7
-    ],
-    "entrada": [
-     1440,
-     1448,
-     7
-    ],
-    "tamano": 70,
+    "tamano": 42,
     "noble": false
    },
    {
     "id": 72,
-    "nombre": "Calle de la Ribera 11",
+    "nombre": "Calle de la Ribera 10",
     "calle": "Calle de la Ribera",
     "barrio": "Thais",
     "rect": {
-     "x0": 1444,
+     "x0": 1438,
      "y0": 1449,
-     "x1": 1451,
-     "y1": 1454
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1447,
-     1449,
-     7
-    ],
-    "entrada": [
-     1447,
-     1448,
-     7
-    ],
-    "tamano": 24,
-    "noble": false
-   },
-   {
-    "id": 73,
-    "nombre": "Calle de la Ribera 12",
-    "calle": "Calle de la Ribera",
-    "barrio": "Thais",
-    "rect": {
-     "x0": 1451,
-     "y0": 1449,
-     "x1": 1456,
-     "y1": 1456
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1453,
-     1449,
-     7
-    ],
-    "entrada": [
-     1453,
-     1448,
-     7
-    ],
-    "tamano": 24,
-    "noble": false
-   },
-   {
-    "id": 74,
-    "nombre": "Calle de la Ribera 13",
-    "calle": "Calle de la Ribera",
-    "barrio": "Thais",
-    "rect": {
-     "x0": 1456,
-     "y0": 1449,
-     "x1": 1462,
-     "y1": 1455
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1459,
-     1449,
-     7
-    ],
-    "entrada": [
-     1459,
-     1448,
-     7
-    ],
-    "tamano": 25,
-    "noble": false
-   },
-   {
-    "id": 75,
-    "nombre": "Calle de la Ribera 14",
-    "calle": "Calle de la Ribera",
-    "barrio": "Thais",
-    "rect": {
-     "x0": 1463,
-     "y0": 1449,
-     "x1": 1468,
-     "y1": 1455
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1465,
-     1449,
-     7
-    ],
-    "entrada": [
-     1465,
-     1448,
-     7
-    ],
-    "tamano": 20,
-    "noble": false
-   },
-   {
-    "id": 76,
-    "nombre": "Calle de la Ribera 15",
-    "calle": "Calle de la Ribera",
-    "barrio": "Thais",
-    "rect": {
-     "x0": 1483,
-     "y0": 1449,
-     "x1": 1488,
-     "y1": 1454
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1485,
-     1449,
-     7
-    ],
-    "entrada": [
-     1485,
-     1448,
-     7
-    ],
-    "tamano": 16,
-    "noble": false
-   },
-   {
-    "id": 77,
-    "nombre": "Calle de la Ribera 16",
-    "calle": "Calle de la Ribera",
-    "barrio": "Thais",
-    "rect": {
-     "x0": 1488,
-     "y0": 1449,
-     "x1": 1498,
+     "x1": 1448,
      "y1": 1457
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1493,
+     1443,
      1449,
      7
     ],
     "entrada": [
-     1493,
+     1443,
      1448,
      7
     ],
@@ -24124,29 +24092,159 @@
     "noble": false
    },
    {
-    "id": 78,
-    "nombre": "Calle de la Ribera 17",
+    "id": 73,
+    "nombre": "Calle de la Ribera 11",
     "calle": "Calle de la Ribera",
     "barrio": "Thais",
     "rect": {
-     "x0": 1498,
+     "x0": 1448,
      "y0": 1449,
-     "x1": 1505,
+     "x1": 1454,
+     "y1": 1455
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1451,
+     1449,
+     7
+    ],
+    "entrada": [
+     1451,
+     1448,
+     7
+    ],
+    "tamano": 25,
+    "noble": false
+   },
+   {
+    "id": 74,
+    "nombre": "Calle de la Ribera 12",
+    "calle": "Calle de la Ribera",
+    "barrio": "Thais",
+    "rect": {
+     "x0": 1454,
+     "y0": 1449,
+     "x1": 1459,
+     "y1": 1455
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1456,
+     1449,
+     7
+    ],
+    "entrada": [
+     1456,
+     1448,
+     7
+    ],
+    "tamano": 20,
+    "noble": false
+   },
+   {
+    "id": 75,
+    "nombre": "Calle de la Ribera 13",
+    "calle": "Calle de la Ribera",
+    "barrio": "Thais",
+    "rect": {
+     "x0": 1459,
+     "y0": 1449,
+     "x1": 1464,
      "y1": 1456
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1501,
+     1461,
      1449,
      7
     ],
     "entrada": [
-     1501,
+     1461,
      1448,
      7
     ],
-    "tamano": 36,
+    "tamano": 24,
+    "noble": false
+   },
+   {
+    "id": 76,
+    "nombre": "Calle de la Ribera 14",
+    "calle": "Calle de la Ribera",
+    "barrio": "Thais",
+    "rect": {
+     "x0": 1483,
+     "y0": 1449,
+     "x1": 1489,
+     "y1": 1454
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1486,
+     1449,
+     7
+    ],
+    "entrada": [
+     1486,
+     1448,
+     7
+    ],
+    "tamano": 20,
+    "noble": false
+   },
+   {
+    "id": 77,
+    "nombre": "Calle de la Ribera 15",
+    "calle": "Calle de la Ribera",
+    "barrio": "Thais",
+    "rect": {
+     "x0": 1489,
+     "y0": 1449,
+     "x1": 1497,
+     "y1": 1457
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1493,
+     1449,
+     7
+    ],
+    "entrada": [
+     1493,
+     1448,
+     7
+    ],
+    "tamano": 49,
+    "noble": false
+   },
+   {
+    "id": 78,
+    "nombre": "Calle de la Ribera 16",
+    "calle": "Calle de la Ribera",
+    "barrio": "Thais",
+    "rect": {
+     "x0": 1498,
+     "y0": 1449,
+     "x1": 1503,
+     "y1": 1457
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1500,
+     1449,
+     7
+    ],
+    "entrada": [
+     1500,
+     1448,
+     7
+    ],
+    "tamano": 28,
     "noble": false
    },
    {
@@ -24155,24 +24253,24 @@
     "calle": "Callejón de la Muralla",
     "barrio": "Thais",
     "rect": {
-     "x0": 1433,
-     "y0": 1369,
+     "x0": 1434,
+     "y0": 1368,
      "x1": 1439,
-     "y1": 1377
+     "y1": 1375
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
      1439,
-     1373,
+     1371,
      7
     ],
     "entrada": [
      1440,
-     1373,
+     1371,
      7
     ],
-    "tamano": 35,
+    "tamano": 24,
     "noble": false
    },
    {
@@ -24182,9 +24280,9 @@
     "barrio": "Thais",
     "rect": {
      "x0": 1434,
-     "y0": 1377,
+     "y0": 1378,
      "x1": 1439,
-     "y1": 1386
+     "y1": 1384
     },
     "z": 7,
     "plantas": 1,
@@ -24198,7 +24296,7 @@
      1381,
      7
     ],
-    "tamano": 32,
+    "tamano": 20,
     "noble": false
    },
    {
@@ -24208,23 +24306,23 @@
     "barrio": "Thais",
     "rect": {
      "x0": 1434,
-     "y0": 1387,
+     "y0": 1408,
      "x1": 1439,
-     "y1": 1392
+     "y1": 1415
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
      1439,
-     1389,
+     1411,
      7
     ],
     "entrada": [
      1440,
-     1389,
+     1411,
      7
     ],
-    "tamano": 16,
+    "tamano": 24,
     "noble": false
    },
    {
@@ -24233,24 +24331,24 @@
     "calle": "Callejón de la Muralla",
     "barrio": "Thais",
     "rect": {
-     "x0": 1434,
-     "y0": 1406,
+     "x0": 1432,
+     "y0": 1431,
      "x1": 1439,
-     "y1": 1411
+     "y1": 1436
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
      1439,
-     1408,
+     1433,
      7
     ],
     "entrada": [
      1440,
-     1408,
+     1433,
      7
     ],
-    "tamano": 16,
+    "tamano": 24,
     "noble": false
    },
    {
@@ -24259,24 +24357,24 @@
     "calle": "Callejón de la Muralla",
     "barrio": "Thais",
     "rect": {
-     "x0": 1433,
-     "y0": 1430,
-     "x1": 1439,
-     "y1": 1437
+     "x0": 1442,
+     "y0": 1370,
+     "x1": 1449,
+     "y1": 1378
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1439,
-     1433,
+     1442,
+     1374,
      7
     ],
     "entrada": [
-     1440,
-     1433,
+     1441,
+     1374,
      7
     ],
-    "tamano": 30,
+    "tamano": 42,
     "noble": false
    },
    {
@@ -24286,23 +24384,23 @@
     "barrio": "Thais",
     "rect": {
      "x0": 1442,
-     "y0": 1370,
-     "x1": 1447,
-     "y1": 1379
+     "y0": 1406,
+     "x1": 1448,
+     "y1": 1412
     },
     "z": 7,
-    "plantas": 1,
+    "plantas": 2,
     "puerta": [
      1442,
-     1374,
+     1409,
      7
     ],
     "entrada": [
      1441,
-     1374,
+     1409,
      7
     ],
-    "tamano": 32,
+    "tamano": 50,
     "noble": false
    },
    {
@@ -24312,71 +24410,45 @@
     "barrio": "Thais",
     "rect": {
      "x0": 1442,
-     "y0": 1408,
+     "y0": 1430,
      "x1": 1449,
-     "y1": 1414
+     "y1": 1435
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
      1442,
-     1411,
+     1432,
      7
     ],
     "entrada": [
      1441,
-     1411,
+     1432,
      7
     ],
-    "tamano": 30,
+    "tamano": 24,
     "noble": false
    },
    {
     "id": 86,
-    "nombre": "Callejón de la Muralla 8",
-    "calle": "Callejón de la Muralla",
-    "barrio": "Thais",
-    "rect": {
-     "x0": 1442,
-     "y0": 1433,
-     "x1": 1450,
-     "y1": 1438
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1442,
-     1435,
-     7
-    ],
-    "entrada": [
-     1441,
-     1435,
-     7
-    ],
-    "tamano": 28,
-    "noble": false
-   },
-   {
-    "id": 87,
     "nombre": "Callejón de Poniente 1",
     "calle": "Callejón de Poniente",
     "barrio": "Thais",
     "rect": {
-     "x0": 1447,
-     "y0": 1374,
+     "x0": 1449,
+     "y0": 1372,
      "x1": 1455,
      "y1": 1380
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1451,
+     1452,
      1380,
      7
     ],
     "entrada": [
-     1451,
+     1452,
      1381,
      7
     ],
@@ -24384,51 +24456,25 @@
     "noble": false
    },
    {
-    "id": 88,
+    "id": 87,
     "nombre": "Callejón de Poniente 2",
     "calle": "Callejón de Poniente",
     "barrio": "Thais",
     "rect": {
      "x0": 1455,
-     "y0": 1372,
-     "x1": 1464,
-     "y1": 1380
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1459,
-     1380,
-     7
-    ],
-    "entrada": [
-     1459,
-     1381,
-     7
-    ],
-    "tamano": 56,
-    "noble": false
-   },
-   {
-    "id": 89,
-    "nombre": "Callejón de Poniente 3",
-    "calle": "Callejón de Poniente",
-    "barrio": "Thais",
-    "rect": {
-     "x0": 1464,
      "y0": 1375,
-     "x1": 1470,
+     "x1": 1461,
      "y1": 1380
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1467,
+     1458,
      1380,
      7
     ],
     "entrada": [
-     1467,
+     1458,
      1381,
      7
     ],
@@ -24436,77 +24482,129 @@
     "noble": false
    },
    {
-    "id": 90,
-    "nombre": "Callejón de Poniente 4",
+    "id": 88,
+    "nombre": "Callejón de Poniente 3",
     "calle": "Callejón de Poniente",
     "barrio": "Thais",
     "rect": {
-     "x0": 1471,
+     "x0": 1461,
      "y0": 1372,
-     "x1": 1478,
+     "x1": 1469,
      "y1": 1380
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1474,
+     1465,
      1380,
      7
     ],
     "entrada": [
-     1474,
+     1465,
      1381,
      7
     ],
-    "tamano": 42,
+    "tamano": 49,
     "noble": false
    },
    {
-    "id": 91,
+    "id": 89,
+    "nombre": "Callejón de Poniente 4",
+    "calle": "Callejón de Poniente",
+    "barrio": "Thais",
+    "rect": {
+     "x0": 1469,
+     "y0": 1372,
+     "x1": 1477,
+     "y1": 1380
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1473,
+     1380,
+     7
+    ],
+    "entrada": [
+     1473,
+     1381,
+     7
+    ],
+    "tamano": 49,
+    "noble": false
+   },
+   {
+    "id": 90,
     "nombre": "Callejón de Poniente 5",
     "calle": "Callejón de Poniente",
     "barrio": "Thais",
     "rect": {
-     "x0": 1475,
-     "y0": 1383,
-     "x1": 1483,
-     "y1": 1389
+     "x0": 1477,
+     "y0": 1375,
+     "x1": 1482,
+     "y1": 1380
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
      1479,
-     1383,
+     1380,
      7
     ],
     "entrada": [
      1479,
-     1382,
+     1381,
      7
     ],
-    "tamano": 35,
+    "tamano": 16,
     "noble": false
    },
    {
-    "id": 92,
+    "id": 91,
     "nombre": "Callejón de Poniente 6",
     "calle": "Callejón de Poniente",
     "barrio": "Thais",
     "rect": {
-     "x0": 1483,
+     "x0": 1459,
      "y0": 1383,
-     "x1": 1488,
+     "x1": 1465,
      "y1": 1388
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1485,
+     1462,
      1383,
      7
     ],
     "entrada": [
-     1485,
+     1462,
+     1382,
+     7
+    ],
+    "tamano": 20,
+    "noble": false
+   },
+   {
+    "id": 92,
+    "nombre": "Callejón de Poniente 7",
+    "calle": "Callejón de Poniente",
+    "barrio": "Thais",
+    "rect": {
+     "x0": 1469,
+     "y0": 1383,
+     "x1": 1474,
+     "y1": 1388
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1471,
+     1383,
+     7
+    ],
+    "entrada": [
+     1471,
      1382,
      7
     ],
@@ -24515,12 +24613,38 @@
    },
    {
     "id": 93,
+    "nombre": "Callejón de Poniente 8",
+    "calle": "Callejón de Poniente",
+    "barrio": "Thais",
+    "rect": {
+     "x0": 1474,
+     "y0": 1383,
+     "x1": 1481,
+     "y1": 1389
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1477,
+     1383,
+     7
+    ],
+    "entrada": [
+     1477,
+     1382,
+     7
+    ],
+    "tamano": 30,
+    "noble": false
+   },
+   {
+    "id": 94,
     "nombre": "Callejón del Arrabal 1",
     "calle": "Callejón del Arrabal",
     "barrio": "Thais",
     "rect": {
      "x0": 1460,
-     "y0": 1405,
+     "y0": 1408,
      "x1": 1465,
      "y1": 1413
     },
@@ -24528,71 +24652,97 @@
     "plantas": 1,
     "puerta": [
      1465,
-     1409,
+     1410,
      7
     ],
     "entrada": [
      1466,
-     1409,
+     1410,
      7
     ],
-    "tamano": 28,
-    "noble": false
-   },
-   {
-    "id": 94,
-    "nombre": "Callejón del Arrabal 2",
-    "calle": "Callejón del Arrabal",
-    "barrio": "Thais",
-    "rect": {
-     "x0": 1468,
-     "y0": 1408,
-     "x1": 1473,
-     "y1": 1414
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1468,
-     1411,
-     7
-    ],
-    "entrada": [
-     1467,
-     1411,
-     7
-    ],
-    "tamano": 20,
+    "tamano": 16,
     "noble": false
    },
    {
     "id": 95,
+    "nombre": "Callejón del Arrabal 2",
+    "calle": "Callejón del Arrabal",
+    "barrio": "Thais",
+    "rect": {
+     "x0": 1458,
+     "y0": 1430,
+     "x1": 1465,
+     "y1": 1435
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1465,
+     1432,
+     7
+    ],
+    "entrada": [
+     1466,
+     1432,
+     7
+    ],
+    "tamano": 24,
+    "noble": false
+   },
+   {
+    "id": 96,
     "nombre": "Callejón del Arrabal 3",
     "calle": "Callejón del Arrabal",
     "barrio": "Thais",
     "rect": {
+     "x0": 1460,
+     "y0": 1436,
+     "x1": 1465,
+     "y1": 1442
+    },
+    "z": 7,
+    "plantas": 2,
+    "puerta": [
+     1465,
+     1439,
+     7
+    ],
+    "entrada": [
+     1466,
+     1439,
+     7
+    ],
+    "tamano": 40,
+    "noble": false
+   },
+   {
+    "id": 97,
+    "nombre": "Callejón del Arrabal 4",
+    "calle": "Callejón del Arrabal",
+    "barrio": "Thais",
+    "rect": {
      "x0": 1468,
-     "y0": 1431,
+     "y0": 1407,
      "x1": 1473,
-     "y1": 1437
+     "y1": 1413
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
      1468,
-     1434,
+     1410,
      7
     ],
     "entrada": [
      1467,
-     1434,
+     1410,
      7
     ],
     "tamano": 20,
     "noble": false
    },
    {
-    "id": 96,
+    "id": 98,
     "nombre": "Calle de los Oficios 1",
     "calle": "Calle de los Oficios",
     "barrio": "Thais/Kazordoon",
@@ -24600,7 +24750,7 @@
      "x0": 1427,
      "y0": 1355,
      "x1": 1436,
-     "y1": 1363
+     "y1": 1362
     },
     "z": 7,
     "plantas": 1,
@@ -24614,29 +24764,81 @@
      1354,
      7
     ],
-    "tamano": 56,
+    "tamano": 48,
     "noble": false
    },
    {
-    "id": 97,
+    "id": 99,
     "nombre": "Calle de los Oficios 2",
     "calle": "Calle de los Oficios",
     "barrio": "Thais/Kazordoon",
     "rect": {
-     "x0": 1437,
+     "x0": 1436,
      "y0": 1355,
-     "x1": 1444,
+     "x1": 1441,
+     "y1": 1363
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1438,
+     1355,
+     7
+    ],
+    "entrada": [
+     1438,
+     1354,
+     7
+    ],
+    "tamano": 28,
+    "noble": false
+   },
+   {
+    "id": 100,
+    "nombre": "Calle de los Oficios 3",
+    "calle": "Calle de los Oficios",
+    "barrio": "Thais/Kazordoon",
+    "rect": {
+     "x0": 1442,
+     "y0": 1355,
+     "x1": 1452,
+     "y1": 1363
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1447,
+     1355,
+     7
+    ],
+    "entrada": [
+     1447,
+     1354,
+     7
+    ],
+    "tamano": 63,
+    "noble": false
+   },
+   {
+    "id": 101,
+    "nombre": "Calle de los Oficios 4",
+    "calle": "Calle de los Oficios",
+    "barrio": "Thais/Kazordoon",
+    "rect": {
+     "x0": 1453,
+     "y0": 1355,
+     "x1": 1460,
      "y1": 1363
     },
     "z": 7,
     "plantas": 2,
     "puerta": [
-     1440,
+     1456,
      1355,
      7
     ],
     "entrada": [
-     1440,
+     1456,
      1354,
      7
     ],
@@ -24644,97 +24846,19 @@
     "noble": false
    },
    {
-    "id": 98,
-    "nombre": "Calle de los Oficios 3",
+    "id": 102,
+    "nombre": "Calle de los Oficios 5",
     "calle": "Calle de los Oficios",
     "barrio": "Thais/Kazordoon",
     "rect": {
-     "x0": 1444,
+     "x0": 1460,
      "y0": 1355,
-     "x1": 1451,
+     "x1": 1468,
      "y1": 1363
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1447,
-     1355,
-     7
-    ],
-    "entrada": [
-     1447,
-     1354,
-     7
-    ],
-    "tamano": 42,
-    "noble": false
-   },
-   {
-    "id": 99,
-    "nombre": "Calle de los Oficios 4",
-    "calle": "Calle de los Oficios",
-    "barrio": "Thais/Kazordoon",
-    "rect": {
-     "x0": 1451,
-     "y0": 1355,
-     "x1": 1456,
-     "y1": 1360
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1453,
-     1355,
-     7
-    ],
-    "entrada": [
-     1453,
-     1354,
-     7
-    ],
-    "tamano": 16,
-    "noble": false
-   },
-   {
-    "id": 100,
-    "nombre": "Calle de los Oficios 5",
-    "calle": "Calle de los Oficios",
-    "barrio": "Thais/Kazordoon",
-    "rect": {
-     "x0": 1456,
-     "y0": 1355,
-     "x1": 1461,
-     "y1": 1362
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1458,
-     1355,
-     7
-    ],
-    "entrada": [
-     1458,
-     1354,
-     7
-    ],
-    "tamano": 24,
-    "noble": false
-   },
-   {
-    "id": 101,
-    "nombre": "Calle de los Oficios 6",
-    "calle": "Calle de los Oficios",
-    "barrio": "Thais/Kazordoon",
-    "rect": {
-     "x0": 1462,
-     "y0": 1355,
-     "x1": 1467,
-     "y1": 1362
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
      1464,
      1355,
      7
@@ -24742,306 +24866,332 @@
     "entrada": [
      1464,
      1354,
-     7
-    ],
-    "tamano": 24,
-    "noble": false
-   },
-   {
-    "id": 102,
-    "nombre": "Calle de los Oficios 7",
-    "calle": "Calle de los Oficios",
-    "barrio": "Thais/Kazordoon",
-    "rect": {
-     "x0": 1467,
-     "y0": 1355,
-     "x1": 1472,
-     "y1": 1360
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1469,
-     1355,
-     7
-    ],
-    "entrada": [
-     1469,
-     1354,
-     7
-    ],
-    "tamano": 16,
-    "noble": false
-   },
-   {
-    "id": 103,
-    "nombre": "Calle de los Oficios 8",
-    "calle": "Calle de los Oficios",
-    "barrio": "Thais/Kazordoon",
-    "rect": {
-     "x0": 1472,
-     "y0": 1355,
-     "x1": 1480,
-     "y1": 1362
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1476,
-     1355,
-     7
-    ],
-    "entrada": [
-     1476,
-     1354,
-     7
-    ],
-    "tamano": 42,
-    "noble": false
-   },
-   {
-    "id": 104,
-    "nombre": "Camino del Arrabal 1",
-    "calle": "Camino del Arrabal",
-    "barrio": "Carlin rural",
-    "rect": {
-     "x0": 1386,
-     "y0": 1402,
-     "x1": 1394,
-     "y1": 1410
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1394,
-     1406,
-     7
-    ],
-    "entrada": [
-     1395,
-     1406,
      7
     ],
     "tamano": 49,
     "noble": false
    },
    {
-    "id": 105,
-    "nombre": "Camino del Arrabal 2",
-    "calle": "Camino del Arrabal",
-    "barrio": "Carlin rural",
+    "id": 103,
+    "nombre": "Calle de los Oficios 6",
+    "calle": "Calle de los Oficios",
+    "barrio": "Thais/Kazordoon",
     "rect": {
-     "x0": 1386,
-     "y0": 1410,
-     "x1": 1394,
-     "y1": 1419
+     "x0": 1468,
+     "y0": 1355,
+     "x1": 1474,
+     "y1": 1363
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1394,
-     1414,
+     1471,
+     1355,
      7
     ],
     "entrada": [
-     1395,
-     1414,
-     7
-    ],
-    "tamano": 56,
-    "noble": false
-   },
-   {
-    "id": 106,
-    "nombre": "Camino del Arrabal 3",
-    "calle": "Camino del Arrabal",
-    "barrio": "Carlin rural",
-    "rect": {
-     "x0": 1387,
-     "y0": 1419,
-     "x1": 1394,
-     "y1": 1427
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1394,
-     1423,
-     7
-    ],
-    "entrada": [
-     1395,
-     1423,
-     7
-    ],
-    "tamano": 42,
-    "noble": false
-   },
-   {
-    "id": 107,
-    "nombre": "Camino del Arrabal 4",
-    "calle": "Camino del Arrabal",
-    "barrio": "Carlin rural",
-    "rect": {
-     "x0": 1389,
-     "y0": 1427,
-     "x1": 1394,
-     "y1": 1433
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1394,
-     1430,
-     7
-    ],
-    "entrada": [
-     1395,
-     1430,
-     7
-    ],
-    "tamano": 20,
-    "noble": false
-   },
-   {
-    "id": 108,
-    "nombre": "Camino del Arrabal 5",
-    "calle": "Camino del Arrabal",
-    "barrio": "Carlin rural",
-    "rect": {
-     "x0": 1388,
-     "y0": 1434,
-     "x1": 1394,
-     "y1": 1442
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1394,
-     1438,
-     7
-    ],
-    "entrada": [
-     1395,
-     1438,
+     1471,
+     1354,
      7
     ],
     "tamano": 35,
     "noble": false
    },
    {
-    "id": 109,
-    "nombre": "Camino del Arrabal 6",
+    "id": 104,
+    "nombre": "Calle de los Oficios 7",
+    "calle": "Calle de los Oficios",
+    "barrio": "Thais/Kazordoon",
+    "rect": {
+     "x0": 1474,
+     "y0": 1355,
+     "x1": 1482,
+     "y1": 1360
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1478,
+     1355,
+     7
+    ],
+    "entrada": [
+     1478,
+     1354,
+     7
+    ],
+    "tamano": 28,
+    "noble": false
+   },
+   {
+    "id": 105,
+    "nombre": "Camino del Arrabal 1",
+    "calle": "Camino del Arrabal",
+    "barrio": "Carlin rural",
+    "rect": {
+     "x0": 1389,
+     "y0": 1402,
+     "x1": 1394,
+     "y1": 1412
+    },
+    "z": 7,
+    "plantas": 2,
+    "puerta": [
+     1394,
+     1407,
+     7
+    ],
+    "entrada": [
+     1395,
+     1407,
+     7
+    ],
+    "tamano": 72,
+    "noble": false
+   },
+   {
+    "id": 106,
+    "nombre": "Camino del Arrabal 2",
     "calle": "Camino del Arrabal",
     "barrio": "Carlin rural",
     "rect": {
      "x0": 1387,
-     "y0": 1443,
+     "y0": 1412,
      "x1": 1394,
-     "y1": 1449
+     "y1": 1417
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
      1394,
-     1446,
+     1414,
      7
     ],
     "entrada": [
      1395,
-     1446,
+     1414,
      7
     ],
-    "tamano": 30,
+    "tamano": 24,
+    "noble": false
+   },
+   {
+    "id": 107,
+    "nombre": "Camino del Arrabal 3",
+    "calle": "Camino del Arrabal",
+    "barrio": "Carlin rural",
+    "rect": {
+     "x0": 1389,
+     "y0": 1417,
+     "x1": 1394,
+     "y1": 1426
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1394,
+     1421,
+     7
+    ],
+    "entrada": [
+     1395,
+     1421,
+     7
+    ],
+    "tamano": 32,
+    "noble": false
+   },
+   {
+    "id": 108,
+    "nombre": "Camino del Arrabal 4",
+    "calle": "Camino del Arrabal",
+    "barrio": "Carlin rural",
+    "rect": {
+     "x0": 1387,
+     "y0": 1426,
+     "x1": 1394,
+     "y1": 1431
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1394,
+     1428,
+     7
+    ],
+    "entrada": [
+     1395,
+     1428,
+     7
+    ],
+    "tamano": 24,
+    "noble": false
+   },
+   {
+    "id": 109,
+    "nombre": "Camino del Arrabal 5",
+    "calle": "Camino del Arrabal",
+    "barrio": "Carlin rural",
+    "rect": {
+     "x0": 1386,
+     "y0": 1431,
+     "x1": 1394,
+     "y1": 1440
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1394,
+     1435,
+     7
+    ],
+    "entrada": [
+     1395,
+     1435,
+     7
+    ],
+    "tamano": 56,
     "noble": false
    },
    {
     "id": 110,
-    "nombre": "Camino del Arrabal 7",
+    "nombre": "Camino del Arrabal 6",
     "calle": "Camino del Arrabal",
     "barrio": "Carlin rural",
     "rect": {
-     "x0": 1387,
-     "y0": 1450,
+     "x0": 1386,
+     "y0": 1441,
      "x1": 1394,
-     "y1": 1457
+     "y1": 1446
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
      1394,
-     1453,
+     1443,
      7
     ],
     "entrada": [
      1395,
-     1453,
+     1443,
+     7
+    ],
+    "tamano": 28,
+    "noble": false
+   },
+   {
+    "id": 111,
+    "nombre": "Camino del Arrabal 7",
+    "calle": "Camino del Arrabal",
+    "barrio": "Carlin rural",
+    "rect": {
+     "x0": 1389,
+     "y0": 1446,
+     "x1": 1394,
+     "y1": 1456
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1394,
+     1451,
+     7
+    ],
+    "entrada": [
+     1395,
+     1451,
      7
     ],
     "tamano": 36,
     "noble": false
    },
    {
-    "id": 111,
+    "id": 112,
     "nombre": "Camino del Arrabal 8",
     "calle": "Camino del Arrabal",
     "barrio": "Carlin rural",
     "rect": {
-     "x0": 1388,
-     "y0": 1457,
+     "x0": 1389,
+     "y0": 1456,
      "x1": 1394,
-     "y1": 1464
+     "y1": 1461
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
      1394,
-     1460,
+     1458,
      7
     ],
     "entrada": [
      1395,
-     1460,
+     1458,
      7
     ],
-    "tamano": 30,
-    "noble": false
-   },
-   {
-    "id": 112,
-    "nombre": "Camino del Arrabal 9",
-    "calle": "Camino del Arrabal",
-    "barrio": "Carlin rural",
-    "rect": {
-     "x0": 1388,
-     "y0": 1464,
-     "x1": 1394,
-     "y1": 1474
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1394,
-     1469,
-     7
-    ],
-    "entrada": [
-     1395,
-     1469,
-     7
-    ],
-    "tamano": 45,
+    "tamano": 16,
     "noble": false
    },
    {
     "id": 113,
+    "nombre": "Camino del Arrabal 9",
+    "calle": "Camino del Arrabal",
+    "barrio": "Carlin rural",
+    "rect": {
+     "x0": 1387,
+     "y0": 1461,
+     "x1": 1394,
+     "y1": 1469
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1394,
+     1465,
+     7
+    ],
+    "entrada": [
+     1395,
+     1465,
+     7
+    ],
+    "tamano": 42,
+    "noble": false
+   },
+   {
+    "id": 114,
     "nombre": "Camino del Arrabal 10",
+    "calle": "Camino del Arrabal",
+    "barrio": "Carlin rural",
+    "rect": {
+     "x0": 1388,
+     "y0": 1470,
+     "x1": 1394,
+     "y1": 1475
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1394,
+     1472,
+     7
+    ],
+    "entrada": [
+     1395,
+     1472,
+     7
+    ],
+    "tamano": 20,
+    "noble": false
+   },
+   {
+    "id": 115,
+    "nombre": "Camino del Arrabal 11",
     "calle": "Camino del Arrabal",
     "barrio": "Carlin rural",
     "rect": {
      "x0": 1398,
      "y0": 1406,
-     "x1": 1405,
+     "x1": 1406,
      "y1": 1411
     },
     "z": 7,
@@ -25056,302 +25206,276 @@
      1408,
      7
     ],
-    "tamano": 24,
+    "tamano": 28,
     "noble": false
    },
    {
-    "id": 114,
-    "nombre": "Camino del Arrabal 11",
-    "calle": "Camino del Arrabal",
-    "barrio": "Carlin rural",
-    "rect": {
-     "x0": 1398,
-     "y0": 1412,
-     "x1": 1404,
-     "y1": 1419
-    },
-    "z": 7,
-    "plantas": 2,
-    "puerta": [
-     1398,
-     1415,
-     7
-    ],
-    "entrada": [
-     1397,
-     1415,
-     7
-    ],
-    "tamano": 60,
-    "noble": false
-   },
-   {
-    "id": 115,
+    "id": 116,
     "nombre": "Camino del Arrabal 12",
     "calle": "Camino del Arrabal",
     "barrio": "Carlin rural",
     "rect": {
      "x0": 1398,
-     "y0": 1419,
-     "x1": 1404,
-     "y1": 1425
+     "y0": 1412,
+     "x1": 1406,
+     "y1": 1419
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
      1398,
-     1422,
+     1415,
      7
     ],
     "entrada": [
      1397,
-     1422,
+     1415,
      7
     ],
-    "tamano": 25,
+    "tamano": 42,
     "noble": false
    },
    {
-    "id": 116,
+    "id": 117,
     "nombre": "Camino del Arrabal 13",
     "calle": "Camino del Arrabal",
     "barrio": "Carlin rural",
     "rect": {
      "x0": 1398,
-     "y0": 1425,
+     "y0": 1419,
      "x1": 1405,
-     "y1": 1430
+     "y1": 1424
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
      1398,
-     1427,
+     1421,
      7
     ],
     "entrada": [
      1397,
-     1427,
+     1421,
      7
     ],
     "tamano": 24,
     "noble": false
    },
    {
-    "id": 117,
+    "id": 118,
     "nombre": "Camino del Arrabal 14",
     "calle": "Camino del Arrabal",
     "barrio": "Carlin rural",
     "rect": {
      "x0": 1398,
-     "y0": 1430,
-     "x1": 1405,
-     "y1": 1436
+     "y0": 1424,
+     "x1": 1404,
+     "y1": 1432
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
      1398,
-     1433,
+     1428,
      7
     ],
     "entrada": [
      1397,
-     1433,
+     1428,
      7
     ],
-    "tamano": 30,
+    "tamano": 35,
     "noble": false
    },
    {
-    "id": 118,
+    "id": 119,
     "nombre": "Camino del Arrabal 15",
     "calle": "Camino del Arrabal",
     "barrio": "Carlin rural",
     "rect": {
      "x0": 1398,
-     "y0": 1437,
-     "x1": 1403,
-     "y1": 1443
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1398,
-     1440,
-     7
-    ],
-    "entrada": [
-     1397,
-     1440,
-     7
-    ],
-    "tamano": 20,
-    "noble": false
-   },
-   {
-    "id": 119,
-    "nombre": "Camino del Arrabal 16",
-    "calle": "Camino del Arrabal",
-    "barrio": "Carlin rural",
-    "rect": {
-     "x0": 1398,
-     "y0": 1443,
-     "x1": 1405,
-     "y1": 1448
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1398,
-     1445,
-     7
-    ],
-    "entrada": [
-     1397,
-     1445,
-     7
-    ],
-    "tamano": 24,
-    "noble": false
-   },
-   {
-    "id": 120,
-    "nombre": "Camino del Arrabal 17",
-    "calle": "Camino del Arrabal",
-    "barrio": "Carlin rural",
-    "rect": {
-     "x0": 1398,
-     "y0": 1448,
+     "y0": 1432,
      "x1": 1406,
-     "y1": 1456
+     "y1": 1437
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
      1398,
-     1452,
+     1434,
      7
     ],
     "entrada": [
      1397,
-     1452,
-     7
-    ],
-    "tamano": 49,
-    "noble": false
-   },
-   {
-    "id": 121,
-    "nombre": "Camino del Arrabal 18",
-    "calle": "Camino del Arrabal",
-    "barrio": "Carlin rural",
-    "rect": {
-     "x0": 1398,
-     "y0": 1456,
-     "x1": 1406,
-     "y1": 1461
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1398,
-     1458,
-     7
-    ],
-    "entrada": [
-     1397,
-     1458,
+     1434,
      7
     ],
     "tamano": 28,
     "noble": false
    },
    {
-    "id": 122,
-    "nombre": "Camino del Arrabal 19",
+    "id": 120,
+    "nombre": "Camino del Arrabal 16",
     "calle": "Camino del Arrabal",
     "barrio": "Carlin rural",
     "rect": {
      "x0": 1398,
-     "y0": 1462,
-     "x1": 1405,
-     "y1": 1467
-    },
-    "z": 7,
-    "plantas": 1,
-    "puerta": [
-     1398,
-     1464,
-     7
-    ],
-    "entrada": [
-     1397,
-     1464,
-     7
-    ],
-    "tamano": 24,
-    "noble": false
-   },
-   {
-    "id": 123,
-    "nombre": "Camino del Arrabal 20",
-    "calle": "Camino del Arrabal",
-    "barrio": "Carlin rural",
-    "rect": {
-     "x0": 1398,
-     "y0": 1468,
+     "y0": 1437,
      "x1": 1403,
-     "y1": 1473
+     "y1": 1442
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
      1398,
-     1470,
+     1439,
      7
     ],
     "entrada": [
      1397,
-     1470,
+     1439,
      7
     ],
     "tamano": 16,
     "noble": false
    },
    {
+    "id": 121,
+    "nombre": "Camino del Arrabal 17",
+    "calle": "Camino del Arrabal",
+    "barrio": "Carlin rural",
+    "rect": {
+     "x0": 1398,
+     "y0": 1443,
+     "x1": 1404,
+     "y1": 1449
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1398,
+     1446,
+     7
+    ],
+    "entrada": [
+     1397,
+     1446,
+     7
+    ],
+    "tamano": 25,
+    "noble": false
+   },
+   {
+    "id": 122,
+    "nombre": "Camino del Arrabal 18",
+    "calle": "Camino del Arrabal",
+    "barrio": "Carlin rural",
+    "rect": {
+     "x0": 1398,
+     "y0": 1450,
+     "x1": 1403,
+     "y1": 1459
+    },
+    "z": 7,
+    "plantas": 2,
+    "puerta": [
+     1398,
+     1454,
+     7
+    ],
+    "entrada": [
+     1397,
+     1454,
+     7
+    ],
+    "tamano": 64,
+    "noble": false
+   },
+   {
+    "id": 123,
+    "nombre": "Camino del Arrabal 19",
+    "calle": "Camino del Arrabal",
+    "barrio": "Carlin rural",
+    "rect": {
+     "x0": 1398,
+     "y0": 1460,
+     "x1": 1404,
+     "y1": 1470
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1398,
+     1465,
+     7
+    ],
+    "entrada": [
+     1397,
+     1465,
+     7
+    ],
+    "tamano": 45,
+    "noble": false
+   },
+   {
     "id": 124,
+    "nombre": "Camino del Arrabal 20",
+    "calle": "Camino del Arrabal",
+    "barrio": "Carlin rural",
+    "rect": {
+     "x0": 1398,
+     "y0": 1470,
+     "x1": 1405,
+     "y1": 1477
+    },
+    "z": 7,
+    "plantas": 1,
+    "puerta": [
+     1398,
+     1473,
+     7
+    ],
+    "entrada": [
+     1397,
+     1473,
+     7
+    ],
+    "tamano": 36,
+    "noble": false
+   },
+   {
+    "id": 125,
     "nombre": "Plaza del Mercado 1",
     "calle": "Plaza del Mercado",
     "barrio": "Thais",
     "rect": {
      "x0": 1516,
      "y0": 1453,
-     "x1": 1525,
+     "x1": 1526,
      "y1": 1458
     },
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1520,
+     1521,
      1453,
      7
     ],
     "entrada": [
-     1520,
+     1521,
      1452,
      7
     ],
-    "tamano": 32,
+    "tamano": 36,
     "noble": false
    },
    {
-    "id": 125,
+    "id": 126,
     "nombre": "Plaza del Mercado 2",
     "calle": "Plaza del Mercado",
     "barrio": "Thais",
     "rect": {
-     "x0": 1525,
+     "x0": 1526,
      "y0": 1453,
      "x1": 1534,
      "y1": 1461
@@ -25359,20 +25483,20 @@
     "z": 7,
     "plantas": 1,
     "puerta": [
-     1529,
+     1530,
      1453,
      7
     ],
     "entrada": [
-     1529,
+     1530,
      1452,
      7
     ],
-    "tamano": 56,
+    "tamano": 49,
     "noble": false
    },
    {
-    "id": 126,
+    "id": 127,
     "nombre": "Paseo Noble 1",
     "calle": "Paseo Noble",
     "barrio": "Edron",
@@ -25398,7 +25522,7 @@
     "noble": true
    },
    {
-    "id": 127,
+    "id": 128,
     "nombre": "Paseo Noble 2",
     "calle": "Paseo Noble",
     "barrio": "Edron",
@@ -25424,7 +25548,7 @@
     "noble": true
    },
    {
-    "id": 128,
+    "id": 129,
     "nombre": "Paseo Noble 3",
     "calle": "Paseo Noble",
     "barrio": "Edron",
@@ -25450,7 +25574,7 @@
     "noble": true
    },
    {
-    "id": 129,
+    "id": 130,
     "nombre": "Paseo Noble 4",
     "calle": "Paseo Noble",
     "barrio": "Edron",
@@ -25476,7 +25600,7 @@
     "noble": true
    },
    {
-    "id": 130,
+    "id": 131,
     "nombre": "Paseo Noble 5",
     "calle": "Paseo Noble",
     "barrio": "Edron",
@@ -25502,7 +25626,7 @@
     "noble": true
    },
    {
-    "id": 131,
+    "id": 132,
     "nombre": "Paseo Noble 6",
     "calle": "Paseo Noble",
     "barrio": "Edron",

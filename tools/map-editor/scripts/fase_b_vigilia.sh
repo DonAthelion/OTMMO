@@ -27,6 +27,7 @@ echo "== validaciones"
 npx tsx ../kit/probar_kit.mts --semillas 3 2>&1 | grep -v '^ids' > "$OUT/probar_kit.txt"; head -1 "$OUT/probar_kit.txt"
 npx tsx ../scripts/validar_interiores.mts --sin-info > "$OUT/validar_interiores.txt" 2>&1; echo "interiores: $(tail -1 "$OUT/validar_interiores.txt")"
 npx tsx ../scripts/validar_casas.mts --sin-info --estricto > "$OUT/validar_casas.txt" 2>&1; echo "casas exit $?: $(grep -m1 -i 'error' "$OUT/validar_casas.txt")"
+npx tsx ../scripts/validar_muebles.mts > "$OUT/validar_muebles.txt" 2>&1; echo "muebles exit $?: $(head -1 "$OUT/validar_muebles.txt")"
 npx tsx ../scripts/validar_orientacion.mts "$R/maps/vigilia/vigilia.otbm" > "$OUT/validar_orientacion.txt" 2>&1; echo "orientación exit $?: $(tail -1 "$OUT/validar_orientacion.txt")"
 cd "$R"; python3 -I tools/map-editor/scripts/validar_otbm.py maps/vigilia/vigilia.otbm > "$OUT/validar_otbm.txt" 2>&1; echo "otbm exit $?: $(grep -c ERROR "$OUT/validar_otbm.txt") ERROR"
 mkdir -p "$REF/vigilia-b-dump"; "$REF/otbmdump" "$R/maps/vigilia/vigilia.otbm" "$REF/vigilia-b-dump" >/dev/null 2>&1
@@ -36,5 +37,5 @@ python3 /root/proyectos/ot-mmo/tools/map-editor/scripts/referencia/medir_ciudade
 python3 -I tools/map-editor/kit/validar_ciudad.py "$OUT/medidas-centro.json" Vigilia > "$OUT/validar_centro.txt"; tail -1 "$OUT/validar_centro.txt"
 echo "== capturas"
 VIGILIA_DUMP="$REF/vigilia-b-dump" TITULO="VIGILIA POR BARRIOS (generada) — casa 26 intacta" python3 -I tools/map-editor/scripts/plano_vigilia.py actual "$OUT/0-general.png" >/dev/null
-bash tools/map-editor/scripts/capturas_vigilia_barrios.sh "$R/maps/vigilia/vigilia.otbm" "$OUT" 2>&1 | grep -c "casillas"
+bash tools/map-editor/scripts/capturas_vigilia_barrios.sh "$R/maps/vigilia/vigilia.otbm" "$OUT" ${CAPTURAS:-} 2>&1 | grep -c "casillas"
 rm -rf "$TMP"; echo "== fin"

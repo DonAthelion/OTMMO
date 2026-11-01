@@ -151,8 +151,9 @@ function colgarId(x: number, y: number, z: number, que: string): number | null {
   const t = T(x, y, z); if (!t || !esMuroT(x, y, z) || t.items.some(i => tipoItem.get(i.id) === 'door' || /window/.test(nombreItem.get(i.id) ?? '') || Object.values(COLGAR).flat().includes(i.id))) return null
   const h = esMuroT(x - 1, y, z) || esMuroT(x + 1, y, z), v = esMuroT(x, y - 1, z) || esMuroT(x, y + 1, z)
   // mirando a una SALA (casilla con techo encima), nunca a la calle (validar_orientacion: «cuelga hacia … que no es sala»)
-  if (h && !v && pisableT(x, y + 1, z) && T(x, y + 1, z - 1)) return COLGAR[que]?.[0] ?? null
-  if (v && !h && pisableT(x + 1, y, z) && T(x + 1, y, z - 1)) return COLGAR[que]?.[1] ?? null
+  const sala = (a: number, b: number) => !!T(a, b, z - 1) || ocupadoEdif.has(k3(a, b, z))   // con techo o dentro de un edificio que se está construyendo
+  if (h && !v && pisableT(x, y + 1, z) && sala(x, y + 1)) return COLGAR[que]?.[0] ?? null
+  if (v && !h && pisableT(x + 1, y, z) && sala(x + 1, y)) return COLGAR[que]?.[1] ?? null
   return null
 }
 
@@ -303,6 +304,7 @@ const puertasCasa: P[] = []
 const puertasPlan: P[] = []
 const muroDeCalle: Record<string, string> = {}
 const muroCasa = new Set<string>()
+const columnasTemplo: [number, number][] = []
 const anclas: Record<string, P[]> = {}
 const ancla = (que: string, p: P) => { (anclas[que] ??= []).push(p) }
 const ocupadoEdif = new Set<string>()           // k3 de casillas de edificio (muro o suelo), por piso
@@ -342,6 +344,7 @@ function pintarPlan(nombre: string, pl: any, ox: number, oy: number, z0: number,
   }
   for (const p of pl.puertas) puertasPublicas.push([ox + p[0], oy + p[1], Z(p[2])])
   for (const [x, y, z] of ventanas) { const t = T(x, y, z); if (t?.items.some(i => reg.isWallItem(i.id))) { try { puerta(x, y, z, 6) } catch { } } }
+  for (const op of pl.ops) if (op.t === 'alfombra') { try { mut.paintCarpet(ox + op.x, oy + op.y, Z(op.z), reg.getCarpetBrushByName(op.b)) } catch { } }
   for (const op of pl.ops) {
     const x = ox + op.x, y = oy + op.y, z = Z(op.z)
     try {
@@ -385,14 +388,15 @@ let TEMPLO_PUEBLO: P
   if (!libreRect(TEMPLO_R)) throw new Error('el templo no cabe')
   pintarPlan('templo', pl, TEMPLO_R.x0, TEMPLO_R.y0, 7, { pz: true, tejado: 'pizarra' })
   TEMPLO_PUEBLO = anclas['templo:templo'][0]
-  // escalinata: 5 de ancho delante de la puerta, peldaños de mármol con columnas a los lados (decorado, no cambia de piso)
-  const puertaT = pl.puertas[0]
-  const px = TEMPLO_R.x0 + puertaT[0]
-  for (let x = px - 2; x <= px + 2; x++) { suelo(x, TEMPLO_R.y1 + 1, 7, 'white marble floor'); calle.add(k2(x, TEMPLO_R.y1 + 1)); ponerPZ(x, TEMPLO_R.y1 + 1, 7) }
-  for (const x of [px - 3, px + 3]) { suelo(x, TEMPLO_R.y1 + 1, 7, 'white marble floor'); poner(x, TEMPLO_R.y1 + 1, 7, 2153) }
+  // escalinata centrada en el eje (el mismo de la alfombra, el rombo y el altar): 3 de ancho y 2 de fondo, de mármol,
+  // con una columna a cada lado del vano (simétricas). Las columnas no se tocan en el repaso de muebles.
+  const px = TEMPLO_R.x0 + Math.floor((TEMPLO_R.x1 - TEMPLO_R.x0 + 1) / 2)
+  if (!pl.puertas.some((q: number[]) => TEMPLO_R.x0 + q[0] === px)) throw new Error('el vano del templo no está en el eje')
+  for (const dy of [1, 2]) for (let x = px - 1; x <= px + 1; x++) { const y = TEMPLO_R.y1 + dy; suelo(x, y, 7, 'white marble floor'); calle.add(k2(x, y)); libre.delete(k2(x, y)); ponerPZ(x, y, 7) }
+  for (const x of [px - 2, px + 2]) { const y = TEMPLO_R.y1 + 1; suelo(x, y, 7, 'white marble floor'); poner(x, y, 7, 2153); libre.delete(k2(x, y)); columnasTemplo.push([x, y]) }
   objetivos.push({ nombre: 'templo (punto del pueblo)', pos: TEMPLO_PUEBLO })
   // Corvo y el vendedor de heroicas: a los lados de la nave, lejos de Lys (los «hola» no se pisan)
-  ancla('npc:Corvo', [TEMPLO_R.x0 + 5, TEMPLO_R.y0 + 6, 7]); ancla('npc:vendedor_heroicas', [TEMPLO_R.x1 - 5, TEMPLO_R.y0 + 6, 7])
+  ancla('npc:Corvo', [TEMPLO_R.x0 + 2, TEMPLO_R.y0 + 2, 7]); ancla('npc:vendedor_heroicas', [TEMPLO_R.x1 - 2, TEMPLO_R.y0 + 2, 7])   // a los lados de la tarima, lejos de Lys y de los bancos
   ancla('npc:Hermana Lys', anclas['templo:npc:sacerdote'][0])
 }
 
@@ -517,7 +521,7 @@ function amueblarCasa(r: R, z: number, pp: P, cama: string, evitarX?: number) {
   // sin cama: Canary 3.6.1 ignora las camas del mapa en casillas de casa (viven en la BD; aviso cama_en_mapa)
   void cama
   // armario fijo (unmove: Canary descarta lo movible de una casa al cargar) en la esquina SO, lejos de la puerta
-  const fijos = [2433, 2434, 2427, 2428, 2441, 2472, 2469, 2481, 2480].filter(id => objetos.has(id) && flags(id).unmove)
+  const fijos = [2433, 2434, 2427, 2428, 2441, 2472, 2469, 2481, 2480].filter(id => objetos.has(id) && flags(id).unmove && (KIT.ladosDePared(id) ?? ['O', 'S']).some(l => l === 'O' || l === 'S'))
   const ax = evitarX === i.x0 ? i.x1 : i.x0
   if (fijos.length && !cerca(ax, i.y1) && (i.x1 - i.x0) >= 2 && (i.y1 - i.y0) >= 3) { try { poner(ax, i.y1, z, elegir(fijos)) } catch { } }
   // antorcha en el muro norte (pieza horizontal), visible
@@ -683,13 +687,14 @@ const callesCiudad = [...calle].map(de).filter(([x, y]) => dentro(CAJA_CIUDAD, x
 const luces: [number, number][] = []
 const distLuz = (x: number, y: number) => Math.min(99, ...luces.map(([a, b]) => Math.max(Math.abs(a - x), Math.abs(b - y))))
 const enPlaza = (x: number, y: number) => PLAZAS.some(p => dentro(p.r, x, y))
+const enBordePlaza = (x: number, y: number) => PLAZAS.some(p => dentro(p.r, x, y) && (x === p.r.x0 || x === p.r.x1 || y === p.r.y0 || y === p.r.y1))
 function ponerLuz(x: number, y: number, minimo: number, suelta = false, antorchaPrimero = false) {
   if (distLuz(x, y) < minimo) return false
   if (antorchaPrimero) for (const [dx, dy, id] of [[0, -1, 2929], [-1, 0, 2931]] as [number, number, number][]) {
     const t = T(x + dx, y + dy, 7)
     if (calle.has(k2(x, y)) && t && colgarId(x + dx, y + dy, 7, 'antorcha') === id) { poner(x + dx, y + dy, 7, id); luces.push([x, y]); suma('antorchas_calle'); return true }
   }
-  if (bloqueable(x, y) && (fachada(x, y) || (suelta && enPlaza(x, y) && ancho(x, y) >= 6))) { bloquear(x, y, 2109, 'farolas'); luces.push([x, y]); return true }
+  if (bloqueable(x, y) && (fachada(x, y) || (suelta && enBordePlaza(x, y)))) { bloquear(x, y, 2109, 'farolas'); luces.push([x, y]); return true }
   // antorcha de muro: muro al N (pieza horizontal 2929) u O (vertical 2931) de una casilla de calle
   for (const [dx, dy, id] of [[0, -1, 2929], [-1, 0, 2931]] as [number, number, number][]) {
     const t = T(x + dx, y + dy, 7)
@@ -790,6 +795,30 @@ for (const pl of planes) for (const pp of pl.plan.puertas) {
   const nombre = pl.nombre.replace(/^taller_/, 'Taller de ').replace(/^almacen_\d+/, 'Almacén de la Liga').replace('templo', 'Templo del Último Faro').replace('coliseo', 'Coliseo de Vigilia')
   for (const [dx, dy] of [[2, 1], [-2, 1], [2, -1], [-2, -1], [1, 2], [-1, 2], [1, -2], [-1, -2]]) { const x = x0 + dx, y = y0 + dy; if (bloqueable(x, y) && fachada(x, y)) { bloquear(x, y, 2012, 'carteles', { text: nombre }); break } }
 }
+// Plaza del Faro (pedido 1-nov): rosa de los vientos de mármol alrededor de la fuente, farolas en el perímetro junto a
+// las fachadas y en el borde, bancos de 2 piezas mirando a la fuente, macetas en las esquinas y papeleras
+function plazaFaro() {
+  const r = PLAZAS[0].r
+  const cx = Math.floor((r.x0 + r.x1) / 2), cy = Math.floor((r.y0 + r.y1) / 2)
+  for (let y = r.y0 + 1; y < r.y1; y++) for (let x = r.x0 + 1; x < r.x1; x++) {
+    if (!calle.has(k2(x, y)) || !soloSuelo(x, y) || ocupadoCalle.has(k2(x, y))) continue
+    const d = Math.abs(x - cx) + Math.abs(y - cy), eje = x === cx || y === cy
+    if (d <= 2) suelo(x, y, 7, 'black marble floor')
+    else if (d === 3 || d === 6 || (eje && d <= 8)) suelo(x, y, 7, 'white marble floor')
+  }
+  if ([[0, 0], [1, 0], [0, 1], [1, 1]].every(([dx, dy]) => soloSuelo(cx + dx, cy + dy))) { doodad(cx, cy, 7, 'normal fountain - on'); for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) ocupadoCalle.add(k2(cx + dx, cy + dy)); suma('fuentes') }
+  // farolas en el perímetro (borde de la plaza), una cada ~6
+  for (let x = r.x0 + 1; x < r.x1; x += 6) for (const y of [r.y0, r.y1]) if (bloqueable(x, y)) { bloquear(x, y, 2109, 'farolas'); luces.push([x, y]) }
+  for (let y = r.y0 + 4; y < r.y1 - 2; y += 6) for (const x of [r.x0, r.x1]) if (bloqueable(x, y)) { bloquear(x, y, 2109, 'farolas'); luces.push([x, y]) }
+  // bancos mirando a la fuente: horizontales al N y al S de la rosa, con papelera al lado
+  for (const [x, y] of [[cx - 4, cy - 5], [cx + 3, cy - 5], [cx - 4, cy + 5], [cx + 3, cy + 5]]) {
+    if (!bloqueable(x, y) || !bloqueable(x + 1, y)) continue
+    poner(x, y, 7, 2370); poner(x + 1, y, 7, 2371); ocupadoCalle.add(k2(x, y)); ocupadoCalle.add(k2(x + 1, y)); suma('bancos')
+    if (bloqueable(x + 2, y)) bloquear(x + 2, y, 2526, 'papeleras')
+  }
+  // macetas (palmera y planta) en las cuatro esquinas, por dentro
+  for (const [x, y, id] of [[r.x0 + 1, r.y0 + 1, 30620], [r.x1 - 1, r.y0 + 1, 30620], [r.x0 + 1, r.y1 - 1, 30621], [r.x1 - 1, r.y1 - 1, 30621]]) if (bloqueable(x, y)) bloquear(x, y, id, 'macetas')
+}
 // U6, U7, U10: plazas — fuente 2×2, bancos de 2 piezas en fila farola-banco-papelera, flores en las esquinas
 function plaza(r: R, fuente: boolean) {
   const cx = Math.floor((r.x0 + r.x1) / 2) - 1, cy = Math.floor((r.y0 + r.y1) / 2) - 1
@@ -802,7 +831,7 @@ function plaza(r: R, fuente: boolean) {
   }
 
 }
-plaza(PLAZAS[0].r, true); plaza(PLAZAS[2].r, true); plaza(PLAZAS[3].r, true); plaza(PLAZAS[4].r, true); plaza(PLAZAS[5].r, true)
+plazaFaro(); plaza(PLAZAS[2].r, true); plaza(PLAZAS[3].r, true); plaza(PLAZAS[4].r, true); plaza(PLAZAS[5].r, true)
 { const w = [1484, 1346]; if (soloSuelo(w[0], w[1])) { try { doodad(w[0], w[1], 7, 'water well'); ocupadoCalle.add(k2(w[0], w[1])); suma('pozos') } catch { } } }
 // Plaza del Mercado (U12): 6 puestos con toldo de colores (3 × 2, en z6 con faldón y postes) y el tablón del mercado
 const TABLON_MERCADO: P = [1526, 1428, 7]
@@ -861,6 +890,35 @@ for (const k of libre) {
   else if (junto === 0 && r < 0.07) { poner(x, y, 7, elegir([3617, 3619, 3621, 3614])); suma('arboles') }
   else if (r < 0.2) poner(x, y, 7, elegir([6218, 6217, 21935]))
 }
+
+// ══ 6 bis. Muebles y muros: el validador de muebles corrige (scripts/validar_muebles.mts) y los muros se enderezan ══
+const { revisar } = await import('./validar_muebles.mts')
+const { crearRevisor, claseDeMuro, piezaEsperada, sirveComo } = await import('../yatme/src/lib/orientacion.ts')
+const { WALL_HORIZONTAL, WALL_VERTICAL, WALL_POLE, WALL_NORTHWEST_DIAGONAL } = await import('../yatme/src/lib/brushes/WallTypes.ts')
+const caja26 = cajaCasa.get(26)!
+const intocable = (x: number, y: number) => dentro(caja26, x, y, 1) || columnasTemplo.some(([a, b]) => a === x && b === y)
+const ctxMuebles = { tiles: map.tiles, reg, flags, tipo: (id: number) => tipoItem.get(id), nombre: (id: number) => nombreItem.get(id) ?? '', esCambioPiso: (id: number) => cambioPiso.has(id), caja: [1366, 1300, 1660, 1495] as [number, number, number, number], zs: [4, 5, 6, 7], noTocar: intocable }
+const arreglosMuebles = revisar(ctxMuebles, true).arreglos
+const pendientesMuebles = revisar(ctxMuebles, false).hallazgos
+{
+  const { vecinos } = crearRevisor(map, reg, { flags })
+  const ALIN: Record<string, number> = { H: WALL_HORIZONTAL, V: WALL_VERTICAL, P: WALL_POLE, C: WALL_NORTHWEST_DIAGONAL }
+  let n = 0
+  for (const t of map.tiles.values()) {
+    if (t.z < 4 || t.z > 7 || t.x < 1366 || t.x > 1660 || t.y < 1300 || t.y > 1495 || intocable(t.x, t.y)) continue
+    for (let i = 0; i < t.items.length; i++) {
+      const id = t.items[i].id, b = reg.getWallBrushForItem(id)
+      if (!b || flags(id).bank || reg.isDoorItem(id)) continue
+      const c = claseDeMuro(b, id), e = piezaEsperada(vecinos(b, t.x, t.y, t.z))
+      if (!c || !e || c === e || sirveComo(b, id, e)) continue
+      const nodo = b.wallItems[ALIN[e]]; const nuevo = nodo?.items.find((w: any) => w.chance > 0)?.id ?? nodo?.items[0]?.id
+      if (nuevo) { t.items[i] = { ...t.items[i], id: nuevo }; n++ }
+    }
+  }
+  suma('muros_enderezados', n)
+}
+for (const [k, v] of Object.entries(arreglosMuebles)) suma(`mueble_${k}`, v)
+if (pendientesMuebles.length) console.log(`muebles que quedan mal (casa 26, que no se toca): ${pendientesMuebles.length}`)
 
 // ══ 7. Zonas, pueblo, PZ ══════════════════════════════════════════════════════════════════════════════════════════
 const zonasUsadas: { id: number; name: string }[] = []
@@ -987,5 +1045,5 @@ fs.writeFileSync(path.join(SALIDA, 'vigilia-zones.xml'), serializeZonesXml([...z
 for (const f of ['vigilia-monster.xml', 'vigilia-npc.xml', 'vigilia-interiores.json', 'espinazo-sitios.json', 'reservas.json']) if (fs.existsSync(path.join(DIR, f))) fs.copyFileSync(path.join(DIR, f), path.join(SALIDA, f))
 fs.writeFileSync(path.join(SALIDA, 'construccion.json'), JSON.stringify({ ...construccion, escaleras: [...(construccion.escaleras ?? []), ...escaleras], barrios: { cifras, medidas, casas: casasNuevas } }, null, 1))
 fs.writeFileSync(path.join(SALIDA, 'rutas_qa.json'), JSON.stringify(rutas))
-fs.writeFileSync(path.join(SALIDA, 'anclas.json'), JSON.stringify({ templo: TEMPLO_PUEBLO, anclas, buzones, tablon_mercado: TABLON_MERCADO, casas_nuevas: casasNuevas, casas_quitadas: [...SE_VAN], medidas, cifras }, null, 1))
+fs.writeFileSync(path.join(SALIDA, 'anclas.json'), JSON.stringify({ arreglos_muebles: arreglosMuebles, templo: TEMPLO_PUEBLO, anclas, buzones, tablon_mercado: TABLON_MERCADO, casas_nuevas: casasNuevas, casas_quitadas: [...SE_VAN], medidas, cifras }, null, 1))
 console.log(`escrito en ${SALIDA}`)

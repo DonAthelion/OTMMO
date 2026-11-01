@@ -263,7 +263,7 @@ local NPCS = {
 	-- Al decir «hechizos» (botón de la ventana del NPC; no al saludar, 26-oct) abre la ventana de entrenador (opcode 125, clases/maestro.lua); por texto,
 	-- «aprender <nombre>» lo ofrece y «sí» lo compra. Esos textos ya vienen en cp1252.
 	crear({
-		nombre = "Corvo", descripcion = "Corvo, maestro de clase del templo", pos = Position(1505, 1386, 7),
+		nombre = "Corvo", descripcion = "Corvo, maestro de clase del templo", pos = Position(1502, 1382, 7),
 		outfit = { lookType = 130, lookHead = 95, lookBody = 94, lookLegs = 95, lookFeet = 115, lookAddons = 1 },
 		voz = "Cada camino se puede desandar. Tiene su precio.",
 		saludo = "Hola, |PLAYERNAME|. Conozco los caminos de cada clase. Te enseño {hechizos} de tu clase y puedo ayudarte a {olvidar} tus {talentos}.",

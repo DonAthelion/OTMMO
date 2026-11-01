@@ -17,6 +17,13 @@ const AQUI = path.dirname(fileURLToPath(import.meta.url))
 export const REGLAS = JSON.parse(fs.readFileSync(path.join(AQUI, 'reglas-tibia.json'), 'utf8'))
 export const PALETAS = JSON.parse(fs.readFileSync(path.join(AQUI, 'paletas.json'), 'utf8'))
 const SALAS = REGLAS.salas_global as Record<string, any>
+// lado del muro de cada mueble de pared, medido en Tibia (scripts/referencia/medir_muebles.py)
+const MUEBLES_PARED = JSON.parse(fs.readFileSync(path.join(AQUI, 'reglas-muebles.json'), 'utf8')).pared as Record<string, any>
+/** Lados de muro que Tibia usa para el id (≥ 20 % de las veces); null = no es mueble de pared (vale en cualquier sitio). */
+export function ladosDePared(id: number): string[] | null {
+  const r = MUEBLES_PARED[id]; if (!r || r.n < 15) return null
+  return Object.entries(r.reparto as Record<string, number>).filter(([, n]) => n / r.n >= 0.2).map(([d]) => d)
+}
 const MUEBLES = PALETAS.muebles as Record<string, Record<string, number[]>>
 
 // ── Tipos ────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -30,7 +37,7 @@ export type Op =
   | { t: 'colgar'; x: number; y: number; z: number; que: string; lado: 'N' | 'O' }   // en la casilla del muro
   | { t: 'doodad'; x: number; y: number; z: number; b: string; huella: [number, number][]; cat: string }
   | { t: 'mesa'; x: number; y: number; z: number; b: string }                        // brocha «table» (mostrador)
-  | { t: 'alfombra'; x: number; y: number; z: number; id: number }
+  | { t: 'alfombra'; x: number; y: number; z: number; b: string }                   // brocha de alfombra (bordes solos)
   | { t: 'tejado'; x: number; y: number; z: number; b: string }
   | { t: 'escalera'; x: number; y: number; z: number }                               // 1958 sube a (x, y-1, z+1)
   | { t: 'ancla'; x: number; y: number; z: number; que: string }                     // NPC, buzón, estación, templo…
@@ -119,6 +126,11 @@ class Obra {
     this.muros.delete(this.k(x, y, z)); this.suelo.add(this.k(x, y, z)); this.ops.push({ t: 'puerta', x, y, z, b, casa })
     if (exterior) this.puertas.push([x, y, z]); this.reservarAlrededor(x, y, z)
   }
+  /** Entrada sin puerta (templos de Tibia: vano en el muro, a menudo con columnas y escalinata). */
+  vano(x: number, y: number, z: number, suelo: string) {
+    this.ops = this.ops.filter(o => !(o.t === 'muro' && o.x === x && o.y === y && o.z === z))
+    this.muros.delete(this.k(x, y, z)); this.piso([x, y, x, y], z, suelo); this.puertas.push([x, y, z]); this.reservarAlrededor(x, y, z)
+  }
   reservarAlrededor(x: number, y: number, z: number) { for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) this.libre.add(this.k(x + dx, y + dy, z)) }
   ventanas(z: number, b: string, cada = 4) {   // en muros exteriores N y O (los que se ven), sin tocar esquinas ni puertas
     for (let x = 2; x < this.w - 2; x += cada) if (this.muros.has(this.k(x, 0, z))) { this.ops.push({ t: 'ventana', x, y: 0, z, b }) }
@@ -158,19 +170,25 @@ class Obra {
         if (!r.ids.length || r.cat === 'mostrador' || r.cat === 'silla' || r.cat === 'mesa') continue   // mesas y mostradores: composiciones aparte
         const c = d === 'centro' ? this.centro(s) : pared()
         if (!c.length) break
-        const [x, y] = elegir(a, c)
+        // mueble de pared: un id cuyo lado de muro (medido en Tibia) coincida con el de la casilla
+        const lados = (x: number, y: number) => [x === x0 ? 'O' : '', x === x1 ? 'E' : '', y === y0 ? 'N' : '', y === y1 ? 'S' : ''].filter(Boolean)
+        const opciones = c.flatMap(([x, y]) => r.ids.filter(id => { const l = ladosDePared(id); return !l || l.some(q => lados(x, y).includes(q)) }).map(id => [x, y, id] as [number, number, number]))
+        if (!opciones.length) continue
+        const [x, y, idElegido] = elegir(a, opciones)
         if (r.cat === 'cama') { if (this.puede(x, y + 1, z) && y + 1 <= y1) { this.ops.push({ t: 'doodad', x, y, z, b: this.e.cama, huella: [[0, 0], [0, 1]], cat: 'cama' }); this.ocupado.add(this.k(x, y, z)); this.ocupado.add(this.k(x, y + 1, z)) } continue }
-        this.obj(x, y, z, elegir(a, r.ids), r.cat, !['flores', 'alfombra', 'libro'].includes(r.cat), r.cat === 'deposito' || r.cat === 'buzon')
+        this.obj(x, y, z, idElegido, r.cat, !['flores', 'alfombra', 'libro'].includes(r.cat), r.cat === 'deposito' || r.cat === 'buzon')
       }
     }
     // Relleno hasta la mediana de Tibia (I1): objetos/casilla p50 del tipo; elige categorías «contra» por su media
     const meta = Math.round(area * (rs?.objetos_por_casilla?.p50 ?? 0.3))
     const cuenta = () => this.ops.filter(o => (o.t === 'obj' || o.t === 'colgar' || o.t === 'doodad' || o.t === 'mesa') && o.z === z && o.x >= x0 - 1 && o.x <= x1 + 1 && o.y >= y0 - 1 && o.y <= y1 + 1).length
-    const relleno = receta(s.tipo).filter(r => r.ids.length && DONDE[r.cat] === 'contra' && !['deposito', 'buzon', 'mostrador', 'cama', 'yunque', 'horno', 'altar'].includes(r.cat) && (extra[r.cat] ?? 1) > 0)
+    const relleno = receta(s.tipo).filter(r => r.ids.length && DONDE[r.cat] === 'contra' && !['deposito', 'buzon', 'mostrador', 'cama', 'yunque', 'horno', 'altar', 'cubo_basura'].includes(r.cat) && (extra[r.cat] ?? 1) > 0)
     for (let i = 0; i < 40 && relleno.length && cuenta() < meta; i++) {
       const tot = relleno.reduce((t, r) => t + r.n, 0); let u = a() * tot; const r = relleno.find(q => (u -= q.n) <= 0) ?? relleno[0]
-      const c = pared(); if (!c.length) { if (!colgar(elegir(a, ['cuadro', 'tapiz', 'pizarra']))) break; continue }
-      const [x, y] = elegir(a, c); this.obj(x, y, z, elegir(a, r.ids), r.cat, r.cat !== 'flores')
+      const lados = (x: number, y: number) => [x === x0 ? 'O' : '', x === x1 ? 'E' : '', y === y0 ? 'N' : '', y === y1 ? 'S' : ''].filter(Boolean)
+      const c = pared().flatMap(([x, y]) => r.ids.filter(id => { const l = ladosDePared(id); return !l || l.some(q => lados(x, y).includes(q)) }).map(id => [x, y, id] as [number, number, number]))
+      if (!c.length) { if (!colgar(elegir(a, ['cuadro', 'tapiz', 'pizarra']))) break; continue }
+      const [x, y, idR] = elegir(a, c); this.obj(x, y, z, idR, r.cat, r.cat !== 'flores')
     }
   }
   centro(s: Sala): [number, number][] { const c: [number, number][] = []; for (let y = s.r[1] + 1; y < s.r[3]; y++) for (let x = s.r[0] + 1; x < s.r[2]; x++) if (this.puede(x, y, s.z)) c.push([x, y]); return c }
@@ -229,16 +247,18 @@ export const PLANTILLAS: Record<string, (p: P, e: Estilo, a: Azar) => Plan> = {
   },
   /** Casa mediana (p50-p75 = 28-40): sala + dormitorio; 1-2 plantas (en Tibia el 75 % es de 1 planta). */
   casa_mediana(p, e, a) {
-    const o = new Obra('casa_mediana', e, a, p.w ?? entre(a, 8, 10), p.h ?? entre(a, 6, 8), p.pisos ?? (a() < 0.3 ? 2 : 1)); cascaron(o, e.suelo_casa, p.puerta)
-    const xt = Math.floor(o.w / 2); tabiqueV(o, xt, 1, o.h - 2, 0)
+    const o = new Obra('casa_mediana', e, a, p.w ?? entre(a, 8, 10), p.h ?? entre(a, 6, 8), p.pisos ?? (a() < 0.3 ? 2 : 1)); const pd = cascaron(o, e.suelo_casa, p.puerta)
+    let xt = Math.floor(o.w / 2); if (Math.abs(pd[0] - xt) <= 0) xt += pd[0] >= xt ? -1 : 1   // el tabique nunca delante de la puerta
+    if (pd[0] === xt) xt++
+    tabiqueV(o, xt, 1, o.h - 2, 0)
     if (o.pisos > 1) { o.escalera(xt - 1, 2, 0); o.amueblar({ tipo: 'dormitorio', r: [1, 1, o.w - 2, o.h - 2], z: 1 }, { cama: 2 }); o.amueblar({ tipo: 'sala_estar', r: [1, 1, xt - 1, o.h - 2], z: 0 }); o.amueblar({ tipo: 'cocina', r: [xt + 1, 1, o.w - 2, o.h - 2], z: 0 }) }
     else { o.amueblar({ tipo: 'sala_estar', r: [1, 1, xt - 1, o.h - 2], z: 0 }); o.amueblar({ tipo: 'dormitorio', r: [xt + 1, 1, o.w - 2, o.h - 2], z: 0 }, { cama: 1 }) }
     o.mesaSillas(Math.max(2, Math.floor(xt / 2)), Math.floor(o.h / 2), 0); return o.plan()
   },
   /** Casa grande (p90 ≥ 70): planta baja sala+cocina, arriba 2 dormitorios. */
   casa_grande(p, e, a) {
-    const o = new Obra('casa_grande', e, a, p.w ?? entre(a, 11, 13), p.h ?? entre(a, 8, 9), p.pisos ?? 2); cascaron(o, e.suelo_casa, p.puerta)
-    const xt = Math.floor(o.w * 0.6); tabiqueV(o, xt, 1, o.h - 2, 0); tabiqueV(o, xt, 1, o.h - 2, 1)
+    const o = new Obra('casa_grande', e, a, p.w ?? entre(a, 11, 13), p.h ?? entre(a, 8, 9), p.pisos ?? 2); const pd = cascaron(o, e.suelo_casa, p.puerta)
+    let xt = Math.floor(o.w * 0.6); if (pd[0] === xt) xt++; tabiqueV(o, xt, 1, o.h - 2, 0); tabiqueV(o, xt, 1, o.h - 2, 1)
     o.escalera(2, 2, 0)
     o.amueblar({ tipo: 'sala_estar', r: [1, 1, xt - 1, o.h - 2], z: 0 }); o.mesaSillas(4, Math.floor(o.h / 2) + 1, 0, true)
     o.amueblar({ tipo: 'cocina', r: [xt + 1, 1, o.w - 2, o.h - 2], z: 0 })
@@ -247,14 +267,38 @@ export const PLANTILLAS: Record<string, (p: P, e: Estilo, a: Azar) => Plan> = {
   },
   /** Templo (Tibia p50 62 casillas, 0,2 obj/casilla, espacio abierto): naves con columnas, altar al fondo, punto del pueblo. */
   templo(p, e, a) {
-    const o = new Obra('templo', e, a, p.w ?? 15, p.h ?? 13, 1); const [px] = cascaron(o, e.suelo_noble, p.puerta ?? 'S', true)
-    for (let y = 3; y < o.h - 3; y += 3) for (const x of [3, o.w - 4]) { o.obj(x, y, 0, 2153, 'columna'); }   // columnas en filas (pillar)
-    const cx = Math.floor(o.w / 2); o.ancla(cx, Math.floor(o.h / 2) + 1, 0, 'templo')   // punto de aparición (I16: libre, rombo ajedrezado)
-    for (const [dx, dy] of [[0, -1], [-1, 0], [1, 0], [0, 1]]) o.ops.push({ t: 'suelo', x: cx + dx, y: Math.floor(o.h / 2) + 1 + dy, z: 0, b: 'black marble floor' })
-    o.ops.push({ t: 'mesa', x: cx - 1, y: 2, z: 0, b: 'stone altar' }); o.ops.push({ t: 'mesa', x: cx, y: 2, z: 0, b: 'stone altar' }); o.ops.push({ t: 'mesa', x: cx + 1, y: 2, z: 0, b: 'stone altar' })
-    for (const x of [cx - 1, cx, cx + 1]) o.ocupado.add(o.k(x, 2, 0))
-    o.ancla(cx, 1, 0, 'npc:sacerdote'); o.obj(2, 1, 0, 0, 'estatua:' + e.estatua); o.ops.pop(); o.ops.push({ t: 'doodad', x: 1, y: 1, z: 0, b: e.estatua, huella: [[0, 0]], cat: 'estatua' }); o.ops.push({ t: 'doodad', x: o.w - 2, y: 1, z: 0, b: e.estatua, huella: [[0, 0]], cat: 'estatua' })
-    o.amueblar({ tipo: 'templo', r: [1, 1, o.w - 2, o.h - 2], z: 0 }, { estatua: 0, mesa: 0, silla: 0 }); void px; return o.plan()
+    // Medido en Thais, Carlin y Edron (medir: templos de 69-202 casillas): SIN puertas (entrada abierta), braseros 2110
+    // (6-11), columnas, estatuas, altar 3515-3518 o de piedra al fondo. Aquí además: tarima, alfombra roja en el eje,
+    // bancos en filas, candelabros, ventanas, macetas (pedido del usuario, 1-nov).
+    const o = new Obra('templo', e, a, p.w ?? 25, p.h ?? 21, 1)
+    const b = e.muro_noble
+    o.piso([1, 1, o.w - 2, o.h - 2], 0, e.suelo_noble); o.caja([0, 0, o.w - 1, o.h - 1], 0, b); o.ventanas(0, b, 3); o.tejado(1)
+    const cx = Math.floor(o.w / 2), cy = Math.floor(o.h / 2) + 1
+    for (const x of [cx - 1, cx, cx + 1]) o.vano(x, o.h - 1, 0, e.suelo_noble)   // entrada de 3, abierta
+    // tarima del altar al fondo (3 filas) con el altar, braseros y estatuas
+    o.piso([cx - 5, 1, cx + 5, 3], 0, 'black marble floor')
+    for (const x of [cx - 1, cx, cx + 1]) { o.ops.push({ t: 'mesa', x, y: 2, z: 0, b: 'stone altar' }); o.ocupado.add(o.k(x, 2, 0)) }
+    o.ancla(cx, 1, 0, 'npc:sacerdote')
+    for (const x of [cx - 3, cx + 3]) o.obj(x, 2, 0, 2110, 'brasero')
+    for (const x of [cx - 5, cx + 5]) { o.ops.push({ t: 'doodad', x, y: 1, z: 0, b: e.estatua, huella: [[0, 0]], cat: 'estatua' }); o.ocupado.add(o.k(x, 1, 0)) }
+    for (const x of [cx - 2, cx + 2]) o.obj(x, 4, 0, 8523, 'candelabro')
+    // columnas en dos filas, braseros entre ellas
+    for (let y = 3; y < o.h - 3; y += 3) for (const x of [3, o.w - 4]) o.obj(x, y, 0, 2153, 'columna')
+    for (const y of [5, 11, 17].filter(v => v < o.h - 2)) for (const x of [3, o.w - 4]) if (o.puede(x, y, 0)) o.obj(x, y, 0, 2110, 'brasero')
+    // punto de aparición: rombo ajedrezado libre
+    o.ancla(cx, cy, 0, 'templo')
+    for (const [dx, dy] of [[0, -1], [-1, 0], [1, 0], [0, 1]]) o.piso([cx + dx, cy + dy, cx + dx, cy + dy], 0, 'black marble floor')
+    for (let y = cy - 1; y <= cy + 1; y++) for (let x = cx - 1; x <= cx + 1; x++) o.libre.add(o.k(x, y, 0))
+    // alfombra roja de 3 por el eje, de la entrada a la tarima (sin pisar el rombo)
+    for (let y = 4; y <= o.h - 2; y++) if (y < cy - 1 || y > cy + 1) for (const x of [cx - 1, cx, cx + 1]) o.ops.push({ t: 'alfombra', x, y, z: 0, b: 'red carpet' })
+    // bancos de 2 piezas en filas a los dos lados del pasillo
+    for (const y of [6, 8, cy + 3, cy + 5].filter(v => v < o.h - 2 && Math.abs(v - cy) > 1)) for (const x0 of [cx - 7, cx - 4, cx + 3, cx + 6]) {
+      if (o.puede(x0, y, 0) && o.puede(x0 + 1, y, 0)) { o.obj(x0, y, 0, 2370, 'banco', false); o.obj(x0 + 1, y, 0, 2371, 'banco', false) }
+    }
+    // macetas en las esquinas y junto a la entrada
+    for (const [x, y] of [[1, o.h - 2], [o.w - 2, o.h - 2], [cx - 3, o.h - 2], [cx + 3, o.h - 2], [1, 4], [o.w - 2, 4]]) if (o.puede(x, y, 0)) o.obj(x, y, 0, x === 1 || x === o.w - 2 ? 30620 : 30621, 'maceta')
+    o.amueblar({ tipo: 'templo', r: [1, 1, o.w - 2, o.h - 2], z: 0 }, { estatua: 0, mesa: 0, silla: 0, flores: 0, caja: 0, armario: 0, mostrador: 0, cubo_basura: 0 })
+    return o.plan()
   },
   /** Depósito (I11; Tibia p50 94 casillas, 9 lockers, buzón dentro en el 72 %): cabinas en filas, interruptor delante. */
   deposito(p, e, a) {

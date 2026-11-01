@@ -1,0 +1,2986 @@
+{
+ "fuente": "otservbr.otbm (Canary v3.6.1), medir_muebles.py",
+ "pared": {
+  "2535": {
+   "nombre": "oven",
+   "n": 186,
+   "reparto": {
+    "N": 130,
+    "O": 30,
+    "E": 25,
+    "S": 1
+   },
+   "manda": "N",
+   "cuota": 0.7
+  },
+  "3498": {
+   "nombre": "locker",
+   "n": 164,
+   "reparto": {
+    "O": 88,
+    "S": 39,
+    "N": 37
+   },
+   "manda": "O",
+   "cuota": 0.54
+  },
+  "3499": {
+   "nombre": "locker",
+   "n": 332,
+   "reparto": {
+    "N": 164,
+    "E": 86,
+    "O": 82
+   },
+   "manda": "N",
+   "cuota": 0.49
+  },
+  "2541": {
+   "nombre": "oven",
+   "n": 95,
+   "reparto": {
+    "O": 66,
+    "N": 15,
+    "S": 14
+   },
+   "manda": "O",
+   "cuota": 0.69
+  },
+  "3497": {
+   "nombre": "locker",
+   "n": 346,
+   "reparto": {
+    "S": 173,
+    "E": 101,
+    "O": 72
+   },
+   "manda": "S",
+   "cuota": 0.5
+  },
+  "2435": {
+   "nombre": "bookcase",
+   "n": 350,
+   "reparto": {
+    "N": 216,
+    "O": 106,
+    "E": 24,
+    "S": 4
+   },
+   "manda": "N",
+   "cuota": 0.62
+  },
+  "2464": {
+   "nombre": "small bamboo shelf",
+   "n": 41,
+   "reparto": {
+    "O": 28,
+    "S": 9,
+    "N": 4
+   },
+   "manda": "O",
+   "cuota": 0.68
+  },
+  "2442": {
+   "nombre": "dresser",
+   "n": 20,
+   "reparto": {
+    "O": 15,
+    "N": 3,
+    "S": 2
+   },
+   "manda": "O",
+   "cuota": 0.75
+  },
+  "2485": {
+   "nombre": "large trunk",
+   "n": 27,
+   "reparto": {
+    "O": 18,
+    "S": 5,
+    "N": 4
+   },
+   "manda": "O",
+   "cuota": 0.67
+  },
+  "2483": {
+   "nombre": "large trunk",
+   "n": 25,
+   "reparto": {
+    "N": 16,
+    "E": 6,
+    "O": 3
+   },
+   "manda": "N",
+   "cuota": 0.64
+  },
+  "2537": {
+   "nombre": "oven",
+   "n": 43,
+   "reparto": {
+    "E": 30,
+    "S": 10,
+    "N": 3
+   },
+   "manda": "E",
+   "cuota": 0.7
+  },
+  "7255": {
+   "nombre": "stone shelf",
+   "n": 31,
+   "reparto": {
+    "N": 19,
+    "O": 11,
+    "S": 1
+   },
+   "manda": "N",
+   "cuota": 0.61
+  },
+  "7189": {
+   "nombre": "stone shelf",
+   "n": 24,
+   "reparto": {
+    "N": 19,
+    "E": 4,
+    "S": 1
+   },
+   "manda": "N",
+   "cuota": 0.79
+  },
+  "7254": {
+   "nombre": "stone shelf",
+   "n": 19,
+   "reparto": {
+    "O": 10,
+    "N": 5,
+    "E": 4
+   },
+   "manda": "O",
+   "cuota": 0.53
+  },
+  "7259": {
+   "nombre": "stone shelf",
+   "n": 15,
+   "reparto": {
+    "O": 8,
+    "S": 4,
+    "E": 3
+   },
+   "manda": "O",
+   "cuota": 0.53
+  },
+  "2536": {
+   "nombre": "oven",
+   "n": 117,
+   "reparto": {
+    "N": 82,
+    "O": 18,
+    "E": 15,
+    "S": 2
+   },
+   "manda": "N",
+   "cuota": 0.7
+  },
+  "2463": {
+   "nombre": "small bamboo shelf",
+   "n": 44,
+   "reparto": {
+    "N": 31,
+    "E": 8,
+    "O": 4,
+    "S": 1
+   },
+   "manda": "N",
+   "cuota": 0.7
+  },
+  "2438": {
+   "nombre": "bookcase",
+   "n": 181,
+   "reparto": {
+    "O": 130,
+    "N": 37,
+    "S": 9,
+    "E": 5
+   },
+   "manda": "O",
+   "cuota": 0.72
+  },
+  "2436": {
+   "nombre": "bookcase",
+   "n": 217,
+   "reparto": {
+    "N": 194,
+    "E": 17,
+    "S": 3,
+    "O": 3
+   },
+   "manda": "N",
+   "cuota": 0.89
+  },
+  "2439": {
+   "nombre": "bookcase",
+   "n": 179,
+   "reparto": {
+    "O": 146,
+    "E": 23,
+    "S": 9,
+    "N": 1
+   },
+   "manda": "O",
+   "cuota": 0.82
+  },
+  "2440": {
+   "nombre": "bookcase",
+   "n": 137,
+   "reparto": {
+    "O": 88,
+    "S": 45,
+    "E": 4
+   },
+   "manda": "O",
+   "cuota": 0.64
+  },
+  "2437": {
+   "nombre": "bookcase",
+   "n": 254,
+   "reparto": {
+    "N": 146,
+    "E": 102,
+    "O": 4,
+    "S": 2
+   },
+   "manda": "N",
+   "cuota": 0.57
+  },
+  "2460": {
+   "nombre": "bamboo shelf",
+   "n": 62,
+   "reparto": {
+    "O": 40,
+    "S": 11,
+    "N": 8,
+    "E": 3
+   },
+   "manda": "O",
+   "cuota": 0.65
+  },
+  "2441": {
+   "nombre": "dresser",
+   "n": 17,
+   "reparto": {
+    "N": 12,
+    "E": 3,
+    "O": 2
+   },
+   "manda": "N",
+   "cuota": 0.71
+  },
+  "2426": {
+   "nombre": "small trunk",
+   "n": 58,
+   "reparto": {
+    "N": 19,
+    "E": 19,
+    "O": 12,
+    "S": 8
+   },
+   "manda": "N",
+   "cuota": 0.33
+  },
+  "3500": {
+   "nombre": "locker",
+   "n": 148,
+   "reparto": {
+    "E": 76,
+    "S": 40,
+    "N": 32
+   },
+   "manda": "E",
+   "cuota": 0.51
+  },
+  "7162": {
+   "nombre": "frozen drawers",
+   "n": 11,
+   "reparto": {
+    "O": 4,
+    "N": 4,
+    "E": 2,
+    "S": 1
+   },
+   "manda": "O",
+   "cuota": 0.36
+  },
+  "2427": {
+   "nombre": "wardrobe",
+   "n": 78,
+   "reparto": {
+    "N": 62,
+    "O": 16
+   },
+   "manda": "N",
+   "cuota": 0.79
+  },
+  "2428": {
+   "nombre": "wardrobe",
+   "n": 89,
+   "reparto": {
+    "N": 62,
+    "E": 27
+   },
+   "manda": "N",
+   "cuota": 0.7
+  },
+  "2429": {
+   "nombre": "wardrobe",
+   "n": 32,
+   "reparto": {
+    "O": 25,
+    "N": 7
+   },
+   "manda": "O",
+   "cuota": 0.78
+  },
+  "2430": {
+   "nombre": "wardrobe",
+   "n": 37,
+   "reparto": {
+    "O": 25,
+    "S": 11,
+    "N": 1
+   },
+   "manda": "O",
+   "cuota": 0.68
+  },
+  "2434": {
+   "nombre": "drawers",
+   "n": 265,
+   "reparto": {
+    "O": 178,
+    "S": 55,
+    "N": 32
+   },
+   "manda": "O",
+   "cuota": 0.67
+  },
+  "2461": {
+   "nombre": "small bamboo shelf",
+   "n": 32,
+   "reparto": {
+    "N": 22,
+    "O": 6,
+    "E": 4
+   },
+   "manda": "N",
+   "cuota": 0.69
+  },
+  "2459": {
+   "nombre": "bamboo shelf",
+   "n": 108,
+   "reparto": {
+    "N": 68,
+    "E": 25,
+    "O": 12,
+    "S": 3
+   },
+   "manda": "N",
+   "cuota": 0.63
+  },
+  "2457": {
+   "nombre": "bamboo wardrobe",
+   "n": 11,
+   "reparto": {
+    "O": 7,
+    "N": 4
+   },
+   "manda": "O",
+   "cuota": 0.64
+  },
+  "2458": {
+   "nombre": "bamboo wardrobe",
+   "n": 11,
+   "reparto": {
+    "O": 8,
+    "S": 3
+   },
+   "manda": "O",
+   "cuota": 0.73
+  },
+  "2352": {
+   "nombre": "thick trunk",
+   "n": 17,
+   "reparto": {
+    "O": 7,
+    "N": 7,
+    "S": 3
+   },
+   "manda": "O",
+   "cuota": 0.41
+  },
+  "2486": {
+   "nombre": "large trunk",
+   "n": 11,
+   "reparto": {
+    "O": 4,
+    "S": 4,
+    "E": 2,
+    "N": 1
+   },
+   "manda": "O",
+   "cuota": 0.36
+  },
+  "7856": {
+   "nombre": "chimney",
+   "n": 32,
+   "reparto": {
+    "N": 21,
+    "E": 7,
+    "O": 4
+   },
+   "manda": "N",
+   "cuota": 0.66
+  },
+  "2456": {
+   "nombre": "bamboo wardrobe",
+   "n": 13,
+   "reparto": {
+    "N": 9,
+    "O": 4
+   },
+   "manda": "N",
+   "cuota": 0.69
+  },
+  "2455": {
+   "nombre": "bamboo wardrobe",
+   "n": 12,
+   "reparto": {
+    "N": 9,
+    "E": 3
+   },
+   "manda": "N",
+   "cuota": 0.75
+  },
+  "2539": {
+   "nombre": "oven",
+   "n": 31,
+   "reparto": {
+    "S": 20,
+    "O": 6,
+    "E": 5
+   },
+   "manda": "S",
+   "cuota": 0.65
+  },
+  "2433": {
+   "nombre": "drawers",
+   "n": 217,
+   "reparto": {
+    "N": 144,
+    "E": 41,
+    "O": 27,
+    "S": 5
+   },
+   "manda": "N",
+   "cuota": 0.66
+  },
+  "2538": {
+   "nombre": "oven",
+   "n": 21,
+   "reparto": {
+    "E": 15,
+    "S": 4,
+    "N": 2
+   },
+   "manda": "E",
+   "cuota": 0.71
+  },
+  "7858": {
+   "nombre": "chimney",
+   "n": 27,
+   "reparto": {
+    "O": 19,
+    "S": 5,
+    "N": 2,
+    "E": 1
+   },
+   "manda": "O",
+   "cuota": 0.7
+  },
+  "7857": {
+   "nombre": "chimney",
+   "n": 14,
+   "reparto": {
+    "N": 9,
+    "O": 4,
+    "E": 1
+   },
+   "manda": "N",
+   "cuota": 0.64
+  },
+  "2432": {
+   "nombre": "drawers",
+   "n": 10,
+   "reparto": {
+    "E": 6,
+    "S": 4
+   },
+   "manda": "E",
+   "cuota": 0.6
+  },
+  "18483": {
+   "nombre": "bookcase",
+   "n": 11,
+   "reparto": {
+    "N": 7,
+    "E": 2,
+    "O": 1,
+    "S": 1
+   },
+   "manda": "N",
+   "cuota": 0.64
+  },
+  "20894": {
+   "nombre": "chimney",
+   "n": 102,
+   "reparto": {
+    "N": 38,
+    "O": 29,
+    "E": 23,
+    "S": 12
+   },
+   "manda": "N",
+   "cuota": 0.37
+  },
+  "20895": {
+   "nombre": "chimney ladder",
+   "n": 26,
+   "reparto": {
+    "O": 12,
+    "S": 6,
+    "E": 4,
+    "N": 4
+   },
+   "manda": "O",
+   "cuota": 0.46
+  },
+  "11809": {
+   "nombre": "wooden trunk",
+   "n": 27,
+   "reparto": {
+    "N": 14,
+    "E": 6,
+    "S": 5,
+    "O": 2
+   },
+   "manda": "N",
+   "cuota": 0.52
+  },
+  "11810": {
+   "nombre": "wooden trunk",
+   "n": 29,
+   "reparto": {
+    "O": 13,
+    "N": 10,
+    "S": 3,
+    "E": 3
+   },
+   "manda": "O",
+   "cuota": 0.45
+  },
+  "2451": {
+   "nombre": "locker",
+   "n": 21,
+   "reparto": {
+    "O": 14,
+    "S": 4,
+    "N": 3
+   },
+   "manda": "O",
+   "cuota": 0.67
+  },
+  "7859": {
+   "nombre": "chimney",
+   "n": 13,
+   "reparto": {
+    "O": 8,
+    "S": 4,
+    "N": 1
+   },
+   "manda": "O",
+   "cuota": 0.62
+  },
+  "751": {
+   "nombre": "astro clock",
+   "n": 35,
+   "reparto": {
+    "N": 22,
+    "E": 10,
+    "O": 3
+   },
+   "manda": "N",
+   "cuota": 0.63
+  },
+  "2540": {
+   "nombre": "oven",
+   "n": 19,
+   "reparto": {
+    "S": 12,
+    "E": 4,
+    "O": 3
+   },
+   "manda": "S",
+   "cuota": 0.63
+  },
+  "2542": {
+   "nombre": "oven",
+   "n": 41,
+   "reparto": {
+    "O": 28,
+    "S": 7,
+    "N": 6
+   },
+   "manda": "O",
+   "cuota": 0.68
+  },
+  "2462": {
+   "nombre": "small bamboo shelf",
+   "n": 22,
+   "reparto": {
+    "O": 14,
+    "N": 4,
+    "S": 4
+   },
+   "manda": "O",
+   "cuota": 0.64
+  },
+  "17871": {
+   "nombre": "bookcase",
+   "n": 58,
+   "reparto": {
+    "N": 31,
+    "O": 14,
+    "E": 13
+   },
+   "manda": "N",
+   "cuota": 0.53
+  },
+  "17356": {
+   "nombre": "wardrobe",
+   "n": 10,
+   "reparto": {
+    "O": 8,
+    "N": 1,
+    "S": 1
+   },
+   "manda": "O",
+   "cuota": 0.8
+  },
+  "17353": {
+   "nombre": "cabinet",
+   "n": 13,
+   "reparto": {
+    "N": 8,
+    "O": 4,
+    "E": 1
+   },
+   "manda": "N",
+   "cuota": 0.62
+  },
+  "28167": {
+   "nombre": "fireplace",
+   "n": 13,
+   "reparto": {
+    "N": 7,
+    "E": 3,
+    "O": 3
+   },
+   "manda": "N",
+   "cuota": 0.54
+  },
+  "28178": {
+   "nombre": "hovering shelf",
+   "n": 19,
+   "reparto": {
+    "O": 16,
+    "S": 2,
+    "N": 1
+   },
+   "manda": "O",
+   "cuota": 0.84
+  },
+  "28166": {
+   "nombre": "fireplace",
+   "n": 9,
+   "reparto": {
+    "O": 5,
+    "N": 2,
+    "S": 2
+   },
+   "manda": "O",
+   "cuota": 0.56
+  },
+  "20891": {
+   "nombre": "chimney",
+   "n": 28,
+   "reparto": {
+    "O": 13,
+    "N": 7,
+    "E": 5,
+    "S": 3
+   },
+   "manda": "O",
+   "cuota": 0.46
+  },
+  "20892": {
+   "nombre": "chimney",
+   "n": 32,
+   "reparto": {
+    "N": 14,
+    "O": 9,
+    "E": 6,
+    "S": 3
+   },
+   "manda": "N",
+   "cuota": 0.44
+  },
+  "20893": {
+   "nombre": "chimney",
+   "n": 52,
+   "reparto": {
+    "O": 26,
+    "N": 11,
+    "E": 11,
+    "S": 4
+   },
+   "manda": "O",
+   "cuota": 0.5
+  },
+  "20890": {
+   "nombre": "chimney",
+   "n": 91,
+   "reparto": {
+    "N": 36,
+    "E": 22,
+    "O": 20,
+    "S": 13
+   },
+   "manda": "N",
+   "cuota": 0.4
+  },
+  "14066": {
+   "nombre": "seashell bookcase",
+   "n": 40,
+   "reparto": {
+    "N": 34,
+    "E": 5,
+    "O": 1
+   },
+   "manda": "N",
+   "cuota": 0.85
+  },
+  "14067": {
+   "nombre": "seashell bookcase",
+   "n": 35,
+   "reparto": {
+    "N": 32,
+    "O": 2,
+    "E": 1
+   },
+   "manda": "N",
+   "cuota": 0.91
+  },
+  "14068": {
+   "nombre": "seashell bookcase",
+   "n": 31,
+   "reparto": {
+    "N": 29,
+    "E": 1,
+    "O": 1
+   },
+   "manda": "N",
+   "cuota": 0.94
+  },
+  "2449": {
+   "nombre": "locker",
+   "n": 20,
+   "reparto": {
+    "N": 15,
+    "O": 4,
+    "E": 1
+   },
+   "manda": "N",
+   "cuota": 0.75
+  },
+  "12640": {
+   "nombre": "shelf",
+   "n": 21,
+   "reparto": {
+    "N": 11,
+    "O": 6,
+    "E": 4
+   },
+   "manda": "N",
+   "cuota": 0.52
+  },
+  "12642": {
+   "nombre": "trunk",
+   "n": 12,
+   "reparto": {
+    "O": 7,
+    "S": 5
+   },
+   "manda": "O",
+   "cuota": 0.58
+  },
+  "17872": {
+   "nombre": "bookcase",
+   "n": 15,
+   "reparto": {
+    "O": 12,
+    "S": 3
+   },
+   "manda": "O",
+   "cuota": 0.8
+  },
+  "12641": {
+   "nombre": "shelf",
+   "n": 13,
+   "reparto": {
+    "O": 10,
+    "S": 2,
+    "N": 1
+   },
+   "manda": "O",
+   "cuota": 0.77
+  },
+  "12643": {
+   "nombre": "trunk",
+   "n": 22,
+   "reparto": {
+    "N": 12,
+    "E": 5,
+    "O": 3,
+    "S": 2
+   },
+   "manda": "N",
+   "cuota": 0.55
+  },
+  "17354": {
+   "nombre": "cabinet",
+   "n": 18,
+   "reparto": {
+    "O": 13,
+    "S": 3,
+    "N": 2
+   },
+   "manda": "O",
+   "cuota": 0.72
+  },
+  "6370": {
+   "nombre": "bookcase",
+   "n": 43,
+   "reparto": {
+    "N": 31,
+    "E": 7,
+    "O": 5
+   },
+   "manda": "N",
+   "cuota": 0.72
+  },
+  "17870": {
+   "nombre": "bookcase",
+   "n": 38,
+   "reparto": {
+    "O": 27,
+    "S": 6,
+    "N": 5
+   },
+   "manda": "O",
+   "cuota": 0.71
+  },
+  "20896": {
+   "nombre": "chimney ladder",
+   "n": 8,
+   "reparto": {
+    "S": 3,
+    "E": 3,
+    "O": 2
+   },
+   "manda": "S",
+   "cuota": 0.38
+  },
+  "6367": {
+   "nombre": "bookcase",
+   "n": 10,
+   "reparto": {
+    "O": 7,
+    "S": 3
+   },
+   "manda": "O",
+   "cuota": 0.7
+  },
+  "17873": {
+   "nombre": "bookcase",
+   "n": 12,
+   "reparto": {
+    "N": 9,
+    "E": 3
+   },
+   "manda": "N",
+   "cuota": 0.75
+  },
+  "17355": {
+   "nombre": "wardrobe",
+   "n": 13,
+   "reparto": {
+    "N": 7,
+    "E": 4,
+    "O": 2
+   },
+   "manda": "N",
+   "cuota": 0.54
+  }
+ },
+ "colgado": {
+  "2908": {
+   "nombre": "lit wall lamp",
+   "n": 2403,
+   "reparto": {
+    "V": 1938,
+    "esquina": 317,
+    "sin_muro": 130,
+    "H": 18
+   },
+   "manda": "V",
+   "cuota": 0.81
+  },
+  "5020": {
+   "nombre": "burning skull",
+   "n": 370,
+   "reparto": {
+    "sin_muro": 169,
+    "H": 155,
+    "esquina": 45,
+    "V": 1
+   },
+   "manda": "sin_muro",
+   "cuota": 0.46
+  },
+  "6978": {
+   "nombre": "mammoth fur",
+   "n": 92,
+   "reparto": {
+    "sin_muro": 48,
+    "H": 38,
+    "esquina": 4,
+    "V": 2
+   },
+   "manda": "sin_muro",
+   "cuota": 0.52
+  },
+  "6984": {
+   "nombre": "fish",
+   "n": 125,
+   "reparto": {
+    "sin_muro": 59,
+    "H": 47,
+    "esquina": 13,
+    "V": 6
+   },
+   "manda": "sin_muro",
+   "cuota": 0.47
+  },
+  "6979": {
+   "nombre": "mammoth fur",
+   "n": 48,
+   "reparto": {
+    "sin_muro": 31,
+    "V": 11,
+    "esquina": 4,
+    "H": 2
+   },
+   "manda": "sin_muro",
+   "cuota": 0.65
+  },
+  "6985": {
+   "nombre": "fish",
+   "n": 141,
+   "reparto": {
+    "sin_muro": 65,
+    "V": 58,
+    "esquina": 14,
+    "H": 4
+   },
+   "manda": "sin_muro",
+   "cuota": 0.46
+  },
+  "2748": {
+   "nombre": "fishing net",
+   "n": 36,
+   "reparto": {
+    "H": 24,
+    "sin_muro": 8,
+    "esquina": 3,
+    "V": 1
+   },
+   "manda": "H",
+   "cuota": 0.67
+  },
+  "2929": {
+   "nombre": "lit torch bearer",
+   "n": 2566,
+   "reparto": {
+    "H": 1295,
+    "sin_muro": 990,
+    "esquina": 237,
+    "V": 44
+   },
+   "manda": "H",
+   "cuota": 0.5
+  },
+  "5019": {
+   "nombre": "burning skull",
+   "n": 307,
+   "reparto": {
+    "V": 160,
+    "sin_muro": 115,
+    "esquina": 32
+   },
+   "manda": "V",
+   "cuota": 0.52
+  },
+  "2931": {
+   "nombre": "lit torch bearer",
+   "n": 2091,
+   "reparto": {
+    "V": 1124,
+    "sin_muro": 792,
+    "esquina": 155,
+    "H": 20
+   },
+   "manda": "V",
+   "cuota": 0.54
+  },
+  "2910": {
+   "nombre": "lit wall lamp",
+   "n": 2726,
+   "reparto": {
+    "H": 2085,
+    "esquina": 440,
+    "sin_muro": 181,
+    "V": 20
+   },
+   "manda": "H",
+   "cuota": 0.76
+  },
+  "2907": {
+   "nombre": "wall lamp",
+   "n": 986,
+   "reparto": {
+    "V": 832,
+    "esquina": 80,
+    "sin_muro": 62,
+    "H": 12
+   },
+   "manda": "V",
+   "cuota": 0.84
+  },
+  "2023": {
+   "nombre": "sign",
+   "n": 287,
+   "reparto": {
+    "H": 203,
+    "sin_muro": 51,
+    "esquina": 30,
+    "V": 3
+   },
+   "manda": "H",
+   "cuota": 0.71
+  },
+  "2928": {
+   "nombre": "torch bearer",
+   "n": 340,
+   "reparto": {
+    "H": 222,
+    "sin_muro": 73,
+    "esquina": 39,
+    "V": 6
+   },
+   "manda": "H",
+   "cuota": 0.65
+  },
+  "2945": {
+   "nombre": "lit wall lamp",
+   "n": 30,
+   "reparto": {
+    "V": 17,
+    "sin_muro": 7,
+    "esquina": 5,
+    "H": 1
+   },
+   "manda": "V",
+   "cuota": 0.57
+  },
+  "2930": {
+   "nombre": "torch bearer",
+   "n": 217,
+   "reparto": {
+    "V": 149,
+    "sin_muro": 49,
+    "esquina": 16,
+    "H": 3
+   },
+   "manda": "V",
+   "cuota": 0.69
+  },
+  "2941": {
+   "nombre": "lit torch bearer",
+   "n": 692,
+   "reparto": {
+    "H": 514,
+    "sin_muro": 100,
+    "esquina": 75,
+    "V": 3
+   },
+   "manda": "H",
+   "cuota": 0.74
+  },
+  "2943": {
+   "nombre": "lit torch bearer",
+   "n": 633,
+   "reparto": {
+    "V": 539,
+    "sin_muro": 58,
+    "esquina": 35,
+    "H": 1
+   },
+   "manda": "V",
+   "cuota": 0.85
+  },
+  "2909": {
+   "nombre": "wall lamp",
+   "n": 997,
+   "reparto": {
+    "H": 835,
+    "esquina": 86,
+    "sin_muro": 66,
+    "V": 10
+   },
+   "manda": "H",
+   "cuota": 0.84
+  },
+  "2605": {
+   "nombre": "blackboard",
+   "n": 85,
+   "reparto": {
+    "V": 61,
+    "esquina": 16,
+    "sin_muro": 8
+   },
+   "manda": "V",
+   "cuota": 0.72
+  },
+  "2940": {
+   "nombre": "torch bearer",
+   "n": 93,
+   "reparto": {
+    "H": 76,
+    "esquina": 12,
+    "sin_muro": 3,
+    "V": 2
+   },
+   "manda": "H",
+   "cuota": 0.82
+  },
+  "2947": {
+   "nombre": "lit wall lamp",
+   "n": 44,
+   "reparto": {
+    "H": 24,
+    "sin_muro": 15,
+    "esquina": 5
+   },
+   "manda": "H",
+   "cuota": 0.55
+  },
+  "2942": {
+   "nombre": "torch bearer",
+   "n": 84,
+   "reparto": {
+    "V": 69,
+    "esquina": 11,
+    "sin_muro": 4
+   },
+   "manda": "V",
+   "cuota": 0.82
+  },
+  "2598": {
+   "nombre": "blackboard",
+   "n": 78,
+   "reparto": {
+    "H": 51,
+    "esquina": 24,
+    "sin_muro": 3
+   },
+   "manda": "H",
+   "cuota": 0.65
+  },
+  "2745": {
+   "nombre": "fishing net",
+   "n": 41,
+   "reparto": {
+    "H": 28,
+    "sin_muro": 12,
+    "esquina": 1
+   },
+   "manda": "H",
+   "cuota": 0.68
+  },
+  "2746": {
+   "nombre": "fishing net",
+   "n": 51,
+   "reparto": {
+    "H": 27,
+    "sin_muro": 19,
+    "esquina": 5
+   },
+   "manda": "H",
+   "cuota": 0.53
+  },
+  "2747": {
+   "nombre": "fishing net",
+   "n": 36,
+   "reparto": {
+    "sin_muro": 18,
+    "H": 14,
+    "esquina": 4
+   },
+   "manda": "sin_muro",
+   "cuota": 0.5
+  },
+  "2752": {
+   "nombre": "fishing net",
+   "n": 18,
+   "reparto": {
+    "sin_muro": 11,
+    "V": 6,
+    "esquina": 1
+   },
+   "manda": "sin_muro",
+   "cuota": 0.61
+  },
+  "2749": {
+   "nombre": "fishing net",
+   "n": 50,
+   "reparto": {
+    "V": 27,
+    "sin_muro": 22,
+    "esquina": 1
+   },
+   "manda": "V",
+   "cuota": 0.54
+  },
+  "2750": {
+   "nombre": "fishing net",
+   "n": 40,
+   "reparto": {
+    "sin_muro": 23,
+    "V": 14,
+    "esquina": 3
+   },
+   "manda": "sin_muro",
+   "cuota": 0.57
+  },
+  "2751": {
+   "nombre": "fishing net",
+   "n": 35,
+   "reparto": {
+    "V": 16,
+    "sin_muro": 15,
+    "H": 2,
+    "esquina": 2
+   },
+   "manda": "V",
+   "cuota": 0.46
+  },
+  "8834": {
+   "nombre": "lit wall lamp",
+   "n": 212,
+   "reparto": {
+    "H": 172,
+    "esquina": 24,
+    "sin_muro": 15,
+    "V": 1
+   },
+   "manda": "H",
+   "cuota": 0.81
+  },
+  "8832": {
+   "nombre": "lit wall lamp",
+   "n": 188,
+   "reparto": {
+    "V": 169,
+    "sin_muro": 10,
+    "esquina": 9
+   },
+   "manda": "V",
+   "cuota": 0.9
+  },
+  "8835": {
+   "nombre": "lit wall lamp",
+   "n": 87,
+   "reparto": {
+    "H": 54,
+    "esquina": 21,
+    "sin_muro": 11,
+    "V": 1
+   },
+   "manda": "H",
+   "cuota": 0.62
+  },
+  "8833": {
+   "nombre": "lit wall lamp",
+   "n": 32,
+   "reparto": {
+    "V": 25,
+    "sin_muro": 5,
+    "H": 1,
+    "esquina": 1
+   },
+   "manda": "V",
+   "cuota": 0.78
+  },
+  "8927": {
+   "nombre": "wall lamp",
+   "n": 37,
+   "reparto": {
+    "V": 32,
+    "sin_muro": 4,
+    "esquina": 1
+   },
+   "manda": "V",
+   "cuota": 0.86
+  },
+  "8925": {
+   "nombre": "wall lamp",
+   "n": 73,
+   "reparto": {
+    "H": 41,
+    "esquina": 17,
+    "sin_muro": 15
+   },
+   "manda": "H",
+   "cuota": 0.56
+  },
+  "8924": {
+   "nombre": "wall lamp",
+   "n": 15,
+   "reparto": {
+    "H": 10,
+    "esquina": 5
+   },
+   "manda": "H",
+   "cuota": 0.67
+  },
+  "8931": {
+   "nombre": "wall lamp",
+   "n": 156,
+   "reparto": {
+    "V": 80,
+    "sin_muro": 60,
+    "esquina": 13,
+    "H": 3
+   },
+   "manda": "V",
+   "cuota": 0.51
+  },
+  "8929": {
+   "nombre": "wall lamp",
+   "n": 168,
+   "reparto": {
+    "H": 86,
+    "sin_muro": 55,
+    "esquina": 23,
+    "V": 4
+   },
+   "manda": "H",
+   "cuota": 0.51
+  },
+  "2024": {
+   "nombre": "sign",
+   "n": 139,
+   "reparto": {
+    "V": 90,
+    "esquina": 25,
+    "sin_muro": 23,
+    "H": 1
+   },
+   "manda": "V",
+   "cuota": 0.65
+  },
+  "8930": {
+   "nombre": "wall lamp",
+   "n": 15,
+   "reparto": {
+    "V": 8,
+    "sin_muro": 6,
+    "esquina": 1
+   },
+   "manda": "V",
+   "cuota": 0.53
+  },
+  "8928": {
+   "nombre": "wall lamp",
+   "n": 23,
+   "reparto": {
+    "sin_muro": 12,
+    "H": 9,
+    "esquina": 2
+   },
+   "manda": "sin_muro",
+   "cuota": 0.52
+  },
+  "3733": {
+   "nombre": "stone",
+   "n": 264,
+   "reparto": {
+    "sin_muro": 128,
+    "esquina": 68,
+    "H": 67,
+    "V": 1
+   },
+   "manda": "sin_muro",
+   "cuota": 0.48
+  },
+  "2703": {
+   "nombre": "flowery wall",
+   "n": 107,
+   "reparto": {
+    "V": 67,
+    "esquina": 30,
+    "H": 5,
+    "sin_muro": 5
+   },
+   "manda": "V",
+   "cuota": 0.63
+  },
+  "2713": {
+   "nombre": "flowery wall",
+   "n": 26,
+   "reparto": {
+    "V": 25,
+    "esquina": 1
+   },
+   "manda": "V",
+   "cuota": 0.96
+  },
+  "2702": {
+   "nombre": "flowery wall",
+   "n": 87,
+   "reparto": {
+    "V": 61,
+    "esquina": 23,
+    "sin_muro": 3
+   },
+   "manda": "V",
+   "cuota": 0.7
+  },
+  "2937": {
+   "nombre": "lit wall lamp",
+   "n": 109,
+   "reparto": {
+    "sin_muro": 63,
+    "V": 37,
+    "esquina": 9
+   },
+   "manda": "sin_muro",
+   "cuota": 0.58
+  },
+  "2705": {
+   "nombre": "flowery wall",
+   "n": 110,
+   "reparto": {
+    "H": 68,
+    "esquina": 36,
+    "sin_muro": 4,
+    "V": 2
+   },
+   "manda": "H",
+   "cuota": 0.62
+  },
+  "2706": {
+   "nombre": "flowery wall",
+   "n": 72,
+   "reparto": {
+    "H": 58,
+    "esquina": 14
+   },
+   "manda": "H",
+   "cuota": 0.81
+  },
+  "2704": {
+   "nombre": "flowery wall",
+   "n": 109,
+   "reparto": {
+    "H": 68,
+    "esquina": 33,
+    "sin_muro": 4,
+    "V": 4
+   },
+   "manda": "H",
+   "cuota": 0.62
+  },
+  "2707": {
+   "nombre": "flowery wall",
+   "n": 72,
+   "reparto": {
+    "H": 62,
+    "esquina": 8,
+    "sin_muro": 1,
+    "V": 1
+   },
+   "manda": "H",
+   "cuota": 0.86
+  },
+  "2708": {
+   "nombre": "flowery wall",
+   "n": 95,
+   "reparto": {
+    "V": 70,
+    "esquina": 22,
+    "sin_muro": 3
+   },
+   "manda": "V",
+   "cuota": 0.74
+  },
+  "2055": {
+   "nombre": "cobra statue",
+   "n": 71,
+   "reparto": {
+    "V": 60,
+    "esquina": 11
+   },
+   "manda": "V",
+   "cuota": 0.85
+  },
+  "2712": {
+   "nombre": "flowery wall",
+   "n": 25,
+   "reparto": {
+    "H": 19,
+    "esquina": 6
+   },
+   "manda": "H",
+   "cuota": 0.76
+  },
+  "2709": {
+   "nombre": "flowery wall",
+   "n": 41,
+   "reparto": {
+    "V": 32,
+    "esquina": 6,
+    "sin_muro": 3
+   },
+   "manda": "V",
+   "cuota": 0.78
+  },
+  "2711": {
+   "nombre": "flowery wall",
+   "n": 25,
+   "reparto": {
+    "esquina": 20,
+    "sin_muro": 3,
+    "V": 2
+   },
+   "manda": "esquina",
+   "cuota": 0.8
+  },
+  "3498": {
+   "nombre": "locker",
+   "n": 8,
+   "reparto": {
+    "esquina": 8
+   },
+   "manda": "esquina",
+   "cuota": 1.0
+  },
+  "15129": {
+   "nombre": "small glowing mushrooms",
+   "n": 144,
+   "reparto": {
+    "sin_muro": 102,
+    "esquina": 23,
+    "V": 14,
+    "H": 5
+   },
+   "manda": "sin_muro",
+   "cuota": 0.71
+  },
+  "15120": {
+   "nombre": "small glowing mushrooms",
+   "n": 140,
+   "reparto": {
+    "sin_muro": 109,
+    "esquina": 14,
+    "H": 13,
+    "V": 4
+   },
+   "manda": "sin_muro",
+   "cuota": 0.78
+  },
+  "2710": {
+   "nombre": "flowery wall",
+   "n": 16,
+   "reparto": {
+    "esquina": 9,
+    "V": 4,
+    "H": 2,
+    "sin_muro": 1
+   },
+   "manda": "esquina",
+   "cuota": 0.56
+  },
+  "2939": {
+   "nombre": "lit wall lamp",
+   "n": 79,
+   "reparto": {
+    "sin_muro": 45,
+    "H": 24,
+    "esquina": 10
+   },
+   "manda": "sin_muro",
+   "cuota": 0.57
+  },
+  "15119": {
+   "nombre": "small glowing mushrooms",
+   "n": 427,
+   "reparto": {
+    "sin_muro": 345,
+    "H": 33,
+    "esquina": 33,
+    "V": 16
+   },
+   "manda": "sin_muro",
+   "cuota": 0.81
+  },
+  "15531": {
+   "nombre": "lightsource",
+   "n": 20,
+   "reparto": {
+    "V": 13,
+    "sin_muro": 7
+   },
+   "manda": "V",
+   "cuota": 0.65
+  },
+  "15529": {
+   "nombre": "lightsource",
+   "n": 14,
+   "reparto": {
+    "H": 13,
+    "sin_muro": 1
+   },
+   "manda": "H",
+   "cuota": 0.93
+  },
+  "15117": {
+   "nombre": "bearded hedgehog mushroom",
+   "n": 22,
+   "reparto": {
+    "esquina": 15,
+    "sin_muro": 7
+   },
+   "manda": "esquina",
+   "cuota": 0.68
+  },
+  "15116": {
+   "nombre": "bearded hedgehog mushroom",
+   "n": 26,
+   "reparto": {
+    "esquina": 15,
+    "H": 8,
+    "sin_muro": 3
+   },
+   "manda": "esquina",
+   "cuota": 0.58
+  },
+  "17415": {
+   "nombre": "lit candle",
+   "n": 177,
+   "reparto": {
+    "H": 153,
+    "esquina": 19,
+    "sin_muro": 4,
+    "V": 1
+   },
+   "manda": "H",
+   "cuota": 0.86
+  },
+  "17418": {
+   "nombre": "lit candle",
+   "n": 176,
+   "reparto": {
+    "V": 165,
+    "esquina": 8,
+    "sin_muro": 3
+   },
+   "manda": "V",
+   "cuota": 0.94
+  },
+  "11055": {
+   "nombre": "torch",
+   "n": 32,
+   "reparto": {
+    "V": 26,
+    "sin_muro": 5,
+    "esquina": 1
+   },
+   "manda": "V",
+   "cuota": 0.81
+  },
+  "15118": {
+   "nombre": "small glowing mushrooms",
+   "n": 591,
+   "reparto": {
+    "sin_muro": 444,
+    "esquina": 70,
+    "V": 47,
+    "H": 30
+   },
+   "manda": "sin_muro",
+   "cuota": 0.75
+  },
+  "2058": {
+   "nombre": "pedestal",
+   "n": 10,
+   "reparto": {
+    "H": 10
+   },
+   "manda": "H",
+   "cuota": 1.0
+  },
+  "2437": {
+   "nombre": "bookcase",
+   "n": 8,
+   "reparto": {
+    "esquina": 3,
+    "H": 3,
+    "V": 1,
+    "sin_muro": 1
+   },
+   "manda": "esquina",
+   "cuota": 0.38
+  },
+  "2436": {
+   "nombre": "bookcase",
+   "n": 13,
+   "reparto": {
+    "H": 7,
+    "esquina": 5,
+    "V": 1
+   },
+   "manda": "H",
+   "cuota": 0.54
+  },
+  "11054": {
+   "nombre": "torch",
+   "n": 39,
+   "reparto": {
+    "H": 27,
+    "sin_muro": 5,
+    "esquina": 5,
+    "V": 2
+   },
+   "manda": "H",
+   "cuota": 0.69
+  },
+  "11253": {
+   "nombre": "wall lamp",
+   "n": 134,
+   "reparto": {
+    "H": 94,
+    "esquina": 36,
+    "sin_muro": 4
+   },
+   "manda": "H",
+   "cuota": 0.7
+  },
+  "11040": {
+   "nombre": "torch",
+   "n": 287,
+   "reparto": {
+    "V": 256,
+    "esquina": 31
+   },
+   "manda": "V",
+   "cuota": 0.89
+  },
+  "10057": {
+   "nombre": "wall lamp",
+   "n": 466,
+   "reparto": {
+    "H": 395,
+    "esquina": 58,
+    "sin_muro": 12,
+    "V": 1
+   },
+   "manda": "H",
+   "cuota": 0.85
+  },
+  "12431": {
+   "nombre": "lamp",
+   "n": 441,
+   "reparto": {
+    "H": 350,
+    "sin_muro": 54,
+    "esquina": 34,
+    "V": 3
+   },
+   "manda": "H",
+   "cuota": 0.79
+  },
+  "11041": {
+   "nombre": "torch",
+   "n": 337,
+   "reparto": {
+    "H": 273,
+    "esquina": 61,
+    "sin_muro": 3
+   },
+   "manda": "H",
+   "cuota": 0.81
+  },
+  "10055": {
+   "nombre": "wall lamp",
+   "n": 351,
+   "reparto": {
+    "V": 312,
+    "esquina": 30,
+    "sin_muro": 9
+   },
+   "manda": "V",
+   "cuota": 0.89
+  },
+  "10054": {
+   "nombre": "wall lamp",
+   "n": 41,
+   "reparto": {
+    "V": 39,
+    "sin_muro": 1,
+    "esquina": 1
+   },
+   "manda": "V",
+   "cuota": 0.95
+  },
+  "10056": {
+   "nombre": "wall lamp",
+   "n": 31,
+   "reparto": {
+    "H": 31
+   },
+   "manda": "H",
+   "cuota": 1.0
+  },
+  "11236": {
+   "nombre": "wall torch",
+   "n": 197,
+   "reparto": {
+    "esquina": 113,
+    "H": 83,
+    "sin_muro": 1
+   },
+   "manda": "esquina",
+   "cuota": 0.57
+  },
+  "20502": {
+   "nombre": "candle",
+   "n": 112,
+   "reparto": {
+    "H": 90,
+    "sin_muro": 12,
+    "esquina": 7,
+    "V": 3
+   },
+   "manda": "H",
+   "cuota": 0.8
+  },
+  "20504": {
+   "nombre": "candle",
+   "n": 156,
+   "reparto": {
+    "V": 114,
+    "sin_muro": 27,
+    "esquina": 11,
+    "H": 4
+   },
+   "manda": "V",
+   "cuota": 0.73
+  },
+  "2057": {
+   "nombre": "cobra statue",
+   "n": 99,
+   "reparto": {
+    "H": 75,
+    "esquina": 20,
+    "sin_muro": 4
+   },
+   "manda": "H",
+   "cuota": 0.76
+  },
+  "2647": {
+   "nombre": "green tapestry",
+   "n": 18,
+   "reparto": {
+    "H": 10,
+    "V": 7,
+    "esquina": 1
+   },
+   "manda": "H",
+   "cuota": 0.56
+  },
+  "11042": {
+   "nombre": "torch",
+   "n": 95,
+   "reparto": {
+    "H": 78,
+    "esquina": 17
+   },
+   "manda": "H",
+   "cuota": 0.82
+  },
+  "11235": {
+   "nombre": "wall torch",
+   "n": 30,
+   "reparto": {
+    "H": 25,
+    "esquina": 5
+   },
+   "manda": "H",
+   "cuota": 0.83
+  },
+  "11039": {
+   "nombre": "torch",
+   "n": 91,
+   "reparto": {
+    "V": 90,
+    "esquina": 1
+   },
+   "manda": "V",
+   "cuota": 0.99
+  },
+  "11255": {
+   "nombre": "wall lamp",
+   "n": 113,
+   "reparto": {
+    "V": 86,
+    "esquina": 27
+   },
+   "manda": "V",
+   "cuota": 0.76
+  },
+  "11245": {
+   "nombre": "wall torch",
+   "n": 266,
+   "reparto": {
+    "esquina": 165,
+    "V": 100,
+    "sin_muro": 1
+   },
+   "manda": "esquina",
+   "cuota": 0.62
+  },
+  "11244": {
+   "nombre": "wall torch",
+   "n": 31,
+   "reparto": {
+    "V": 27,
+    "esquina": 4
+   },
+   "manda": "V",
+   "cuota": 0.87
+  },
+  "11252": {
+   "nombre": "wall lamp",
+   "n": 48,
+   "reparto": {
+    "H": 42,
+    "esquina": 6
+   },
+   "manda": "H",
+   "cuota": 0.88
+  },
+  "11254": {
+   "nombre": "wall lamp",
+   "n": 33,
+   "reparto": {
+    "V": 32,
+    "esquina": 1
+   },
+   "manda": "V",
+   "cuota": 0.97
+  },
+  "10246": {
+   "nombre": "fish",
+   "n": 8,
+   "reparto": {
+    "V": 6,
+    "esquina": 2
+   },
+   "manda": "V",
+   "cuota": 0.75
+  },
+  "10245": {
+   "nombre": "fish",
+   "n": 11,
+   "reparto": {
+    "H": 6,
+    "esquina": 2,
+    "V": 2,
+    "sin_muro": 1
+   },
+   "manda": "H",
+   "cuota": 0.55
+  },
+  "12434": {
+   "nombre": "lamp",
+   "n": 410,
+   "reparto": {
+    "V": 343,
+    "esquina": 35,
+    "sin_muro": 30,
+    "H": 2
+   },
+   "manda": "V",
+   "cuota": 0.84
+  },
+  "30961": {
+   "nombre": "lit wall lamp",
+   "n": 87,
+   "reparto": {
+    "H": 78,
+    "esquina": 5,
+    "sin_muro": 3,
+    "V": 1
+   },
+   "manda": "H",
+   "cuota": 0.9
+  },
+  "31158": {
+   "nombre": "lit wall lamp",
+   "n": 90,
+   "reparto": {
+    "V": 82,
+    "esquina": 6,
+    "H": 2
+   },
+   "manda": "V",
+   "cuota": 0.91
+  },
+  "31157": {
+   "nombre": "wall lamp",
+   "n": 15,
+   "reparto": {
+    "V": 13,
+    "esquina": 2
+   },
+   "manda": "V",
+   "cuota": 0.87
+  },
+  "13660": {
+   "nombre": "lamp",
+   "n": 39,
+   "reparto": {
+    "H": 20,
+    "V": 13,
+    "esquina": 6
+   },
+   "manda": "H",
+   "cuota": 0.51
+  },
+  "13654": {
+   "nombre": "lamp",
+   "n": 87,
+   "reparto": {
+    "H": 51,
+    "V": 19,
+    "esquina": 17
+   },
+   "manda": "H",
+   "cuota": 0.59
+  },
+  "13651": {
+   "nombre": "lamp",
+   "n": 10,
+   "reparto": {
+    "H": 6,
+    "esquina": 4
+   },
+   "manda": "H",
+   "cuota": 0.6
+  },
+  "13662": {
+   "nombre": "lamp",
+   "n": 23,
+   "reparto": {
+    "V": 13,
+    "sin_muro": 6,
+    "H": 2,
+    "esquina": 2
+   },
+   "manda": "V",
+   "cuota": 0.57
+  },
+  "13653": {
+   "nombre": "lamp",
+   "n": 29,
+   "reparto": {
+    "V": 18,
+    "sin_muro": 8,
+    "esquina": 2,
+    "H": 1
+   },
+   "manda": "V",
+   "cuota": 0.62
+  },
+  "30960": {
+   "nombre": "wall lamp",
+   "n": 9,
+   "reparto": {
+    "H": 6,
+    "esquina": 2,
+    "sin_muro": 1
+   },
+   "manda": "H",
+   "cuota": 0.67
+  },
+  "13658": {
+   "nombre": "strange lamp",
+   "n": 13,
+   "reparto": {
+    "V": 13
+   },
+   "manda": "V",
+   "cuota": 1.0
+  },
+  "17417": {
+   "nombre": "candle",
+   "n": 109,
+   "reparto": {
+    "V": 99,
+    "esquina": 9,
+    "sin_muro": 1
+   },
+   "manda": "V",
+   "cuota": 0.91
+  },
+  "17416": {
+   "nombre": "candle",
+   "n": 137,
+   "reparto": {
+    "H": 128,
+    "esquina": 8,
+    "sin_muro": 1
+   },
+   "manda": "H",
+   "cuota": 0.93
+  },
+  "12432": {
+   "nombre": "lamp",
+   "n": 34,
+   "reparto": {
+    "H": 27,
+    "esquina": 5,
+    "sin_muro": 2
+   },
+   "manda": "H",
+   "cuota": 0.79
+  },
+  "30963": {
+   "nombre": "lit hanging lamp",
+   "n": 23,
+   "reparto": {
+    "sin_muro": 13,
+    "H": 5,
+    "V": 5
+   },
+   "manda": "sin_muro",
+   "cuota": 0.57
+  },
+  "20501": {
+   "nombre": "candle",
+   "n": 80,
+   "reparto": {
+    "H": 72,
+    "sin_muro": 7,
+    "V": 1
+   },
+   "manda": "H",
+   "cuota": 0.9
+  },
+  "20503": {
+   "nombre": "candle",
+   "n": 69,
+   "reparto": {
+    "V": 54,
+    "sin_muro": 9,
+    "esquina": 4,
+    "H": 2
+   },
+   "manda": "V",
+   "cuota": 0.78
+  },
+  "12433": {
+   "nombre": "lamp",
+   "n": 27,
+   "reparto": {
+    "V": 21,
+    "esquina": 4,
+    "H": 1,
+    "sin_muro": 1
+   },
+   "manda": "V",
+   "cuota": 0.78
+  },
+  "20097": {
+   "nombre": "lamp",
+   "n": 21,
+   "reparto": {
+    "sin_muro": 17,
+    "H": 2,
+    "esquina": 1,
+    "V": 1
+   },
+   "manda": "sin_muro",
+   "cuota": 0.81
+  },
+  "20095": {
+   "nombre": "lamp",
+   "n": 9,
+   "reparto": {
+    "sin_muro": 7,
+    "V": 1,
+    "esquina": 1
+   },
+   "manda": "sin_muro",
+   "cuota": 0.78
+  },
+  "38624": {
+   "nombre": "lit wall lamp",
+   "n": 17,
+   "reparto": {
+    "H": 16,
+    "esquina": 1
+   },
+   "manda": "H",
+   "cuota": 0.94
+  },
+  "38626": {
+   "nombre": "lit wall lamp",
+   "n": 11,
+   "reparto": {
+    "V": 11
+   },
+   "manda": "V",
+   "cuota": 1.0
+  },
+  "38534": {
+   "nombre": "lit wall lamp",
+   "n": 26,
+   "reparto": {
+    "H": 24,
+    "sin_muro": 2
+   },
+   "manda": "H",
+   "cuota": 0.92
+  },
+  "38530": {
+   "nombre": "lit wall lamp",
+   "n": 17,
+   "reparto": {
+    "H": 16,
+    "esquina": 1
+   },
+   "manda": "H",
+   "cuota": 0.94
+  },
+  "38532": {
+   "nombre": "lit wall lamp",
+   "n": 21,
+   "reparto": {
+    "V": 17,
+    "esquina": 4
+   },
+   "manda": "V",
+   "cuota": 0.81
+  },
+  "38536": {
+   "nombre": "lit wall lamp",
+   "n": 11,
+   "reparto": {
+    "V": 9,
+    "H": 1,
+    "sin_muro": 1
+   },
+   "manda": "V",
+   "cuota": 0.82
+  },
+  "38529": {
+   "nombre": "wall lamp",
+   "n": 14,
+   "reparto": {
+    "H": 13,
+    "esquina": 1
+   },
+   "manda": "H",
+   "cuota": 0.93
+  },
+  "38625": {
+   "nombre": "wall lamp",
+   "n": 17,
+   "reparto": {
+    "V": 8,
+    "esquina": 5,
+    "H": 2,
+    "sin_muro": 2
+   },
+   "manda": "V",
+   "cuota": 0.47
+  },
+  "38623": {
+   "nombre": "wall lamp",
+   "n": 11,
+   "reparto": {
+    "H": 7,
+    "sin_muro": 3,
+    "V": 1
+   },
+   "manda": "H",
+   "cuota": 0.64
+  },
+  "38531": {
+   "nombre": "wall lamp",
+   "n": 9,
+   "reparto": {
+    "V": 8,
+    "esquina": 1
+   },
+   "manda": "V",
+   "cuota": 0.89
+  }
+ },
+ "cama": {
+  "2487": {
+   "nombre": "bed",
+   "n": 2208,
+   "reparto": {
+    "S:2488": 1603,
+    "E:2487": 291,
+    "O:2487": 291,
+    "N:2488": 12
+   },
+   "manda": "S:2488",
+   "cuota": 0.73
+  },
+  "2488": {
+   "nombre": "bed",
+   "n": 2206,
+   "reparto": {
+    "N:2487": 1603,
+    "E:2488": 290,
+    "O:2488": 290,
+    "S:2487": 12
+   },
+   "manda": "N:2487",
+   "cuota": 0.73
+  },
+  "2493": {
+   "nombre": "bed",
+   "n": 1195,
+   "reparto": {
+    "E:2494": 930,
+    "S:2493": 120,
+    "N:2493": 120,
+    "O:2494": 17
+   },
+   "manda": "E:2494",
+   "cuota": 0.78
+  },
+  "2494": {
+   "nombre": "bed",
+   "n": 1194,
+   "reparto": {
+    "O:2493": 930,
+    "S:2494": 120,
+    "N:2494": 120,
+    "E:2493": 17
+   },
+   "manda": "O:2493",
+   "cuota": 0.78
+  },
+  "15508": {
+   "nombre": "simple bed",
+   "n": 15,
+   "reparto": {
+    "E:15509": 11,
+    "E:15513": 2,
+    "S:15508": 1,
+    "N:15508": 1
+   },
+   "manda": "E:15509",
+   "cuota": 0.73
+  },
+  "15506": {
+   "nombre": "simple bed",
+   "n": 15,
+   "reparto": {
+    "S:15507": 14,
+    "S:15511": 1
+   },
+   "manda": "S:15507",
+   "cuota": 0.93
+  },
+  "15507": {
+   "nombre": "simple bed",
+   "n": 14,
+   "reparto": {
+    "N:15506": 14
+   },
+   "manda": "N:15506",
+   "cuota": 1.0
+  },
+  "15509": {
+   "nombre": "simple bed",
+   "n": 12,
+   "reparto": {
+    "O:15508": 11,
+    "S:15513": 1
+   },
+   "manda": "O:15508",
+   "cuota": 0.92
+  },
+  "734": {
+   "nombre": "bed",
+   "n": 33,
+   "reparto": {
+    "S:735": 25,
+    "E:734": 4,
+    "O:734": 4
+   },
+   "manda": "S:735",
+   "cuota": 0.76
+  },
+  "735": {
+   "nombre": "bed",
+   "n": 33,
+   "reparto": {
+    "N:734": 25,
+    "E:735": 4,
+    "O:735": 4
+   },
+   "manda": "N:734",
+   "cuota": 0.76
+  },
+  "21415": {
+   "nombre": "bed",
+   "n": 12,
+   "reparto": {
+    "S:21415": 6,
+    "N:21415": 6
+   },
+   "manda": "S:21415",
+   "cuota": 0.5
+  },
+  "736": {
+   "nombre": "bed",
+   "n": 12,
+   "reparto": {
+    "E:737": 12
+   },
+   "manda": "E:737",
+   "cuota": 1.0
+  },
+  "737": {
+   "nombre": "bed",
+   "n": 14,
+   "reparto": {
+    "O:736": 12,
+    "O:740": 1,
+    "O:744": 1
+   },
+   "manda": "O:736",
+   "cuota": 0.86
+  },
+  "744": {
+   "nombre": "bed",
+   "n": 18,
+   "reparto": {
+    "E:745": 15,
+    "E:741": 1,
+    "E:737": 1,
+    "N:740": 1
+   },
+   "manda": "E:745",
+   "cuota": 0.83
+  },
+  "745": {
+   "nombre": "bed",
+   "n": 17,
+   "reparto": {
+    "O:744": 15,
+    "O:740": 1,
+    "N:741": 1
+   },
+   "manda": "O:744",
+   "cuota": 0.88
+  },
+  "738": {
+   "nombre": "bed",
+   "n": 7,
+   "reparto": {
+    "S:739": 7
+   },
+   "manda": "S:739",
+   "cuota": 1.0
+  },
+  "739": {
+   "nombre": "bed",
+   "n": 7,
+   "reparto": {
+    "N:738": 7
+   },
+   "manda": "N:738",
+   "cuota": 1.0
+  },
+  "742": {
+   "nombre": "bed",
+   "n": 21,
+   "reparto": {
+    "S:743": 19,
+    "E:742": 1,
+    "O:742": 1
+   },
+   "manda": "S:743",
+   "cuota": 0.9
+  },
+  "743": {
+   "nombre": "bed",
+   "n": 21,
+   "reparto": {
+    "N:742": 19,
+    "E:743": 1,
+    "O:743": 1
+   },
+   "manda": "N:742",
+   "cuota": 0.9
+  },
+  "740": {
+   "nombre": "bed",
+   "n": 25,
+   "reparto": {
+    "E:741": 21,
+    "S:741": 1,
+    "E:745": 1,
+    "E:737": 1
+   },
+   "manda": "E:741",
+   "cuota": 0.84
+  },
+  "741": {
+   "nombre": "bed",
+   "n": 24,
+   "reparto": {
+    "O:740": 21,
+    "N:740": 1,
+    "O:744": 1,
+    "S:745": 1
+   },
+   "manda": "O:740",
+   "cuota": 0.88
+  },
+  "17906": {
+   "nombre": "canopy bed",
+   "n": 10,
+   "reparto": {
+    "S:17907": 10
+   },
+   "manda": "S:17907",
+   "cuota": 1.0
+  },
+  "17907": {
+   "nombre": "canopy bed",
+   "n": 10,
+   "reparto": {
+    "N:17906": 10
+   },
+   "manda": "N:17906",
+   "cuota": 1.0
+  },
+  "17917": {
+   "nombre": "canopy bed",
+   "n": 7,
+   "reparto": {
+    "S:17918": 7
+   },
+   "manda": "S:17918",
+   "cuota": 1.0
+  },
+  "17918": {
+   "nombre": "canopy bed",
+   "n": 7,
+   "reparto": {
+    "N:17917": 7
+   },
+   "manda": "N:17917",
+   "cuota": 1.0
+  }
+ },
+ "silla": {
+  "2424": {
+   "nombre": "ivory chair",
+   "n": 9,
+   "reparto": {
+    "E": 8,
+    "O": 1
+   },
+   "manda": "E",
+   "cuota": 0.89
+  },
+  "2425": {
+   "nombre": "ivory chair",
+   "n": 8,
+   "reparto": {
+    "O": 8
+   },
+   "manda": "O",
+   "cuota": 1.0
+  },
+  "2423": {
+   "nombre": "ivory chair",
+   "n": 8,
+   "reparto": {
+    "N": 8
+   },
+   "manda": "N",
+   "cuota": 1.0
+  },
+  "2422": {
+   "nombre": "ivory chair",
+   "n": 10,
+   "reparto": {
+    "S": 10
+   },
+   "manda": "S",
+   "cuota": 1.0
+  },
+  "2419": {
+   "nombre": "tusk chair",
+   "n": 11,
+   "reparto": {
+    "N": 11
+   },
+   "manda": "N",
+   "cuota": 1.0
+  },
+  "2361": {
+   "nombre": "wooden chair",
+   "n": 214,
+   "reparto": {
+    "O": 207,
+    "N": 4,
+    "S": 2,
+    "E": 1
+   },
+   "manda": "O",
+   "cuota": 0.97
+  },
+  "2360": {
+   "nombre": "wooden chair",
+   "n": 379,
+   "reparto": {
+    "S": 370,
+    "O": 5,
+    "E": 4
+   },
+   "manda": "S",
+   "cuota": 0.98
+  },
+  "2358": {
+   "nombre": "wooden chair",
+   "n": 357,
+   "reparto": {
+    "N": 338,
+    "E": 10,
+    "O": 7,
+    "S": 2
+   },
+   "manda": "N",
+   "cuota": 0.95
+  },
+  "8519": {
+   "nombre": "heavy wooden chair",
+   "n": 56,
+   "reparto": {
+    "E": 55,
+    "S": 1
+   },
+   "manda": "E",
+   "cuota": 0.98
+  },
+  "8520": {
+   "nombre": "heavy wooden chair",
+   "n": 57,
+   "reparto": {
+    "S": 55,
+    "E": 1,
+    "O": 1
+   },
+   "manda": "S",
+   "cuota": 0.96
+  },
+  "8521": {
+   "nombre": "heavy wooden chair",
+   "n": 66,
+   "reparto": {
+    "O": 65,
+    "N": 1
+   },
+   "manda": "O",
+   "cuota": 0.98
+  },
+  "8522": {
+   "nombre": "heavy wooden chair",
+   "n": 74,
+   "reparto": {
+    "N": 73,
+    "E": 1
+   },
+   "manda": "N",
+   "cuota": 0.99
+  },
+  "2355": {
+   "nombre": "throne",
+   "n": 15,
+   "reparto": {
+    "S": 13,
+    "O": 2
+   },
+   "manda": "S",
+   "cuota": 0.87
+  },
+  "2354": {
+   "nombre": "throne",
+   "n": 11,
+   "reparto": {
+    "E": 4,
+    "N": 3,
+    "O": 2,
+    "S": 2
+   },
+   "manda": "E",
+   "cuota": 0.36
+  },
+  "2359": {
+   "nombre": "wooden chair",
+   "n": 201,
+   "reparto": {
+    "E": 199,
+    "S": 1,
+    "N": 1
+   },
+   "manda": "E",
+   "cuota": 0.99
+  },
+  "2377": {
+   "nombre": "red cushioned chair",
+   "n": 11,
+   "reparto": {
+    "O": 9,
+    "N": 1,
+    "S": 1
+   },
+   "manda": "O",
+   "cuota": 0.82
+  },
+  "2375": {
+   "nombre": "red cushioned chair",
+   "n": 19,
+   "reparto": {
+    "N": 16,
+    "O": 1,
+    "E": 1,
+    "S": 1
+   },
+   "manda": "N",
+   "cuota": 0.84
+  },
+  "2374": {
+   "nombre": "red cushioned chair",
+   "n": 9,
+   "reparto": {
+    "S": 7,
+    "E": 1,
+    "O": 1
+   },
+   "manda": "S",
+   "cuota": 0.78
+  },
+  "17365": {
+   "nombre": "venorean stool",
+   "n": 47,
+   "reparto": {
+    "S": 43,
+    "O": 2,
+    "E": 2
+   },
+   "manda": "S",
+   "cuota": 0.91
+  },
+  "2376": {
+   "nombre": "red cushioned chair",
+   "n": 14,
+   "reparto": {
+    "E": 6,
+    "S": 4,
+    "N": 4
+   },
+   "manda": "E",
+   "cuota": 0.43
+  },
+  "2366": {
+   "nombre": "sofa chair",
+   "n": 12,
+   "reparto": {
+    "S": 9,
+    "O": 2,
+    "E": 1
+   },
+   "manda": "S",
+   "cuota": 0.75
+  },
+  "2367": {
+   "nombre": "sofa chair",
+   "n": 10,
+   "reparto": {
+    "N": 9,
+    "E": 1
+   },
+   "manda": "N",
+   "cuota": 0.9
+  },
+  "10979": {
+   "nombre": "chair",
+   "n": 8,
+   "reparto": {
+    "E": 6,
+    "S": 1,
+    "N": 1
+   },
+   "manda": "E",
+   "cuota": 0.75
+  },
+  "17363": {
+   "nombre": "venorean stool",
+   "n": 33,
+   "reparto": {
+    "N": 32,
+    "O": 1
+   },
+   "manda": "N",
+   "cuota": 0.97
+  },
+  "11012": {
+   "nombre": "chair",
+   "n": 9,
+   "reparto": {
+    "E": 8,
+    "S": 1
+   },
+   "manda": "E",
+   "cuota": 0.89
+  },
+  "11010": {
+   "nombre": "chair",
+   "n": 19,
+   "reparto": {
+    "S": 19
+   },
+   "manda": "S",
+   "cuota": 1.0
+  },
+  "11011": {
+   "nombre": "chair",
+   "n": 27,
+   "reparto": {
+    "N": 27
+   },
+   "manda": "N",
+   "cuota": 1.0
+  },
+  "11013": {
+   "nombre": "chair",
+   "n": 11,
+   "reparto": {
+    "O": 11
+   },
+   "manda": "O",
+   "cuota": 1.0
+  },
+  "7164": {
+   "nombre": "frozen chair",
+   "n": 9,
+   "reparto": {
+    "E": 9
+   },
+   "manda": "E",
+   "cuota": 1.0
+  },
+  "7166": {
+   "nombre": "frozen chair",
+   "n": 8,
+   "reparto": {
+    "O": 8
+   },
+   "manda": "O",
+   "cuota": 1.0
+  },
+  "17362": {
+   "nombre": "venorean chair",
+   "n": 12,
+   "reparto": {
+    "O": 11,
+    "N": 1
+   },
+   "manda": "O",
+   "cuota": 0.92
+  },
+  "17359": {
+   "nombre": "venorean chair",
+   "n": 10,
+   "reparto": {
+    "N": 8,
+    "E": 1,
+    "O": 1
+   },
+   "manda": "N",
+   "cuota": 0.8
+  },
+  "17364": {
+   "nombre": "venorean stool",
+   "n": 27,
+   "reparto": {
+    "E": 26,
+    "O": 1
+   },
+   "manda": "E",
+   "cuota": 0.96
+  },
+  "17366": {
+   "nombre": "venorean stool",
+   "n": 19,
+   "reparto": {
+    "O": 17,
+    "E": 2
+   },
+   "manda": "O",
+   "cuota": 0.89
+  }
+ }
+}
