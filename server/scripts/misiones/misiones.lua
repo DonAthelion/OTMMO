@@ -916,6 +916,7 @@ tablon:register()
 -- trae el mapa junto al arroyo pasan a ser nodos (se veían iguales y no servían); (2) toda clave de «recoger» con nodos
 -- en el mapa y n >= 2 se completa por script hasta REFUERZO × n (mínimo n + 3) con nodos nuevos en casillas libres a 2-6
 -- casillas de los existentes (suelo, sin objetos encima, sin bloqueo, sin casa, sin cambio de piso). Sin tocar el mapa.
+local sueloExterior = dofile("data-canary/scripts/otmmo/misiones/suelo_exterior.lua")
 local REFUERZO = 2
 local ADOPTAR = { arandano = 3699 } -- clave = objeto del mapa que también cuenta (dentro del recuadro de sus nodos + 8)
 local ANILLO = {}
@@ -929,7 +930,8 @@ for r = 2, 6 do
 	end
 end
 
-local function libre(pos, ocupadas)
+local function libre(pos, ocupadas, soloExterior)
+	if soloExterior and not sueloExterior(pos) then return false end
 	local tile = Tile(pos)
 	if not tile or not tile:getGround() or ocupadas[("%d,%d,%d"):format(pos.x, pos.y, pos.z)] then
 		return false
@@ -977,9 +979,9 @@ function Misiones.reforzarNodos()
 					local pos = Position(x, y, z)
 					local tile = Tile(pos)
 					local it = tile and tile:getItemById(id)
-					if it and it:getActionId() == 0 and not NODO_POR_POS[("%d,%d,%d"):format(x, y, z)] then
+					if it and (clave ~= "arandano" or sueloExterior(pos)) and it:getActionId() == 0 and not NODO_POR_POS[("%d,%d,%d"):format(x, y, z)] then
 						it:setActionId(AID_NODO)
-						local n = { clave = clave, item = id, verbo = lista_[1].verbo, pos = pos }
+						local n = { clave = clave, item = id, verbo = lista_[1].verbo, pos = pos, soloExterior = clave == "arandano" }
 						NODO_POR_POS[("%d,%d,%d"):format(x, y, z)] = n
 						Misiones.NODOS[#Misiones.NODOS + 1] = n
 						table.insert(lista_, n)
@@ -997,11 +999,11 @@ function Misiones.reforzarNodos()
 			local a = lista_[(i - 1) % base + 1]
 			local d = ANILLO[math.floor((i - 1) / base) + 1]
 			local pos = Position(a.pos.x + d[1], a.pos.y + d[2], a.pos.z)
-			if libre(pos, ocupadas) then
+			if libre(pos, ocupadas, clave == "arandano") then
 				local it = Game.createItem(item, 1, pos)
 				if it then
 					it:setActionId(AID_NODO)
-					local n = { clave = clave, item = item, verbo = a.verbo, nombre = a.nombre, descripcion = a.descripcion, pos = pos }
+					local n = { clave = clave, item = item, verbo = a.verbo, nombre = a.nombre, descripcion = a.descripcion, pos = pos, soloExterior = a.soloExterior }
 					if n.nombre then
 						it:setAttribute(ITEM_ATTRIBUTE_NAME, cp(n.nombre))
 						if n.descripcion then
@@ -1033,7 +1035,7 @@ function arranque.onStartup()
 	end
 	for _, n in ipairs(Misiones.NODOS or {}) do
 		local tile = Tile(n.pos)
-		local it = tile and tile:getGround() and (tile:getItemById(n.item) or Game.createItem(n.item, 1, n.pos))
+		local it = tile and tile:getGround() and (not n.soloExterior or sueloExterior(n.pos)) and (tile:getItemById(n.item) or Game.createItem(n.item, 1, n.pos))
 		if it then
 			it:setActionId(AID_NODO)
 			if n.nombre then -- nombre propio al mirarlo (si no, el de Tibia del objeto)

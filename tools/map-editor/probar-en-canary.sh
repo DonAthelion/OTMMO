@@ -33,7 +33,12 @@ find "$(dirname "$MAPA")" -maxdepth 1 -name '*.xml' -exec cp {} "$RUN/world/" \;
 # las plantillas nuevas del candidato (junto al .otbm, en instancias/) y aún sin publicar
 [[ -d "$(dirname "$MAPA")/instancias" ]] && mkdir -p "$RUN/world/instancias" && cp "$(dirname "$MAPA")"/instancias/*.otbm "$RUN/world/instancias/"
 cp "$RAIZ/deploy/server/config.lua" "$RUN/config.lua"
-if [[ -n "${SIN_VALIDAR:-}" ]]; then
+if [[ -n "${MUESTRA_VALIDADA:-}" ]]; then
+  # Repetir pruebas de scripts sin analizar de nuevo un mapa que no ha cambiado.
+  [[ -f "$MUESTRA_VALIDADA" ]] && cmp -s "$MAPA" "$(dirname "$MUESTRA_VALIDADA")/otmmo.otbm" || { echo "La muestra reutilizada no corresponde al mapa"; exit 2; }
+  cp "$MUESTRA_VALIDADA" "$RUN/world/muestra.lua"
+  echo "Muestra validada reutilizada: mapa idéntico byte a byte."
+elif [[ -n "${SIN_VALIDAR:-}" ]]; then
   # Solo para comprobar que este script detecta un mapa que Canary rechaza (control negativo).
   printf 'return { casillas = {}, total = 0, pueblos = {} }\n' > "$RUN/world/muestra.lua"
 else

@@ -867,7 +867,8 @@ function arranque.onStartup()
 		for _, b in ipairs(C.EN_MAPA) do
 			C.posiciones[#C.posiciones + 1] = b
 			local t = Tile(Position(b[1], b[2], b[3]))
-			local it = t and t:getItemById(C.BUZON_NUEVO)
+			local it
+			if t then for _, id in ipairs(C.BUZON_IDS) do it = t:getItemById(id); if it then break end end end
 			if it then nombrarBuzon(it) end
 		end
 		for _, d in ipairs(Viaje.DESTINOS) do

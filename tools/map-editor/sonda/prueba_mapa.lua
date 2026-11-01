@@ -105,6 +105,22 @@ function arranque.onStartup()
 			logger.error("[PruebaMapa] cambio de piso ({},{},{}) «{}» sin destino transitable", x, y, z, dir)
 		end
 	end
+	local exteriores = 0
+	for _, n in ipairs(Misiones and Misiones.NODOS or {}) do
+		if n.soloExterior then
+			local t = Tile(n.pos)
+			if not t or t:getHouse() or not t:getGround() or t:getGround():getName() ~= "grass" or not t:getItemById(n.item) then
+				mal = mal + 1
+				logger.error("[PruebaMapa] nodo exterior inválido {} en {}", n.clave, n.pos:toString())
+			else exteriores = exteriores + 1 end
+		end
+	end
+	local casaArandano = Tile(Position(1437,1393,7))
+	if casaArandano and casaArandano:getHouse() and casaArandano:getItemById(3699) then
+		mal = mal + 1
+		logger.error("[PruebaMapa] arándano reapareció dentro de Calle Mayor 1")
+	end
+	logger.info("[PruebaMapa] nodos_exteriores_ok={}", exteriores)
 	logger.info("[PruebaMapa] cambios_de_piso={}/{} casillas_pvp_comprobadas={}", escalerasOk, #(M.floorchange or {}), pvp)
 	logger.info("[PruebaMapa] casas={} con_puerta={} camas={} aids={}", casas, conPuerta, camas, #(M.aids or {}))
 	logger.info("[PruebaMapa] RESUMEN casillas_ok={} fallos={} muestra={} total_mapa={}", bien, mal, #M.casillas, M.total)

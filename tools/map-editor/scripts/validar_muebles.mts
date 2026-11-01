@@ -17,6 +17,7 @@
 //   paso_cortado          mueble que no se pisa en un pasillo de 1 (vecinos libres solo en una línea)
 //   alfombra_fuera        alfombra fuera de una sala (sin techo) o encima de un muro
 //   calle_sin_muro        barril, caja o farola en la calle sin fachada al lado (las farolas valen en el borde de la plaza)
+import { FAROLAS, BUZONES, frenteAccesible } from './orientacion_vigilia.mts'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -63,10 +64,14 @@ export function revisar(c: Ctx, reparar = false): { hallazgos: Hallazgo[]; arreg
     const fix = reparar && !intocable
     const H = muroEn(x - 1, y, z) || muroEn(x + 1, y, z), V = muroEn(x, y - 1, z) || muroEn(x, y + 1, z)
     const enMuro = t.items.some((i: any) => esMuroId(i.id))
+    if(z===7&&x>=1500&&x<=1524&&y>=1380&&y<=1400&&t.items.some((i:any)=>/grass|moss/.test(c.nombre(i.id)))) hall.push({codigo:'cesped_en_templo',pos:[x,y,z],id:0})
     const vistos = new Set<number>()
     let bloqueos = 0
     for (let k = t.items.length - 1; k >= 0; k--) {
       const id = t.items[k].id
+      const frente = Object.entries(FAROLAS).find(([,v])=>v===id)?.[0] ?? Object.entries(BUZONES).find(([,v])=>v===id)?.[0]
+      if(frente&&!frenteAccesible({tiles:c.tiles},c,x,y,z,frente))hall.push({codigo:'frente_bloqueado',pos:[x,y,z],id})
+      if(Object.values(BUZONES).includes(id)&&!t.houseId&&!t.items[k].uniqueId)hall.push({codigo:'buzon_publico_sin_fijar',pos:[x,y,z],id})
       if (suelo(id) || borde(id) || esMuroId(id) || esPuerta(id) || t.items[k].actionId || t.items[k].uniqueId) continue
       const nom = c.nombre(id)
       const add = (codigo: string, arreglo?: () => void, desc?: string) => { hall.push({ codigo, pos: [x, y, z], id, arreglo: desc }); if (fix && arreglo) arreglo() }
@@ -84,7 +89,10 @@ export function revisar(c: Ctx, reparar = false): { hallazgos: Hallazgo[]; arreg
       if (colgado) {
         if (!enMuro) { add('colgado_sin_muro', () => quitar(t, k, 'colgado_sin_muro')); continue }
         const quiere = COLGAR_H[id] !== undefined ? 'H' : COLGAR_V[id] !== undefined ? 'V' : REGLAS.colgado[id]?.manda
-        const es = H && !V ? 'H' : V && !H ? 'V' : 'esquina'
+        let es = H && !V ? 'H' : V && !H ? 'V' : 'esquina'
+        // Una medianera doble puede tener muro detrás: juzgar la cara libre.
+        if(es==='esquina'&&quiere==='H'&&muroEn(x-1,y,z)&&muroEn(x+1,y,z)&&pisable(x,y+1,z))es='H'
+        if(es==='esquina'&&quiere==='V'&&muroEn(x,y-1,z)&&muroEn(x,y+1,z)&&pisable(x+1,y,z))es='V'
         const mira = quiere === 'H' ? pisable(x, y + 1, z) : quiere === 'V' ? pisable(x + 1, y, z) : true
         if ((quiere === 'H' || quiere === 'V') && (es !== quiere || !mira)) {
           const otro = COLGAR_H[id] ?? COLGAR_V[id]

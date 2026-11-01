@@ -908,6 +908,8 @@ const arreglosMuebles = revisar(ctxMuebles, true).arreglos
 const { pulirMobiliario } = await import('./mobiliario_vigilia.mts')
 const mobiliarioOrdenado = pulirMobiliario(map, { ...ctxMuebles, calles: CALLES.map(c => [c.r.x0, c.r.y0, c.r.x1, c.r.y1]), plazas: PLAZAS.map(c => [c.r.x0, c.r.y0, c.r.x1, c.r.y1]) })
 for (const [k, n] of Object.entries(mobiliarioOrdenado.cuenta)) suma(k, n as number)
+const { orientarCiudad } = await import('./orientacion_vigilia.mts')
+orientarCiudad(map, { ...ctxMuebles, calles: CALLES.map(c => [c.r.x0,c.r.y0,c.r.x1,c.r.y1]), plazas: PLAZAS.map(c => [c.r.x0,c.r.y0,c.r.x1,c.r.y1]) })
 const pendientesMuebles = revisar(ctxMuebles, false).hallazgos
 {
   const { vecinos } = crearRevisor(map, reg, { flags })
