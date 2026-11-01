@@ -16,10 +16,10 @@
 	<zone name="Cloaca de Vigilia" zoneid="42" />
 	<zone name="Ciudad Alta" zoneid="43" />
 	<zone name="Campo de Vigilia" zoneid="44" />
-	<zone name="Paso del Norte" zoneid="50" />
-	<zone name="Fuerte Brasa" zoneid="51" />
-	<zone name="Pinar Blanco" zoneid="52" />
-	<zone name="Desfiladero de los Colmillos" zoneid="53" />
+	<zone name="Mercado de Vigilia" zoneid="50" />
+	<zone name="Barrio de los Oficios" zoneid="51" />
+	<zone name="Coliseo de Vigilia" zoneid="52" />
+	<zone name="Arrabal del Molino" zoneid="53" />
 	<zone name="Cumbres de Escarcha" zoneid="54" />
 	<zone name="Mina de Hondahierro" zoneid="55" />
 	<zone name="Tierras Altas" zoneid="57" />
@@ -52,7 +52,6 @@
 	<zone name="Venas de Vidrio" zoneid="87" />
 	<zone name="Cicatriz de Vidrio" zoneid="88" />
 	<zone name="Camino del Muelle" zoneid="89" />
-	<zone name="Isla de la Raiz Antigua" zoneid="90" />
 	<zone name="Raizpuerto" zoneid="91" />
 	<zone name="Ribera de las Lianas" zoneid="92" />
 	<zone name="Bosque de los Mil Troncos" zoneid="93" />
@@ -61,7 +60,6 @@
 	<zone name="Las Calvas" zoneid="96" />
 	<zone name="Senda de la Raiz Hueca" zoneid="97" />
 	<zone name="Embarcadero de la Raiz" zoneid="98" />
-	<zone name="Bovedas de Micelio" zoneid="100" />
 	<zone name="Candela Baja" zoneid="101" />
 	<zone name="Fondeadero de Esporas" zoneid="102" />
 	<zone name="Llanura del Moho" zoneid="103" />
@@ -70,7 +68,6 @@
 	<zone name="Crater del Archivo" zoneid="106" />
 	<zone name="Sima del Eco" zoneid="107" />
 	<zone name="Muelle del Faro" zoneid="108" />
-	<zone name="Mesetas del Viento Roto" zoneid="110" />
 	<zone name="Rocavento" zoneid="111" />
 	<zone name="Costa de los Pecios" zoneid="112" />
 	<zone name="Llanos del Viento" zoneid="113" />
@@ -80,7 +77,6 @@
 	<zone name="Fallas del Trueno" zoneid="117" />
 	<zone name="Cabo del Viento Roto" zoneid="118" />
 	<zone name="Canon del Viento" zoneid="119" />
-	<zone name="Ruinas de Ardamar" zoneid="120" />
 	<zone name="Puerta Vieja" zoneid="121" />
 	<zone name="Costa de la Corona" zoneid="122" />
 	<zone name="Campina del Ocaso" zoneid="123" />
@@ -90,7 +86,6 @@
 	<zone name="Ciudad Alta" zoneid="127" />
 	<zone name="Catacumbas de los Jurados" zoneid="128" />
 	<zone name="Espigon de la Corona" zoneid="129" />
-	<zone name="Umbral de Brasa" zoneid="130" />
 	<zone name="Guardia de la Grieta" zoneid="131" />
 	<zone name="Playa Negra" zoneid="132" />
 	<zone name="Llanos de Ceniza" zoneid="133" />
