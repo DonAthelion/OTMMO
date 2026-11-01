@@ -132,7 +132,10 @@ export function revisar(c: Ctx, reparar = false): { hallazgos: Hallazgo[]; arreg
       // paso cortado: lo que no se pisa en un pasillo de 1
       if (bloquea(id) && !c.esCambioPiso(id) && (techo(x, y, z) || !/tree|bush|fir|sycamore|poplar|willow|beech|birch|maple|palm|plant|fern|stone|rock/.test(nom))) {
         const p = Object.fromEntries(N4.map(([d, dx, dy]) => [d, pisable(x + dx, y + dy, z) || !!T(x + dx, y + dy, z)?.items.some((i: any) => esPuerta(i.id))]))
-        if ((p.N && p.S && !p.E && !p.O) || (p.E && p.O && !p.N && !p.S)) add('paso_cortado', () => quitar(t, k, 'paso_cortado'))
+        // Una barra no es un pasillo: los laterales deben ser MUROS, no otros muebles.
+        const paredesEO = muroEn(x - 1, y, z) && muroEn(x + 1, y, z)
+        const paredesNS = muroEn(x, y - 1, z) && muroEn(x, y + 1, z)
+        if ((p.N && p.S && paredesEO) || (p.E && p.O && paredesNS)) add('paso_cortado', () => quitar(t, k, 'paso_cortado'))
       }
     }
     // puertas: ni en la casilla ni delante/detrás

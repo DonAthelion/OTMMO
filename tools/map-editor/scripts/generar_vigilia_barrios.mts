@@ -876,7 +876,7 @@ const TABLON_MERCADO: P = [1526, 1428, 7]
 }
 // U9, U11: flores al pie de las fachadas (no delante de puertas) y arbustos en esquinas de manzana
 for (const [x, y] of callesCiudad) {
-  if (!calle.has(k2(x, y)) || !soloSuelo(x, y) || puertaCerca(x, y, 7, 1) || ocupadoCalle.has(k2(x, y)) || !fachada(x, y)) continue
+  if (brochaDe(x, y) !== 'grass' || !soloSuelo(x, y) || puertaCerca(x, y, 7, 1) || ocupadoCalle.has(k2(x, y)) || !fachada(x, y)) continue
   const r = Math.random(), bar = barrioDe(x, y)
   const p = bar === 'centro' ? 0.11 : 0.08
   if (r < p) { poner(x, y, 7, elegir([3657, 3654, 3656, 2981, 3655])); suma('flores') }
@@ -901,6 +901,9 @@ const ctxMuebles = { tiles: map.tiles, reg, flags, tipo: (id: number) => tipoIte
 const { afinarCentro } = await import('./afinar_centro_vigilia.mts')
 afinarCentro(map)
 const arreglosMuebles = revisar(ctxMuebles, true).arreglos
+const { pulirMobiliario } = await import('./mobiliario_vigilia.mts')
+const mobiliarioOrdenado = pulirMobiliario(map, { ...ctxMuebles, calles: CALLES.map(c => [c.r.x0, c.r.y0, c.r.x1, c.r.y1]), plazas: PLAZAS.map(c => [c.r.x0, c.r.y0, c.r.x1, c.r.y1]) })
+for (const [k, n] of Object.entries(mobiliarioOrdenado.cuenta)) suma(k, n as number)
 const pendientesMuebles = revisar(ctxMuebles, false).hallazgos
 {
   const { vecinos } = crearRevisor(map, reg, { flags })
