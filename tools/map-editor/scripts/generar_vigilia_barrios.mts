@@ -802,7 +802,7 @@ function plazaFaro() {
   const cx = Math.floor((r.x0 + r.x1) / 2), cy = Math.floor((r.y0 + r.y1) / 2)
   for (let y = r.y0 + 1; y < r.y1; y++) for (let x = r.x0 + 1; x < r.x1; x++) {
     if (!calle.has(k2(x, y)) || !soloSuelo(x, y) || ocupadoCalle.has(k2(x, y))) continue
-    const d = Math.abs(x - cx) + Math.abs(y - cy), eje = x === cx || y === cy
+    const d = Math.min(Math.abs(x - cx), Math.abs(x - cx - 1)) + Math.min(Math.abs(y - cy), Math.abs(y - cy - 1)), eje = (x === cx || x === cx + 1) || (y === cy || y === cy + 1)
     if (d <= 2) suelo(x, y, 7, 'black marble floor')
     else if (d === 3 || d === 6 || (eje && d <= 8)) suelo(x, y, 7, 'white marble floor')
   }
@@ -898,6 +898,8 @@ const { WALL_HORIZONTAL, WALL_VERTICAL, WALL_POLE, WALL_NORTHWEST_DIAGONAL } = a
 const caja26 = cajaCasa.get(26)!
 const intocable = (x: number, y: number) => dentro(caja26, x, y, 1) || columnasTemplo.some(([a, b]) => a === x && b === y)
 const ctxMuebles = { tiles: map.tiles, reg, flags, tipo: (id: number) => tipoItem.get(id), nombre: (id: number) => nombreItem.get(id) ?? '', esCambioPiso: (id: number) => cambioPiso.has(id), caja: [1366, 1300, 1660, 1495] as [number, number, number, number], zs: [4, 5, 6, 7], noTocar: intocable }
+const { afinarCentro } = await import('./afinar_centro_vigilia.mts')
+afinarCentro(map)
 const arreglosMuebles = revisar(ctxMuebles, true).arreglos
 const pendientesMuebles = revisar(ctxMuebles, false).hallazgos
 {

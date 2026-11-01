@@ -111,6 +111,8 @@ export function revisar(c: Ctx, reparar = false): { hallazgos: Hallazgo[]; arreg
       // sillas
       if (SILLA_DIR[id] || REGLAS.silla[id]) {
         const conMesa = N4.filter(([, dx, dy]) => T(x + dx, y + dy, z)?.items.some((i: any) => mesa(i.id))).map(([d]) => d)
+        // Asientos de culto: filas mirando al altar norte, sin mesas.
+        if (!conMesa.length && id === 2358 && z === 7 && x >= 1505 && x <= 1519 && [1386, 1388, 1394, 1396].includes(y)) continue
         if (!conMesa.length) { add('silla_sin_mesa', () => quitar(t, k, 'silla_sin_mesa')); continue }
         const quiere = SILLA_DIR[id] ?? REGLAS.silla[id]?.manda
         if (!conMesa.includes(quiere)) {
