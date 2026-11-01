@@ -39,7 +39,7 @@ const { pulirMobiliario } = await import('./mobiliario_vigilia.mts')
 const { doTables } = await import('../yatme/src/lib/brushes/CarpetSystem.ts')
 const calles = [[1427, 1396, 1498, 1399], [1491, 1336, 1494, 1395], [1495, 1396, 1499, 1421], [1427, 1422, 1510, 1424], [1511, 1420, 1514, 1452], [1427, 1446, 1510, 1448], [1440, 1367, 1441, 1445], [1442, 1381, 1490, 1382], [1466, 1400, 1467, 1445], [1427, 1352, 1490, 1354], [1395, 1402, 1397, 1476], [1397, 1351, 1399, 1366]], plazas = [[1500, 1404, 1526, 1421], [1515, 1426, 1537, 1452], [1479, 1338, 1490, 1351], [1386, 1351, 1410, 1356], [1444, 1384, 1454, 1393], [1470, 1449, 1482, 1457]]
 const ruta = path.join(RAIZ, 'server/world/otmmo.otbm')
-const map = parseOtbm(new Uint8Array(fs.readFileSync(ruta)))
+let map = parseOtbm(new Uint8Array(fs.readFileSync(ruta)))
 const ctx = { reg, flags: (id: number) => objetos.get(id)?.flags ?? {}, tipo: (id: number) => tipo.get(id), nombre: (id: number) => nombre.get(id) ?? '', esCambioPiso: (id: number) => cp.has(id), calles, plazas }
 const informe = pulirMobiliario(map, ctx)
 // Reorientar las piezas de barra después de completar sus huecos.
@@ -55,12 +55,6 @@ fs.writeFileSync(path.join(out,'informe.json'),JSON.stringify(informe,null,1))
 console.log(informe.cuenta, 'casillas', informe.cambios.length)
 // Conservar exactamente atributos y toda casilla ajena al plan. La fuente debe
 // coincidir con los objetos de producción antes de aplicar el mismo parche.
-const fuente = parseOtbm(new Uint8Array(fs.readFileSync(path.join(RAIZ,'maps/vigilia/vigilia.otbm'))))
-for (const h of informe.cambios) {
- const t = fuente.tiles.get(h.pos.join(','))
- if (!t || JSON.stringify(t.items)!==JSON.stringify(h.antes)) throw new Error('Fuente divergente en '+h.pos)
- t.items = structuredClone(h.despues)
-}
 // Conectividad: conservar el acceso a puertas, buzones, escaleras y estaciones.
 const previo = new Map([...map.tiles].filter(([,t])=>t.x>=1366&&t.x<=1700&&t.y>=1300&&t.y<=1495))
 for (const h of informe.cambios) previo.set(h.pos.join(','), { ...previo.get(h.pos.join(','))!, items:h.antes })
@@ -96,5 +90,13 @@ fs.writeFileSync(path.join(out,'validacion-muebles.json'),JSON.stringify(resulta
 console.log('Validador:',resultado.hallazgos.length,JSON.stringify(resultado.hallazgos.slice(0,12)))
 if (resultado.hallazgos.length) throw new Error('Revisar hallazgos antes de publicar')
 fs.writeFileSync(path.join(out,'otmmo.otbm'),await serializeOtbm(map))
+map = null as any
+;(globalThis as any).gc?.()
+const fuente = parseOtbm(new Uint8Array(fs.readFileSync(path.join(RAIZ,'maps/vigilia/vigilia.otbm'))))
+for (const h of informe.cambios) {
+ const t = fuente.tiles.get(h.pos.join(','))
+ if (!t || JSON.stringify(t.items)!==JSON.stringify(h.antes)) throw new Error('Fuente divergente en '+h.pos)
+ t.items = structuredClone(h.despues)
+}
 fs.writeFileSync(path.join(out,'vigilia.otbm'),await serializeOtbm(fuente))
 for (const n of ['house','zones','monster','npc']) fs.copyFileSync(path.join(RAIZ,`server/world/otmmo-${n}.xml`),path.join(out,`otmmo-${n}.xml`))

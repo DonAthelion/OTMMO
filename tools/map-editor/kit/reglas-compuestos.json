@@ -1,0 +1,800 @@
+[
+ {
+  "nombre": "normal wardrobe",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     2427
+    ]
+   },
+   {
+    "dx": 1,
+    "dy": 0,
+    "ids": [
+     2428
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "normal wardrobe",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     2429
+    ]
+   },
+   {
+    "dx": 0,
+    "dy": 1,
+    "ids": [
+     2430
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "bambu wardrobe",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     2456
+    ]
+   },
+   {
+    "dx": 1,
+    "dy": 0,
+    "ids": [
+     2455
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "bambu wardrobe",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     2457
+    ]
+   },
+   {
+    "dx": 0,
+    "dy": 1,
+    "ids": [
+     2458
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "bench",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     2370
+    ]
+   },
+   {
+    "dx": 1,
+    "dy": 0,
+    "ids": [
+     2371
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "bench",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     2372
+    ]
+   },
+   {
+    "dx": 0,
+    "dy": 1,
+    "ids": [
+     2373
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "leaf bench",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     12636
+    ]
+   },
+   {
+    "dx": 1,
+    "dy": 0,
+    "ids": [
+     12637
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "leaf bench",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     12638
+    ]
+   },
+   {
+    "dx": 0,
+    "dy": 1,
+    "ids": [
+     12639
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "venorean bench",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     17368
+    ]
+   },
+   {
+    "dx": 1,
+    "dy": 0,
+    "ids": [
+     17369
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "venorean bench",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     17370
+    ]
+   },
+   {
+    "dx": 0,
+    "dy": 1,
+    "ids": [
+     17371
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "redwhite sofa",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     2402
+    ]
+   },
+   {
+    "dx": 1,
+    "dy": 0,
+    "ids": [
+     2403
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "redwhite sofa",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     2406
+    ]
+   },
+   {
+    "dx": 0,
+    "dy": 1,
+    "ids": [
+     2407
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "redwhite sofa",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     2404
+    ]
+   },
+   {
+    "dx": 1,
+    "dy": 0,
+    "ids": [
+     2405
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "redwhite sofa",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     2408
+    ]
+   },
+   {
+    "dx": 0,
+    "dy": 1,
+    "ids": [
+     2409
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "green sofa",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     2410
+    ]
+   },
+   {
+    "dx": 1,
+    "dy": 0,
+    "ids": [
+     2411
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "green sofa",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     2414
+    ]
+   },
+   {
+    "dx": 0,
+    "dy": 1,
+    "ids": [
+     2415
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "green sofa",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     2412
+    ]
+   },
+   {
+    "dx": 1,
+    "dy": 0,
+    "ids": [
+     2413
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "green sofa",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     2416
+    ]
+   },
+   {
+    "dx": 0,
+    "dy": 1,
+    "ids": [
+     2417
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "normal bed",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     2487
+    ]
+   },
+   {
+    "dx": 0,
+    "dy": 1,
+    "ids": [
+     2488
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "normal bed",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     2493
+    ]
+   },
+   {
+    "dx": 1,
+    "dy": 0,
+    "ids": [
+     2494
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "normal bed with sleeper",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     2495
+    ]
+   },
+   {
+    "dx": 0,
+    "dy": 1,
+    "ids": [
+     695
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "normal bed with sleeper",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     2497
+    ]
+   },
+   {
+    "dx": 1,
+    "dy": 0,
+    "ids": [
+     115
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "green bed",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     734
+    ]
+   },
+   {
+    "dx": 0,
+    "dy": 1,
+    "ids": [
+     735
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "green bed",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     736
+    ]
+   },
+   {
+    "dx": 1,
+    "dy": 0,
+    "ids": [
+     737
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "red bed",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     738
+    ]
+   },
+   {
+    "dx": 0,
+    "dy": 1,
+    "ids": [
+     739
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "red bed",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     740
+    ]
+   },
+   {
+    "dx": 1,
+    "dy": 0,
+    "ids": [
+     741
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "yellow bed",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     742
+    ]
+   },
+   {
+    "dx": 0,
+    "dy": 1,
+    "ids": [
+     743
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "yellow bed",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     744
+    ]
+   },
+   {
+    "dx": 1,
+    "dy": 0,
+    "ids": [
+     745
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "simple bed",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     15506
+    ]
+   },
+   {
+    "dx": 0,
+    "dy": 1,
+    "ids": [
+     15507
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "simple bed",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     15508
+    ]
+   },
+   {
+    "dx": 1,
+    "dy": 0,
+    "ids": [
+     15509
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "venorean bed",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     17906
+    ]
+   },
+   {
+    "dx": 0,
+    "dy": 1,
+    "ids": [
+     17907
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "venorean bed",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     17908
+    ]
+   },
+   {
+    "dx": 1,
+    "dy": 0,
+    "ids": [
+     17909
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "hay bed",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     5501
+    ]
+   },
+   {
+    "dx": 0,
+    "dy": 1,
+    "ids": [
+     5502
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "hay bed",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     5499
+    ]
+   },
+   {
+    "dx": 1,
+    "dy": 0,
+    "ids": [
+     5500
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "hay bed with sleeper",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     5495
+    ]
+   },
+   {
+    "dx": 0,
+    "dy": 1,
+    "ids": [
+     5496
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "hay bed with sleeper",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     5497
+    ]
+   },
+   {
+    "dx": 1,
+    "dy": 0,
+    "ids": [
+     767
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "normal bed",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     2487
+    ]
+   },
+   {
+    "dx": 0,
+    "dy": 1,
+    "ids": [
+     2488
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "normal bed",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     2493
+    ]
+   },
+   {
+    "dx": 1,
+    "dy": 0,
+    "ids": [
+     2494
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "new bed 1",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     34320
+    ]
+   },
+   {
+    "dx": 0,
+    "dy": 1,
+    "ids": [
+     34321
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "new bed 1",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     34322
+    ]
+   },
+   {
+    "dx": 1,
+    "dy": 0,
+    "ids": [
+     34323
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "new bed 2",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     32795
+    ]
+   },
+   {
+    "dx": 0,
+    "dy": 1,
+    "ids": [
+     32796
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "new bed 2",
+  "tiles": [
+   {
+    "dx": 0,
+    "dy": 0,
+    "ids": [
+     32797
+    ]
+   },
+   {
+    "dx": 1,
+    "dy": 0,
+    "ids": [
+     32798
+    ]
+   }
+  ]
+ }
+]

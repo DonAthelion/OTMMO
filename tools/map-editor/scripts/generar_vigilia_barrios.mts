@@ -521,9 +521,11 @@ function amueblarCasa(r: R, z: number, pp: P, cama: string, evitarX?: number) {
   // sin cama: Canary 3.6.1 ignora las camas del mapa en casillas de casa (viven en la BD; aviso cama_en_mapa)
   void cama
   // armario fijo (unmove: Canary descarta lo movible de una casa al cargar) en la esquina SO, lejos de la puerta
-  const fijos = [2433, 2434, 2427, 2428, 2441, 2472, 2469, 2481, 2480].filter(id => objetos.has(id) && flags(id).unmove && (KIT.ladosDePared(id) ?? ['O', 'S']).some(l => l === 'O' || l === 'S'))
-  const ax = evitarX === i.x0 ? i.x1 : i.x0
-  if (fijos.length && !cerca(ax, i.y1) && (i.x1 - i.x0) >= 2 && (i.y1 - i.y0) >= 3) { try { poner(ax, i.y1, z, elegir(fijos)) } catch { } }
+  const ax = evitarX === i.x0 ? i.x0 + 1 : i.x0
+  // Armario completo mirando al este, con respaldo sobre el muro oeste.
+  if (!cerca(ax, i.y1) && !cerca(ax, i.y1-1) && esMuroEn(ax-1, i.y1, z) && esMuroEn(ax-1, i.y1-1, z) && i.x1-i.x0>=2 && i.y1-i.y0>=3) {
+    poner(ax, i.y1-1, z, 2429); poner(ax, i.y1, z, 2430)
+  }
   // antorcha en el muro norte (pieza horizontal), visible
   const tx = Math.floor((i.x0 + i.x1) / 2)
   const idT = colgarId(tx, r.y0, z, 'antorcha'); if (idT) poner(tx, r.y0, z, idT)
@@ -900,6 +902,8 @@ const intocable = (x: number, y: number) => dentro(caja26, x, y, 1) || columnasT
 const ctxMuebles = { tiles: map.tiles, reg, flags, tipo: (id: number) => tipoItem.get(id), nombre: (id: number) => nombreItem.get(id) ?? '', esCambioPiso: (id: number) => cambioPiso.has(id), caja: [1366, 1300, 1660, 1495] as [number, number, number, number], zs: [4, 5, 6, 7], noTocar: intocable }
 const { afinarCentro } = await import('./afinar_centro_vigilia.mts')
 afinarCentro(map)
+const { repararDetalles } = await import('./detalles_vigilia.mts')
+repararDetalles(map, ctxMuebles)
 const arreglosMuebles = revisar(ctxMuebles, true).arreglos
 const { pulirMobiliario } = await import('./mobiliario_vigilia.mts')
 const mobiliarioOrdenado = pulirMobiliario(map, { ...ctxMuebles, calles: CALLES.map(c => [c.r.x0, c.r.y0, c.r.x1, c.r.y1]), plazas: PLAZAS.map(c => [c.r.x0, c.r.y0, c.r.x1, c.r.y1]) })

@@ -15,3 +15,10 @@ assert.equal(barra.tiles.get('0,0,7').items[0].id, 90000)
 const pasillo = ctx(true)
 assert.equal(revisar(pasillo, false).hallazgos.filter(h => h.codigo === 'paso_cortado').length, 1)
 console.log('OK: conserva barras completas y detecta pasillos entre muros bloqueados')
+
+const armario = ctx(false)
+armario.tiles.get('0,0,7').items=[{id:2427}]
+assert.equal(revisar(armario,false).hallazgos.filter(h=>h.codigo==='compuesto_incompleto').length,1)
+armario.tiles.get('1,0,7').items=[{id:2428}]
+assert.equal(revisar(armario,false).hallazgos.filter(h=>h.codigo==='compuesto_incompleto').length,0)
+console.log('OK: detecta medio armario y acepta su composición completa')

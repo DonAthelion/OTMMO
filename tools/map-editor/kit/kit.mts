@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url'
 const AQUI = path.dirname(fileURLToPath(import.meta.url))
 export const REGLAS = JSON.parse(fs.readFileSync(path.join(AQUI, 'reglas-tibia.json'), 'utf8'))
 export const PALETAS = JSON.parse(fs.readFileSync(path.join(AQUI, 'paletas.json'), 'utf8'))
+const MULTIPIEZA = new Set<number>(JSON.parse(fs.readFileSync(path.join(AQUI, 'reglas-compuestos.json'), 'utf8')).flatMap((r:any) => r.tiles.flatMap((t:any) => t.ids)))
 const SALAS = REGLAS.salas_global as Record<string, any>
 // lado del muro de cada mueble de pared, medido en Tibia (scripts/referencia/medir_muebles.py)
 const MUEBLES_PARED = JSON.parse(fs.readFileSync(path.join(AQUI, 'reglas-muebles.json'), 'utf8')).pared as Record<string, any>
@@ -172,7 +173,7 @@ class Obra {
         if (!c.length) break
         // mueble de pared: un id cuyo lado de muro (medido en Tibia) coincida con el de la casilla
         const lados = (x: number, y: number) => [x === x0 ? 'O' : '', x === x1 ? 'E' : '', y === y0 ? 'N' : '', y === y1 ? 'S' : ''].filter(Boolean)
-        const opciones = c.flatMap(([x, y]) => r.ids.filter(id => { const l = ladosDePared(id); return !l || l.some(q => lados(x, y).includes(q)) }).map(id => [x, y, id] as [number, number, number]))
+        const opciones = c.flatMap(([x, y]) => r.ids.filter(id => r.cat === 'cama' || !MULTIPIEZA.has(id)).filter(id => { const l = ladosDePared(id); return !l || l.some(q => lados(x, y).includes(q)) }).map(id => [x, y, id] as [number, number, number]))
         if (!opciones.length) continue
         const [x, y, idElegido] = elegir(a, opciones)
         if (r.cat === 'cama') { if (this.puede(x, y + 1, z) && y + 1 <= y1) { this.ops.push({ t: 'doodad', x, y, z, b: this.e.cama, huella: [[0, 0], [0, 1]], cat: 'cama' }); this.ocupado.add(this.k(x, y, z)); this.ocupado.add(this.k(x, y + 1, z)) } continue }
@@ -186,7 +187,7 @@ class Obra {
     for (let i = 0; i < 40 && relleno.length && cuenta() < meta; i++) {
       const tot = relleno.reduce((t, r) => t + r.n, 0); let u = a() * tot; const r = relleno.find(q => (u -= q.n) <= 0) ?? relleno[0]
       const lados = (x: number, y: number) => [x === x0 ? 'O' : '', x === x1 ? 'E' : '', y === y0 ? 'N' : '', y === y1 ? 'S' : ''].filter(Boolean)
-      const c = pared().flatMap(([x, y]) => r.ids.filter(id => { const l = ladosDePared(id); return !l || l.some(q => lados(x, y).includes(q)) }).map(id => [x, y, id] as [number, number, number]))
+      const c = pared().flatMap(([x, y]) => r.ids.filter(id => r.cat === 'cama' || !MULTIPIEZA.has(id)).filter(id => { const l = ladosDePared(id); return !l || l.some(q => lados(x, y).includes(q)) }).map(id => [x, y, id] as [number, number, number]))
       if (!c.length) { if (!colgar(elegir(a, ['cuadro', 'tapiz', 'pizarra']))) break; continue }
       const [x, y, idR] = elegir(a, c); this.obj(x, y, z, idR, r.cat, r.cat !== 'flores')
     }

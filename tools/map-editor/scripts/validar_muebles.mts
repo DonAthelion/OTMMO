@@ -23,6 +23,9 @@ import { fileURLToPath } from 'node:url'
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url))
 const REGLAS = JSON.parse(fs.readFileSync(path.join(AQUI, '../kit/reglas-muebles.json'), 'utf8'))
+const COMPUESTOS = JSON.parse(fs.readFileSync(path.join(AQUI, '../kit/reglas-compuestos.json'), 'utf8'))
+const POR_PIEZA = new Map<number, any[]>()
+for (const r of COMPUESTOS) for (const p of r.tiles) for (const id of p.ids) POR_PIEZA.set(id, [...(POR_PIEZA.get(id) ?? []), { r, p }])
 const N4: [string, number, number][] = [['N', 0, -1], ['S', 0, 1], ['E', 1, 0], ['O', -1, 0]]
 export const COLGAR_H: Record<number, number> = { 2929: 2931, 2910: 2908, 2597: 2602, 2596: 2601, 2599: 2600, 2928: 2930, 9517: 9516, 2603: 2604, 2671: 2672, 2677: 2678 }
 export const COLGAR_V: Record<number, number> = Object.fromEntries(Object.entries(COLGAR_H).map(([h, v]) => [v, +h]))
@@ -71,6 +74,11 @@ export function revisar(c: Ctx, reparar = false): { hallazgos: Hallazgo[]; arreg
       if (vistos.has(id)) { add('duplicado', () => quitar(t, k, 'duplicado')); continue }
       vistos.add(id)
       if (bloquea(id) && !c.esCambioPiso(id)) { bloqueos++; if (bloqueos > 1) { add('apilado', () => quitar(t, k, 'apilado')); continue } }
+      // Las mitades de armarios, sofás y otros compuestos deben tener pareja.
+      const composiciones = POR_PIEZA.get(id)
+      if (composiciones && !composiciones.some(({r,p}) => r.tiles.every((q:any) => q.ids.every((otro:number) => T(x-p.dx+q.dx,y-p.dy+q.dy,z)?.items.some((i:any)=>i.id===otro))))) {
+        add('compuesto_incompleto'); continue
+      }
       // colgados
       const colgado = COLGAR_H[id] !== undefined || COLGAR_V[id] !== undefined || (!!c.flags(id).hang && !!REGLAS.colgado[id])
       if (colgado) {
