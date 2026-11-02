@@ -1,6 +1,4 @@
--- 30-oct: solo en el navegador. En Windows este fondo cerraba el cliente al abrir (causa sin aislar): alli se queda el de
--- background.lua. Este archivo carga despues y, en la web, sus init/terminate/show/hide sustituyen a los de background.lua.
-if g_platform.getOSName() ~= 'browser' then return end
+-- Shared login scene for browser and desktop. Optional browser files must be checked before native reads.
 
 -- private variables
 local background
@@ -36,6 +34,9 @@ local entradaEvent = nil
 local function sinMovimiento()
     if g_settings.getBoolean('login-faro-quieto') then
         return true
+    end
+    if not g_resources.fileExists('/reducir-movimiento.txt') then
+        return false
     end
     local ok, txt = pcall(g_resources.readFileContents, '/reducir-movimiento.txt')
     return ok and type(txt) == 'string' and txt:sub(1, 1) == '1'

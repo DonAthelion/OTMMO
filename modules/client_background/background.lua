@@ -26,6 +26,9 @@ local function sinMovimiento()
     if g_settings.getBoolean('login-faro-quieto') then
         return true
     end
+    if not g_resources.fileExists('/reducir-movimiento.txt') then
+        return false
+    end
     local ok, txt = pcall(g_resources.readFileContents, '/reducir-movimiento.txt')
     return ok and type(txt) == 'string' and txt:sub(1, 1) == '1'
 end
