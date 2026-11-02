@@ -2,8 +2,10 @@
 -- (server/scripts/bola_cristal/bola_cristal.lua, opcode 166: ver su cabecera): quién puede mirar, la invitación, los
 -- límites y el RETRASO (el cliente no retrasa nada: los paquetes ya le llegan tarde).
 --   · Ventana de la bola (usar una bola de cristal en una casa): transmisiones que puedes mirar y «Mirar».
---   · Mirar: «V|nombre^invitación^retraso» -> sale de su personaje, entra como espectador («@livestream\n<invitación>»
+--   · Mirar: «V|nombre^invitación^retraso» -> suelta su personaje, entra como espectador («@livestream\n<invitación>»
 --     como sesión y el nombre del que transmite) y, con «Volver» o si el otro deja de transmitir, vuelve al suyo.
+--     Con «I|...^1» el personaje NO sale del juego: se queda quieto en su sitio con el símbolo de la bola (icono de
+--     criatura ICONO_MIRANDO, mirando.png) y al volver se reengancha donde estaba.
 --   · Transmitir (Más > Bola de cristal, o «!bola»): cualquiera o solo tu lista, la lista de permitidos y el
 --     indicador «Te están mirando: N» mientras transmites.
 -- Solo Lua: en Windows funciona igual (no hay C++ del cliente; la sesión «@livestream...» es una cadena más).
@@ -13,6 +15,9 @@ bolaController = Controller:new()
 
 local activo = false
 local RETRASO, MAX, MAXP = 25, 10, 30
+local QUEDARSE = false     -- el servidor deja al personaje en el mundo mientras se mira («I|...^1»)
+local ICONO_MIRANDO = 25   -- icono de criatura (categoría quests) de quien mira: lo pone el servidor, lo pinta este módulo
+local iconosOriginal = nil
 local ventana, transmitirV, indicador, barra = nil, nil, nil, nil
 local ultimo = nil       -- lo que se usó en el último login NORMAL (para volver)
 local loginOriginal = nil
@@ -172,7 +177,9 @@ end
 local function refrescarVentana()
     local w = ventana
     if not w then return end
-    w.explica:setText(('Ves lo mismo que ellos con %d s de retraso. Mientras miras, tu personaje sale del juego y no puedes moverte ni hablar.')
+    w.explica:setText((QUEDARSE
+        and 'Ves lo mismo que ellos con %d s de retraso. Mientras miras, tu personaje se queda quieto donde está, con una bola de cristal encima: nadie puede dañarlo ni moverlo, y tú no puedes moverte ni hablar hasta volver.'
+        or 'Ves lo mismo que ellos con %d s de retraso. Mientras miras, tu personaje sale del juego y no puedes moverte ni hablar.')
         :format(RETRASO))
     w.lista:destroyChildren()
     for _, f in ipairs(filas) do
@@ -332,6 +339,15 @@ function bolaController:onInit()
         end
     end
     connect(g_game, { onLoginError = fallo, onConnectionError = fallo })
+    -- Símbolo de quien está mirando una transmisión (su personaje sigue en el mundo): icono propio fuera del atlas
+    iconosOriginal = Creature.onIconsChange
+    Creature.onIconsChange = function(creature, icon, category, count)
+        if category == 0 and icon == ICONO_MIRANDO then
+            creature:setIconsTexture('/game_bola/mirando', torect('0 0 11 11'), 0)
+            return
+        end
+        if iconosOriginal then return iconosOriginal(creature, icon, category, count) end
+    end
 end
 
 function onOpcode(buffer)
@@ -339,6 +355,7 @@ function onOpcode(buffer)
     if c == 'I' then
         local a = partir(resto, '^')
         RETRASO, MAX, MAXP = tonumber(a[1]) or RETRASO, tonumber(a[2]) or MAX, tonumber(a[3]) or MAXP
+        QUEDARSE = a[4] == '1'
         activo = true
     elseif c == 'L' then
         abrirVentana(resto)
@@ -410,6 +427,7 @@ end
 function bolaController:onTerminate()
     ProtocolGame.unregisterExtendedOpcode(OPCODE)
     if loginOriginal then g_game.loginWorld = loginOriginal end
+    if iconosOriginal then Creature.onIconsChange = iconosOriginal iconosOriginal = nil end
     ocultarBarra()
     if puntoEv then removeEvent(puntoEv) puntoEv = nil end
     for _, w in ipairs({ ventana, transmitirV, indicador, barra }) do
