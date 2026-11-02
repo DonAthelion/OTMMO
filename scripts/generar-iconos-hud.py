@@ -235,6 +235,14 @@ def flecha_derecha(c):  # bloque de la bolsa plegado (desplegado = flecha_abajo)
     c.linea((10, 4.5), (14.5, 9), (10, 13.5))
 
 
+def oro(c):  # pila de monedas: oro de la cartera (ventana Personaje)
+    c.arco(3, 3, 15, 8.5, 0, 360)
+    c.arco(3, 6.5, 15, 12, 0, 180)
+    c.arco(3, 10, 15, 15.5, 0, 180)
+    c.linea((3, 5.75), (3, 12.75))
+    c.linea((15, 5.75), (15, 12.75))
+
+
 def calidad(c):  # gema; el botón la tiñe con el color de cada calidad
     c.poligono((5, 3.5), (13, 3.5), (16, 7), (9, 15.5), (2, 7))
     c.linea((2, 7), (16, 7), w=1.2)
@@ -300,7 +308,7 @@ def main():
                        ("orden-ataque", orden_ataque), ("orden-defensa", orden_defensa),
                        ("orden-armadura", orden_armadura), ("orden-vida", orden_vida), ("orden-mana", orden_mana),
                        ("flecha-arriba", flecha_arriba), ("flecha-abajo", flecha_abajo), ("flecha-derecha", flecha_derecha),
-                       ("calidad", calidad)]:
+                       ("calidad", calidad), ("oro", oro)]:
         c = Lienzo()
         fn(c)
         c.guardar(nombre)

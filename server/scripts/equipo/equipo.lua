@@ -775,8 +775,31 @@ local function enviarCatalogo(player)
 end
 
 local opcode = CreatureEvent("EquipoOpcode")
+-- Casillas de la bolsa (2-nov): ocupadas / total de la mochila de la espalda y TODAS las bolsas de dentro, abiertas o
+-- no (el cliente solo conoce las abiertas). «B» → «B|{"u":ocupadas,"t":total}».
+local function casillas(contenedor, cuenta)
+	cuenta.t = cuenta.t + contenedor:getCapacity()
+	cuenta.u = cuenta.u + contenedor:getSize()
+	for i = 0, contenedor:getSize() - 1 do
+		local item = contenedor:getItem(i)
+		if item and item:isContainer() then
+			casillas(item, cuenta)
+		end
+	end
+	return cuenta
+end
+
 function opcode.onExtendedOpcode(player, op, buffer)
-	if op ~= OPCODE or buffer ~= "P" then
+	if op ~= OPCODE then
+		return
+	end
+	if buffer == "B" then
+		local mochila = player:getSlotItem(CONST_SLOT_BACKPACK)
+		local c = (mochila and mochila:isContainer()) and casillas(mochila, { u = 0, t = 0 }) or { u = 0, t = 0 }
+		player:sendExtendedOpcode(OPCODE, string.format('B|{"u":%d,"t":%d}', c.u, c.t))
+		return
+	end
+	if buffer ~= "P" then
 		return
 	end
 	if not suscritos[player:getId()] then
