@@ -25,6 +25,9 @@ if [[ $GO -eq 0 ]]; then echo "EN SECO: no se ha hecho nada (añade --go)."; exi
 mkdir -p "$RESPALDO"
 cp -a "$WORLD"/. "$RESPALDO"/
 for a in "${ARCHIVOS[@]}"; do cp "$CAND/$a" "$WORLD/$a.nuevo" && mv -f "$WORLD/$a.nuevo" "$WORLD/$a"; done
+# Respawn mínimo de 2 min (decisión del usuario, 2-nov: 60-90 s se sentía muy rápido). El editor y los generadores
+# siguen escribiendo sus tiempos; aquí se suben los menores de 120 s. ponytail: piso fijo; por zona si hace falta.
+sed -i -E 's/spawntime="([0-9]|[1-9][0-9]|1[01][0-9])"/spawntime="120"/g' "$WORLD/otmmo-monster.xml"
 dc restart server
 for ((t = 0; t < 300; t += 5)); do
   if dc logs --since 6m --no-color server 2>/dev/null | grep -q 'server online'; then
