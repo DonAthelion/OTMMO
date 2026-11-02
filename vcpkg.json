@@ -57,6 +57,10 @@
     {
       "name": "angle",
       "platform": "windows"
+    },
+    {
+      "name": "webview2",
+      "platform": "windows"
     }
   ],
   "features": {

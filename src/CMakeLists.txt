@@ -537,6 +537,24 @@ endif()
 
 if(WIN32)
   set(SOURCE_FILES ${SOURCE_FILES} framework/platform/win32window.cpp)
+  # VALDREN: reproductor del tocadiscos dentro de la ventana (Microsoft Edge WebView2, puerto vcpkg «webview2»).
+  # Sin el SDK se compila igual, sin g_webview (el tocadiscos sigue con ValdrenLauncher).
+  find_package(unofficial-webview2 CONFIG QUIET)
+  if(TARGET unofficial::webview2::webview2)
+    set(OTCLIENT_WEBVIEW2 ON)
+    set(SOURCE_FILES ${SOURCE_FILES}
+      framework/platform/win32webview.cpp
+      framework/platform/webview2host.cpp)
+    # webview2host.cpp: WRL y WebView2.h, sin cabeceras del framework (ni PCH ni unity: `Windows` choca con const.h)
+    set_source_files_properties(framework/platform/webview2host.cpp PROPERTIES
+      SKIP_UNITY_BUILD_INCLUSION ON
+      SKIP_PRECOMPILE_HEADERS ON)
+    set_source_files_properties(framework/platform/win32webview.cpp PROPERTIES
+      SKIP_UNITY_BUILD_INCLUSION ON)
+    log_option_enabled("WebView2 (tocadiscos)")
+  else()
+    log_option_disabled("WebView2 (tocadiscos)")
+  endif()
 elseif(APPLE AND NOT ANDROID AND NOT WASM)
   set(SOURCE_FILES ${SOURCE_FILES}
           framework/platform/cocoawindow.mm
@@ -557,6 +575,11 @@ endif()
 add_library(otclient_core STATIC ${SOURCE_FILES})
 
 target_link_libraries(otclient_core PRIVATE unofficial::inih::inireader)
+
+if(OTCLIENT_WEBVIEW2)
+  target_compile_definitions(otclient_core PUBLIC OTCLIENT_WEBVIEW2=1)
+  target_link_libraries(otclient_core PUBLIC unofficial::webview2::webview2 version.lib ole32.lib shell32.lib advapi32.lib)
+endif()
 
 if(NOT MSVC AND CMAKE_INTERPROCEDURAL_OPTIMIZATION MATCHES "^(ON|1|TRUE)$")
   target_link_options(otclient_core PUBLIC -flto=auto)

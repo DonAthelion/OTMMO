@@ -21,6 +21,9 @@
  */
 
 #include "graphicalapplication.h"
+#ifdef OTCLIENT_WEBVIEW2
+#include <framework/platform/win32webview.h>
+#endif
 
 #include "asyncdispatcher.h"
 #include "clock.h"
@@ -126,6 +129,9 @@ void GraphicalApplication::terminate()
     // terminate graphics
     g_drawPool.terminate();
     g_graphics.terminate();
+#ifdef OTCLIENT_WEBVIEW2
+    g_webview.terminate(); // antes que la ventana de la que cuelga
+#endif
     g_window.terminate();
 
     m_terminated = true;

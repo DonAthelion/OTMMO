@@ -79,6 +79,9 @@ public:
     std::string getClipboardText() override;
     std::string getPlatformType() override;
 
+    // VALDREN: el reproductor del tocadiscos (win32webview) se cuelga de esta ventana como hija.
+    HWND getWindowHandle() const { return m_window; }
+
 protected:
     int internalLoadMouseCursor(const ImagePtr& image, const Point& hotSpot) override;
 

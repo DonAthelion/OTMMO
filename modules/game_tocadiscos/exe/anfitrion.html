@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tocadiscos &middot; VALDREN</title>
+<!--
+  Pagina anfitriona del tocadiscos en el cliente de Windows (Valdren.exe). La carga la vista WebView2 que el juego
+  pone como ventana hija suya (src/framework/platform/webview2host.cpp), servida desde disco como
+  https://tauri.localhost/anfitrion.html: es uno de los origenes que el reproductor publicado acepta como padre
+  (web/tocadiscos/reproductor.html, lista PADRES; el mismo que usa ValdrenLauncher).
+
+  Hace lo mismo que web/tocadiscos/puente.js con su iframe: mete el reproductor de YouTube (siempre visible, terminos
+  de la API) y le pasa los mensajes. Lo demas (que suena, donde va la ventana, plegado, cerrado) lo decide el modulo
+  Lua game_tocadiscos, que le habla por chrome.webview:
+    juego -> aqui: {tipo:'estado', ...} (lo mismo que estado.txt) y {tipo:'ajustes', plegado}
+    aqui -> juego: {tipo:'listo'} al cargar, y lo que manda el reproductor: orden, tamano, plegar, mover, cerrar, foco
+  Sin cancion no hay reproductor: el iframe se quita (no se esconde).
+  Solo ASCII en este archivo: el juego lo copia tal cual.
+-->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #10161C; }
+  iframe { display: block; border: 0; width: 388px; height: 0; background: transparent; color-scheme: normal; }
+</style>
+</head>
+<body>
+<script>
+(function () {
+  "use strict";
+  var ORIGEN = "https://play.valdren-online.com";
+  var PAG = ORIGEN + "/tocadiscos/reproductor.html?modo=iframe";
+  var wv = window.chrome && window.chrome.webview;
+  if (!wv) return;
+  var marco = null, listo = false, ultimo = null, ajustes = null;
+
+  function aJuego(m) { try { wv.postMessage(JSON.stringify(m)); } catch (e) {} }
+  function aMarco(m) { if (marco && listo) marco.contentWindow.postMessage(m, ORIGEN); }
+  function abrir() {
+    if (marco) return;
+    marco = document.createElement("iframe");
+    marco.setAttribute("allow", "autoplay; encrypted-media");
+    marco.setAttribute("title", "Tocadiscos");
+    marco.src = PAG;
+    listo = false;
+    document.body.appendChild(marco);
+  }
+  function quitar() { if (marco) { marco.remove(); marco = null; listo = false; } }
+  // lo que lleva sonando se calculo cuando el juego lo mando: se suma lo que tardo en llegar
+  function enviarEstado() {
+    if (!ultimo) return;
+    var m = Object.assign({}, ultimo.m);
+    if (m.ms) m.ms = String(+m.ms + (Date.now() - ultimo.t));
+    aMarco(m);
+  }
+
+  wv.addEventListener("message", function (ev) {
+    var m = ev.data;
+    if (!m || typeof m !== "object") return;
+    if (m.tipo === "estado") {
+      var hay = m.estado === "suena" || m.estado === "silenciado" || m.estado === "otros";
+      if (!hay) { ultimo = null; quitar(); return; }
+      ultimo = { m: m, t: Date.now() };
+      abrir();
+      enviarEstado();
+    } else if (m.tipo === "ajustes") {
+      ajustes = m;
+      aMarco(m);
+    }
+  });
+
+  window.addEventListener("message", function (ev) {
+    if (!marco || ev.source !== marco.contentWindow || ev.origin !== ORIGEN) return;
+    var m = ev.data;
+    if (!m || typeof m !== "object") return;
+    if (m.tipo === "hola") {
+      listo = true;
+      if (ajustes) aMarco(ajustes);
+      enviarEstado();
+      return;
+    }
+    if (m.tipo === "tamano") {
+      marco.style.width = Math.min(420, m.w | 0) + "px";
+      marco.style.height = Math.min(480, m.h | 0) + "px";
+      aJuego({ tipo: "tamano", w: Math.min(420, m.w | 0), h: Math.min(480, m.h | 0) });
+      return;
+    }
+    if (m.tipo === "orden" && typeof m.texto === "string") aJuego({ tipo: "orden", texto: m.texto.slice(0, 400) });
+    else if (m.tipo === "plegar") aJuego({ tipo: "plegar", valor: m.valor === true });
+    else if (m.tipo === "mover") aJuego({ tipo: "mover", dx: +m.dx || 0, dy: +m.dy || 0, fin: m.fin === true });
+    else if (m.tipo === "cerrar") aJuego({ tipo: "cerrar", clave: String(m.clave || "").slice(0, 40) });
+    else if (m.tipo === "foco") aJuego({ tipo: "foco" });
+  });
+
+  aJuego({ tipo: "listo" });
+})();
+</script>
+</body>
+</html>
