@@ -801,15 +801,18 @@ end
 arranque:register()
 
 local portal = MoveEvent()
-function portal.onStepIn(creature, item, position, fromPosition)
+local function entrarPortal(creature, item, position, fromPosition)
 	local player = creature:getPlayer()
 	if player and not Dungeon.volver(player, "fortaleza") then
 		Sala.pedir(player, FICHA)
 	end
 	return true
 end
+portal.onStepIn = entrarPortal
 portal:type("stepin")
 portal:aid(CFG.AID_PORTAL)
+PortalesUso = PortalesUso or {} -- viaje.lua: el portal no se atraviesa, se usa (clic) y llama a esto
+PortalesUso[CFG.AID_PORTAL] = entrarPortal
 portal:register()
 
 local salida = MoveEvent()

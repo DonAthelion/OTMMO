@@ -502,6 +502,7 @@ arranque:register()
 -- cripta/cripta.lua y pvp/arena.lua justo antes de teleportar. El buscador entra por Dungeon.entrar: tambien la ve.
 -- "Q|clave^x^y^z~...": portales de entrada de las dungeons; el cliente les pinta encima su portal animado.
 V.ESCENA_MS = 2600
+V.PORTAL_SOLIDO = 43691 -- portal de Tibia (unpass + usable) encima de cada entrada de dungeon
 V.PORTALES = {
 	{ "fortaleza", 1178, 1400, 7 }, { "gorruk", 1640, 1121, 10 }, { "cripta", 1556, 1432, 7 }, { "abadia", 1402, 2174, 7 },
 	{ "bastion", 870, 2163, 7 }, { "fundicion", 1330, 2868, 7 }, { "santuario", 178, 2792, 7 }, { "archivo", 2410, 1338, 7 },
@@ -530,8 +531,13 @@ function revisarPortales.onStartup()
 	addEvent(function()
 		local faltan = {}
 		for _, q in ipairs(V.PORTALES) do
-			local t = Tile(Position(q[2], q[3], q[4]))
-			if not (t and t:getItemById(1949)) then faltan[#faltan + 1] = q[1] end
+			local pos = Position(q[2], q[3], q[4])
+			local t = Tile(pos)
+			if not (t and t:getItemById(1949)) then
+				faltan[#faltan + 1] = q[1]
+			elseif not t:getItemById(V.PORTAL_SOLIDO) then
+				Game.createItem(V.PORTAL_SOLIDO, 1, pos) -- no se atraviesa: hay que usarlo
+			end
 		end
 		if #faltan > 0 then
 			logger.warn("[Viaje] portales sin el objeto 1949 en su casilla: {}", table.concat(faltan, ", "))
@@ -542,6 +548,21 @@ function revisarPortales.onStartup()
 	return true
 end
 revisarPortales:register()
+
+-- Los portales de dungeon no se atraviesan: encima del 1949 (el que tiene el actionid de cada dungeon) va el portal de
+-- Tibia 43691, que bloquea el paso y se usa con clic. El cliente lo tapa con el portal del color de su tramo.
+-- Cada dungeon apunta su entrada en PortalesUso[actionid] (la misma función que su onStepIn).
+local usarPortal = Action()
+function usarPortal.onUse(player, item, fromPosition, target, toPosition)
+	local t = Tile(item:getPosition())
+	local base = t and t:getItemById(1949)
+	local entrar = base and PortalesUso and PortalesUso[base:getActionId()]
+	if not entrar then return false end
+	entrar(player, base, base:getPosition(), player:getPosition())
+	return true
+end
+usarPortal:id(V.PORTAL_SOLIDO)
+usarPortal:register()
 
 -- -- PvP reciente, opcode y entrada -------------------------------------------------------------------------------
 local function jugadorDe(c)
