@@ -45,6 +45,9 @@
 #include "framework/html/htmlmanager.h"
 #include "framework/input/mouse.h"
 #include "framework/platform/platformwindow.h"
+#ifdef OTCLIENT_WEBVIEW2
+#include "framework/platform/win32webview.h"
+#endif
 #include "framework/ui/ui.h"
 #endif
 
@@ -438,6 +441,22 @@ void Application::registerLuaFunctions()
     g_lua.bindSingletonFunction("g_window", "hasFocus", &PlatformWindow::hasFocus, &g_window);
     g_lua.bindSingletonFunction("g_window", "getDisplayDensity", &PlatformWindow::getDisplayDensity, &g_window);
     g_lua.bindSingletonFunction("g_window", "setKeyDelay", &PlatformWindow::setKeyDelay, &g_window);
+
+#ifdef OTCLIENT_WEBVIEW2
+    // VALDREN: reproductor del tocadiscos dentro de la ventana (WebView2). Solo existe en Windows con el SDK.
+    g_lua.registerSingletonClass("g_webview");
+    g_lua.bindSingletonFunction("g_webview", "isAvailable", &Win32WebView::isAvailable, &g_webview);
+    g_lua.bindSingletonFunction("g_webview", "getVersion", &Win32WebView::getVersion, &g_webview);
+    g_lua.bindSingletonFunction("g_webview", "open", &Win32WebView::open, &g_webview);
+    g_lua.bindSingletonFunction("g_webview", "close", &Win32WebView::close, &g_webview);
+    g_lua.bindSingletonFunction("g_webview", "isOpen", &Win32WebView::isOpen, &g_webview);
+    g_lua.bindSingletonFunction("g_webview", "postMessage", &Win32WebView::postMessage, &g_webview);
+    g_lua.bindSingletonFunction("g_webview", "setBounds", &Win32WebView::setBounds, &g_webview);
+    g_lua.bindSingletonFunction("g_webview", "setVisible", &Win32WebView::setVisible, &g_webview);
+    g_lua.bindSingletonFunction("g_webview", "getScale", &Win32WebView::getScale, &g_webview);
+    g_lua.bindSingletonFunction("g_webview", "focusGame", &Win32WebView::focusGame, &g_webview);
+    g_lua.bindSingletonFunction("g_webview", "returnFocus", &Win32WebView::returnFocus, &g_webview);
+#endif
 
     // Input
     g_lua.registerSingletonClass("g_mouse");
