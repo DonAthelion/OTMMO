@@ -117,6 +117,10 @@ jobs:
           Get-ChildItem exe-cache -File | Where-Object Extension -eq '.dll' | Copy-Item -Destination $out
           Copy-Item exe-cache/otclient.exe "$out/Valdren.exe"
           foreach ($d in 'data', 'modules', 'mods') { Copy-Item -Recurse $d "$out/$d" }
+          # Same optional build stamp as the web client; generate it for Windows too.
+          (Get-Date).ToUniversalTime().ToString('dd-MM-yyyy HH:mm UTC') |
+            Set-Content -Encoding ascii "$out/data/version-cliente.txt"
+          if (-not (Test-Path "$out/data/version-cliente.txt")) { throw 'Falta el sello del cliente' }
           foreach ($f in 'init.lua', 'otclientrc.lua', 'cacert.pem', 'config.ini', 'LICENSE') { Copy-Item $f $out }
           # Restos de desarrollo que no deben ir al jugador.
           Get-ChildItem -Recurse -Force $out -Include '.gitignore', '*.bak*' | Remove-Item -Force

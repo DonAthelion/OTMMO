@@ -993,8 +993,14 @@ function adminController:onInit()
     montarArticulos()
     montarHechizos()
     montarTalentos()
-    local ok, v = pcall(g_resources.readFileContents, '/data/version-cliente.txt')
-    ventana.version:setText('Cliente: ' .. (ok and v and v:gsub('%s+$', '') or 'sin sello (compilado a mano)'))
+    -- Optional build stamp: missing on older Windows packages. Avoid raising a
+    -- native exception just to detect an absent file (LuaJIT/Win64 unwinding).
+    local version = 'sin sello (compilado a mano)'
+    if g_resources.fileExists('/data/version-cliente.txt') then
+        local ok, v = pcall(g_resources.readFileContents, '/data/version-cliente.txt')
+        if ok and v then version = v:gsub('%s+$', '') end
+    end
+    ventana.version:setText('Cliente: ' .. version)
     ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
     if g_game.isOnline() then -- recargado a mitad de partida
         self:onGameStart()
