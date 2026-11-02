@@ -103,7 +103,9 @@ Blessings.DropLoot = function(player, corpse, chance, skulled)
 	math.randomseed(os.time())
 	chance = chance * multiplier
 	Blessings.DebugPrint("DropLoot chance " .. chance)
-	for i = CONST_SLOT_HEAD, CONST_SLOT_AMMO do
+	-- OT-MMO (2-nov): al morir solo se pierde la mochila con lo que lleva dentro; el equipo puesto (armas, armadura,
+	-- carcaj, anillo, amuleto) se queda siempre. Las bendiciones siguen bajando la probabilidad de perder la mochila.
+	for _, i in ipairs({ CONST_SLOT_BACKPACK }) do
 		local item = player:getSlotItem(i)
 		if item then
 			local thisChance = item:isContainer() and chance or (chance / 10)
