@@ -20,7 +20,6 @@
 hudController = Controller:new()
 
 local CLASES = { [1] = 'Guardián', [2] = 'Cazador', [3] = 'Hechicero', [4] = 'Druida', [6] = 'Brujo', [7] = 'Bardo', [8] = 'Gunslinger' } -- vocación del cliente
-local ORO = { [3031] = 1, [3035] = 100, [3043] = 10000 }
 local MAX_BOLSAS = 6
 
 local personaje, bolsas, micromenu, marcoMapa = nil, nil, nil, nil
@@ -28,6 +27,9 @@ local contadoresEvento = nil
 local nuestros = {} -- [containerId] = Container: contenedores que muestra la bolsa unificada
 local pendientes = {} -- ids de objeto (bolsas) que pedimos abrir y aún no llegan
 local abiertasPorBolsa = {} -- [x:y:z de la casilla] = true: sub-bolsas ya pedidas
+-- [claveObjeto] = true: bolsas cerradas a mano con clic derecho (no se reabren solas).
+-- ponytail: la clave lleva la casilla; si la bolsa se mueve de sitio, vuelve a abrirse sola
+local bolsasCerradas = {}
 local refrescoProgramado = nil
 local todos = {} -- [containerId] = Container: todo lo abierto (para adoptar la mochila abierta al entrar)
 local botones = {}
@@ -300,11 +302,27 @@ local STATS = {
 local NOMBRE = {} -- [col] = etiqueta
 for _, s in ipairs(STATS) do if s then NOMBRE[s[1]] = s[2] end end
 local PIEZA = { 'armadura', 'defensa', 'ataque' }
+local GRUPOS_STATS = { -- panel de Detalle: { título, columnas... }
+    { 'Habilidades', 'nivel_magico', 'distancia', 'cuerpo', 'escudo' },
+    { 'Combate', 'armadura', 'defensa', 'ataque' },
+    { 'Contra jugadores', 'templanza', 'ferocidad' },
+}
 local RANURA = { cabeza = { InventorySlotHead }, collar = { InventorySlotNeck }, cuerpo = { InventorySlotBody },
     piernas = { InventorySlotLeg }, pies = { InventorySlotFeet }, anillo = { InventorySlotFinger },
     mano = { InventorySlotLeft, InventorySlotRight }, municion = { InventorySlotAmmo } }
 local ultimasStats = nil -- lo último que mandó el servidor (para pintar el resumen si se rehace)
 local catalogo, calidades = {}, {} -- del servidor: [id] = { r, n, k, b, v } · [calidad] = { m, x }
+
+-- Casillas ocupadas / total de TODA la bolsa, también las bolsas cerradas (el cliente solo ve las abiertas): las cuenta
+-- el servidor («B», equipo.lua). Como mucho una petición cada 300 ms.
+local ultimaCasillas = 0
+local function pedirCasillas()
+    local protocolo = g_game.getProtocolGame()
+    if protocolo and g_clock.millis() - ultimaCasillas > 300 then
+        ultimaCasillas = g_clock.millis()
+        protocolo:sendExtendedOpcode(OPCODE, 'B')
+    end
+end
 
 local function pedirStats()
     local protocolo = g_game.getProtocolGame()
@@ -327,19 +345,36 @@ local function pintarStats(d)
     ultimasStats = d
     for col, v in pairs(d.s or {}) do
         for _, panel in ipairs({ personaje.stats, personaje.resumen }) do
-            local fila = panel:getChildById(col)
+            local fila = panel:recursiveGetChildById(col) -- en estadísticas las filas van dentro de su pozo
             if fila then pintarFila(fila, col, v) end
         end
     end
-    personaje.puntuacion:setText(tostring(d.p or 0))
 end
 
 -- 2-nov: resumen fijo en la columna central (capacidad de carga, vida, maná, velocidad; la stat principal de la clase
 -- va solo en el detalle) y detalle plegable a la derecha.
 local RESUMEN = { 'capacidad', 'vida', 'mana', 'velocidad' }
 
+local ORO = { [3031] = 1, [3035] = 100, [3043] = 10000 } -- valor en monedas de oro
+
+-- Identifica una bolsa entre sesiones (plegado y orden): id del objeto contenedor + nombre.
+local function claveBolsa(c)
+    return tostring(c:getContainerItem() and c:getContainerItem():getId() or 0) .. ':' .. (c:getName() or '')
+end
+
 local function miles(n)
     return (tostring(math.floor(n)):reverse():gsub('(%d%d%d)', '%1.'):reverse():gsub('^%.', ''))
+end
+
+local ICONO = { vida = 'corazon', mana = 'gota' } -- 12 px, en su color (generar-iconos-hud.py)
+local ANCHO_CARGA = 204 -- ponytail: ancho del resumen (fondo 220 - 2 x 8 del pozo); si cambia, cambiar aquí
+local ultimoTotal = 0 -- último total de carga distinto de 0
+
+local function pieza(padre, props)
+    local w = g_ui.createWidget('UIWidget', padre)
+    w:setPhantom(true)
+    for k, v in pairs(props) do w['set' .. k](w, v) end
+    return w
 end
 
 armarResumen = function()
@@ -349,6 +384,22 @@ armarResumen = function()
         fila:setId(col)
         fila.etiqueta:setText(col == 'capacidad' and 'Capacidad' or NOMBRE[col])
         fila.valor:setText('-')
+        if ICONO[col] then -- vida y maná con su ícono de color: se leen de reojo
+            local ic = pieza(fila, { ImageSource = '/images/game/hud/iconos/' .. ICONO[col], Size = { width = 12, height = 12 } })
+            ic:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+            ic:addAnchor(AnchorVerticalCenter, 'parent', AnchorVerticalCenter)
+            fila.etiqueta:setMarginLeft(18)
+        elseif col == 'capacidad' then -- barra de carga de 3 px bajo la fila
+            fila:setHeight(28)
+            local barra = pieza(fila, { Id = 'barra', Height = 3, BackgroundColor = OtmmoTheme.color.bg })
+            barra:addAnchor(AnchorBottom, 'parent', AnchorBottom)
+            barra:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+            barra:addAnchor(AnchorRight, 'parent', AnchorRight)
+            local lleno = pieza(barra, { Id = 'lleno', Width = 0, BackgroundColor = OtmmoTheme.color.accent })
+            lleno:addAnchor(AnchorTop, 'parent', AnchorTop)
+            lleno:addAnchor(AnchorBottom, 'parent', AnchorBottom)
+            lleno:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+        end
     end
     if ultimasStats then pintarStats(ultimasStats) end
 end
@@ -359,17 +410,30 @@ pintarCarga = function()
     local fila = personaje and p and personaje.resumen:getChildById('capacidad')
     if not fila then return end
     local libre, total = p:getFreeCapacity(), p:getTotalCapacity()
-    fila.valor:setText(miles(libre) .. ' / ' .. miles(total))
-    fila.valor:setColor((total > 0 and libre / total <= 0.2) and '#C94242' or OtmmoTheme.color.text)
+    -- a veces llega un total 0 (uno de los tres mensajes que lo fijan, protocolgameparse.cpp): se usa el último bueno.
+    -- ponytail: el origen del 0 en el protocolo queda sin tocar; investigarlo si afecta a otros módulos
+    if total > 0 then ultimoTotal = total else total = ultimoTotal end
+    fila.valor:setText(total > 0 and (miles(libre) .. ' / ' .. miles(total)) or miles(libre))
+    local justa = total > 0 and libre / total <= 0.2
+    fila.valor:setColor(justa and OtmmoTheme.color.hp or OtmmoTheme.color.text)
+    if fila.barra then
+        fila.barra:setVisible(total > 0)
+    end
+    if fila.barra and total > 0 then -- lo que ya cargas (no lo libre), en rojo con 20 % libre o menos
+        fila.barra.lleno:setWidth(total > 0 and math.floor(ANCHO_CARGA * (total - libre) / total) or 0)
+        fila.barra.lleno:setBackgroundColor(justa and OtmmoTheme.color.hp or OtmmoTheme.color.accent)
+    end
     fila:setTooltip('Carga libre / total (oz)')
 end
 
--- «Detalle» cambia el resumen por las stats completas (con scroll) en el mismo sitio; la ventana no cambia de tamaño.
+-- 2-nov (pedido del usuario): «Detalle» ensancha la ventana hacia la izquierda (está anclada por la derecha) y muestra
+-- las stats completas en una columna a la derecha del equipo; «Ocultar» la devuelve a su ancho.
+local ANCHO = { plegada = 624, desplegada = 832 } -- desplegada = + stats (196) + hueco (12)
 local function aplicarDetalle(abierto)
     if not personaje then return end
-    personaje.resumen:setVisible(not abierto)
     personaje.stats:setVisible(abierto)
-    personaje.scrollStats:setVisible(abierto)
+    personaje:setWidth(abierto and ANCHO.desplegada or ANCHO.plegada)
+    personaje.fondo:setMarginRight(abierto and (12 + 196 + 12) or 12) -- 12 = aire del panel central
     personaje.detalleBoton:setText(abierto and 'Ocultar' or 'Detalle')
 end
 
@@ -432,6 +496,8 @@ local function onOpcode(protocol, opcode, buffer)
         programarPintado() -- los tooltips de la bolsa dependen del catálogo
     elseif tipo == 'D' then
         pintarStats(d)
+    elseif tipo == 'B' and personaje then
+        personaje.cartera.cuenta:setText(string.format('%d/%d', tonumber(d.u) or 0, tonumber(d.t) or 0))
     end
 end
 
@@ -528,7 +594,7 @@ function abrirSubBolsas()
     for _, c in ipairs(lista) do
         for _, it in ipairs(c:getItems()) do
             if total >= MAX_BOLSAS then return end
-            if it:isContainer() and not vivas[claveObjeto(it)] then
+            if it:isContainer() and not vivas[claveObjeto(it)] and not bolsasCerradas[claveObjeto(it)] then
                 -- se pide si no hay un contenedor vivo para esa bolsa (y no se pidió hace menos de 3 s)
                 local k = claveDe(it:getPosition())
                 if g_clock.millis() - (abiertasPorBolsa[k] or -10000) > 3000 then
@@ -558,6 +624,18 @@ local function pintarBolsas()
     panel:destroyChildren()
     local usadas, total, oro = 0, 0, 0
     local lista = contenedores()
+    local abiertas = {} -- [claveObjeto de la bolsa] = su contenedor vivo
+    for _, c in ipairs(lista) do abiertas[claveObjeto(c:getContainerItem())] = c end
+    -- 2-nov (pedido del usuario): orden elegido arrastrando la cabecera (otmmoBolsasOrden: clave -> puesto); las que no
+    -- tienen puesto van al final por id. ponytail: dos bolsas iguales (mismo id y nombre) comparten puesto.
+    local orden, base = g_settings.getNode('otmmoBolsasOrden') or {}, {}
+    for i, c in ipairs(lista) do base[c] = i end
+    table.sort(lista, function(a, b)
+        local pa = tonumber(orden[claveBolsa(a)]) or (1000 + base[a])
+        local pb = tonumber(orden[claveBolsa(b)]) or (1000 + base[b])
+        if pa ~= pb then return pa < pb end
+        return base[a] < base[b]
+    end)
     -- 2-nov: un bloque por contenedor (cabecera + casillas en filas de 8); contenedores() ya viene por id, así que la
     -- mochila de la espalda (la primera que se abre) sale arriba
     local plegadas = g_settings.getNode('otmmoBolsasPlegadas') or {}
@@ -568,15 +646,65 @@ local function pintarBolsas()
         cab.icono:setItem(c:getContainerItem())
         cab.titulo:setText(((c:getName() or 'Bolsa'):gsub('^%l', string.upper)))
         -- plegado / desplegado por contenedor (id del objeto + nombre), recordado entre sesiones; desplegado por defecto
-        local clave = tostring(c:getContainerItem() and c:getContainerItem():getId() or 0) .. ':' .. (c:getName() or '')
+        local clave = claveBolsa(c)
+        bloque.clave = clave
         local function aplicar(plegado)
             bloque.rejilla:setVisible(not plegado)
-            bloque:setHeight(plegado and 36 or (40 + math.ceil(cap / 8) * 36))
+            bloque:setHeight(plegado and 30 or (44 + math.ceil(cap / 8) * 36))
             cab.signo:setText(plegado and '+' or '-')
-            cab:setTooltip(plegado and 'Desplegar' or 'Plegar')
+            cab:setTooltip((plegado and 'Clic: desplegar' or 'Clic: plegar') .. ' · Arrastra para ordenar')
         end
         aplicar(plegadas[clave] == true)
-        cab.onClick = function()
+        cab.casillaBolsa = true -- el repintado espera mientras se arrastra
+        cab.onDragEnter = function(self)
+            self.arrastrando = true
+            bloque:setOpacity(0.5)
+            return true
+        end
+        cab.onDragMove = function(self, pos)
+            -- línea de acento arriba o abajo de la tarjeta de destino: la misma mitad con la que se suelta
+            for _, b in ipairs(panel:getChildren()) do
+                b:setBorderWidth(1)
+                b:setBorderColor(OtmmoTheme.color.border)
+                b:setBorderColorTop(OtmmoTheme.color.borderHover)
+                local r = b:getRect()
+                if b ~= bloque and pos.y >= r.y and pos.y < r.y + r.height then
+                    if pos.y < r.y + r.height / 2 then
+                        b:setBorderWidthTop(2)
+                        b:setBorderColorTop(OtmmoTheme.color.accent)
+                    else
+                        b:setBorderWidthBottom(2)
+                        b:setBorderColorBottom(OtmmoTheme.color.accent)
+                    end
+                end
+            end
+            return true
+        end
+        cab.onDragLeave = function(self, _, pos)
+            bloque:setOpacity(1)
+            local claves, puesto = {}, nil
+            for _, b in ipairs(panel:getChildren()) do
+                b:setBorderWidth(1)
+                b:setBorderColor(OtmmoTheme.color.border)
+                b:setBorderColorTop(OtmmoTheme.color.borderHover)
+                if b ~= bloque then
+                    table.insert(claves, b.clave)
+                    local r = b:getRect()
+                    if not puesto and pos and pos.y < r.y + r.height / 2 then puesto = #claves end
+                end
+            end
+            table.insert(claves, puesto or (#claves + 1), clave)
+            local n = {}
+            for i, cl in ipairs(claves) do n[cl] = i end
+            g_settings.setNode('otmmoBolsasOrden', n)
+            programarPintado()
+            return true
+        end
+        cab.onClick = function(self)
+            if self.arrastrando then -- soltar tras arrastrar no pliega
+                self.arrastrando = nil
+                return true
+            end
             local n = g_settings.getNode('otmmoBolsasPlegadas') or {}
             n[clave] = not n[clave] or nil
             g_settings.setNode('otmmoBolsasPlegadas', n)
@@ -595,13 +723,25 @@ local function pintarBolsas()
                 usadas = usadas + 1
                 oro = oro + (ORO[it:getId()] or 0) * it:getCount()
                 if it:isContainer() then
-                    -- ya se muestra su contenido aquí: el clic derecho no la abre encima de la mochila
+                    -- 2-nov (pedido del usuario): clic derecho abre o cierra su tarjeta (no la abre encima de la mochila)
+                    local k = claveObjeto(it)
+                    local abierta = abiertas[k]
                     w.onMouseRelease = function(self, pos, boton)
-                        if boton == MouseRightButton then return true end
-                        return UIItem.onMouseRelease(self, pos, boton)
+                        if boton ~= MouseRightButton then return UIItem.onMouseRelease(self, pos, boton) end
+                        if abierta and not abierta:isClosed() then
+                            bolsasCerradas[k] = true
+                            g_game.close(abierta)
+                        else
+                            bolsasCerradas[k] = nil
+                            abiertasPorBolsa[claveDe(it:getPosition())] = g_clock.millis()
+                            pendientes[#pendientes + 1] = it:getId()
+                            g_game.open(it, nil)
+                        end
+                        return true
                     end
                     w:setBorderWidth(1)
-                    w:setBorderColor(OtmmoTheme.color.borderHover)
+                    w:setBorderColor(abierta and OtmmoTheme.color.accent or OtmmoTheme.color.borderHover)
+                    w:setTooltip(abierta and 'Clic derecho: cerrar' or 'Clic derecho: abrir')
                 elseif catalogo[tostring(it:getId())] then
                     w:setTooltip(textoComparar(it))
                     w.onMouseRelease = function(self, pos, boton)
@@ -616,7 +756,7 @@ local function pintarBolsas()
                 w:setOpacity(0.55)
             end
         end
-        cab.cuenta:setText(string.format('%d / %d', ocupadas, cap))
+        cab.cuenta:setText(string.format('%d/%d', ocupadas, cap))
     end
     bolsas.vacio:setVisible(#lista == 0)
     if #lista == 0 and mochilaEspalda() then
@@ -630,8 +770,9 @@ local function pintarBolsas()
     else
         bolsas.vacio:setText('No llevas mochila: equipa una en la espalda (ventana Personaje, I).')
     end
-    bolsas.oro:setText(tostring(oro))
-    bolsas.cuenta:setText(string.format('%d / %d', usadas, total))
+    bolsas.cartera.oro:setText(miles(oro))
+    bolsas.cartera.cuenta:setText(string.format('%d/%d', usadas, total)) -- provisional: la respuesta «B» la pisa
+    pedirCasillas()
 end
 
 function programarPintado()
@@ -936,15 +1077,18 @@ function hudController:onGameStart()
         personaje.cerrar.onClick = togglePersonaje
         personaje:hide()
         bolsas = personaje -- la bolsa es la columna derecha de Personaje
-        for _, s in ipairs(STATS) do
-            if s then
-                local fila = g_ui.createWidget('FilaStat', personaje.stats)
-                fila:setId(s[1])
-                fila.etiqueta:setText(s[2])
+        -- columna de estadísticas por grupos; vida, maná y velocidad ya están en el resumen y no se repiten
+        local tips = {}
+        for _, s in ipairs(STATS) do if s and s[3] then tips[s[1]] = s[3] end end
+        local pozo = personaje.stats.pozo -- un solo bloque; los grupos, separados por un divisor
+        for i, g in ipairs(GRUPOS_STATS) do
+            if i > 1 then g_ui.createWidget('GameDivider', pozo):setMarginTop(4) end
+            for j = 2, #g do
+                local fila = g_ui.createWidget('FilaStat', pozo)
+                fila:setId(g[j])
+                fila.etiqueta:setText(NOMBRE[g[j]])
                 fila.valor:setText('-')
-                if s[3] then fila:setTooltip(s[3]) end
-            else
-                g_ui.createWidget('GameDivider', personaje.stats):setMarginTop(4)
+                if tips[g[j]] then fila:setTooltip(tips[g[j]]) end
             end
         end
         personaje.detalleBoton.onClick = alternarDetalle
@@ -1016,7 +1160,7 @@ end
 function hudController:onGameEnd()
     removeEvent(contadoresEvento)
     if modules.client_topmenu then modules.client_topmenu.show() end
-    nuestros, pendientes, abiertasPorBolsa, todos = {}, {}, {}, {}
+    nuestros, pendientes, abiertasPorBolsa, todos, bolsasCerradas = {}, {}, {}, {}, {}
     catalogo, calidades = {}, {} -- el servidor lo manda otra vez en la sesión nueva
     if personaje then personaje:hide() end
     if bolsas then bolsas:hide() end

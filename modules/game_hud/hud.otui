@@ -97,24 +97,34 @@ MarcoMinimapa < GameHudPanel
 
 CasillaBolsa < GameItemSlot
 
-// 2-nov: un bloque por contenedor de la bolsa, como card (fondo y borde propios, padding 8): cabecera clicable (ícono,
-// nombre, ocupadas / capacidad y «-» / «+») que pliega / despliega la rejilla de casillas en filas de 8. El alto y el
-// estado los pone game_hud.pintarBolsas (36 plegado; 40 + filas x 36 desplegado).
+// 2-nov (pasada Impeccable + Taste): un bloque por contenedor, superficie bg-2 con borde de 1 px sobre el suelo de la
+// ventana. Cabecera de 28 px en tono surface (un escalón más claro, hover surface-hover) con ícono, nombre en SemiBold,
+// ocupadas/capacidad y «-» / «+»; clic pliega / despliega, arrastrar reordena (game_hud.pintarBolsas). Rejilla de 8
+// columnas con 8 px de aire. Alto: 30 plegado; 44 + filas x 36 desplegado (padding 1 = dentro del borde).
 BloqueBolsa < Panel
-  height: 76
+  height: 30
   background-color: $otmmo-bg-2
   border-width: 1
   border-color: $otmmo-border
-  padding: 8
+  border-color-top: $otmmo-border-hover
+  padding: 1
 
   UIWidget
     id: cabecera
     anchors.top: parent.top
     anchors.left: parent.left
     anchors.right: parent.right
-    height: 20
+    height: 28
+    padding-left: 8
+    padding-right: 8
+    background-color: $otmmo-surface
+    border-width-bottom: 1
+    border-color-bottom: $otmmo-border
     change-cursor-image: true
     cursor: pointer
+    draggable: true
+    $hover:
+      background-color: $otmmo-surface-hover
 
     UIItem
       id: icono
@@ -128,25 +138,27 @@ BloqueBolsa < Panel
       id: titulo
       anchors.left: icono.right
       anchors.verticalCenter: parent.verticalCenter
-      margin-left: 6
+      margin-left: 8
+      ttf-font: $otmmo-font-strong
       phantom: true
 
     Label
       id: signo
       anchors.right: parent.right
       anchors.verticalCenter: parent.verticalCenter
-      width: 14
+      width: 12
       text-align: center
-      ttf-font: $otmmo-font-strong
-      ttf-font-size: 16
+      ttf-font: $otmmo-font
+      ttf-font-size: $otmmo-size-md
       color: $otmmo-text-2
       phantom: true
 
-    GameTextMuted
+    GameNumber
       id: cuenta
       anchors.right: signo.left
       anchors.verticalCenter: parent.verticalCenter
-      margin-right: 6
+      margin-right: 8
+      color: $otmmo-text-2
       phantom: true
 
   Panel
@@ -155,7 +167,11 @@ BloqueBolsa < Panel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.bottom: parent.bottom
-    margin-top: 6
+    margin: 4
+    padding: 4
+    background-color: $otmmo-bg
+    border-width-top: 1
+    border-color-top: #0A0F13
     layout:
       type: grid
       cell-size: 34 34
@@ -188,63 +204,65 @@ FilaStat < Panel
     ttf-font-size: $otmmo-size-xs
     phantom: true
 
-// 29-oct (pedido del usuario): Personaje unificado como en WoW. 2-nov: marco FINO de VALDREN (marco-fino de game_viaje)
-// con padding 24 (los hijos se anclan a parent sin márgenes grandes); FIJA en la columna derecha (no se arrastra ni
-// cambia de tamaño; la coloca game_hud.acomodarDerecha); bolsa a la izquierda en cards por contenedor (plegables con
-// «-» / «+»); en el centro el equipo arriba y debajo nombre, «Nivel N · Clase» y el resumen (capacidad, vida, maná,
-// velocidad); «Detalle» cambia el resumen por las stats completas (opcode 143, server equipo.lua) con scroll, en el
-// mismo sitio; «Ocultar» lo devuelve (game_hud.alternarDetalle).
+// 2-nov: pozo del panel de estadísticas (un tono más hundido, sombra de 1 px arriba), a toda la altura
+PozoStats < Panel
+  padding: 8
+  background-color: $otmmo-bg
+  border-width-top: 1
+  border-color-top: #0A0F13
+  layout:
+    type: verticalBox
+    spacing: 2
+
+// 29-oct (pedido del usuario): Personaje unificado como en WoW. FIJA en la columna derecha (no se arrastra; la coloca
+// game_hud.acomodarDerecha). 2-nov, pasada Impeccable + Taste: tres niveles de tono en vez de cuatro oscuros sueltos:
+//   suelo (bg, tapa el interior pizarra del marco hasta la línea dorada) < superficies (bg-2 + borde 1 px: cada
+//   tarjeta de la bolsa, el panel central y el de estadísticas) < cabeceras y tiras (surface).
+// Columnas: bolsa a la izquierda; panel central (armería con el equipo, nombre, «Nivel N · Clase», tira de oro y
+// casillas, resumen con barra de carga y «Detalle» al pie); «Detalle» ensancha la ventana hacia la izquierda y abre a
+// la derecha el panel de estadísticas por grupos (game_hud.aplicarDetalle). Las tres columnas arrancan en la misma
+// línea superior y separadas por 12 px. La X es una muesca dentro de la línea dorada del marco.
 // Anclas SIN ciclos (un ciclo cuelga el cliente al entrar): pasar scratchpad tools/ciclos_anclas.py antes de publicar.
 VentanaPersonaje < UIWidget
   id: personaje
-  size: 600 560
+  size: 624 560
   image-source: /modules/game_viaje/images/marco-fino
   image-border: 32
   image-smooth: false
-  padding: 24
+  padding: 22
   focusable: false
 
-  UIButton
-    id: cerrar
-    anchors.top: parent.top
-    anchors.right: parent.right
-    size: 22 22
-    text: X
-    text-align: center
-    ttf-font: $otmmo-font-strong
-    ttf-font-size: 14
-    color: $otmmo-text-2
-    change-cursor-image: true
-    cursor: pointer
-    $hover:
-      color: #C7A86B
-
-  // 2-nov: oculta de momento (pedido del usuario); se sigue rellenando. Quitar «visible: false» en las dos.
-  GameNumber
-    id: puntuacion
-    anchors.top: parent.top
-    anchors.right: cerrar.left
-    margin-right: 12
-    ttf-font-size: $otmmo-size-xl
-    color: #C7A86B
-    tooltip: Puntuación de equipo: media del nivel de tus piezas según su calidad.
-    visible: false
-
-  GameTextMuted
-    id: puntuacionEtiqueta
-    anchors.right: puntuacion.left
-    anchors.verticalCenter: puntuacion.verticalCenter
-    margin-right: 8
-    text: Puntuación de equipo
+  // suelo: hasta la línea dorada interior del marco (a 10 px del borde)
+  UIWidget
+    id: suelo
+    anchors.fill: parent
+    margin: -12
+    background-color: $otmmo-bg
     phantom: true
-    visible: false
 
-  // Centro: equipo arriba ------------------------------------------------------------------------
+  // Centro: panel (superficie) detrás del equipo, del nombre y del resumen --------------------------
+  // cuelga de fondo (12 px de aire alrededor) y del pie de la ventana
+  Panel
+    id: centro
+    anchors.top: fondo.top
+    anchors.left: fondo.left
+    anchors.right: fondo.right
+    anchors.bottom: parent.bottom
+    margin-top: -12
+    margin-left: -12
+    margin-right: -12
+    background-color: $otmmo-bg-2
+    border-width: 1
+    border-color: $otmmo-border
+    border-color-top: $otmmo-border-hover
+    phantom: true
+
   UIWidget
     id: fondo
     anchors.top: parent.top
     anchors.right: parent.right
-    margin-top: 32
+    margin-top: 12
+    margin-right: 12
     size: 220 230
     image-source: images/armeria
     image-smooth: false
@@ -257,21 +275,21 @@ VentanaPersonaje < UIWidget
     id: equipo
     anchors.bottom: fondo.bottom
     anchors.horizontalCenter: fondo.horizontalCenter
-    margin-bottom: 10
+    margin-bottom: 8
     size: 140 162
     background-color: #10161CB0
     border-width: 1
-    border-color: #C7A86B66
+    border-color: #C1A16B66
     phantom: true
 
-  // Centro: quién es y resumen -------------------------------------------------------------------
   GameTitle
     id: nombre
     anchors.top: fondo.bottom
     anchors.left: fondo.left
     anchors.right: fondo.right
-    margin-top: 10
-    height: 20
+    margin-top: 12
+    height: 22
+    ttf-font-size: $otmmo-size-xl
     text-auto-resize: false
     phantom: true
 
@@ -285,20 +303,79 @@ VentanaPersonaje < UIWidget
     height: 16
     phantom: true
 
-  GameDivider
-    id: divisor
+  // pozo (un tono más hundido, sombra de 1 px arriba) que reúne la cartera y el resumen; va detrás de los dos
+  Panel
+    id: pozoResumen
+    anchors.top: cartera.top
+    anchors.bottom: detalleBoton.top
+    anchors.left: fondo.left
+    anchors.right: fondo.right
+    margin-bottom: 12
+    background-color: $otmmo-bg
+    border-width-top: 1
+    border-color-top: #0A0F13
+    phantom: true
+
+  // cabecera del pozo: oro a la izquierda, casillas ocupadas / total a la derecha
+  Panel
+    id: cartera
     anchors.top: clase.bottom
     anchors.left: fondo.left
     anchors.right: fondo.right
-    margin-top: 8
+    margin-top: 12
+    height: 28
+    padding-left: 8
+    padding-right: 8
+
+    UIWidget
+      id: oroIcono
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      size: 16 16
+      image-source: /images/game/hud/iconos/oro
+      image-color: $otmmo-accent
+      phantom: true
+
+    GameNumber
+      id: oro
+      anchors.left: oroIcono.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      tooltip: Oro en la bolsa
+
+    UIWidget
+      id: mochilaIcono
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      size: 16 16
+      image-source: /images/game/hud/iconos/bolsas
+      image-color: $otmmo-text-2
+      phantom: true
+
+    GameNumber
+      id: cuenta
+      anchors.right: mochilaIcono.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 8
+      tooltip: Casillas ocupadas / total (incluye bolsas cerradas)
+
+  GameDivider
+    id: divisorCartera
+    anchors.top: cartera.bottom
+    anchors.left: fondo.left
+    anchors.right: fondo.right
+    margin-left: 8
+    margin-right: 8
 
   Panel
     id: resumen
-    anchors.top: divisor.bottom
+    anchors.top: divisorCartera.bottom
     anchors.left: fondo.left
     anchors.right: fondo.right
     margin-top: 6
-    height: 88
+    margin-left: 8
+    margin-right: 8
+    height: 100
     layout:
       type: verticalBox
       spacing: 2
@@ -308,58 +385,60 @@ VentanaPersonaje < UIWidget
     anchors.bottom: parent.bottom
     anchors.left: fondo.left
     anchors.right: fondo.right
+    margin-bottom: 12
     height: 26
     text: Detalle
 
-  // Centro: detalle completo en el sitio del resumen (oculto por defecto) -------------------------
-  // la barra cuelga de divisor / detalleBoton / fondo y NO de stats: así no hay ciclo de anclas
-  VerticalScrollBar
-    id: scrollStats
-    anchors.top: divisor.bottom
-    anchors.bottom: detalleBoton.top
-    anchors.right: fondo.right
-    margin-top: 6
-    margin-bottom: 8
-    step: 22
-    pixels-scroll: true
-    visible: false
-
-  ScrollablePanel
+  // Derecha: estadísticas por grupos (oculto por defecto; la ventana se ensancha) -----------------
+  Panel
     id: stats
-    anchors.top: divisor.bottom
-    anchors.bottom: detalleBoton.top
-    anchors.left: fondo.left
-    anchors.right: scrollStats.left
-    margin-top: 6
-    margin-bottom: 8
-    margin-right: 4
-    vertical-scrollbar: scrollStats
+    anchors.top: parent.top
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    width: 196
+    padding: 12
+    background-color: $otmmo-bg-2
+    border-width: 1
+    border-color: $otmmo-border
+    border-color-top: $otmmo-border-hover
     visible: false
-    layout:
-      type: verticalBox
-      spacing: 2
 
-  // Izquierda: bolsa en cards por contenedor -----------------------------------------------------
+    GameText
+      id: tituloStats
+      anchors.top: parent.top
+      anchors.left: parent.left
+      ttf-font: $otmmo-font-strong
+      ttf-font-size: $otmmo-size-md
+      text: Estadísticas
+      phantom: true
+
+    PozoStats
+      id: pozo
+      anchors.top: tituloStats.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-top: 8
+
+  // Izquierda: bolsa en tarjetas por contenedor (arrastrar la cabecera para ordenar) ----------------
   ScrollablePanel
     id: casillas
-    anchors.top: fondo.top
+    anchors.top: parent.top
     anchors.left: parent.left
     anchors.right: scrollBolsas.left
-    anchors.bottom: oroEtiqueta.top
+    anchors.bottom: parent.bottom
     margin-right: 4
-    margin-bottom: 8
     vertical-scrollbar: scrollBolsas
     layout:
       type: verticalBox
-      spacing: 3
+      spacing: 4
 
   VerticalScrollBar
     id: scrollBolsas
-    anchors.top: fondo.top
-    anchors.right: fondo.left
-    anchors.bottom: oroEtiqueta.top
-    margin-right: 12
-    margin-bottom: 8
+    anchors.top: parent.top
+    anchors.right: centro.left
+    anchors.bottom: parent.bottom
+    margin-right: 8
     step: 36
     pixels-scroll: true
 
@@ -372,28 +451,31 @@ VentanaPersonaje < UIWidget
     height: 40
     visible: false
 
-  GameTextMuted
-    id: oroEtiqueta
-    anchors.bottom: parent.bottom
-    anchors.left: parent.left
-    text: Oro
-    phantom: true
-
-  GameNumber
-    id: oro
-    anchors.left: oroEtiqueta.right
-    anchors.verticalCenter: oroEtiqueta.verticalCenter
-    margin-left: 8
-    phantom: true
-
-  GameNumber
-    id: cuenta
-    anchors.verticalCenter: oroEtiqueta.verticalCenter
-    anchors.left: oro.right
-    margin-left: 24
-    color: $otmmo-text-2
-    tooltip: Casillas ocupadas / total
-    phantom: true
+  // va la ÚLTIMA: OTClient pinta en orden de declaración y así queda encima de los paneles
+  // pestaña de cerrar en la esquina, pegada a la línea dorada interior del marco
+  UIButton
+    id: cerrar
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: -12
+    margin-right: -12
+    size: 24 24
+    text: X
+    text-align: center
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-lg
+    color: $otmmo-text
+    background-color: $otmmo-surface
+    border-width: 1
+    border-color: $otmmo-accent
+    change-cursor-image: true
+    cursor: pointer
+    $hover:
+      color: $otmmo-bg
+      background-color: $otmmo-accent
+    $pressed:
+      color: $otmmo-bg
+      background-color: #A88B57
 
 Micromenu < GameHudPanel
   id: micromenu
