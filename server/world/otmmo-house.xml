@@ -1,135 +1,135 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <houses>
-	<house houseid="1" name="Sede de gremio de la Atalaya" entryx="1587" entryy="1377" entryz="6" rent="5720" townid="1" size="286" clientid="0" guildhall="true" />
-	<house houseid="2" name="Sede de gremio del Acantilado" entryx="1561" entryy="1368" entryz="6" rent="4400" townid="1" size="220" clientid="0" guildhall="true" />
-	<house houseid="3" name="Sede de gremio del Viento" entryx="1592" entryy="1363" entryz="6" rent="3200" townid="1" size="160" clientid="0" guildhall="true" />
-	<house houseid="4" name="Calle Mayor 1" entryx="1436" entryy="1396" entryz="7" rent="280" townid="1" size="28" clientid="0" />
-	<house houseid="5" name="Calle Mayor 2" entryx="1457" entryy="1396" entryz="7" rent="160" townid="1" size="16" clientid="0" />
-	<house houseid="6" name="Calle Mayor 3" entryx="1464" entryy="1396" entryz="7" rent="420" townid="1" size="42" clientid="0" />
-	<house houseid="7" name="Calle Mayor 4" entryx="1470" entryy="1396" entryz="7" rent="200" townid="1" size="20" clientid="0" />
-	<house houseid="8" name="Calle Mayor 5" entryx="1477" entryy="1396" entryz="7" rent="280" townid="1" size="28" clientid="0" />
-	<house houseid="9" name="Calle Mayor 6" entryx="1484" entryy="1396" entryz="7" rent="200" townid="1" size="20" clientid="0" />
-	<house houseid="10" name="Calle Mayor 7" entryx="1436" entryy="1399" entryz="7" rent="350" townid="1" size="35" clientid="0" />
-	<house houseid="11" name="Calle Mayor 8" entryx="1445" entryy="1399" entryz="7" rent="400" townid="1" size="40" clientid="0" />
-	<house houseid="12" name="Calle Mayor 9" entryx="1452" entryy="1399" entryz="7" rent="300" townid="1" size="30" clientid="0" />
-	<house houseid="13" name="Calle Mayor 10" entryx="1459" entryy="1399" entryz="7" rent="280" townid="1" size="28" clientid="0" />
-	<house houseid="14" name="Calle Mayor 11" entryx="1471" entryy="1399" entryz="7" rent="600" townid="1" size="60" clientid="0" />
-	<house houseid="15" name="Calle Mayor 12" entryx="1477" entryy="1399" entryz="7" rent="350" townid="1" size="35" clientid="0" />
-	<house houseid="16" name="Calle Mayor 13" entryx="1483" entryy="1399" entryz="7" rent="280" townid="1" size="28" clientid="0" />
-	<house houseid="17" name="Calle Mayor 14" entryx="1489" entryy="1399" entryz="7" rent="280" townid="1" size="28" clientid="0" />
-	<house houseid="18" name="Calle del Norte 1" entryx="1491" entryy="1358" entryz="7" rent="250" townid="1" size="25" clientid="0" />
-	<house houseid="19" name="Calle del Norte 2" entryx="1491" entryy="1370" entryz="7" rent="240" townid="1" size="24" clientid="0" />
-	<house houseid="20" name="Calle del Norte 3" entryx="1491" entryy="1377" entryz="7" rent="280" townid="1" size="28" clientid="0" />
-	<house houseid="21" name="Calle del Norte 4" entryx="1494" entryy="1340" entryz="7" rent="160" townid="1" size="16" clientid="0" />
-	<house houseid="22" name="Calle del Norte 5" entryx="1494" entryy="1353" entryz="7" rent="160" townid="1" size="16" clientid="0" />
-	<house houseid="23" name="Calle del Norte 6" entryx="1494" entryy="1360" entryz="7" rent="240" townid="1" size="24" clientid="0" />
-	<house houseid="24" name="Calle del Norte 7" entryx="1494" entryy="1374" entryz="7" rent="420" townid="1" size="42" clientid="0" />
-	<house houseid="25" name="Bajada de la Plaza 1" entryx="1495" entryy="1411" entryz="7" rent="250" townid="1" size="25" clientid="0" />
-	<house houseid="26" name="Calle de la Ribera 3" entryx="1510" entryy="1435" entryz="7" rent="360" townid="1" size="36" clientid="0" />
-	<house houseid="27" name="Bajada de la Plaza 2" entryx="1495" entryy="1416" entryz="7" rent="280" townid="1" size="28" clientid="0" />
-	<house houseid="28" name="Calle Ancha 1" entryx="1434" entryy="1422" entryz="7" rent="280" townid="1" size="28" clientid="0" />
-	<house houseid="29" name="Calle Ancha 2" entryx="1445" entryy="1422" entryz="7" rent="300" townid="1" size="30" clientid="0" />
-	<house houseid="30" name="Calle de la Orilla 1" entryx="1548" entryy="1416" entryz="7" rent="600" townid="1" size="60" clientid="0" />
-	<house houseid="31" name="Calle de la Orilla 2" entryx="1548" entryy="1408" entryz="7" rent="240" townid="1" size="24" clientid="0" />
-	<house houseid="32" name="Calle de la Orilla 3" entryx="1549" entryy="1400" entryz="7" rent="700" townid="1" size="70" clientid="0" />
-	<house houseid="33" name="Calle de la Orilla 4" entryx="1546" entryy="1388" entryz="7" rent="480" townid="1" size="48" clientid="0" />
-	<house houseid="34" name="Calle de la Orilla 5" entryx="1545" entryy="1380" entryz="7" rent="720" townid="1" size="72" clientid="0" />
-	<house houseid="35" name="Calle de la Orilla 6" entryx="1542" entryy="1371" entryz="7" rent="480" townid="1" size="48" clientid="0" />
-	<house houseid="36" name="Calle de la Orilla 7" entryx="1545" entryy="1368" entryz="7" rent="560" townid="1" size="56" clientid="0" />
-	<house houseid="37" name="Calle de la Orilla 8" entryx="1538" entryy="1361" entryz="7" rent="1260" townid="1" size="126" clientid="0" />
-	<house houseid="38" name="Calle de la Orilla 9" entryx="1542" entryy="1358" entryz="7" rent="600" townid="1" size="60" clientid="0" />
-	<house houseid="39" name="Calle de la Orilla 10" entryx="1534" entryy="1349" entryz="7" rent="240" townid="1" size="24" clientid="0" />
-	<house houseid="40" name="Calle de la Orilla 11" entryx="1538" entryy="1348" entryz="7" rent="300" townid="1" size="30" clientid="0" />
-	<house houseid="41" name="Calle Ancha 3" entryx="1450" entryy="1422" entryz="7" rent="160" townid="1" size="16" clientid="0" />
-	<house houseid="42" name="Calle Ancha 4" entryx="1456" entryy="1422" entryz="7" rent="300" townid="1" size="30" clientid="0" />
-	<house houseid="43" name="Calle Ancha 5" entryx="1462" entryy="1422" entryz="7" rent="280" townid="1" size="28" clientid="0" />
-	<house houseid="44" name="Calle Ancha 6" entryx="1471" entryy="1422" entryz="7" rent="600" townid="1" size="60" clientid="0" />
-	<house houseid="45" name="Calle Ancha 7" entryx="1479" entryy="1422" entryz="7" rent="280" townid="1" size="28" clientid="0" />
-	<house houseid="46" name="Calle Ancha 8" entryx="1434" entryy="1424" entryz="7" rent="350" townid="1" size="35" clientid="0" />
-	<house houseid="47" name="Calle Ancha 9" entryx="1446" entryy="1424" entryz="7" rent="640" townid="1" size="64" clientid="0" />
-	<house houseid="48" name="Calle Ancha 10" entryx="1453" entryy="1424" entryz="7" rent="280" townid="1" size="28" clientid="0" />
-	<house houseid="49" name="Calle Ancha 11" entryx="1459" entryy="1424" entryz="7" rent="200" townid="1" size="20" clientid="0" />
-	<house houseid="50" name="Calle Ancha 12" entryx="1472" entryy="1424" entryz="7" rent="420" townid="1" size="42" clientid="0" />
-	<house houseid="51" name="Calle Ancha 13" entryx="1483" entryy="1424" entryz="7" rent="360" townid="1" size="36" clientid="0" />
-	<house houseid="52" name="Calle Ancha 14" entryx="1493" entryy="1424" entryz="7" rent="360" townid="1" size="36" clientid="0" />
-	<house houseid="53" name="Calle Ancha 15" entryx="1501" entryy="1424" entryz="7" rent="160" townid="1" size="16" clientid="0" />
-	<house houseid="54" name="Calle de la Ribera 1" entryx="1432" entryy="1446" entryz="7" rent="280" townid="1" size="28" clientid="0" />
-	<house houseid="55" name="Calle de la Ribera 2" entryx="1446" entryy="1446" entryz="7" rent="640" townid="1" size="64" clientid="0" />
-	<house houseid="56" name="Aldea del Molino, casa del Camino" entryx="1374" entryy="1386" entryz="7" rent="75" townid="1" size="24" clientid="0" />
-	<house houseid="57" name="Aldea del Molino, casa del Río" entryx="1408" entryy="1397" entryz="7" rent="60" townid="1" size="19" clientid="0" />
-	<house houseid="58" name="Fuerte Brasa, cabaña del Pinar" entryx="1517" entryy="1218" entryz="7" rent="40" townid="1" size="12" clientid="0" />
-	<house houseid="59" name="Fuerte Brasa, casa de la Empalizada" entryx="1505" entryy="1221" entryz="7" rent="110" townid="1" size="35" clientid="0" />
-	<house houseid="60" name="Juncobruma, casa de los Juncos" entryx="1396" entryy="1981" entryz="7" rent="110" townid="1" size="35" clientid="0" />
-	<house houseid="61" name="Juncobruma, casa del Embarcadero" entryx="1420" entryy="1989" entryz="7" rent="110" townid="1" size="34" clientid="0" />
-	<house houseid="62" name="Salmuera, casa de la Lonja" entryx="997" entryy="1995" entryz="7" rent="110" townid="1" size="35" clientid="0" />
-	<house houseid="63" name="Salmuera, casa del Acantilado" entryx="1008" entryy="1995" entryz="7" rent="110" townid="1" size="35" clientid="0" />
-	<house houseid="64" name="Hollín Alto, casa de la Forja" entryx="1088" entryy="2712" entryz="7" rent="180" townid="1" size="56" clientid="0" />
-	<house houseid="65" name="Calle de la Ribera 3" entryx="1455" entryy="1446" entryz="7" rent="420" townid="1" size="42" clientid="0" />
-	<house houseid="66" name="Calle de la Ribera 4" entryx="1472" entryy="1446" entryz="7" rent="840" townid="1" size="84" clientid="0" />
-	<house houseid="67" name="Calle de la Ribera 5" entryx="1480" entryy="1446" entryz="7" rent="350" townid="1" size="35" clientid="0" />
-	<house houseid="68" name="Calle de la Ribera 6" entryx="1486" entryy="1446" entryz="7" rent="240" townid="1" size="24" clientid="0" />
-	<house houseid="69" name="Calle de la Ribera 7" entryx="1492" entryy="1446" entryz="7" rent="350" townid="1" size="35" clientid="0" />
-	<house houseid="70" name="Calle de la Ribera 8" entryx="1497" entryy="1446" entryz="7" rent="280" townid="1" size="28" clientid="0" />
-	<house houseid="71" name="Calle de la Ribera 9" entryx="1434" entryy="1448" entryz="7" rent="420" townid="1" size="42" clientid="0" />
-	<house houseid="72" name="Calle de la Ribera 10" entryx="1443" entryy="1448" entryz="7" rent="630" townid="1" size="63" clientid="0" />
-	<house houseid="73" name="Calle de la Ribera 11" entryx="1451" entryy="1448" entryz="7" rent="250" townid="1" size="25" clientid="0" />
-	<house houseid="74" name="Calle de la Ribera 12" entryx="1456" entryy="1448" entryz="7" rent="200" townid="1" size="20" clientid="0" />
-	<house houseid="75" name="Calle de la Ribera 13" entryx="1461" entryy="1448" entryz="7" rent="240" townid="1" size="24" clientid="0" />
-	<house houseid="76" name="Calle de la Ribera 14" entryx="1486" entryy="1448" entryz="7" rent="200" townid="1" size="20" clientid="0" />
-	<house houseid="77" name="Calle de la Ribera 15" entryx="1493" entryy="1448" entryz="7" rent="490" townid="1" size="49" clientid="0" />
-	<house houseid="78" name="Calle de la Ribera 16" entryx="1500" entryy="1448" entryz="7" rent="280" townid="1" size="28" clientid="0" />
-	<house houseid="79" name="Callejón de la Muralla 1" entryx="1440" entryy="1371" entryz="7" rent="240" townid="1" size="24" clientid="0" />
-	<house houseid="80" name="Callejón de la Muralla 2" entryx="1440" entryy="1381" entryz="7" rent="200" townid="1" size="20" clientid="0" />
-	<house houseid="81" name="Callejón de la Muralla 3" entryx="1440" entryy="1411" entryz="7" rent="240" townid="1" size="24" clientid="0" />
-	<house houseid="82" name="Callejón de la Muralla 4" entryx="1440" entryy="1433" entryz="7" rent="240" townid="1" size="24" clientid="0" />
-	<house houseid="83" name="Callejón de la Muralla 5" entryx="1441" entryy="1374" entryz="7" rent="420" townid="1" size="42" clientid="0" />
-	<house houseid="84" name="Callejón de la Muralla 6" entryx="1441" entryy="1409" entryz="7" rent="500" townid="1" size="50" clientid="0" />
-	<house houseid="85" name="Callejón de la Muralla 7" entryx="1441" entryy="1432" entryz="7" rent="240" townid="1" size="24" clientid="0" />
-	<house houseid="86" name="Callejón de Poniente 1" entryx="1452" entryy="1381" entryz="7" rent="350" townid="1" size="35" clientid="0" />
-	<house houseid="87" name="Callejón de Poniente 2" entryx="1458" entryy="1381" entryz="7" rent="200" townid="1" size="20" clientid="0" />
-	<house houseid="88" name="Callejón de Poniente 3" entryx="1465" entryy="1381" entryz="7" rent="490" townid="1" size="49" clientid="0" />
-	<house houseid="89" name="Callejón de Poniente 4" entryx="1473" entryy="1381" entryz="7" rent="490" townid="1" size="49" clientid="0" />
-	<house houseid="90" name="Callejón de Poniente 5" entryx="1479" entryy="1381" entryz="7" rent="160" townid="1" size="16" clientid="0" />
-	<house houseid="91" name="Callejón de Poniente 6" entryx="1462" entryy="1382" entryz="7" rent="200" townid="1" size="20" clientid="0" />
-	<house houseid="92" name="Callejón de Poniente 7" entryx="1471" entryy="1382" entryz="7" rent="160" townid="1" size="16" clientid="0" />
-	<house houseid="93" name="Callejón de Poniente 8" entryx="1477" entryy="1382" entryz="7" rent="300" townid="1" size="30" clientid="0" />
-	<house houseid="94" name="Callejón del Arrabal 1" entryx="1466" entryy="1410" entryz="7" rent="160" townid="1" size="16" clientid="0" />
-	<house houseid="95" name="Callejón del Arrabal 2" entryx="1466" entryy="1432" entryz="7" rent="240" townid="1" size="24" clientid="0" />
-	<house houseid="96" name="Callejón del Arrabal 3" entryx="1466" entryy="1439" entryz="7" rent="400" townid="1" size="40" clientid="0" />
-	<house houseid="97" name="Callejón del Arrabal 4" entryx="1467" entryy="1410" entryz="7" rent="200" townid="1" size="20" clientid="0" />
-	<house houseid="98" name="Calle de los Oficios 1" entryx="1431" entryy="1354" entryz="7" rent="480" townid="1" size="48" clientid="0" />
-	<house houseid="99" name="Calle de los Oficios 2" entryx="1438" entryy="1354" entryz="7" rent="280" townid="1" size="28" clientid="0" />
-	<house houseid="100" name="Calle de los Oficios 3" entryx="1447" entryy="1354" entryz="7" rent="630" townid="1" size="63" clientid="0" />
-	<house houseid="101" name="Calle de los Oficios 4" entryx="1456" entryy="1354" entryz="7" rent="840" townid="1" size="84" clientid="0" />
-	<house houseid="102" name="Calle de los Oficios 5" entryx="1464" entryy="1354" entryz="7" rent="490" townid="1" size="49" clientid="0" />
-	<house houseid="103" name="Calle de los Oficios 6" entryx="1471" entryy="1354" entryz="7" rent="350" townid="1" size="35" clientid="0" />
-	<house houseid="104" name="Calle de los Oficios 7" entryx="1478" entryy="1354" entryz="7" rent="280" townid="1" size="28" clientid="0" />
-	<house houseid="105" name="Camino del Arrabal 1" entryx="1395" entryy="1407" entryz="7" rent="720" townid="1" size="72" clientid="0" />
-	<house houseid="106" name="Camino del Arrabal 2" entryx="1395" entryy="1414" entryz="7" rent="240" townid="1" size="24" clientid="0" />
-	<house houseid="107" name="Camino del Arrabal 3" entryx="1395" entryy="1421" entryz="7" rent="320" townid="1" size="32" clientid="0" />
-	<house houseid="108" name="Camino del Arrabal 4" entryx="1395" entryy="1428" entryz="7" rent="240" townid="1" size="24" clientid="0" />
-	<house houseid="109" name="Camino del Arrabal 5" entryx="1395" entryy="1435" entryz="7" rent="560" townid="1" size="56" clientid="0" />
-	<house houseid="110" name="Camino del Arrabal 6" entryx="1395" entryy="1443" entryz="7" rent="280" townid="1" size="28" clientid="0" />
-	<house houseid="111" name="Camino del Arrabal 7" entryx="1395" entryy="1451" entryz="7" rent="360" townid="1" size="36" clientid="0" />
-	<house houseid="112" name="Camino del Arrabal 8" entryx="1395" entryy="1458" entryz="7" rent="160" townid="1" size="16" clientid="0" />
-	<house houseid="113" name="Camino del Arrabal 9" entryx="1395" entryy="1465" entryz="7" rent="420" townid="1" size="42" clientid="0" />
-	<house houseid="114" name="Camino del Arrabal 10" entryx="1395" entryy="1472" entryz="7" rent="200" townid="1" size="20" clientid="0" />
-	<house houseid="115" name="Camino del Arrabal 11" entryx="1397" entryy="1408" entryz="7" rent="280" townid="1" size="28" clientid="0" />
-	<house houseid="116" name="Camino del Arrabal 12" entryx="1397" entryy="1415" entryz="7" rent="420" townid="1" size="42" clientid="0" />
-	<house houseid="117" name="Camino del Arrabal 13" entryx="1397" entryy="1421" entryz="7" rent="240" townid="1" size="24" clientid="0" />
-	<house houseid="118" name="Camino del Arrabal 14" entryx="1397" entryy="1428" entryz="7" rent="350" townid="1" size="35" clientid="0" />
-	<house houseid="119" name="Camino del Arrabal 15" entryx="1397" entryy="1434" entryz="7" rent="280" townid="1" size="28" clientid="0" />
-	<house houseid="120" name="Camino del Arrabal 16" entryx="1397" entryy="1439" entryz="7" rent="160" townid="1" size="16" clientid="0" />
-	<house houseid="121" name="Camino del Arrabal 17" entryx="1397" entryy="1446" entryz="7" rent="250" townid="1" size="25" clientid="0" />
-	<house houseid="122" name="Camino del Arrabal 18" entryx="1397" entryy="1454" entryz="7" rent="640" townid="1" size="64" clientid="0" />
-	<house houseid="123" name="Camino del Arrabal 19" entryx="1397" entryy="1465" entryz="7" rent="450" townid="1" size="45" clientid="0" />
-	<house houseid="124" name="Camino del Arrabal 20" entryx="1397" entryy="1473" entryz="7" rent="360" townid="1" size="36" clientid="0" />
-	<house houseid="125" name="Plaza del Mercado 1" entryx="1521" entryy="1452" entryz="7" rent="360" townid="1" size="36" clientid="0" />
-	<house houseid="126" name="Plaza del Mercado 2" entryx="1530" entryy="1452" entryz="7" rent="490" townid="1" size="49" clientid="0" />
-	<house houseid="127" name="Paseo Noble 1" entryx="1567" entryy="1401" entryz="6" rent="900" townid="1" size="60" clientid="0" />
-	<house houseid="128" name="Paseo Noble 2" entryx="1579" entryy="1392" entryz="6" rent="1260" townid="1" size="84" clientid="0" />
-	<house houseid="129" name="Paseo Noble 3" entryx="1569" entryy="1389" entryz="6" rent="900" townid="1" size="60" clientid="0" />
-	<house houseid="130" name="Paseo Noble 4" entryx="1578" entryy="1351" entryz="6" rent="600" townid="1" size="40" clientid="0" />
-	<house houseid="131" name="Paseo Noble 5" entryx="1568" entryy="1347" entryz="6" rent="600" townid="1" size="40" clientid="0" />
-	<house houseid="132" name="Paseo Noble 6" entryx="1561" entryy="1384" entryz="6" rent="600" townid="1" size="40" clientid="0" />
+	<house houseid="1" name="Sede de gremio de la Atalaya" entryx="1587" entryy="1377" entryz="6" rent="5720" townid="1" size="287" clientid="0" guildhall="true" />
+	<house houseid="2" name="Sede de gremio del Acantilado" entryx="1561" entryy="1368" entryz="6" rent="4400" townid="1" size="221" clientid="0" guildhall="true" />
+	<house houseid="3" name="Sede de gremio del Viento" entryx="1592" entryy="1363" entryz="6" rent="3200" townid="1" size="161" clientid="0" guildhall="true" />
+	<house houseid="4" name="Calle Mayor 1" entryx="1436" entryy="1396" entryz="7" rent="280" townid="1" size="29" clientid="0" />
+	<house houseid="5" name="Calle Mayor 2" entryx="1457" entryy="1396" entryz="7" rent="160" townid="1" size="17" clientid="0" />
+	<house houseid="6" name="Calle Mayor 3" entryx="1464" entryy="1396" entryz="7" rent="420" townid="1" size="43" clientid="0" />
+	<house houseid="7" name="Calle Mayor 4" entryx="1470" entryy="1396" entryz="7" rent="200" townid="1" size="21" clientid="0" />
+	<house houseid="8" name="Calle Mayor 5" entryx="1477" entryy="1396" entryz="7" rent="280" townid="1" size="29" clientid="0" />
+	<house houseid="9" name="Calle Mayor 6" entryx="1484" entryy="1396" entryz="7" rent="200" townid="1" size="21" clientid="0" />
+	<house houseid="10" name="Calle Mayor 7" entryx="1436" entryy="1399" entryz="7" rent="350" townid="1" size="36" clientid="0" />
+	<house houseid="11" name="Calle Mayor 8" entryx="1445" entryy="1399" entryz="7" rent="400" townid="1" size="41" clientid="0" />
+	<house houseid="12" name="Calle Mayor 9" entryx="1452" entryy="1399" entryz="7" rent="300" townid="1" size="31" clientid="0" />
+	<house houseid="13" name="Calle Mayor 10" entryx="1459" entryy="1399" entryz="7" rent="280" townid="1" size="29" clientid="0" />
+	<house houseid="14" name="Calle Mayor 11" entryx="1471" entryy="1399" entryz="7" rent="600" townid="1" size="61" clientid="0" />
+	<house houseid="15" name="Calle Mayor 12" entryx="1477" entryy="1399" entryz="7" rent="350" townid="1" size="36" clientid="0" />
+	<house houseid="16" name="Calle Mayor 13" entryx="1483" entryy="1399" entryz="7" rent="280" townid="1" size="29" clientid="0" />
+	<house houseid="17" name="Calle Mayor 14" entryx="1489" entryy="1399" entryz="7" rent="280" townid="1" size="29" clientid="0" />
+	<house houseid="18" name="Calle del Norte 1" entryx="1491" entryy="1358" entryz="7" rent="250" townid="1" size="26" clientid="0" />
+	<house houseid="19" name="Calle del Norte 2" entryx="1491" entryy="1370" entryz="7" rent="240" townid="1" size="25" clientid="0" />
+	<house houseid="20" name="Calle del Norte 3" entryx="1491" entryy="1377" entryz="7" rent="280" townid="1" size="29" clientid="0" />
+	<house houseid="21" name="Calle del Norte 4" entryx="1494" entryy="1340" entryz="7" rent="160" townid="1" size="17" clientid="0" />
+	<house houseid="22" name="Calle del Norte 5" entryx="1494" entryy="1353" entryz="7" rent="160" townid="1" size="17" clientid="0" />
+	<house houseid="23" name="Calle del Norte 6" entryx="1494" entryy="1360" entryz="7" rent="240" townid="1" size="25" clientid="0" />
+	<house houseid="24" name="Calle del Norte 7" entryx="1494" entryy="1374" entryz="7" rent="420" townid="1" size="43" clientid="0" />
+	<house houseid="25" name="Bajada de la Plaza 1" entryx="1495" entryy="1411" entryz="7" rent="250" townid="1" size="26" clientid="0" />
+	<house houseid="26" name="Calle de la Ribera 3" entryx="1510" entryy="1435" entryz="7" rent="360" townid="1" size="37" clientid="0" />
+	<house houseid="27" name="Bajada de la Plaza 2" entryx="1495" entryy="1416" entryz="7" rent="280" townid="1" size="29" clientid="0" />
+	<house houseid="28" name="Calle Ancha 1" entryx="1434" entryy="1422" entryz="7" rent="280" townid="1" size="29" clientid="0" />
+	<house houseid="29" name="Calle Ancha 2" entryx="1445" entryy="1422" entryz="7" rent="300" townid="1" size="31" clientid="0" />
+	<house houseid="30" name="Calle de la Orilla 1" entryx="1548" entryy="1416" entryz="7" rent="600" townid="1" size="61" clientid="0" />
+	<house houseid="31" name="Calle de la Orilla 2" entryx="1548" entryy="1408" entryz="7" rent="240" townid="1" size="25" clientid="0" />
+	<house houseid="32" name="Calle de la Orilla 3" entryx="1549" entryy="1400" entryz="7" rent="700" townid="1" size="71" clientid="0" />
+	<house houseid="33" name="Calle de la Orilla 4" entryx="1546" entryy="1388" entryz="7" rent="480" townid="1" size="49" clientid="0" />
+	<house houseid="34" name="Calle de la Orilla 5" entryx="1545" entryy="1380" entryz="7" rent="720" townid="1" size="73" clientid="0" />
+	<house houseid="35" name="Calle de la Orilla 6" entryx="1542" entryy="1371" entryz="7" rent="480" townid="1" size="49" clientid="0" />
+	<house houseid="36" name="Calle de la Orilla 7" entryx="1545" entryy="1368" entryz="7" rent="560" townid="1" size="57" clientid="0" />
+	<house houseid="37" name="Calle de la Orilla 8" entryx="1538" entryy="1361" entryz="7" rent="1260" townid="1" size="127" clientid="0" />
+	<house houseid="38" name="Calle de la Orilla 9" entryx="1542" entryy="1358" entryz="7" rent="600" townid="1" size="61" clientid="0" />
+	<house houseid="39" name="Calle de la Orilla 10" entryx="1534" entryy="1349" entryz="7" rent="240" townid="1" size="25" clientid="0" />
+	<house houseid="40" name="Calle de la Orilla 11" entryx="1538" entryy="1348" entryz="7" rent="300" townid="1" size="31" clientid="0" />
+	<house houseid="41" name="Calle Ancha 3" entryx="1450" entryy="1422" entryz="7" rent="160" townid="1" size="17" clientid="0" />
+	<house houseid="42" name="Calle Ancha 4" entryx="1456" entryy="1422" entryz="7" rent="300" townid="1" size="31" clientid="0" />
+	<house houseid="43" name="Calle Ancha 5" entryx="1462" entryy="1422" entryz="7" rent="280" townid="1" size="29" clientid="0" />
+	<house houseid="44" name="Calle Ancha 6" entryx="1471" entryy="1422" entryz="7" rent="600" townid="1" size="61" clientid="0" />
+	<house houseid="45" name="Calle Ancha 7" entryx="1479" entryy="1422" entryz="7" rent="280" townid="1" size="29" clientid="0" />
+	<house houseid="46" name="Calle Ancha 8" entryx="1434" entryy="1424" entryz="7" rent="350" townid="1" size="36" clientid="0" />
+	<house houseid="47" name="Calle Ancha 9" entryx="1446" entryy="1424" entryz="7" rent="640" townid="1" size="65" clientid="0" />
+	<house houseid="48" name="Calle Ancha 10" entryx="1453" entryy="1424" entryz="7" rent="280" townid="1" size="29" clientid="0" />
+	<house houseid="49" name="Calle Ancha 11" entryx="1459" entryy="1424" entryz="7" rent="200" townid="1" size="21" clientid="0" />
+	<house houseid="50" name="Calle Ancha 12" entryx="1472" entryy="1424" entryz="7" rent="420" townid="1" size="43" clientid="0" />
+	<house houseid="51" name="Calle Ancha 13" entryx="1483" entryy="1424" entryz="7" rent="360" townid="1" size="37" clientid="0" />
+	<house houseid="52" name="Calle Ancha 14" entryx="1493" entryy="1424" entryz="7" rent="360" townid="1" size="37" clientid="0" />
+	<house houseid="53" name="Calle Ancha 15" entryx="1501" entryy="1424" entryz="7" rent="160" townid="1" size="17" clientid="0" />
+	<house houseid="54" name="Calle de la Ribera 1" entryx="1432" entryy="1446" entryz="7" rent="280" townid="1" size="29" clientid="0" />
+	<house houseid="55" name="Calle de la Ribera 2" entryx="1446" entryy="1446" entryz="7" rent="640" townid="1" size="65" clientid="0" />
+	<house houseid="56" name="Aldea del Molino, casa del Camino" entryx="1374" entryy="1386" entryz="7" rent="75" townid="1" size="26" clientid="0" />
+	<house houseid="57" name="Aldea del Molino, casa del Río" entryx="1408" entryy="1397" entryz="7" rent="60" townid="1" size="21" clientid="0" />
+	<house houseid="58" name="Fuerte Brasa, cabaña del Pinar" entryx="1517" entryy="1218" entryz="7" rent="40" townid="1" size="13" clientid="0" />
+	<house houseid="59" name="Fuerte Brasa, casa de la Empalizada" entryx="1505" entryy="1221" entryz="7" rent="110" townid="1" size="36" clientid="0" />
+	<house houseid="60" name="Juncobruma, casa de los Juncos" entryx="1396" entryy="1981" entryz="7" rent="110" townid="1" size="37" clientid="0" />
+	<house houseid="61" name="Juncobruma, casa del Embarcadero" entryx="1420" entryy="1989" entryz="7" rent="110" townid="1" size="37" clientid="0" />
+	<house houseid="62" name="Salmuera, casa de la Lonja" entryx="997" entryy="1995" entryz="7" rent="110" townid="1" size="36" clientid="0" />
+	<house houseid="63" name="Salmuera, casa del Acantilado" entryx="1008" entryy="1995" entryz="7" rent="110" townid="1" size="36" clientid="0" />
+	<house houseid="64" name="Hollín Alto, casa de la Forja" entryx="1088" entryy="2712" entryz="7" rent="180" townid="1" size="57" clientid="0" />
+	<house houseid="65" name="Calle de la Ribera 3" entryx="1455" entryy="1446" entryz="7" rent="420" townid="1" size="43" clientid="0" />
+	<house houseid="66" name="Calle de la Ribera 4" entryx="1472" entryy="1446" entryz="7" rent="840" townid="1" size="85" clientid="0" />
+	<house houseid="67" name="Calle de la Ribera 5" entryx="1480" entryy="1446" entryz="7" rent="350" townid="1" size="36" clientid="0" />
+	<house houseid="68" name="Calle de la Ribera 6" entryx="1486" entryy="1446" entryz="7" rent="240" townid="1" size="25" clientid="0" />
+	<house houseid="69" name="Calle de la Ribera 7" entryx="1492" entryy="1446" entryz="7" rent="350" townid="1" size="36" clientid="0" />
+	<house houseid="70" name="Calle de la Ribera 8" entryx="1497" entryy="1446" entryz="7" rent="280" townid="1" size="29" clientid="0" />
+	<house houseid="71" name="Calle de la Ribera 9" entryx="1434" entryy="1448" entryz="7" rent="420" townid="1" size="43" clientid="0" />
+	<house houseid="72" name="Calle de la Ribera 10" entryx="1443" entryy="1448" entryz="7" rent="630" townid="1" size="64" clientid="0" />
+	<house houseid="73" name="Calle de la Ribera 11" entryx="1451" entryy="1448" entryz="7" rent="250" townid="1" size="26" clientid="0" />
+	<house houseid="74" name="Calle de la Ribera 12" entryx="1456" entryy="1448" entryz="7" rent="200" townid="1" size="21" clientid="0" />
+	<house houseid="75" name="Calle de la Ribera 13" entryx="1461" entryy="1448" entryz="7" rent="240" townid="1" size="25" clientid="0" />
+	<house houseid="76" name="Calle de la Ribera 14" entryx="1486" entryy="1448" entryz="7" rent="200" townid="1" size="21" clientid="0" />
+	<house houseid="77" name="Calle de la Ribera 15" entryx="1493" entryy="1448" entryz="7" rent="490" townid="1" size="50" clientid="0" />
+	<house houseid="78" name="Calle de la Ribera 16" entryx="1500" entryy="1448" entryz="7" rent="280" townid="1" size="29" clientid="0" />
+	<house houseid="79" name="Callejón de la Muralla 1" entryx="1440" entryy="1371" entryz="7" rent="240" townid="1" size="25" clientid="0" />
+	<house houseid="80" name="Callejón de la Muralla 2" entryx="1440" entryy="1381" entryz="7" rent="200" townid="1" size="21" clientid="0" />
+	<house houseid="81" name="Callejón de la Muralla 3" entryx="1440" entryy="1411" entryz="7" rent="240" townid="1" size="25" clientid="0" />
+	<house houseid="82" name="Callejón de la Muralla 4" entryx="1440" entryy="1433" entryz="7" rent="240" townid="1" size="25" clientid="0" />
+	<house houseid="83" name="Callejón de la Muralla 5" entryx="1441" entryy="1374" entryz="7" rent="420" townid="1" size="43" clientid="0" />
+	<house houseid="84" name="Callejón de la Muralla 6" entryx="1441" entryy="1409" entryz="7" rent="500" townid="1" size="51" clientid="0" />
+	<house houseid="85" name="Callejón de la Muralla 7" entryx="1441" entryy="1432" entryz="7" rent="240" townid="1" size="25" clientid="0" />
+	<house houseid="86" name="Callejón de Poniente 1" entryx="1452" entryy="1381" entryz="7" rent="350" townid="1" size="36" clientid="0" />
+	<house houseid="87" name="Callejón de Poniente 2" entryx="1458" entryy="1381" entryz="7" rent="200" townid="1" size="21" clientid="0" />
+	<house houseid="88" name="Callejón de Poniente 3" entryx="1465" entryy="1381" entryz="7" rent="490" townid="1" size="50" clientid="0" />
+	<house houseid="89" name="Callejón de Poniente 4" entryx="1473" entryy="1381" entryz="7" rent="490" townid="1" size="50" clientid="0" />
+	<house houseid="90" name="Callejón de Poniente 5" entryx="1479" entryy="1381" entryz="7" rent="160" townid="1" size="17" clientid="0" />
+	<house houseid="91" name="Callejón de Poniente 6" entryx="1462" entryy="1382" entryz="7" rent="200" townid="1" size="21" clientid="0" />
+	<house houseid="92" name="Callejón de Poniente 7" entryx="1471" entryy="1382" entryz="7" rent="160" townid="1" size="17" clientid="0" />
+	<house houseid="93" name="Callejón de Poniente 8" entryx="1477" entryy="1382" entryz="7" rent="300" townid="1" size="31" clientid="0" />
+	<house houseid="94" name="Callejón del Arrabal 1" entryx="1466" entryy="1410" entryz="7" rent="160" townid="1" size="17" clientid="0" />
+	<house houseid="95" name="Callejón del Arrabal 2" entryx="1466" entryy="1432" entryz="7" rent="240" townid="1" size="25" clientid="0" />
+	<house houseid="96" name="Callejón del Arrabal 3" entryx="1466" entryy="1439" entryz="7" rent="400" townid="1" size="41" clientid="0" />
+	<house houseid="97" name="Callejón del Arrabal 4" entryx="1467" entryy="1410" entryz="7" rent="200" townid="1" size="21" clientid="0" />
+	<house houseid="98" name="Calle de los Oficios 1" entryx="1431" entryy="1354" entryz="7" rent="480" townid="1" size="49" clientid="0" />
+	<house houseid="99" name="Calle de los Oficios 2" entryx="1438" entryy="1354" entryz="7" rent="280" townid="1" size="29" clientid="0" />
+	<house houseid="100" name="Calle de los Oficios 3" entryx="1447" entryy="1354" entryz="7" rent="630" townid="1" size="64" clientid="0" />
+	<house houseid="101" name="Calle de los Oficios 4" entryx="1456" entryy="1354" entryz="7" rent="840" townid="1" size="85" clientid="0" />
+	<house houseid="102" name="Calle de los Oficios 5" entryx="1464" entryy="1354" entryz="7" rent="490" townid="1" size="50" clientid="0" />
+	<house houseid="103" name="Calle de los Oficios 6" entryx="1471" entryy="1354" entryz="7" rent="350" townid="1" size="36" clientid="0" />
+	<house houseid="104" name="Calle de los Oficios 7" entryx="1478" entryy="1354" entryz="7" rent="280" townid="1" size="29" clientid="0" />
+	<house houseid="105" name="Camino del Arrabal 1" entryx="1395" entryy="1407" entryz="7" rent="720" townid="1" size="73" clientid="0" />
+	<house houseid="106" name="Camino del Arrabal 2" entryx="1395" entryy="1414" entryz="7" rent="240" townid="1" size="25" clientid="0" />
+	<house houseid="107" name="Camino del Arrabal 3" entryx="1395" entryy="1421" entryz="7" rent="320" townid="1" size="33" clientid="0" />
+	<house houseid="108" name="Camino del Arrabal 4" entryx="1395" entryy="1428" entryz="7" rent="240" townid="1" size="25" clientid="0" />
+	<house houseid="109" name="Camino del Arrabal 5" entryx="1395" entryy="1435" entryz="7" rent="560" townid="1" size="57" clientid="0" />
+	<house houseid="110" name="Camino del Arrabal 6" entryx="1395" entryy="1443" entryz="7" rent="280" townid="1" size="29" clientid="0" />
+	<house houseid="111" name="Camino del Arrabal 7" entryx="1395" entryy="1451" entryz="7" rent="360" townid="1" size="37" clientid="0" />
+	<house houseid="112" name="Camino del Arrabal 8" entryx="1395" entryy="1458" entryz="7" rent="160" townid="1" size="17" clientid="0" />
+	<house houseid="113" name="Camino del Arrabal 9" entryx="1395" entryy="1465" entryz="7" rent="420" townid="1" size="43" clientid="0" />
+	<house houseid="114" name="Camino del Arrabal 10" entryx="1395" entryy="1472" entryz="7" rent="200" townid="1" size="21" clientid="0" />
+	<house houseid="115" name="Camino del Arrabal 11" entryx="1397" entryy="1408" entryz="7" rent="280" townid="1" size="29" clientid="0" />
+	<house houseid="116" name="Camino del Arrabal 12" entryx="1397" entryy="1415" entryz="7" rent="420" townid="1" size="43" clientid="0" />
+	<house houseid="117" name="Camino del Arrabal 13" entryx="1397" entryy="1421" entryz="7" rent="240" townid="1" size="25" clientid="0" />
+	<house houseid="118" name="Camino del Arrabal 14" entryx="1397" entryy="1428" entryz="7" rent="350" townid="1" size="36" clientid="0" />
+	<house houseid="119" name="Camino del Arrabal 15" entryx="1397" entryy="1434" entryz="7" rent="280" townid="1" size="29" clientid="0" />
+	<house houseid="120" name="Camino del Arrabal 16" entryx="1397" entryy="1439" entryz="7" rent="160" townid="1" size="17" clientid="0" />
+	<house houseid="121" name="Camino del Arrabal 17" entryx="1397" entryy="1446" entryz="7" rent="250" townid="1" size="26" clientid="0" />
+	<house houseid="122" name="Camino del Arrabal 18" entryx="1397" entryy="1454" entryz="7" rent="640" townid="1" size="65" clientid="0" />
+	<house houseid="123" name="Camino del Arrabal 19" entryx="1397" entryy="1465" entryz="7" rent="450" townid="1" size="46" clientid="0" />
+	<house houseid="124" name="Camino del Arrabal 20" entryx="1397" entryy="1473" entryz="7" rent="360" townid="1" size="37" clientid="0" />
+	<house houseid="125" name="Plaza del Mercado 1" entryx="1521" entryy="1452" entryz="7" rent="360" townid="1" size="37" clientid="0" />
+	<house houseid="126" name="Plaza del Mercado 2" entryx="1530" entryy="1452" entryz="7" rent="490" townid="1" size="50" clientid="0" />
+	<house houseid="127" name="Paseo Noble 1" entryx="1567" entryy="1401" entryz="6" rent="900" townid="1" size="61" clientid="0" />
+	<house houseid="128" name="Paseo Noble 2" entryx="1579" entryy="1392" entryz="6" rent="1260" townid="1" size="85" clientid="0" />
+	<house houseid="129" name="Paseo Noble 3" entryx="1569" entryy="1389" entryz="6" rent="900" townid="1" size="61" clientid="0" />
+	<house houseid="130" name="Paseo Noble 4" entryx="1578" entryy="1351" entryz="6" rent="600" townid="1" size="41" clientid="0" />
+	<house houseid="131" name="Paseo Noble 5" entryx="1568" entryy="1347" entryz="6" rent="600" townid="1" size="41" clientid="0" />
+	<house houseid="132" name="Paseo Noble 6" entryx="1561" entryy="1384" entryz="6" rent="600" townid="1" size="41" clientid="0" />
 </houses>
