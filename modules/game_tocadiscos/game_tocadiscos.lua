@@ -151,10 +151,17 @@ local function exeMandar(m)
     pcall(g_webview.postMessage, json.encode(m))
 end
 
+-- WebView2 escondida no dibuja: la página no puede medir el reproductor (llega «tamano» 0x0) y nunca se enseñaría.
+-- Así que «esconder» = dejarla visible en 1 píxel de la esquina; solo se cierra del todo con close().
+local function exeMinimo()
+    pcall(g_webview.setBounds, 0, 0, 1, 1)
+    pcall(g_webview.setVisible, true)
+end
+
 local function exeEsconder()
     if exe.visible then
-        exe.visible = false
-        pcall(g_webview.setVisible, false)
+        exe.visible, exe.rect = false, nil
+        exeMinimo()
     end
 end
 
@@ -162,7 +169,8 @@ end
 local function exeFallo(motivo)
     g_logger.warning('[tocadiscos] reproductor del .exe: ' .. tostring(motivo) .. '; pasa a ValdrenLauncher')
     exe.usable, exe.quiere, exe.listo, exe.tam, exe.arr, exe.rect = false, false, false, nil, nil, nil
-    exeEsconder()
+    exe.visible = false
+    pcall(g_webview.setVisible, false)
     pcall(g_webview.close)
     ultimoEstado, sonando = '', nil -- el bucle vuelve a escribir lo que suena, ahora para el launcher
     if not exe.avisado then
@@ -245,6 +253,7 @@ local function exeAbrir()
         return false
     end
     g_logger.info('[tocadiscos] abriendo la vista (WebView2 ' .. tostring(g_webview.getVersion()) .. ')')
+    exeMinimo()
     return true
 end
 

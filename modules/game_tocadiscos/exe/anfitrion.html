@@ -19,7 +19,7 @@
 -->
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #10161C; }
-  iframe { display: block; border: 0; width: 388px; height: 0; background: transparent; color-scheme: normal; }
+  iframe { display: block; border: 0; width: 388px; height: 480px; background: transparent; color-scheme: normal; }
 </style>
 </head>
 <body>
@@ -85,8 +85,11 @@
       return;
     }
     if (m.tipo === "tamano") {
-      marco.style.width = Math.min(420, m.w | 0) + "px";
-      marco.style.height = Math.min(480, m.h | 0) + "px";
+      // a 0x0 no se encoge: un iframe sin area deja de dibujarse y ya no podria volver a medirse
+      if ((m.w | 0) > 0 && (m.h | 0) > 0) {
+        marco.style.width = Math.min(420, m.w | 0) + "px";
+        marco.style.height = Math.min(480, m.h | 0) + "px";
+      }
       aJuego({ tipo: "tamano", w: Math.min(420, m.w | 0), h: Math.min(480, m.h | 0) });
       return;
     }
