@@ -18,6 +18,8 @@ local RETRASO, MAX, MAXP = 25, 10, 30
 local QUEDARSE = false     -- el servidor deja al personaje en el mundo mientras se mira («I|...^1»)
 local ICONO_MIRANDO = 25   -- icono de criatura (categoría quests) de quien mira: lo pone el servidor, lo pinta este módulo
 local iconosOriginal = nil
+local letreros = {}       -- id de criatura con el símbolo «mirando» -> criatura (letrero «Observando a X» encima)
+local letrerosEv = nil
 local ventana, transmitirV, indicador, barra = nil, nil, nil, nil
 local ultimo = nil       -- lo que se usó en el último login NORMAL (para volver)
 local loginOriginal = nil
@@ -339,11 +341,28 @@ function bolaController:onInit()
         end
     end
     connect(g_game, { onLoginError = fallo, onConnectionError = fallo })
+    -- sin el símbolo (dejó de mirar), fuera el letrero: al quitar iconos el cliente no avisa a Lua
+    letrerosEv = cycleEvent(function()
+        for id, cr in pairs(letreros) do
+            local sigue = false
+            for _, e in ipairs(cr:getIcons() or {}) do
+                if e[1] == ICONO_MIRANDO then sigue = true end
+            end
+            if not sigue then
+                cr:clearText()
+                letreros[id] = nil
+            end
+        end
+    end, 1000)
     -- Símbolo de quien está mirando una transmisión (su personaje sigue en el mundo): icono propio fuera del atlas
     iconosOriginal = Creature.onIconsChange
     Creature.onIconsChange = function(creature, icon, category, count)
         if category == 0 and icon == ICONO_MIRANDO then
             creature:setIconsTexture('/game_bola/mirando', torect('0 0 11 11'), 0)
+            if not letreros[creature:getId()] then
+                letreros[creature:getId()] = creature
+                enviar('B|' .. creature:getId()) -- el servidor contesta «M|id^nombre» con a quién mira
+            end
             return
         end
         if iconosOriginal then return iconosOriginal(creature, icon, category, count) end
@@ -357,6 +376,12 @@ function onOpcode(buffer)
         RETRASO, MAX, MAXP = tonumber(a[1]) or RETRASO, tonumber(a[2]) or MAX, tonumber(a[3]) or MAXP
         QUEDARSE = a[4] == '1'
         activo = true
+    elseif c == 'M' then
+        local id, nombre = resto:match('^(%d+)%^(.*)$')
+        local cr = id and letreros[tonumber(id)]
+        if cr then
+            if nombre ~= '' then cr:setText('Observando a ' .. nombre, '#C7A86B') else cr:clearText() end
+        end
     elseif c == 'L' then
         abrirVentana(resto)
     elseif c == 'V' then
@@ -427,6 +452,9 @@ end
 function bolaController:onTerminate()
     ProtocolGame.unregisterExtendedOpcode(OPCODE)
     if loginOriginal then g_game.loginWorld = loginOriginal end
+    if letrerosEv then removeEvent(letrerosEv) letrerosEv = nil end
+    for _, cr in pairs(letreros) do cr:clearText() end
+    letreros = {}
     if iconosOriginal then Creature.onIconsChange = iconosOriginal iconosOriginal = nil end
     ocultarBarra()
     if puntoEv then removeEvent(puntoEv) puntoEv = nil end
