@@ -533,14 +533,20 @@ function revisarPortales.onStartup()
 		for _, q in ipairs(V.PORTALES) do
 			local pos = Position(q[2], q[3], q[4])
 			local t = Tile(pos)
-			if not (t and t:getItemById(1949)) then
+			local base = t and t:getItemById(1949)
+			if base then
+				-- 2-nov: el 1949 SE CONVIERTE en el portal (conserva el actionid). Antes se ponía el portal encima y el
+				-- cliente quitaba el 1949 solo en su pantalla: el clic llegaba con la posición en la pila corrida y el
+				-- servidor lo descartaba (otro objeto en esa posición), así que usar el portal no hacía nada.
+				local sobra = t:getItemById(V.PORTAL_SOLIDO)
+				if sobra then sobra:remove() end
+				base:transform(V.PORTAL_SOLIDO)
+			elseif not (t and t:getItemById(V.PORTAL_SOLIDO)) then
 				faltan[#faltan + 1] = q[1]
-			elseif not t:getItemById(V.PORTAL_SOLIDO) then
-				Game.createItem(V.PORTAL_SOLIDO, 1, pos) -- no se atraviesa: hay que usarlo
 			end
 		end
 		if #faltan > 0 then
-			logger.warn("[Viaje] portales sin el objeto 1949 en su casilla: {}", table.concat(faltan, ", "))
+			logger.warn("[Viaje] portales sin el objeto 1949 ni el portal en su casilla: {}", table.concat(faltan, ", "))
 		else
 			log("{} portales de dungeon con su portal animado", #V.PORTALES)
 		end
@@ -554,11 +560,9 @@ revisarPortales:register()
 -- Cada dungeon apunta su entrada en PortalesUso[actionid] (la misma función que su onStepIn).
 local usarPortal = Action()
 function usarPortal.onUse(player, item, fromPosition, target, toPosition)
-	local t = Tile(item:getPosition())
-	local base = t and t:getItemById(1949)
-	local entrar = base and PortalesUso and PortalesUso[base:getActionId()]
+	local entrar = PortalesUso and PortalesUso[item:getActionId()] -- el actionid del 1949 que se convirtió en portal
 	if not entrar then return false end
-	entrar(player, base, base:getPosition(), player:getPosition())
+	entrar(player, item, item:getPosition(), player:getPosition())
 	return true
 end
 usarPortal:id(V.PORTAL_SOLIDO)
