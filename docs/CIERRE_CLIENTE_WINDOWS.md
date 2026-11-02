@@ -28,3 +28,15 @@ Las capturas y scripts de diagnóstico permanecen en /tmp/valdren-crash-analisis
 ## Publicación
 
 Publicado el cliente `2026.11.02-7d0aa7b`, run 41365608576 aprobado. Validación en seco: 9.327 archivos, únicamente tres objetos nuevos (Lua del panel, sello y VERSION.txt). Se conservaron todos los demás objetos. Manifest servido confirmado por el publicador, y hashes de los tres objetos verificados. No se reinició el mundo ni se cambió el launcher. Confirmación final pendiente en el Windows del jugador.
+
+## Confirmación del jugador y restauración del fondo
+
+El jugador confirmó que el cliente abrió con 2026.11.02-7d0aa7b. Quedó visible el fondo sencillo porque `faro.lua` tenía una exclusión explícita de todas las plataformas excepto browser desde el 30-oct. La escena nocturna existente se reactiva para escritorio.
+
+Antes de reactivarla se protegió otra lectura opcional: `/reducir-movimiento.txt` solo se escribe en el navegador. Tanto el fondo de reserva como faro.lua comprueban ahora existencia antes de leer; se conserva la preferencia `login-faro-quieto`. No se alteran los assets ni los recortes: las tiras de nubes/olas tienen 1248 px y sus recortes máximos terminan en 895 px.
+
+Pruebas: `lua tests/lua/login_background_test.lua` verifica que el módulo carga en Windows y que la ausencia de la preferencia web no llega a lectura nativa; también verifica la preferencia guardada y los valores web 0/1. La regresión de game_admin sigue aprobada.
+
+Fondo restaurado en commit del cliente `c5588319d`. Prueba visual bajo Wine64: login con escena del faro visible y proceso vivo a los 45 segundos; captura `/tmp/valdren-diagnostico/login-fondo-restaurado.png`. Sigue pendiente confirmar el fondo en el Windows real del jugador.
+
+Publicado el fondo: cliente `2026.11.02-c558831`, run 41366937149 aprobado. 9.327 archivos y cuatro objetos nuevos; los dos Lua publicados coinciden con el código probado y sus hashes. Sin cambios del ejecutable ni reinicio del mundo.
