@@ -212,6 +212,7 @@ local function exeColocar()
     if not exe.visible then
         exe.visible = true
         pcall(g_webview.setVisible, true)
+        g_logger.info('[tocadiscos] vista visible en ' .. r)
     end
 end
 
@@ -243,6 +244,7 @@ local function exeAbrir()
         exeFallo('no se pudo abrir la vista')
         return false
     end
+    g_logger.info('[tocadiscos] abriendo la vista (WebView2 ' .. tostring(g_webview.getVersion()) .. ')')
     return true
 end
 
@@ -278,6 +280,9 @@ local function exeMensaje(texto)
     local ok, m = pcall(json.decode, texto)
     if not ok or type(m) ~= 'table' or not exe.usable then return end
     local tipo = m.tipo
+    -- ponytail: diagnóstico del reproductor del .exe (quitar cuando funcione en Windows)
+    if tipo == 'log' then return g_logger.info('[tocadiscos] página: ' .. tostring(m.texto)) end
+    if tipo ~= 'mover' then g_logger.info('[tocadiscos] de la página: ' .. tostring(texto):sub(1, 200)) end
     if tipo == 'listo' then
         exe.listo = true
         exeMandar({ tipo = 'ajustes', plegado = g_settings.getBoolean('tocadiscos/plegado', false) })

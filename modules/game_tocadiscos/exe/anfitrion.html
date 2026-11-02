@@ -33,15 +33,21 @@
   var marco = null, listo = false, ultimo = null, ajustes = null;
 
   function aJuego(m) { try { wv.postMessage(JSON.stringify(m)); } catch (e) {} }
+  // diagnostico (quitar cuando funcione en Windows): al registro del juego (Valdren/otclient.log)
+  function log(t) { aJuego({ tipo: "log", texto: String(t).slice(0, 300) }); }
+  window.addEventListener("error", function (e) { log("error JS: " + e.message + " @" + e.lineno); });
   function aMarco(m) { if (marco && listo) marco.contentWindow.postMessage(m, ORIGEN); }
   function abrir() {
     if (marco) return;
     marco = document.createElement("iframe");
     marco.setAttribute("allow", "autoplay; encrypted-media");
     marco.setAttribute("title", "Tocadiscos");
+    marco.onload = function () { log("iframe cargado"); };
+    log("abriendo iframe " + PAG);
     marco.src = PAG;
     listo = false;
     document.body.appendChild(marco);
+    setTimeout(function () { if (marco && !listo) log("el reproductor no contesto en 10 s"); }, 10000);
   }
   function quitar() { if (marco) { marco.remove(); marco = null; listo = false; } }
   // lo que lleva sonando se calculo cuando el juego lo mando: se suma lo que tardo en llegar
@@ -72,6 +78,7 @@
     var m = ev.data;
     if (!m || typeof m !== "object") return;
     if (m.tipo === "hola") {
+      log("el reproductor dijo hola");
       listo = true;
       if (ajustes) aMarco(ajustes);
       enviarEstado();
