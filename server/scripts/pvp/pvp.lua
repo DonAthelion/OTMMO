@@ -21,6 +21,7 @@ P.ST = {
 	desertor = 47955, -- os.time() hasta el que es desertor
 }
 P.SUB_PACIFICO = 47960 -- condición de espectador en la arena (se quita al salir y al entrar al juego)
+P.SUB_AJUSTE = 47961 -- vida y maná extra del ajuste al tope del tramo (se quita al salir del campo y al entrar al juego)
 P.TOPE = { batalla = 1500, arena = 800 } -- por semana (propuesta, a revisar)
 P.NOMBRE_MONEDA = { batalla = "Puntos de batalla", arena = "Puntos de arena" }
 P.DESERTOR_S = 15 * 60
@@ -203,13 +204,77 @@ function P.atributos(player)
 	return 0, 0
 end
 
+-- ── Ajuste de poder al tope del tramo (campos de batalla) ────────────────────────────────────────────────────────
+-- Dentro de un campo, quien está por debajo del tope de su tramo (pvp/cola.lua, P.TRAMOS) pelea como si lo tuviera:
+-- vida y maná máximos de ese nivel (lo que su vocación gana por nivel) y su daño y curación a jugadores multiplicados
+-- por (tope / nivel) ^ AJUSTE_EXP, como mucho ×AJUSTE_MAX. Su equipo y sus talentos siguen contando.
+-- El campo llama P.ajustar(player, tramo) al entrar y P.quitarAjuste(player) al salir.
+P.TOPE_TRAMO = { 39, 59, 79, 99, 100 }
+P.AJUSTE_EXP = 0.5 -- ponytail: perilla a calibrar en partidas reales (1 = lineal con el nivel, 0 = sin ajuste de daño)
+P.AJUSTE_MAX = 2
+local ajuste = {} -- [guid] = multiplicador de daño y curación
+
+function P.multiplicadorAjuste(nivel, tope)
+	if not tope or nivel >= tope then
+		return 1
+	end
+	return math.min(P.AJUSTE_MAX, (tope / math.max(1, nivel)) ^ P.AJUSTE_EXP)
+end
+
+function P.quitarAjuste(player)
+	ajuste[player:getGuid()] = nil
+	player:removeCondition(CONDITION_ATTRIBUTES, CONDITIONID_DEFAULT, P.SUB_AJUSTE)
+	local sobraV, sobraM = player:getHealth() - player:getMaxHealth(), player:getMana() - player:getMaxMana()
+	if sobraV > 0 then
+		player:addHealth(-sobraV)
+	end
+	if sobraM > 0 then
+		player:addMana(-sobraM)
+	end
+end
+
+function P.ajustar(player, tramo)
+	P.quitarAjuste(player)
+	local tope, nivel = P.TOPE_TRAMO[tramo], player:getLevel()
+	if not tope or nivel >= tope then
+		return
+	end
+	local voc = player:getVocation()
+	local c = Condition(CONDITION_ATTRIBUTES, CONDITIONID_DEFAULT)
+	c:setParameter(CONDITION_PARAM_SUBID, P.SUB_AJUSTE)
+	c:setParameter(CONDITION_PARAM_TICKS, -1)
+	c:setParameter(CONDITION_PARAM_STAT_MAXHITPOINTS, (tope - nivel) * voc:getHealthGain())
+	c:setParameter(CONDITION_PARAM_STAT_MAXMANAPOINTS, (tope - nivel) * voc:getManaGain())
+	player:addCondition(c)
+	player:addHealth(player:getMaxHealth())
+	player:addMana(player:getMaxMana())
+	ajuste[player:getGuid()] = P.multiplicadorAjuste(nivel, tope)
+	P.aviso(player, ("Campo de niveles %s: peleas como nivel %d."):format(P.TRAMOS and P.TRAMOS[tramo] or "?", tope))
+end
+
+function P.ajusteDe(player)
+	return ajuste[player:getGuid()] or 1
+end
+
 local golpe = EventCallback("PvpAtributos")
 function golpe.creatureOnCombat(caster, target, damage)
 	if not (caster and target and damage) or not target:isPlayer() then
 		return
 	end
 	local atacante = jugadorDe(caster)
-	if not atacante or atacante == target then
+	if not atacante then
+		return
+	end
+	local aj = ajuste[atacante:getGuid()]
+	if aj then -- daño y curación (también a sí mismo)
+		for _, e in ipairs({ damage.primary, damage.secondary }) do
+			if e and tonumber(e.value) and e.value ~= 0 then
+				local v = math.floor(math.abs(e.value) * aj + 0.5)
+				e.value = e.value < 0 and -v or v
+			end
+		end
+	end
+	if atacante == target then
 		return
 	end
 	local _, fer = P.atributos(atacante)
@@ -268,6 +333,7 @@ function entrada.onLogin(player)
 	player:registerEvent("PvpLogout")
 	-- por si el servidor se cayó con él de espectador en una arena
 	player:removeCondition(CONDITION_PACIFIED, CONDITIONID_DEFAULT, P.SUB_PACIFICO)
+	P.quitarAjuste(player) -- ídem dentro de un campo: quita la condición, recorta vida y maná y olvida el multiplicador
 	return true
 end
 entrada:register()
