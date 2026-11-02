@@ -469,6 +469,13 @@ end
 -- Portales del mundo («Q»): un portal animado por dungeon (APNG en images/portales/), pegado a su casilla como efecto
 -- adjunto (game_attachedeffects / g_attachedEffects). Solo se dibuja; entrar sigue siendo cosa del servidor.
 local PORTAL_ID0 = 960
+-- Color por tramo de nivel (el morado queda para las raids) y orientación (h = muro horizontal, v = muro vertical).
+-- Imágenes: images/portales/mundo/<color>-<h|v>.png (portal de Tibia en su perspectiva, recoloreado).
+local PORTAL_COLOR = { fortaleza = 'verde', gorruk = 'verde', cripta = 'verde', abadia = 'verde',
+    bastion = 'azul', fundicion = 'azul', santuario = 'azul',
+    archivo = 'ambar', bateria = 'ambar', palacio = 'ambar', camara = 'ambar' }
+local PORTAL_ORIENT = {}
+local OCULTAR_ID = 1949 -- el objeto del servidor que marca la entrada: el portal lo sustituye a la vista
 local portales = {}   -- { clave, pos, id }
 local portalesListos = false
 
@@ -476,10 +483,11 @@ local function registrarPortales()
     if portalesListos or not g_attachedEffects then return end
     portalesListos = true
     for k, i in pairs(PORTAL_TONO) do
-        local ok, e = pcall(function() return g_attachedEffects.registerByImage(PORTAL_ID0 + i, 'Portal ' .. k, IMG .. 'portales/' .. k) end)
+        local img = IMG .. 'portales/mundo/' .. (PORTAL_COLOR[k] or 'verde') .. '-' .. (PORTAL_ORIENT[k] or 'h')
+        local ok, e = pcall(function() return g_attachedEffects.registerByImage(PORTAL_ID0 + i, 'Portal ' .. k, img) end)
         if ok and e then
             e:setSize({ width = 64, height = 64 })
-            e:setOffset(16, 32)
+            e:setOffset(32, 32) -- sprite de Tibia 64x64: se ancla abajo a la derecha de su casilla
             e:setPermanent(true)
             pcall(function() e:setLight({ color = 215, intensity = 2 }) end)
         end
@@ -494,6 +502,11 @@ local function pegarPortales()
     for _, q in ipairs(portales) do
         if q.pos.z == p.z and math.abs(q.pos.x - p.x) <= 10 and math.abs(q.pos.y - p.y) <= 8 then
             local tile = g_map.getTile(q.pos)
+            if tile then
+                for _, t in ipairs(tile:getItems() or {}) do
+                    if t:getId() == OCULTAR_ID then g_map.removeThing(t) end -- solo en este cliente; el servidor no cambia
+                end
+            end
             if tile and not tile:getAttachedEffectById(q.id) then
                 local e = g_attachedEffects.getById(q.id)
                 if e then tile:attachEffect(e) end
