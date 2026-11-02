@@ -109,19 +109,59 @@ UIWidget
   phantom: true
   focusable: false
 
-  Label
-    id: nombre
+  // Cabecera: clic en el nombre pliega/despliega; «…» abre el menú (Toda la banda / Solo mi grupo / Plegado).
+  UIWidget
+    id: cabecera
     anchors.top: parent.top
     anchors.left: parent.left
-    height: 16
-    ttf-font: cinzel
-    ttf-font-size: 12
-    color: #C7A86B
-    text-auto-resize: true
+    height: 18
+    width: 300
+    focusable: false
+    @onClick: modules.game_banda.alternar()
+
+    Label
+      id: nombre
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      ttf-font: cinzel
+      ttf-font-size: 12
+      color: #C7A86B
+      text-auto-resize: true
+
+    Label
+      id: cuenta
+      anchors.left: nombre.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      ttf-font: geistmono
+      ttf-font-size: 10
+      color: $otmmo-text-2
+      text-auto-resize: true
+
+    UIWidget
+      id: menu
+      anchors.left: cuenta.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      size: 24 16
+      text: ...
+      text-align: center
+      ttf-font: geistsemibold
+      ttf-font-size: 10
+      color: $otmmo-text-2
+      background-color: #10161CD8
+      border-width: 1
+      border-color: $otmmo-border
+      tooltip: Qué mostrar de la banda
+      @onClick: modules.game_banda.menu(self)
+
+      $hover:
+        color: #C7A86B
+        border-color: #C7A86B80
 
   Panel
     id: grupos
-    anchors.top: nombre.bottom
+    anchors.top: cabecera.bottom
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.bottom: parent.bottom
