@@ -146,16 +146,18 @@ CasaPanelLista < UIWidget
 
   CasaBotonSec
     id: anadir
-    anchors.top: nombre.top
+    anchors.top: nota.bottom
     anchors.right: gremio.left
+    margin-top: 8
     margin-right: 6
     width: 76
     text: Añadir
 
   CasaBotonSec
     id: gremio
-    anchors.top: nombre.top
+    anchors.top: nota.bottom
     anchors.right: parent.right
+    margin-top: 8
     width: 112
     text: Todo mi gremio
 
@@ -174,9 +176,10 @@ CasaPanelLista < UIWidget
 
   VerticalScrollBar
     id: barra
-    anchors.top: lista.top
+    anchors.top: nombre.bottom
     anchors.bottom: parent.bottom
     anchors.right: parent.right
+    margin-top: 8
     step: 28
     pixels-scroll: true
 
@@ -611,9 +614,10 @@ CasaVentana < ValdrenVentana
 
       VerticalScrollBar
         id: barra
-        anchors.top: lista.top
+        anchors.top: nota.bottom
         anchors.bottom: parent.bottom
         anchors.right: parent.right
+        margin-top: 8
         step: 38
         pixels-scroll: true
 
