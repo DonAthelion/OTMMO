@@ -5,6 +5,9 @@
 -- está lista», 40 s, Entrar / Salir de la cola) y, si todos entran, llama a def.iniciar(modo, equipoA, equipoB).
 -- Quien sale de la cola o no responde a tiempo sale de la cola (sin castigo); los demás vuelven con su antigüedad.
 -- Desertor (Pvp.desertor): no puede apuntarse.
+-- Tramos de nivel (P.tramo): 20-39, 40-59, 60-79, 80-99 y 100; solo se empareja dentro del tramo y, tras 5 min de espera,
+-- con el vecino. Campos: grupos de hasta 5, reparto voraz (P.armarCampo) que nunca parte un grupo y reparte los grupos
+-- entre los dos lados. Arenas: búsqueda exhaustiva (combinar), como siempre.
 --
 -- Opcode 133 (ventana PvP, cliente modules/game_pvp):
 --   servidor → «E|cab|modos|cola|ratings»
@@ -24,7 +27,17 @@ local OP_VENTANA, OP_LISTA = 133, 134
 local TICK = 1000
 local PLAZO = 40 * 1000
 local VENTANA_MMR = { base = 150, paso = 50, cada = 15, max = 1000 } -- ±base, +paso cada «cada» s de espera
-local MAX_CANDIDATOS = 10 -- entradas que mira la búsqueda de equipos por modo (3^10 combinaciones como mucho)
+local MAX_CANDIDATOS = 10 -- arenas: entradas que mira la búsqueda de equipos por modo (3^10 combinaciones como mucho)
+local MAX_CAMPO = 200 -- campos: entradas que mira el reparto voraz por modo
+local GRUPO_MAX_CAMPO = 5 -- un grupo apuntado a un campo es como mucho de 5 (será un subgrupo de la banda)
+local MEZCLA_S = 300 -- tras 5 min de espera se puede emparejar con el tramo vecino
+
+--- Tramos de nivel (como los de WoW, de 20 en 20): 20-39 → 1, 40-59 → 2, 60-79 → 3, 80-99 → 4, 100 → 5.
+--- Un grupo va al tramo de su miembro de nivel más alto.
+P.TRAMOS = { "20-39", "40-59", "60-79", "80-99", "100" }
+function P.tramo(nivel)
+	return nivel >= 100 and 5 or math.max(1, math.floor((nivel - 20) / 20) + 1)
+end
 
 P.modos = P.modos or {}
 P.ordenModos = P.ordenModos or {}
@@ -95,15 +108,15 @@ local function motivoModo(player, m)
 	end
 end
 
-local function contarCola(modo)
+local function contarCola(modo, tramo)
 	local n = 0
 	for _, e in ipairs(cola) do
-		if e.modo == modo then
+		if e.modo == modo and e.tramo == tramo then
 			n = n + #e.guids
 		end
 	end
 	for _, pr in ipairs(propuestas) do
-		if pr.modo == modo then
+		if pr.modo == modo and pr.tramo == tramo then
 			for _, lado in ipairs({ pr.A, pr.B }) do
 				for _, e in ipairs(lado) do
 					n = n + #e.guids
@@ -131,7 +144,7 @@ function P.enviarEstado(player, soloSiCambia)
 	local modos, ratings = {}, {}
 	for _, id in ipairs(P.ordenModos) do
 		local m = P.modos[id]
-		modos[#modos + 1] = table.concat({ id, limpio(m.nombre), m.tipo, m.tam, limpio(motivoModo(player, m) or ""), contarCola(id) }, "^")
+		modos[#modos + 1] = table.concat({ id, limpio(m.nombre), m.tipo, m.tam, limpio(motivoModo(player, m) or ""), contarCola(id, P.tramo(player:getLevel())) }, "^")
 		if m.tipo == "A" then
 			local r = P.rating(guid, id)
 			ratings[#ratings + 1] = table.concat({ id, r.rating, r.jugadas, r.ganadas, r.mejor }, "^")
@@ -198,30 +211,13 @@ local function mmrDe(e)
 	return e.mmr
 end
 
---- Dos equipos de `tam` con la entrada más antigua dentro, todas en su ventana de MMR. Entre las combinaciones posibles,
---- la de menos diferencia de MMR medio entre equipos. Devuelve A, B (listas de entradas) o nil.
-local function emparejar(modo, tam)
-	local cands = {}
-	for _, e in ipairs(cola) do
-		if e.modo == modo and not e.propuesta then
-			cands[#cands + 1] = e
-		end
-	end
-	if #cands == 0 then
-		return nil
-	end
-	local ancla = cands[1]
-	local v = ventanaMmr(ancla)
-	local lista = { ancla }
-	for i = 2, #cands do
-		local e = cands[i]
-		if #lista >= MAX_CANDIDATOS then
-			break
-		end
-		if math.abs(mmrDe(e) - mmrDe(ancla)) <= math.max(v, ventanaMmr(e)) then
-			lista[#lista + 1] = e
-		end
-	end
+local function esperaS(e)
+	return (systemTime() - e.desde) / 1000
+end
+
+--- Arenas: dos equipos de `tam` con lista[1] (el ancla) en A. Entre las combinaciones posibles, la de menos diferencia
+--- de MMR medio entre equipos. Devuelve A, B (listas de entradas) o nil.
+local function combinar(lista, tam)
 	local mejor, mejorDif
 	local A, B, nA, nB, sA, sB = {}, {}, 0, 0, 0, 0
 	local function paso(i)
@@ -256,6 +252,103 @@ local function emparejar(modo, tam)
 	paso(1)
 	if mejor then
 		return mejor[1], mejor[2]
+	end
+end
+
+--- Campos: reparte `sel` en dos lados de `tam` como mucho. Primero los grupos, de mayor a menor, al lado con menos
+--- jugadores en grupo (así los grupos hechos quedan repartidos); luego los sueltos, de mayor a menor MMR, al lado con
+--- menos MMR total. Un grupo nunca se parte. Devuelve los dos lados o nil si los grupos no caben.
+local function repartir(sel, tam, mmr)
+	local lados = { { l = {}, n = 0, g = 0, s = 0 }, { l = {}, n = 0, g = 0, s = 0 } }
+	local orden = { (table.unpack or unpack)(sel) }
+	table.sort(orden, function(a, b)
+		if #a.guids ~= #b.guids then
+			return #a.guids > #b.guids
+		end
+		return mmr(a) > mmr(b)
+	end)
+	for _, e in ipairs(orden) do
+		local n = #e.guids
+		local x, y = lados[1], lados[2]
+		if (n > 1 and (y.g < x.g or (y.g == x.g and y.s < x.s))) or (n == 1 and y.s < x.s) then
+			x, y = y, x
+		end
+		local lado = (x.n + n <= tam and x) or (y.n + n <= tam and y)
+		if not lado then
+			return nil
+		end
+		lado.l[#lado.l + 1], lado.n, lado.s = e, lado.n + n, lado.s + mmr(e) * n
+		if n > 1 then
+			lado.g = lado.g + n
+		end
+	end
+	return lados
+end
+
+--- Campos: toma entradas por orden de llegada (lista[1] siempre) hasta juntar 2·tam jugadores que se puedan repartir.
+--- ponytail: voraz, no busca el mejor reparto posible; basta para 10-20 por lado con grupos de 5 como mucho.
+function P.armarCampo(lista, tam, mmr)
+	local sel, total = {}, 0
+	for _, e in ipairs(lista) do
+		local n = #e.guids
+		if total + n <= 2 * tam then
+			sel[#sel + 1] = e
+			if repartir(sel, tam, mmr) then
+				total = total + n
+			else
+				sel[#sel] = nil
+			end
+		end
+		if total == 2 * tam then
+			local lados = repartir(sel, tam, mmr)
+			return lados[1].l, lados[2].l
+		end
+	end
+end
+
+--- Dos equipos para `modo` con la entrada más antigua dentro, todas en su ventana de MMR y de su tramo. Si el ancla
+--- lleva MEZCLA_S esperando, prueba también con el tramo vecino (solo entradas que también lleven ese tiempo).
+--- Devuelve A, B, tramo de la partida (el más alto) o nil.
+local function emparejar(modo, m)
+	local cands = {}
+	for _, e in ipairs(cola) do
+		if e.modo == modo and not e.propuesta then
+			cands[#cands + 1] = e
+		end
+	end
+	if #cands == 0 then
+		return nil
+	end
+	local ancla = cands[1]
+	local v = ventanaMmr(ancla)
+	local tope = m.tipo == "C" and MAX_CAMPO or MAX_CANDIDATOS
+	for _, vecino in ipairs({ 0, -1, 1 }) do
+		local t2 = ancla.tramo + vecino
+		if vecino == 0 or (t2 >= 1 and t2 <= #P.TRAMOS and esperaS(ancla) >= MEZCLA_S) then
+			local lista, hayVecino = { ancla }, false
+			for i = 2, #cands do
+				local e = cands[i]
+				if #lista >= tope then
+					break
+				end
+				local tramoOk = e.tramo == ancla.tramo or (vecino ~= 0 and e.tramo == t2 and esperaS(e) >= MEZCLA_S)
+				if tramoOk and math.abs(mmrDe(e) - mmrDe(ancla)) <= math.max(v, ventanaMmr(e)) then
+					lista[#lista + 1] = e
+					hayVecino = hayVecino or e.tramo == t2
+				end
+			end
+			if vecino == 0 or hayVecino then
+				local A, B
+				if m.tipo == "C" then
+					A, B = P.armarCampo(lista, m.tam, mmrDe)
+				else
+					A, B = combinar(lista, m.tam)
+				end
+				if A then
+					return A, B, math.max(ancla.tramo, t2)
+				end
+			end
+		end
 	end
 end
 
@@ -333,8 +426,8 @@ local function deshacer(pr, fuera, texto, textoFuera)
 	end
 end
 
-local function proponer(modo, A, B)
-	local pr = { modo = modo, A = A, B = B, acepta = {}, fin = systemTime() + PLAZO }
+local function proponer(modo, A, B, tramo)
+	local pr = { modo = modo, A = A, B = B, tramo = tramo, acepta = {}, fin = systemTime() + PLAZO }
 	for _, e in ipairs(entradasProp(pr)) do
 		e.propuesta = pr
 		quitarDeCola(e) -- vuelve con su antigüedad (volverACola) si la propuesta se deshace
@@ -372,8 +465,8 @@ local function empezar(pr)
 		P.enviarEstado(p)
 	end
 	local m = P.modos[pr.modo]
-	P.log("{}: empieza con {} contra {}", pr.modo, #A, #B)
-	local ok, err = pcall(m.iniciar, pr.modo, A, B)
+	P.log("{}: empieza con {} contra {} (tramo {})", pr.modo, #A, #B, P.TRAMOS[pr.tramo] or "?")
+	local ok, err = pcall(m.iniciar, pr.modo, A, B, pr.tramo) -- tramo: para el ajuste de poder (paso 3)
 	if not ok then
 		logger.error("[PvP] iniciar {}: {}", pr.modo, tostring(err))
 	end
@@ -405,7 +498,14 @@ local function buscar(player, modo)
 	if #grupo > m.tam then
 		return rechazo(player, ("%s es de %d por equipo; tu grupo tiene %d."):format(m.nombre, m.tam, #grupo))
 	end
-	local e = { desde = systemTime(), modo = modo, guids = {}, nombres = {}, lider = guid, grupo = party ~= nil }
+	if m.tipo == "C" and #grupo > GRUPO_MAX_CAMPO then
+		return rechazo(player, ("A un campo de batalla se va solo o en grupo de hasta %d; tu grupo tiene %d."):format(GRUPO_MAX_CAMPO, #grupo))
+	end
+	local nivel = 0
+	for _, x in ipairs(grupo) do
+		nivel = math.max(nivel, x:getLevel())
+	end
+	local e = { desde = systemTime(), modo = modo, guids = {}, nombres = {}, lider = guid, grupo = party ~= nil, tramo = P.tramo(nivel) }
 	for _, x in ipairs(grupo) do
 		local no = impedimento(x) or motivoModo(x, m)
 		if no then
@@ -421,7 +521,8 @@ local function buscar(player, modo)
 		porGuid[g] = e
 	end
 	for _, x in ipairs(jugadoresDe(e)) do
-		aviso(x, ("En la cola de %s. Te avisamos cuando la partida esté lista."):format(m.nombre))
+		aviso(x, ("En la cola de %s%s. Te avisamos cuando la partida esté lista."):format(m.nombre,
+			m.tipo == "C" and (" (niveles %s)"):format(P.TRAMOS[e.tramo]) or ""))
 		P.enviarEstado(x)
 	end
 end
@@ -506,11 +607,11 @@ local function tick()
 	for _, id in ipairs(P.ordenModos) do
 		local m = P.modos[id]
 		if not (m.disponible and m.disponible()) then
-			local A, B = emparejar(id, m.tam)
+			local A, B, tramo = emparejar(id, m)
 			local vueltas = 0
 			while A and vueltas < 8 do
-				proponer(id, A, B)
-				A, B = emparejar(id, m.tam)
+				proponer(id, A, B, tramo)
+				A, B, tramo = emparejar(id, m)
 				vueltas = vueltas + 1
 			end
 		end
