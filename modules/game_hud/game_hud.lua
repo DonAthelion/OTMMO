@@ -272,7 +272,7 @@ end
 -- Personaje -------------------------------------------------------------------------------------
 
 local contenedores, abrirSubBolsas, asegurarMochila, programarPintado -- de la bolsa, más abajo
-local armarResumen -- del resumen de stats, más abajo
+local armarResumen, pintarCarga -- del resumen de stats, más abajo
 
 local function refrescarPersonaje()
     local p = g_game.getLocalPlayer()
@@ -281,7 +281,8 @@ local function refrescarPersonaje()
     end
     personaje.nombre:setText(p:getName())
     personaje.clase:setText(string.format('Nivel %d · %s', p:getLevel(), CLASES[p:getVocation()] or 'Aventurero'))
-    armarResumen(CLASES[p:getVocation()])
+    armarResumen()
+    pintarCarga()
 end
 
 -- Stats y comparación (opcode 143) --------------------------------------------------------------
@@ -333,38 +334,43 @@ local function pintarStats(d)
     personaje.puntuacion:setText(tostring(d.p or 0))
 end
 
--- 2-nov: resumen en la columna central (vida, maná, velocidad y la stat principal de la clase) y detalle plegable.
--- Principal por la mecánica del servidor: el Gunslinger escala con distancia; el Bardo con el nivel (sus canciones son
--- hechizos: se muestra el nivel mágico). Cambiar aquí si el diseño de una clase lo pide.
-local PRINCIPAL = {
-    ['Guardián'] = { 'cuerpo', 'escudo' }, Cazador = { 'distancia' }, Gunslinger = { 'distancia' },
-    Hechicero = { 'nivel_magico' }, Druida = { 'nivel_magico' }, Brujo = { 'nivel_magico' }, Bardo = { 'nivel_magico' },
-}
-local ANCHO = { plegada = 664, desplegada = 872 } -- desplegada = + stats (196) + hueco (12); 664: bolsa de 8 columnas
-local claseResumen = false
+-- 2-nov: resumen fijo en la columna central (capacidad de carga, vida, maná, velocidad; la stat principal de la clase
+-- va solo en el detalle) y detalle plegable a la derecha.
+local RESUMEN = { 'capacidad', 'vida', 'mana', 'velocidad' }
+local ANCHO = { plegada = 600, desplegada = 808 } -- desplegada = + stats (196) + hueco (12)
 
-armarResumen = function(clase)
-    if not personaje or clase == claseResumen then return end
-    claseResumen = clase
-    personaje.resumen:destroyChildren()
-    local cols = { 'vida', 'mana', 'velocidad' }
-    for _, c in ipairs(PRINCIPAL[clase] or {}) do cols[#cols + 1] = c end
-    for _, col in ipairs(cols) do
+local function miles(n)
+    return (tostring(math.floor(n)):reverse():gsub('(%d%d%d)', '%1.'):reverse():gsub('^%.', ''))
+end
+
+armarResumen = function()
+    if not personaje or #personaje.resumen:getChildren() > 0 then return end
+    for _, col in ipairs(RESUMEN) do
         local fila = g_ui.createWidget('FilaStat', personaje.resumen)
         fila:setId(col)
-        fila.etiqueta:setText(NOMBRE[col])
+        fila.etiqueta:setText(col == 'capacidad' and 'Capacidad' or NOMBRE[col])
         fila.valor:setText('-')
     end
-    personaje.resumen:setHeight(#cols * 22)
     if ultimasStats then pintarStats(ultimasStats) end
+end
+
+-- Carga libre / total (oz), del cliente; en rojo con 20 % libre o menos (como game_skills).
+pintarCarga = function()
+    local p = g_game.getLocalPlayer()
+    local fila = personaje and p and personaje.resumen:getChildById('capacidad')
+    if not fila then return end
+    local libre, total = p:getFreeCapacity(), p:getTotalCapacity()
+    fila.valor:setText(miles(libre) .. ' / ' .. miles(total))
+    fila.valor:setColor((total > 0 and libre / total <= 0.2) and '#C94242' or OtmmoTheme.color.text)
+    fila:setTooltip('Carga libre / total (oz)')
 end
 
 local function aplicarDetalle(abierto)
     if not personaje then return end
     personaje.stats:setVisible(abierto)
     personaje:setWidth(abierto and ANCHO.desplegada or ANCHO.plegada)
-    personaje.fondo:setMarginRight(abierto and (60 + 196 + 12) or 60)
-    personaje.detalleBoton:setText(abierto and '« Ocultar detalle' or 'Detalle »')
+    personaje.fondo:setMarginRight(abierto and (196 + 12) or 0)
+    personaje.detalleBoton:setText(abierto and 'Ocultar' or 'Detalle')
 end
 
 function alternarDetalle()
@@ -536,12 +542,28 @@ local function pintarBolsas()
     local lista = contenedores()
     -- 2-nov: un bloque por contenedor (cabecera + casillas en filas de 8); contenedores() ya viene por id, así que la
     -- mochila de la espalda (la primera que se abre) sale arriba
+    local plegadas = g_settings.getNode('otmmoBolsasPlegadas') or {}
     for _, c in ipairs(lista) do
         local bloque = g_ui.createWidget('BloqueBolsa', panel)
         local cap, ocupadas = c:getCapacity(), 0
-        bloque.icono:setItem(c:getContainerItem())
-        bloque.titulo:setText(((c:getName() or 'Bolsa'):gsub('^%l', string.upper)))
-        bloque:setHeight(26 + math.ceil(cap / 8) * 36)
+        local cab = bloque.cabecera
+        cab.icono:setItem(c:getContainerItem())
+        cab.titulo:setText(((c:getName() or 'Bolsa'):gsub('^%l', string.upper)))
+        -- plegado / desplegado por contenedor (id del objeto + nombre), recordado entre sesiones; desplegado por defecto
+        local clave = tostring(c:getContainerItem() and c:getContainerItem():getId() or 0) .. ':' .. (c:getName() or '')
+        local function aplicar(plegado)
+            bloque.rejilla:setVisible(not plegado)
+            bloque:setHeight(plegado and 36 or (40 + math.ceil(cap / 8) * 36))
+            cab.chevron:setImageSource('/images/game/hud/iconos/' .. (plegado and 'flecha-derecha' or 'flecha-abajo'))
+            cab:setTooltip(plegado and 'Desplegar' or 'Plegar')
+        end
+        aplicar(plegadas[clave] == true)
+        cab.onClick = function()
+            local n = g_settings.getNode('otmmoBolsasPlegadas') or {}
+            n[clave] = not n[clave] or nil
+            g_settings.setNode('otmmoBolsasPlegadas', n)
+            aplicar(n[clave] == true)
+        end
         for slot = 0, cap - 1 do
             local it = c:getItem(slot)
             if it then ocupadas = ocupadas + 1 end
@@ -576,7 +598,7 @@ local function pintarBolsas()
                 w:setOpacity(0.55)
             end
         end
-        bloque.cuenta:setText(string.format('%d / %d', ocupadas, cap))
+        cab.cuenta:setText(string.format('%d / %d', ocupadas, cap))
     end
     bolsas.vacio:setVisible(#lista == 0)
     if #lista == 0 and mochilaEspalda() then
@@ -1003,6 +1025,7 @@ function hudController:onGameStart()
     scheduleEvent(montar, 1500) -- algunos módulos rehacen su panel al arrancar
     hudController:registerEvents(LocalPlayer, {
         onLevelChange = function() refrescarPersonaje() pedirStats() end,
+        onFreeCapacityChange = function() pintarCarga() end, onTotalCapacityChange = function() pintarCarga() end,
         onInventoryChange = function(_, slot)
             if not (bolsas and bolsas:isVisible()) then return end
             if slot == InventorySlotBack then asegurarMochila() end

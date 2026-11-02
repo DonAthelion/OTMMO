@@ -97,35 +97,58 @@ MarcoMinimapa < GameHudPanel
 
 CasillaBolsa < GameItemSlot
 
-// 2-nov: un bloque por contenedor de la bolsa: cabecera (ícono, nombre, ocupadas / capacidad) y casillas en filas de 8.
-// El alto lo pone game_hud.pintarBolsas (cabecera + filas).
+// 2-nov: un bloque por contenedor de la bolsa, como card (fondo y borde propios, padding 8): cabecera clicable (ícono,
+// nombre, ocupadas / capacidad y chevron) que pliega / despliega la rejilla de casillas en filas de 8. El alto y el
+// estado los pone game_hud.pintarBolsas (36 plegado; 40 + filas x 36 desplegado).
 BloqueBolsa < Panel
-  height: 62
+  height: 76
+  background-color: $otmmo-bg-2
+  border-width: 1
+  border-color: $otmmo-border
+  padding: 8
 
-  UIItem
-    id: icono
+  UIWidget
+    id: cabecera
     anchors.top: parent.top
     anchors.left: parent.left
-    size: 20 20
-    virtual: true
-    phantom: true
-
-  GameText
-    id: titulo
-    anchors.left: icono.right
-    anchors.verticalCenter: icono.verticalCenter
-    margin-left: 6
-    phantom: true
-
-  GameTextMuted
-    id: cuenta
     anchors.right: parent.right
-    anchors.verticalCenter: icono.verticalCenter
-    phantom: true
+    height: 20
+    change-cursor-image: true
+    cursor: pointer
+
+    UIItem
+      id: icono
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      size: 20 20
+      virtual: true
+      phantom: true
+
+    GameText
+      id: titulo
+      anchors.left: icono.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 6
+      phantom: true
+
+    UIWidget
+      id: chevron
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      size: 18 18
+      image-color: $otmmo-text-2
+      phantom: true
+
+    GameTextMuted
+      id: cuenta
+      anchors.right: chevron.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 6
+      phantom: true
 
   Panel
     id: rejilla
-    anchors.top: icono.bottom
+    anchors.top: cabecera.bottom
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.bottom: parent.bottom
@@ -162,26 +185,25 @@ FilaStat < Panel
     ttf-font-size: $otmmo-size-xs
     phantom: true
 
-// 29-oct (pedido del usuario): Personaje unificado como en WoW, estilo ventana de viaje v2 (marco de hierro y oro de
-// game_viaje, fondo de armería de PixelLab tras el muñeco). 2-nov: va en la columna derecha (game_hud.acomodarDerecha);
-// bolsa unificada a la izquierda; en el centro el equipo arriba y debajo nombre, «Nivel N · Clase» y un resumen (vida,
-// maná, velocidad y la stat principal de la clase); el detalle completo (opcode 143, server equipo.lua) a la derecha,
-// plegado: lo despliega «Detalle» (game_hud.alternarDetalle cambia el ancho). I y B abren esta ventana.
+// 29-oct (pedido del usuario): Personaje unificado como en WoW. 2-nov: marco FINO de VALDREN (marco-fino de game_viaje)
+// con padding 24 (los hijos se anclan a parent sin márgenes grandes); va en la columna derecha
+// (game_hud.acomodarDerecha); bolsa a la izquierda en cards por contenedor (plegables); en el centro el equipo arriba y
+// debajo nombre, «Nivel N · Clase» y el resumen (capacidad, vida, maná, velocidad); el detalle completo (opcode 143,
+// server equipo.lua) a la derecha, plegado: «Detalle» / «Ocultar» (game_hud.alternarDetalle cambia el ancho).
 // Anclas SIN ciclos (un ciclo cuelga el cliente al entrar): pasar scratchpad tools/ciclos_anclas.py antes de publicar.
 VentanaPersonaje < UIWidget
   id: personaje
-  size: 664 560
-  image-source: /modules/game_viaje/images/marco
-  image-border: 96
+  size: 600 500
+  image-source: /modules/game_viaje/images/marco-fino
+  image-border: 32
   image-smooth: false
+  padding: 24
   focusable: false
 
   UIButton
     id: cerrar
     anchors.top: parent.top
     anchors.right: parent.right
-    margin-top: 30
-    margin-right: 30
     size: 22 22
     text: X
     text-align: center
@@ -193,16 +215,15 @@ VentanaPersonaje < UIWidget
     $hover:
       color: #C7A86B
 
+  // 2-nov: oculta de momento (pedido del usuario); se sigue rellenando. Quitar «visible: false» en las dos.
   GameNumber
     id: puntuacion
     anchors.top: parent.top
-    anchors.right: parent.right
-    margin-top: 58
-    margin-right: 96
+    anchors.right: cerrar.left
+    margin-right: 12
     ttf-font-size: $otmmo-size-xl
     color: #C7A86B
     tooltip: Puntuación de equipo: media del nivel de tus piezas según su calidad.
-    // 2-nov: oculta de momento (pedido del usuario); se sigue rellenando. Quitar «visible: false» aquí y abajo.
     visible: false
 
   GameTextMuted
@@ -217,10 +238,9 @@ VentanaPersonaje < UIWidget
   // Centro: equipo arriba ------------------------------------------------------------------------
   UIWidget
     id: fondo
-    anchors.top: puntuacion.bottom
+    anchors.top: parent.top
     anchors.right: parent.right
-    margin-top: 16
-    margin-right: 60
+    margin-top: 32
     size: 220 230
     image-source: images/armeria
     image-smooth: false
@@ -274,7 +294,7 @@ VentanaPersonaje < UIWidget
     anchors.left: fondo.left
     anchors.right: fondo.right
     margin-top: 6
-    height: 112
+    height: 88
     layout:
       type: verticalBox
       spacing: 2
@@ -286,17 +306,14 @@ VentanaPersonaje < UIWidget
     anchors.right: fondo.right
     margin-top: 8
     height: 26
-    text: Detalle »
+    text: Detalle
 
   // Derecha: detalle completo (plegado por defecto) ---------------------------------------------
   GamePanel
     id: stats
-    anchors.top: puntuacion.bottom
+    anchors.top: fondo.top
     anchors.right: parent.right
     anchors.bottom: parent.bottom
-    margin-top: 16
-    margin-right: 60
-    margin-bottom: 60
     width: 196
     padding: 10
     visible: false
@@ -304,19 +321,19 @@ VentanaPersonaje < UIWidget
       type: verticalBox
       spacing: 2
 
-  // Izquierda: bolsa -----------------------------------------------------------------------------
+  // Izquierda: bolsa en cards por contenedor -----------------------------------------------------
   ScrollablePanel
     id: casillas
     anchors.top: fondo.top
     anchors.left: parent.left
     anchors.right: scrollBolsas.left
     anchors.bottom: oroEtiqueta.top
-    margin-left: 60
+    margin-right: 4
     margin-bottom: 8
     vertical-scrollbar: scrollBolsas
     layout:
       type: verticalBox
-      spacing: 10
+      spacing: 8
 
   VerticalScrollBar
     id: scrollBolsas
@@ -341,8 +358,6 @@ VentanaPersonaje < UIWidget
     id: oroEtiqueta
     anchors.bottom: parent.bottom
     anchors.left: parent.left
-    margin-bottom: 60
-    margin-left: 60
     text: Oro
     phantom: true
 
