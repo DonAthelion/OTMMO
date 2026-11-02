@@ -180,19 +180,22 @@ function acomodarDerecha()
     local seg = modules.game_interface.getRootPanel():getChildById('seguimientoMisiones')
     local clave = table.concat({ tostring(abajoTibia ~= nil), tostring(anchoTibia), bajoMapa,
         tostring(personaje and personaje.movida), tostring(seg and seg:isVisible()), OtmmoHud.modo,
-        rootWidget:getHeight() }, '|')
+        rootWidget:getHeight(), micromenu:getHeight(), micromenu:getY() }, '|')
     if clave == ultimoAcomodo then return end -- cada segundo: solo se reancla si algo cambió
     ultimoAcomodo = clave
     if personaje and not personaje.movida then
+        -- 2-nov (pedido del usuario): columna derecha, pegada al borde, bajo el minimapa y apoyada sobre el micromenú
+        -- (8 px). Si no cabe entre los dos (ventana baja / modo compacto), justo bajo el minimapa aunque tape el micromenú.
         personaje:breakAnchors()
-        personaje:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
-        if OtmmoHud.modo == 'compacto' then
-            -- 31-oct: en una ventana baja, centrada en el hueco que deja la barra de abajo (70 px), no en toda la altura:
-            -- así no tapa las habilidades mientras está abierta
+        personaje:addAnchor(AnchorRight, 'parent', AnchorRight)
+        personaje:setMarginRight(0)
+        if micromenu:getY() - 8 - personaje:getHeight() < bajoMapa then
             personaje:addAnchor(AnchorTop, 'parent', AnchorTop)
-            personaje:setMarginTop(math.max(4, math.floor((rootWidget:getHeight() - 70 - personaje:getHeight()) / 2)))
+            personaje:setMarginTop(bajoMapa)
+            personaje:setMarginBottom(0)
         else
-            personaje:addAnchor(AnchorVerticalCenter, 'parent', AnchorVerticalCenter)
+            personaje:addAnchor(AnchorBottom, 'micromenu', AnchorTop)
+            personaje:setMarginBottom(8)
             personaje:setMarginTop(0)
         end
     end
@@ -269,6 +272,7 @@ end
 -- Personaje -------------------------------------------------------------------------------------
 
 local contenedores, abrirSubBolsas, asegurarMochila, programarPintado -- de la bolsa, más abajo
+local armarResumen -- del resumen de stats, más abajo
 
 local function refrescarPersonaje()
     local p = g_game.getLocalPlayer()
@@ -277,6 +281,7 @@ local function refrescarPersonaje()
     end
     personaje.nombre:setText(p:getName())
     personaje.clase:setText(string.format('Nivel %d · %s', p:getLevel(), CLASES[p:getVocation()] or 'Aventurero'))
+    armarResumen(CLASES[p:getVocation()])
 end
 
 -- Stats y comparación (opcode 143) --------------------------------------------------------------
@@ -297,6 +302,7 @@ local PIEZA = { 'armadura', 'defensa', 'ataque' }
 local RANURA = { cabeza = { InventorySlotHead }, collar = { InventorySlotNeck }, cuerpo = { InventorySlotBody },
     piernas = { InventorySlotLeg }, pies = { InventorySlotFeet }, anillo = { InventorySlotFinger },
     mano = { InventorySlotLeft, InventorySlotRight }, municion = { InventorySlotAmmo } }
+local ultimasStats = nil -- lo último que mandó el servidor (para pintar el resumen si se rehace)
 local catalogo, calidades = {}, {} -- del servidor: [id] = { r, n, k, b, v } · [calidad] = { m, x }
 
 local function pedirStats()
@@ -304,21 +310,67 @@ local function pedirStats()
     if protocolo and personaje and personaje:isVisible() then protocolo:sendExtendedOpcode(OPCODE, 'P') end
 end
 
+local function pintarFila(fila, col, v)
+    local esPieza = col == 'armadura' or col == 'defensa' or col == 'ataque'
+    fila.valor:setText(tostring(v.t))
+    -- en armadura/defensa/ataque todo viene de las piezas: no se repite la cifra en verde
+    fila.extra:setText((not esPieza and v.e ~= 0) and string.format('%+d', v.e) or '')
+    if not esPieza then
+        fila:setTooltip(string.format('Base %d · equipo %+d', v.t - v.e, v.e))
+    end
+end
+
+-- Pinta el detalle (columna derecha) y el resumen (centro) con lo mismo que manda el servidor.
 local function pintarStats(d)
     if not personaje then return end
+    ultimasStats = d
     for col, v in pairs(d.s or {}) do
-        local fila = personaje.stats:getChildById(col)
-        if fila then
-            local esPieza = col == 'armadura' or col == 'defensa' or col == 'ataque'
-            fila.valor:setText(tostring(v.t))
-            -- en armadura/defensa/ataque todo viene de las piezas: no se repite la cifra en verde
-            fila.extra:setText((not esPieza and v.e ~= 0) and string.format('%+d', v.e) or '')
-            if not esPieza then
-                fila:setTooltip(string.format('Base %d · equipo %+d', v.t - v.e, v.e))
-            end
+        for _, panel in ipairs({ personaje.stats, personaje.resumen }) do
+            local fila = panel:getChildById(col)
+            if fila then pintarFila(fila, col, v) end
         end
     end
     personaje.puntuacion:setText(tostring(d.p or 0))
+end
+
+-- 2-nov: resumen en la columna central (vida, maná, velocidad y la stat principal de la clase) y detalle plegable.
+-- Principal por la mecánica del servidor: el Gunslinger escala con distancia; el Bardo con el nivel (sus canciones son
+-- hechizos: se muestra el nivel mágico). Cambiar aquí si el diseño de una clase lo pide.
+local PRINCIPAL = {
+    ['Guardián'] = { 'cuerpo', 'escudo' }, Cazador = { 'distancia' }, Gunslinger = { 'distancia' },
+    Hechicero = { 'nivel_magico' }, Druida = { 'nivel_magico' }, Brujo = { 'nivel_magico' }, Bardo = { 'nivel_magico' },
+}
+local ANCHO = { plegada = 664, desplegada = 872 } -- desplegada = + stats (196) + hueco (12); 664: bolsa de 8 columnas
+local claseResumen = false
+
+armarResumen = function(clase)
+    if not personaje or clase == claseResumen then return end
+    claseResumen = clase
+    personaje.resumen:destroyChildren()
+    local cols = { 'vida', 'mana', 'velocidad' }
+    for _, c in ipairs(PRINCIPAL[clase] or {}) do cols[#cols + 1] = c end
+    for _, col in ipairs(cols) do
+        local fila = g_ui.createWidget('FilaStat', personaje.resumen)
+        fila:setId(col)
+        fila.etiqueta:setText(NOMBRE[col])
+        fila.valor:setText('-')
+    end
+    personaje.resumen:setHeight(#cols * 22)
+    if ultimasStats then pintarStats(ultimasStats) end
+end
+
+local function aplicarDetalle(abierto)
+    if not personaje then return end
+    personaje.stats:setVisible(abierto)
+    personaje:setWidth(abierto and ANCHO.desplegada or ANCHO.plegada)
+    personaje.fondo:setMarginRight(abierto and (60 + 196 + 12) or 60)
+    personaje.detalleBoton:setText(abierto and '« Ocultar detalle' or 'Detalle »')
+end
+
+function alternarDetalle()
+    local abierto = not g_settings.getBoolean('otmmoPersonajeDetalle', false)
+    g_settings.set('otmmoPersonajeDetalle', abierto)
+    aplicarDetalle(abierto)
 end
 
 -- Lo que da una pieza con su calidad (igual que bonusDe/ajustarPieza del servidor: entero, redondeo, sin agrandar castigos).
@@ -475,17 +527,26 @@ local function pintarBolsas()
     -- 23-oct: no se rehace la cuadrícula con una casilla arrastrándose (se destruiría a medio arrastre y el ícono podía
     -- quedarse pegado al ratón): se repinta al soltar.
     local arrastrada = g_ui.getDraggingWidget()
-    if arrastrada and not arrastrada:isDestroyed() and arrastrada:getParent() == panel then
+    if arrastrada and not arrastrada:isDestroyed() and arrastrada.casillaBolsa then
         refrescoProgramado = scheduleEvent(pintarBolsas, 200)
         return
     end
     panel:destroyChildren()
     local usadas, total, oro = 0, 0, 0
     local lista = contenedores()
+    -- 2-nov: un bloque por contenedor (cabecera + casillas en filas de 8); contenedores() ya viene por id, así que la
+    -- mochila de la espalda (la primera que se abre) sale arriba
     for _, c in ipairs(lista) do
-        for slot = 0, c:getCapacity() - 1 do
+        local bloque = g_ui.createWidget('BloqueBolsa', panel)
+        local cap, ocupadas = c:getCapacity(), 0
+        bloque.icono:setItem(c:getContainerItem())
+        bloque.titulo:setText(((c:getName() or 'Bolsa'):gsub('^%l', string.upper)))
+        bloque:setHeight(26 + math.ceil(cap / 8) * 36)
+        for slot = 0, cap - 1 do
             local it = c:getItem(slot)
-            local w = g_ui.createWidget('CasillaBolsa', panel)
+            if it then ocupadas = ocupadas + 1 end
+            local w = g_ui.createWidget('CasillaBolsa', bloque.rejilla)
+            w.casillaBolsa = true
             w:setItem(it)
             ItemsDatabase.setCalidad(w, it) -- marco de color de la calidad (gamelib/items.lua)
             w.position = c:getSlotPosition(slot)
@@ -515,9 +576,8 @@ local function pintarBolsas()
                 w:setOpacity(0.55)
             end
         end
+        bloque.cuenta:setText(string.format('%d / %d', ocupadas, cap))
     end
-    local columnas = math.max(3, math.floor(panel:getWidth() / 36))
-    panel:getLayout():setNumColumns(columnas)
     bolsas.vacio:setVisible(#lista == 0)
     if #lista == 0 and mochilaEspalda() then
         bolsas.vacio:setText('Abriendo tu mochila...')
@@ -887,6 +947,8 @@ function hudController:onGameStart()
                 g_ui.createWidget('GameDivider', personaje.stats):setMarginTop(4)
             end
         end
+        personaje.detalleBoton.onClick = alternarDetalle
+        aplicarDetalle(g_settings.getBoolean('otmmoPersonajeDetalle', false))
         soloTitulo(personaje)
         OtmmoVentanas.recordar(personaje, 'personaje')
         micromenu = g_ui.createWidget('Micromenu', raiz)

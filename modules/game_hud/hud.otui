@@ -97,6 +97,46 @@ MarcoMinimapa < GameHudPanel
 
 CasillaBolsa < GameItemSlot
 
+// 2-nov: un bloque por contenedor de la bolsa: cabecera (ícono, nombre, ocupadas / capacidad) y casillas en filas de 8.
+// El alto lo pone game_hud.pintarBolsas (cabecera + filas).
+BloqueBolsa < Panel
+  height: 62
+
+  UIItem
+    id: icono
+    anchors.top: parent.top
+    anchors.left: parent.left
+    size: 20 20
+    virtual: true
+    phantom: true
+
+  GameText
+    id: titulo
+    anchors.left: icono.right
+    anchors.verticalCenter: icono.verticalCenter
+    margin-left: 6
+    phantom: true
+
+  GameTextMuted
+    id: cuenta
+    anchors.right: parent.right
+    anchors.verticalCenter: icono.verticalCenter
+    phantom: true
+
+  Panel
+    id: rejilla
+    anchors.top: icono.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 6
+    layout:
+      type: grid
+      cell-size: 34 34
+      cell-spacing: 2
+      num-columns: 8
+      flow: true
+
 // Fila de stat (Armadura 34 +6): etiqueta, lo que pone el equipo en verde y el total en Geist Mono. Tooltip: base + equipo.
 FilaStat < Panel
   height: 20
@@ -123,11 +163,14 @@ FilaStat < Panel
     phantom: true
 
 // 29-oct (pedido del usuario): Personaje unificado como en WoW, estilo ventana de viaje v2 (marco de hierro y oro de
-// game_viaje, fondo de armería de PixelLab tras el muñeco). Stats a la izquierda (opcode 141, server equipo.lua),
-// equipo al centro (el panel de game_inventory reubicado) y la bolsa unificada a la derecha. I y B abren esta ventana.
+// game_viaje, fondo de armería de PixelLab tras el muñeco). 2-nov: va en la columna derecha (game_hud.acomodarDerecha);
+// bolsa unificada a la izquierda; en el centro el equipo arriba y debajo nombre, «Nivel N · Clase» y un resumen (vida,
+// maná, velocidad y la stat principal de la clase); el detalle completo (opcode 143, server equipo.lua) a la derecha,
+// plegado: lo despliega «Detalle» (game_hud.alternarDetalle cambia el ancho). I y B abren esta ventana.
+// Anclas SIN ciclos (un ciclo cuelga el cliente al entrar): pasar scratchpad tools/ciclos_anclas.py antes de publicar.
 VentanaPersonaje < UIWidget
   id: personaje
-  size: 820 560
+  size: 664 560
   image-source: /modules/game_viaje/images/marco
   image-border: 96
   image-smooth: false
@@ -150,21 +193,6 @@ VentanaPersonaje < UIWidget
     $hover:
       color: #C7A86B
 
-  GameTitle
-    id: nombre
-    anchors.top: parent.top
-    anchors.left: parent.left
-    margin-top: 60
-    margin-left: 96
-    phantom: true
-
-  GameTextMuted
-    id: clase
-    anchors.top: nombre.bottom
-    anchors.left: nombre.left
-    margin-top: 4
-    phantom: true
-
   GameNumber
     id: puntuacion
     anchors.top: parent.top
@@ -174,6 +202,8 @@ VentanaPersonaje < UIWidget
     ttf-font-size: $otmmo-size-xl
     color: #C7A86B
     tooltip: Puntuación de equipo: media del nivel de tus piezas según su calidad.
+    // 2-nov: oculta de momento (pedido del usuario); se sigue rellenando. Quitar «visible: false» aquí y abajo.
+    visible: false
 
   GameTextMuted
     id: puntuacionEtiqueta
@@ -182,30 +212,16 @@ VentanaPersonaje < UIWidget
     margin-right: 8
     text: Puntuación de equipo
     phantom: true
+    visible: false
 
-  // Stats ---------------------------------------------------------------------------------------
-  GamePanel
-    id: stats
-    anchors.top: clase.bottom
-    anchors.left: parent.left
-    anchors.bottom: parent.bottom
-    margin-top: 16
-    margin-left: 60
-    margin-bottom: 60
-    width: 196
-    padding: 10
-    layout:
-      type: verticalBox
-      spacing: 2
-
-  // Muñeco --------------------------------------------------------------------------------------
+  // Centro: equipo arriba ------------------------------------------------------------------------
   UIWidget
     id: fondo
-    anchors.top: stats.top
-    anchors.bottom: stats.bottom
-    anchors.left: stats.right
-    margin-left: 12
-    width: 200
+    anchors.top: puntuacion.bottom
+    anchors.right: parent.right
+    margin-top: 16
+    margin-right: 60
+    size: 220 230
     image-source: images/armeria
     image-smooth: false
     border-width: 1
@@ -224,29 +240,90 @@ VentanaPersonaje < UIWidget
     border-color: #C7A86B66
     phantom: true
 
-  // Bolsa ---------------------------------------------------------------------------------------
+  // Centro: quién es y resumen -------------------------------------------------------------------
+  GameTitle
+    id: nombre
+    anchors.top: fondo.bottom
+    anchors.left: fondo.left
+    anchors.right: fondo.right
+    margin-top: 10
+    height: 20
+    text-auto-resize: false
+    phantom: true
+
+  GameTextMuted
+    id: clase
+    anchors.top: nombre.bottom
+    anchors.left: fondo.left
+    anchors.right: fondo.right
+    margin-top: 2
+    text-auto-resize: false
+    height: 16
+    phantom: true
+
+  GameDivider
+    id: divisor
+    anchors.top: clase.bottom
+    anchors.left: fondo.left
+    anchors.right: fondo.right
+    margin-top: 8
+
+  Panel
+    id: resumen
+    anchors.top: divisor.bottom
+    anchors.left: fondo.left
+    anchors.right: fondo.right
+    margin-top: 6
+    height: 112
+    layout:
+      type: verticalBox
+      spacing: 2
+
+  Button
+    id: detalleBoton
+    anchors.top: resumen.bottom
+    anchors.left: fondo.left
+    anchors.right: fondo.right
+    margin-top: 8
+    height: 26
+    text: Detalle »
+
+  // Derecha: detalle completo (plegado por defecto) ---------------------------------------------
+  GamePanel
+    id: stats
+    anchors.top: puntuacion.bottom
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 16
+    margin-right: 60
+    margin-bottom: 60
+    width: 196
+    padding: 10
+    visible: false
+    layout:
+      type: verticalBox
+      spacing: 2
+
+  // Izquierda: bolsa -----------------------------------------------------------------------------
   ScrollablePanel
     id: casillas
-    anchors.top: stats.top
-    anchors.left: fondo.right
+    anchors.top: fondo.top
+    anchors.left: parent.left
     anchors.right: scrollBolsas.left
     anchors.bottom: oroEtiqueta.top
-    margin-left: 12
+    margin-left: 60
     margin-bottom: 8
     vertical-scrollbar: scrollBolsas
     layout:
-      type: grid
-      cell-size: 34 34
-      cell-spacing: 2
-      num-columns: 7
-      flow: true
+      type: verticalBox
+      spacing: 10
 
   VerticalScrollBar
     id: scrollBolsas
-    anchors.top: stats.top
-    anchors.right: parent.right
+    anchors.top: fondo.top
+    anchors.right: fondo.left
     anchors.bottom: oroEtiqueta.top
-    margin-right: 60
+    margin-right: 12
     margin-bottom: 8
     step: 36
     pixels-scroll: true
@@ -262,9 +339,10 @@ VentanaPersonaje < UIWidget
 
   GameTextMuted
     id: oroEtiqueta
-    anchors.bottom: stats.bottom
-    anchors.left: fondo.right
-    margin-left: 12
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    margin-bottom: 60
+    margin-left: 60
     text: Oro
     phantom: true
 
