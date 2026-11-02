@@ -232,3 +232,31 @@ function login.onLogin(player)
 	return true
 end
 login:register()
+
+-- !banda muestra · !banda cerrar: vista previa del marco SOLO para quien la pide (administradores). Nombres de ejemplo;
+-- no arma ninguna banda ni toca grupos. Sirve para revisar el aspecto del marco sin un campo de batalla.
+local muestra = TalkAction("!banda")
+function muestra.onSay(player, words, param)
+	if not player:getGroup():getAccess() then
+		return true
+	end
+	if param == "cerrar" then
+		player:sendExtendedOpcode(B.OP, "C")
+		return false
+	end
+	local yo = limpio(player:getName())
+	local subs = {
+		{ yo .. "^4^100^90^1^1", "Isolde Varga^2^64^80^1^0", "Brannoc^1^100^35^1^0", "Teodric Ash^3^22^60^1^0", "Mirela^12^100^100^0^0" },
+		{ "Corvin Hale^11^88^70^1^1", "Ysolde^13^100^50^1^0", "Ardo Petrel^4^47^20^1^0" },
+		{ "Lenne Duran^2^100^95^1^1", "Hask^3^12^40^1^0", "Odila Fenn^1^75^60^1^0", "Rurik^4^100^10^1^0", "Sabela^12^91^85^1^0" },
+		{ "Gaspar Ruiz^13^55^55^1^1", "Nell^11^0^0^0^0" },
+	}
+	for i, s in ipairs(subs) do
+		subs[i] = table.concat(s, ";")
+	end
+	player:sendExtendedOpcode(B.OP, "B|0|Bando del Faro (muestra)|" .. table.concat(subs, "~"))
+	return false
+end
+muestra:separator(" ")
+muestra:groupType("normal")
+muestra:register()
