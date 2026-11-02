@@ -1,0 +1,9 @@
+Module
+  name: game_casa
+  description: OT-MMO - ventana «Mi casa»: invitados, subinquilinos, puertas, quién está dentro y dejar la casa
+  author: Equipo OT-MMO
+  website: https://valdren-online.com
+  sandboxed: true
+  scripts: [ game_casa ]
+  @onLoad: casaController:init()
+  @onUnload: casaController:terminate()

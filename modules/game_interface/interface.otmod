@@ -43,6 +43,7 @@ Module
     - game_fotos
     - game_tocadiscos
     - game_bola
+    - game_casa
     - game_gremio
     - game_tiendas
     - game_avisos

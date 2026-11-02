@@ -1,0 +1,667 @@
+// OT-MMO: ventana «Mi casa» (game_casa.lua). Estilo VALDREN: ValdrenVentana y ValdrenBoton de /game_viaje/valdren.
+// Oro #C7A86B solo en lo que se pulsa y en la pestaña marcada; rojo #DC6B6B para «Dejar casa» y los avisos.
+
+CasaEtiqueta < Label
+  ttf-font: geist
+  ttf-font-size: 11
+  color: #9AA7AE
+  text-auto-resize: true
+
+CasaBotonSec < UIButton
+  height: 28
+  ttf-font: geistsemibold
+  ttf-font-size: 12
+  color: #E8D3A2
+  background-color: alpha
+  border-width: 1
+  border-color: #C7A86B80
+  width: 96
+  click-sound: 2774
+
+  $hover !disabled:
+    background-color: #C7A86B1F
+    border-color: #C7A86B
+
+  $pressed !disabled:
+    text-offset: 0 1
+
+  $disabled:
+    color: #9AA7AE80
+    border-color: #39444C
+
+CasaBotonPeligro < CasaBotonSec
+  color: #DC6B6B
+  border-color: #DC6B6B80
+
+  $hover !disabled:
+    background-color: #DC6B6B1F
+    border-color: #DC6B6B
+
+// Pestañas y modos de puerta: botones que se marcan (setChecked)
+CasaSegmento < UIButton
+  height: 28
+  ttf-font: geistsemibold
+  ttf-font-size: 12
+  color: #9AA7AE
+  background-color: alpha
+  border-width: 1
+  border-color: #39444C
+  click-sound: 2774
+
+  $hover !checked !disabled:
+    color: #E2E5E6
+    border-color: #6E5B37
+
+  $checked:
+    color: #E8D3A2
+    background-color: #C7A86B26
+    border-color: #C7A86B
+
+  $disabled !checked:
+    color: #9AA7AE60
+
+// «×» para quitar de una lista
+CasaQuitar < UIButton
+  size: 24 24
+  ttf-font: geistsemibold
+  ttf-font-size: 14
+  color: #9AA7AE
+  background-color: alpha
+  text: ×
+
+  $hover !disabled:
+    color: #DC6B6B
+
+// Fila de una lista (invitados, subinquilinos, puerta)
+CasaFila < UIWidget
+  height: 28
+  background-color: alpha
+
+  $hover:
+    background-color: #E2E5E60D
+
+  UIWidget
+    id: punto
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    size: 7 7
+    background-color: #5A666E
+    phantom: true
+
+  Label
+    id: nombre
+    anchors.left: punto.right
+    anchors.right: quitar.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    height: 16
+    ttf-font: geist
+    ttf-font-size: 13
+    color: #E2E5E6
+    phantom: true
+
+  CasaQuitar
+    id: quitar
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 4
+
+// Una lista editable: contador, nota, añadir (nombre / todo mi gremio) y las filas
+CasaPanelLista < UIWidget
+  CasaEtiqueta
+    id: etiqueta
+    anchors.top: parent.top
+    anchors.left: parent.left
+    ttf-font: geistsemibold
+    ttf-font-size: 12
+    color: #C7A86B
+
+  Label
+    id: nota
+    anchors.top: etiqueta.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 4
+    height: 30
+    text-wrap: true
+    ttf-font: geist
+    ttf-font-size: 11
+    color: #9AA7AE
+
+  TextEdit
+    id: nombre
+    anchors.top: nota.bottom
+    anchors.left: parent.left
+    anchors.right: anadir.left
+    margin-top: 8
+    margin-right: 6
+    height: 28
+    padding-left: 8
+    text-offset: 0 6
+    ttf-font-size: 13
+    max-length: 30
+    placeholder: Nombre del personaje
+    placeholder-color: #9AA7AE80
+
+  CasaBotonSec
+    id: anadir
+    anchors.top: nombre.top
+    anchors.right: gremio.left
+    margin-right: 6
+    width: 76
+    text: Añadir
+
+  CasaBotonSec
+    id: gremio
+    anchors.top: nombre.top
+    anchors.right: parent.right
+    width: 112
+    text: Todo mi gremio
+
+  ScrollablePanel
+    id: lista
+    anchors.top: nombre.bottom
+    anchors.left: parent.left
+    anchors.right: barra.left
+    anchors.bottom: parent.bottom
+    margin-top: 8
+    margin-right: 4
+    vertical-scrollbar: barra
+    layout:
+      type: verticalBox
+      spacing: 0
+
+  VerticalScrollBar
+    id: barra
+    anchors.top: lista.top
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    step: 28
+    pixels-scroll: true
+
+  Label
+    id: vacia
+    anchors.top: lista.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    height: 34
+    text-wrap: true
+    ttf-font: geist
+    ttf-font-size: 12
+    color: #9AA7AE90
+
+// Fila de la pestaña Puertas (clic: se elige)
+CasaFilaPuerta < UIButton
+  height: 30
+  background-color: #10161C66
+  border-width: 1
+  border-color: #2A333A
+
+  $hover:
+    border-color: #6E5B37
+
+  $checked:
+    border-color: #C7A86B
+    background-color: #C7A86B14
+
+  Label
+    id: nombre
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
+    width: 110
+    height: 16
+    ttf-font: geistsemibold
+    ttf-font-size: 13
+    color: #E8D3A2
+    phantom: true
+
+  Label
+    id: modo
+    anchors.left: nombre.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 10
+    height: 16
+    ttf-font: geist
+    ttf-font-size: 12
+    color: #9AA7AE
+    phantom: true
+
+// Fila de «Quién está dentro»
+CasaFilaDentro < UIWidget
+  height: 34
+  background-color: #10161C66
+  border-width: 1
+  border-color: #2A333A
+
+  Label
+    id: nombre
+    anchors.left: parent.left
+    anchors.right: echar.left
+    anchors.top: parent.top
+    margin-left: 10
+    margin-top: 3
+    height: 16
+    ttf-font: geistsemibold
+    ttf-font-size: 13
+    color: #E8D3A2
+    phantom: true
+
+  Label
+    id: ficha
+    anchors.left: nombre.left
+    anchors.right: nombre.right
+    anchors.top: nombre.bottom
+    height: 14
+    ttf-font: geist
+    ttf-font-size: 11
+    color: #9AA7AE
+    phantom: true
+
+  CasaBotonPeligro
+    id: echar
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 6
+    height: 24
+    width: 70
+    text: Echar
+
+CasaVentana < ValdrenVentana
+  id: casaVentana
+  size: 560 520
+  text: Mi casa
+  @onEscape: modules.game_casa.cerrar()
+
+  Label
+    id: nombre
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: rol.left
+    margin-right: 8
+    height: 22
+    ttf-font: geistsemibold
+    ttf-font-size: 17
+    color: #E8D3A2
+
+  Label
+    id: rol
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 3
+    text-auto-resize: true
+    ttf-font: geistsemibold
+    ttf-font-size: 11
+    color: #C7A86B
+
+  Label
+    id: lugar
+    anchors.top: nombre.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 2
+    height: 16
+    ttf-font: geist
+    ttf-font-size: 12
+    color: #9AA7AE
+
+  UIWidget
+    id: pestanas
+    anchors.top: lugar.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 12
+    height: 28
+    layout:
+      type: horizontalBox
+      spacing: 4
+      fit-children: false
+
+    CasaSegmento
+      id: resumen
+      width: 92
+      text: Resumen
+      @onClick: modules.game_casa.pestana('resumen')
+
+    CasaSegmento
+      id: invitados
+      width: 92
+      text: Invitados
+      @onClick: modules.game_casa.pestana('invitados')
+
+    CasaSegmento
+      id: subinquilinos
+      width: 112
+      text: Subinquilinos
+      @onClick: modules.game_casa.pestana('subinquilinos')
+
+    CasaSegmento
+      id: puertas
+      width: 84
+      text: Puertas
+      @onClick: modules.game_casa.pestana('puertas')
+
+    CasaSegmento
+      id: dentro
+      width: 108
+      text: Dentro
+      @onClick: modules.game_casa.pestana('dentro')
+
+  UIWidget
+    id: contenido
+    anchors.top: pestanas.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: estado.top
+    margin-top: 14
+    margin-bottom: 8
+
+    UIWidget
+      id: resumen
+      anchors.fill: parent
+
+      CasaEtiqueta
+        id: eAlquiler
+        anchors.top: parent.top
+        anchors.left: parent.left
+        text: Alquiler semanal
+
+      Label
+        id: alquiler
+        anchors.top: eAlquiler.bottom
+        anchors.left: parent.left
+        anchors.right: parent.horizontalCenter
+        margin-top: 2
+        height: 20
+        ttf-font: geistsemibold
+        ttf-font-size: 15
+        color: #E2E5E6
+
+      CasaEtiqueta
+        id: ePagado
+        anchors.top: parent.top
+        anchors.left: parent.horizontalCenter
+        text: Pagado hasta
+
+      Label
+        id: pagado
+        anchors.top: ePagado.bottom
+        anchors.left: parent.horizontalCenter
+        anchors.right: parent.right
+        margin-top: 2
+        height: 20
+        ttf-font: geistsemibold
+        ttf-font-size: 15
+        color: #E2E5E6
+
+      Label
+        id: aviso
+        anchors.top: alquiler.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 12
+        height: 48
+        text-wrap: true
+        padding: 6 8 6 8
+        background-color: #DC6B6B1A
+        border-width: 1
+        border-color: #DC6B6B80
+        ttf-font: geist
+        ttf-font-size: 12
+        color: #F0B4B4
+
+      Label
+        id: explica
+        anchors.top: aviso.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 12
+        height: 120
+        text-wrap: true
+        ttf-font: geist
+        ttf-font-size: 12
+        color: #C9D1D5
+
+      HorizontalSeparator
+        id: sep
+        anchors.bottom: dejar.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-bottom: 12
+
+      CasaBotonPeligro
+        id: dejar
+        anchors.left: parent.left
+        anchors.bottom: parent.bottom
+        width: 130
+        text: Dejar la casa
+        @onClick: modules.game_casa.pedirDejar(true)
+
+      Label
+        id: nota
+        anchors.left: dejar.right
+        anchors.right: parent.right
+        anchors.verticalCenter: dejar.verticalCenter
+        margin-left: 10
+        height: 30
+        text-wrap: true
+        ttf-font: geist
+        ttf-font-size: 11
+        color: #9AA7AE
+        text: La casa vuelve a subasta y lo que hay dentro te llega por correo.
+
+      UIWidget
+        id: confirmar
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        height: 70
+        background-color: #DC6B6B14
+        border-width: 1
+        border-color: #DC6B6B
+        visible: false
+
+        Label
+          id: pregunta
+          anchors.top: parent.top
+          anchors.left: parent.left
+          anchors.right: parent.right
+          margin: 6 10 0 10
+          height: 30
+          text-wrap: true
+          ttf-font: geist
+          ttf-font-size: 12
+          color: #F0B4B4
+          text: ¿Seguro? La casa vuelve a subasta, tus cosas te llegan por correo y el alquiler pagado no se devuelve.
+
+        CasaBotonSec
+          id: no
+          anchors.right: si.left
+          anchors.bottom: parent.bottom
+          margin-right: 8
+          margin-bottom: 6
+          height: 26
+          text: Cancelar
+          @onClick: modules.game_casa.pedirDejar(false)
+
+        CasaBotonPeligro
+          id: si
+          anchors.right: parent.right
+          anchors.bottom: parent.bottom
+          margin-right: 10
+          margin-bottom: 6
+          height: 26
+          width: 150
+          text: Sí, dejar la casa
+          @onClick: modules.game_casa.dejar()
+
+    CasaPanelLista
+      id: invitados
+      anchors.fill: parent
+
+    CasaPanelLista
+      id: subinquilinos
+      anchors.fill: parent
+
+    UIWidget
+      id: puertas
+      anchors.fill: parent
+
+      Label
+        id: nota
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        height: 30
+        text-wrap: true
+        ttf-font: geist
+        ttf-font-size: 11
+        color: #9AA7AE
+        text: Para ENTRAR hace falta estar en Invitados o Subinquilinos. La puerta decide quién puede ABRIRLA. El dueño y los subinquilinos abren todas.
+
+      UIWidget
+        id: filas
+        anchors.top: nota.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 8
+        height: 30
+        layout:
+          type: verticalBox
+          spacing: 4
+          fit-children: true
+
+      CasaSegmento
+        id: abierta
+        anchors.top: filas.bottom
+        anchors.left: parent.left
+        margin-top: 10
+        width: 160
+        text: Abierta
+        @onClick: modules.game_casa.modoPuerta('abierta')
+
+      CasaSegmento
+        id: cerrada
+        anchors.top: abierta.top
+        anchors.left: abierta.right
+        margin-left: 4
+        width: 160
+        text: Cerrada
+        @onClick: modules.game_casa.modoPuerta('cerrada')
+
+      CasaSegmento
+        id: propia
+        anchors.top: abierta.top
+        anchors.left: cerrada.right
+        anchors.right: parent.right
+        margin-left: 4
+        text: Lista propia
+        @onClick: modules.game_casa.modoPuerta('propia')
+
+      Label
+        id: explica
+        anchors.top: abierta.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 8
+        height: 30
+        text-wrap: true
+        ttf-font: geist
+        ttf-font-size: 12
+        color: #C9D1D5
+
+      CasaPanelLista
+        id: editor
+        anchors.top: explica.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        margin-top: 8
+
+    UIWidget
+      id: dentro
+      anchors.fill: parent
+
+      Label
+        id: nota
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        height: 16
+        ttf-font: geist
+        ttf-font-size: 11
+        color: #9AA7AE
+        text: Quién está ahora dentro de la casa. «Echar» lo deja en la puerta de la calle.
+
+      ScrollablePanel
+        id: lista
+        anchors.top: nota.bottom
+        anchors.left: parent.left
+        anchors.right: barra.left
+        anchors.bottom: parent.bottom
+        margin-top: 8
+        margin-right: 4
+        vertical-scrollbar: barra
+        layout:
+          type: verticalBox
+          spacing: 4
+
+      VerticalScrollBar
+        id: barra
+        anchors.top: lista.top
+        anchors.bottom: parent.bottom
+        anchors.right: parent.right
+        step: 38
+        pixels-scroll: true
+
+      Label
+        id: vacia
+        anchors.top: lista.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 20
+        height: 20
+        text-align: center
+        ttf-font: geist
+        ttf-font-size: 12
+        color: #9AA7AE90
+        text: No hay nadie dentro.
+
+    Label
+      id: sinCasa
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 60
+      margin-left: 24
+      margin-right: 24
+      height: 80
+      text-wrap: true
+      text-align: center
+      ttf-font: geist
+      ttf-font-size: 13
+      color: #9AA7AE
+      visible: false
+
+  Label
+    id: estado
+    anchors.left: parent.left
+    anchors.right: cerrarBoton.left
+    anchors.bottom: parent.bottom
+    margin-right: 10
+    height: 28
+    text-wrap: true
+    ttf-font: geist
+    ttf-font-size: 11
+    color: #9AA7AE
+
+  CasaBotonSec
+    id: cerrarBoton
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    width: 90
+    text: Cerrar
+    @onClick: modules.game_casa.cerrar()
