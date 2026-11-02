@@ -1,0 +1,135 @@
+// OT-MMO: marco de banda (como los marcos de raid de WoW). A la izquierda, una columna por subgrupo; tu subgrupo con
+// el título en oro. Se lee de reojo: vida grande, maná fino, apagado quien no está.
+BandaFila < UIWidget
+  size: 112 30
+  background-color: #10161CD8
+  border-width: 1
+  border-color: $otmmo-border
+  focusable: false
+  phantom: true
+
+  Label
+    id: clase
+    anchors.top: parent.top
+    anchors.left: parent.left
+    size: 16 16
+    margin: 3
+    text-align: center
+    ttf-font: geistsemibold
+    ttf-font-size: 10
+    color: $otmmo-text
+    background-color: $otmmo-surface
+
+  Label
+    id: nombre
+    anchors.top: parent.top
+    anchors.left: clase.right
+    anchors.right: parent.right
+    margin-top: 3
+    margin-left: 4
+    margin-right: 4
+    height: 13
+    ttf-font: geistsemibold
+    ttf-font-size: 10
+    color: $otmmo-text
+
+  UIWidget
+    id: vida
+    anchors.top: clase.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 2
+    margin-left: 3
+    margin-right: 3
+    height: 5
+    background-color: #2A1517
+    phantom: true
+
+    UIWidget
+      id: fill
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      width: 0
+      background-color: $otmmo-hp
+      phantom: true
+
+  UIWidget
+    id: mana
+    anchors.top: vida.bottom
+    anchors.left: vida.left
+    anchors.right: vida.right
+    margin-top: 1
+    height: 2
+    background-color: #142030
+    phantom: true
+
+    UIWidget
+      id: fill
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      width: 0
+      background-color: $otmmo-mana
+      phantom: true
+
+BandaGrupo < UIWidget
+  size: 112 176
+  phantom: true
+
+  Label
+    id: titulo
+    anchors.top: parent.top
+    anchors.left: parent.left
+    height: 14
+    ttf-font: geistsemibold
+    ttf-font-size: 10
+    color: $otmmo-text-2
+    text-auto-resize: true
+
+  Panel
+    id: filas
+    anchors.top: titulo.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 2
+    phantom: true
+    layout:
+      type: verticalBox
+      spacing: 2
+
+UIWidget
+  id: bandaMarco
+  anchors.top: parent.top
+  anchors.left: parent.left
+  margin-top: 110
+  margin-left: 12
+  size: 472 196
+  phantom: true
+  focusable: false
+
+  Label
+    id: nombre
+    anchors.top: parent.top
+    anchors.left: parent.left
+    height: 16
+    ttf-font: cinzel
+    ttf-font-size: 12
+    color: #C7A86B
+    text-auto-resize: true
+
+  Panel
+    id: grupos
+    anchors.top: nombre.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 4
+    phantom: true
+    layout:
+      type: grid
+      cell-size: 112 176
+      cell-spacing: 8
+      num-columns: 4
+      flow: true

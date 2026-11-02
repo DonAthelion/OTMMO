@@ -1,0 +1,9 @@
+Module
+  name: game_banda
+  description: OT-MMO - marco de banda: subgrupos con vida y maná (campos de batalla y Buscador de Raid)
+  author: Equipo OT-MMO
+  website: https://valdren-online.com
+  sandboxed: true
+  scripts: [ game_banda ]
+  @onLoad: bandaController:init()
+  @onUnload: bandaController:terminate()
