@@ -264,6 +264,10 @@ local function celda(s)
         w.marco.icono:setOpacity(0.35)
         w.nombre:setColor(BLOQUEADA)
     end
+    if s.level > nivel() then -- a qué nivel llega, sin tener que pasar el ratón
+        w.nivel:setText('Nv ' .. s.level)
+        w.nivel:show()
+    end
     w.marco:setBorderColor(s == elegido and ORO or CENIZA)
     w.onHoverChange = function(self, hovered)
         self.marco:setBorderColor(s == elegido and ORO or (hovered and HOVER or CENIZA))

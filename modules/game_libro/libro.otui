@@ -1,7 +1,7 @@
 // OT-MMO: libro de hechizos (P). Lo pinta game_libro.lua con SpellInfo (gamelib/spells.lua), las explicaciones de
 // datos.lua y la rama de game_talentos. Clases comunes de data/styles/50-otmmo.otui (fase 4).
 LibroCelda < UIWidget
-  size: 92 80
+  size: 78 78
   focusable: false
 
   GameCell
@@ -16,6 +16,19 @@ LibroCelda < UIWidget
       size: 32 32
       anchors.centerIn: parent
       phantom: true
+
+  GameTextSmall
+    id: nivel
+    anchors.right: marco.right
+    anchors.bottom: marco.bottom
+    margin-right: -6
+    margin-bottom: -4
+    padding-left: 3
+    padding-right: 3
+    background-color: #10161Cdd
+    color: $otmmo-accent
+    visible: false
+    phantom: true
 
   GameTextSmall
     id: nombre
@@ -51,7 +64,7 @@ LibroDato < Panel
 
 MainWindow
   id: ventanaLibro
-  size: 660 480
+  size: 700 480
   text: Libro de hechizos
   @onEscape: modules.game_libro.toggle()
 
@@ -59,7 +72,7 @@ MainWindow
     id: pestanas
     anchors.top: parent.top
     anchors.left: parent.left
-    width: 320
+    width: 340
     height: 24
     layout:
       type: horizontalBox
@@ -69,24 +82,35 @@ MainWindow
     id: raya
     anchors.top: pestanas.bottom
     anchors.left: parent.left
-    width: 320
+    width: 340
     height: 1
     background-color: $otmmo-border
     phantom: true
 
-  Panel
+  ScrollablePanel
     id: rejilla
     anchors.top: raya.bottom
     anchors.left: parent.left
     anchors.bottom: pista.top
-    width: 320
+    width: 326
     margin-top: 12
+    margin-bottom: 8
+    vertical-scrollbar: rejillaBarra
     layout:
       type: grid
-      cell-size: 100 84
+      cell-size: 78 78
       cell-spacing: 4
-      num-columns: 3
+      num-columns: 4
       flow: true
+
+  VerticalScrollBar
+    id: rejillaBarra
+    anchors.top: rejilla.top
+    anchors.bottom: rejilla.bottom
+    anchors.left: rejilla.right
+    margin-left: 2
+    step: 82
+    pixels-scroll: true
 
   GameParagraph
     id: vacia
@@ -101,7 +125,7 @@ MainWindow
     id: pista
     anchors.left: parent.left
     anchors.bottom: parent.bottom
-    width: 300
+    width: 340
     height: 30
     text-auto-resize: false
     text-wrap: true
@@ -112,8 +136,8 @@ MainWindow
     id: separador
     anchors.top: parent.top
     anchors.bottom: parent.bottom
-    anchors.left: rejilla.right
-    margin-left: 16
+    anchors.left: rejillaBarra.right
+    margin-left: 12
     width: 1
     background-color: $otmmo-border
     phantom: true
