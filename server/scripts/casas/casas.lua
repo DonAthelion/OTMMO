@@ -554,13 +554,18 @@ local function cerrarSubastas()
 				historial(s.casa_id, "anulada", s.pujador, s.puja, "la cuenta ya tenía casa")
 			else
 				h:setHouseOwner(s.pujador)
+				-- puertas abiertas («*») al estrenarla: si no, los invitados no podrían ni salir (ventana.lua, «Puertas»)
+				for _, p in ipairs(h:getDoors() or {}) do
+					local id = h:getDoorIdByPosition(p:getPosition())
+					if id and id > 0 then h:setAccessList(id, "*") end
+				end
 				sql(("UPDATE `otmmo_casas` SET `dueno` = %d, `dueno_desde` = %d, `pagado_hasta` = %d, `impago_desde` = 0, `ultimo_aviso` = 0, `portador_margen` = 0 WHERE `id` = %d")
 					:format(s.pujador, ahora, ahora, s.casa_id))
 				sql(("UPDATE `otmmo_casas_pujas` SET `estado` = %d, `procesado` = %d WHERE `casa_id` = %d AND `estado` = %d")
 					:format(C.GANADORA, ahora, s.casa_id, C.GANANDO))
 				historial(s.casa_id, "ganada", s.pujador, s.puja, s.pujador_nombre)
 				local c = C.porId[s.casa_id]
-				carta(s.pujador, "Casa ganada", ("Has ganado la subasta de «%s» por %s. Es tuya desde hoy. El alquiler es de %s a la semana y se cobra de tu banco. Dentro: «!casa» para invitar a otros, «!casa dejar» para irte."):format(
+				carta(s.pujador, "Casa ganada", ("Has ganado la subasta de «%s» por %s. Es tuya desde hoy. El alquiler es de %s a la semana y se cobra de tu banco. Gestiónala desde el botón de la casa (invitados, subinquilinos, puertas) o con «!casa»."):format(
 					h:getName(), oro(s.puja), oro(c.alquiler)))
 				avisar(s.pujador, ("¡Has ganado «%s»! La casa ya es tuya."):format(h:getName()))
 				cobrarAlquiler(s.casa_id, s.pujador, true)
