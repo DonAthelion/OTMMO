@@ -337,7 +337,6 @@ end
 -- 2-nov: resumen fijo en la columna central (capacidad de carga, vida, maná, velocidad; la stat principal de la clase
 -- va solo en el detalle) y detalle plegable a la derecha.
 local RESUMEN = { 'capacidad', 'vida', 'mana', 'velocidad' }
-local ANCHO = { plegada = 600, desplegada = 808 } -- desplegada = + stats (196) + hueco (12)
 
 local function miles(n)
     return (tostring(math.floor(n)):reverse():gsub('(%d%d%d)', '%1.'):reverse():gsub('^%.', ''))
@@ -365,11 +364,12 @@ pintarCarga = function()
     fila:setTooltip('Carga libre / total (oz)')
 end
 
+-- «Detalle» cambia el resumen por las stats completas (con scroll) en el mismo sitio; la ventana no cambia de tamaño.
 local function aplicarDetalle(abierto)
     if not personaje then return end
+    personaje.resumen:setVisible(not abierto)
     personaje.stats:setVisible(abierto)
-    personaje:setWidth(abierto and ANCHO.desplegada or ANCHO.plegada)
-    personaje.fondo:setMarginRight(abierto and (196 + 12) or 0)
+    personaje.scrollStats:setVisible(abierto)
     personaje.detalleBoton:setText(abierto and 'Ocultar' or 'Detalle')
 end
 
@@ -492,11 +492,26 @@ end
 
 -- Bolsa unificada -------------------------------------------------------------------------------
 
+-- Clave del objeto físico de un contenedor (o de una bolsa dentro de otro): id + posición del objeto.
+local function claveObjeto(it)
+    local pos = it and it:getPosition()
+    return it and string.format('%d@%d:%d:%d', it:getId(), pos and pos.x or 0, pos and pos.y or 0, pos and pos.z or 0) or ''
+end
+
+-- 2-nov: «me duplica la mochila»: entraban contenedores ya CERRADOS (el servidor reabre la mochila con otro objeto al
+-- cambiar su contenido) y el mismo objeto abierto dos veces. Fuera los cerrados y, del mismo objeto, el más reciente.
 function contenedores()
-    local lista = {}
-    for _, c in pairs(nuestros) do -- guardamos los objetos: g_game.getContainers() no llega bien a Lua
-        lista[#lista + 1] = c
+    local porObjeto = {}
+    for id, c in pairs(nuestros) do -- guardamos los objetos: g_game.getContainers() no llega bien a Lua
+        if c:isClosed() then
+            nuestros[id] = nil
+        else
+            local k = claveObjeto(c:getContainerItem())
+            if not porObjeto[k] or porObjeto[k]:getId() < c:getId() then porObjeto[k] = c end
+        end
     end
+    local lista = {}
+    for _, c in pairs(porObjeto) do lista[#lista + 1] = c end
     table.sort(lista, function(a, b) return a:getId() < b:getId() end)
     return lista
 end
@@ -507,14 +522,17 @@ end
 
 -- Abre las bolsas que hay dentro de las nuestras (una vez cada una).
 function abrirSubBolsas()
-    local total = #contenedores()
-    for _, c in ipairs(contenedores()) do
+    local lista = contenedores()
+    local total, vivas = #lista, {}
+    for _, c in ipairs(lista) do vivas[claveObjeto(c:getContainerItem())] = true end
+    for _, c in ipairs(lista) do
         for _, it in ipairs(c:getItems()) do
             if total >= MAX_BOLSAS then return end
-            if it:isContainer() then
+            if it:isContainer() and not vivas[claveObjeto(it)] then
+                -- se pide si no hay un contenedor vivo para esa bolsa (y no se pidió hace menos de 3 s)
                 local k = claveDe(it:getPosition())
-                if not abiertasPorBolsa[k] then
-                    abiertasPorBolsa[k] = true
+                if g_clock.millis() - (abiertasPorBolsa[k] or -10000) > 3000 then
+                    abiertasPorBolsa[k] = g_clock.millis()
                     pendientes[#pendientes + 1] = it:getId()
                     g_game.open(it, nil)
                     total = total + 1
@@ -554,7 +572,7 @@ local function pintarBolsas()
         local function aplicar(plegado)
             bloque.rejilla:setVisible(not plegado)
             bloque:setHeight(plegado and 36 or (40 + math.ceil(cap / 8) * 36))
-            cab.chevron:setImageSource('/images/game/hud/iconos/' .. (plegado and 'flecha-derecha' or 'flecha-abajo'))
+            cab.signo:setText(plegado and '+' or '-')
             cab:setTooltip(plegado and 'Desplegar' or 'Plegar')
         end
         aplicar(plegadas[clave] == true)
@@ -654,7 +672,7 @@ function asegurarMochila()
         end
     end)
     for id, c in pairs(todos) do
-        if esLaMochila(c, espalda) then
+        if not c:isClosed() and esLaMochila(c, espalda) then
             nuestros[id] = c
             if c.window then c.window:hide() end
         end
@@ -777,46 +795,6 @@ local function montarMinimapa()
 end
 
 -- Arranque --------------------------------------------------------------------------------------
-
--- Las ventanas solo se arrastran desde el título: así arrastrar una casilla mueve el objeto, no la ventana.
-local function soloTitulo(w)
-    -- la ventana no es arrastrable: el arrastre de una casilla es del objeto. Se mueve solo desde el título.
-    w:setDraggable(false)
-    local agarre = nil
-    w.onMousePress = function(self, pos, boton)
-        if not OtmmoVentanas.bloqueada() and boton == MouseLeftButton and pos.y < self:getY() + 28 then
-            local x, y = self:getX(), self:getY()
-            self:breakAnchors()
-            self:setPosition({ x = x, y = y })
-            agarre = { x = pos.x - self:getX(), y = pos.y - self:getY() }
-            return true
-        end
-        return false
-    end
-    w.onMouseMove = function(self, pos)
-        -- 23-oct: si la suelta del botón no llegó (p. ej. se soltó fuera de la ventana o del navegador), la ventana se
-        -- quedaba pegada al ratón. Sin el botón pulsado, el agarre se termina aquí.
-        if agarre and not g_window.isMouseButtonPressed(MouseLeftButton) then
-            agarre = nil
-            if self.movida then OtmmoVentanas.guardar(self) end
-            return false
-        end
-        if OtmmoVentanas.bloqueada() then agarre = nil end
-        if agarre then
-            self:setPosition({ x = pos.x - agarre.x, y = pos.y - agarre.y })
-            self:bindRectToParent()
-            self.movida = true
-            return true
-        end
-        return false
-    end
-    w.onMouseRelease = function(self)
-        local habia = agarre ~= nil
-        agarre = nil
-        if habia and self.movida then OtmmoVentanas.guardar(self) end -- posición entre sesiones (fase 4)
-        return habia
-    end
-end
 
 -- 31-oct: medidas del minimapa y del micromenú según el modo del HUD (OtmmoHud, corelib/ui/hudmodo.lua). En COMPACTO el
 -- marco baja de 264 x 192 a 220 x 152 (minimapa de 140) y los botones del micromenú de 32 a 28: en una ventana baja el
@@ -971,8 +949,9 @@ function hudController:onGameStart()
         end
         personaje.detalleBoton.onClick = alternarDetalle
         aplicarDetalle(g_settings.getBoolean('otmmoPersonajeDetalle', false))
-        soloTitulo(personaje)
-        OtmmoVentanas.recordar(personaje, 'personaje')
+        -- 2-nov (pedido del usuario): fija; no se arrastra ni cambia de tamaño. La coloca acomodarDerecha.
+        OtmmoVentanas.olvidar('personaje')
+        personaje.movida = nil
         micromenu = g_ui.createWidget('Micromenu', raiz)
         -- grupo aparte abajo a la derecha, pegado al borde (23-oct) y a la altura de la barra principal
         micromenu:addAnchor(AnchorRight, 'parent', AnchorRight)

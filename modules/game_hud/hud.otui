@@ -98,7 +98,7 @@ MarcoMinimapa < GameHudPanel
 CasillaBolsa < GameItemSlot
 
 // 2-nov: un bloque por contenedor de la bolsa, como card (fondo y borde propios, padding 8): cabecera clicable (ícono,
-// nombre, ocupadas / capacidad y chevron) que pliega / despliega la rejilla de casillas en filas de 8. El alto y el
+// nombre, ocupadas / capacidad y «-» / «+») que pliega / despliega la rejilla de casillas en filas de 8. El alto y el
 // estado los pone game_hud.pintarBolsas (36 plegado; 40 + filas x 36 desplegado).
 BloqueBolsa < Panel
   height: 76
@@ -131,17 +131,20 @@ BloqueBolsa < Panel
       margin-left: 6
       phantom: true
 
-    UIWidget
-      id: chevron
+    Label
+      id: signo
       anchors.right: parent.right
       anchors.verticalCenter: parent.verticalCenter
-      size: 18 18
-      image-color: $otmmo-text-2
+      width: 14
+      text-align: center
+      ttf-font: $otmmo-font-strong
+      ttf-font-size: 16
+      color: $otmmo-text-2
       phantom: true
 
     GameTextMuted
       id: cuenta
-      anchors.right: chevron.left
+      anchors.right: signo.left
       anchors.verticalCenter: parent.verticalCenter
       margin-right: 6
       phantom: true
@@ -186,14 +189,15 @@ FilaStat < Panel
     phantom: true
 
 // 29-oct (pedido del usuario): Personaje unificado como en WoW. 2-nov: marco FINO de VALDREN (marco-fino de game_viaje)
-// con padding 24 (los hijos se anclan a parent sin márgenes grandes); va en la columna derecha
-// (game_hud.acomodarDerecha); bolsa a la izquierda en cards por contenedor (plegables); en el centro el equipo arriba y
-// debajo nombre, «Nivel N · Clase» y el resumen (capacidad, vida, maná, velocidad); el detalle completo (opcode 143,
-// server equipo.lua) a la derecha, plegado: «Detalle» / «Ocultar» (game_hud.alternarDetalle cambia el ancho).
+// con padding 24 (los hijos se anclan a parent sin márgenes grandes); FIJA en la columna derecha (no se arrastra ni
+// cambia de tamaño; la coloca game_hud.acomodarDerecha); bolsa a la izquierda en cards por contenedor (plegables con
+// «-» / «+»); en el centro el equipo arriba y debajo nombre, «Nivel N · Clase» y el resumen (capacidad, vida, maná,
+// velocidad); «Detalle» cambia el resumen por las stats completas (opcode 143, server equipo.lua) con scroll, en el
+// mismo sitio; «Ocultar» lo devuelve (game_hud.alternarDetalle).
 // Anclas SIN ciclos (un ciclo cuelga el cliente al entrar): pasar scratchpad tools/ciclos_anclas.py antes de publicar.
 VentanaPersonaje < UIWidget
   id: personaje
-  size: 600 500
+  size: 600 560
   image-source: /modules/game_viaje/images/marco-fino
   image-border: 32
   image-smooth: false
@@ -301,21 +305,35 @@ VentanaPersonaje < UIWidget
 
   Button
     id: detalleBoton
-    anchors.top: resumen.bottom
+    anchors.bottom: parent.bottom
     anchors.left: fondo.left
     anchors.right: fondo.right
-    margin-top: 8
     height: 26
     text: Detalle
 
-  // Derecha: detalle completo (plegado por defecto) ---------------------------------------------
-  GamePanel
+  // Centro: detalle completo en el sitio del resumen (oculto por defecto) -------------------------
+  // la barra cuelga de divisor / detalleBoton / fondo y NO de stats: así no hay ciclo de anclas
+  VerticalScrollBar
+    id: scrollStats
+    anchors.top: divisor.bottom
+    anchors.bottom: detalleBoton.top
+    anchors.right: fondo.right
+    margin-top: 6
+    margin-bottom: 8
+    step: 22
+    pixels-scroll: true
+    visible: false
+
+  ScrollablePanel
     id: stats
-    anchors.top: fondo.top
-    anchors.right: parent.right
-    anchors.bottom: parent.bottom
-    width: 196
-    padding: 10
+    anchors.top: divisor.bottom
+    anchors.bottom: detalleBoton.top
+    anchors.left: fondo.left
+    anchors.right: scrollStats.left
+    margin-top: 6
+    margin-bottom: 8
+    margin-right: 4
+    vertical-scrollbar: scrollStats
     visible: false
     layout:
       type: verticalBox
@@ -333,7 +351,7 @@ VentanaPersonaje < UIWidget
     vertical-scrollbar: scrollBolsas
     layout:
       type: verticalBox
-      spacing: 8
+      spacing: 3
 
   VerticalScrollBar
     id: scrollBolsas
