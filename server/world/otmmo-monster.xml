@@ -14122,4 +14122,30 @@
 		<monster name="Acechador de la Grieta" x="-4" y="1" z="12" spawntime="120" />
 		<monster name="Acechador de la Grieta" x="-1" y="2" z="12" spawntime="120" />
 	</monster>
+	<monster centerx="1362" centery="1740" centerz="8" radius="5">
+		<monster name="Arana del Turbal" x="0" y="-5" z="8" spawntime="120" />
+		<monster name="Arana del Turbal" x="0" y="-2" z="8" spawntime="120" />
+		<monster name="Murcielago del Turbal" x="2" y="0" z="8" spawntime="120" />
+		<monster name="Murcielago del Turbal" x="4" y="2" z="8" spawntime="120" />
+	</monster>
+	<monster centerx="1352" centery="1712" centerz="8" radius="5">
+		<monster name="Sapo del Turbal" x="-3" y="-4" z="8" spawntime="120" />
+		<monster name="Sapo del Turbal" x="-3" y="-1" z="8" spawntime="120" />
+		<monster name="Sapo del Turbal" x="-2" y="1" z="8" spawntime="120" />
+	</monster>
+	<monster centerx="1404" centery="1752" centerz="8" radius="2">
+		<monster name="Murcielago del Turbal" x="0" y="-2" z="8" spawntime="120" />
+		<monster name="Murcielago del Turbal" x="0" y="0" z="8" spawntime="120" />
+	</monster>
+	<monster centerx="1440" centery="1758" centerz="8" radius="5">
+		<monster name="Sapo del Turbal" x="0" y="-5" z="8" spawntime="120" />
+		<monster name="Sapo del Turbal" x="-4" y="-1" z="8" spawntime="120" />
+		<monster name="Sapo del Turbal" x="-3" y="1" z="8" spawntime="120" />
+		<monster name="Arana del Turbal" x="0" y="3" z="8" spawntime="120" />
+	</monster>
+	<monster centerx="1372" centery="1728" centerz="9" radius="5">
+		<monster name="Arana del Turbal" x="0" y="-5" z="9" spawntime="120" />
+		<monster name="Arana del Turbal" x="0" y="-2" z="9" spawntime="120" />
+		<monster name="Arana del Turbal" x="2" y="0" z="9" spawntime="120" />
+	</monster>
 </monsters>
