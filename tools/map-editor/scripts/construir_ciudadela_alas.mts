@@ -439,7 +439,7 @@ if (SECO) { console.log('--seco: no se escribe nada'); process.exit(0) }
 
 const plano = {
   lado: C.LADO, pisos: A.pisos, llegada: pt(A.P.entrada),
-  P: mapa(A.P, pt), barreras: mapa(A.barreras, (l: Pt[]) => l.map(pt)), adds: mapa(A.adds, (l: Pt[]) => l.map(pt)), luces: mapa(C.LUCES, (l: Pt[]) => l.map(pt)),
+  P: mapa({ ...A.P, ...Object.fromEntries(A.hogueras.map((h, i) => [`hoguera${i + 1}`, h])) }, pt), barreras: mapa(A.barreras, (l: Pt[]) => l.map(pt)), adds: mapa(A.adds, (l: Pt[]) => l.map(pt)), luces: mapa(C.LUCES, (l: Pt[]) => l.map(pt)),
   packs: mapa(A.packs, (l: [string, Pt][]) => l.map(([m, p]) => ({ m, x: p[0], y: p[1], z: p[2] }))),
   arenas: mapa(A.arenas, ([rr, z]: [R, number]) => ({ x0: rr[0], y0: rr[1], x1: rr[2], y1: rr[3], z })),
   mecanicas: mapa(A.mecanicas, (l: Pt[]) => l.map(pt)),
