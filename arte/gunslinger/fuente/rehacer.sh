@@ -7,11 +7,13 @@
 set -euo pipefail
 AQUI="$(cd "$(dirname "$0")" && pwd)"; RAIZ="$(cd "$AQUI/../../.." && pwd)"
 SOMBRERO="${SOMBRERO:-P4}"
+# Ajustes del editor de anclas (/ot-admin/atuendos/anclas), si existen.
+AJ=(); [ -f "$RAIZ/arte/anclas/gunslinger-$SOMBRERO.json" ] && AJ=("$RAIZ/arte/anclas/gunslinger-$SOMBRERO.json")
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 P='{"sombrero":false,"rifle":{"incl":0.55,"largo":15.0,"centro":[-3.0,0.0,-8.0]}}'
 python3 -I "$RAIZ/arte/bardo/exportar_atuendo.py" 128 "$TMP/128" >/dev/null
 python3 -I "$RAIZ/arte/bardo/exportar_atuendo.py" 136 "$TMP/136" >/dev/null
 python3 -I "$AQUI/pistolero.py" "$TMP/128" "$TMP/h" "$P"
 python3 -I "$AQUI/pistolero.py" "$TMP/136" "$TMP/m" "$P"
-python3 -I "$RAIZ/arte/bardo/fuente/capa_sombrero.py" "$TMP/h" "$RAIZ/arte/gunslinger/atuendos/pistolero" "$AQUI/sombreros/$SOMBRERO.json" 0
-python3 -I "$RAIZ/arte/bardo/fuente/capa_sombrero.py" "$TMP/m" "$RAIZ/arte/gunslinger/atuendos/pistolera" "$AQUI/sombreros/$SOMBRERO.json" 1
+python3 -I "$RAIZ/arte/bardo/fuente/capa_sombrero.py" "$TMP/h" "$RAIZ/arte/gunslinger/atuendos/pistolero" "$AQUI/sombreros/$SOMBRERO.json" 0 "${AJ[@]}"
+python3 -I "$RAIZ/arte/bardo/fuente/capa_sombrero.py" "$TMP/m" "$RAIZ/arte/gunslinger/atuendos/pistolera" "$AQUI/sombreros/$SOMBRERO.json" 1 "${AJ[@]}"

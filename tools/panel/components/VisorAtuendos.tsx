@@ -7,13 +7,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const API = `${BASE}/api/atuendos`;
 const PAGINA = 240;
-const CELDA = 64;
+export const CELDA = 64;
 const DIRS = ["N", "E", "S", "O"];
 
 type Atuendo = { id: number; n: string; px: number; py: number; pz: number; capas: number; g: number[]; h: string[] };
 type Mascara = "no" | "encima" | "sola";
 
-const url = (id: number, z: number, y: number, c: number) => `${API}/a/${id}-z${z}-y${y}-c${c}.png`;
+export const url = (id: number, z: number, y: number, c: number) => `${API}/a/${id}-z${z}-y${y}-c${c}.png`;
 // Solo se piden las láminas que el catálogo dice que tienen dibujo (sin 404 ni botones de addons vacíos).
 const tiene = (a: Atuendo, z: number, y: number, c: number) => a.h.includes(`${z}-${y}-${c}`);
 const quitarAcentos = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -22,7 +22,7 @@ const nombreGrupo = (a: Atuendo, i: number) =>
 
 // Imágenes cargadas una sola vez; null = esa lámina no existe (p. ej. atuendo sin montado o sin máscara).
 const cache = new Map<string, Promise<HTMLImageElement | null>>();
-function cargar(src: string) {
+export function cargar(src: string) {
   if (!cache.has(src)) {
     cache.set(src, new Promise((ok) => {
       const im = new Image();

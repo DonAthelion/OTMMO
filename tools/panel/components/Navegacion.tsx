@@ -18,6 +18,7 @@ const ITEMS: Item[] = [
   { href: "/mapas/publicar", texto: "Publicar mapa", min: "mapper" },
   { href: "/sprites", texto: "Sprites", min: "viewer" },
   { href: "/atuendos", texto: "Atuendos", min: "viewer" },
+  { href: "/atuendos/anclas", texto: "Anclas", min: "viewer" },
   { href: "/dungeons", texto: "Dungeons", min: "viewer" },
   { href: "/reinicios", texto: "Reinicios", min: "viewer" },
   { href: "/registro", texto: "Registro", min: "admin" },
@@ -28,7 +29,7 @@ const ve = (rol: Rol, min: Item["min"]) => (min === "moderar" ? rol === "admin" 
 export function Navegacion({ rol }: { rol: Rol }) {
   const ruta = usePathname() || "/";
   const activo = (h: string) =>
-    h === "/" ? ruta === "/" : h === "/mapas" ? ruta === "/mapas" : ruta === h || ruta.startsWith(h + "/");
+    h === "/" ? ruta === "/" : h === "/mapas" || h === "/atuendos" ? ruta === h : ruta === h || ruta.startsWith(h + "/");
   return (
     <nav aria-label="Secciones" className="flex gap-1 overflow-x-auto lg:flex-col lg:gap-0.5 lg:overflow-visible">
       {ITEMS.filter((i) => ve(rol, i.min)).map((i) => (

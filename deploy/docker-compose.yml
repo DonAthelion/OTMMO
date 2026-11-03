@@ -185,6 +185,9 @@ services:
       - /var/lib/otmmo-panel/sprites-otsp:/sprites-otsp:ro
       # Pixel Studio (/atuendos): láminas de atuendos del cliente 15.25, PRIVADAS. Las genera tools/sprites/atuendos_catalogo.py.
       - /var/lib/otmmo-panel/atuendos:/atuendos:ro
+      # Editor de anclas (/atuendos/anclas): lee las capas de sombrero de arte/ y SOLO escribe en arte/anclas (uid 1000).
+      - ../arte:/repo/arte:ro
+      - ../arte/anclas:/repo/arte/anclas
       # Fotos del juego (moderación en /fotos): solo lectura; aprobar o rechazar es un UPDATE en la BD.
       - /var/lib/otmmo-fotos:/fotos:ro
     depends_on:

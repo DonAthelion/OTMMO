@@ -8,8 +8,10 @@
 set -euo pipefail
 R="$(cd "$(dirname "$0")/../../.." && pwd)"
 SOMBRERO="${SOMBRERO:-T4}"
+# Ajustes del editor de anclas (/ot-admin/atuendos/anclas), si existen.
+AJ=(); [ -f "$R/arte/anclas/bardo-$SOMBRERO.json" ] && AJ=("$R/arte/anclas/bardo-$SOMBRERO.json")
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 python3 -I "$R/arte/bardo/exportar_atuendo.py" 128 "$T/128" >/dev/null
 python3 -I "$R/arte/bardo/exportar_atuendo.py" 136 "$T/136" >/dev/null
-python3 -I "$R/arte/bardo/fuente/capa_sombrero.py" "$T/128" "$R/arte/bardo/atuendos/trovador" "$R/arte/bardo/fuente/sombreros/$SOMBRERO.json" 0
-python3 -I "$R/arte/bardo/fuente/capa_sombrero.py" "$T/136" "$R/arte/bardo/atuendos/trovadora" "$R/arte/bardo/fuente/sombreros/$SOMBRERO.json" 1
+python3 -I "$R/arte/bardo/fuente/capa_sombrero.py" "$T/128" "$R/arte/bardo/atuendos/trovador" "$R/arte/bardo/fuente/sombreros/$SOMBRERO.json" 0 "${AJ[@]}"
+python3 -I "$R/arte/bardo/fuente/capa_sombrero.py" "$T/136" "$R/arte/bardo/atuendos/trovadora" "$R/arte/bardo/fuente/sombreros/$SOMBRERO.json" 1 "${AJ[@]}"
