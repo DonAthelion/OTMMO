@@ -308,7 +308,7 @@ AdmRareza < UIButton
     border-color: $otmmo-accent
 
 AdmSelectorGemas < UIWidget
-  size: 252 214
+  size: 252 236
   background-color: $otmmo-bg-2
   border-width: 1
   border-color: $otmmo-accent
