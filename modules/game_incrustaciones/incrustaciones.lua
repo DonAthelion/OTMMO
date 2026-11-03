@@ -22,6 +22,20 @@ local firma = {} -- [clave] = texto para saber si cambió
 local pedidas = {} -- claves a pedir en el próximo envío
 local ventana, abierta = nil, nil -- abierta = { clave, item }
 
+local DEPURAR = false -- true: traza «[inc]» en la consola (depurar)
+local function dep(...)
+    if DEPURAR then g_logger.info('[inc] ' .. string.format(...)) end
+end
+
+-- Nombre de la pieza: el que manda el servidor (nm); si no, el de su ThingType (market) o «Pieza».
+local function nombreDe(item, d)
+    if d and d.nm and d.nm ~= '' then return (d.nm:gsub('^%l', string.upper)) end
+    local tt = item and item.getThingType and item:getThingType()
+    local md = tt and tt.getMarketData and tt:getMarketData()
+    local n = md and md.name or ''
+    return n ~= '' and n:gsub('^%l', string.upper) or 'Pieza'
+end
+
 local function clave(pos)
     return pos and string.format('%d,%d,%d', pos.x, pos.y, pos.z) or nil
 end
@@ -40,6 +54,7 @@ local function pintarRombos(w, k)
     local viejo = w:getChildById('rombos')
     if viejo then viejo:destroy() end
     local d = k and datos[k]
+    dep('rombos %s n=%s w=%s', tostring(k), tostring(d and d.n), w:getId())
     if not d or (d.n or 0) == 0 then return end
     local fila = g_ui.createWidget('UIWidget', w)
     fila:setId('rombos')
@@ -48,6 +63,11 @@ local function pintarRombos(w, k)
     fila:addAnchor(AnchorBottom, 'parent', AnchorBottom)
     fila:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
     fila:setMarginBottom(-4)
+    scheduleEvent(function()
+        if fila:isDestroyed() then return dep('fila destruida') end
+        local r, pr = fila:getRect(), w:getRect()
+        dep('rect fila %d,%d %dx%d casilla %d,%d %dx%d hijos %d', r.x, r.y, r.width, r.height, pr.x, pr.y, pr.width, pr.height, fila:getChildCount())
+    end, 300)
     for i = 1, d.n do
         local g = d.g and d.g[i]
         local r = g_ui.createWidget('RomboGema', fila)
@@ -139,6 +159,7 @@ function I.enviar()
     local l = {}
     for k in pairs(pedidas) do l[#l + 1] = k end
     pedidas = {}
+    dep('pido %d: %s', #l, table.concat(l, ';'))
     if protocolo and #l > 0 then protocolo:sendExtendedOpcode(OPCODE, 'G|' .. table.concat(l, ';')) end
 end
 
@@ -148,7 +169,7 @@ local function pintarVentana()
     if not ventana or not abierta then return end
     local d = datos[abierta.clave]
     ventana.pieza:setItem(abierta.item)
-    ventana.nombre:setText(((abierta.item:getName() ~= '' and abierta.item:getName()) or 'Pieza'):gsub('^%l', string.upper))
+    ventana.nombre:setText(nombreDe(abierta.item, d))
     ventana.lista:destroyChildren()
     local n = d and d.n or 0
     if not d then
@@ -174,7 +195,7 @@ local function pintarVentana()
             f.engaste.gema:hide()
             f.nombre:setText(prisma and 'Hueco prismático libre' or 'Hueco libre')
             f.nombre:setColor('#9AA7AE')
-            f.efecto:setText(prisma and 'Arrastra aquí una gema; velocidad, temple y saña solo entran aquí.' or 'Arrastra aquí una gema de tu bolsa.')
+            f.efecto:setText(prisma and 'Velocidad, temple y saña solo van aquí.' or 'Arrastra aquí una gema de tu bolsa.')
             -- soltar una gema en el hueco: el servidor la incrusta en ESTE hueco (y valida todo)
             f.engaste.onDragEnter = nil
             f.engaste.onHoverChange = function(self, hover)
@@ -200,7 +221,14 @@ local function pintarVentana()
     end
     ventana.pie:setText('Incrustar: arrastra una gema de tu bolsa a un hueco libre (o úsala sobre la pieza).\n'
         .. 'Quitar: Ilda, la joyera de Vigilia. Cuesta oro y la gema puede romperse (20 %).')
-    ventana:setHeight(44 + 22 + 12 + 40 + 12 + math.max(n, 0) * 58 + 2 + 10 + 34)
+    -- alto según lo que ocupa: se mide tras el layout (el pie ajusta su alto al texto)
+    ventana:setHeight(400)
+    scheduleEvent(function()
+        if ventana and ventana.pie then
+            local r, p = ventana:getRect(), ventana.pie:getRect()
+            ventana:setHeight(p.y + p.height - r.y + 26)
+        end
+    end, 50)
 end
 
 function I.abrir(item, pos)
@@ -223,6 +251,7 @@ function I.recibir(d)
     local cambio = false
     for k, v in pairs(d) do
         local s = json.encode(v)
+        dep('recibo %s %s', k, s)
         if firma[k] ~= s then cambio = true end
         datos[k], firma[k] = v, s
         if abierta and abierta.clave == k and ventana and ventana:isVisible() then
@@ -239,7 +268,7 @@ function I.recibir(d)
             pintarVentana()
         end
     end
-    if cambio and modules.game_hud and modules.game_hud.programarPintado then modules.game_hud.programarPintado() end
+    return cambio -- game_hud repinta la bolsa y el muñeco (su programarPintado es local)
 end
 
 function I.init()

@@ -28,14 +28,13 @@ FilaHueco < Panel
   Label
     id: nombre
     anchors.left: engaste.right
-    anchors.right: parent.right
     anchors.top: engaste.top
     margin-left: 12
     margin-top: 8
     ttf-font: $otmmo-font-strong
     ttf-font-size: $otmmo-size-md
     color: $otmmo-text
-    text-auto-resize: false
+    text-auto-resize: true
     phantom: true
 
   Label
@@ -59,7 +58,7 @@ FilaHueco < Panel
 
 VentanaIncrustaciones < UIWindow
   id: incrustaciones
-  size: 380 200
+  size: 400 200
   image-source: /modules/game_viaje/images/marco-fino
   image-border: 32
   image-smooth: false
@@ -93,10 +92,10 @@ VentanaIncrustaciones < UIWindow
   Label
     id: nombre
     anchors.left: pieza.right
-    anchors.right: parent.right
     anchors.top: pieza.top
     margin-left: 12
-    margin-top: 3
+    margin-top: 2
+    text-auto-resize: true
     ttf-font: $otmmo-font-strong
     ttf-font-size: $otmmo-size-lg
     color: $otmmo-accent

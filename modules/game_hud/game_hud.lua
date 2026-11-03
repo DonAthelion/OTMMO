@@ -502,7 +502,7 @@ local function onOpcode(protocol, opcode, buffer)
     elseif tipo == 'D' then
         pintarStats(d)
     elseif tipo == 'G' then
-        if inc() then inc().recibir(d) end
+        if inc() and inc().recibir(d) then programarPintado() end
     elseif tipo == 'B' and personaje then
         personaje.cartera.cuenta:setText(string.format('%d/%d', tonumber(d.u) or 0, tonumber(d.t) or 0))
     end
