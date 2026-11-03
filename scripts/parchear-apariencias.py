@@ -14,6 +14,7 @@ Edición quirúrgica del protobuf: solo se reescriben los objetos que cambian (s
 resto del archivo queda byte a byte. Volver a correrlo no cambia nada. Hay que correrlo otra vez si se copian assets
 nuevos (después: recompilar el cliente web y reiniciar el servidor).
 """
+import os
 import re
 import shutil
 import sys
@@ -21,7 +22,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 SERVIDOR = RAIZ / "server/canary/data/items/appearances.dat"
-CLIENTE = next((RAIZ / "client/otclient/data/things/1525").glob("appearances-*.dat"))
+CLIENTE = next((Path(os.environ.get("OTCLIENT") or RAIZ / "client/otclient") / "data/things/1525").glob("appearances-*.dat"))  # OTCLIENT=<worktree>
 SEMILLA = RAIZ / "server/scripts/equipo/semilla.lua"
 RESPALDO = RAIZ / "tools/map-editor/data/respaldos/apariencias"
 CAMPO_FLAGS, CAMPO_CLASIF, CAMPO_APILABLE = 3, 48, 6

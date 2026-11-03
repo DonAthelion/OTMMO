@@ -115,6 +115,24 @@ def construir(AC, base, siguiente, things):
             sys.exit(f"{png}: debe medir 32×32")
         fl = _flags_objeto(AC, OT, ballesta, e["id"], e["nombre"])
         piezas.append(("objeto", e["id"], {"frames": 1, "px": 1, "py": 1, "pz": 1, "layers": 1}, [im], fl, e["nombre"]))
+    # gemas (3-nov, arte/gemas/<tipo>.png, server/scripts/equipo/gemas.lua): flags de la gema roja de Tibia (3039) sin
+    # «apilable» (campo 6: cada gema lleva su marco de rareza), con «usar con» (9) y clasificación 1 (48: el tier viaja y
+    # el cliente dibuja el marco). 4 objetos por tipo (una rareza cada uno) con la misma imagen.
+    gema_base = b"".join(crudo for f, t, v, crudo in AC.campos(_flags_de(AC, _cosa(AC, base, 1, 3039))) if f not in (6, 9, 48))
+    gema_base += bytes([0x48, 0x01]) + bytes([0x82, 0x03, 0x02, 0x08, 0x01])
+    _spec_g = __import__("importlib.util").util.spec_from_file_location("gi", RAIZ / "scripts/generar-items.py")
+    _gi = __import__("importlib.util").util.module_from_spec(_spec_g)
+    _spec_g.loader.exec_module(_gi)
+    for n, (nombre, _prisma) in enumerate(_gi.tipos_gema()):
+        png = RAIZ / "arte/gemas" / f"{n + 1}.png"
+        if not png.exists():
+            faltan.append(f"gema {n + 1}")
+            continue
+        im = Image.open(png).convert("RGBA")
+        for r, rareza in enumerate(("poco común", "rara", "épica", "legendaria")):
+            gid = _gi.GEMA_PRIMERA + n * 4 + r
+            fl = _flags_objeto(AC, OT, gema_base, gid, f"{nombre} ({rareza})")
+            piezas.append(("objeto", gid, {"frames": 1, "px": 1, "py": 1, "pz": 1, "layers": 1}, [im], fl, f"{nombre} ({rareza})"))
     if faltan:
         print(f"arte propio: sin ícono (se saltan) {faltan}")
     for eid, nombre, raiz in [(k, v, ARTE) for k, v in EFECTOS.items()] + [(k, v, ARTE_G) for k, v in EFECTOS_G.items()]:

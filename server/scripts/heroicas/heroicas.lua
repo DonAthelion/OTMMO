@@ -551,6 +551,7 @@ function H.botin(o)
 		h.piezas = 0
 	end
 	h.origen = ("Botín heroico de %s · índice de objeto %d"):format(o.jefe or "un jefe", H.INDICE)
+	h.gema = "heroica" -- equipo/gemas.lua: más probabilidad y rareza que en normal
 	return h
 end
 

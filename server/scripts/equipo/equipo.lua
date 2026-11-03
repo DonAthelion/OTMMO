@@ -34,6 +34,16 @@ local PVP = {
 	{ col = "ferocidad", texto = "ferocidad" }, -- más daño contra jugadores
 }
 local SUBID = 4900 -- + índice en STATS
+-- Bonus que solo dan las gemas (equipo/gemas.lua), con su tope total (plan §4.4). Crítico en centésimas de % (Canary).
+local EXTRA = {
+	{ col = "critico", tipo = CONDITION_ATTRIBUTES, param = CONDITION_PARAM_SKILL_CRITICAL_HIT_CHANCE, tope = 3000 },
+	{ col = "danio_critico", tipo = CONDITION_ATTRIBUTES, param = CONDITION_PARAM_SKILL_CRITICAL_HIT_DAMAGE, tope = 7500 },
+	{ col = "regen_vida", tipo = CONDITION_REGENERATION, param = CONDITION_PARAM_HEALTHGAIN, ticks = CONDITION_PARAM_HEALTHTICKS },
+	{ col = "regen_mana", tipo = CONDITION_REGENERATION, param = CONDITION_PARAM_MANAGAIN, ticks = CONDITION_PARAM_MANATICKS },
+}
+local SUBID_EXTRA = 4920 -- + índice en EXTRA
+local TOPE = { templanza = 20, ferocidad = 15 } -- totales (equipo + gemas)
+local TOPE_VELOCIDAD_GEMAS = 40
 local RANURAS = {
 	cabeza = { [CONST_SLOT_HEAD] = true }, collar = { [CONST_SLOT_NECKLACE] = true }, cuerpo = { [CONST_SLOT_ARMOR] = true },
 	piernas = { [CONST_SLOT_LEGS] = true }, pies = { [CONST_SLOT_FEET] = true }, anillo = { [CONST_SLOT_RING] = true },
@@ -367,7 +377,7 @@ function Equipo.ajustarPieza(item)
 end
 
 local function cuenta(player)
-	local t, firma = {}, { version or "" }
+	local t, firma, gemaVel = {}, { version or "" }, 0
 	for _, slot in ipairs(SLOTS) do
 		local item = player:getSlotItem(slot)
 		local f = item and datos[item:getId()]
@@ -376,8 +386,20 @@ local function cuenta(player)
 			for col, v in pairs(bonusDe(f, c)) do
 				t[col] = (t[col] or 0) + v
 			end
-			firma[#firma + 1] = slot .. ":" .. item:getId() .. ":" .. (c and c.n or 0)
+			if Gemas then
+				for col, v in pairs(Gemas.bonus(item, player)) do
+					if col == "velocidad" then gemaVel = gemaVel + v else t[col] = (t[col] or 0) + v end
+				end
+			end
+			firma[#firma + 1] = slot .. ":" .. item:getId() .. ":" .. (c and c.n or 0) .. ":" .. tostring(item:getCustomAttribute("gemas") or "")
 		end
+	end
+	t.velocidad = (t.velocidad or 0) + math.min(gemaVel, TOPE_VELOCIDAD_GEMAS)
+	for col, tope in pairs(TOPE) do
+		if t[col] then t[col] = math.min(t[col], tope) end
+	end
+	for _, e in ipairs(EXTRA) do
+		if e.tope and t[e.col] then t[e.col] = math.min(t[e.col], e.tope) end
 	end
 	return t, table.concat(firma, ",")
 end
@@ -399,6 +421,20 @@ local function aplicar(player)
 				cond:setParameter(CONDITION_PARAM_SUBID, SUBID + i)
 				cond:setParameter(CONDITION_PARAM_TICKS, -1)
 				cond:setParameter(s.param, v)
+				player:addCondition(cond)
+			end
+		end
+	end
+	for i, e in ipairs(EXTRA) do
+		local v = t[e.col] or 0
+		if v ~= (antes[e.col] or 0) then
+			player:removeCondition(e.tipo, CONDITIONID_DEFAULT, SUBID_EXTRA + i)
+			if v > 0 then
+				local cond = Condition(e.tipo, CONDITIONID_DEFAULT)
+				cond:setParameter(CONDITION_PARAM_SUBID, SUBID_EXTRA + i)
+				cond:setParameter(CONDITION_PARAM_TICKS, -1)
+				cond:setParameter(e.param, v)
+				if e.ticks then cond:setParameter(e.ticks, 3000) end
 				player:addCondition(cond)
 			end
 		end
@@ -456,6 +492,17 @@ local function programar(player)
 		pendiente[pid] = true
 		addEvent(revisar, 50, pid)
 	end
+end
+
+--- Fila de la tabla de una pieza (o nil). La usa equipo/gemas.lua para los huecos.
+function Equipo.fila(itemId)
+	return datos[itemId]
+end
+
+--- Vuelve a aplicar los bonus del equipo puesto (p. ej. tras poner o quitar una gema).
+function Equipo.refrescar(player)
+	firmas[player:getId()] = nil
+	programar(player)
 end
 
 -- Calidad de los drops ---------------------------------------------------------------------------------------
@@ -528,6 +575,9 @@ end
 
 -- Texto que se añade al mirar el objeto.
 function Equipo.describir(item, player)
+	if item and item:isItem() and Gemas and Gemas.de(item:getId()) then
+		return "\n" .. Gemas.descripcion(item:getId(), player)
+	end
 	local f = item and item:isItem() and datos[item:getId()]
 	if not f then
 		return ""
@@ -564,6 +614,10 @@ function Equipo.describir(item, player)
 	end
 	if #pvp > 0 then -- en su propia línea: el jugador ve de un vistazo que es equipo PvP
 		lineas[#lineas + 1] = limpio("Contra jugadores: " .. table.concat(pvp, ", ") .. " (1 = 1 %).")
+	end
+	local huecos = Gemas and Gemas.texto(item, player)
+	if huecos then
+		lineas[#lineas + 1] = huecos
 	end
 	local ok, motivo = Equipo.permite(player, item:getId())
 	if not ok then

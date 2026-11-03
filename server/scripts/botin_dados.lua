@@ -274,7 +274,12 @@ local function resolver(id)
 	local linea
 	if ganador then
 		local p = Player(t.elegibles[ganador].nombre)
-		local item, buzon = Equipo.dar(p, t.item, t.calidad.n, t.nombre, ("Calidad %s. %s."):format(t.calidad.nombre, t.origen))
+		local item, buzon
+		if t.gema then
+			item = Gemas.dar(p, t.item)
+		else
+			item, buzon = Equipo.dar(p, t.item, t.calidad.n, t.nombre, ("Calidad %s. %s."):format(t.calidad.nombre, t.origen))
+		end
 		if item then
 			registrar(p, t)
 			p:save()
@@ -315,10 +320,19 @@ function BotinDados.repartir(o)
 	if trofeo then
 		piezas[#piezas + 1] = { trofeo, ItemType(trofeo):getName(), montura = true }
 	end
+	-- Gema (equipo/gemas.lua): una tirada propia por muerte; heroica y raid con más probabilidad y rareza (o.gema).
+	local gema = Gemas and Gemas.tirar(o.gema or "jefe")
+	if gema then
+		piezas[#piezas + 1] = { gema, (Gemas.de(gema).nombre), gema = true } -- la rareza la añade la tirada
+	end
 	for i, pieza in ipairs(piezas) do
 		local calidad = pieza.montura and { n = 0, nombre = "montura" } or Equipo.tirarCalidad()
+		if pieza.gema then
+			local _, r = Gemas.de(pieza[1])
+			calidad = { n = r, nombre = Gemas.RAREZAS[r] }
+		end
 		local t = {
-			montura = pieza.montura,
+			montura = pieza.montura, gema = pieza.gema,
 			id = siguienteId, item = pieza[1], nombre = pieza[2], calidad = calidad, jefe = o.jefe, inst = o.inst,
 			origen = o.origen or ("Botín de " .. o.jefe), elegibles = {}, respuestas = {}, mensajes = {}, total = #jugadores,
 			fin = ahora() + PLAZO,
@@ -331,6 +345,10 @@ function BotinDados.repartir(o)
 			if pieza.montura then -- Necesidad: quien aún no la tiene y puede montar; el resto, Codicia o Pasar
 				local puede = Monturas.puedeLlevar(p, pieza[1])
 				info = { tipo = "Montura", nivel = Monturas.NIVEL_RARA, clases = "quien aún no tenga esta montura", deClase = puede }
+			elseif pieza.gema then -- Necesidad: quien puede engarzarla (las de habilidad, solo las clases que la usan)
+				local tg = Gemas.de(pieza[1])
+				info = { tipo = "Gema", nivel = 0, clases = "las clases que usan esa habilidad",
+					deClase = not tg.hab or (Habilidad and Habilidad.usa(p, tg.col)) or false }
 			end
 			t.elegibles[p:getGuid()] = { nombre = p:getName(), necesidad = info.deClase }
 			local etiqueta = info.tipo ~= "" and info.tipo or (tipo:getWeaponType() ~= WEAPON_NONE and "Arma" or "Objeto")

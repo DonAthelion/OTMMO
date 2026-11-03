@@ -84224,6 +84224,163 @@ Granted by TibiaGoals.com"/>
 			<attribute key="slot" value="hand"/>
 		</attribute>
 	</item>
+	<!-- OT-MMO: gemas (server/scripts/equipo/gemas.lua, arte/gemas) -->
+	<item id="60200" article="una" name="amatista arcana (poco comun)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60201" article="una" name="amatista arcana (rara)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60202" article="una" name="amatista arcana (epica)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60203" article="una" name="amatista arcana (legendaria)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60204" article="una" name="esmeralda del rastreador (poco comun)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60205" article="una" name="esmeralda del rastreador (rara)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60206" article="una" name="esmeralda del rastreador (epica)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60207" article="una" name="esmeralda del rastreador (legendaria)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60208" article="un" name="ambar de batalla (poco comun)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60209" article="un" name="ambar de batalla (rara)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60210" article="un" name="ambar de batalla (epica)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60211" article="un" name="ambar de batalla (legendaria)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60212" article="una" name="piedra de baluarte (poco comun)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60213" article="una" name="piedra de baluarte (rara)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60214" article="una" name="piedra de baluarte (epica)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60215" article="una" name="piedra de baluarte (legendaria)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60216" article="un" name="rubi vital (poco comun)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60217" article="un" name="rubi vital (rara)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60218" article="un" name="rubi vital (epica)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60219" article="un" name="rubi vital (legendaria)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60220" article="un" name="zafiro de mana (poco comun)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60221" article="un" name="zafiro de mana (rara)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60222" article="un" name="zafiro de mana (epica)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60223" article="un" name="zafiro de mana (legendaria)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60224" article="un" name="topacio certero (poco comun)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60225" article="un" name="topacio certero (rara)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60226" article="un" name="topacio certero (epica)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60227" article="un" name="topacio certero (legendaria)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60228" article="un" name="diamante cruel (poco comun)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60229" article="un" name="diamante cruel (rara)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60230" article="un" name="diamante cruel (epica)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60231" article="un" name="diamante cruel (legendaria)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60232" article="una" name="turmalina de vida (poco comun)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60233" article="una" name="turmalina de vida (rara)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60234" article="una" name="turmalina de vida (epica)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60235" article="una" name="turmalina de vida (legendaria)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60236" article="una" name="aguamarina de mana (poco comun)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60237" article="una" name="aguamarina de mana (rara)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60238" article="una" name="aguamarina de mana (epica)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60239" article="una" name="aguamarina de mana (legendaria)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60240" article="un" name="cristal del viento (poco comun)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60241" article="un" name="cristal del viento (rara)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60242" article="un" name="cristal del viento (epica)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60243" article="un" name="cristal del viento (legendaria)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60244" article="un" name="cristal de temple (poco comun)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60245" article="un" name="cristal de temple (rara)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60246" article="un" name="cristal de temple (epica)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60247" article="un" name="cristal de temple (legendaria)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60248" article="un" name="cristal de sana (poco comun)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60249" article="un" name="cristal de sana (rara)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60250" article="un" name="cristal de sana (epica)">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="60251" article="un" name="cristal de sana (legendaria)">
+		<attribute key="weight" value="20"/>
+	</item>
 	<!-- OT-MMO: armas del Gunslinger (arte/gunslinger/armas.json) -->
 	<item id="60140" article="unas" name="pistolas de chispa" plural="pistolas de chispa">
 		<attribute key="description" value="Par de pistolas de polvora de ceniza (Gunslinger): dos disparos por ataque. Recamara de 12 balas."/>

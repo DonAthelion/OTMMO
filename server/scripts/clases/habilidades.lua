@@ -40,6 +40,17 @@ function H.base(player)
 	return b
 end
 
+--- Si la clase usa esa habilidad (col de equipo: nivel_magico, distancia, cuerpo, escudo). Gemas: solo se ponen y cuentan así.
+local USA = {
+	[1] = { nivel_magico = true }, [2] = { nivel_magico = true }, [11] = { nivel_magico = true },
+	[CAZADOR] = { distancia = true }, [GUNSLINGER] = { distancia = true },
+	[GUARDIAN] = { cuerpo = true, escudo = true }, [BARDO] = { nivel_magico = true, cuerpo = true },
+}
+function H.usa(player, col)
+	local u = USA[H.clase(player)]
+	return u ~= nil and u[col] == true
+end
+
 local function admin(player)
 	return player:getGroup():getId() > 1
 end

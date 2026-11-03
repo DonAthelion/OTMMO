@@ -28,6 +28,7 @@ los appearances, para que ninguno borre lo del otro.
 import hashlib
 import io
 import json
+import os
 import lzma
 import shutil
 import struct
@@ -37,7 +38,7 @@ from pathlib import Path
 from PIL import Image
 
 RAIZ = Path(__file__).resolve().parent.parent
-THINGS = RAIZ / "client/otclient/data/things/1525"
+THINGS = Path(os.environ.get("OTCLIENT") or RAIZ / "client/otclient") / "data/things/1525"  # OTCLIENT=<worktree> para no tocar el checkout de otro
 SERVIDOR = RAIZ / "server/canary/data/items/appearances.dat"
 CLIENTE = next(THINGS.glob("appearances-*.dat"))
 CATALOGO = THINGS / "catalog-content.json"

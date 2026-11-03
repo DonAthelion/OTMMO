@@ -87,6 +87,8 @@ local function crear(def)
 	return def
 end
 
+local joyera = {} -- [creature id] = { lista, elegida } de la conversación con Ilda (gemas)
+
 local function decir(npc, player, handler, texto)
 	handler:say(cp(texto), npc, player)
 	return true
@@ -453,6 +455,49 @@ local NPCS = {
 				return decir(npc, player, h, ("Elige el nuevo en la ventana. Te cuesta %d de oro y olvidas todo lo que sabes del tuyo: empiezas en el nivel 1."):format(Crafteo.PRECIO_CAMBIO))
 			elseif msg:find("oficio") then
 				return decir(npc, player, h, "Un oficio por cabeza: lo que no fabriques tú, cómpralo a quien lo fabrica, por correo, en mano o en las tiendas de la plaza. Si te equivocaste, lo puedes {cambiar}.")
+			end
+			return false
+		end,
+	}),
+	-- Joyera del Barrio de los Oficios (3-nov, equipo/gemas.lua): quita gemas de lo que llevas puesto, por oro según la
+	-- rareza y con un 20 % de que se rompa. Engarzar no la necesita: se usa la gema sobre la pieza.
+	crear({
+		nombre = "Ilda", descripcion = "Ilda, la joyera del Barrio de los Oficios", pos = Position(1487, 1345, 7),
+		outfit = { lookType = 136, lookHead = 78, lookBody = 94, lookLegs = 79, lookFeet = 114, lookAddons = 0 },
+		voz = "Una gema bien engarzada vale más que una espada nueva.",
+		saludo = "Hola, |PLAYERNAME|. Engarzar no cuesta nada: usa la gema sobre la pieza. Yo {quito} gemas de lo que llevas puesto, pero a veces se rompen.",
+		adios = "Cuida esas piedras.",
+		alQuitar = function(npc, player) joyera[player:getId()] = nil end,
+		responder = function(npc, player, msg, h)
+			if not Gemas then return false end
+			local pid, estado = player:getId(), joyera[player:getId()]
+			if msg:find("quit") or msg:find("gema") then
+				local l = Gemas.listaPuesta(player)
+				if #l == 0 then
+					joyera[pid] = nil
+					return decir(npc, player, h, "No llevas ninguna gema puesta. Las piezas que llevas en la mochila, póntelas primero.")
+				end
+				local partes = {}
+				for i, e in ipairs(l) do
+					local _, r = Gemas.de(e.id)
+					partes[#partes + 1] = ("{%d}: %s en %s (%d de oro)"):format(i, Gemas.nombre(e.id), e.pieza, Gemas.PRECIO_QUITAR[r])
+				end
+				joyera[pid] = { lista = l }
+				return decir(npc, player, h, table.concat(partes, "; ") .. ". ¿Cuál quito? Dime el número.")
+			end
+			local n = tonumber(msg:match("^%s*(%d+)"))
+			if estado and estado.lista and n then
+				local e = estado.lista[n]
+				if not e then return decir(npc, player, h, "No tengo ese número. Dime uno de la lista.") end
+				local _, r = Gemas.de(e.id)
+				estado.elegida = e
+				return decir(npc, player, h, ("Quitar %s cuesta %d de oro y hay un %d %% de que se rompa. ¿{Sí}?"):format(Gemas.nombre(e.id), Gemas.PRECIO_QUITAR[r], Gemas.ROMPER))
+			end
+			if estado and estado.elegida and (msg:find("^%s*si") or msg:find("^%s*yes")) then
+				local ok, x = Gemas.quitar(player, estado.elegida)
+				joyera[pid] = nil
+				if not ok then return decir(npc, player, h, x) end
+				return decir(npc, player, h, x and "Lo siento... se ha partido al sacarla. Así es este oficio." or "Aquí la tienes, entera. Te la dejo en la mochila.")
 			end
 			return false
 		end,

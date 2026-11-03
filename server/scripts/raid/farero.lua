@@ -295,7 +295,7 @@ local function recompensar(inst, n, nombreJefe, piezas, final)
 	end
 	if #vivos > 0 then
 		BotinDados.repartir({ jefe = nombreJefe, inst = inst.id, origen = ("Botín de raid de %s · índice de objeto %d"):format(nombreJefe, Raid.INDICE),
-			jugadores = vivos, pool = F.POOL, piezas = piezas })
+			jugadores = vivos, pool = F.POOL, piezas = piezas, gema = "raid" })
 	end
 	if final then
 		for _, p in ipairs(vivos) do

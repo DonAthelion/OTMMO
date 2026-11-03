@@ -1096,6 +1096,35 @@ def instrumentos():
     return "\t<!-- OT-MMO: instrumentos del Bardo (arte/bardo/instrumentos.json) -->\n" + "\n".join(xml) + "\n", filas
 
 
+GEMAS_LUA = RAIZ / "server/scripts/equipo/gemas.lua"
+GEMA_PRIMERA = 60200
+RAREZAS_GEMA = ["poco comun", "rara", "epica", "legendaria"]
+
+
+def tipos_gema():
+    """(nombre, prismática) de cada tipo de gema, en el orden de G.TIPOS de server/scripts/equipo/gemas.lua (la fuente)."""
+    bloque = GEMAS_LUA.read_text(encoding="utf-8").split("G.TIPOS = {", 1)[1].split("\n}", 1)[0]
+    return [(m.group(1), "prisma = true" in m.group(0)) for m in re.finditer(r'nombre = "([^"]+)".*', bloque)]
+
+
+def sin_acentos(t):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", t) if unicodedata.category(c) != "Mn")
+
+
+def gemas():
+    """Gemas (3-nov, ids 60200-60251: 13 tipos × 4 rarezas): <item> de items.xml. Sin acentos (items.xml es ASCII):
+    el nombre bueno se lo pone el servidor al crearlas (Gemas.crear) y la rareza y el efecto salen al mirarlas."""
+    xml = []
+    for n, (nombre, _prisma) in enumerate(tipos_gema()):
+        art = "un" if nombre.split()[0] in ("ámbar", "rubí", "zafiro", "topacio", "diamante", "cristal") else "una"
+        for r, rareza in enumerate(RAREZAS_GEMA):
+            gid = GEMA_PRIMERA + n * 4 + r
+            nom = sin_acentos(f"{nombre} ({rareza})")
+            xml += [f'\t<item id="{gid}" article="{art}" name={quoteattr(nom)}>', '\t\t<attribute key="weight" value="20"/>', "\t</item>"]
+    return "\t<!-- OT-MMO: gemas (server/scripts/equipo/gemas.lua, arte/gemas) -->\n" + "\n".join(xml) + "\n"
+
+
 def armas_gunslinger():
     """Armas del Gunslinger (ids 60140-60178, arte/gunslinger/armas.json): <item> de items.xml y filas de la semilla.
     Son «varitas» sin script de items.xml: el disparo lo hace server/scripts/clases/gunslinger.lua (Weapon con script),
@@ -1185,6 +1214,8 @@ def main():
         corte = xml.rindex("</items>")
         xml = xml[:corte] + xml_bardo + xml[corte:]
         filas += filas_bardo
+    corte = xml.rindex("</items>")
+    xml = xml[:corte] + gemas() + xml[corte:]
     xml_gs, filas_gs = armas_gunslinger()
     if xml_gs:
         corte = xml.rindex("</items>")

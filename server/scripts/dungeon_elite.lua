@@ -330,8 +330,14 @@ function E.tick(inst)
 end
 
 local muerte = CreatureEvent("DungeonEliteMuerte")
-function muerte.onDeath(creature)
+function muerte.onDeath(creature, corpse)
 	local e = elites[creature:getId()]
+	-- gema (equipo/gemas.lua): 5 %, en el cadáver con el resto del botín
+	local gema = e and Gemas and Gemas.tirar("elite")
+	if gema and corpse and corpse:isContainer() then
+		local g = Gemas.crear(gema)
+		if g and corpse:addItemEx(g, INDEX_WHEREEVER, FLAG_NOLIMIT) ~= RETURNVALUE_NOERROR then g:remove() end
+	end
 	if e and e.canal then
 		Avisos.cancelar(e.canal.aviso)
 		Combate.quitarInterrumpible(creature)
