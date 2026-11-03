@@ -11,7 +11,8 @@
 -- marcar, entregar; las hace misiones/misiones.lua, Misiones.admin*);
 -- «A|<pestaña>|<página>|<orden>|<dir>|<sub>|<texto>» (catálogo de objetos, 72 por página; orden: nombre, nivel, ataque,
 -- defensa, armadura, vida, mana; dir: asc/desc; sub: subgrupo de Armas / Armaduras / VALDREN, vacío = todos) y
--- «T|<id>|<cantidad>|<calidad>» (dárselos);
+-- «T|<id>|<cantidad>|<calidad>[|<gema,…>]» (dárselos; las gemas, una por hueco) y «U|<id>|<calidad>» (sus huecos y
+-- las gemas para elegir; el servidor responde «U|<json>»);
 -- «H|lista», «H|1|<nombre>» / «H|0|<nombre>» (desbloquear / bloquear un hechizo aprendible de su clase);
 -- «R|estado», «R|rama|<id>», «R|rango|<id>|<n>», «R|vaciar» (talentos sin reglas; los hace talentos.lua, Talentos.admin*);
 -- «C|estado», «C|<vocación>» (cambiar de clase: borra talentos y hechizos aprendidos, recalcula vida/maná/capacidad y
@@ -137,10 +138,19 @@ local function guardarObjeto(player, item)
 	return buzon ~= nil and buzon:addItemEx(item, INDEX_WHEREEVER, FLAG_NOLIMIT) == RETURNVALUE_NOERROR
 end
 
-local function darArticulo(player, id, cantidad, calidad)
+local function darArticulo(player, id, cantidad, calidad, gemas)
 	local it = ItemType(id)
 	if not it or it:getId() ~= id or not it:isPickupable() then
 		return
+	end
+	if Gemas and Gemas.de(id) then -- gemas: con su marco de rareza y su nombre con tildes (Gemas.crear)
+		cantidad = math.min(cantidad, 100)
+		local dadas = 0
+		for _ = 1, cantidad do
+			if Gemas.dar(player, id) then dadas = dadas + 1 end
+		end
+		logger.info("[Admin] {} se dio {} x {} ({})", player:getName(), dadas, Gemas.nombre(id), id)
+		return player:sendTextMessage(MESSAGE_EVENT_ADVANCE, Cine.limpio(("Recibiste %d x %s."):format(dadas, Gemas.nombre(id))))
 	end
 	local equipo = Equipo and Equipo.catalogo and Equipo.catalogo()[id]
 	local nombre = equipo and equipo.nombre ~= "" and equipo.nombre or it:getName()
@@ -148,7 +158,11 @@ local function darArticulo(player, id, cantidad, calidad)
 	if equipo and calidad > 0 then
 		cantidad = math.min(cantidad, 20)
 		for _ = 1, cantidad do
-			if Equipo.dar(player, id, calidad, nombre) then dados = dados + 1 end
+			local pieza = Equipo.dar(player, id, calidad, nombre)
+			if pieza then
+				dados = dados + 1
+				if gemas and #gemas > 0 and Gemas then Gemas.poner(pieza, gemas) end
+			end
 		end
 	elseif it:isStackable() then
 		cantidad = math.min(cantidad, 1000)
@@ -167,7 +181,8 @@ local function darArticulo(player, id, cantidad, calidad)
 			dados = dados + 1
 		end
 	end
-	logger.info("[Admin] {} se dio {} x {} ({}), calidad {}", player:getName(), dados, nombre, id, calidad)
+	logger.info("[Admin] {} se dio {} x {} ({}), calidad {}, gemas {}", player:getName(), dados, nombre, id, calidad,
+		gemas and table.concat(gemas, ",") or "-")
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, Cine.limpio(("Recibiste %d x %s."):format(dados, nombre)))
 end
 
@@ -345,6 +360,20 @@ function pide.onExtendedOpcode(player, op, buffer)
 		end
 		return player:sendExtendedOpcode(OPCODE, listaHechizos(player))
 	end
+	if tipo == "U|" then -- huecos de una pieza con esa calidad y las gemas para elegir (ventana Artículos)
+		if not admin then return end
+		local id, calidad = buffer:match("^U|(%d+)|(%d+)$")
+		local n, prisma = 0, false
+		if id and Gemas then n, prisma = Gemas.huecosDe(tonumber(id), tonumber(calidad)) end
+		local tipos = {}
+		for i, t in ipairs(Gemas and Gemas.TIPOS or {}) do
+			local e = {}
+			for r = 1, 4 do e[r] = jsonTexto(Gemas.efecto(Gemas.id(i, r))) end
+			tipos[i] = ('{"n":%s,"p":%d,"e":[%s]}'):format(jsonTexto(t.nombre), t.prisma and 1 or 0, table.concat(e, ","))
+		end
+		return player:sendExtendedOpcode(OPCODE, ('U|{"id":%d,"q":%d,"n":%d,"p":%d,"primera":%d,"t":[%s]}'):format(
+			tonumber(id) or 0, tonumber(calidad) or 0, n, prisma and 1 or 0, Gemas and Gemas.PRIMERA or 0, table.concat(tipos, ",")))
+	end
 	if tipo == "A|" or tipo == "T|" then
 		if not admin then
 			logger.warn("[Admin] {} pidió artículos sin ser admin ({})", player:getName(), buffer)
@@ -361,9 +390,12 @@ function pide.onExtendedOpcode(player, op, buffer)
 			return player:sendExtendedOpcode(OPCODE, "I|" .. paginaCatalogo(pestana or "todo", tonumber(pagina) or 1, texto,
 				orden, dir, sub))
 		end
-		local id, cantidad, calidad = buffer:sub(3):match("^(%d+)|(%d+)|(%d+)$")
+		-- «T|id|cantidad|calidad[|gema,gema,…]» (las gemas, una por hueco; 0 = vacío)
+		local id, cantidad, calidad, resto = buffer:sub(3):match("^(%d+)|(%d+)|(%d+)|?([%d,]*)$")
 		if id then
-			darArticulo(player, tonumber(id), math.max(1, tonumber(cantidad)), math.min(3, tonumber(calidad)))
+			local gemas = {}
+			for g in (resto or ""):gmatch("%d+") do gemas[#gemas + 1] = tonumber(g) end
+			darArticulo(player, tonumber(id), math.max(1, tonumber(cantidad)), math.min(4, tonumber(calidad)), gemas)
 		end
 		return
 	end

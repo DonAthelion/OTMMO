@@ -82,11 +82,16 @@ end
 
 --- Número de huecos de la pieza y si el último es prismático.
 function G.huecos(item)
-	local f = Equipo and Equipo.fila and Equipo.fila(item:getId())
+	return G.huecosDe(item:getId(), tonumber(item:getCustomAttribute("calidad")) or 0)
+end
+
+--- Lo mismo para un id de pieza con esa calidad (0 común … 4 legendaria), sin crearla (ventana de admin).
+function G.huecosDe(id, calidad)
+	local f = Equipo and Equipo.fila and Equipo.fila(id)
 	if not f then return 0, false end
 	local clave = f.ranura
 	if clave == "mano" then
-		local it = ItemType(item:getId())
+		local it = ItemType(id)
 		if it:getWeaponType() == WEAPON_SHIELD or f.tipo == "libro" or f.tipo == "escudo" or it:isContainer() then
 			clave = "mano2"
 		else
@@ -95,8 +100,7 @@ function G.huecos(item)
 	end
 	local fila = HUECOS[clave]
 	if not fila then return 0, false end
-	local c = tonumber(item:getCustomAttribute("calidad")) or 0
-	local h = tostring(fila[math.max(0, math.min(4, c)) + 1])
+	local h = tostring(fila[math.max(0, math.min(4, calidad)) + 1])
 	return tonumber((h:gsub("p", ""))), h:find("p") ~= nil
 end
 
@@ -214,6 +218,24 @@ for id = G.PRIMERA, G.ULTIMA do
 end
 usar:allowFarUse(false)
 usar:register()
+
+--- Pone `ids` (uno por hueco, 0 = vacío) en una pieza recién creada, sin mirar la clase (lo da un admin). Respeta los
+--- huecos: las prismáticas solo en el prismático; lo que no cabe se descarta. Devuelve cuántas quedaron puestas.
+function G.poner(item, ids)
+	local n, prisma = G.huecos(item)
+	local t, puestas = {}, 0
+	for i = 1, n do
+		local id = tonumber(ids[i]) or 0
+		local tipo = id > 0 and G.de(id)
+		if tipo and (not tipo.prisma or (prisma and i == n)) then
+			t[i], puestas = id, puestas + 1
+		else
+			t[i] = 0
+		end
+	end
+	if n > 0 then guardar(item, t) end
+	return puestas
+end
 
 -- Quitar: la joyera de Vigilia -----------------------------------------------------------------------------------
 
