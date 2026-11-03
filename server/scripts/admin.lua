@@ -34,7 +34,7 @@ end
 -- Catálogo = todo lo que se puede recoger (items.xml llega a 60 178). Se arma la primera vez que alguien lo abre y se
 -- cachea: ponytail: si cambia otmmo_equipo (nombres), hace falta reiniciar para verlo aquí.
 local POR_PAGINA = 72
-local ID_MAX = 60200
+local ID_MAX = 60251 -- hasta la última gema (equipo/gemas.lua)
 local catalogo = nil -- { { id, nombre, min, pestana, valdren, nivel, ataque, defensa, armadura, vida, mana } }
 local ORDENES = { nombre = true, nivel = true, ataque = true, defensa = true, armadura = true, vida = true, mana = true }
 

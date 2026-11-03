@@ -848,7 +848,7 @@ local function casillas(contenedor, cuenta)
 end
 
 -- Incrustaciones (3-nov, ventana del cliente): posiciones de objeto como las manda el cliente (x 65535: y < 64 = ranura,
--- y >= 64 = contenedor y - 64, z = casilla). «G|x,y,z;…» → «G|{"x,y,z":{n huecos, p prismático 0/1, g [{i,t,e,r}]}}»;
+-- y >= 64 = contenedor y - 64, z = casilla). «G|x,y,z;…» → «G|{"x,y,z":{n huecos, p prismático 0/1, g [{i,t,e,r}], nm nombre}}»;
 -- «E|gema x,y,z;pieza x,y,z;hueco» incrusta la gema en ese hueco y responde la pieza con «G|».
 local function itemEn(player, x, y, z)
 	if x ~= 65535 then return nil end
@@ -869,7 +869,7 @@ local function enviarGemas(player, claves)
 				local t, rz = Gemas.de(id)
 				g[i] = t and { i = id, t = t.nombre, e = Gemas.efecto(id), r = rz } or { i = 0 }
 			end
-			r[k] = { n = h, p = prisma and 1 or 0, g = h > 0 and g or nil }
+			r[k] = { n = h, p = prisma and 1 or 0, g = h > 0 and g or nil, nm = item:getName() }
 			n = n + 1
 		end
 	end
