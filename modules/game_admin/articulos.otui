@@ -198,16 +198,16 @@ ValdrenVentana
     max-length: 4
     text: 1
 
-  // Calidad: 4 gemas teñidas (sin calidad, poco común, rara, épica); la elegida en «on». Solo para equipo VALDREN.
+  // Calidad: 5 gemas teñidas (sin calidad, poco común, rara, épica, legendaria); la elegida en «on». Solo equipo VALDREN.
   Panel
     id: calidad
     anchors.left: cantidad.right
     anchors.verticalCenter: dar.verticalCenter
-    margin-left: 12
-    size: 124 28
+    margin-left: 8
+    size: 148 28
     layout:
       type: horizontalBox
-      spacing: 4
+      spacing: 2
 
   Button
     id: darUno
@@ -224,3 +224,135 @@ ValdrenVentana
     margin-top: 10
     width: 72
     text: Dar
+
+  // 3-nov: incrustaciones de la pieza elegida (sus huecos con esa calidad); alto 0 si no tiene. game_admin.pintarHuecos
+  Panel
+    id: incrustaciones
+    anchors.top: dar.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 10
+    height: 0
+
+    GameTextMuted
+      id: titulo
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+
+    Panel
+      id: huecos
+      anchors.top: titulo.bottom
+      anchors.left: parent.left
+      margin-top: 6
+      size: 190 48
+      layout:
+        type: horizontalBox
+        spacing: 8
+
+    GameTextMuted
+      id: ayuda
+      anchors.left: huecos.right
+      anchors.right: parent.right
+      anchors.verticalCenter: huecos.verticalCenter
+      margin-left: 8
+      text-wrap: true
+      text-auto-resize: true
+      text: Clic en un hueco: elegir gema. Clic derecho: vaciarlo.
+
+AdmHueco < UIButton
+  size: 48 48
+  image-source: /modules/game_incrustaciones/images/engaste
+  image-smooth: false
+  change-cursor-image: true
+  cursor: pointer
+
+  Item
+    id: gema
+    anchors.centerIn: parent
+    size: 32 32
+    phantom: true
+    virtual: true
+
+AdmGemaBoton < UIButton
+  size: 40 40
+  background-color: $otmmo-bg
+  border-width: 1
+  border-color: $otmmo-border
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    border-color: $otmmo-accent
+  $disabled:
+    opacity: 0.3
+
+  Item
+    id: gema
+    anchors.centerIn: parent
+    size: 32 32
+    phantom: true
+    virtual: true
+
+AdmRareza < UIButton
+  height: 22
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-xs
+  color: $otmmo-text-2
+  border-width: 1
+  border-color: $otmmo-border
+  background-color: $otmmo-bg
+  text-auto-resize: true
+  padding: 0 6
+  $on:
+    color: $otmmo-accent
+    border-color: $otmmo-accent
+
+AdmSelectorGemas < UIWidget
+  size: 252 214
+  background-color: $otmmo-bg-2
+  border-width: 1
+  border-color: $otmmo-accent
+  padding: 10
+  focusable: true
+
+  Label
+    id: titulo
+    anchors.top: parent.top
+    anchors.left: parent.left
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-md
+    color: $otmmo-accent
+    text-auto-resize: true
+
+  Panel
+    id: rarezas
+    anchors.top: titulo.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+    height: 22
+    layout:
+      type: horizontalBox
+      spacing: 4
+
+  Panel
+    id: rejilla
+    anchors.top: rarezas.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+    height: 124
+    layout:
+      type: grid
+      cell-size: 40 40
+      cell-spacing: 6
+      num-columns: 5
+
+  GameTextMuted
+    id: detalle
+    anchors.top: rejilla.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 4
+    text-wrap: true
+    text-auto-resize: true

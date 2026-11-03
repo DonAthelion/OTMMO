@@ -424,7 +424,8 @@ local PESTANAS = {
     { 'otros', 'Otros', 3031 },
 }
 local art = { pestana = 'todo', pagina = 1, paginas = 1, elegido = nil, buscando = nil, orden = 'nombre', dir = 'asc',
-    sub = '', calidad = 0 }
+    sub = '', calidad = 0, huecos = { n = 0, p = 0 }, gemas = {}, tipos = {}, primera = 0 }
+local pedirHuecos -- más abajo (la usa elegir)
 -- elegido = { id, nombre, valdren, nivel, ataque, defensa, armadura, vida, mana } (tal cual llega en «I|»)
 -- Orden: id (lo entiende admin.lua), ícono de iconos/orden-*, nombre para el tooltip.
 local ORDENES = {
@@ -449,7 +450,7 @@ local SUBGRUPOS = {
 }
 -- Calidades (otmmo_calidades) y su color (ItemsDatabase.calidadColor); 0 = sin calidad.
 local CALIDADES = { { 0, 'Sin calidad', '#9AA7AE' }, { 1, 'Poco común', '#4cc94c' }, { 2, 'Rara', '#3d8fe0' },
-    { 3, 'Épica', '#b05ce6' } }
+    { 3, 'Épica', '#b05ce6' }, { 4, 'Legendaria', '#E08A2A' } }
 
 -- «Nv 12 · Atq 30 · Def 20»: solo las cifras que tiene el objeto.
 local function cifras(it)
@@ -484,6 +485,9 @@ local function elegir(it, slot)
     end
     ventanaAr.dar:setEnabled(it ~= nil)
     ventanaAr.darUno:setEnabled(it ~= nil)
+    if not it or not art.huecosDe or art.huecosDe ~= it[1] then art.gemas = {} end
+    art.huecosDe = it and it[1]
+    pedirHuecos()
 end
 
 local function dar(cantidad)
@@ -492,7 +496,116 @@ local function dar(cantidad)
         return
     end
     local calidad = it[3] == 1 and art.calidad or 0
-    enviar(('T|%d|%d|%d'):format(it[1], math.max(1, cantidad), calidad))
+    local gemas = {}
+    for i = 1, art.huecos.n do gemas[i] = art.gemas[i] or 0 end
+    enviar(('T|%d|%d|%d%s'):format(it[1], math.max(1, cantidad), calidad,
+        #gemas > 0 and ('|' .. table.concat(gemas, ',')) or ''))
+end
+
+-- Incrustaciones (3-nov): huecos de la pieza elegida con su calidad (los da el servidor, «U|»), una gema por hueco
+-- (art.gemas) elegida en el selector; «Dar» las manda en «T|…|gema,gema».
+local RAREZAS = { { 'Poco común', '#6FCF5A' }, { 'Rara', '#5D97F0' }, { 'Épica', '#B277E6' }, { 'Legendaria', '#E08A2A' } }
+local ALTO_VENTANA = 548
+local selector = nil
+
+local function cerrarSelector()
+    if selector then selector:destroy() selector = nil end
+end
+
+local function idGema(tipo, rareza)
+    return art.primera + (tipo - 1) * 4 + (rareza - 1)
+end
+
+local function pintarHuecos()
+    local fila = ventanaAr.incrustaciones
+    local n = art.huecos.n
+    fila.huecos:destroyChildren()
+    fila:setHeight(n > 0 and 70 or 0)
+    fila:setVisible(n > 0)
+    ventanaAr:setHeight(ALTO_VENTANA + (n > 0 and 80 or 0))
+    if n == 0 then return cerrarSelector() end
+    fila.titulo:setText(('Incrustaciones: %d %s%s'):format(n, n == 1 and 'hueco' or 'huecos',
+        art.huecos.p == 1 and (n == 1 and ', prismático' or ', el último prismático') or ''))
+    for i = 1, n do
+        local prisma = art.huecos.p == 1 and i == n
+        local h = g_ui.createWidget('AdmHueco', fila.huecos)
+        h:setImageSource('/modules/game_incrustaciones/images/' .. (prisma and 'engaste-prisma' or 'engaste'))
+        local g = art.gemas[i] or 0
+        if g > 0 then
+            h.gema:setItemId(g)
+            local t = art.tipos[math.floor((g - art.primera) / 4) + 1]
+            h:setTooltip(t and (t.n .. ': ' .. (t.e[(g - art.primera) % 4 + 1] or '')) or '')
+        else
+            h.gema:hide()
+            h:setTooltip(prisma and 'Hueco prismático libre' or 'Hueco libre')
+        end
+        h.onMouseRelease = function(self, pos, boton)
+            if boton == MouseRightButton then
+                art.gemas[i] = nil
+                cerrarSelector()
+                pintarHuecos()
+                return true
+            end
+        end
+        h.onClick = function() abrirSelector(i, prisma) end
+    end
+end
+
+function abrirSelector(i, prisma)
+    cerrarSelector()
+    selector = g_ui.createWidget('AdmSelectorGemas', modules.game_interface.getRootPanel())
+    local r = ventanaAr:getRect()
+    selector:setPosition({ x = r.x + r.width + 6, y = r.y + r.height - selector:getHeight() - 16 })
+    selector.titulo:setText(('Gema para el hueco %d%s'):format(i, prisma and ' (prismático)' or ''))
+    local actual = art.gemas[i] or 0
+    art.rareza = actual > 0 and ((actual - art.primera) % 4 + 1) or (art.rareza or 3)
+    local function pintar()
+        selector.rarezas:destroyChildren()
+        for rz, d in ipairs(RAREZAS) do
+            local b = g_ui.createWidget('AdmRareza', selector.rarezas)
+            b:setText(d[1])
+            b:setOn(rz == art.rareza)
+            b.onClick = function() art.rareza = rz pintar() end
+        end
+        selector.rejilla:destroyChildren()
+        for t, tipo in ipairs(art.tipos) do
+            local b = g_ui.createWidget('AdmGemaBoton', selector.rejilla)
+            local id = idGema(t, art.rareza)
+            b.gema:setItemId(id)
+            b:setTooltip(('%s (%s): %s'):format(tipo.n, RAREZAS[art.rareza][1]:lower(), tipo.e[art.rareza] or ''))
+            if id == actual then b:setBorderColor('#7CCF6A') end
+            b:setEnabled(prisma or tipo.p ~= 1) -- velocidad, temple y saña solo en el prismático
+            b.onClick = function()
+                art.gemas[i] = id
+                cerrarSelector()
+                pintarHuecos()
+            end
+        end
+        selector.detalle:setText(prisma and 'Hueco prismático: entra cualquier gema.'
+            or 'Velocidad, temple y saña solo van en el hueco prismático (aquí salen apagadas).')
+    end
+    pintar()
+    selector:raise()
+    selector:focus()
+end
+
+function pedirHuecos()
+    cerrarSelector()
+    local it = art.elegido
+    if it and it[3] == 1 and art.calidad > 0 then
+        enviar(('U|%d|%d'):format(it[1], art.calidad))
+    else
+        art.huecos, art.gemas = { n = 0, p = 0 }, {}
+        pintarHuecos()
+    end
+end
+
+local function recibirHuecos(d)
+    local it = art.elegido
+    if not it or d.id ~= it[1] or d.q ~= art.calidad then return end -- respuesta vieja
+    if d.n ~= art.huecos.n or d.p ~= art.huecos.p then art.gemas = {} end
+    art.huecos, art.tipos, art.primera = { n = d.n, p = d.p }, d.t or {}, d.primera or 0
+    pintarHuecos()
 end
 
 local function recibirPagina(d)
@@ -611,7 +724,7 @@ local function montarArticulos()
         b:setIcon('/images/game/hud/iconos/calidad')
         b:setIconColor(c[3])
         b:setTooltip(c[2])
-        b.onClick = function() art.calidad = c[1] pintarCalidad() end
+        b.onClick = function() art.calidad = c[1] pintarCalidad() pedirHuecos() end
     end
     pintarCalidad()
     pintarSubgrupos()
@@ -933,6 +1046,11 @@ local function onOpcode(protocol, opcode, buffer)
     local tipo = buffer:sub(1, 2)
     if tipo == 'C|' then
         return recibirClase(buffer:sub(3))
+    end
+    if tipo == 'U|' and ventanaAr then
+        local ok, d = pcall(json.decode, buffer:sub(3))
+        if ok and d then recibirHuecos(d) end
+        return
     end
     if (tipo == 'L|' or tipo == 'D|') and ventanaMi or tipo == 'I|' and ventanaAr or tipo == 'H|' and ventanaHe
         or tipo == 'R|' and ventanaTa then
