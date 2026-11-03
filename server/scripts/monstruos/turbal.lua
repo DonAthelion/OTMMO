@@ -1,10 +1,11 @@
--- Enemigos de la Galería del Turbal (cueva bajo El Lomo, Calzada Vieja, nivel 12-18). Plano: vault
+-- Enemigos de la Calzada Vieja (nivel 12-18): la Galería del Turbal (cueva bajo El Lomo) y el Jabalí del Rastrojo
+-- (campos de los colonos, tools/map-editor/scripts/calzada_rastrojo.mts). Plano: vault
 -- OT-MMO/mapas/diversidad-zonas.md (paso 3). Cifras entre el Oso Pardo (60/160) y el Orco Berserker (110/240):
 -- PROVISIONALES, medir con jugadores. Solo oro, materiales y trofeos (regla del 21-oct). Nombres sin acentos (cp1252).
 -- Spawns: maps/vigilia/vigilia-monster.xml (tools/map-editor/scripts/calzada_turbal.mts). Arte: sprites de Tibia
 -- (solo el dibujo). La élite (Madre del Turbal) llega con la cadena de la cartógrafa.
 
-local ORO, CARNE, TELA_ARANA = 3031, 3577, 5879
+local ORO, CARNE, TELA_ARANA, CUERO = 3031, 3577, 5879, 5878
 
 -- ponytail: copia del definir de cenagal.lua (el orden de carga de los scripts no está garantizado)
 local function definir(def)
@@ -54,4 +55,11 @@ definir({
 	ataques = { melee(50, { condition = { type = CONDITION_POISON, totalDamage = 35, interval = 4000 } }) },
 	elementos = { { type = COMBAT_EARTHDAMAGE, percent = 50 }, { type = COMBAT_FIREDAMAGE, percent = -10 } },
 	botin = { { id = ORO, chance = 75000, maxCount = 20 }, { id = TELA_ARANA, chance = 12000 } },
+})
+definir({
+	nombre = "Jabali del Rastrojo", descripcion = "un jabalí del rastrojo", experiencia = 65, vida = 170, velocidad = 95,
+	outfit = { lookType = 380 }, cadaver = 12321,
+	voces = { interval = 6000, chance = 10, { text = "Grunf!", yell = false } },
+	ataques = { melee(45) },
+	botin = { { id = ORO, chance = 65000, maxCount = 14 }, { id = CARNE, chance = 40000, maxCount = 2 }, { id = CUERO, chance = 15000 } },
 })

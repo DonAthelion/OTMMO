@@ -431,6 +431,43 @@ local NPCS = {
 			return false
 		end,
 	}),
+	-- Colonos del Rastrojo (Calzada Vieja, calzada_rastrojo.mts; posiciones también en calzada/plano.lua): Brígida da la
+	-- cadena «Tierra nueva» (misiones/datos_calzada.lua), Tadeo vende comida.
+	crear({
+		nombre = "Brigida", descripcion = "Brígida, la que manda en el campamento del Rastrojo", pos = Position(1451, 1593, 7),
+		outfit = { lookType = 136, lookHead = 78, lookBody = 58, lookLegs = 96, lookFeet = 115 },
+		voz = "Seis surcos. Con seis surcos pasamos el invierno.",
+		saludo = "Bienvenido al Rastrojo, |PLAYERNAME|. Somos {colonos}: venimos a hacer {tierra} donde nadie la quería.",
+		adios = "Mira dónde pisas, que ahí va el trigo.",
+		responder = function(npc, player, msg, h)
+			if msg:find("colono") or msg:find("rastrojo") then
+				return decir(npc, player, h, "Doce familias salimos de Vigilia con un carro y un arado. Llegamos cinco. El resto se volvió al ver el bosque.")
+			elseif msg:find("tierra") or msg:find("trigo") or msg:find("siembra") then
+				return decir(npc, player, h, "La tierra es buena, mejor que la de la costa. Lo malo son los jabalíes, el pozo seco y los de la {montaña}.")
+			elseif msg:find("monta") or msg:find("lomo") or msg:find("arado") or msg:find("desertor") then
+				return decir(npc, player, h, "Arriba de El Lomo acampan unos soldados sin bandera. Una noche bajaron y se llevaron nuestro arado. No volvieron a bajar.")
+			end
+			return false
+		end,
+	}),
+	crear({
+		nombre = "Tadeo", descripcion = "Tadeo, labrador del Rastrojo", pos = Position(1454, 1599, 7),
+		outfit = { lookType = 128, lookHead = 0, lookBody = 58, lookLegs = 59, lookFeet = 115, lookAddons = 0 },
+		voz = "El pozo da arena. Arena no se bebe.",
+		saludo = "¿Hambre, |PLAYERNAME|? Tengo pan y lo que da el {campo}. Pide si quieres {comprar}.",
+		adios = "Que llueva, que falta hace.",
+		tienda = {
+			{ itemName = "pan", clientId = 3600, buy = 4 },
+			{ itemName = cp("jamón"), clientId = 3582, buy = 8 },
+			{ itemName = "manzana", clientId = 3585, buy = 3 },
+		},
+		responder = function(npc, player, msg, h)
+			if msg:find("campo") or msg:find("pozo") or msg:find("agua") then
+				return decir(npc, player, h, "Cavamos el pozo y salió arena. El agua buena está en el arroyo de El Lomo, al sur, pasado el puente. Lejos para un viejo.")
+			end
+			return false
+		end,
+	}),
 	-- Maestro de oficios de los Talleres (30-oct, profesión única: crafteo/crafteo.lua). Cambia la profesión por oro y
 	-- con ella se pierde todo el nivel de la anterior; la ventana (opcode 103 «P|cambiar») confirma la elección.
 	crear({

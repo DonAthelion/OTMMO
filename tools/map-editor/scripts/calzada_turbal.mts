@@ -30,7 +30,7 @@ const dSeg = (x: number, y: number, [ax, ay]: P2, [bx, by]: P2) => { const vx = 
 
 const map = parseOtbm(new Uint8Array(fs.readFileSync(MAPA)))
 if (map.rawDescriptions.some((d: string) => d.includes(MARCA))) throw new Error(`el mapa ya tiene ${MARCA}`)
-if (!map.rawDescriptions.some((d: string) => d.includes('[CALZADA-LOMO]'))) throw new Error('falta [CALZADA-LOMO] (parte a)')
+if (path.basename(MAPA) === 'vigilia.otbm' && !map.rawDescriptions.some((d: string) => d.includes('[CALZADA-LOMO]'))) throw new Error('falta [CALZADA-LOMO] (parte a)')
 const T = (x: number, y: number, z = 7) => map.tiles.get(tileKey(x, y, z))
 const brocha = (x: number, y: number, z = 7) => { const g = T(x, y, z)?.items.find((i: any) => flags(i.id).bank && !reg.borderItemIds.has(i.id)); return g ? reg.getBrushForItem(g.id)?.name : undefined }
 const mut = new MapMutator(map, { objects: objetos, outfits: new Map(), effects: new Map(), missiles: new Map() } as any)

@@ -14111,4 +14111,18 @@
 		<monster name="Arana del Turbal" x="0" y="-2" z="9" spawntime="90" />
 		<monster name="Arana del Turbal" x="2" y="0" z="9" spawntime="90" />
 	</monster>
+	<monster centerx="1471" centery="1590" centerz="7" radius="3">
+		<monster name="Jabali del Rastrojo" x="-2" y="-2" z="7" spawntime="120" />
+		<monster name="Jabali del Rastrojo" x="0" y="0" z="7" spawntime="120" />
+		<monster name="Jabali del Rastrojo" x="3" y="2" z="7" spawntime="120" />
+	</monster>
+	<monster centerx="1457" centery="1578" centerz="7" radius="3">
+		<monster name="Jabali del Rastrojo" x="-2" y="-2" z="7" spawntime="120" />
+		<monster name="Jabali del Rastrojo" x="0" y="0" z="7" spawntime="120" />
+		<monster name="Jabali del Rastrojo" x="2" y="2" z="7" spawntime="120" />
+	</monster>
+	<monster centerx="1470" centery="1607" centerz="7" radius="3">
+		<monster name="Jabali del Rastrojo" x="0" y="-2" z="7" spawntime="120" />
+		<monster name="Jabali del Rastrojo" x="1" y="1" z="7" spawntime="120" />
+	</monster>
 </monsters>
