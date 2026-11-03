@@ -24,7 +24,7 @@
 //   linterna  z2 llegada → antesala (P1) → J10 el Custodio de Lentes → J11 la Madre del Cónclave → relevo → rampa
 //             z1 llegada → J12 El Faro Muerto en la Linterna (redonda; cuatro sellos; la lente en el centro)
 import path from 'node:path'
-import { plantilla, RAIZ, pt, mapa, reg, gb, flags, type R, type Pt } from './lib_plantilla.mts'
+import { plantilla, RAIZ, pt, mapa, reg, gb, cbr, flags, type R, type Pt } from './lib_plantilla.mts'
 
 const arg = (n: string) => process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : null
 const ALA = arg('--ala') ?? ''
@@ -42,6 +42,12 @@ type Ala = {
   amarres?: [number, R][]                       // guía §3.4: norays y amarres en el borde de muelle que da al mar
   muros: [string, string][]                     // D30: [trozo del nombre de la sala, muro]; el primero que coincide
   muro: string                                  // muro por defecto del ala
+  // Pase 2 (estudio de calabozos de Tibia, vault OT-MMO/dungeons/estudio-calabozos-tibia.md, E1-E14):
+  manchas?: [number, R, string, number, number, number?][] // E8/E9: z, zona, pincel «(tiny)», umbral, semilla, solo a ≤ n del borde
+  ceremonias?: [string, string, string][]       // E4/E5: arena, alfombra de la puerta al estrado, suelo del estrado
+  marcos?: [string, number][]                   // E13/E14: arena, objeto en pareja flanqueando su entrada
+  agujeros?: [number, [number, number][]][]     // E1/E12: z, centros de agujeros (al mar) en la cubierta
+  chaflan?: string[]                            // E7: arenas rectangulares con las esquinas achaflanadas
   rampas: Pt[]; hogueras: Pt[]; hitos: [string, Pt, number, string][]
   llegadas: [string, Pt][]; ruta: Pt[]; jefes: Record<string, Pt>; entradas: [string, Pt, Pt][]
   cerradoNoLlega: Pt[]; secciones: [Pt, Pt[]][]; salpicar: [number, R, number[], string, Pt][]
@@ -74,6 +80,11 @@ const ALAS: Record<string, Ala> = {
     muro: 'stone wall',
     bordes: [[7, [0, 30, 5, 50], 'sea'], [7, [58, 30, 63, 50], 'sea'], [7, [6, 45, 28, 51], 'sea'], [7, [35, 45, 57, 51], 'sea'], [7, [0, 0, 11, 29], 'sea'], [7, [52, 18, 63, 29], 'sea']],
     amarres: [[7, [6, 44, 57, 44]], [7, [6, 34, 6, 44]], [7, [57, 34, 57, 44]]],
+    manchas: [[7, [6, 34, 57, 44], 'dirt mud (tiny)', 1.3, 21], [6, [40, 15, 62, 25], 'gravel ground (tiny)', 1.2, 22],
+      [6, [2, 2, 37, 29], 'dark rock (tiny)', 1.05, 23, 4], [5, [6, 45, 40, 54], 'gravel ground (tiny)', 1.2, 24], [5, [12, 1, 48, 25], 'broken stone tile (tiny)', 1.3, 25, 3]],
+    marcos: [['ancla', 5443], ['marea', 2264]],
+    agujeros: [[7, [[18, 6], [45, 9], [20, 24], [44, 20], [33, 5]]]],
+    chaflan: ['contramaestre', 'marea', 'ancla'],
     P: {
       entrada: [31, 58, 7], P1: [16, 39, 7], P2: [46, 39, 7], cubiertaEntrada: [31, 27, 7], contramaestre: [31, 10, 7], rampa7: [58, 9, 7], llegada6: [58, 7, 6],
       P3: [51, 20, 6], mareaEntrada: [37, 20, 6], marea: [18, 14, 6], rampa6: [20, 40, 6], llegada5: [20, 38, 5],
@@ -118,30 +129,36 @@ const ALAS: Record<string, Ala> = {
     titulo: 'El Claustro de Ceniza', semilla: 20261104, pisos: [5, 6],
     salas: [
       [6, 'llegada al Claustro', [26, 55, 37, 62], OSC], [6, 'paso al patio', [29, 47, 34, 54], C1], [6, 'patio de ceniza', [22, 30, 41, 46], ['dark cobblestone', 'dark dirt', 'dark pavement']],
-      [6, 'paso a la galería', [20, 36, 21, 40], C1], [6, 'galería oeste', [2, 30, 19, 46], TIL], [6, 'puerta de la nave', [8, 26, 13, 29], C1],
+      [6, 'paso a la galería', [20, 36, 21, 40], C1], [6, 'galería oeste', [2, 30, 19, 46], TIL], [6, 'puerta de la nave', [17, 26, 21, 29], C1],
       [6, 'nave de la Hermana', [2, 1, 38, 25], MARMOL], [6, 'puerta del relevo', [39, 10, 43, 14], C1], [6, 'relevo de la nave', [44, 4, 62, 22], OSC],
       [5, 'llegada al claustro alto', [44, 1, 62, 10], OSC], [5, 'claustro alto', [40, 11, 62, 24], TIL], [5, 'puerta del Tribunal', [32, 14, 39, 18], C1],
       [5, 'sala del Tribunal', [1, 1, 31, 27], BASALTO], [5, 'salida del Tribunal', [12, 28, 17, 31], C1], [5, 'galería de los copistas', [2, 32, 40, 38], TIL],
       [5, 'puerta de la Biblioteca', [18, 39, 23, 39], C1], [5, 'biblioteca del Archivista', [2, 40, 44, 62], ['dark parquet floor', 'dark wooden floor', 'darkest wooden floor']],
       [5, 'puerta de la salida', [45, 52, 47, 56], C1], [5, 'salida a la Torre', [48, 46, 62, 62], OSC],
     ],
+    manchas: [[6, [22, 30, 41, 46], 'broken stone tile (tiny)', 1.2, 31], [6, [2, 30, 19, 46], 'moldy floor (tiny)', 1.3, 32],
+      [5, [40, 11, 62, 24], 'broken stone tile (tiny)', 1.3, 33], [5, [2, 32, 40, 38], 'moldy floor (tiny)', 1.3, 34], [6, [2, 1, 38, 25], 'broken stone tile (tiny)', 1.35, 35, 3]],
+    ceremonias: [['hermana', 'red carpet', 'ornamented stone floor 1'], ['tribunal', 'red carpet', 'ornamented stone floor 1']],
+    marcos: [['hermana', 2025], ['tribunal', 2026], ['archivista', 8523]],
+    chaflan: ['hermana', 'archivista'], // el Tribunal no: con el estrado enmarcado se queda en 799 útiles
     muros: [['nave', 'marble wall'], ['Tribunal', 'ornamented wall'], ['biblioteca', 'archwood brick wall'], ['patio', 'ruin wall'], ['galería', 'dark stone wall'], ['claustro alto', 'dark stone wall']],
     muro: 'stone wall',
     columnas: [[[10, 6, 6], 2153], [[30, 6, 6], 2153], [[10, 20, 6], 2153], [[30, 20, 6], 2153], [[6, 22, 5], 2152], [[26, 22, 5], 2152]],
     setpieces: [
-      ['bancos de la nave', 6, [[0, 0, 25240], [2, 0, 25240], [4, 0, 25240], [0, 2, 25240], [2, 2, 25240], [4, 2, 25240]], [14, 17, 6]],
+      ['bancos de la nave', 6, [[-6, 0, 25240], [-4, 0, 25240], [-2, 0, 25240], [2, 0, 25240], [4, 0, 25240], [6, 0, 25240],
+        [-6, 2, 25240], [-4, 2, 25240], [-2, 2, 25240], [2, 2, 25240], [4, 2, 25240], [6, 2, 25240]], [19, 17, 6]],
       ['altar del patio', 6, [[0, 0, 2049], [-1, 0, 8523], [1, 0, 8523], [0, 1, 171]], [26, 33, 6]],
       ['estrado del Tribunal', 5, [[0, 0, 2606], [4, 0, 2606], [8, 0, 2606], [-1, 1, 8523], [9, 1, 8523]], [12, 3, 5]],
       ['estantes de los copistas', 5, [[0, 0, 6367], [1, 0, 6368], [2, 0, 6369], [3, 0, 6370], [6, 0, 6367], [7, 0, 6368], [8, 0, 6369]], [26, 32, 5]],
       ['estantes de la Biblioteca', 5, [[0, 0, 6367], [1, 0, 6368], [2, 0, 6369], [3, 0, 6370], [8, 0, 6367], [9, 0, 6368], [10, 0, 6369], [11, 0, 6370]], [17, 62, 5]],
     ],
     P: {
-      entrada: [31, 60, 6], P1: [10, 38, 6], naveEntrada: [10, 25, 6], hermana: [20, 10, 6], rampa6: [52, 6, 6], llegada5: [52, 4, 5],
-      P2: [51, 18, 5], tribunalEntrada: [31, 16, 5], tribunal: [16, 12, 5], P3: [21, 35, 5], archivoEntrada: [20, 40, 5], archivista: [23, 53, 5],
+      entrada: [31, 60, 6], P1: [10, 38, 6], naveEntrada: [19, 25, 6], hermana: [19, 10, 6], rampa6: [52, 6, 6], llegada5: [52, 4, 5],
+      P2: [51, 18, 5], tribunalEntrada: [31, 16, 5], tribunal: [12, 16, 5], P3: [21, 35, 5], archivoEntrada: [20, 40, 5], archivista: [23, 53, 5],
       salida: [55, 54, 5], portal: [58, 50, 5],
     },
     barreras: {
-      nave: [[8, 27, 6], [9, 27, 6], [10, 27, 6], [11, 27, 6], [12, 27, 6], [13, 27, 6]], relevo6: [[40, 10, 6], [40, 11, 6], [40, 12, 6], [40, 13, 6], [40, 14, 6]],
+      nave: [[17, 27, 6], [18, 27, 6], [19, 27, 6], [20, 27, 6], [21, 27, 6]], relevo6: [[40, 10, 6], [40, 11, 6], [40, 12, 6], [40, 13, 6], [40, 14, 6]],
       tribunal: [[35, 14, 5], [35, 15, 5], [35, 16, 5], [35, 17, 5], [35, 18, 5]], salidaTribunal: [[12, 29, 5], [13, 29, 5], [14, 29, 5], [15, 29, 5], [16, 29, 5], [17, 29, 5]],
       archivo: [[18, 39, 5], [19, 39, 5], [20, 39, 5], [21, 39, 5], [22, 39, 5], [23, 39, 5]], salida: [[46, 52, 5], [46, 53, 5], [46, 54, 5], [46, 55, 5], [46, 56, 5]],
     },
@@ -152,15 +169,15 @@ const ALAS: Record<string, Ala> = {
       P3: P5('P3', [18, 33, 5], [24, 33, 5], [28, 36, 5], [14, 36, 5], [21, 37, 5], MONJES),
     },
     adds: { acolitos: [[8, 6, 6], [32, 6, 6], [8, 20, 6], [32, 20, 6]] },
-    mecanicas: { jueces: [[8, 10, 5], [16, 7, 5], [24, 10, 5]], espejos: [[4, 42, 5], [14, 42, 5], [32, 42, 5], [42, 42, 5], [4, 60, 5], [14, 60, 5], [32, 60, 5], [42, 60, 5]] },
+    mecanicas: { jueces: [[12, 9, 5], [6, 16, 5], [12, 23, 5]], espejos: [[4, 42, 5], [14, 42, 5], [32, 42, 5], [42, 42, 5], [4, 60, 5], [14, 60, 5], [32, 60, 5], [42, 60, 5]] },
     rampas: [[52, 6, 6]], hogueras: [[28, 58, 6], [32, 40, 6], [58, 8, 5], [58, 58, 5]],
     hitos: [['entrada', [35, 58, 6], 1992, 'el sarcófago del primer custodio que se negó a pagar'], ['llegada5', [47, 3, 5], 2049, 'el atril vacío del último confesor']],
     llegadas: [['entrada', [31, 60, 6]], ['llegada5', [52, 4, 5]]],
-    ruta: [[31, 60, 6], [31, 40, 6], [10, 38, 6], [10, 25, 6], [20, 10, 6], [42, 12, 6], [52, 6, 6], [52, 4, 5], [51, 18, 5], [31, 16, 5], [16, 12, 5], [14, 30, 5], [21, 35, 5], [20, 40, 5], [23, 53, 5], [55, 54, 5]],
-    jefes: { Hermana: [20, 10, 6], Tribunal: [16, 12, 5], Archivista: [23, 53, 5] },
-    entradas: [['hermana', [10, 25, 6], [20, 10, 6]], ['tribunal', [31, 16, 5], [16, 12, 5]], ['archivista', [20, 40, 5], [23, 53, 5]]],
-    cerradoNoLlega: [[20, 10, 6], [52, 4, 5], [16, 12, 5], [23, 53, 5], [55, 54, 5]],
-    secciones: [[[52, 4, 5], [[16, 12, 5], [23, 53, 5]]]],
+    ruta: [[31, 60, 6], [31, 40, 6], [10, 38, 6], [19, 25, 6], [19, 10, 6], [42, 12, 6], [52, 6, 6], [52, 4, 5], [51, 18, 5], [31, 16, 5], [12, 16, 5], [14, 30, 5], [21, 35, 5], [20, 40, 5], [23, 53, 5], [55, 54, 5]],
+    jefes: { Hermana: [19, 10, 6], Tribunal: [12, 16, 5], Archivista: [23, 53, 5] },
+    entradas: [['hermana', [19, 25, 6], [19, 10, 6]], ['tribunal', [31, 16, 5], [12, 16, 5]], ['archivista', [20, 40, 5], [23, 53, 5]]],
+    cerradoNoLlega: [[19, 10, 6], [52, 4, 5], [12, 16, 5], [23, 53, 5], [55, 54, 5]],
+    secciones: [[[52, 4, 5], [[12, 16, 5], [23, 53, 5]]]],
     salpicar: [[6, [22, 30, 41, 46], [2140, 1856, 3134], 'patio', [32, 40, 6]], [6, [2, 30, 19, 46], [2140, 10336], 'galeria', [10, 38, 6]], [5, [40, 11, 62, 24], [2140, 2525, 10336], 'claustro', [51, 18, 5]]],
   },
   torre: {
@@ -174,6 +191,9 @@ const ALAS: Record<string, Ala> = {
       [3, 'puerta de la salida', [3, 30, 5, 34], C1], [3, 'salida al faro', [0, 22, 2, 42], OSC],
     ],
     circulos: [[5, 'El Coro', 32, 24, 18, BASALTO], [4, 'El Heraldo de Brasa', 36, 30, 20, MARMOL], [3, 'la cumbre de la Bestia', 29, 32, 23, ADOQUIN]],
+    manchas: [[4, [1, 21, 14, 40], 'small lava cracks (tiny)', 1.2, 41], [4, [16, 10, 56, 50], 'cave ground lava (tiny)', 1.2, 42, 4],
+      [3, [6, 9, 52, 55], 'dark rock (tiny)', 1.15, 43, 5], [5, [20, 46, 43, 53], 'broken stone tile (tiny)', 1.3, 44]],
+    marcos: [['coro', 2025], ['heraldo', 171], ['bestia', 2264]],
     muros: [['Coro', 'dark block wall'], ['Heraldo', 'red stone wall'], ['brasas', 'red stone wall'], ['cumbre', 'rocky wall'], ['Bestia', 'rocky wall']],
     muro: 'dark stone wall',
     bordes: [[4, [18, 22, 21, 27], 'lava'], [4, [50, 33, 53, 38], 'lava'], [4, [29, 45, 34, 48], 'lava']],
@@ -224,6 +244,10 @@ const ALAS: Record<string, Ala> = {
     ],
     circulos: [[1, 'la Linterna', 28, 30, 22, ['shiny white marble floor1', 'shiny white marble floor2', 'white marble floor']]],
     huecos: [[1, 28, 30, 1]],
+    manchas: [[2, [18, 44, 45, 53], 'broken stone tile (tiny)', 1.3, 51]],
+    ceremonias: [['madre', 'red carpet', 'ornamented stone floor 1']],
+    marcos: [['custodio', 2153], ['madre', 2026], ['faro', 8523]],
+    chaflan: ['custodio', 'madre'],
     muros: [['Custodio', 'clean marble wall'], ['Madre', 'ornamented wall'], ['Linterna', 'white stone wall'], ['antesala', 'clean marble wall']],
     muro: 'white stone wall',
     columnas: [[[8, 22, 2], 2153], [[24, 8, 2], 2153], [[40, 22, 2], 2153], [[56, 8, 2], 2153]],
@@ -317,6 +341,34 @@ for (const [z, n, r] of A.salas) {
     entrantes.push([x0, y0, z]); C.suma('entrantes'); break
   }
 }
+// E7: esquinas achaflanadas (triángulo de 6 casillas) en las arenas rectangulares
+for (const k of A.chaflan ?? []) {
+  const [r, z] = A.arenas[k]
+  for (const [cx, cy, sx, sy] of [[r[0], r[1], 1, 1], [r[2], r[1], -1, 1], [r[0], r[3], 1, -1], [r[2], r[3], -1, -1]]) {
+    const tri: [number, number][] = []
+    for (let dy = 0; dy <= 2; dy++) for (let dx = 0; dx <= 2 - dy; dx++) tri.push([cx + sx * dx, cy + sy * dy])
+    if (tri.some(([x, y]) => ESPECIAL.has(`${x},${y},${z}`))) continue
+    for (const [x, y] of tri) { C.map.tiles.delete(`${x},${y},${z}`); C.pisable.delete(`${x},${y},${z}`) }
+    C.suma('chaflanes')
+  }
+}
+// E1/E12: agujeros en la cubierta por los que se ve el mar (centro + vecinos, forma irregular)
+const BORDE_AGUJERO: [number, number][] = []
+for (const [z, l] of A.agujeros ?? []) for (const [x, y] of l) {
+  // paseo al azar de 7 pasos desde el centro: forma irregular (Tentugly), nunca un cuadrado
+  const blob = new Map<string, [number, number]>([[`${x},${y}`, [x, y]]])
+  let a = x, b = y
+  for (let i = 0; i < 7; i++) {
+    const d = [[1, 0], [-1, 0], [0, 1], [0, -1]][Math.floor(hash(a * 7 + i, b * 3 - i) * 4)]
+    const na = a + d[0], nb = b + d[1]
+    if (ESPECIAL.has(`${na},${nb},${z}`) || !C.pisable.has(`${na},${nb},${z}`)) continue // el paseo no pisa lo especial
+    a = na; b = nb; blob.set(`${a},${b}`, [a, b])
+  }
+  const casillas = [...blob.values()]
+  if (casillas.some(([u, v]) => ESPECIAL.has(`${u},${v},${z}`) || !C.pisable.has(`${u},${v},${z}`))) throw new Error(`agujero ${x},${y}: el centro toca algo especial`)
+  for (const [u, v] of casillas) { C.agua(z, [u, v, u, v], 'sea', false); C.pisable.delete(`${u},${v},${z}`); BORDE_AGUJERO.push([u, v]) }
+  C.suma('agujeros')
+}
 // muros con el bioma de la sala que tocan (D30)
 const muroDe = (x: number, y: number, z: number) => {
   for (const [sz, n, r] of A.salas) if (sz === z && x >= r[0] - 1 && x <= r[2] + 1 && y >= r[1] - 1 && y <= r[3] + 1) { const m = A.muros.find(([t]) => n.includes(t)); if (m) return m[1] }
@@ -341,6 +393,24 @@ for (const k of quiero) {
 }
 const comidas = C.reconciliar()
 for (const p of A.rampas) { C.poner(...p, 1956); C.suma('rampas') }
+const ESTRADOS: Pt[] = []
+// E4/E5: alfombra de la puerta al estrado (en L: primero el eje largo) y estrado de 5 × 5 de otro suelo bajo el jefe
+for (const [k, alfombra, estrado] of A.ceremonias ?? []) {
+  const e = A.entradas.find(([n]) => n === k)!, z = e[1][2], [ex, ey] = e[1], [jx, jy] = e[2]
+  const idE = reg.pickRandomItem(gb(estrado))
+  for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if (C.pisable.has(`${jx + dx},${jy + dy},${z}`)) { C.sueloUnico(jx + dx, jy + dy, z, idE); C.suma('estrados') }
+  const camino: [number, number][] = []
+  let x = ex, y = ey
+  const paso = (tx: number, ty: number) => { while (x !== tx || y !== ty) { if (x !== tx) x += Math.sign(tx - x); else y += Math.sign(ty - y); camino.push([x, y]) } }
+  if (Math.abs(jx - ex) > Math.abs(jy - ey)) { paso(jx - Math.sign(jx - ex) * 3, ey); paso(x, jy) } else { paso(ex, jy - Math.sign(jy - ey) * 3); paso(jx, y) }
+  const b = cbr(alfombra)
+  for (const [a, c] of camino) for (const [da, dc] of [[0, 0], [Math.abs(jx - ex) > Math.abs(jy - ey) ? 0 : 1, Math.abs(jx - ex) > Math.abs(jy - ey) ? 1 : 0]]) {
+    const q = `${a + da},${c + dc},${z}`
+    if (C.pisable.has(q) && Math.max(Math.abs(a + da - jx), Math.abs(c + dc - jy)) > 2) { C.mut.paintCarpet(a + da, c + dc, z, b); ESPECIAL.add(q); C.suma('alfombra') }
+  }
+  for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) ESPECIAL.add(`${jx + dx},${jy + dy},${z}`) // el estrado, libre
+  ESTRADOS.push([jx, jy, z])
+}
 for (const [b, l, rad = 1] of A.losas ?? []) { const id = reg.pickRandomItem(gb(b)); for (const p of l) for (let dy = -rad; dy <= rad; dy++) for (let dx = -rad; dx <= rad; dx++) { const q: Pt = [p[0] + dx, p[1] + dy, p[2]]; if (C.pisable.has(q.join(','))) { C.sueloUnico(...q, id); C.suma('losas') } } }
 
 // ── Decoración ────────────────────────────────────────────────────────────────────────────────────────────────
@@ -354,10 +424,34 @@ for (const [r, z] of Object.values(A.arenas)) for (let y = r[1]; y <= r[3]; y++)
 A.hogueras.forEach((p, i) => { C.poner(...p, i === 0 ? 30254 : 30252); C.pisable.delete(p.join(',')); C.suma('luces') })
 for (const [n, p, id, t] of A.hitos) { C.deco(...p, id, 'set-piece'); C.HITOS.push([n, p, t]) }
 for (const [z, r, ids, n, centro] of A.salpicar) C.salpicar(z, r, 0.05, ids, n, (x, y) => Math.abs(x - centro[0]) + Math.abs(y - centro[1]) > 3)
-// D13: columnas en las arenas (nunca a ≤ 3 del jefe ni encima de una mecánica)
-const jefes = Object.values(A.jefes)
 const vale = (x: number, y: number, z: number) => C.pisable.has(`${x},${y},${z}`) && !ESPECIAL.has(`${x},${y},${z}`) && !(T(x, y, z)?.items.length! > 1)
 const cercaDe = (o: Pt) => { const l: [number, number][] = []; for (let d = 0; d <= 8; d++) for (let dy = -d; dy <= d; dy++) for (let dx = -d; dx <= d; dx++) if (Math.max(Math.abs(dx), Math.abs(dy)) === d) l.push([o[0] + dx, o[1] + dy]); return l }
+// E8/E9: manchas «(tiny)» con su borde sobre el suelo de la sala; con borde = n, solo a ≤ n de un muro (el entorno invade)
+for (const [z, r, b, umbral, semilla, borde] of A.manchas ?? []) {
+  const cerca = (x: number, y: number) => {
+    if (!borde) return true
+    for (let d = 1; d <= borde; d++) for (const [dx, dy] of [[d, 0], [-d, 0], [0, d], [0, -d]]) if (C.muro.has(`${x + dx},${y + dy},${z}`)) return true
+    return false
+  }
+  C.manchas(z, r, b, umbral, semilla, (x, y) => !ESPECIAL.has(`${x},${y},${z}`) && cerca(x, y))
+}
+// E13/E14: pareja de objetos flanqueando la entrada de cada arena, una casilla hacia dentro
+for (const [k, id] of A.marcos ?? []) {
+  const e = A.entradas.find(([n]) => n === k)!, z = e[1][2], [ex, ey] = e[1], [jx, jy] = e[2]
+  const horiz = Math.abs(jx - ex) > Math.abs(jy - ey), dentro = horiz ? [Math.sign(jx - ex), 0] : [0, Math.sign(jy - ey)]
+  for (const lado of [-2, 2]) {
+    const x0 = ex + dentro[0] * 2 + (horiz ? 0 : lado), y0 = ey + dentro[1] * 2 + (horiz ? lado : 0)
+    const sitio = [[x0, y0], [x0 + dentro[0], y0 + dentro[1]], [x0 + (horiz ? 0 : Math.sign(lado)), y0 + (horiz ? Math.sign(lado) : 0)]].find(([x, y]) => vale(x, y, z))
+    if (sitio) { C.reservado.delete(`${sitio[0]},${sitio[1]},${z}`); C.deco(sitio[0], sitio[1], z, id, 'marcos'); marcar([sitio[0], sitio[1], z], 0) }
+  }
+}
+// E5: candelabros grandes en las cuatro esquinas del estrado, por fuera
+for (const [jx, jy, z] of ESTRADOS) for (const [dx, dy] of [[-3, -3], [3, -3], [-3, 3], [3, 3]]) {
+  const x = jx + dx, y = jy + dy
+  if (C.pisable.has(`${x},${y},${z}`) && !(T(x, y, z)?.items.length! > 1)) { C.reservado.delete(`${x},${y},${z}`); C.deco(x, y, z, 8523, 'estrados') }
+}
+// D13: columnas en las arenas (nunca a ≤ 3 del jefe ni encima de una mecánica)
+const jefes = Object.values(A.jefes)
 for (const [p, id] of A.columnas ?? []) {
   const sitio = cercaDe(p).find(([x, y]) => vale(x, y, p[2]) && !jefes.some(j => j[2] === p[2] && Math.max(Math.abs(j[0] - x), Math.abs(j[1] - y)) <= 3)
     && [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([dx, dy]) => C.pisable.has(`${x + dx},${y + dy},${p[2]}`)))
@@ -412,6 +506,19 @@ for (const [z, n, r] of A.salas) {
   if (r[2] - r[0] < 6) continue
   const llegada = /llegada|relevo|salida/.test(n)
   for (const x of [r[0] + 2, Math.round((r[0] + r[2]) / 2), r[2] - 2]) tea(x, r[1] - 1, z, llegada, llegada ? undefined : n.split(' ').slice(-1)[0])
+}
+// E1/E12: tablones rotos alrededor de los agujeros de la cubierta (se pisan, no se mueven)
+for (const [z] of A.agujeros ?? []) for (const [u, v] of BORDE_AGUJERO) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+  const x = u + dx, y = v + dy
+  if (!vale(x, y, z) || hash(x * 5, y * 11) > 0.45) continue
+  C.reservado.delete(`${x},${y},${z}`); C.deco(x, y, z, [5295, 5296, 5297, 5298][Math.floor(hash(y, x) * 4)], 'tablones')
+}
+// E10: antorchas cada 5 casillas en los dos muros de los pasillos largos
+for (const [z, n, r] of A.salas) {
+  const w = r[2] - r[0] + 1, h = r[3] - r[1] + 1
+  if (!/^(paso|puerta|bajada|subida|escalera|salida del|boca)/.test(n) || Math.max(w, h) < 6) continue
+  if (h >= w) for (let y = r[1] + 2; y <= r[3] - 1; y += 5) { tea(r[0] - 1, y, z, false, 'pasillos'); tea(r[2] + 1, y, z, false, 'pasillos') }
+  else for (let x = r[0] + 2; x <= r[2] - 1; x += 5) { tea(x, r[1] - 1, z, false, 'pasillos') }
 }
 for (const [z, n, cx, cy, r] of A.circulos ?? []) for (const a of [0, 1.57, 3.14, 4.71]) tea(Math.round(cx + (r + 1) * Math.cos(a)), Math.round(cy + (r + 1) * Math.sin(a)), z, false, n.split(' ').slice(-1)[0])
 C.fin()
