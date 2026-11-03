@@ -486,6 +486,11 @@ local function textoComparar(item)
     return table.concat(lineas, '\n')
 end
 
+-- game_incrustaciones (3-nov): rombos de gemas, su tooltip y la ventana Incrustaciones
+local function inc()
+    return modules.game_incrustaciones and modules.game_incrustaciones.Incrustaciones
+end
+
 local function onOpcode(protocol, opcode, buffer)
     local tipo, resto = buffer:match('^(%a)|(.*)$')
     local ok, d = pcall(json.decode, resto or '')
@@ -496,6 +501,8 @@ local function onOpcode(protocol, opcode, buffer)
         programarPintado() -- los tooltips de la bolsa dependen del catálogo
     elseif tipo == 'D' then
         pintarStats(d)
+    elseif tipo == 'G' then
+        if inc() then inc().recibir(d) end
     elseif tipo == 'B' and personaje then
         personaje.cartera.cuenta:setText(string.format('%d/%d', tonumber(d.u) or 0, tonumber(d.t) or 0))
     end
@@ -743,8 +750,14 @@ local function pintarBolsas()
                     w:setBorderColor(abierta and OtmmoTheme.color.accent or OtmmoTheme.color.borderHover)
                     w:setTooltip(abierta and 'Clic derecho: cerrar' or 'Clic derecho: abrir')
                 elseif catalogo[tostring(it:getId())] then
-                    w:setTooltip(textoComparar(it))
+                    local gemas = inc() and inc().texto(w.position)
+                    w:setTooltip(textoComparar(it) .. (gemas and ('\n' .. gemas) or ''))
+                    if inc() then inc().marcar(w, w.position) end
                     w.onMouseRelease = function(self, pos, boton)
+                        if boton == MouseRightButton and g_keyboard.isCtrlPressed() and inc() then
+                            inc().abrir(it, w.position)
+                            return true
+                        end
                         if boton == MouseRightButton then
                             g_game.equipItem(it) -- el servidor decide (clase, nivel) y avisa si no puede
                             return true
@@ -773,6 +786,7 @@ local function pintarBolsas()
     bolsas.cartera.oro:setText(miles(oro))
     bolsas.cartera.cuenta:setText(string.format('%d/%d', usadas, total)) -- provisional: la respuesta «B» la pisa
     pedirCasillas()
+    if inc() then inc().enviar() end
 end
 
 function programarPintado()

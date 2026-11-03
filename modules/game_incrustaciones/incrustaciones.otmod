@@ -1,0 +1,9 @@
+Module
+  name: game_incrustaciones
+  description: OT-MMO - huecos de gemas en el equipo y ventana Incrustaciones (arrastrar la gema al hueco)
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ incrustaciones ]
+  @onLoad: Incrustaciones.init()
+  @onUnload: Incrustaciones.terminate()

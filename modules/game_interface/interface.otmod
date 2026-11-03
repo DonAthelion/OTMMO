@@ -50,6 +50,7 @@ Module
     - game_avisos
     - game_raid
     - game_elite
+    - game_incrustaciones
     - game_objetivo
     - game_apuntar
     - game_estados
