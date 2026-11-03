@@ -157,6 +157,10 @@ local function crearTablas()
 	-- pieza (armadura, ataque o defensa), como el +1/+2/+3 que ya daban la Fortaleza y el crafteo.
 	db.query([[INSERT IGNORE INTO `otmmo_calidades` (`id`, `nombre`, `probabilidad`, `multiplicador`, `extra`) VALUES
 		(1, 'poco común', 70, 100, 1), (2, 'rara', 25, 125, 2), (3, 'épica', 5, 150, 3)]])
+	-- Legendaria (3-nov, plan de estadísticas §1): solo raid. Probabilidad 0: tirarCalidad no la saca nunca (solo 1-3); la
+	-- dan las raids a propósito (Equipo.dar(player, id, 4)). Marco dorado en el cliente (tier 4, rarity_frames.png).
+	db.query([[INSERT IGNORE INTO `otmmo_calidades` (`id`, `nombre`, `probabilidad`, `multiplicador`, `extra`) VALUES
+		(4, 'legendaria', 0, 180, 4)]])
 end
 
 -- La semilla solo crea filas nuevas; en las que ya existen actualiza el nombre, la ranura y los valores base de Tibia

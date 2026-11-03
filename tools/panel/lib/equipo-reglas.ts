@@ -136,6 +136,34 @@ export function largo(s: string): number {
   return [...s].length; // caracteres (VARCHAR cuenta caracteres, no unidades UTF-16)
 }
 
+// ---------- Congruencia (3-nov; espejo de congruencia() en scripts/generar-items.py) ----------
+// Una pieza solo da habilidades que usa quien la lleva. Por tipo de armadura manda el tipo (el cuero da distancia aunque
+// el Bardo lo comparta); armas, accesorios y piezas sin tipo: lo que usan TODAS sus clases (sin clases = todas: ninguna).
+
+export const HABILIDADES = ["nivel_magico", "distancia", "cuerpo", "escudo"] as const;
+type Habilidad = (typeof HABILIDADES)[number];
+const NOMBRE_HABILIDAD: Record<Habilidad, string> = {
+  nivel_magico: "El nivel mágico", distancia: "La distancia", cuerpo: "El cuerpo a cuerpo", escudo: "El escudo",
+};
+const HAB_CLASE: Record<number, Habilidad[]> = {
+  1: ["nivel_magico"], 2: ["nivel_magico"], 11: ["nivel_magico"], 3: ["distancia"], 13: ["distancia"],
+  12: ["nivel_magico", "cuerpo"], 4: ["cuerpo", "escudo"],
+};
+const TIPO_HAB: Record<string, Habilidad[]> = {
+  tela: ["nivel_magico"], libro: ["nivel_magico"], cuero: ["distancia"], placas: ["cuerpo", "escudo"], escudo: ["escudo", "cuerpo"],
+};
+
+export function habilidadesPermitidas(tipo: string, clases: readonly number[]): Set<Habilidad> {
+  if (TIPO_HAB[tipo]) return new Set(TIPO_HAB[tipo]);
+  if (!clases.length) return new Set();
+  return new Set(HABILIDADES.filter((h) => clases.every((c) => (HAB_CLASE[c] || []).includes(h))));
+}
+
+function textoPermitidas(p: Set<Habilidad>): string {
+  if (!p.size) return "aquí solo valen vida, maná, velocidad, armadura, defensa y ataque (o elige las clases)";
+  return "aquí vale " + [...p].map((h) => NOMBRE_HABILIDAD[h].replace(/^El |^La /, "").toLowerCase()).join(" y ");
+}
+
 export function validarPieza(e: unknown): { valores: ValoresPieza | null; errores: Record<string, string> } {
   const errores: Record<string, string> = {};
   if (!e || typeof e !== "object" || Array.isArray(e)) return { valores: null, errores: { general: "Datos no válidos." } };
@@ -161,6 +189,14 @@ export function validarPieza(e: unknown): { valores: ValoresPieza | null; errore
   else {
     notas = o.notas.trim();
     if (largo(notas) > NOTAS_MAX) errores.notas = `Máximo ${NOTAS_MAX} caracteres (llevas ${largo(notas)}).`;
+  }
+
+  if (!errores.tipo && !errores.clases) {
+    const permitidas = habilidadesPermitidas(tipo as string, clases);
+    for (const h of HABILIDADES) {
+      if (bonus[h] > 0 && !permitidas.has(h))
+        errores[h] = `${NOMBRE_HABILIDAD[h]} no sirve a quien lleva esta pieza: ${textoPermitidas(permitidas)}.`;
+    }
   }
 
   if (Object.keys(errores).length) return { valores: null, errores };

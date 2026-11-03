@@ -578,9 +578,9 @@ sortLootByChance = false
 rateUseStages = false
 lowLevelBonusExp = 0
 rateExp = 1
-rateSkill = 1
+rateSkill = 0 -- OT-MMO (3-nov): las habilidades no se entrenan (server/scripts/clases/habilidades.lua)
 rateLoot = 1
-rateMagic = 1
+rateMagic = 0 -- OT-MMO (3-nov): idem
 rateSpawn = 1
 
 -- Killing in the name of Quest

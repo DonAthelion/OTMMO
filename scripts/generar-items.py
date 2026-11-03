@@ -852,7 +852,7 @@ INDICE_OBJETO = {**dict.fromkeys(AJUSTES_HEROICA, 110), **dict.fromkeys(PAREJAS_
 #    Bardo.TRAMOS y Gunslinger.TRAMOS) pasa a los niveles de las piezas de dungeon (1, 8, 13, 17, 28, 38 … 88, 98, 100):
 #    antes el dungeon de nivel 36 les daba un arma de 30, por debajo del arco del Cazador (38) del mismo botín.
 
-MIGRACION = "botin-tramos"  # 30-oct: auditoría del botín por tramos (antes «raid-farero-120»)  # 28-oct: añade las piezas de índice 120 de la raid (antes «crafteo-tramos»)
+MIGRACION = "congruencia-3nov"  # 3-nov: piezas que daban habilidades de otra clase (congruencia())  # antes «botin-tramos» 30-oct: auditoría del botín por tramos (antes «raid-farero-120»)  # 28-oct: añade las piezas de índice 120 de la raid (antes «crafteo-tramos»)
 # semilla.lua tiene UNA sola EquipoMigracion: lleva las piezas de la Costa, la Cicatriz, la Raíz, el Micelio, las Mesetas y
 # Ardamar además de las del Umbral, para que una base que aún no aplicó «costa-30-40», «cicatriz-40-50», «raiz-50-60»,
 # «micelio-60-70», «mesetas-70-80» o «ardamar-80-90» las reciba igual (equipo.lua solo toca las filas que nadie ha editado:
@@ -861,6 +861,7 @@ MIGRACION = "botin-tramos"  # 30-oct: auditoría del botín por tramos (antes «
 MIGRACION_FILAS = {**AJUSTES_COSTA, **AJUSTES_CICATRIZ, **AJUSTES_RAIZ, **AJUSTES_MICELIO, **AJUSTES_MESETAS, **AJUSTES_ARDAMAR, **AJUSTES_UMBRAL,
                    **AJUSTES_HEROICA, **dict.fromkeys(PAREJAS_CRAFTEO), **dict.fromkeys(PAREJAS_TRAMOS), **AJUSTES_RAID,
                    **AJUSTES_BOTIN}
+CONGRUENTES = set()  # las rellena congruencia() al leer la semilla
 # (desde «botin-tramos» también los instrumentos y armas de clase, que cambian de nivel: se añaden en escribir_semilla)
 
 
@@ -935,7 +936,50 @@ def semilla():
         filas.append(fila)
     igualar_crafteo(filas)
     igualar_raid(filas)
+    CONGRUENTES.update(congruencia(filas))
     return filas, equipo
+
+
+# Congruencia (3-nov, vault OT-MMO/equipo/plan-estadisticas-gemas-almas.md §1): una pieza solo da las habilidades que usan
+# TODAS las clases que pueden llevarla. Magos (1,2,11) nivel mágico; Cazador y Gunslinger (3,13) distancia; Guardián (4)
+# cuerpo a cuerpo y escudo; Bardo (12) nivel mágico y cuerpo a cuerpo (instrumentos de Guerra = maza). Un escudo de Tibia solo para magos es un libro. Un
+# accesorio para todos con habilidad pasa a ser de las clases de su habilidad más alta. Lo que no cuadra se mueve a la habilidad
+# principal de la pieza (si está a 0) o se quita.
+HAB_CLASE = {"1": {"nivel_magico"}, "2": {"nivel_magico"}, "11": {"nivel_magico"}, "3": {"distancia"},
+             "13": {"distancia"}, "12": {"nivel_magico", "cuerpo"}, "4": {"cuerpo", "escudo"}}
+CLASES_HAB = {"nivel_magico": "1,2,11,12", "distancia": "3,13", "cuerpo": "4", "escudo": "4"}
+HABILIDADES = ("nivel_magico", "distancia", "cuerpo", "escudo")
+# Por tipo de armadura manda el tipo, no la suma de clases: el cuero da distancia (el Bardo, que lo comparte, saca nivel
+# mágico y cuerpo a cuerpo del instrumento, los accesorios y las gemas). Armas y accesorios: lo que usan sus clases.
+TIPO_HAB = {"tela": {"nivel_magico"}, "libro": {"nivel_magico"}, "cuero": {"distancia"}, "placas": {"cuerpo", "escudo"},
+            "escudo": {"escudo", "cuerpo"}}
+
+
+def congruencia(filas):
+    """Arregla las piezas incongruentes; devuelve sus ids (van a la migración)."""
+    cambiadas = set()
+    for f in filas:
+        antes = (f["tipo"], f["clases"], *(f[h] for h in HABILIDADES))
+        usa = [h for h in HABILIDADES if f[h] > 0]
+        if f["tipo"] == "escudo" and f["nivel_magico"] > 0 and not f["cuerpo"] and not f["escudo"]:
+            f["tipo"], f["clases"] = "libro", TIPO_CLASES["libro"]  # escudo de mago de Tibia (spellbooks nuevos)
+        if not f["clases"] and usa:  # para todos con habilidad: se queda la más alta (cuerpo y escudo van juntos)
+            mayor = max(usa, key=lambda h: f[h])
+            for h in usa:
+                if h != mayor and not {h, mayor} <= {"cuerpo", "escudo"}:
+                    f[h] = 0
+            f["clases"] = CLASES_HAB[mayor]
+        if f["clases"]:
+            ok = TIPO_HAB.get(f["tipo"]) or set.intersection(*(HAB_CLASE.get(c, set()) for c in f["clases"].split(",")))
+            principal = next((h for h in HABILIDADES if h in ok), None)
+            for h in usa:
+                if h not in ok:
+                    if principal and f[principal] == 0:
+                        f[principal] = f[h]
+                    f[h] = 0
+        if antes != (f["tipo"], f["clases"], *(f[h] for h in HABILIDADES)):
+            cambiadas.add(f["id"])
+    return cambiadas
 
 
 def igualar_crafteo(filas):
@@ -984,7 +1028,7 @@ def escribir_semilla(filas):
     lineas.append(f'EquipoMigracion = {{ nombre = "{MIGRACION}", filas = {{')
     por_id = {f["id"]: f for f in filas}
     clase = {f["id"] for f in filas if 60100 <= f["id"] <= 60199}  # instrumentos y armas del Gunslinger (botin-tramos)
-    for item_id in sorted(set(MIGRACION_FILAS) | clase):   # las de la Etapa B y Cenagal («cenagal-20-30») ya se aplicaron
+    for item_id in sorted(set(MIGRACION_FILAS) | clase | CONGRUENTES):   # las de la Etapa B y Cenagal («cenagal-20-30») ya se aplicaron
         f = por_id[item_id]
         lineas.append("\t{ " + ", ".join([str(item_id)] + [f'"{f[c]}"' if isinstance(f[c], str) else str(f[c]) for c in cols]) + " },")
     lineas.append("} }")
