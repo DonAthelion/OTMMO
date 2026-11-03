@@ -97,6 +97,14 @@
    "desemboca": "Lago Gris"
   },
   {
+   "id": "lomo",
+   "nombre": "Arroyo del Lomo",
+   "nace": "Turbera de la Calzada",
+   "eje": [[1440, 1712], [1424, 1700], [1408, 1690], [1394, 1686], [1376, 1684], [1356, 1684], [1340, 1689], [1327, 1694]],
+   "ancho": 2,
+   "desemboca": "mar del oeste"
+  },
+  {
    "id": "turbio",
    "nombre": "Río Turbio",
    "nace": "Lago Gris",
@@ -621,8 +629,9 @@
   {
    "id": "calzada_vieja",
    "nombre": "Calzada Vieja",
-   "puntos": [[1400, 1486], [1388, 1560], [1410, 1650], [1392, 1760], [1412, 1850], [1398, 1930], [1400, 1971]],
-   "estado": "construido"
+   "puntos": [[1400, 1486], [1388, 1560], [1410, 1650], [1398, 1680], [1405, 1696], [1410, 1720], [1409, 1748], [1401, 1772], [1395, 1788], [1412, 1850], [1398, 1930], [1400, 1971]],
+   "estado": "construido",
+   "nota": "rodea El Lomo por el este (y 1680-1788) y cruza el Arroyo del Lomo por un puente (1404,1688)"
   },
   {
    "id": "senda_salinero",
