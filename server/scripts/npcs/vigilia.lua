@@ -460,12 +460,12 @@ local NPCS = {
 		end,
 	}),
 	-- Joyera del Barrio de los Oficios (3-nov, equipo/gemas.lua): quita gemas de lo que llevas puesto, por oro según la
-	-- rareza y con un 20 % de que se rompa. Engarzar no la necesita: se usa la gema sobre la pieza.
+	-- rareza y con un 20 % de que se rompa. Incrustar no la necesita: se usa la gema sobre la pieza.
 	crear({
 		nombre = "Ilda", descripcion = "Ilda, la joyera del Barrio de los Oficios", pos = Position(1487, 1345, 7),
 		outfit = { lookType = 136, lookHead = 78, lookBody = 94, lookLegs = 79, lookFeet = 114, lookAddons = 0 },
-		voz = "Una gema bien engarzada vale más que una espada nueva.",
-		saludo = "Hola, |PLAYERNAME|. Engarzar no cuesta nada: usa la gema sobre la pieza. Yo {quito} gemas de lo que llevas puesto, pero a veces se rompen.",
+		voz = "Una gema bien incrustada vale más que una espada nueva.",
+		saludo = "Hola, |PLAYERNAME|. Incrustar no cuesta nada: usa la gema sobre la pieza o suéltala en su hueco. Yo {quito} gemas de lo que llevas puesto, pero a veces se rompen.",
 		adios = "Cuida esas piedras.",
 		alQuitar = function(npc, player) joyera[player:getId()] = nil end,
 		responder = function(npc, player, msg, h)

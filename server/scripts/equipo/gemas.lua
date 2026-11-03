@@ -75,9 +75,9 @@ end
 --- Texto al mirar una gema (equipo.lua lo añade en Equipo.describir): rareza en su color, efecto y cómo se usa.
 function G.descripcion(id, player)
 	local t, r = G.de(id)
-	local donde = t.prisma and "Solo entra en un hueco prismático." or (t.hab and "Solo la pueden engarzar las clases que usan esa habilidad." or "Entra en cualquier hueco.")
+	local donde = t.prisma and "Solo entra en un hueco prismático." or (t.hab and "Solo la pueden incrustar las clases que usan esa habilidad." or "Entra en cualquier hueco.")
 	local rareza = Equipo.nombreColor(G.RAREZAS[r]:gsub("^%l", string.upper), r)
-	return rareza .. cp((": %s. Úsala sobre una pieza de equipo para engarzarla. %s"):format(G.efecto(id), donde))
+	return rareza .. cp((": %s. Úsala sobre una pieza de equipo para incrustarla. %s"):format(G.efecto(id), donde))
 end
 
 --- Número de huecos de la pieza y si el último es prismático.
@@ -156,7 +156,8 @@ local function avisar(player, s)
 end
 
 --- Engarza la gema `item` en la pieza `target` (la llama el «usar con»; true si se gestionó, con o sin éxito).
-function G.engarzar(player, item, target)
+-- `pedido` (opcional, ventana Incrustaciones del cliente): el hueco donde soltó la gema.
+function G.engarzar(player, item, target, pedido)
 	local t = G.de(item:getId())
 	if not t then return false end
 	if not target or not target.isItem or not target:isItem() or target:getTopParent() ~= player then
@@ -174,7 +175,17 @@ function G.engarzar(player, item, target)
 		return avisar(player, "No puedes llevar esa pieza: " .. tostring(motivo))
 	end
 	local puestas, hueco = G.puestas(target), nil
-	for i = 1, n do
+	if pedido then
+		local esPrisma = prisma and pedido == n
+		if pedido < 1 or pedido > n or puestas[pedido] ~= 0 then
+			return avisar(player, "Ese hueco no está libre.")
+		end
+		if t.prisma and not esPrisma then
+			return avisar(player, "Esta gema solo entra en un hueco prismático.")
+		end
+		hueco = pedido
+	end
+	for i = 1, (hueco and 0 or n) do
 		local esPrisma = prisma and i == n
 		if puestas[i] == 0 and (not t.prisma or esPrisma) then
 			hueco = i
@@ -189,7 +200,7 @@ function G.engarzar(player, item, target)
 	local nombre = G.nombre(item:getId())
 	item:remove(1)
 	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
-	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp(("Engarzas %s en %s: %s."):format(nombre, target:getName(), G.efecto(puestas[hueco]))))
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, cp(("Incrustas %s en %s: %s."):format(nombre, target:getName(), G.efecto(puestas[hueco]))))
 	if Equipo.refrescar then Equipo.refrescar(player) end
 	return true
 end

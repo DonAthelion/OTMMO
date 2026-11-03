@@ -847,9 +847,54 @@ local function casillas(contenedor, cuenta)
 	return cuenta
 end
 
+-- Incrustaciones (3-nov, ventana del cliente): posiciones de objeto como las manda el cliente (x 65535: y < 64 = ranura,
+-- y >= 64 = contenedor y - 64, z = casilla). «G|x,y,z;…» → «G|{"x,y,z":{n huecos, p prismático 0/1, g [{i,t,e,r}]}}»;
+-- «E|gema x,y,z;pieza x,y,z;hueco» incrusta la gema en ese hueco y responde la pieza con «G|».
+local function itemEn(player, x, y, z)
+	if x ~= 65535 then return nil end
+	if y < 64 then return player:getSlotItem(y) end
+	local c = player:getContainerById(y - 64)
+	return c and c:getItem(z)
+end
+
+local function enviarGemas(player, claves)
+	local r, n = {}, 0
+	for _, k in ipairs(claves) do
+		local x, y, z = k:match("^(%d+),(%d+),(%d+)$")
+		local item = x and itemEn(player, tonumber(x), tonumber(y), tonumber(z))
+		if item and Gemas and Gemas.huecos then
+			local h, prisma = Gemas.huecos(item)
+			local g = {}
+			for i, id in ipairs(h > 0 and Gemas.puestas(item) or {}) do
+				local t, rz = Gemas.de(id)
+				g[i] = t and { i = id, t = t.nombre, e = Gemas.efecto(id), r = rz } or { i = 0 }
+			end
+			r[k] = { n = h, p = prisma and 1 or 0, g = h > 0 and g or nil }
+			n = n + 1
+		end
+	end
+	if n > 0 then player:sendExtendedOpcode(OPCODE, "G|" .. json(r)) end
+end
+
 function opcode.onExtendedOpcode(player, op, buffer)
 	if op ~= OPCODE then
 		return
+	end
+	local tipo, resto = buffer:match("^(%a)|(.*)$")
+	if tipo == "G" then
+		local claves = {}
+		for k in resto:gmatch("[^;]+") do
+			if #claves < 120 then claves[#claves + 1] = k end
+		end
+		return enviarGemas(player, claves)
+	elseif tipo == "E" then
+		local gx, gy, gz, px, py, pz, h = resto:match("^(%d+),(%d+),(%d+);(%d+),(%d+),(%d+);(%d+)$")
+		local gema = gx and itemEn(player, tonumber(gx), tonumber(gy), tonumber(gz))
+		local pieza = gema and itemEn(player, tonumber(px), tonumber(py), tonumber(pz))
+		if gema and pieza and Gemas.de(gema:getId()) then
+			Gemas.engarzar(player, gema, pieza, tonumber(h))
+		end
+		return enviarGemas(player, { ("%s,%s,%s"):format(px or 0, py or 0, pz or 0) })
 	end
 	if buffer == "B" then
 		local mochila = player:getSlotItem(CONST_SLOT_BACKPACK)
