@@ -17,6 +17,7 @@ const ITEMS: Item[] = [
   { href: "/mapas", texto: "Mapas", min: "viewer" },
   { href: "/mapas/publicar", texto: "Publicar mapa", min: "mapper" },
   { href: "/sprites", texto: "Sprites", min: "viewer" },
+  { href: "/atuendos", texto: "Atuendos", min: "viewer" },
   { href: "/dungeons", texto: "Dungeons", min: "viewer" },
   { href: "/reinicios", texto: "Reinicios", min: "viewer" },
   { href: "/registro", texto: "Registro", min: "admin" },
