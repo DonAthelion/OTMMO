@@ -1,14 +1,19 @@
 {
-  "actualizado": "2026-11-04",
+  "actualizado": "2026-11-05",
   "ahora": {
     "trabajando": [
       {
-        "titulo": "Bosque del Tuerto (1-10): plan listo, esperando el visto bueno",
-        "detalle": "Una loma de 2 pisos con la torre en ruinas, un arroyo con puente, una cueva atajo, un campamento de leñadores y los primeros puntos de recolección.",
+        "titulo": "Bosque del Tuerto (b): el Arroyo del Tuerto, su puente y el vado",
+        "detalle": "Un arroyo que serpentea hasta el mar y obliga al camino a girar.",
         "tarjeta": "mundo-1-30"
       }
     ],
     "entregado": [
+      {
+        "titulo": "La Loma del Tuerto: primer monte del juego, con la torre en ruinas y la primera cuerda",
+        "fecha": "2026-11-05",
+        "tarjeta": "mundo-1-30"
+      },
       {
         "titulo": "Calzada Vieja terminada: los Libres de Hondahierro",
         "fecha": "2026-11-04",
@@ -33,11 +38,6 @@
         "titulo": "Cuentas seguras: Argon2id y limpieza de cuentas",
         "fecha": "2026-11-04",
         "tarjeta": "seguridad"
-      },
-      {
-        "titulo": "Acceso solo para testers con Discord",
-        "fecha": "2026-11-04",
-        "tarjeta": "acceso-testers"
       }
     ]
   },
@@ -256,7 +256,15 @@
       "resumen": "Lo aprendido en la Calzada Vieja, en orden: Bosque del Tuerto, Tierras Altas y Marismas de Cenagal.",
       "tareas": [
         [
-          "Bosque del Tuerto (1-10)",
+          "Bosque del Tuerto: la Loma del Tuerto (2 pisos, torre y la primera cuerda)",
+          true
+        ],
+        [
+          "Bosque del Tuerto: arroyo, puente y vado",
+          false
+        ],
+        [
+          "Bosque del Tuerto: cueva atajo, leñadores, puntos de interés y recolección",
           false
         ],
         [
@@ -267,6 +275,10 @@
           "Marismas de Cenagal (20-30)",
           false
         ]
+      ],
+      "detalle": "Bosque del Tuerto en construcción: la Loma del Tuerto (2 pisos, torre en ruinas y la primera cuerda), el arroyo con puente, una cueva atajo, los leñadores y los primeros puntos de recolección.",
+      "capturas": [
+        "rm:loma-tuerto.jpg"
       ]
     },
     {
