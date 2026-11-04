@@ -10,6 +10,11 @@
     ],
     "entregado": [
       {
+        "titulo": "Cuentas seguras: Argon2id y limpieza de cuentas",
+        "fecha": "2026-11-04",
+        "tarjeta": "seguridad"
+      },
+      {
         "titulo": "Acceso solo para testers con Discord",
         "fecha": "2026-11-04",
         "tarjeta": "acceso-testers"
@@ -144,24 +149,29 @@
       "id": "seguridad",
       "version": "0.5",
       "categoria": "Infraestructura",
-      "estado": "planeado",
+      "estado": "publicado",
       "imagen": "arte:atlas-valdren.png",
       "titulo": "Cuentas seguras",
-      "resumen": "Contraseñas con Argon2, fuera las cuentas de prueba y los comandos de pruebas cerrados.",
+      "resumen": "Contraseñas con Argon2id (las viejas se convierten solas al entrar), fuera las cuentas de prueba y los comandos de pruebas cerrados.",
       "tareas": [
         [
-          "Contraseñas con Argon2",
-          false
+          "Login propio con Argon2id",
+          true
         ],
         [
           "Quitar cuentas de prueba y administración vieja",
-          false
+          true
         ],
         [
           "Cerrar comandos de pruebas",
-          false
+          true
+        ],
+        [
+          "Revisión de puertos, claves y configuración",
+          true
         ]
-      ]
+      ],
+      "entregado": "2026-11-04"
     },
     {
       "id": "utilidad",
@@ -390,6 +400,33 @@
         ],
         [
           "Cocina: sacar a tiempo",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "recursos",
+      "version": "0.6",
+      "categoria": "Oficios",
+      "estado": "planeado",
+      "imagen": "arte:region-tierras-altas.png",
+      "titulo": "Recursos en el mundo y botón para encontrarlos",
+      "resumen": "Vetas, hierbas, troncos y pieles repartidos por cada región, y un botón por oficio que los marca en el minimapa, como el «Buscar minerales» de WoW.",
+      "tareas": [
+        [
+          "Nodos de recolección en las regiones 1-30",
+          false
+        ],
+        [
+          "Botón «Buscar recursos» por oficio",
+          false
+        ],
+        [
+          "Marcas en el minimapa y en el mapa (M)",
+          false
+        ],
+        [
+          "Resto de regiones",
           false
         ]
       ]

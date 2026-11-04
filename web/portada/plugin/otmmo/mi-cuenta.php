@@ -4,7 +4,27 @@ defined('MYAAC') or die('Direct access not allowed!');
 require_once __DIR__ . '/lib.php';
 
 $title = 'Mi cuenta';
-// El inicio de sesión lo procesa MyAAC (CSRF, límite de intentos, sesión); aquí solo se traducen sus mensajes.
+// Inicio de sesión: si la contraseña es correcta (argon2id o SHA1 vieja, que se migra aquí) se abre la sesión y se
+// recarga. Si no, sigue MyAAC (CSRF, límite de intentos y su mensaje de error, que aquí se traduce).
+if (!$logged && isRequestMethod('post') && isset($_POST['account_login'], $_POST['password_login'])) {
+	csrfProtect();
+	$st = $db->prepare('SELECT `id`, `password` FROM `accounts` WHERE `email` = ? LIMIT 1');
+	$st->execute([trim((string)$_POST['account_login'])]);
+	$f = $st->fetch(PDO::FETCH_ASSOC);
+	$clave = (string)$_POST['password_login'];
+	if ($f && $clave !== '' && otmmo_clave_correcta($clave, (string)$f['password'])) {
+		$hash = (string)$f['password'];
+		if (!str_starts_with($hash, '$argon2') || password_needs_rehash($hash, PASSWORD_ARGON2ID)) {
+			$hash = otmmo_hash_clave($clave);
+			$db->prepare('UPDATE `accounts` SET `password` = ? WHERE `id` = ?')->execute([$hash, (int)$f['id']]);
+		}
+		otmmo_iniciar_sesion((int)$f['id'], $hash);
+		if (!empty($_POST['remember_me'])) setSession('remember_me', true);
+		setSession('last_visit', time());
+		header('Location: ' . getLink('account/manage'));
+		exit;
+	}
+}
 require PAGES . 'account/login.php';
 
 if (!$logged) {

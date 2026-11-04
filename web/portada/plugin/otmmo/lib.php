@@ -178,11 +178,27 @@ function otmmo_registros_ip(string $ip, bool $registrar): int
 }
 
 /** Inicia sesión en MyAAC con la cuenta recién creada (lo mismo que hace system/pages/account/login.php). */
-function otmmo_iniciar_sesion(int $cuentaId, string $contrasena): void
+/**
+ * Abre la sesión de MyAAC. system/login.php la da por buena si accounts.password == getSession('password'): se guarda el
+ * HASH tal cual está en la BD (argon2id desde el 4-nov), no la contraseña.
+ */
+function otmmo_iniciar_sesion(int $cuentaId, string $hashGuardado): void
 {
 	session_regenerate_id();
 	setSession('account', $cuentaId);
-	setSession('password', encrypt($contrasena));
+	setSession('password', $hashGuardado);
+}
+
+/** Hash de contraseña (argon2id, formato PHC: lo leen server/login/login.py y server/cuentas/cuentas.py). */
+function otmmo_hash_clave(string $clave): string
+{
+	return password_hash($clave, PASSWORD_ARGON2ID);
+}
+
+/** ¿Es la contraseña? Acepta argon2id y las SHA1 sin sal de antes del 4-nov. */
+function otmmo_clave_correcta(string $clave, string $guardada): bool
+{
+	return str_starts_with($guardada, '$argon2') ? password_verify($clave, $guardada) : hash_equals(strtolower($guardada), sha1($clave));
 }
 
 /** Campo oculto con el token CSRF de MyAAC. */

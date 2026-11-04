@@ -60,14 +60,15 @@ if (isRequestMethod('post')) {
 		try {
 			$db->beginTransaction();
 			$st = $db->prepare('INSERT INTO `accounts` (`name`, `email`, `password`, `type`, `creation`, `created`) VALUES (?, ?, ?, 1, ?, ?)');
-			$st->execute([otmmo_nombre_cuenta($v['email']), $v['email'], sha1($pw), time(), time()]);
+			$hash = otmmo_hash_clave($pw);
+			$st->execute([otmmo_nombre_cuenta($v['email']), $v['email'], $hash, time(), time()]);
 			$cuentaId = (int)$db->lastInsertId();
 			otmmo_insertar_personaje($cuentaId, $v['nombre'], $v['sexo'], $v['clase']);
 			$db->prepare('INSERT INTO `otmmo_discord_vinculos` (`account_id`, `discord_id`, `fecha`) VALUES (?, ?, ?)')
 				->execute([$cuentaId, (string)$dc['id'], time()]);
 			$db->commit();
 			otmmo_registros_ip($ip, true);
-			otmmo_iniciar_sesion($cuentaId, $pw);
+			otmmo_iniciar_sesion($cuentaId, $hash);
 			unsetSession('discord_nuevo');
 			header('Location: ' . getLink('account/manage') . '?creada=1');
 			exit;

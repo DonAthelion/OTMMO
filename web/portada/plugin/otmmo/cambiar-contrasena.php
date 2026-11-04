@@ -20,15 +20,16 @@ if (isRequestMethod('post')) {
 	$nueva2 = (string)($_POST['nueva2'] ?? '');
 	$st = $db->prepare('SELECT `password` FROM `accounts` WHERE `id` = ?');
 	$st->execute([$cuentaId]);
-	if (!hash_equals((string)$st->fetchColumn(), sha1($actual))) {
+	if (!otmmo_clave_correcta($actual, (string)$st->fetchColumn())) {
 		$err['actual'] = 'La contraseña actual no es correcta.';
 	}
 	if ($faltas = otmmo_faltas_contrasena($nueva)) $err['nueva'] = 'A la contraseña le falta: ' . implode(', ', $faltas) . '.';
 	elseif ($nueva !== $nueva2) $err['nueva2'] = 'Las contraseñas no coinciden.';
 	elseif ($nueva === $actual) $err['nueva'] = 'La nueva contraseña es igual a la actual.';
 	if (!$err) {
-		$db->prepare('UPDATE `accounts` SET `password` = ? WHERE `id` = ?')->execute([sha1($nueva), $cuentaId]);
-		otmmo_iniciar_sesion($cuentaId, $nueva); // la sesión de MyAAC guarda el hash: sin esto, cerraría la sesión
+		$hash = otmmo_hash_clave($nueva);
+		$db->prepare('UPDATE `accounts` SET `password` = ? WHERE `id` = ?')->execute([$hash, $cuentaId]);
+		otmmo_iniciar_sesion($cuentaId, $hash); // la sesión de MyAAC guarda el hash: sin esto, cerraría la sesión
 		header('Location: ' . getLink('account/manage') . '?contrasena=1');
 		exit;
 	}

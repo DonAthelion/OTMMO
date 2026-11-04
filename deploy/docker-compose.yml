@@ -58,8 +58,10 @@ services:
         condition: service_healthy
 
   # Login HTTP (lista de personajes + sesión). El cliente moderno no usa el puerto 7171.
+  # Propio desde el 4-nov (server/login/login.py): mismo protocolo que ghcr.io/opentibiabr/login-server:1.1.4, pero con
+  # argon2id y migración transparente de las contraseñas SHA1 al entrar. Mismas variables de entorno.
   login:
-    image: ghcr.io/opentibiabr/login-server:1.1.4
+    build: ../server/login
     restart: unless-stopped
     environment:
       MYSQL_HOST: db

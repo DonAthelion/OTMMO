@@ -23,6 +23,21 @@ from urllib.parse import parse_qs
 DISCORD_OBLIGATORIO = os.environ.get("DISCORD_OBLIGATORIO", "1") != "0"
 
 import pymysql
+from argon2 import PasswordHasher
+from argon2.exceptions import InvalidHashError, VerificationError
+
+PH = PasswordHasher()
+
+
+def clave_correcta(clave, guardada):
+    """argon2id (las nuevas) o SHA1 sin sal (las de antes del 4-nov; server/login/login.py las migra al entrar)."""
+    guardada = guardada or ""
+    if guardada.startswith("$argon2"):
+        try:
+            return PH.verify(guardada, clave)
+        except (VerificationError, InvalidHashError):
+            return False
+    return hmac.compare_digest(hashlib.sha1(clave.encode()).hexdigest(), guardada.lower())
 
 DB = dict(
     host=os.environ.get("DB_HOST", "db"),
@@ -184,8 +199,7 @@ def create(email, password, name, sex, clase, req=None, raza="humano", profesion
         return err
     if not all(password_requirements(password).values()):
         return "La contraseña no cumple los requisitos."
-    # ponytail: SHA1 sin sal porque es lo único que acepta login-server 1.1.4 (deuda D-SEC-1 en docs/DECISIONS.md).
-    pw_hash = hashlib.sha1(password.encode()).hexdigest()
+    pw_hash = PH.hash(password)  # argon2id; server/login/login.py y la web aceptan también las SHA1 viejas
     c = db()
     try:
         with c.cursor() as cur:
@@ -259,19 +273,18 @@ def create_character(email, password, name, sex, clase, req=None, raza="humano",
     err = name_error(name)
     if err:
         return err
-    pw_hash = hashlib.sha1(password.encode()).hexdigest()
     c = db()
     try:
         with c.cursor() as cur:
             # FOR UPDATE: dos peticiones a la vez no pueden pasar las dos el límite.
             # Por email, como login-server: las cuentas hechas a mano (kits, admin) no tienen el name derivado.
-            cur.execute("SELECT id, lastday, premdays, type FROM accounts WHERE email = %s AND password = %s"
-                        " ORDER BY id LIMIT 1 FOR UPDATE", (email, pw_hash))
+            cur.execute("SELECT id, lastday, premdays, type, password FROM accounts WHERE email = %s"
+                        " ORDER BY id LIMIT 1 FOR UPDATE", (email,))
             row = cur.fetchone()
-            if not row:
+            if not row or not clave_correcta(password, row[4]):
                 c.rollback()
                 return "Email o contraseña incorrectos."
-            account_id, lastday, premdays, tipo = row
+            account_id, lastday, premdays, tipo = row[:4]
             # Portador de Luz = días premium nativos de Canary: accounts.lastday en el futuro (premdays se deriva de él).
             # Compatibilidad: días puestos a mano solo en premdays (lastday = 0) también cuentan, como antes; ver
             # server/sql/20261031_portador.sql. El staff (type >= 3) también tiene 5.
@@ -297,12 +310,13 @@ def create_character(email, password, name, sex, clase, req=None, raza="humano",
 def delete_character(email, password, name):
     """Borra un personaje de la cuenta (22-oct: botón «Borrar personaje» de la lista). Se autentica como createcharacter.
     No borra si está conectado, si tiene casa o si funda un gremio: así no quedan casas ni gremios huérfanos."""
-    pw_hash = hashlib.sha1(password.encode()).hexdigest()
     c = db()
     try:
         with c.cursor() as cur:
-            cur.execute("SELECT id FROM accounts WHERE email = %s AND password = %s ORDER BY id LIMIT 1", (email, pw_hash))
+            cur.execute("SELECT id, password FROM accounts WHERE email = %s ORDER BY id LIMIT 1", (email,))
             row = cur.fetchone()
+            if row and not clave_correcta(password, row[1]):
+                row = None
             if not row:
                 return "Email o contraseña incorrectos."
             cur.execute("SELECT id FROM players WHERE name = %s AND account_id = %s FOR UPDATE", (name, row[0]))
