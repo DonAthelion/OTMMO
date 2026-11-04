@@ -3,6 +3,15 @@
 -- cifra = { min, por nivel, max, por nivel, qué } -> «A tu nivel: min a max de qué»; carga = ms de lanzamiento;
 -- area = afecta a tu alrededor (si no tiene alcance, es solo en ti).
 LIBRO_DATOS = {
+    -- Utilidad (4-nov; server/scripts/clases/utilidad.lua)
+    ['Antorcha'] = { tipo = 'Utilidad', texto = 'Luz pequeña a tu alrededor durante 10 minutos.' },
+    ['Yesca'] = { tipo = 'Utilidad', texto = 'Luz pequeña a tu alrededor durante 10 minutos.' },
+    ['Luz del Bosque'] = { tipo = 'Utilidad', texto = 'Luz grande a tu alrededor durante 20 minutos.' },
+    ['Fuego Fatuo'] = { tipo = 'Utilidad', texto = 'Luz grande a tu alrededor durante 20 minutos.' },
+    ['Torbellino'] = { tipo = 'Movilidad',
+        texto = 'Levantas un remolino en tu casilla durante 30 segundos. Cualquiera que esté encima mirando a un desnivel salta un piso: sube a la roca o al muro de delante si arriba se puede pisar, o baja si delante hay un hueco. No funciona en ciudades, casas ni dungeons. Bardo: solo con Disonancia o Himno.' },
+    ['Rastrear'] = { tipo = 'Utilidad',
+        texto = 'Rastrear "Nombre: durante 6 segundos ves unas huellas desde ti hacia ese jugador (solo tú) y sabes si está cerca o lejos, hacia dónde y si está más arriba o más abajo. No llega a dungeons ni ciudades. Espera: 2 minutos.' },
     -- Guardián
     ['Golpe Aturdidor'] = { tipo = 'Ataque', cifra = { 10, 2, 18, 3, 'daño' },
         texto = 'Golpe cuerpo a cuerpo que deja al enemigo inmóvil 2 segundos.' },
@@ -184,7 +193,7 @@ LIBRO_DATOS = {
     ['Despertar del Pozo'] = { tipo = 'Apoyo',
         texto = 'Te transformas 15 segundos: tus hechizos cuestan vida en vez de maná (nunca baja de 1) y haces un 20 % más de daño.' },
     ['Luz Arcana'] = { tipo = 'Utilidad',
-        texto = 'Una luz arcana te acompaña 10 minutos.' },
+        texto = 'Luz grande a tu alrededor durante 20 minutos.' },
     ['Chispa'] = { tipo = 'Ataque', cifra = { 8, 1.5, 14, 2, 'daño de energía' },
         texto = 'Rayo rápido y barato.' },
     ['Muro de Fuego'] = { tipo = 'Ataque', cifra = { 6, 1, 6, 1, 'daño por segundo' },
@@ -322,7 +331,7 @@ LIBRO_DATOS = {
     ['Himno de Alivio'] = { tipo = 'Curación', rama = true, cifra = { 10, 2, 16, 2.6, 'curación a cada uno' },
         texto = 'Cura a tu grupo a 3 casillas y le deja una regeneración de 6 s. Canción: abajo, arriba, derecha.' },
     ['Nota de Luz'] = { tipo = 'Apoyo',
-        texto = 'Una nota que queda brillando a tu alrededor 10 min. Canción: arriba, abajo, arriba.' },
+        texto = 'Una nota que queda brillando a tu alrededor: luz pequeña 10 min; con Disonancia o Himno, luz grande 20 min. Canción: arriba, abajo, arriba.' },
     ['Pulla'] = { tipo = 'Ataque', cifra = { 4, 1, 6, 1.4, 'daño de sonido' },
         texto = 'Una copla burlona: daño pequeño y el objetivo recibe un 10 % más de daño de todos durante 8 s. Canción: izquierda, derecha, izquierda.' },
     ['Coro de Guerra'] = { tipo = 'Apoyo',
@@ -387,8 +396,8 @@ LIBRO_DATOS = {
         texto = 'Apuntas 1 s y disparas: 300 % de un disparo entero, crítico seguro a 7 casillas o más. Balas Perforantes: 3 cargas de armadura rota (+3 % de daño físico de todo el grupo por carga, 10 s, hasta 5). Gasta 1 bala.' },
     ['Barrido'] = { tipo = 'Ataque', rama = true,
         texto = 'Barres con el arma a los enemigos a 3 casillas: un disparo (90 %) a cada uno, hasta 6. Balas Perforantes: 2 cargas de armadura rota a cada uno (+3 % de daño físico de todo el grupo por carga, 10 s, hasta 5). Una bala por enemigo.' },
-    ['Bengala'] = { tipo = 'Apoyo',
-        texto = 'Enciendes una bengala de ceniza que te alumbra 10 min.' },
+    ['Bengala'] = { tipo = 'Utilidad',
+        texto = 'Enciendes una bengala de ceniza: luz pequeña durante 10 minutos.' },
     ['Tiro al Pie'] = { tipo = 'Ataque',
         texto = 'Un disparo (80 %) a los pies: el objetivo anda un 50 % más despacio 4 s. Gasta 1 bala.' },
     ['Recarga Veloz'] = { tipo = 'Apoyo',
