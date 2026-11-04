@@ -10,6 +10,26 @@
     ],
     "entregado": [
       {
+        "titulo": "Acceso solo para testers con Discord",
+        "fecha": "2026-11-04",
+        "tarjeta": "acceso-testers"
+      },
+      {
+        "titulo": "Hechizos de utilidad: luces, Torbellino y Rastrear",
+        "fecha": "2026-11-04",
+        "tarjeta": "utilidad"
+      },
+      {
+        "titulo": "Música en la pantalla de título",
+        "fecha": "2026-11-04",
+        "tarjeta": "musica"
+      },
+      {
+        "titulo": "Colonos del Rastrojo en la Calzada Vieja",
+        "fecha": "2026-11-04",
+        "tarjeta": "calzada-vieja"
+      },
+      {
         "titulo": "Roadmap público en la web",
         "fecha": "2026-11-04",
         "tarjeta": "roadmap-publico"
@@ -17,11 +37,6 @@
       {
         "titulo": "Minimapa del mundo con El Lomo y la Galería del Turbal",
         "fecha": "2026-11-04",
-        "tarjeta": "calzada-vieja"
-      },
-      {
-        "titulo": "Calzada Vieja: El Lomo y la Galería del Turbal en el mundo",
-        "fecha": "2026-11-03",
         "tarjeta": "calzada-vieja"
       }
     ]
@@ -96,28 +111,34 @@
       "id": "acceso-testers",
       "version": "0.5",
       "categoria": "Infraestructura",
-      "estado": "planeado",
+      "estado": "publicado",
       "imagen": "arte:faro-vigilia.png",
       "titulo": "Acceso solo para testers",
       "resumen": "Se entra con Discord, y solo quien está en la lista de testers o tiene el rol «Tester».",
       "tareas": [
         [
           "Entrar y crear cuenta con Discord (obligatorio)",
-          false
+          true
         ],
         [
           "Lista de testers en el panel",
-          false
+          true
         ],
         [
           "Rol «Tester» de Discord da acceso",
-          false
+          true
         ],
         [
-          "Pantalla «pruebas cerradas» y lista de espera",
-          false
+          "Aviso de pruebas cerradas al entrar al juego",
+          true
+        ],
+        [
+          "Publicado",
+          true
         ]
-      ]
+      ],
+      "detalle": "Se entra con Discord y solo quien tiene el rol Tester o está dado de alta en el panel. Quien no, ve el aviso de pruebas cerradas.",
+      "entregado": "2026-11-04"
     },
     {
       "id": "seguridad",
@@ -146,7 +167,7 @@
       "id": "utilidad",
       "version": "0.5",
       "categoria": "Clases",
-      "estado": "en-pruebas",
+      "estado": "publicado",
       "imagen": "arte:clase-druida.png",
       "titulo": "Hechizos de utilidad",
       "resumen": "Luz pequeña y grande para cada clase, el Torbellino para subir y bajar pisos y Rastrear para el Cazador.",
@@ -170,9 +191,10 @@
         ],
         [
           "Publicado",
-          false
+          true
         ]
-      ]
+      ],
+      "entregado": "2026-11-04"
     },
     {
       "id": "calzada-vieja",
@@ -318,18 +340,18 @@
       "id": "musica",
       "version": "0.6",
       "categoria": "Comunidad",
-      "estado": "planeado",
+      "estado": "en-curso",
       "imagen": "arte:faro-vigilia.png",
       "titulo": "Música de login y de las zonas",
       "resumen": "Un tema para la pantalla de entrada y ambiente por región, con licencia que permita usarlo en el juego.",
       "tareas": [
         [
           "Elegir la fuente y la licencia",
-          false
+          true
         ],
         [
           "Tema de la pantalla de login",
-          false
+          true
         ],
         [
           "Ambiente por región",
@@ -337,7 +359,7 @@
         ],
         [
           "Créditos en la web",
-          false
+          true
         ]
       ]
     },

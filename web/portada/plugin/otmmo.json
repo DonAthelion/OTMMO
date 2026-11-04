@@ -15,6 +15,8 @@
 		"Novedad (MyAAC)": { "pattern": "/news/{id:int}", "file": "plugins/otmmo/novedades.php", "method": "GET" },
 		"Novedad archivo (MyAAC)": { "pattern": "/news/archive/{id:int}", "file": "plugins/otmmo/novedades.php", "method": "GET" },
 		"Roadmap": { "pattern": "/roadmap", "file": "plugins/otmmo/roadmap.php", "method": "GET" },
+		"Discord: entrar": { "pattern": "/discord/entrar", "file": "plugins/otmmo/discord.php", "method": "GET" },
+		"Discord: vuelta": { "pattern": "/discord/vuelta", "file": "plugins/otmmo/discord.php", "method": "GET" },
 		"Cambios": { "pattern": "/cambios", "file": "plugins/otmmo/cambios.php", "method": "GET" },
 		"Cambios (MyAAC)": { "redirect_from": "/changelog", "redirect_to": "cambios" },
 		"Cambios (MyAAC, guion)": { "redirect_from": "/change-log", "redirect_to": "cambios" },

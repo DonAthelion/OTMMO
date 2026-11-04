@@ -46,6 +46,14 @@ const TABLAS = [
     expira INT NOT NULL,
     KEY discord_id (discord_id)
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+  // Acceso cerrado (server/scripts/acceso.lua): quién puede entrar al mundo. origen «panel» (alta a mano en /ot-admin)
+  // o «rol» (lo mantiene juego.js con el rol Tester: alta al tenerlo, baja al perderlo).
+  `CREATE TABLE IF NOT EXISTS otmmo_testers (
+    discord_id VARCHAR(24) NOT NULL PRIMARY KEY,
+    origen VARCHAR(8) NOT NULL DEFAULT 'panel',
+    nombre VARCHAR(64) NOT NULL DEFAULT '',
+    alta INT NOT NULL DEFAULT 0
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
   // Cuenta del juego ↔ usuario de Discord (una y una). La escribe el juego; /desvincular la borra.
   `CREATE TABLE IF NOT EXISTS otmmo_discord_vinculos (
     account_id INT NOT NULL PRIMARY KEY,

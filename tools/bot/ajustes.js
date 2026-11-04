@@ -18,6 +18,7 @@ module.exports = {
   // llega con la próxima actualización.
   VINCULAR: process.env.FARO_VINCULAR === '1' ? true : process.env.FARO_VINCULAR === '0' ? false : 'auto',
   CODIGO_MINUTOS: 10,
+  ROL_TESTER: '1567632266400899202', // rol «Tester»: quien lo tiene entra al mundo con el acceso cerrado (otmmo_testers)
   ROLES_CADA_MS: 5 * 60_000, // repaso de roles de clase de las cuentas vinculadas
   VINCULOS_CADA_MS: 15_000, // vínculos nuevos hechos en el juego
 

@@ -18,6 +18,10 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs
 
+# Roadmap 0.5: las cuentas nuevas se crean en la web con Discord (web/portada/plugin/otmmo/discord.php); el cliente
+# solo crea personajes en cuentas que ya existen. DISCORD_OBLIGATORIO=0 lo vuelve a abrir.
+DISCORD_OBLIGATORIO = os.environ.get("DISCORD_OBLIGATORIO", "1") != "0"
+
 import pymysql
 
 DB = dict(
@@ -377,6 +381,9 @@ def handle(req, ip):
         ok = sum(reqs.values())
         return {"PasswordValid": all(reqs.values()), "PasswordRequirements": reqs,
                 "PasswordStrength": ok, "PasswordStrengthColor": "#76EE00" if ok == 5 else "#EC644B"}
+    if kind == "createaccountandcharacter" and DISCORD_OBLIGATORIO:
+        return {"Success": False, "errorCode": 1,
+                "errorMessage": "Las cuentas de Valdren van ligadas a Discord: créala en valdren-online.com/account/create."}
     if kind == "createaccountandcharacter":
         err = create(str(req.get("EMail", "")).strip().lower(), str(req.get("Password", "")),
                      str(req.get("CharacterName", "")).strip(), str(req.get("CharacterSex", "")).lower(),

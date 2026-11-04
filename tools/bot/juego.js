@@ -279,6 +279,21 @@ module.exports = function juego(ctx) {
     for (const f of filas) { ultimoVinculo = Math.max(ultimoVinculo, f.fecha); vistos.delete(f.discord_id); await rolesDe(b, f.discord_id, true); }
   }
 
+  // Rol Tester → otmmo_testers (origen «rol»). Las altas del panel (origen «panel») no se tocan.
+  async function repasoTesters() {
+    const b = await bdONada();
+    const r = b && guild.roles.cache.get(ajustes.ROL_TESTER);
+    if (!r) return;
+    await guild.members.fetch();
+    const ahora = Math.floor(Date.now() / 1000);
+    const ids = [...r.members.keys()];
+    for (const [id, m] of r.members) {
+      await b.query("INSERT INTO otmmo_testers (discord_id, origen, nombre, alta) VALUES (?, 'rol', ?, ?) ON DUPLICATE KEY UPDATE nombre = VALUES(nombre)", [id, m.user.username.slice(0, 64), ahora]);
+    }
+    if (ids.length) await b.query("DELETE FROM otmmo_testers WHERE origen = 'rol' AND discord_id NOT IN (?)", [ids]);
+    else await b.query("DELETE FROM otmmo_testers WHERE origen = 'rol'");
+  }
+
   async function repasoRoles() {
     const b = await bdONada();
     if (!b) return;
@@ -415,6 +430,8 @@ module.exports = function juego(ctx) {
       cada(ajustes.CRONICAS_CADA_MS, leerCronicas);
       cada(ajustes.VINCULOS_CADA_MS, vinculosNuevos);
       cada(ajustes.ROLES_CADA_MS, repasoRoles);
+      cada(ajustes.ROLES_CADA_MS, repasoTesters);
+      await repasoTesters().catch((e) => console.error('[juego] testers', e.message));
       await vinculosNuevos().catch(() => {});
     },
     parar() { temporizadores.forEach(clearInterval); },

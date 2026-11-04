@@ -89,6 +89,25 @@ $esPremium = otmmo_es_premium($cuentaId);
 		<div><dt>Personajes</dt><dd><span class="cifra"><?= count($personajes) ?></span> de <span class="cifra"><?= $limite ?></span></dd></div>
 	</dl>
 
+	<?php [$discordId, $esTester] = otmmo_discord_estado($cuentaId); $discordAviso = otmmo_discord_aviso($_GET['discord'] ?? null); ?>
+	<section class="bloque" aria-labelledby="t-discord">
+		<header class="bloque-cab">
+			<h2 id="t-discord">Discord</h2>
+		</header>
+		<?php if ($discordAviso): ?>
+		<p class="aviso <?= ($_GET['discord'] ?? '') === 'ok' ? 'aviso-exito' : 'aviso-error' ?>" role="status"><?= oe($discordAviso) ?></p>
+		<?php endif; ?>
+		<?php if ($discordId): ?>
+		<p>Tu cuenta está ligada<?= getSession('discord_nombre') ? ' a <strong>' . oe(getSession('discord_nombre')) . '</strong>' : '' ?>.
+			<?= $esTester ? 'Tienes acceso de tester.' : 'Todavía no tienes acceso de tester: pídelo en nuestro Discord.' ?></p>
+		<?php else: ?>
+		<p class="tenue">Valdren está en pruebas cerradas: para entrar al juego, liga tu cuenta con Discord y pide acceso de tester.</p>
+		<div class="acciones">
+			<a class="boton boton-pri" href="<?= oe(getLink('discord/entrar') . '?para=ligar') ?>">Ligar con Discord</a>
+		</div>
+		<?php endif; ?>
+	</section>
+
 	<?php /* --- Portador de Luz (bloque propio, 31-oct) --- */ ?>
 	<section class="bloque" aria-labelledby="t-portador">
 		<header class="bloque-cab">

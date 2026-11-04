@@ -14,6 +14,27 @@ if ($logged) {
 	exit;
 }
 
+// Discord obligatorio (Roadmap 0.5): primero «Continuar con Discord» (discord.php?para=crear), luego el formulario.
+$dc = json_decode((string)getSession('discord_nuevo'), true);
+if (!is_array($dc) || empty($dc['id']) || time() - (int)($dc['t'] ?? 0) > 1800) $dc = null;
+if (!$dc) {
+	$aviso = otmmo_discord_aviso($_GET['discord'] ?? null);
+	?>
+<div class="formulario-pagina">
+	<header class="cab-pagina">
+		<h1>Crear cuenta</h1>
+		<p class="bajada">Las cuentas de Valdren van ligadas a Discord. Primero conecta el tuyo; después eliges email, contraseña y personaje.</p>
+	</header>
+	<?php if ($aviso): ?><p class="aviso aviso-error" role="alert"><?= oe($aviso) ?></p><?php endif; ?>
+	<div class="acciones">
+		<a class="boton boton-pri" href="<?= oe(getLink('discord/entrar') . '?para=crear') ?>">Continuar con Discord</a>
+	</div>
+	<p class="nota">Solo pedimos tu nombre de usuario de Discord; nada de tus mensajes ni servidores. ¿Ya tienes cuenta? <a href="<?= oe(getLink('account/manage')) ?>">Inicia sesión</a>.</p>
+</div>
+	<?php
+	return;
+}
+
 $v = ['email' => '', 'nombre' => '', 'sexo' => '', 'clase' => ''];
 $err = [];
 if (isRequestMethod('post')) {
@@ -42,9 +63,12 @@ if (isRequestMethod('post')) {
 			$st->execute([otmmo_nombre_cuenta($v['email']), $v['email'], sha1($pw), time(), time()]);
 			$cuentaId = (int)$db->lastInsertId();
 			otmmo_insertar_personaje($cuentaId, $v['nombre'], $v['sexo'], $v['clase']);
+			$db->prepare('INSERT INTO `otmmo_discord_vinculos` (`account_id`, `discord_id`, `fecha`) VALUES (?, ?, ?)')
+				->execute([$cuentaId, (string)$dc['id'], time()]);
 			$db->commit();
 			otmmo_registros_ip($ip, true);
 			otmmo_iniciar_sesion($cuentaId, $pw);
+			unsetSession('discord_nuevo');
 			header('Location: ' . getLink('account/manage') . '?creada=1');
 			exit;
 		} catch (PDOException $ex) {
@@ -67,7 +91,7 @@ $describe = fn(string $campo, string $ayuda = '') => ' aria-describedby="' . tri
 <div class="formulario-pagina">
 	<header class="cab-pagina">
 		<h1>Crear cuenta</h1>
-		<p class="bajada">Tu cuenta y tu primer personaje. Entras al juego con este email y esta contraseña.</p>
+		<p class="bajada">Tu cuenta y tu primer personaje. Entras al juego con este email y esta contraseña. Discord: <strong><?= oe($dc['nombre'] ?: 'conectado') ?></strong>.</p>
 	</header>
 
 	<?php if (isset($err['general'])): ?>

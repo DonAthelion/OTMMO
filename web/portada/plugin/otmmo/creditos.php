@@ -73,6 +73,20 @@ uksort($porAutor, 'strcasecmp');
 </section>
 <?php endif; ?>
 
+<section class="bloque" aria-labelledby="t-musica">
+	<header class="bloque-cab"><h2 id="t-musica">Música</h2></header>
+	<ul class="prosa" style="margin-top: 12px">
+		<li>Pantalla de título: <span class="fuerte">Leap Into Eternity (Live Orchestra)</span> de Matthew Pablo,
+			<a href="https://opengameart.org/content/leap-into-eternity-live-orchestra" rel="noopener">OpenGameArt</a>, licencia
+			<a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener license">CC BY 3.0</a>, con
+			<span class="fuerte">Horny</span> de Of Far Different Nature (<a href="https://fardifferent.carrd.co/" rel="noopener">fardifferent.carrd.co</a>),
+			<a href="https://opengameart.org/content/horny" rel="noopener">OpenGameArt</a>, licencia
+			<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>.
+			Mezcla y bucle: <a href="https://opengameart.org/content/leap-into-eternity-matthew-pablo-of-far-different-nature" rel="noopener">OpenGameArt</a>.
+			Cambios para el juego: volumen más bajo y recodificación.</li>
+	</ul>
+</section>
+
 <section class="bloque" aria-labelledby="t-otros">
 	<header class="bloque-cab"><h2 id="t-otros">Otros</h2></header>
 	<ul class="prosa" style="margin-top: 12px">

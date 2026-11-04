@@ -582,3 +582,33 @@ function otmmo_portador_canjear(int $cuentaId, string $codigo, string $ip): arra
 		return [false, 'Ahora mismo no se pueden canjear códigos. Inténtalo más tarde.'];
 	}
 }
+
+// --- Discord (discord.php): textos de ?discord=… y estado del vínculo ---------------------------------------------
+function otmmo_discord_aviso(?string $codigo): ?string
+{
+	return [
+		'ok' => 'Listo: tu cuenta quedó ligada a tu Discord.',
+		'usado' => 'Ese Discord ya está ligado a otra cuenta de Valdren. Inicia sesión con esa cuenta.',
+		'cancelado' => 'Cancelaste el acceso con Discord.',
+		'caducado' => 'El enlace caducó. Vuelve a intentarlo.',
+		'sesion' => 'Inicia sesión primero.',
+		'error' => 'Discord no respondió. Vuelve a intentarlo en un momento.',
+		'apagado' => 'El acceso con Discord no está disponible ahora mismo.',
+	][$codigo ?? ''] ?? null;
+}
+
+/** [discord_id|null, es_tester] de una cuenta. */
+function otmmo_discord_estado(int $cuentaId): array
+{
+	global $db;
+	$st = $db->prepare('SELECT v.`discord_id`, (t.`discord_id` IS NOT NULL) AS `tester` FROM `otmmo_discord_vinculos` v'
+		. ' LEFT JOIN `otmmo_testers` t ON t.`discord_id` = v.`discord_id` WHERE v.`account_id` = ?');
+	try {
+		$st->execute([$cuentaId]);
+		$f = $st->fetch(PDO::FETCH_ASSOC);
+	} catch (PDOException $e) {
+		$f = false; // otmmo_testers aún no existe (la crean el bot o el juego)
+	}
+	return $f ? [$f['discord_id'], (bool)$f['tester']] : [null, false];
+}
+

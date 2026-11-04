@@ -257,6 +257,10 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      # Entrar con Discord (plugin/otmmo/discord.php): la misma aplicación de Discord que el panel. Redirect registrado:
+      # https://valdren-online.com/discord/vuelta
+      DISCORD_CLIENT_ID: ${DISCORD_CLIENT_ID:-}
+      DISCORD_CLIENT_SECRET: ${DISCORD_CLIENT_SECRET:-}
 
   # Bot de Discord «El Faro» (tools/bot): atiende los botones de reglas, roles y tickets, y pasa #novedades a la web
   # (tools/bot/noticias.js: escribe myaac_news en la BD y las imágenes en /var/lib/otmmo-noticias, que sirve la portada).

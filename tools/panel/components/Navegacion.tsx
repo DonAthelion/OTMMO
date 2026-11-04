@@ -10,6 +10,7 @@ const ITEMS: Item[] = [
   { href: "/personajes", texto: "Personajes", min: "viewer" },
   { href: "/cuentas", texto: "Cuentas", min: "viewer" },
   { href: "/baneos", texto: "Baneos", min: "viewer" },
+  { href: "/testers", texto: "Testers", min: "viewer" },
   { href: "/fotos", texto: "Fotos", min: "moderar" },
   { href: "/tocadiscos", texto: "Tocadiscos", min: "moderar" },
   { href: "/equipo", texto: "Equipo", min: "viewer" },
