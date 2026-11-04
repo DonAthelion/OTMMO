@@ -662,13 +662,7 @@ habilidad({ id = 388, nombre = "Barrido", palabras = "barrido", nivel = 10, mana
 habilidad({ id = 389, nombre = "Bengala", palabras = "bengala", nivel = 5, mana = 10, espera = 2, grupo = "support", aprende = true, rama = "",
 	texto = "Enciendes una bengala de ceniza que te alumbra 10 min.",
 	f = function(p)
-		local c = Condition(CONDITION_LIGHT)
-		c:setParameter(CONDITION_PARAM_LIGHT_LEVEL, 7)
-		c:setParameter(CONDITION_PARAM_LIGHT_COLOR, 199)
-		c:setParameter(CONDITION_PARAM_TICKS, 10 * 60 * 1000)
-		p:addCondition(c)
-		p:getPosition():sendMagicEffect(CONST_ME_FIREAREA)
-		return true
+		return Utilidad.luz(p, false, 199, CONST_ME_FIREAREA) -- luz pequeña (clases/utilidad.lua)
 	end })
 
 habilidad({ id = 390, nombre = "Tiro al Pie", palabras = "tiro al pie", nivel = 8, mana = 15, espera = 10, grupo = "attack",

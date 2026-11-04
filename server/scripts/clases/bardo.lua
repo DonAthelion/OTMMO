@@ -336,15 +336,10 @@ cancion({ id = 356, nombre = "Himno de Alivio", palabras = "himno de alivio", se
 
 -- De clase (nivel 5-100, maestro: maestro_precios.lua) -------------------------------------------------------------
 cancion({ id = 357, nombre = "Nota de Luz", palabras = "nota de luz", seq = "UDU", nivel = 5, mana = 10, espera = 2,
-	grupo = "support", aprende = true, rama = "", texto = "Una nota que queda brillando a tu alrededor 10 min.",
+	grupo = "support", aprende = true, rama = "", texto = "Una nota que queda brillando a tu alrededor (10 min; 20 y más luz con Disonancia o Himno).",
 	f = function(p, ctx, m)
-		local c = Condition(CONDITION_LIGHT)
-		c:setParameter(CONDITION_PARAM_LIGHT_LEVEL, 7)
-		c:setParameter(CONDITION_PARAM_LIGHT_COLOR, 210)
-		c:setParameter(CONDITION_PARAM_TICKS, 10 * 60 * 1000)
-		p:addCondition(c)
-		ef(p:getPosition(), CONST_ME_SOUND_WHITE)
-		return true
+		local magia = ({ disonancia = true, himno = true })[Bardo.familiaRama(p) or ""] -- luz grande; Canción de Guerra o sin rama: pequeña
+		return Utilidad.luz(p, magia, 210, CONST_ME_SOUND_WHITE)
 	end })
 
 cancion({ id = 358, nombre = "Pulla", palabras = "pulla", seq = "LRL", nivel = 8, mana = 10, espera = 10, grupo = "attack",

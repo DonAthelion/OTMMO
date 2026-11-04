@@ -186,18 +186,12 @@ local function nv(c)
 	return c:getLevel()
 end
 
--- 271 Luz Arcana (nv 5): luz alrededor durante 10 min.
+-- 271 Luz Arcana (nv 5): luz grande, 20 min.
 do
 	local spell = Spell("instant")
 	function spell.onCastSpell(creature, variant)
 		if not Lanzamiento.permitir(creature) then return false end
-		local c = Condition(CONDITION_LIGHT)
-		c:setParameter(CONDITION_PARAM_LIGHT_LEVEL, 8)
-		c:setParameter(CONDITION_PARAM_LIGHT_COLOR, 215)
-		c:setParameter(CONDITION_PARAM_TICKS, 10 * 60 * 1000)
-		creature:addCondition(c)
-		creature:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
-		return true
+		return Utilidad.luz(creature, true, 215, CONST_ME_MAGIC_BLUE) -- luz grande (clases/utilidad.lua)
 	end
 	regH(spell, { nombre = "Luz Arcana", palabras = "luz arcana", grupo = "support", id = 271, nivel = 5, espera = 2, mana = 10 })
 end

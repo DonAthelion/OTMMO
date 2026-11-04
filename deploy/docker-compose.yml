@@ -264,6 +264,8 @@ services:
   # Antes de la primera vez: install -d -o 1000 -g 1000 -m 755 /var/lib/otmmo-noticias   (uid del usuario node)
   # Levantar SOLO este servicio: docker compose -p otmmo -f deploy/docker-compose.yml --env-file deploy/.env --profile bot up -d --no-deps --build bot
   bot:
+      # Roadmap público (/roadmap): roadmap.json + capturas. Se actualiza sin recompilar (plugin/otmmo/roadmap.php).
+      - /var/lib/otmmo-roadmap:/var/www/html/images/roadmap:ro
     build: ../tools/bot
     profiles: [bot]
     restart: unless-stopped

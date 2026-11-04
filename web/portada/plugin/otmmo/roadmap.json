@@ -1,0 +1,769 @@
+{
+  "actualizado": "2026-11-04",
+  "ahora": {
+    "trabajando": [
+      {
+        "titulo": "Mantener este Roadmap al día",
+        "detalle": "Cada entrega actualiza su tarjeta, las tareas y las capturas.",
+        "tarjeta": "roadmap-publico"
+      }
+    ],
+    "entregado": [
+      {
+        "titulo": "Roadmap público en la web",
+        "fecha": "2026-11-04",
+        "tarjeta": "roadmap-publico"
+      },
+      {
+        "titulo": "Minimapa del mundo con El Lomo y la Galería del Turbal",
+        "fecha": "2026-11-04",
+        "tarjeta": "calzada-vieja"
+      },
+      {
+        "titulo": "Calzada Vieja: El Lomo y la Galería del Turbal en el mundo",
+        "fecha": "2026-11-03",
+        "tarjeta": "calzada-vieja"
+      }
+    ]
+  },
+  "versiones": [
+    {
+      "id": "0.5",
+      "nombre": "Acceso cerrado",
+      "meta": "Ordenar la casa: solo testers invitados, cuentas seguras y lo terminado, publicado."
+    },
+    {
+      "id": "0.6",
+      "nombre": "Alfa 1-30",
+      "meta": "Las tres primeras regiones con pisos y cosas que hacer, probadas por grupos de testers."
+    },
+    {
+      "id": "0.7",
+      "nombre": "Contenido 30-100",
+      "meta": "El resto del mundo al mismo nivel, gremios con valor y PvP organizado."
+    },
+    {
+      "id": "0.8",
+      "nombre": "Endgame",
+      "meta": "Raids que se van liberando, guildhouses en disputa, reputaciones y un motivo para volver cada semana."
+    },
+    {
+      "id": "1.0",
+      "nombre": "Lanzamiento",
+      "meta": "Valdren abierto: campaña, cinemáticas y pulido final."
+    }
+  ],
+  "categorias": [
+    "Mundo",
+    "Clases",
+    "Combate",
+    "Oficios",
+    "Gremios",
+    "PvP",
+    "Dungeons y Raids",
+    "Comunidad",
+    "Infraestructura"
+  ],
+  "tarjetas": [
+    {
+      "id": "roadmap-publico",
+      "version": "0.5",
+      "categoria": "Comunidad",
+      "estado": "en-curso",
+      "imagen": "arte:faro-vigilia.png",
+      "titulo": "Roadmap público",
+      "resumen": "Esta página: en qué se trabaja, qué se entrega y qué viene.",
+      "tareas": [
+        [
+          "Diseño de la página",
+          true
+        ],
+        [
+          "Datos de todas las versiones",
+          true
+        ],
+        [
+          "Publicar en valdren-online.com/roadmap",
+          true
+        ],
+        [
+          "Actualizarla con cada entrega",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "acceso-testers",
+      "version": "0.5",
+      "categoria": "Infraestructura",
+      "estado": "planeado",
+      "imagen": "arte:faro-vigilia.png",
+      "titulo": "Acceso solo para testers",
+      "resumen": "Se entra con Discord, y solo quien está en la lista de testers o tiene el rol «Tester».",
+      "tareas": [
+        [
+          "Entrar y crear cuenta con Discord (obligatorio)",
+          false
+        ],
+        [
+          "Lista de testers en el panel",
+          false
+        ],
+        [
+          "Rol «Tester» de Discord da acceso",
+          false
+        ],
+        [
+          "Pantalla «pruebas cerradas» y lista de espera",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "seguridad",
+      "version": "0.5",
+      "categoria": "Infraestructura",
+      "estado": "planeado",
+      "imagen": "arte:atlas-valdren.png",
+      "titulo": "Cuentas seguras",
+      "resumen": "Contraseñas con Argon2, fuera las cuentas de prueba y los comandos de pruebas cerrados.",
+      "tareas": [
+        [
+          "Contraseñas con Argon2",
+          false
+        ],
+        [
+          "Quitar cuentas de prueba y administración vieja",
+          false
+        ],
+        [
+          "Cerrar comandos de pruebas",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "utilidad",
+      "version": "0.5",
+      "categoria": "Clases",
+      "estado": "en-pruebas",
+      "imagen": "arte:clase-druida.png",
+      "titulo": "Hechizos de utilidad",
+      "resumen": "Luz pequeña y grande para cada clase, el Torbellino para subir y bajar pisos y Rastrear para el Cazador.",
+      "detalle": "El Torbellino deja un remolino 30 s: cualquiera que esté encima mirando un desnivel salta un piso. Rastrear marca 6 s unas huellas hacia un jugador.",
+      "tareas": [
+        [
+          "Luces de las 7 clases",
+          true
+        ],
+        [
+          "Torbellino",
+          true
+        ],
+        [
+          "Rastrear",
+          true
+        ],
+        [
+          "Probado en el servidor de pruebas",
+          true
+        ],
+        [
+          "Publicado",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "calzada-vieja",
+      "version": "0.5",
+      "categoria": "Mundo",
+      "estado": "en-curso",
+      "imagen": "rm:lomo.jpg",
+      "titulo": "Calzada Vieja: verticalidad piloto",
+      "resumen": "La primera zona con montes de varios pisos, cuevas con atajos y campamentos con misiones.",
+      "capturas": [
+        "rm:lomo.jpg",
+        "rm:rastrojo.png",
+        "rm:turbal.jpg"
+      ],
+      "tareas": [
+        [
+          "El Lomo: terraza y cima",
+          true
+        ],
+        [
+          "Galería del Turbal (cueva de dos pisos)",
+          true
+        ],
+        [
+          "Colonos del Rastrojo y su cadena",
+          true
+        ],
+        [
+          "Desertores «Sin Bandera» en la cima",
+          false
+        ],
+        [
+          "La cartógrafa y la Madre del Turbal",
+          false
+        ],
+        [
+          "Libres de Hondahierro",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "mundo-1-30",
+      "version": "0.6",
+      "categoria": "Mundo",
+      "estado": "planeado",
+      "imagen": "arte:region-tierras-altas.png",
+      "titulo": "Pisos y vida en las regiones 1-30",
+      "resumen": "Lo aprendido en la Calzada Vieja, en orden: Bosque del Tuerto, Tierras Altas y Marismas de Cenagal.",
+      "tareas": [
+        [
+          "Bosque del Tuerto (1-10)",
+          false
+        ],
+        [
+          "Tierras Altas (10-20)",
+          false
+        ],
+        [
+          "Marismas de Cenagal (20-30)",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "pruebas-1-30",
+      "version": "0.6",
+      "categoria": "Combate",
+      "estado": "planeado",
+      "imagen": "arte:clase-guardian.png",
+      "titulo": "Pruebas con grupos de testers",
+      "resumen": "Grupos reales en las dungeons 1-30 para medir experiencia por hora, cantidad de monstruos y daño de las 7 clases.",
+      "tareas": [
+        [
+          "Fortaleza de los Bandidos",
+          false
+        ],
+        [
+          "Gorruk",
+          false
+        ],
+        [
+          "Abadía Sumergida",
+          false
+        ],
+        [
+          "Ajuste de experiencia y densidad",
+          false
+        ],
+        [
+          "Ajuste de las 7 clases",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "titulos",
+      "version": "0.6",
+      "categoria": "Comunidad",
+      "estado": "planeado",
+      "imagen": "arte:clase-bardo.png",
+      "titulo": "Títulos bajo el nombre",
+      "resumen": "El título elegido y el gremio se ven debajo del nombre del personaje, como en WoW.",
+      "tareas": [
+        [
+          "Título de logros elegible",
+          true
+        ],
+        [
+          "Título y gremio dibujados bajo el nombre",
+          false
+        ],
+        [
+          "Títulos de PvP y de raid",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "cinematica-creacion",
+      "version": "0.6",
+      "categoria": "Comunidad",
+      "estado": "planeado",
+      "imagen": "arte:faro-vigilia.png",
+      "titulo": "Cinemática de creación de personaje",
+      "resumen": "Al estilo de las del SNES: ilustraciones en pixel art y texto que cuenta la llegada a Vigilia.",
+      "tareas": [
+        [
+          "Visor de cinemáticas (imagen, texto letra a letra, saltar)",
+          false
+        ],
+        [
+          "6-8 ilustraciones",
+          false
+        ],
+        [
+          "Texto y música",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "musica",
+      "version": "0.6",
+      "categoria": "Comunidad",
+      "estado": "planeado",
+      "imagen": "arte:faro-vigilia.png",
+      "titulo": "Música de login y de las zonas",
+      "resumen": "Un tema para la pantalla de entrada y ambiente por región, con licencia que permita usarlo en el juego.",
+      "tareas": [
+        [
+          "Elegir la fuente y la licencia",
+          false
+        ],
+        [
+          "Tema de la pantalla de login",
+          false
+        ],
+        [
+          "Ambiente por región",
+          false
+        ],
+        [
+          "Créditos en la web",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "minijuegos",
+      "version": "0.6",
+      "categoria": "Oficios",
+      "estado": "planeado",
+      "imagen": "arte:gremio-salon.png",
+      "titulo": "Minijuegos de crafteo",
+      "resumen": "Opcionales en cada mesa: cuanto mejor lo haces, mejor calidad sale. Si lo saltas, calidad normal.",
+      "tareas": [
+        [
+          "Herrería: golpear al rojo",
+          false
+        ],
+        [
+          "Alquimia: el color justo",
+          false
+        ],
+        [
+          "Carpintería: seguir la veta",
+          false
+        ],
+        [
+          "Sastrería: puntadas a ritmo",
+          false
+        ],
+        [
+          "Cocina: sacar a tiempo",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "subastas",
+      "version": "0.6",
+      "categoria": "Oficios",
+      "estado": "planeado",
+      "imagen": "arte:gremio-salon.png",
+      "titulo": "Casa de subastas",
+      "resumen": "El tablón del mercado pasa a ser una casa de subastas estilo WoW: búsqueda, filtros, puja y compra directa.",
+      "tareas": [
+        [
+          "Búsqueda y filtros",
+          false
+        ],
+        [
+          "Puja y compra directa",
+          false
+        ],
+        [
+          "Depósito y comisión",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "web",
+      "version": "0.6",
+      "categoria": "Comunidad",
+      "estado": "planeado",
+      "imagen": "arte:atlas-valdren.png",
+      "titulo": "Sitio web al día y Discord",
+      "resumen": "Cada página revisada contra el juego real, capturas nuevas y Discord en la web y en la cuenta.",
+      "tareas": [
+        [
+          "Revisar todas las páginas",
+          false
+        ],
+        [
+          "Botón de Discord y vínculo en Mi cuenta",
+          false
+        ],
+        [
+          "Capturas actuales",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "ulric",
+      "version": "0.6",
+      "categoria": "Comunidad",
+      "estado": "planeado",
+      "imagen": "arte:faro-vigilia.png",
+      "titulo": "Ulric explica Valdren",
+      "resumen": "El Viejo Ulric, pregonero de Vigilia, en un vídeo de qué es Valdren y en videoguías con capturas actuales.",
+      "tareas": [
+        [
+          "Vídeo «Qué es Valdren»",
+          false
+        ],
+        [
+          "Guía: primeros pasos",
+          false
+        ],
+        [
+          "Guía: tu clase",
+          false
+        ],
+        [
+          "Guía: oficios",
+          false
+        ],
+        [
+          "Guía: dungeons y gremios",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "marketing",
+      "version": "0.6",
+      "categoria": "Comunidad",
+      "estado": "planeado",
+      "imagen": "arte:faro-vigilia.png",
+      "titulo": "Campaña en redes",
+      "resumen": "Cuentas de Valdren en redes, publicaciones y reels automáticos que se aprueban por semana.",
+      "tareas": [
+        [
+          "Crear cuentas (TikTok, YouTube, Instagram, X, Facebook)",
+          false
+        ],
+        [
+          "Calendario semanal con aprobación",
+          false
+        ],
+        [
+          "Reels automáticos de Ulric",
+          false
+        ],
+        [
+          "Devlog semanal en Twitch y Kick",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "mundo-30-100",
+      "version": "0.7",
+      "categoria": "Mundo",
+      "estado": "planeado",
+      "imagen": "arte:region-mesetas-del-viento-roto.png",
+      "titulo": "Pisos y vida en las regiones 30-100",
+      "resumen": "Las siete regiones restantes, en orden de nivel.",
+      "tareas": [
+        [
+          "Costa de las Campanas",
+          false
+        ],
+        [
+          "Cicatriz de Vidrio",
+          false
+        ],
+        [
+          "Isla de la Raíz Antigua",
+          false
+        ],
+        [
+          "Bóvedas de Micelio",
+          false
+        ],
+        [
+          "Mesetas del Viento Roto",
+          false
+        ],
+        [
+          "Ruinas de Ardamar",
+          false
+        ],
+        [
+          "Umbral de Brasa",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "gremios-v2",
+      "version": "0.7",
+      "categoria": "Gremios",
+      "estado": "planeado",
+      "imagen": "arte:gremio-salon.png",
+      "titulo": "Gremios con valor",
+      "resumen": "Nivel de gremio, bufos pequeños por pertenecer, emblema propio y banco común.",
+      "tareas": [
+        [
+          "Nivel de gremio por actividad",
+          false
+        ],
+        [
+          "Bufos de experiencia y economía",
+          false
+        ],
+        [
+          "Emblema subido como imagen, con revisión",
+          false
+        ],
+        [
+          "Banco del gremio",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "campos-batalla",
+      "version": "0.7",
+      "categoria": "PvP",
+      "estado": "planeado",
+      "imagen": "arte:region-cicatriz-de-vidrio.png",
+      "titulo": "Campos de batalla y arenas",
+      "resumen": "Arenas en el Coliseo de Vigilia y campos de batalla con objetivos a los que te unes desde cualquier lugar.",
+      "tareas": [
+        [
+          "Arenas 2v2, 3v3 y 4v4",
+          true
+        ],
+        [
+          "Publicar arenas",
+          false
+        ],
+        [
+          "Campo: la reliquia",
+          false
+        ],
+        [
+          "Campo: dominación",
+          false
+        ],
+        [
+          "Campo: el carro",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "equipo-bufos",
+      "version": "0.7",
+      "categoria": "Combate",
+      "estado": "planeado",
+      "imagen": "arte:clase-gunslinger.png",
+      "titulo": "Sets de equipo y bufos visibles",
+      "resumen": "Bonos por llevar piezas del mismo set y todos los bufos (comida, frascos, gremio) en la barra.",
+      "tareas": [
+        [
+          "Sets con bonos",
+          false
+        ],
+        [
+          "Bufos en la barra",
+          false
+        ],
+        [
+          "Activas de talentos filas 4 y 7",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "raid-farero",
+      "version": "0.8",
+      "categoria": "Dungeons y Raids",
+      "estado": "en-pruebas",
+      "imagen": "arte:faro-vigilia.png",
+      "titulo": "Raid 1: El Primer Farero",
+      "resumen": "10 jugadores. Construida; se enciende cuando el servidor esté listo para las pruebas.",
+      "tareas": [
+        [
+          "Construida",
+          true
+        ],
+        [
+          "Prueba con testers",
+          false
+        ],
+        [
+          "Liberada",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "raid-ciudadela",
+      "version": "0.8",
+      "categoria": "Dungeons y Raids",
+      "estado": "en-curso",
+      "imagen": "arte:region-costa-de-las-campanas.png",
+      "titulo": "Raid 2: Ciudadela del Faro Muerto",
+      "resumen": "20 jugadores en cuatro alas que se van liberando con el tiempo.",
+      "tareas": [
+        [
+          "Ala 1: La Escollera",
+          true
+        ],
+        [
+          "Ala 2",
+          false
+        ],
+        [
+          "Torre",
+          false
+        ],
+        [
+          "Linterna",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "raid-pozo",
+      "version": "0.8",
+      "categoria": "Dungeons y Raids",
+      "estado": "planeado",
+      "imagen": "arte:region-umbral-de-brasa.png",
+      "titulo": "Raid 3: La Voz del Pozo",
+      "resumen": "La tercera raid, en diseño.",
+      "tareas": [
+        [
+          "Diseño",
+          false
+        ],
+        [
+          "Construcción",
+          false
+        ],
+        [
+          "Liberada",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "guildhouses",
+      "version": "0.8",
+      "categoria": "Gremios",
+      "estado": "planeado",
+      "imagen": "arte:gremio-salon.png",
+      "titulo": "Guildhouses en disputa",
+      "resumen": "Casas de gremio que se conquistan cada semana. Debajo de cada una, una dungeon solo para sus dueños, con diarias.",
+      "tareas": [
+        [
+          "Estudio de casas de Tibia y la WoE de Ragnarok",
+          false
+        ],
+        [
+          "Diseño del asedio semanal",
+          false
+        ],
+        [
+          "Guildhouses en el mapa",
+          false
+        ],
+        [
+          "Dungeon bajo la guildhouse con diarias",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "reputaciones",
+      "version": "0.8",
+      "categoria": "Mundo",
+      "estado": "planeado",
+      "imagen": "arte:region-ruinas-de-ardamar.png",
+      "titulo": "Reputaciones y facciones",
+      "resumen": "Las facciones de Valdren, con rangos, recompensas y monturas. Primero se diseñan por completo.",
+      "tareas": [
+        [
+          "Diseño completo",
+          false
+        ],
+        [
+          "Construcción",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "bucle-semanal",
+      "version": "0.8",
+      "categoria": "Dungeons y Raids",
+      "estado": "planeado",
+      "imagen": "arte:region-isla-de-la-raiz-antigua.png",
+      "titulo": "Bucle semanal y jefes de mundo",
+      "resumen": "Encargos diarios, heroica destacada de la semana, jefes de mundo con aviso en Discord y Almas para el equipo.",
+      "tareas": [
+        [
+          "Encargos diarios de nivel 100",
+          false
+        ],
+        [
+          "Heroica destacada",
+          false
+        ],
+        [
+          "Jefes de mundo",
+          false
+        ],
+        [
+          "Almas",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "lanzamiento",
+      "version": "1.0",
+      "categoria": "Comunidad",
+      "estado": "planeado",
+      "imagen": "arte:atlas-valdren.png",
+      "titulo": "Lanzamiento",
+      "resumen": "Apertura con lista de espera, campaña final y cinemáticas de las raids.",
+      "tareas": [
+        [
+          "Cinemáticas de entrada a las raids",
+          false
+        ],
+        [
+          "Campaña de lanzamiento",
+          false
+        ],
+        [
+          "Apertura",
+          false
+        ]
+      ]
+    }
+  ]
+}

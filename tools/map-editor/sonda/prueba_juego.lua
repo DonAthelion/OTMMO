@@ -305,6 +305,14 @@ function qa.onSay(player, words, param)
 		log("{} junto {}: {} {}", player:getName(), a[2], tostring(hecho), player:getPosition():toString())
 	elseif c == "donde" then
 		log("{} donde {}", player:getName(), player:getPosition():toString())
+	elseif c == "cancion" then -- !qa cancion id : el efecto de esa canción del Bardo, sin flechas
+		log("{} cancion {}: {}", player:getName(), a[2], tostring(Bardo.CANCIONES[tonumber(a[2])].f(player, {}, 1)))
+	elseif c == "girar" then -- !qa girar n|e|s|o : mirar hacia ahí sin andar (Torbellino)
+		player:setDirection(({ n = DIRECTION_NORTH, e = DIRECTION_EAST, s = DIRECTION_SOUTH, o = DIRECTION_WEST })[a[2]])
+	elseif c == "luz" then
+		local c2 = player:getCondition(CONDITION_LIGHT)
+		local nivel, color = player:getLight()
+		log("{} luz nivel {} color {} quedan {} s", player:getName(), nivel, color, c2 and math.floor(c2:getTicks() / 1000) or 0)
 	elseif c == "npc" then
 		local n = Npc((a[2] or ""):gsub("_", " "))
 		log("{} npc {}: {}", player:getName(), a[2], n and n:getPosition():toString() or "NO EXISTE")

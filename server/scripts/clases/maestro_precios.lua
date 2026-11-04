@@ -25,6 +25,7 @@ Maestro = Maestro or {}
 
 Maestro.HECHIZOS = {
 	guardian = {
+		{ nombre = "Antorcha", nivel = 5, precio = 100 },                             -- luz pequeña (clases/utilidad.lua)
 		{ nombre = "Grito de Guerra", nivel = 15, precio = 400 },                     -- 15 min × 27/min
 		{ nombre = "Embestida", nivel = 20, precio = 550, mision = true },            -- ✦ 20 min × 28/min
 		{ nombre = "Interponerse", nivel = 25, precio = 450 },                        -- 15 min × 30/min
@@ -37,6 +38,8 @@ Maestro.HECHIZOS = {
 		{ nombre = "Prisa", nivel = 20, precio = 420 },                               -- 15 min × 28/min (la suave)
 	},
 	cazador = {
+		{ nombre = "Yesca", nivel = 5, precio = 100 },                                -- luz pequeña (clases/utilidad.lua)
+		{ nombre = "Rastrear", nivel = 12, precio = 300 },                            -- 15 min × 20/min
 		{ nombre = "Trampa de Lazo", nivel = 12, precio = 300 },                       -- 31-oct: 15 min × 20/min
 		{ nombre = "Salto Atr\225s", nivel = 15, precio = 400 },
 		{ nombre = "Marca del Cazador", nivel = 20, precio = 550, mision = true },
@@ -51,6 +54,8 @@ Maestro.HECHIZOS = {
 		{ nombre = "Paso del Rastreador", nivel = 20, precio = 420 },                 -- su «prisa» (31-oct; antes la Prisa)
 	},
 	druida = {
+		{ nombre = "Luz del Bosque", nivel = 5, precio = 100 },                       -- luz grande (clases/utilidad.lua)
+		{ nombre = "Torbellino", nivel = 15, precio = 380 },                          -- 15 min × 25/min
 		{ nombre = "Alimento Silvestre", nivel = 5, precio = 100 },                   -- 15 min × 7/min
 		{ nombre = "Semilla de Vida", nivel = 15, precio = 400 },                     -- 15 min × 27/min
 		{ nombre = "C\237rculo de Sanaci\243n", nivel = 20, precio = 550, mision = true }, -- ✦ 20 min × 28/min
@@ -66,6 +71,8 @@ Maestro.HECHIZOS = {
 		{ nombre = "Bendici\243n del Bosque", nivel = 100, precio = 3000, mision = true }, -- ✦ 30 min × 100/min
 	},
 	brujo = {
+		{ nombre = "Fuego Fatuo", nivel = 5, precio = 100 },                          -- luz grande (clases/utilidad.lua)
+		{ nombre = "Torbellino", nivel = 15, precio = 380 },
 		{ nombre = "Maldici\243n de Debilidad", nivel = 15, precio = 400 },
 		{ nombre = "Miedo", nivel = 20, precio = 550, mision = true },
 		{ nombre = "Zancada del Pozo", nivel = 20, precio = 420 },
@@ -82,6 +89,7 @@ Maestro.HECHIZOS = {
 	-- Bardo (27-oct; clases/bardo.lua): sus hechizos son canciones (también se tocan con Ctrl + flechas)
 	bardo = {
 		{ nombre = "Nota de Luz", nivel = 5, precio = 100 },                          -- 15 min × 7/min
+		{ nombre = "Torbellino", nivel = 15, precio = 380 },                          -- solo Disonancia o Himno (utilidad.lua)
 		{ nombre = "Pulla", nivel = 8, precio = 180 },                                -- 15 min × 12/min
 		{ nombre = "Coro de Guerra", nivel = 12, precio = 300 },                      -- 15 min × 20/min
 		{ nombre = "Grito Agudo", nivel = 15, precio = 400 },                         -- 15 min × 27/min
@@ -119,6 +127,7 @@ Maestro.HECHIZOS = {
 	},
 	hechicero = {
 		{ nombre = "Luz Arcana", nivel = 5, precio = 100 },                           -- 15 min × 7/min
+		{ nombre = "Torbellino", nivel = 15, precio = 380 },
 		{ nombre = "Chispa", nivel = 8, precio = 180 },                               -- 15 min × 12/min
 		{ nombre = "Muro de Fuego", nivel = 12, precio = 300 },                       -- 15 min × 20/min
 		{ nombre = "Parpadeo", nivel = 15, precio = 400 },                            -- 15 min × 27/min

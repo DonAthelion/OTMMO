@@ -48,6 +48,7 @@ $otmmoReglas = (bool)$db->query("SELECT 1 FROM `myaac_pages` WHERE `name` = 'rul
 
 $otmmoNav = [
 	['novedades', 'Noticias', $otmmoEsPortada ? ['novedades', 'cambios'] : ['novedades', 'news', 'cambios']],
+	['roadmap', 'Roadmap', ['roadmap']],
 	['wiki', 'Wiki', ['wiki']],
 	['lore', 'Lore', ['lore']],
 	['atlas', 'Atlas', ['atlas']],
@@ -96,7 +97,7 @@ $otmmoHeroe = otmmo_arte('faro-vigilia.png');
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="<?= oe(BASE_URL . $template_path) ?>/style.css?v=8">
+	<link rel="stylesheet" href="<?= oe(BASE_URL . $template_path) ?>/style.css?v=9">
 	<script>document.documentElement.classList.add('js');window.__otmmoVida=setTimeout(function(){document.documentElement.classList.add('sin-vida');},2500);</script>
 	<script src="<?= oe(BASE_URL . $template_path) ?>/vida.js?v=2" defer></script>
 	<?php if ($otmmoHeroe && $otmmoEsPortada): ?><link rel="preload" as="image" href="<?= oe($otmmoHeroe) ?>"><?php endif; ?>
@@ -290,6 +291,7 @@ $otmmoHeroe = otmmo_arte('faro-vigilia.png');
 				<div><h2>Novedades</h2><ul>
 					<li><a href="<?= oe(getLink('novedades')) ?>">Noticias</a></li>
 					<li><a href="<?= oe(getLink('cambios')) ?>">Cambios</a></li>
+					<li><a href="<?= oe(getLink('roadmap')) ?>">Roadmap</a></li>
 					<li><a href="<?= oe(getLink('creditos')) ?>">Créditos</a></li>
 				</ul></div>
 			</nav>
