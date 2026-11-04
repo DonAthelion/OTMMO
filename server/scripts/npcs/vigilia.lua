@@ -532,6 +532,30 @@ local NPCS = {
 			return false
 		end,
 	}),
+	-- Calzada Vieja (f): los Libres de Hondahierro, orcos escapados de la mina camino de Candela Baja (campamento junto al
+	-- Lago Gris) y Urak, atrapado en la Sala del Turbal. No hablan nuestro idioma: todo son gestos. Cadena «Sin cadenas».
+	crear({
+		nombre = "Tarn", descripcion = "un orco grande con marcas de grilletes en las muñecas", pos = Position(1482, 1882, 7),
+		outfit = { lookType = 7 },
+		voz = "Hrrm. Krag dar.",
+		saludo = "*El orco grande te mira de arriba abajo, levanta la mano abierta y luego se toca el pecho: no quiere pelea.*",
+		adios = "*Tarn asiente una vez y vuelve a mirar el lago.*",
+		responder = function(npc, player, msg, h)
+			if msg:find("hondahierro") or msg:find("mina") or msg:find("grillete") then
+				return decir(npc, player, h, "*Tarn se frota las muñecas, escupe al suelo y señala al norte, muy lejos. Luego apunta al este y hace como que camina.*")
+			elseif msg:find("candela") then
+				return decir(npc, player, h, "*Al oír el nombre, Tarn sonríe por primera vez y se golpea el pecho dos veces.*")
+			end
+			return decir(npc, player, h, "*Tarn ladea la cabeza. No te entiende, pero te señala la hoguera: puedes quedarte.*")
+		end,
+	}),
+	crear({
+		nombre = "Urak", descripcion = "un orco joven enredado en telarañas", pos = Position(1437, 1758, 8),
+		outfit = { lookType = 5 },
+		voz = "Hrm... hrm...",
+		saludo = "*El orco joven forcejea con las telarañas. Al verte deja de moverse, asustado, y luego te tiende las manos atadas.*",
+		adios = "*Urak se frota las muñecas y mira hacia la boca este de la cueva.*",
+	}),
 	-- Maestro de oficios de los Talleres (30-oct, profesión única: crafteo/crafteo.lua). Cambia la profesión por oro y
 	-- con ella se pierde todo el nivel de la anterior; la ventana (opcode 103 «P|cambiar») confirma la elección.
 	crear({

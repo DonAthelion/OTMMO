@@ -3,12 +3,17 @@
   "ahora": {
     "trabajando": [
       {
-        "titulo": "Calzada Vieja (f): los Libres de Hondahierro",
-        "detalle": "Orcos escapados de la mina que no hablan nuestro idioma: se entienden por gestos.",
-        "tarjeta": "calzada-vieja"
+        "titulo": "Bosque del Tuerto (1-10): estudio de la zona para darle pisos y cosas que hacer",
+        "detalle": "Primera región de la lista en orden de nivel, con lo aprendido en la Calzada Vieja.",
+        "tarjeta": "mundo-1-30"
       }
     ],
     "entregado": [
+      {
+        "titulo": "Calzada Vieja terminada: los Libres de Hondahierro",
+        "fecha": "2026-11-04",
+        "tarjeta": "calzada-vieja"
+      },
       {
         "titulo": "La cartógrafa, la Madre del Turbal y el cofre secreto",
         "fecha": "2026-11-04",
@@ -33,11 +38,6 @@
         "titulo": "Acceso solo para testers con Discord",
         "fecha": "2026-11-04",
         "tarjeta": "acceso-testers"
-      },
-      {
-        "titulo": "Hechizos de utilidad: luces, Torbellino y Rastrear",
-        "fecha": "2026-11-04",
-        "tarjeta": "utilidad"
       }
     ]
   },
@@ -205,7 +205,7 @@
       "id": "calzada-vieja",
       "version": "0.5",
       "categoria": "Mundo",
-      "estado": "en-curso",
+      "estado": "publicado",
       "imagen": "rm:lomo.jpg",
       "titulo": "Calzada Vieja: verticalidad piloto",
       "resumen": "La primera zona con montes de varios pisos, cuevas con atajos y campamentos con misiones.",
@@ -214,6 +214,7 @@
         "rm:rastrojo.png",
         "rm:bandera.jpg",
         "rm:cartografa.jpg",
+        "rm:libres.jpg",
         "rm:turbal.jpg"
       ],
       "tareas": [
@@ -239,16 +240,17 @@
         ],
         [
           "Libres de Hondahierro",
-          false
+          true
         ]
       ],
-      "detalle": "Hecho: El Lomo, la Galería del Turbal, los colonos, los Sin Bandera (dos finales) y la cartógrafa con la Madre del Turbal y un cofre secreto. Falta: los Libres de Hondahierro."
+      "detalle": "Zona piloto terminada: El Lomo (3 pisos), la Galería del Turbal (2 pisos, atajo y sala secreta) y 4 campamentos con 17 misiones: colonos, desertores (dos finales), cartógrafa con una élite y los Libres de Hondahierro, que solo hablan por gestos.",
+      "entregado": "2026-11-04"
     },
     {
       "id": "mundo-1-30",
       "version": "0.6",
       "categoria": "Mundo",
-      "estado": "planeado",
+      "estado": "en-curso",
       "imagen": "arte:region-tierras-altas.png",
       "titulo": "Pisos y vida en las regiones 1-30",
       "resumen": "Lo aprendido en la Calzada Vieja, en orden: Bosque del Tuerto, Tierras Altas y Marismas de Cenagal.",

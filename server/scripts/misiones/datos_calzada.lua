@@ -189,6 +189,56 @@ for _, m in ipairs({
 	LISTA[#LISTA + 1] = m
 end
 
+-- Parte (f): «Sin cadenas» (Tarn, los Libres de Hondahierro, junto al Lago Gris). Comida → el lobo que los acecha → las
+-- herramientas que perdieron en la Galería del Turbal → liberar a Urak, atrapado en las telarañas de la Sala del Turbal.
+-- Los textos de Tarn son gestos: no habla nuestro idioma.
+local function libres()
+	local p = CalzadaLibres and CalzadaLibres.hoguera
+	local t = p and Tile(Position(p[1], p[2], p[3]))
+	return t ~= nil and t:getItemById(1998) ~= nil
+end
+local L = "Sin cadenas"
+for _, m in ipairs({
+	{
+		id = "lh1", nombre = "Gestos junto al fuego", zona = "Calzada Vieja", cadena = L,
+		da = "Tarn", recibe = "Tarn", nivel = 14, nivelRec = 15, disponibleSi = libres,
+		objetivos = { { tipo = "traer", item = 3600, n = 5, texto = "Trae 5 panes (Tadeo los vende en el Rastrojo)" } },
+		recompensa = { exp = 3200, oro = 40 },
+		intro = "*Tarn señala a los suyos, sentados alrededor del fuego, y luego tu mochila. Se lleva la mano a la boca cinco veces.*",
+		progreso = "*Tarn vuelve a contar con los dedos: cinco. Se lleva la mano a la boca.*",
+		final = "*Tarn reparte el pan sin quedarse nada. Luego te pone la mano en el hombro un momento.*",
+	},
+	{
+		id = "lh2", nombre = "El lobo de la turbera", zona = "Calzada Vieja", cadena = L,
+		da = "Tarn", recibe = "Tarn", nivel = 15, nivelRec = 16, previa = "lh1",
+		objetivos = { { tipo = "matar", monstruo = "Lobo de Turbera", n = 1, texto = "Mata al lobo de turbera que ronda el campamento" } },
+		recompensa = { exp = 3800, oro = 60 },
+		intro = "*Tarn imita un aullido largo, señala la turbera al oeste y se pasa un dedo por el cuello. Luego te señala a ti.*",
+		progreso = "*Tarn señala la turbera, al oeste del campamento, y enseña los dientes.*",
+		final = "*Tarn huele la piel del lobo, ríe con un ruido de piedras y la cuelga en la empalizada.*",
+	},
+	{
+		id = "lh3", nombre = "Lo que quedó atrás", zona = "Calzada Vieja", cadena = L,
+		da = "Tarn", recibe = "Tarn", nivel = 15, nivelRec = 16, previa = "lh2",
+		objetivos = { { tipo = "recoger", objeto = "herramientas", n = 3, texto = "Recupera 3 cajas de herramientas en la Sala del Turbal (Galería del Turbal, piso de abajo)" } },
+		recompensa = { exp = 4000, oro = 70 },
+		intro = "*Tarn hace como que golpea con un martillo y luego abre las manos vacías. Señala la boca este de la cueva y cuenta tres.*",
+		progreso = "*Tarn señala la boca este de la cueva: tres cajas.*",
+		final = "*Tarn abre las cajas una a una. Al ver los martillos se le humedecen los ojos. Luego se queda mirando la cueva, inquieto.*",
+	},
+	{
+		id = "lh4", nombre = "Sin cadenas", zona = "Calzada Vieja", cadena = L,
+		da = "Tarn", recibe = "Tarn", nivel = 16, nivelRec = 17, previa = "lh3",
+		objetivos = { { tipo = "hablar", npc = "Urak", texto = "Libera a Urak de las telarañas de la Sala del Turbal" } },
+		recompensa = { exp = 5000, oro = 110, elegir = FINAL },
+		intro = "*Tarn levanta la mano a la altura de su hombro: alguien bajo, joven. Lo señala dentro de la cueva y se agarra las muñecas como si estuvieran atadas.*",
+		progreso = "*Tarn señala la cueva y se agarra las muñecas: alguien sigue atrapado ahí dentro.*",
+		final = "*Urak llega corriendo y Tarn lo levanta del suelo. Después te tiende algo envuelto en un trapo: lo único de valor que sacaron de la mina.*",
+	},
+}) do
+	LISTA[#LISTA + 1] = m
+end
+
 for _, m in ipairs(LISTA) do
 	Misiones.LISTA[#Misiones.LISTA + 1] = m
 end

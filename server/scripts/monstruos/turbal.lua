@@ -78,3 +78,13 @@ definir({
 	elementos = { { type = COMBAT_EARTHDAMAGE, percent = 70 }, { type = COMBAT_FIREDAMAGE, percent = -15 } },
 	botin = { { id = ORO, chance = 100000, maxCount = 120 }, { id = TELA_ARANA, chance = 100000, maxCount = 3 } },
 })
+
+-- El Lobo de Turbera (parte f, cadena «Sin cadenas»): acecha a los Libres de Hondahierro junto al Lago Gris; uno solo,
+-- reaparece a los 5 min. Más fuerte que un jabalí, sin llegar a élite. Cifras PROVISIONALES.
+definir({
+	nombre = "Lobo de Turbera", descripcion = "el lobo de turbera", experiencia = 320, vida = 750, velocidad = 120,
+	outfit = { lookType = 27 }, cadaver = 5968, armadura = 12, defensa = 12,
+	voces = { interval = 5000, chance = 15, { text = "Grrrr...", yell = false } },
+	ataques = { melee(70), { name = "speed", interval = 5000, chance = 20, speedChange = -250, range = 1, effect = CONST_ME_POFF, target = true, duration = 2000 } },
+	botin = { { id = ORO, chance = 100000, maxCount = 60 }, { id = CARNE, chance = 100000, maxCount = 3 }, { id = CUERO, chance = 60000, maxCount = 2 } },
+})
