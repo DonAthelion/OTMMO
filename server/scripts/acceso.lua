@@ -1,7 +1,7 @@
 -- Acceso cerrado (Roadmap 0.5): solo entran al mundo las cuentas con Discord ligado (otmmo_discord_vinculos) cuyo
 -- Discord está en otmmo_testers. Esa lista la llenan el panel (/ot-admin → Testers, origen «panel») y el bot El Faro
 -- con quien tenga el rol «Tester» (origen «rol», tools/bot/juego.js). Ligar el Discord: valdren-online.com/mi-cuenta.
--- Siempre entran: cuentas de GM o más y las del arnés de pruebas (correo @prueba.local).
+-- Siempre entran: cuentas de GM o más y las del arnés de pruebas (qa-N@prueba.local).
 -- La comprobación es al entrar (onLogin): el login-server es una imagen de terceros y no se toca. Quien no puede ve
 -- el aviso y se le saca a los pocos segundos.
 -- INTERRUPTOR: Acceso.CERRADO (se aplica al reiniciar).
@@ -38,7 +38,7 @@ function A.motivo(player)
 	if q then
 		local correo = result.getString(q, "email") or ""
 		result.free(q)
-		if correo:sub(-#"@prueba.local") == "@prueba.local" then return nil end
+		if correo:match("^qa%-%d+@prueba%.local$") then return nil end -- solo las del arnés (qa-N); las Kit* también son @prueba.local
 	end
 	q = consulta(("SELECT t.`discord_id` FROM `otmmo_discord_vinculos` v JOIN `otmmo_testers` t ON t.`discord_id` = v.`discord_id` WHERE v.`account_id` = %d"):format(cuenta))
 	if q then
