@@ -1,5 +1,12 @@
 local musicFilename = 'sounds/startup'
 local musicChannel = nil
+-- VALDREN: tema de la pantalla de título «Leap into Eternity» (Matthew Pablo y Of Far Different Nature, CC-BY;
+-- créditos en la web). Suena bajo y entra con fundido. La opción «Anthem» de Tibia nunca existió en options.lua:
+-- se toca siempre que el audio esté activado (Opciones > Sonido).
+local VOLUMEN, FUNDIDO = 0.35, 4
+local function musicaTitulo()
+    return g_settings.getBoolean('musicaTitulo', true)
+end
 if g_sounds then
     musicChannel = g_sounds.getChannel(SoundChannels.Music)
 end
@@ -18,8 +25,8 @@ local function onGameEnd()
     end
 
     g_sounds.stopAll()
-    if modules.client_options and modules.client_options.getOption('soundAnthem') then
-        musicChannel:enqueue(musicFilename, 3)
+    if musicaTitulo() then
+        musicChannel:enqueue(musicFilename, FUNDIDO, VOLUMEN)
     end
 end
 
@@ -28,8 +35,8 @@ function setMusic(filename)
 
     if not g_game.isOnline() then
         musicChannel:stop()
-        if modules.client_options and modules.client_options.getOption('soundAnthem') then
-            musicChannel:enqueue(musicFilename, 3)
+        if musicaTitulo() then
+            musicChannel:enqueue(musicFilename, FUNDIDO, VOLUMEN)
         end
     end
 end
@@ -41,16 +48,16 @@ function reloadMusic()
 
     if not g_game.isOnline() then
         musicChannel:stop()
-        if modules.client_options and modules.client_options.getOption('soundAnthem') then
-            musicChannel:enqueue(musicFilename, 3)
+        if musicaTitulo() then
+            musicChannel:enqueue(musicFilename, FUNDIDO, VOLUMEN)
         end
     end
 end
 
 function startup()
     if musicChannel then
-        if modules.client_options and modules.client_options.getOption('soundAnthem') then
-            musicChannel:enqueue(musicFilename, 3)
+        if musicaTitulo() then
+            musicChannel:enqueue(musicFilename, FUNDIDO, VOLUMEN)
         end
     end
 
