@@ -3,12 +3,17 @@
   "ahora": {
     "trabajando": [
       {
-        "titulo": "Bosque del Tuerto (b): el Arroyo del Tuerto, su puente y el vado",
-        "detalle": "Un arroyo que serpentea hasta el mar y obliga al camino a girar.",
+        "titulo": "Bosque del Tuerto (c): la Madriguera de la Loma",
+        "detalle": "Cueva corta de caza que une las dos laderas de la loma, con un cofre al fondo.",
         "tarjeta": "mundo-1-30"
       }
     ],
     "entregado": [
+      {
+        "titulo": "El Arroyo del Tuerto, con puente en el camino y un vado",
+        "fecha": "2026-11-05",
+        "tarjeta": "mundo-1-30"
+      },
       {
         "titulo": "La Loma del Tuerto: primer monte del juego, con la torre en ruinas y la primera cuerda",
         "fecha": "2026-11-05",
@@ -33,11 +38,6 @@
         "titulo": "Los Sin Bandera: campamento en la cima y cadena con dos finales",
         "fecha": "2026-11-04",
         "tarjeta": "calzada-vieja"
-      },
-      {
-        "titulo": "Cuentas seguras: Argon2id y limpieza de cuentas",
-        "fecha": "2026-11-04",
-        "tarjeta": "seguridad"
       }
     ]
   },
@@ -261,7 +261,7 @@
         ],
         [
           "Bosque del Tuerto: arroyo, puente y vado",
-          false
+          true
         ],
         [
           "Bosque del Tuerto: cueva atajo, leñadores, puntos de interés y recolección",
@@ -278,7 +278,8 @@
       ],
       "detalle": "Bosque del Tuerto en construcción: la Loma del Tuerto (2 pisos, torre en ruinas y la primera cuerda), el arroyo con puente, una cueva atajo, los leñadores y los primeros puntos de recolección.",
       "capturas": [
-        "rm:loma-tuerto.jpg"
+        "rm:loma-tuerto.jpg",
+        "rm:arroyo-tuerto.jpg"
       ]
     },
     {
