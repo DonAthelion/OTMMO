@@ -468,6 +468,38 @@ local NPCS = {
 			return false
 		end,
 	}),
+	-- Calzada Vieja (d): los Sin Bandera (cima de El Lomo, piso 5) y la Guardia que los busca (calzada, al sur del puente).
+	-- Cadena «Sin bandera» con dos finales (misiones/datos_calzada.lua); posiciones: calzada/bandera.lua.
+	crear({
+		nombre = "Odila", descripcion = "Odila, que fue cabo de la Guardia de la Brasa", pos = Position(1359, 1745, 5),
+		outfit = { lookType = 139, lookHead = 95, lookBody = 114, lookLegs = 114, lookFeet = 95, lookAddons = 0 },
+		voz = "Aquí arriba se ve venir a cualquiera. Por eso estamos aquí.",
+		saludo = "Despacio, |PLAYERNAME|. Esto es un campamento, no una taberna. Somos {desertores}, si tienes que saberlo.",
+		adios = "Si bajas, no digas que nos has visto.",
+		responder = function(npc, player, msg, h)
+			if msg:find("desertor") or msg:find("bandera") or msg:find("guardia") then
+				return decir(npc, player, h, "Nos mandaron a quemar un pueblo de la costa porque no pagaba el diezmo del Faro. Doce dijimos que no. Desde entonces no tenemos bandera.")
+			elseif msg:find("arado") or msg:find("colono") then
+				return decir(npc, player, h, "Sí, lo tenemos. Sin él no pueden sembrar y sin sembrar se van. Si se van, nadie sube al Lomo a buscarnos. Ya lo sé: no está bien.")
+			elseif msg:find("ferro") or msg:find("sargento") then
+				return decir(npc, player, h, "Ferro. Me enseñó a sostener una lanza. Ahora me buscaría con veinte.")
+			end
+			return false
+		end,
+	}),
+	crear({
+		nombre = "Ferro", descripcion = "el sargento Ferro, de la Guardia de la Brasa", pos = Position(1407, 1702, 7),
+		outfit = { lookType = 131, lookHead = 95, lookBody = 94, lookLegs = 94, lookFeet = 95, lookAddons = 0 },
+		voz = "Desertores. Doce. Una mujer al mando. Si los ves, avisa.",
+		saludo = "Alto, |PLAYERNAME|. La Guardia de la Brasa busca a unos {desertores}. Dicen que andan por El Lomo.",
+		adios = "La Brasa no olvida.",
+		responder = function(npc, player, msg, h)
+			if msg:find("desertor") or msg:find("lomo") or msg:find("odila") then
+				return decir(npc, player, h, "Odila y once más. Dejaron sus puestos en la costa. La ley es la ley: quien deja la Brasa responde ante la Brasa.")
+			end
+			return false
+		end,
+	}),
 	-- Maestro de oficios de los Talleres (30-oct, profesión única: crafteo/crafteo.lua). Cambia la profesión por oro y
 	-- con ella se pierde todo el nivel de la anterior; la ventana (opcode 103 «P|cambiar») confirma la elección.
 	crear({

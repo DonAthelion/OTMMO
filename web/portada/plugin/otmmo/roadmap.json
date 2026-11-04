@@ -3,12 +3,17 @@
   "ahora": {
     "trabajando": [
       {
-        "titulo": "Mantener este Roadmap al día",
-        "detalle": "Cada entrega actualiza su tarjeta, las tareas y las capturas.",
-        "tarjeta": "roadmap-publico"
+        "titulo": "Calzada Vieja (e): la cartógrafa, la Madre del Turbal y el cofre secreto",
+        "detalle": "Cadena en la Galería del Turbal con una élite y un secreto en el piso de abajo.",
+        "tarjeta": "calzada-vieja"
       }
     ],
     "entregado": [
+      {
+        "titulo": "Los Sin Bandera: campamento en la cima y cadena con dos finales",
+        "fecha": "2026-11-04",
+        "tarjeta": "calzada-vieja"
+      },
       {
         "titulo": "Cuentas seguras: Argon2id y limpieza de cuentas",
         "fecha": "2026-11-04",
@@ -31,16 +36,6 @@
       },
       {
         "titulo": "Colonos del Rastrojo en la Calzada Vieja",
-        "fecha": "2026-11-04",
-        "tarjeta": "calzada-vieja"
-      },
-      {
-        "titulo": "Roadmap público en la web",
-        "fecha": "2026-11-04",
-        "tarjeta": "roadmap-publico"
-      },
-      {
-        "titulo": "Minimapa del mundo con El Lomo y la Galería del Turbal",
         "fecha": "2026-11-04",
         "tarjeta": "calzada-vieja"
       }
@@ -217,6 +212,7 @@
       "capturas": [
         "rm:lomo.jpg",
         "rm:rastrojo.png",
+        "rm:bandera.jpg",
         "rm:turbal.jpg"
       ],
       "tareas": [
@@ -234,7 +230,7 @@
         ],
         [
           "Desertores «Sin Bandera» en la cima",
-          false
+          true
         ],
         [
           "La cartógrafa y la Madre del Turbal",
@@ -244,7 +240,8 @@
           "Libres de Hondahierro",
           false
         ]
-      ]
+      ],
+      "detalle": "Los Sin Bandera: desertores en una empalizada en la cima. Cadena con dos finales (ayudarlos o entregarlos a la Guardia), pieza épica a elegir y el arado vuelve a los colonos."
     },
     {
       "id": "mundo-1-30",

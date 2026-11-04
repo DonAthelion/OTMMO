@@ -66,6 +66,89 @@ local LISTA = {
 	},
 }
 
+-- Parte (d): «Sin bandera» (Odila, cima de El Lomo) con dos finales que se excluyen: AYUDAR (sb2a, sb3a) o ENTREGAR a la
+-- Guardia (sb2b, sb3b, el sargento Ferro). Los dos dan una pieza épica a elegir y desbloquean raz4 «El arado robado».
+local function campamento()   -- la hoguera de la cima solo existe con el mapa de la parte (d)
+	local p = CalzadaBandera and CalzadaBandera.hoguera
+	local t = p and Tile(Position(p[1], p[2], p[3]))
+	return t ~= nil and t:getItemById(1998) ~= nil
+end
+local function tocada(player, a, b) -- ¿empezó o terminó alguna de esas dos?
+	return Misiones.enCurso(player, a) or Misiones.hecha(player, a) or Misiones.enCurso(player, b) or Misiones.hecha(player, b)
+end
+local EPICA = 3
+local function tresEpicas(t)
+	return { { t.cabeza[1], t.cabeza[2], EPICA }, { t.cuerpo[1], t.cuerpo[2], EPICA }, { t.piernas[1], t.piernas[2], EPICA } }
+end
+local FINAL = { [1] = tresEpicas(E17.tela), [2] = tresEpicas(E17.tela), [3] = tresEpicas(E17.cuero), [4] = tresEpicas(E17.placas) }
+local CIMA = { 1346, 1713, 1369, 1766, 5 }
+local A = "Sin bandera"
+
+for _, m in ipairs({
+	{
+		id = "sb1", nombre = "Gente sin bandera", zona = "Calzada Vieja", cadena = A,
+		da = "Brigida", recibe = "Odila", nivel = 14, nivelRec = 15, previa = "raz3", disponibleSi = campamento,
+		objetivos = {
+			{ tipo = "llegar", area = CIMA, texto = "Sube a la cima de El Lomo" },
+			{ tipo = "hablar", npc = "Odila", texto = "Habla con quien manda en el campamento de la cima" },
+		},
+		recompensa = { exp = 3400, oro = 40 },
+		intro = "Nuestro arado está allá arriba, en la cima de El Lomo, con los soldados. A nosotros no nos dejan subir. A ti quizá te escuchen. Se sube por la rampa del sur y luego por la de la terraza.",
+		progreso = "La cima se ve desde aquí. Rampa del sur, terraza, y otra rampa al norte de la terraza.",
+		final = "Así que te manda la de los colonos. Siéntate. Te voy a contar por qué estamos aquí, y luego decides tú qué haces con lo que sabes.",
+	},
+	{
+		id = "sb2a", nombre = "Pan para desertores", zona = "Calzada Vieja", cadena = A,
+		da = "Odila", recibe = "Odila", nivel = 14, nivelRec = 15, previa = "sb1",
+		disponibleSi = function(p) return campamento() and not tocada(p, "sb2b", "sb3b") end,
+		objetivos = { { tipo = "traer", item = 3577, n = 6, texto = "Trae 6 trozos de carne" } },
+		recompensa = { exp = 3600, oro = 60 },
+		intro = "Si te quedas de nuestro lado, lo primero es comer. No podemos bajar a cazar: la Guardia vigila la calzada. Seis trozos de carne. Los jabalíes del Rastrojo dan buena.",
+		progreso = "Seis trozos de carne. Abajo, en el bosque del Rastrojo, sobran jabalíes.",
+		final = "Esta noche cenamos caliente por primera vez en una semana. Gracias. Ahora, lo difícil.",
+	},
+	{
+		id = "sb3a", nombre = "Fuegos en la calzada", zona = "Calzada Vieja", cadena = A,
+		da = "Odila", recibe = "Odila", nivel = 15, nivelRec = 16, previa = "sb2a",
+		objetivos = { { tipo = "recoger", objeto = "lena", n = 3, texto = "Enciende 3 fuegos de señal junto a la calzada, al sur de El Lomo" } },
+		recompensa = { exp = 4200, oro = 80, elegir = FINAL, objetos = { { 3451, 1, "reja del arado" } } },
+		intro = "Ferro sube mañana con su patrulla. Si ve fuegos al sur, junto a la calzada, pensará que bajamos hacia Juncobruma y nos buscará allí. Hay tres montones de leña preparados. Enciéndelos y vuelve.",
+		progreso = "Los montones de leña están al sur de El Lomo, al borde de la calzada.",
+		final = "Ya los veo arder desde aquí. Ferro morderá el anzuelo. Toma: era de mi capitán, y esto otro… es de los colonos. Devuélveselo tú, que a mí no me lo aceptarían.",
+	},
+	{
+		id = "sb2b", nombre = "Papeles de la cima", zona = "Calzada Vieja", cadena = A,
+		da = "Ferro", recibe = "Ferro", nivel = 14, nivelRec = 15, previa = "sb1",
+		disponibleSi = function(p) return campamento() and not tocada(p, "sb2a", "sb3a") end,
+		objetivos = { { tipo = "recoger", objeto = "pruebas", n = 3, texto = "Busca en las tiendas de la cima 3 papeles que prueben quiénes son" } },
+		recompensa = { exp = 3600, oro = 60 },
+		intro = "¿Has estado arriba? Entonces sabes dónde duermen. Sin pruebas el capitán no me deja subir con hombres. Tráeme sus papeles: listas, órdenes, lo que guarden en las tiendas.",
+		progreso = "Las tiendas están dentro de la empalizada de la cima. Busca tres papeles.",
+		final = "Sus nombres, sus puestos y la orden que se negaron a cumplir. Con esto basta. Escucha bien lo que viene ahora.",
+	},
+	{
+		id = "sb3b", nombre = "La orden de la Brasa", zona = "Calzada Vieja", cadena = A,
+		da = "Ferro", recibe = "Ferro", nivel = 15, nivelRec = 16, previa = "sb2b",
+		objetivos = { { tipo = "hablar", npc = "Odila", texto = "Lleva a Odila la orden de rendición" } },
+		recompensa = { exp = 4200, oro = 80, elegir = FINAL, objetos = { { 3451, 1, "reja del arado" } } },
+		intro = "No quiero sangre en El Lomo. Llévale esta orden a Odila: si se entregan, serán juzgados en Vigilia y no colgados en el camino. Que decida ella.",
+		progreso = "Odila está en la cima, junto a la hoguera de la empalizada.",
+		final = "Bajarán mañana, sin armas. Has hecho bien, aunque no te lo parezca. Y esta reja la dejaron en el camino: dicen que es de los colonos.",
+	},
+	{
+		id = "raz4", nombre = "El arado robado", zona = "Calzada Vieja", cadena = "Tierra nueva",
+		da = "Brigida", recibe = "Brigida", nivel = 15, nivelRec = 16, previa = "raz3",
+		disponibleSi = function(p) return Misiones.hecha(p, "sb3a") or Misiones.hecha(p, "sb3b") end,
+		objetivos = { { tipo = "traer", item = 3451, n = 1, texto = "Devuelve la reja del arado a Brígida" } },
+		recompensa = { exp = 3000, oro = 120 },
+		intro = "¿Eso que traes es nuestra reja? Dámela, por lo que más quieras.",
+		progreso = "La reja del arado: tráela al Rastrojo.",
+		final = "Con esto araremos el campo de arriba antes de las lluvias. Cuando vuelvas, habrá pan nuestro. Gracias, de verdad.",
+	},
+}) do
+	LISTA[#LISTA + 1] = m
+end
+
 for _, m in ipairs(LISTA) do
 	Misiones.LISTA[#Misiones.LISTA + 1] = m
 end

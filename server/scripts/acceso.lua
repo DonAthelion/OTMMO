@@ -48,7 +48,7 @@ function A.motivo(player)
 	q = consulta(("SELECT 1 FROM `otmmo_discord_vinculos` WHERE `account_id` = %d"):format(cuenta))
 	if q then
 		result.free(q)
-		return "Valdren est\225 en pruebas cerradas y tu Discord todav\237a no est\225 en la lista de testers.\n\nP\237delo en nuestro Discord: en cuanto tengas el rol Tester podr\225s entrar."
+		return "Valdren est\225 en pruebas cerradas y tu Discord todav\237a no est\225 en la lista de testers.\n\nP\237delo en nuestro Discord: en cuanto tengas el rol Tester podr\225s entrar (si te lo acaban de dar, espera un minuto y vuelve a entrar)."
 	end
 	return "Valdren est\225 en pruebas cerradas.\n\nPara entrar, liga tu cuenta con Discord en " .. A.WEB .. " y pide acceso de tester en nuestro Discord."
 end

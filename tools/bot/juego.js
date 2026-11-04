@@ -431,6 +431,10 @@ module.exports = function juego(ctx) {
       cada(ajustes.VINCULOS_CADA_MS, vinculosNuevos);
       cada(ajustes.ROLES_CADA_MS, repasoRoles);
       cada(ajustes.ROLES_CADA_MS, repasoTesters);
+      // Al dar o quitar el rol Tester en Discord, la lista se pone al día al momento (antes esperaba al repaso de 5 min).
+      ctx.client.on('guildMemberUpdate', (antes, ahora) => {
+        if (antes.roles.cache.has(ajustes.ROL_TESTER) !== ahora.roles.cache.has(ajustes.ROL_TESTER)) repasoTesters().catch((e) => console.error('[juego] testers', e.message));
+      });
       await repasoTesters().catch((e) => console.error('[juego] testers', e.message));
       await vinculosNuevos().catch(() => {});
     },

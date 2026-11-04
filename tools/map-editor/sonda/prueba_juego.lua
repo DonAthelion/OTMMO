@@ -307,6 +307,10 @@ function qa.onSay(player, words, param)
 		log("{} donde {}", player:getName(), player:getPosition():toString())
 	elseif c == "cancion" then -- !qa cancion id : el efecto de esa canción del Bardo, sin flechas
 		log("{} cancion {}: {}", player:getName(), a[2], tostring(Bardo.CANCIONES[tonumber(a[2])].f(player, {}, 1)))
+	elseif c == "mision" then -- !qa mision marcar|asignar|quitar|entregar id : como el Admin Panel (Misiones.adminAccion)
+		log("{} mision {} {}: {}", player:getName(), a[2], a[3], tostring(Misiones.adminAccion(player, a[2], a[3])))
+	elseif c == "dar" then -- !qa dar id n : objetos a la mochila
+		log("{} dar {} x{}: {}", player:getName(), a[2], a[3] or 1, tostring(player:addItem(tonumber(a[2]), tonumber(a[3]) or 1) ~= nil))
 	elseif c == "girar" then -- !qa girar n|e|s|o : mirar hacia ahí sin andar (Torbellino)
 		player:setDirection(({ n = DIRECTION_NORTH, e = DIRECTION_EAST, s = DIRECTION_SOUTH, o = DIRECTION_WEST })[a[2]])
 	elseif c == "luz" then
