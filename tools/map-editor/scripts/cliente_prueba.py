@@ -136,6 +136,12 @@ class Cliente:
             self.enviar(b"\x82" + struct.pack("<HHBHBB", x, y, z, item, sp, 0))
             time.sleep(0.15)
 
+    def mover(self, x, y, z, item, tx, ty, tz):
+        # Arrastrar un objeto del suelo a otra casilla (0x78). Como en usar(), se prueba la posición en la pila 1-4.
+        for sp in range(1, 5):
+            self.enviar(b"\x78" + struct.pack("<HHBHBHHBB", x, y, z, item, sp, tx, ty, tz, 1))
+            time.sleep(0.15)
+
     def salir(self):
         self.enviar(b"\x14")  # logout
         time.sleep(1)
@@ -170,6 +176,8 @@ def main():
             c.op(int(resto[0]), resto[1])
         elif accion == "usar":
             c.usar(*[int(v) for v in resto])
+        elif accion == "mover":
+            c.mover(*[int(v) for v in resto[:7]])
         elif accion == "andar":
             c.andar(resto[0])
         elif accion == "salir":

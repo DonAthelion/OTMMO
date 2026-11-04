@@ -500,6 +500,38 @@ local NPCS = {
 			return false
 		end,
 	}),
+	-- Calzada Vieja (e): la cartógrafa de la Liga del Puerto (boca este de la Galería del Turbal) y su ayudante, perdido en
+	-- las Charcas (piso 8). Cadena «El mapa del Turbal» (misiones/datos_calzada.lua); posiciones: calzada/cartografa.lua.
+	crear({
+		nombre = "Maela", descripcion = "Maela, cartógrafa de la Liga del Puerto", pos = Position(1483, 1759, 7),
+		outfit = { lookType = 137, lookHead = 115, lookBody = 86, lookLegs = 114, lookFeet = 115, lookAddons = 0 },
+		voz = "Una cueva sin mapa es una trampa. Con mapa, es un camino.",
+		saludo = "Hola, |PLAYERNAME|. Soy cartógrafa de la {Liga} del Puerto. Esta {cueva} pasa por debajo de la calzada entera.",
+		adios = "Si bajas, cuenta los pasos.",
+		responder = function(npc, player, msg, h)
+			if msg:find("liga") or msg:find("puerto") then
+				return decir(npc, player, h, "La Liga paga por caminos seguros. Si la Galería une las dos laderas de El Lomo, las caravanas se ahorran medio día.")
+			elseif msg:find("cueva") or msg:find("galer") or msg:find("turbal") then
+				return decir(npc, player, h, "La Galería del Turbal. Arañas, sapos y murciélagos en el primer piso. Abajo hay algo más grande: lo llaman la {Madre}.")
+			elseif msg:find("madre") then
+				return decir(npc, player, h, "Una araña del tamaño de un carro. Teje en la hondonada del piso de abajo. Mi ayudante bajó a medirla y no ha vuelto.")
+			end
+			return false
+		end,
+	}),
+	crear({
+		nombre = "Iker", descripcion = "Iker, el ayudante de la cartógrafa", pos = Position(1352, 1712, 8),
+		outfit = { lookType = 128, lookHead = 78, lookBody = 86, lookLegs = 58, lookFeet = 115, lookAddons = 0 },
+		voz = "Treinta y dos pasos... no, treinta y tres...",
+		saludo = "¡Por fin alguien! Me perdí siguiendo el agua de las {charcas}. Dile a Maela que estoy vivo.",
+		adios = "Y no pises el musgo de la grieta: abajo hay un hueco.",
+		responder = function(npc, player, msg, h)
+			if msg:find("charca") or msg:find("agua") then
+				return decir(npc, player, h, "El agua baja por una grieta hacia la hondonada. Ahí abajo vi a la Madre. Y detrás de ella, otra grieta más estrecha, con algo que brilla.")
+			end
+			return false
+		end,
+	}),
 	-- Maestro de oficios de los Talleres (30-oct, profesión única: crafteo/crafteo.lua). Cambia la profesión por oro y
 	-- con ella se pierde todo el nivel de la anterior; la ventana (opcode 103 «P|cambiar») confirma la elección.
 	crear({

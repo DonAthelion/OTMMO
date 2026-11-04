@@ -63,3 +63,18 @@ definir({
 	ataques = { melee(45) },
 	botin = { { id = ORO, chance = 65000, maxCount = 14 }, { id = CARNE, chance = 40000, maxCount = 2 }, { id = CUERO, chance = 15000 } },
 })
+
+-- Élite de la Galería del Turbal (parte e, cadena «El mapa del Turbal»): Hondonada del piso 9, reaparece a los 10 min.
+-- Para 1 personaje de nivel 16-18 con pociones o 2 de nivel 14. Cifras PROVISIONALES.
+definir({
+	nombre = "Madre del Turbal", descripcion = "la madre del turbal", experiencia = 900, vida = 1800, velocidad = 110,
+	outfit = { lookType = 38 }, cadaver = 5977, raza = "venom", armadura = 16, defensa = 14,
+	voces = { interval = 5000, chance = 15, { text = "Sssss...", yell = false } },
+	ataques = {
+		melee(85, { condition = { type = CONDITION_POISON, totalDamage = 60, interval = 4000 } }),
+		{ name = "combat", interval = 3000, chance = 35, type = COMBAT_EARTHDAMAGE, minDamage = -30, maxDamage = -70, range = 5, shootEffect = CONST_ANI_POISON, target = true },
+		{ name = "speed", interval = 6000, chance = 25, speedChange = -300, range = 5, shootEffect = CONST_ANI_SNOWBALL, effect = CONST_ME_POFF, target = true, duration = 3000 },
+	},
+	elementos = { { type = COMBAT_EARTHDAMAGE, percent = 70 }, { type = COMBAT_FIREDAMAGE, percent = -15 } },
+	botin = { { id = ORO, chance = 100000, maxCount = 120 }, { id = TELA_ARANA, chance = 100000, maxCount = 3 } },
+})

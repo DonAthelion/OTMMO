@@ -3,12 +3,22 @@
   "ahora": {
     "trabajando": [
       {
-        "titulo": "Calzada Vieja (e): la cartógrafa, la Madre del Turbal y el cofre secreto",
-        "detalle": "Cadena en la Galería del Turbal con una élite y un secreto en el piso de abajo.",
+        "titulo": "Calzada Vieja (f): los Libres de Hondahierro",
+        "detalle": "Orcos escapados de la mina que no hablan nuestro idioma: se entienden por gestos.",
         "tarjeta": "calzada-vieja"
       }
     ],
     "entregado": [
+      {
+        "titulo": "La cartógrafa, la Madre del Turbal y el cofre secreto",
+        "fecha": "2026-11-04",
+        "tarjeta": "calzada-vieja"
+      },
+      {
+        "titulo": "Los objetos de misión ya no se pueden coger del suelo",
+        "fecha": "2026-11-04",
+        "tarjeta": "calzada-vieja"
+      },
       {
         "titulo": "Los Sin Bandera: campamento en la cima y cadena con dos finales",
         "fecha": "2026-11-04",
@@ -28,16 +38,6 @@
         "titulo": "Hechizos de utilidad: luces, Torbellino y Rastrear",
         "fecha": "2026-11-04",
         "tarjeta": "utilidad"
-      },
-      {
-        "titulo": "Música en la pantalla de título",
-        "fecha": "2026-11-04",
-        "tarjeta": "musica"
-      },
-      {
-        "titulo": "Colonos del Rastrojo en la Calzada Vieja",
-        "fecha": "2026-11-04",
-        "tarjeta": "calzada-vieja"
       }
     ]
   },
@@ -213,6 +213,7 @@
         "rm:lomo.jpg",
         "rm:rastrojo.png",
         "rm:bandera.jpg",
+        "rm:cartografa.jpg",
         "rm:turbal.jpg"
       ],
       "tareas": [
@@ -234,14 +235,14 @@
         ],
         [
           "La cartógrafa y la Madre del Turbal",
-          false
+          true
         ],
         [
           "Libres de Hondahierro",
           false
         ]
       ],
-      "detalle": "Los Sin Bandera: desertores en una empalizada en la cima. Cadena con dos finales (ayudarlos o entregarlos a la Guardia), pieza épica a elegir y el arado vuelve a los colonos."
+      "detalle": "Hecho: El Lomo, la Galería del Turbal, los colonos, los Sin Bandera (dos finales) y la cartógrafa con la Madre del Turbal y un cofre secreto. Falta: los Libres de Hondahierro."
     },
     {
       "id": "mundo-1-30",

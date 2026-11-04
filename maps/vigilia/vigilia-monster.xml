@@ -14125,4 +14125,7 @@
 		<monster name="Jabali del Rastrojo" x="0" y="-2" z="7" spawntime="120" />
 		<monster name="Jabali del Rastrojo" x="1" y="1" z="7" spawntime="120" />
 	</monster>
+	<monster centerx="1372" centery="1728" centerz="9" radius="2">
+		<monster name="Madre del Turbal" x="0" y="0" z="9" spawntime="600" />
+	</monster>
 </monsters>

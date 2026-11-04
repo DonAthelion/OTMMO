@@ -149,6 +149,46 @@ for _, m in ipairs({
 	LISTA[#LISTA + 1] = m
 end
 
+-- Parte (e): «El mapa del Turbal» (Maela, boca este de la Galería del Turbal). Marcar 3 puntos → encontrar a Iker →
+-- matar a la Madre del Turbal (élite, piso 9); las medidas son hojas del plano (2822: los de «usar con» no sirven de nodo). El cofre de la sala secreta va aparte (calzada/cofre.lua).
+local function liga()   -- el mapa de la cartógrafa (su mesa) solo existe con la parte (e)
+	local p = CalzadaCartografa and CalzadaCartografa.mesa
+	local t = p and Tile(Position(p[1], p[2], p[3]))
+	return t ~= nil and t:getItemById(2822) ~= nil -- la mesa no se mueve: actionId 46511 (nodos_fijos.lua)
+end
+local B = "El mapa del Turbal"
+for _, m in ipairs({
+	{
+		id = "ct1", nombre = "Medidas en la oscuridad", zona = "Calzada Vieja", cadena = B,
+		da = "Maela", recibe = "Maela", nivel = 14, nivelRec = 15, disponibleSi = liga,
+		objetivos = { { tipo = "recoger", objeto = "marca", n = 3, texto = "Anota 3 medidas en el plano: Gran Galería, Charcas y el paso bajo la calzada" } },
+		recompensa = { exp = 3400, oro = 50 },
+		intro = "Necesito tres medidas de la Galería: la sala grande, las charcas del norte y el paso que va por debajo de la calzada. Dejé una hoja del plano en cada sitio: mide y anótalo.",
+		progreso = "Las tres hojas del plano: la Gran Galería, las Charcas al norte y el paso bajo la calzada, hacia el este.",
+		final = "Con esto ya puedo cerrar el plano del primer piso. Solo me falta lo de abajo, y para eso necesito a Iker.",
+	},
+	{
+		id = "ct2", nombre = "El ayudante perdido", zona = "Calzada Vieja", cadena = B,
+		da = "Maela", recibe = "Maela", nivel = 15, nivelRec = 16, previa = "ct1",
+		objetivos = { { tipo = "hablar", npc = "Iker", texto = "Encuentra a Iker en la Galería del Turbal" } },
+		recompensa = { exp = 3600, oro = 60 },
+		intro = "Iker bajó hace dos días a medir el piso de abajo y no ha vuelto. Siempre sigue el agua. Si está vivo, estará cerca de las charcas.",
+		progreso = "Iker sigue el agua: busca en las Charcas, al norte de la Galería.",
+		final = "¿Vivo? ¡Gracias a la Liga! ¿Y dice que la Madre teje justo donde baja el agua? Entonces hay que quitarla de en medio.",
+	},
+	{
+		id = "ct3", nombre = "La Madre del Turbal", zona = "Calzada Vieja", cadena = B,
+		da = "Maela", recibe = "Maela", nivel = 16, nivelRec = 17, previa = "ct2",
+		objetivos = { { tipo = "matar", monstruo = "Madre del Turbal", n = 1, texto = "Mata a la Madre del Turbal en la hondonada del piso de abajo" } },
+		recompensa = { exp = 5200, oro = 120, elegir = FINAL },
+		intro = "Mientras la Madre esté en la hondonada, nadie de la Liga va a bajar. Se llega por la escalera de la Gran Galería. Lleva pociones: su veneno no perdona. Pagamos bien.",
+		progreso = "La hondonada está bajando por la escalera de la Gran Galería. Lleva pociones.",
+		final = "La Liga tendrá su camino bajo El Lomo, y tu nombre en el margen del mapa. Toma, te lo has ganado. Y si Iker tiene razón, detrás de la hondonada hay algo más: eso es tuyo.",
+	},
+}) do
+	LISTA[#LISTA + 1] = m
+end
+
 for _, m in ipairs(LISTA) do
 	Misiones.LISTA[#Misiones.LISTA + 1] = m
 end
