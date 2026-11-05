@@ -1,0 +1,521 @@
+{
+ "nota": "Clip 1 de Ulric: «Qué es Valdren y en qué se diferencia de Tibia». Tomas en bruto de 8-12 s; el montaje (vertical, voz, texto) lo hace la sesión principal. Sin Escape (oculta la consola y descoloca el chat): las ventanas se abren y cierran con los botones del HUD.",
+ "personaje": {
+  "email": "qa-99@prueba.local",
+  "clave": "grabar"
+ },
+ "preparar": [
+  {
+   "esperar": 8000
+  },
+  {
+   "clic": [
+    1633,
+    694
+   ]
+  },
+  "!qa nivel 100",
+  "!qa inmortal",
+  "!qa aprender todo",
+  "!qa oro 500000",
+  "!qa dar 3110 12",
+  "!qa reiniciar",
+  "!qa clima vigilia despejado 60",
+  {
+   "esperar": 1500
+  }
+ ],
+ "tomas": [
+  {
+   "id": "01-faro-tormenta",
+   "nota": "Muelle del Faro con tormenta: el faro arriba a la izquierda, rayos y lluvia",
+   "antes": [
+    {
+     "clic": [
+      1633,
+      694
+     ]
+    },
+    "!qa clima vigilia tormenta 30",
+    "!qa ir 1616 1471 7",
+    {
+     "atajo": "Control+n"
+    }
+   ],
+   "segundos": 11,
+   "variantes": 2,
+   "durante": [
+    {
+     "esperar": 1500
+    },
+    {
+     "tecla": "ArrowLeft",
+     "veces": 3,
+     "cada": 700
+    }
+   ],
+   "despues": [
+    {
+     "atajo": "Control+n"
+    }
+   ]
+  },
+  {
+   "id": "02-calles-vigilia",
+   "nota": "Paseo por la Plaza del Faro, con NPC y nombres",
+   "antes": [
+    {
+     "clic": [
+      1633,
+      694
+     ]
+    },
+    "!qa clima vigilia despejado 30",
+    "!qa ir 1512 1412 7"
+   ],
+   "segundos": 10,
+   "variantes": 2,
+   "durante": [
+    {
+     "tecla": "ArrowDown",
+     "veces": 3,
+     "cada": 450
+    },
+    {
+     "tecla": "ArrowLeft",
+     "veces": 6,
+     "cada": 450
+    },
+    {
+     "tecla": "ArrowDown",
+     "veces": 3,
+     "cada": 450
+    }
+   ]
+  },
+  {
+   "id": "05-talentos-elegir",
+   "nota": "Ventana «Elige tu camino» (las tres ramas del Hechicero)",
+   "antes": [
+    {
+     "clic": [
+      1680,
+      1044
+     ]
+    }
+   ],
+   "asentar": 2000,
+   "segundos": 8,
+   "variantes": 1,
+   "durante": [
+    {
+     "esperar": 3500
+    },
+    {
+     "clic": [
+      755,
+      739
+     ],
+     "quedarse": true
+    },
+    {
+     "esperar": 900
+    },
+    {
+     "clic": [
+      755,
+      739
+     ]
+    },
+    {
+     "esperar": 1800
+    }
+   ],
+   "despues": []
+  },
+  {
+   "id": "06-talentos-arbol",
+   "nota": "Árbol de talentos de la rama Fuego",
+   "antes": [],
+   "asentar": 800,
+   "segundos": 7,
+   "variantes": 1,
+   "despues": [
+    {
+     "clic": [
+      1680,
+      1044
+     ]
+    }
+   ]
+  },
+  {
+   "id": "03-combate-bosque",
+   "nota": "Hechicero de fuego contra lobos en el Linde del Bosque",
+   "antes": [
+    {
+     "clic": [
+      1633,
+      694
+     ]
+    },
+    "!qa ir 1300 1405 7",
+    "luz arcana",
+    "!qa crear Lobo 3 3 0",
+    {
+     "esperar": 1500
+    }
+   ],
+   "segundos": 11,
+   "variantes": 1,
+   "durante": [
+    {
+     "tecla": "Tab"
+    },
+    "bola de fuego",
+    {
+     "esperar": 1800
+    },
+    "meteoro",
+    {
+     "esperar": 1800
+    },
+    "nova de hielo",
+    {
+     "esperar": 1500
+    },
+    {
+     "tecla": "Tab"
+    },
+    "cadena de rayos",
+    {
+     "esperar": 1500
+    }
+   ]
+  },
+  {
+   "id": "04-combate-altas",
+   "nota": "Contra orcos en la nieve de las Tierras Altas",
+   "antes": [
+    {
+     "clic": [
+      1633,
+      694
+     ]
+    },
+    "!qa clima tierras-altas nieve 30",
+    "!qa ir 1430 1150 7",
+    "!qa crear Orco_Guerrero 3 3 0",
+    {
+     "esperar": 1500
+    }
+   ],
+   "segundos": 11,
+   "variantes": 1,
+   "durante": [
+    {
+     "tecla": "Tab"
+    },
+    "bola de fuego",
+    {
+     "esperar": 1800
+    },
+    "muro de fuego",
+    {
+     "esperar": 1500
+    },
+    "meteoro",
+    {
+     "esperar": 1800
+    },
+    {
+     "tecla": "Tab"
+    },
+    "bola de fuego",
+    {
+     "esperar": 1500
+    }
+   ]
+  },
+  {
+   "id": "07-buscador",
+   "nota": "Buscador de grupo (tecla O)",
+   "antes": [
+    {
+     "clic": [
+      1897,
+      52
+     ]
+    }
+   ],
+   "asentar": 2000,
+   "segundos": 7,
+   "variantes": 1,
+   "despues": [
+    {
+     "clic": [
+      1897,
+      52
+     ]
+    }
+   ]
+  },
+  {
+   "id": "08-jefe-madre-sorda",
+   "nota": "Abadía Sumergida: la Madre Sorda con sus avisos, combate con hechizos",
+   "antes": [
+    "!qa dungeon abadia",
+    {
+     "esperar": 4000
+    },
+    "!qa rel 41 13 9",
+    {
+     "esperar": 2500
+    },
+    "!qa rel 41 10 9",
+    {
+     "esperar": 1500
+    },
+    "!qa objetivo Madre_Sorda"
+   ],
+   "asentar": 3000,
+   "segundos": 12,
+   "variantes": 2,
+   "durante": [
+    {
+     "tecla": "Tab"
+    },
+    "bola de fuego",
+    {
+     "esperar": 2000
+    },
+    "meteoro",
+    {
+     "esperar": 2000
+    },
+    "nova de hielo",
+    {
+     "esperar": 2000
+    },
+    {
+     "tecla": "Tab"
+    },
+    "bola de fuego",
+    {
+     "esperar": 2000
+    }
+   ]
+  },
+  {
+   "id": "09-ventisca-altas",
+   "nota": "Ventisca en el Pinar Blanco de las Tierras Altas",
+   "antes": [
+    {
+     "clic": [
+      1633,
+      694
+     ]
+    },
+    "!qa clima tierras-altas ventisca 30",
+    "!qa ir 1430 1150 7",
+    {
+     "atajo": "Control+n"
+    }
+   ],
+   "segundos": 10,
+   "variantes": 1,
+   "durante": [
+    {
+     "tecla": "ArrowUp",
+     "veces": 4,
+     "cada": 900
+    }
+   ],
+   "despues": [
+    {
+     "atajo": "Control+n"
+    }
+   ]
+  },
+  {
+   "id": "10-marismas-lluvia",
+   "nota": "Pasarela de tablas junto a la Laguna del Medio con lluvia",
+   "antes": [
+    {
+     "clic": [
+      1633,
+      694
+     ]
+    },
+    "!qa clima marismas-de-cenagal lluvia 30",
+    "!qa ir 1392 2058 7",
+    "luz arcana",
+    {
+     "atajo": "Control+n"
+    }
+   ],
+   "segundos": 10,
+   "variantes": 1,
+   "durante": [
+    {
+     "tecla": "ArrowDown",
+     "veces": 6,
+     "cada": 700
+    }
+   ],
+   "despues": [
+    {
+     "atajo": "Control+n"
+    }
+   ]
+  },
+  {
+   "id": "11-marismas-niebla",
+   "nota": "Canal de los Anguileros con niebla espesa",
+   "antes": [
+    {
+     "clic": [
+      1633,
+      694
+     ]
+    },
+    "!qa clima marismas-de-cenagal niebla_espesa 30",
+    "!qa ir 1449 2062 7",
+    {
+     "atajo": "Control+n"
+    }
+   ],
+   "segundos": 10,
+   "variantes": 1,
+   "durante": [
+    {
+     "tecla": "ArrowRight",
+     "veces": 4,
+     "cada": 900
+    }
+   ],
+   "despues": [
+    {
+     "atajo": "Control+n"
+    }
+   ]
+  },
+  {
+   "id": "12-herreria-al-rojo",
+   "nota": "Minijuego de Herrería «Al rojo» (Yelmo de hierro en el yunque del Barrio de los Oficios)",
+   "antes": [
+    "!qa ir 1433 1345 7",
+    {
+     "esperar": 2500
+    },
+    {
+     "clic": [
+      955,
+      452
+     ],
+     "boton": "right"
+    },
+    {
+     "esperar": 800
+    },
+    {
+     "clic": [
+      985,
+      488
+     ]
+    },
+    {
+     "esperar": 1500
+    },
+    {
+     "clic": [
+      724,
+      540
+     ]
+    },
+    {
+     "esperar": 600
+    },
+    {
+     "clic": [
+      964,
+      752
+     ]
+    }
+   ],
+   "asentar": 1500,
+   "segundos": 10,
+   "variantes": 1,
+   "durante": [
+    {
+     "esperar": 1200
+    },
+    {
+     "tecla": "Space"
+    },
+    {
+     "esperar": 1300
+    },
+    {
+     "tecla": "Space"
+    },
+    {
+     "esperar": 1300
+    },
+    {
+     "tecla": "Space"
+    },
+    {
+     "esperar": 1300
+    },
+    {
+     "tecla": "Space"
+    },
+    {
+     "esperar": 1300
+    },
+    {
+     "tecla": "Space"
+    }
+   ],
+   "despues": [
+    {
+     "esperar": 2500
+    },
+    {
+     "foto": "12-despues"
+    },
+    {
+     "clic": [
+      1176,
+      752
+     ]
+    }
+   ]
+  },
+  {
+   "id": "13-faro-cierre",
+   "nota": "Cierre: el faro de Vigilia en calma, sin nombres",
+   "antes": [
+    {
+     "clic": [
+      1633,
+      694
+     ]
+    },
+    "!qa clima vigilia despejado 30",
+    "!qa ir 1616 1471 7",
+    {
+     "atajo": "Control+n"
+    }
+   ],
+   "segundos": 10,
+   "variantes": 1,
+   "despues": [
+    {
+     "atajo": "Control+n"
+    }
+   ]
+  }
+ ]
+}

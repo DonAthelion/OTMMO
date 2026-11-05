@@ -1,0 +1,7 @@
+{
+  "name": "otmmo-clips",
+  "private": true,
+  "type": "module",
+  "description": "Graba gameplay real de Valdren para los clips de Ulric (tools/clips/README en grabar.mjs)",
+  "dependencies": { "puppeteer-core": "24.43.1" }
+}

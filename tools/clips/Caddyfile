@@ -1,0 +1,33 @@
+# Web local para grabar clips (tools/clips): sirve el cliente web publicado + /login + el WebSocket del juego, todo
+# contra el Canary AISLADO del arnés. Chrome llega aquí por proxy.cjs con el nombre play.valdren-online.com.
+{
+	admin off
+	auto_https disable_redirects
+	local_certs
+}
+play.valdren-online.com:443 {
+	tls internal
+	@juego {
+		header Connection *Upgrade*
+		header Upgrade websocket
+	}
+	handle @juego {
+		reverse_proxy ws:7900
+	}
+	handle /tocadiscos/* {
+		root * /srv
+		file_server
+	}
+	handle /login* {
+		reverse_proxy login:8088
+	}
+	handle {
+		root * /srv/web
+		header Cross-Origin-Opener-Policy same-origin
+		header Cross-Origin-Embedder-Policy require-corp
+		header Cross-Origin-Resource-Policy same-origin
+		header Cache-Control "no-cache"
+		try_files {path} /otclient.html
+		file_server
+	}
+}

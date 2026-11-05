@@ -134,7 +134,8 @@ local DUNGEONS = { fortaleza = function() return Fortaleza end, gorruk = functio
 
 local qa = TalkAction("!qa")
 function qa.onSay(player, words, param)
-	if not player:getName():find("^Qa ") then
+	-- «Qa …» o el personaje que graba los clips de Ulric (tools/clips: storage 89001 = 1, con nombre normal en pantalla)
+	if not player:getName():find("^Qa ") and player:getStorageValue(89001) ~= 1 then
 		return true
 	end
 	local a = {}
@@ -263,7 +264,7 @@ function qa.onSay(player, words, param)
 		local d = DUNGEONS[a[2] or ""] and DUNGEONS[a[2]]()
 		local grupo = {}
 		for _, p in ipairs(Game.getPlayers()) do
-			if p:getName():find("^Qa ") then
+			if p:getName():find("^Qa ") or p:getStorageValue(89001) == 1 then
 				grupo[#grupo + 1] = p
 			end
 		end
@@ -275,7 +276,7 @@ function qa.onSay(player, words, param)
 	elseif c == "heroica" then -- !qa heroica id: los «Qa …» en línea entran a la versión heroica (Heroica.entrar)
 		local grupo = {}
 		for _, p in ipairs(Game.getPlayers()) do
-			if p:getName():find("^Qa ") then
+			if p:getName():find("^Qa ") or p:getStorageValue(89001) == 1 then
 				grupo[#grupo + 1] = p
 			end
 		end
