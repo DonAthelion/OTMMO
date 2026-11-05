@@ -556,6 +556,24 @@ local NPCS = {
 		saludo = "*El orco joven forcejea con las telarañas. Al verte deja de moverse, asustado, y luego te tiende las manos atadas.*",
 		adios = "*Urak se frota las muñecas y mira hacia la boca este de la cueva.*",
 	}),
+	-- Tierras Altas (e): Aldra, la pastora del collado, al pie sur del Macizo del Rompehielo (misiones/datos_pastores.lua).
+	crear({
+		nombre = "Aldra", descripcion = "Aldra, la pastora del collado", pos = Position(1430, 1146, 7),
+		outfit = { lookType = 136, lookHead = 78, lookBody = 39, lookLegs = 57, lookFeet = 115, lookAddons = 0 },
+		voz = "Diecinueve... veinte... no, faltan cuatro. Otra vez.",
+		saludo = "Cuidado con la portilla, que el corral está vacío. Bueno, casi. Si buscas a mis {cabras}, ya somos dos.",
+		adios = "Si ves pelo blanco entre las piedras, avísame.",
+		responder = function(npc, player, msg, h)
+			if msg:find("cabra") or msg:find("rebano") then
+				return decir(npc, player, h, "Con la ventisca se suben al macizo. Siempre al macizo. Les gusta sufrir.")
+			elseif msg:find("senal") or msg:find("rompehielo") or msg:find("macizo") then
+				return decir(npc, player, h, "Arriba del todo hay un brasero, la {señal}. Mi hermano la encendía cada invierno. Cuando arde, la ventisca se calma: no me preguntes por qué.")
+			elseif msg:find("rio") or msg:find("deshielo") then
+				return decir(npc, player, h, "El río nace aquí mismo, del hielo del macizo. Baja hasta el molino viejo y luego al mar.")
+			end
+			return false
+		end,
+	}),
 	-- Bosque del Tuerto (d): el capataz de los leñadores del arroyo (bosque/lenadores.lua).
 	crear({
 		nombre = "Abel", descripcion = "Abel, capataz de los leñadores del arroyo", pos = Position(1290, 1371, 7),

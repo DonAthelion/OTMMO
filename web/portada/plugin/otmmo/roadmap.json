@@ -3,12 +3,22 @@
   "ahora": {
     "trabajando": [
       {
-        "titulo": "Tierras Altas: el Río del Deshielo",
-        "detalle": "Un río que baja del lago central al mar del oeste cruzando el Pinar, con un puente de piedra, un vado y un molino en ruinas. Después: los pastores del collado.",
+        "titulo": "Tierras Altas: puntos de interés y recolección",
+        "detalle": "Altar orco, carro de mineral volcado, la tumba del explorador congelado y la estatua de Garra Blanca, bordes del pinar y nodos de recolección en toda la región. Con eso se cierra la región.",
         "tarjeta": "mundo-1-30"
       }
     ],
     "entregado": [
+      {
+        "titulo": "Río del Deshielo: puente de piedra, vado y molino en ruinas",
+        "fecha": "2026-11-05",
+        "tarjeta": "mundo-1-30"
+      },
+      {
+        "titulo": "Pastores del Collado: la cadena «El rebaño de Aldra»",
+        "fecha": "2026-11-05",
+        "tarjeta": "mundo-1-30"
+      },
       {
         "titulo": "Crestas del Desfiladero: sendero de vigía, atalayas orcas y el nido",
         "fecha": "2026-11-05",
@@ -285,7 +295,7 @@
           true
         ],
         [
-          "Tierras Altas (10-20): Macizo del Rompehielo, Cueva de Hielo y Crestas del Desfiladero hechos; siguen el río, los pastores y la recolección",
+          "Tierras Altas (10-20): macizo, cueva de hielo, crestas, río del deshielo y los pastores hechos; siguen los puntos de interés y la recolección",
           false
         ],
         [
@@ -293,7 +303,7 @@
           false
         ]
       ],
-      "detalle": "Tierras Altas en construcción: el Macizo del Rompehielo (3 pisos y la señal del mirador), la Cueva de Hielo por dentro de la montaña y las Crestas del Desfiladero, con su sendero de vigía, las atalayas orcas y el nido de los vigías.",
+      "detalle": "Tierras Altas en construcción: el Macizo del Rompehielo con su Cueva de Hielo, las Crestas del Desfiladero, el Río del Deshielo con su puente, el vado y el molino en ruinas, y los Pastores del Collado con la cadena «El rebaño de Aldra».",
       "capturas": [
         "rm:loma-tuerto.jpg",
         "rm:arroyo-tuerto.jpg",

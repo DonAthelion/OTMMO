@@ -191,7 +191,7 @@
 		<monster name="Lobo Invernal" x="4" y="1" z="7" spawntime="60" />
 	</monster>
 	<monster centerx="1400" centery="1240" centerz="7" radius="3">
-		<monster name="Oso Pardo" x="2" y="-1" z="7" spawntime="60" />
+		<monster name="Oso Pardo" x="1" y="-2" z="7" spawntime="60" />
 	</monster>
 	<monster centerx="1452" centery="1212" centerz="7" radius="3">
 		<monster name="Oso Pardo" x="3" y="-2" z="7" spawntime="60" />
@@ -283,7 +283,7 @@
 		<monster name="Lobo Invernal" x="1" y="-3" z="7" spawntime="60" />
 	</monster>
 	<monster centerx="1456" centery="1142" centerz="7" radius="3">
-		<monster name="Lobo Invernal" x="-3" y="2" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-2" y="3" z="7" spawntime="60" />
 		<monster name="Lobo Invernal" x="2" y="1" z="7" spawntime="60" />
 	</monster>
 	<monster centerx="1376" centery="1155" centerz="7" radius="3">
@@ -331,8 +331,8 @@
 		<monster name="Oso Pardo" x="-1" y="2" z="7" spawntime="60" />
 	</monster>
 	<monster centerx="1444" centery="1180" centerz="7" radius="3">
-		<monster name="Lobo Invernal" x="1" y="0" z="7" spawntime="60" />
-		<monster name="Lobo Invernal" x="1" y="1" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-1" y="-2" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-2" y="-2" z="7" spawntime="60" />
 	</monster>
 	<monster centerx="1387" centery="1197" centerz="7" radius="3">
 		<monster name="Oso Pardo" x="-1" y="-1" z="7" spawntime="60" />
@@ -347,8 +347,8 @@
 		<monster name="Lobo Invernal" x="1" y="1" z="7" spawntime="60" />
 	</monster>
 	<monster centerx="1443" centery="1199" centerz="7" radius="3">
-		<monster name="Lobo Invernal" x="-2" y="-3" z="7" spawntime="60" />
-		<monster name="Lobo Invernal" x="-2" y="2" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-4" y="-5" z="7" spawntime="60" />
+		<monster name="Lobo Invernal" x="-5" y="-1" z="7" spawntime="60" />
 	</monster>
 	<monster centerx="1458" centery="1195" centerz="7" radius="3">
 		<monster name="Lobo Invernal" x="2" y="0" z="7" spawntime="60" />
