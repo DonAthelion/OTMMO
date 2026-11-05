@@ -43,6 +43,7 @@ $config['otmmo_clasificacion_excluir_nombres'] = [
 	// Equipo
 	'Juanerix', 'Cacas',
 	'Popo',          // equipo (decisión 5-nov)
+	'Cronista Ulric', // grabador de los clips de Ulric
 	'Kaisyl',        // configurable: quitar esta línea si Kaisyl debe salir en la clasificación
 ];
 
