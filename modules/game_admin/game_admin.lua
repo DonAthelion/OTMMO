@@ -6,7 +6,8 @@
 -- <texto>» -> «I|página», «T|<id>|<cantidad>|<calidad>» para dárselos); Hechizos, réplica del libro con Bloquear /
 -- Desbloquear («H|lista», «H|1|nombre», «H|0|nombre»); Talentos, el árbol sin reglas («R|estado», «R|rama|id»,
 -- «R|rango|id|n», «R|vaciar»); Anuncios, el banner a todo el servidor («W|lista», «W|crear|…», «W|cancelar|id» ->
--- «W|json»; los hace server/scripts/anuncios.lua). El servidor revalida y aplica todo.
+-- «W|json»; los hace server/scripts/anuncios.lua); Clima, forzar el clima de una región («K|lista», «K|forzar|región|tipo|
+-- min», «K|soltar|región» -> «K|json»; los hace server/scripts/clima.lua). El servidor revalida y aplica todo.
 local OPCODE = 140
 local NIVEL_MAX = 100 -- tope del juego (server/canary/data/events/scripts/player.lua)
 
@@ -18,12 +19,14 @@ local TARJETAS = {
     { 'hechizos', 'Hechizos' },
     { 'talentos', 'Talentos' },
     { 'anuncios', 'Anuncios' },
+    { 'clima', 'Clima' },
 }
 
 adminController = Controller:new()
 
 local ventana, ventanaPj, ventanaMi, ventanaAr, ventanaHe, ventanaTa = nil, nil, nil, nil, nil, nil
 local ventanaAn = nil
+local ventanaCl = nil
 local esGM = false
 local sincronizando = false -- evita el eco barra <-> input
 
@@ -1180,6 +1183,73 @@ function toggleAnuncios()
     enviar('W|lista')
 end
 
+-- Clima ---------------------------------------------------------------------------------------------------------------
+-- Forzar el clima de una región N minutos o devolverla a su ciclo; abajo, lo que hace cada una. El servidor responde
+-- «K|{ok, msg, regiones: [{id, n, t, r, f, o}], tipos: [[id, nombre]]}» (r = segundos que quedan, f = quién lo forzó).
+local cl = { montado = false, nombres = {} }
+
+local function recibirClima(d)
+    if not cl.montado and type(d.regiones) == 'table' and type(d.tipos) == 'table' then
+        cl.montado = true
+        ventanaCl.region:clearOptions()
+        for _, r in ipairs(d.regiones) do ventanaCl.region:addOption(r.n, r.id) end
+        ventanaCl.tipo:clearOptions()
+        for _, t in ipairs(d.tipos) do
+            cl.nombres[t[1]] = t[2]
+            ventanaCl.tipo:addOption(t[2], t[1])
+        end
+    end
+    if d.msg and d.msg ~= '' then
+        ventanaCl.estado:setText(d.msg)
+        ventanaCl.estado:setColor(d.ok and OtmmoTheme.color.ok or OtmmoTheme.color.errorText)
+    end
+    ventanaCl.lista:destroyChildren()
+    for _, r in ipairs(d.regiones or {}) do
+        local w = g_ui.createWidget('AdmClFila', ventanaCl.lista)
+        w.icono:setImageSource('/images/game/hud/iconos/clima/' .. tostring(r.t))
+        w.region:setText(r.n)
+        w.tipo:setText(cl.nombres[r.t] or r.t)
+        local min = math.ceil((tonumber(r.r) or 0) / 60)
+        w.info:setText('quedan ' .. min .. ' min' .. ((r.f or '') ~= '' and ('  \183  forzado por ' .. r.f) or ''))
+        if (r.f or '') ~= '' then w.tipo:setColor(OtmmoTheme.color.accent or '#C7A86B') end
+    end
+end
+
+local function montarClima()
+    ventanaCl.forzar.onClick = function()
+        local region, tipo = datoDe(ventanaCl.region), datoDe(ventanaCl.tipo)
+        if region == '' or tipo == '' then return end
+        local min = math.max(5, math.min(240, tonumber(ventanaCl.minutos:getText()) or 30))
+        ventanaCl.minutos:setText(tostring(min))
+        ventanaCl.estado:setColor(OtmmoTheme.color.text2)
+        ventanaCl.estado:setText('Enviando...')
+        enviar('K|forzar|' .. region .. '|' .. tipo .. '|' .. min)
+    end
+    ventanaCl.soltar.onClick = function()
+        local region = datoDe(ventanaCl.region)
+        if region == '' then return end
+        enviar('K|soltar|' .. region)
+    end
+    ventanaCl.minutos.onTextChange = function(e, texto)
+        local limpio = texto:gsub('%D', '')
+        if limpio ~= texto then e:setText(limpio) end
+    end
+end
+
+function toggleClima()
+    if not ventanaCl or not esGM then
+        return
+    end
+    if ventanaCl:isVisible() then
+        return ventanaCl:hide()
+    end
+    ventanaCl:show()
+    ventanaCl:raise()
+    ventanaCl:focus()
+    ventanaCl.estado:setText('')
+    enviar('K|lista')
+end
+
 local ACCIONES = {
     personaje = togglePersonaje,
     misiones = toggleMisiones,
@@ -1187,6 +1257,7 @@ local ACCIONES = {
     hechizos = toggleHechizos,
     talentos = toggleTalentos,
     anuncios = toggleAnuncios,
+    clima = toggleClima,
 }
 
 local function onOpcode(protocol, opcode, buffer)
@@ -1197,6 +1268,11 @@ local function onOpcode(protocol, opcode, buffer)
     if tipo == 'W|' and ventanaAn then
         local ok, d = pcall(json.decode, buffer:sub(3))
         if ok and type(d) == 'table' then recibirAnuncios(d) end
+        return
+    end
+    if tipo == 'K|' and ventanaCl then
+        local ok, d = pcall(json.decode, buffer:sub(3))
+        if ok and type(d) == 'table' then recibirClima(d) end
         return
     end
     if tipo == 'U|' and ventanaAr then
@@ -1226,6 +1302,7 @@ local function onOpcode(protocol, opcode, buffer)
         if ventanaHe then ventanaHe:hide() end
         if ventanaTa then ventanaTa:hide() end
         if ventanaAn then ventanaAn:hide() end
+        if ventanaCl then ventanaCl:hide() end
     end
     avisarHud()
 end
@@ -1239,6 +1316,7 @@ function adminController:onInit()
     ventanaHe = g_ui.displayUI('hechizos')
     ventanaTa = g_ui.displayUI('talentos')
     ventanaAn = g_ui.displayUI('anuncios')
+    ventanaCl = g_ui.displayUI('clima')
     OtmmoVentanas.recordar(ventana, 'admin')
     OtmmoVentanas.recordar(ventanaPj, 'adminPersonaje')
     OtmmoVentanas.recordar(ventanaMi, 'adminMisiones')
@@ -1246,6 +1324,7 @@ function adminController:onInit()
     OtmmoVentanas.recordar(ventanaHe, 'adminHechizos')
     OtmmoVentanas.recordar(ventanaTa, 'adminTalentos')
     OtmmoVentanas.recordar(ventanaAn, 'adminAnuncios')
+    OtmmoVentanas.recordar(ventanaCl, 'adminClima')
     ventana:hide()
     ventanaPj:hide()
     ventanaMi:hide()
@@ -1253,6 +1332,7 @@ function adminController:onInit()
     ventanaHe:hide()
     ventanaTa:hide()
     ventanaAn:hide()
+    ventanaCl:hide()
     for _, t in ipairs(TARJETAS) do
         local w = g_ui.createWidget('AdminTarjeta', ventana.tarjetas)
         w:setId(t[1])
@@ -1268,6 +1348,7 @@ function adminController:onInit()
     montarHechizos()
     montarTalentos()
     montarAnuncios()
+    montarClima()
     -- Optional build stamp: missing on older Windows packages. Avoid raising a
     -- native exception just to detect an absent file (LuaJIT/Win64 unwinding).
     local version = 'sin sello (compilado a mano)'
@@ -1302,6 +1383,7 @@ function adminController:onGameEnd()
     if ventanaHe then ventanaHe:hide() end
     if ventanaTa then ventanaTa:hide() end
     if ventanaAn then ventanaAn:hide() end
+    if ventanaCl then ventanaCl:hide() end
     avisarHud()
 end
 
@@ -1310,9 +1392,11 @@ function adminController:onTerminate()
     filas, misiones, elegida = {}, {}, nil
     removeEvent(art.buscando)
     removeEvent(ta.reintento)
-    for _, w in ipairs({ ventana, ventanaPj, ventanaMi, ventanaAr, ventanaHe, ventanaTa, ventanaAn }) do
+    for _, w in ipairs({ ventana, ventanaPj, ventanaMi, ventanaAr, ventanaHe, ventanaTa, ventanaAn, ventanaCl }) do
         if w then w:destroy() end
     end
     ventana, ventanaPj, ventanaMi, ventanaAr, ventanaHe, ventanaTa, ventanaAn = nil, nil, nil, nil, nil, nil, nil
+    ventanaCl = nil
     an.zonas = false
+    cl.montado = false
 end

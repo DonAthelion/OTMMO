@@ -1,0 +1,132 @@
+// Admin Panel > Clima: el clima de cada región (server/scripts/clima.lua, «K|…» por admin.lua). Arriba se fuerza uno
+// durante N minutos o se devuelve la región a su ciclo normal; abajo, lo que hace ahora cada región. Mismo estilo que
+// Anuncios (anuncios.otui: AdmAnEtiqueta, ValdrenBoton). El panel web (/anuncios, «Clima por región») hace lo mismo.
+
+// Fila: icono, región, clima y lo que le queda; «forzado» en oro.
+AdmClFila < Panel
+  height: 22
+
+  UIWidget
+    id: icono
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    size: 16 16
+    image-color: $otmmo-text-2
+    phantom: true
+
+  GameText
+    id: region
+    anchors.left: icono.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    width: 176
+    text-auto-resize: false
+
+  GameText
+    id: tipo
+    anchors.left: region.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    width: 112
+    text-auto-resize: false
+
+  GameTextSmall
+    id: info
+    anchors.left: tipo.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    text-auto-resize: false
+
+ValdrenVentana
+  id: ventanaClima
+  size: 520 470
+  text: Clima
+  @onEscape: modules.game_admin.toggleClima()
+
+  AdmAnEtiqueta
+    id: eRegion
+    anchors.top: parent.top
+    anchors.left: parent.left
+    text: Región
+
+  ComboBox
+    id: region
+    anchors.top: eRegion.bottom
+    anchors.left: parent.left
+    margin-top: 4
+    size: 196 24
+    menu-scroll: true
+    menu-height: 300
+    menu-scroll-step: 20
+
+  AdmAnEtiqueta
+    id: eTipo
+    anchors.top: eRegion.top
+    anchors.left: tipo.left
+    text: Clima
+
+  ComboBox
+    id: tipo
+    anchors.top: region.top
+    anchors.left: region.right
+    margin-left: 8
+    size: 150 24
+
+  AdmAnEtiqueta
+    id: eMinutos
+    anchors.top: eRegion.top
+    anchors.left: minutos.left
+    text: Minutos (5-240)
+
+  TextEdit
+    id: minutos
+    anchors.top: region.top
+    anchors.left: tipo.right
+    anchors.right: parent.right
+    margin-left: 8
+    height: 24
+    max-length: 3
+    text: 30
+
+  ValdrenBoton
+    id: forzar
+    anchors.top: region.bottom
+    anchors.left: parent.left
+    margin-top: 12
+    width: 112
+    text: Forzar
+
+  Button
+    id: soltar
+    anchors.verticalCenter: forzar.verticalCenter
+    anchors.left: forzar.right
+    margin-left: 8
+    size: 132 24
+    text: Volver al ciclo
+    tooltip: La región sortea ya un clima de su tabla y sigue cambiando sola cada 20-40 min.
+
+  GameText
+    id: estado
+    anchors.verticalCenter: forzar.verticalCenter
+    anchors.left: soltar.right
+    anchors.right: parent.right
+    margin-left: 12
+
+  GameSection
+    id: tLista
+    anchors.top: forzar.bottom
+    anchors.left: parent.left
+    margin-top: 18
+    text: Ahora en cada región
+
+  Panel
+    id: lista
+    anchors.top: tLista.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 8
+    layout:
+      type: verticalBox
+      spacing: 2

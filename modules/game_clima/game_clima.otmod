@@ -1,0 +1,9 @@
+Module
+  name: game_clima
+  description: OT-MMO - clima por region (lluvia, tormenta, niebla, nieve, ventisca, ceniza) sobre el mapa
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_clima ]
+  @onLoad: climaController:init()
+  @onUnload: climaController:terminate()

@@ -1,4 +1,5 @@
 // OT-MMO: Admin Panel (solo admin). Marco VALDREN; tarjetas pequeñas con el ícono encima del texto, centrados juntos.
+// 5-nov: dos filas de cuatro (con Clima son siete; en una fila de 596 solo cabían cinco y la sexta se salía).
 AdminTarjeta < UIButton
   size: 104 88
   background-color: $otmmo-bg-2
@@ -27,7 +28,7 @@ AdminTarjeta < UIButton
 
 ValdrenVentana
   id: ventanaAdmin
-  size: 596 176
+  size: 484 272
   text: Admin Panel
   @onEscape: modules.game_admin.toggle()
 
@@ -36,7 +37,7 @@ ValdrenVentana
     anchors.top: parent.top
     anchors.left: parent.left
     anchors.right: parent.right
-    height: 88
+    height: 184
     layout:
       type: grid
       cell-size: 104 88

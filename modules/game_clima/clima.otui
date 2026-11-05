@@ -1,0 +1,15 @@
+// OT-MMO: clima (game_clima). Todo phantom: nunca tapa clics del mapa.
+ClimaCapa < UIWidget
+  phantom: true
+  focusable: false
+
+ClimaParticulas < UIParticles
+  phantom: true
+  focusable: false
+  reference-pos: 0 0
+
+ClimaIcono < UIWidget
+  size: 16 16
+  phantom: false
+  focusable: false
+  image-color: $otmmo-text-2

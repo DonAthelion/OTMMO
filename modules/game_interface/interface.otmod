@@ -59,6 +59,7 @@ Module
     - game_abatido
     - game_cine
     - game_zonas
+    - game_clima
     - game_recursos
     - game_anuncios
     - game_impacto

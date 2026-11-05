@@ -131,6 +131,34 @@ MarcaGolpe < UIWidget
   background-color: $otmmo-bg
   phantom: true
 
+// Tramo de color dentro de la barra (marcas de la Sastrería, franja de matiz de la Alquimia, zona quemada de la Cocina).
+MarcaBarra < UIWidget
+  anchors.top: parent.top
+  anchors.bottom: parent.bottom
+  anchors.left: parent.left
+  margin-top: 1
+  margin-bottom: 1
+  width: 2
+  phantom: true
+
+// Flecha de la veta (Carpintería): hoja flechas.png 13x13 a x3; el clip elige dirección y estado.
+FlechaVeta < UIWidget
+  size: 39 39
+  image-smooth: false
+  image-source: /images/crafteo/flechas
+  image-clip: 0 0 13 13
+  phantom: true
+
+// Ingrediente que se echa al caldero (Alquimia): el actual lleva el borde en oro.
+IngredienteJuego < UIItem
+  size: 36 36
+  padding: 2
+  virtual: true
+  phantom: true
+  border-width: 1
+  border-color: #39444C
+  background-color: #10161CCC
+
 ValdrenVentana
   id: crafteo
   text: Crafteo
@@ -353,6 +381,62 @@ ValdrenVentana
         phantom: false
         @onMousePress: modules.game_crafteo.golpear()
 
+      // Alquimia: el líquido en grises (alquimia_liquido.png) que Lua tiñe con el matiz del instante (setImageColor).
+      UIWidget
+        id: liquido
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin: 1
+        size: 480 288
+        image-smooth: false
+        image-source: /images/crafteo/alquimia_liquido
+        image-clip: 0 0 160 96
+        phantom: true
+        visible: false
+
+      // Fila sobre la escena: flechas de la veta (Carpintería) o ingredientes (Alquimia).
+      Panel
+        id: fila
+        anchors.bottom: parent.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-bottom: 8
+        height: 39
+        width: 380
+        phantom: true
+        layout:
+          type: horizontalBox
+          spacing: 4
+
+      // Alquimia: el color pedido, con su letra (no depender solo del color).
+      UIWidget
+        id: muestra
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-top: 9
+        margin-left: 9
+        size: 34 34
+        border-width: 1
+        border-color: #F2F4F4
+        phantom: false
+        visible: false
+
+        GameLabelStrong
+          id: letra
+          anchors.centerIn: parent
+          color: #0A0E12
+          text: N
+
+      // Alquimia: el ingrediente que cae al caldero.
+      UIItem
+        id: ingrediente
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-top: 30
+        size: 32 32
+        virtual: true
+        phantom: true
+        visible: false
+
       UIWidget
         id: palabra
         anchors.top: parent.top
@@ -388,6 +472,11 @@ ValdrenVentana
       border-width: 1
       border-color: $otmmo-border
       phantom: true
+
+      Panel
+        id: marcas
+        anchors.fill: parent
+        phantom: true
 
       UIWidget
         id: zona

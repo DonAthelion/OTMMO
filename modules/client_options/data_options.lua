@@ -216,6 +216,17 @@ return {
     enableAudio                       = true,
     impactoDestellos                  = true, -- OT-MMO game_impacto: destello sobre la criatura golpeada
     impactoTemblor                    = true, -- OT-MMO game_impacto: temblor del mapa con golpes fuertes
+    climaIntensidad                   = { -- OT-MMO game_clima: 0 apagado, 1 bajo, 2 medio, 3 alto (solo lo que se ve y se oye)
+        value = 2,
+        action = function(value, options, controller, panels, extraWidgets)
+            local nombres = { [0] = 'Apagado', 'Bajo', 'Medio', 'Alto' }
+            local w = panels.graphicsEffectsPanel and panels.graphicsEffectsPanel:recursiveGetChildById('climaIntensidad')
+            if w then w:setText('Clima: ' .. (nombres[value] or tostring(value))) end
+            if modules.game_clima and modules.game_clima.setIntensidad then
+                modules.game_clima.setIntensidad(value)
+            end
+        end
+    },
     consejosTutorial                  = { -- OT-MMO game_consejos: la preferencia real la guarda el servidor (por cuenta)
         value = true,
         action = function(value, options, controller, panels, extraWidgets)

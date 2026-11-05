@@ -5,3 +5,6 @@
 !anuncios/
 !anuncios/*.ogg
 !anuncios/CREDITOS.md
+!clima/
+!clima/*.ogg
+!clima/CREDITOS.md
