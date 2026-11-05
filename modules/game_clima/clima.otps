@@ -7,7 +7,7 @@ Particle
   position-angle: 0
   velocity: 850
   velocity-angle: 280
-  duration: 0.5
+  duration: 0.6
   size: 4 22
   colors: #C8D7E600 #C8D7E6C0 #C8D7E6C0 #C8D7E600
   colors-stops: 0 0.15 0.85 1
@@ -21,7 +21,7 @@ Particle
   position-angle: 0
   velocity: 1150
   velocity-angle: 290
-  duration: 0.42
+  duration: 0.5
   size: 8 28
   colors: #C8D7E600 #C8D7E6D0 #C8D7E6D0 #C8D7E600
   colors-stops: 0 0.12 0.88 1
@@ -35,7 +35,7 @@ Particle
   position-angle: 0
   velocity: 1150
   velocity-angle: 300
-  duration: 0.42
+  duration: 0.5
   size: 12 24
   colors: #C8D7E600 #C8D7E6C0 #C8D7E6C0 #C8D7E600
   colors-stops: 0 0.12 0.88 1
@@ -175,25 +175,61 @@ Effect
 
     Emitter
       position: -80 -450
-      burst-rate: 350.00
+      burst-rate: 146.00
+      burst-count: 1
+      particle-type: clima_gota
+
+    Emitter
+      position: -80 -225
+      burst-rate: 146.00
       burst-count: 1
       particle-type: clima_gota
 
     Emitter
       position: -80 0
-      burst-rate: 350.00
+      burst-rate: 146.00
+      burst-count: 1
+      particle-type: clima_gota
+
+    Emitter
+      position: -80 225
+      burst-rate: 146.00
       burst-count: 1
       particle-type: clima_gota
 
     Emitter
       position: -80 450
-      burst-rate: 350.00
+      burst-rate: 146.00
+      burst-count: 1
+      particle-type: clima_gota
+
+    Emitter
+      position: -80 675
+      burst-rate: 146.00
       burst-count: 1
       particle-type: clima_gota
 
     Emitter
       position: -80 900
-      burst-rate: 350.00
+      burst-rate: 146.00
+      burst-count: 1
+      particle-type: clima_gota
+
+    Emitter
+      position: -80 1125
+      burst-rate: 146.00
+      burst-count: 1
+      particle-type: clima_gota
+
+    Emitter
+      position: -80 1350
+      burst-rate: 146.00
+      burst-count: 1
+      particle-type: clima_gota
+
+    Emitter
+      position: -80 1575
+      burst-rate: 146.00
       burst-count: 1
       particle-type: clima_gota
 
@@ -206,25 +242,61 @@ Effect
 
     Emitter
       position: -80 -480
-      burst-rate: 525.00
+      burst-rate: 220.50
+      burst-count: 1
+      particle-type: clima_gota_tormenta
+
+    Emitter
+      position: -80 -240
+      burst-rate: 220.50
       burst-count: 1
       particle-type: clima_gota_tormenta
 
     Emitter
       position: -80 0
-      burst-rate: 525.00
+      burst-rate: 220.50
+      burst-count: 1
+      particle-type: clima_gota_tormenta
+
+    Emitter
+      position: -80 240
+      burst-rate: 220.50
       burst-count: 1
       particle-type: clima_gota_tormenta
 
     Emitter
       position: -80 480
-      burst-rate: 525.00
+      burst-rate: 220.50
+      burst-count: 1
+      particle-type: clima_gota_tormenta
+
+    Emitter
+      position: -80 720
+      burst-rate: 220.50
       burst-count: 1
       particle-type: clima_gota_tormenta
 
     Emitter
       position: -80 960
-      burst-rate: 525.00
+      burst-rate: 220.50
+      burst-count: 1
+      particle-type: clima_gota_tormenta
+
+    Emitter
+      position: -80 1200
+      burst-rate: 220.50
+      burst-count: 1
+      particle-type: clima_gota_tormenta
+
+    Emitter
+      position: -80 1440
+      burst-rate: 220.50
+      burst-count: 1
+      particle-type: clima_gota_tormenta
+
+    Emitter
+      position: -80 1680
+      burst-rate: 220.50
       burst-count: 1
       particle-type: clima_gota_tormenta
 
@@ -237,25 +309,61 @@ Effect
 
     Emitter
       position: -400 -480
-      burst-rate: 425.00
+      burst-rate: 178.50
+      burst-count: 1
+      particle-type: clima_gota_temporal
+
+    Emitter
+      position: -400 -240
+      burst-rate: 178.50
       burst-count: 1
       particle-type: clima_gota_temporal
 
     Emitter
       position: -400 0
-      burst-rate: 425.00
+      burst-rate: 178.50
+      burst-count: 1
+      particle-type: clima_gota_temporal
+
+    Emitter
+      position: -400 240
+      burst-rate: 178.50
       burst-count: 1
       particle-type: clima_gota_temporal
 
     Emitter
       position: -400 480
-      burst-rate: 425.00
+      burst-rate: 178.50
+      burst-count: 1
+      particle-type: clima_gota_temporal
+
+    Emitter
+      position: -400 720
+      burst-rate: 178.50
       burst-count: 1
       particle-type: clima_gota_temporal
 
     Emitter
       position: -400 960
-      burst-rate: 425.00
+      burst-rate: 178.50
+      burst-count: 1
+      particle-type: clima_gota_temporal
+
+    Emitter
+      position: -400 1200
+      burst-rate: 178.50
+      burst-count: 1
+      particle-type: clima_gota_temporal
+
+    Emitter
+      position: -400 1440
+      burst-rate: 178.50
+      burst-count: 1
+      particle-type: clima_gota_temporal
+
+    Emitter
+      position: -400 1680
+      burst-rate: 178.50
       burst-count: 1
       particle-type: clima_gota_temporal
 
@@ -268,31 +376,85 @@ Effect
 
     Emitter
       position: -80 -300
-      burst-rate: 20.00
+      burst-rate: 10.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 -150
+      burst-rate: 10.00
       burst-count: 1
       particle-type: clima_copo
 
     Emitter
       position: -80 0
-      burst-rate: 20.00
+      burst-rate: 10.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 150
+      burst-rate: 10.00
       burst-count: 1
       particle-type: clima_copo
 
     Emitter
       position: -80 300
-      burst-rate: 20.00
+      burst-rate: 10.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 450
+      burst-rate: 10.00
       burst-count: 1
       particle-type: clima_copo
 
     Emitter
       position: -80 600
-      burst-rate: 20.00
+      burst-rate: 10.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 750
+      burst-rate: 10.00
       burst-count: 1
       particle-type: clima_copo
 
     Emitter
       position: -80 900
-      burst-rate: 20.00
+      burst-rate: 10.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 1050
+      burst-rate: 10.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 1200
+      burst-rate: 10.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 1350
+      burst-rate: 10.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 1500
+      burst-rate: 10.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 1650
+      burst-rate: 10.00
       burst-count: 1
       particle-type: clima_copo
 
@@ -305,43 +467,97 @@ Effect
 
     Emitter
       position: -400 -120
-      burst-rate: 190.00
+      burst-rate: 95.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: -210 -120
+      burst-rate: 95.00
       burst-count: 1
       particle-type: clima_ventisca
 
     Emitter
       position: -20 -120
-      burst-rate: 190.00
+      burst-rate: 95.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 170 -120
+      burst-rate: 95.00
       burst-count: 1
       particle-type: clima_ventisca
 
     Emitter
       position: 360 -120
-      burst-rate: 190.00
+      burst-rate: 95.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 550 -120
+      burst-rate: 95.00
       burst-count: 1
       particle-type: clima_ventisca
 
     Emitter
       position: 740 -120
-      burst-rate: 190.00
+      burst-rate: 95.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 930 -120
+      burst-rate: 95.00
       burst-count: 1
       particle-type: clima_ventisca
 
     Emitter
       position: 1120 -120
-      burst-rate: 190.00
+      burst-rate: 95.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 1310 -120
+      burst-rate: 95.00
       burst-count: 1
       particle-type: clima_ventisca
 
     Emitter
       position: 1500 -120
-      burst-rate: 190.00
+      burst-rate: 95.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 1690 -120
+      burst-rate: 95.00
       burst-count: 1
       particle-type: clima_ventisca
 
     Emitter
       position: 1880 -120
-      burst-rate: 190.00
+      burst-rate: 95.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 2070 -120
+      burst-rate: 95.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 2260 -120
+      burst-rate: 95.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 2450 -120
+      burst-rate: 95.00
       burst-count: 1
       particle-type: clima_ventisca
 
@@ -384,73 +600,193 @@ Effect
 
     Emitter
       position: -80 -250
-      burst-rate: 12.00
+      burst-rate: 6.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 -125
+      burst-rate: 6.00
       burst-count: 1
       particle-type: clima_ceniza
 
     Emitter
       position: -80 0
-      burst-rate: 12.00
+      burst-rate: 6.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 125
+      burst-rate: 6.00
       burst-count: 1
       particle-type: clima_ceniza
 
     Emitter
       position: -80 250
-      burst-rate: 12.00
+      burst-rate: 6.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 375
+      burst-rate: 6.00
       burst-count: 1
       particle-type: clima_ceniza
 
     Emitter
       position: -80 500
-      burst-rate: 12.00
+      burst-rate: 6.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 625
+      burst-rate: 6.00
       burst-count: 1
       particle-type: clima_ceniza
 
     Emitter
       position: -80 750
-      burst-rate: 12.00
+      burst-rate: 6.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 875
+      burst-rate: 6.00
       burst-count: 1
       particle-type: clima_ceniza
 
     Emitter
       position: -80 1000
-      burst-rate: 12.00
+      burst-rate: 6.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 1125
+      burst-rate: 6.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 1250
+      burst-rate: 6.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 1375
+      burst-rate: 6.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 1500
+      burst-rate: 6.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 1625
+      burst-rate: 6.00
       burst-count: 1
       particle-type: clima_ceniza
 
     Emitter
       position: -80 -250
-      burst-rate: 7.00
+      burst-rate: 3.50
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 -125
+      burst-rate: 3.50
       burst-count: 1
       particle-type: clima_chispa
 
     Emitter
       position: -80 0
-      burst-rate: 7.00
+      burst-rate: 3.50
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 125
+      burst-rate: 3.50
       burst-count: 1
       particle-type: clima_chispa
 
     Emitter
       position: -80 250
-      burst-rate: 7.00
+      burst-rate: 3.50
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 375
+      burst-rate: 3.50
       burst-count: 1
       particle-type: clima_chispa
 
     Emitter
       position: -80 500
-      burst-rate: 7.00
+      burst-rate: 3.50
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 625
+      burst-rate: 3.50
       burst-count: 1
       particle-type: clima_chispa
 
     Emitter
       position: -80 750
-      burst-rate: 7.00
+      burst-rate: 3.50
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 875
+      burst-rate: 3.50
       burst-count: 1
       particle-type: clima_chispa
 
     Emitter
       position: -80 1000
-      burst-rate: 7.00
+      burst-rate: 3.50
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 1125
+      burst-rate: 3.50
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 1250
+      burst-rate: 3.50
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 1375
+      burst-rate: 3.50
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 1500
+      burst-rate: 3.50
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 1625
+      burst-rate: 3.50
       burst-count: 1
       particle-type: clima_chispa
 
@@ -555,25 +891,61 @@ Effect
 
     Emitter
       position: -80 -450
-      burst-rate: 700.00
+      burst-rate: 292.00
+      burst-count: 1
+      particle-type: clima_gota
+
+    Emitter
+      position: -80 -225
+      burst-rate: 292.00
       burst-count: 1
       particle-type: clima_gota
 
     Emitter
       position: -80 0
-      burst-rate: 700.00
+      burst-rate: 292.00
+      burst-count: 1
+      particle-type: clima_gota
+
+    Emitter
+      position: -80 225
+      burst-rate: 292.00
       burst-count: 1
       particle-type: clima_gota
 
     Emitter
       position: -80 450
-      burst-rate: 700.00
+      burst-rate: 292.00
+      burst-count: 1
+      particle-type: clima_gota
+
+    Emitter
+      position: -80 675
+      burst-rate: 292.00
       burst-count: 1
       particle-type: clima_gota
 
     Emitter
       position: -80 900
-      burst-rate: 700.00
+      burst-rate: 292.00
+      burst-count: 1
+      particle-type: clima_gota
+
+    Emitter
+      position: -80 1125
+      burst-rate: 292.00
+      burst-count: 1
+      particle-type: clima_gota
+
+    Emitter
+      position: -80 1350
+      burst-rate: 292.00
+      burst-count: 1
+      particle-type: clima_gota
+
+    Emitter
+      position: -80 1575
+      burst-rate: 292.00
       burst-count: 1
       particle-type: clima_gota
 
@@ -586,25 +958,61 @@ Effect
 
     Emitter
       position: -80 -480
-      burst-rate: 1050.00
+      burst-rate: 441.00
+      burst-count: 1
+      particle-type: clima_gota_tormenta
+
+    Emitter
+      position: -80 -240
+      burst-rate: 441.00
       burst-count: 1
       particle-type: clima_gota_tormenta
 
     Emitter
       position: -80 0
-      burst-rate: 1050.00
+      burst-rate: 441.00
+      burst-count: 1
+      particle-type: clima_gota_tormenta
+
+    Emitter
+      position: -80 240
+      burst-rate: 441.00
       burst-count: 1
       particle-type: clima_gota_tormenta
 
     Emitter
       position: -80 480
-      burst-rate: 1050.00
+      burst-rate: 441.00
+      burst-count: 1
+      particle-type: clima_gota_tormenta
+
+    Emitter
+      position: -80 720
+      burst-rate: 441.00
       burst-count: 1
       particle-type: clima_gota_tormenta
 
     Emitter
       position: -80 960
-      burst-rate: 1050.00
+      burst-rate: 441.00
+      burst-count: 1
+      particle-type: clima_gota_tormenta
+
+    Emitter
+      position: -80 1200
+      burst-rate: 441.00
+      burst-count: 1
+      particle-type: clima_gota_tormenta
+
+    Emitter
+      position: -80 1440
+      burst-rate: 441.00
+      burst-count: 1
+      particle-type: clima_gota_tormenta
+
+    Emitter
+      position: -80 1680
+      burst-rate: 441.00
       burst-count: 1
       particle-type: clima_gota_tormenta
 
@@ -617,25 +1025,61 @@ Effect
 
     Emitter
       position: -400 -480
-      burst-rate: 850.00
+      burst-rate: 357.00
+      burst-count: 1
+      particle-type: clima_gota_temporal
+
+    Emitter
+      position: -400 -240
+      burst-rate: 357.00
       burst-count: 1
       particle-type: clima_gota_temporal
 
     Emitter
       position: -400 0
-      burst-rate: 850.00
+      burst-rate: 357.00
+      burst-count: 1
+      particle-type: clima_gota_temporal
+
+    Emitter
+      position: -400 240
+      burst-rate: 357.00
       burst-count: 1
       particle-type: clima_gota_temporal
 
     Emitter
       position: -400 480
-      burst-rate: 850.00
+      burst-rate: 357.00
+      burst-count: 1
+      particle-type: clima_gota_temporal
+
+    Emitter
+      position: -400 720
+      burst-rate: 357.00
       burst-count: 1
       particle-type: clima_gota_temporal
 
     Emitter
       position: -400 960
-      burst-rate: 850.00
+      burst-rate: 357.00
+      burst-count: 1
+      particle-type: clima_gota_temporal
+
+    Emitter
+      position: -400 1200
+      burst-rate: 357.00
+      burst-count: 1
+      particle-type: clima_gota_temporal
+
+    Emitter
+      position: -400 1440
+      burst-rate: 357.00
+      burst-count: 1
+      particle-type: clima_gota_temporal
+
+    Emitter
+      position: -400 1680
+      burst-rate: 357.00
       burst-count: 1
       particle-type: clima_gota_temporal
 
@@ -648,31 +1092,85 @@ Effect
 
     Emitter
       position: -80 -300
-      burst-rate: 40.00
+      burst-rate: 20.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 -150
+      burst-rate: 20.00
       burst-count: 1
       particle-type: clima_copo
 
     Emitter
       position: -80 0
-      burst-rate: 40.00
+      burst-rate: 20.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 150
+      burst-rate: 20.00
       burst-count: 1
       particle-type: clima_copo
 
     Emitter
       position: -80 300
-      burst-rate: 40.00
+      burst-rate: 20.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 450
+      burst-rate: 20.00
       burst-count: 1
       particle-type: clima_copo
 
     Emitter
       position: -80 600
-      burst-rate: 40.00
+      burst-rate: 20.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 750
+      burst-rate: 20.00
       burst-count: 1
       particle-type: clima_copo
 
     Emitter
       position: -80 900
-      burst-rate: 40.00
+      burst-rate: 20.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 1050
+      burst-rate: 20.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 1200
+      burst-rate: 20.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 1350
+      burst-rate: 20.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 1500
+      burst-rate: 20.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 1650
+      burst-rate: 20.00
       burst-count: 1
       particle-type: clima_copo
 
@@ -685,43 +1183,97 @@ Effect
 
     Emitter
       position: -400 -120
-      burst-rate: 380.00
+      burst-rate: 190.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: -210 -120
+      burst-rate: 190.00
       burst-count: 1
       particle-type: clima_ventisca
 
     Emitter
       position: -20 -120
-      burst-rate: 380.00
+      burst-rate: 190.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 170 -120
+      burst-rate: 190.00
       burst-count: 1
       particle-type: clima_ventisca
 
     Emitter
       position: 360 -120
-      burst-rate: 380.00
+      burst-rate: 190.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 550 -120
+      burst-rate: 190.00
       burst-count: 1
       particle-type: clima_ventisca
 
     Emitter
       position: 740 -120
-      burst-rate: 380.00
+      burst-rate: 190.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 930 -120
+      burst-rate: 190.00
       burst-count: 1
       particle-type: clima_ventisca
 
     Emitter
       position: 1120 -120
-      burst-rate: 380.00
+      burst-rate: 190.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 1310 -120
+      burst-rate: 190.00
       burst-count: 1
       particle-type: clima_ventisca
 
     Emitter
       position: 1500 -120
-      burst-rate: 380.00
+      burst-rate: 190.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 1690 -120
+      burst-rate: 190.00
       burst-count: 1
       particle-type: clima_ventisca
 
     Emitter
       position: 1880 -120
-      burst-rate: 380.00
+      burst-rate: 190.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 2070 -120
+      burst-rate: 190.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 2260 -120
+      burst-rate: 190.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 2450 -120
+      burst-rate: 190.00
       burst-count: 1
       particle-type: clima_ventisca
 
@@ -764,73 +1316,193 @@ Effect
 
     Emitter
       position: -80 -250
-      burst-rate: 24.00
+      burst-rate: 12.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 -125
+      burst-rate: 12.00
       burst-count: 1
       particle-type: clima_ceniza
 
     Emitter
       position: -80 0
-      burst-rate: 24.00
+      burst-rate: 12.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 125
+      burst-rate: 12.00
       burst-count: 1
       particle-type: clima_ceniza
 
     Emitter
       position: -80 250
-      burst-rate: 24.00
+      burst-rate: 12.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 375
+      burst-rate: 12.00
       burst-count: 1
       particle-type: clima_ceniza
 
     Emitter
       position: -80 500
-      burst-rate: 24.00
+      burst-rate: 12.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 625
+      burst-rate: 12.00
       burst-count: 1
       particle-type: clima_ceniza
 
     Emitter
       position: -80 750
-      burst-rate: 24.00
+      burst-rate: 12.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 875
+      burst-rate: 12.00
       burst-count: 1
       particle-type: clima_ceniza
 
     Emitter
       position: -80 1000
-      burst-rate: 24.00
+      burst-rate: 12.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 1125
+      burst-rate: 12.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 1250
+      burst-rate: 12.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 1375
+      burst-rate: 12.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 1500
+      burst-rate: 12.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 1625
+      burst-rate: 12.00
       burst-count: 1
       particle-type: clima_ceniza
 
     Emitter
       position: -80 -250
-      burst-rate: 14.00
+      burst-rate: 7.00
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 -125
+      burst-rate: 7.00
       burst-count: 1
       particle-type: clima_chispa
 
     Emitter
       position: -80 0
-      burst-rate: 14.00
+      burst-rate: 7.00
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 125
+      burst-rate: 7.00
       burst-count: 1
       particle-type: clima_chispa
 
     Emitter
       position: -80 250
-      burst-rate: 14.00
+      burst-rate: 7.00
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 375
+      burst-rate: 7.00
       burst-count: 1
       particle-type: clima_chispa
 
     Emitter
       position: -80 500
-      burst-rate: 14.00
+      burst-rate: 7.00
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 625
+      burst-rate: 7.00
       burst-count: 1
       particle-type: clima_chispa
 
     Emitter
       position: -80 750
-      burst-rate: 14.00
+      burst-rate: 7.00
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 875
+      burst-rate: 7.00
       burst-count: 1
       particle-type: clima_chispa
 
     Emitter
       position: -80 1000
-      burst-rate: 14.00
+      burst-rate: 7.00
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 1125
+      burst-rate: 7.00
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 1250
+      burst-rate: 7.00
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 1375
+      burst-rate: 7.00
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 1500
+      burst-rate: 7.00
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 1625
+      burst-rate: 7.00
       burst-count: 1
       particle-type: clima_chispa
 
@@ -935,25 +1607,61 @@ Effect
 
     Emitter
       position: -80 -450
-      burst-rate: 1050.00
+      burst-rate: 438.00
+      burst-count: 1
+      particle-type: clima_gota
+
+    Emitter
+      position: -80 -225
+      burst-rate: 438.00
       burst-count: 1
       particle-type: clima_gota
 
     Emitter
       position: -80 0
-      burst-rate: 1050.00
+      burst-rate: 438.00
+      burst-count: 1
+      particle-type: clima_gota
+
+    Emitter
+      position: -80 225
+      burst-rate: 438.00
       burst-count: 1
       particle-type: clima_gota
 
     Emitter
       position: -80 450
-      burst-rate: 1050.00
+      burst-rate: 438.00
+      burst-count: 1
+      particle-type: clima_gota
+
+    Emitter
+      position: -80 675
+      burst-rate: 438.00
       burst-count: 1
       particle-type: clima_gota
 
     Emitter
       position: -80 900
-      burst-rate: 1050.00
+      burst-rate: 438.00
+      burst-count: 1
+      particle-type: clima_gota
+
+    Emitter
+      position: -80 1125
+      burst-rate: 438.00
+      burst-count: 1
+      particle-type: clima_gota
+
+    Emitter
+      position: -80 1350
+      burst-rate: 438.00
+      burst-count: 1
+      particle-type: clima_gota
+
+    Emitter
+      position: -80 1575
+      burst-rate: 438.00
       burst-count: 1
       particle-type: clima_gota
 
@@ -966,25 +1674,61 @@ Effect
 
     Emitter
       position: -80 -480
-      burst-rate: 1575.00
+      burst-rate: 661.50
+      burst-count: 1
+      particle-type: clima_gota_tormenta
+
+    Emitter
+      position: -80 -240
+      burst-rate: 661.50
       burst-count: 1
       particle-type: clima_gota_tormenta
 
     Emitter
       position: -80 0
-      burst-rate: 1575.00
+      burst-rate: 661.50
+      burst-count: 1
+      particle-type: clima_gota_tormenta
+
+    Emitter
+      position: -80 240
+      burst-rate: 661.50
       burst-count: 1
       particle-type: clima_gota_tormenta
 
     Emitter
       position: -80 480
-      burst-rate: 1575.00
+      burst-rate: 661.50
+      burst-count: 1
+      particle-type: clima_gota_tormenta
+
+    Emitter
+      position: -80 720
+      burst-rate: 661.50
       burst-count: 1
       particle-type: clima_gota_tormenta
 
     Emitter
       position: -80 960
-      burst-rate: 1575.00
+      burst-rate: 661.50
+      burst-count: 1
+      particle-type: clima_gota_tormenta
+
+    Emitter
+      position: -80 1200
+      burst-rate: 661.50
+      burst-count: 1
+      particle-type: clima_gota_tormenta
+
+    Emitter
+      position: -80 1440
+      burst-rate: 661.50
+      burst-count: 1
+      particle-type: clima_gota_tormenta
+
+    Emitter
+      position: -80 1680
+      burst-rate: 661.50
       burst-count: 1
       particle-type: clima_gota_tormenta
 
@@ -997,25 +1741,61 @@ Effect
 
     Emitter
       position: -400 -480
-      burst-rate: 1275.00
+      burst-rate: 535.50
+      burst-count: 1
+      particle-type: clima_gota_temporal
+
+    Emitter
+      position: -400 -240
+      burst-rate: 535.50
       burst-count: 1
       particle-type: clima_gota_temporal
 
     Emitter
       position: -400 0
-      burst-rate: 1275.00
+      burst-rate: 535.50
+      burst-count: 1
+      particle-type: clima_gota_temporal
+
+    Emitter
+      position: -400 240
+      burst-rate: 535.50
       burst-count: 1
       particle-type: clima_gota_temporal
 
     Emitter
       position: -400 480
-      burst-rate: 1275.00
+      burst-rate: 535.50
+      burst-count: 1
+      particle-type: clima_gota_temporal
+
+    Emitter
+      position: -400 720
+      burst-rate: 535.50
       burst-count: 1
       particle-type: clima_gota_temporal
 
     Emitter
       position: -400 960
-      burst-rate: 1275.00
+      burst-rate: 535.50
+      burst-count: 1
+      particle-type: clima_gota_temporal
+
+    Emitter
+      position: -400 1200
+      burst-rate: 535.50
+      burst-count: 1
+      particle-type: clima_gota_temporal
+
+    Emitter
+      position: -400 1440
+      burst-rate: 535.50
+      burst-count: 1
+      particle-type: clima_gota_temporal
+
+    Emitter
+      position: -400 1680
+      burst-rate: 535.50
       burst-count: 1
       particle-type: clima_gota_temporal
 
@@ -1028,31 +1808,85 @@ Effect
 
     Emitter
       position: -80 -300
-      burst-rate: 60.00
+      burst-rate: 30.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 -150
+      burst-rate: 30.00
       burst-count: 1
       particle-type: clima_copo
 
     Emitter
       position: -80 0
-      burst-rate: 60.00
+      burst-rate: 30.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 150
+      burst-rate: 30.00
       burst-count: 1
       particle-type: clima_copo
 
     Emitter
       position: -80 300
-      burst-rate: 60.00
+      burst-rate: 30.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 450
+      burst-rate: 30.00
       burst-count: 1
       particle-type: clima_copo
 
     Emitter
       position: -80 600
-      burst-rate: 60.00
+      burst-rate: 30.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 750
+      burst-rate: 30.00
       burst-count: 1
       particle-type: clima_copo
 
     Emitter
       position: -80 900
-      burst-rate: 60.00
+      burst-rate: 30.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 1050
+      burst-rate: 30.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 1200
+      burst-rate: 30.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 1350
+      burst-rate: 30.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 1500
+      burst-rate: 30.00
+      burst-count: 1
+      particle-type: clima_copo
+
+    Emitter
+      position: -80 1650
+      burst-rate: 30.00
       burst-count: 1
       particle-type: clima_copo
 
@@ -1065,43 +1899,97 @@ Effect
 
     Emitter
       position: -400 -120
-      burst-rate: 570.00
+      burst-rate: 285.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: -210 -120
+      burst-rate: 285.00
       burst-count: 1
       particle-type: clima_ventisca
 
     Emitter
       position: -20 -120
-      burst-rate: 570.00
+      burst-rate: 285.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 170 -120
+      burst-rate: 285.00
       burst-count: 1
       particle-type: clima_ventisca
 
     Emitter
       position: 360 -120
-      burst-rate: 570.00
+      burst-rate: 285.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 550 -120
+      burst-rate: 285.00
       burst-count: 1
       particle-type: clima_ventisca
 
     Emitter
       position: 740 -120
-      burst-rate: 570.00
+      burst-rate: 285.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 930 -120
+      burst-rate: 285.00
       burst-count: 1
       particle-type: clima_ventisca
 
     Emitter
       position: 1120 -120
-      burst-rate: 570.00
+      burst-rate: 285.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 1310 -120
+      burst-rate: 285.00
       burst-count: 1
       particle-type: clima_ventisca
 
     Emitter
       position: 1500 -120
-      burst-rate: 570.00
+      burst-rate: 285.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 1690 -120
+      burst-rate: 285.00
       burst-count: 1
       particle-type: clima_ventisca
 
     Emitter
       position: 1880 -120
-      burst-rate: 570.00
+      burst-rate: 285.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 2070 -120
+      burst-rate: 285.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 2260 -120
+      burst-rate: 285.00
+      burst-count: 1
+      particle-type: clima_ventisca
+
+    Emitter
+      position: 2450 -120
+      burst-rate: 285.00
       burst-count: 1
       particle-type: clima_ventisca
 
@@ -1144,73 +2032,193 @@ Effect
 
     Emitter
       position: -80 -250
-      burst-rate: 36.00
+      burst-rate: 18.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 -125
+      burst-rate: 18.00
       burst-count: 1
       particle-type: clima_ceniza
 
     Emitter
       position: -80 0
-      burst-rate: 36.00
+      burst-rate: 18.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 125
+      burst-rate: 18.00
       burst-count: 1
       particle-type: clima_ceniza
 
     Emitter
       position: -80 250
-      burst-rate: 36.00
+      burst-rate: 18.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 375
+      burst-rate: 18.00
       burst-count: 1
       particle-type: clima_ceniza
 
     Emitter
       position: -80 500
-      burst-rate: 36.00
+      burst-rate: 18.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 625
+      burst-rate: 18.00
       burst-count: 1
       particle-type: clima_ceniza
 
     Emitter
       position: -80 750
-      burst-rate: 36.00
+      burst-rate: 18.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 875
+      burst-rate: 18.00
       burst-count: 1
       particle-type: clima_ceniza
 
     Emitter
       position: -80 1000
-      burst-rate: 36.00
+      burst-rate: 18.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 1125
+      burst-rate: 18.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 1250
+      burst-rate: 18.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 1375
+      burst-rate: 18.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 1500
+      burst-rate: 18.00
+      burst-count: 1
+      particle-type: clima_ceniza
+
+    Emitter
+      position: -80 1625
+      burst-rate: 18.00
       burst-count: 1
       particle-type: clima_ceniza
 
     Emitter
       position: -80 -250
-      burst-rate: 21.00
+      burst-rate: 10.50
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 -125
+      burst-rate: 10.50
       burst-count: 1
       particle-type: clima_chispa
 
     Emitter
       position: -80 0
-      burst-rate: 21.00
+      burst-rate: 10.50
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 125
+      burst-rate: 10.50
       burst-count: 1
       particle-type: clima_chispa
 
     Emitter
       position: -80 250
-      burst-rate: 21.00
+      burst-rate: 10.50
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 375
+      burst-rate: 10.50
       burst-count: 1
       particle-type: clima_chispa
 
     Emitter
       position: -80 500
-      burst-rate: 21.00
+      burst-rate: 10.50
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 625
+      burst-rate: 10.50
       burst-count: 1
       particle-type: clima_chispa
 
     Emitter
       position: -80 750
-      burst-rate: 21.00
+      burst-rate: 10.50
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 875
+      burst-rate: 10.50
       burst-count: 1
       particle-type: clima_chispa
 
     Emitter
       position: -80 1000
-      burst-rate: 21.00
+      burst-rate: 10.50
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 1125
+      burst-rate: 10.50
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 1250
+      burst-rate: 10.50
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 1375
+      burst-rate: 10.50
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 1500
+      burst-rate: 10.50
+      burst-count: 1
+      particle-type: clima_chispa
+
+    Emitter
+      position: -80 1625
+      burst-rate: 10.50
       burst-count: 1
       particle-type: clima_chispa
 

@@ -9,7 +9,8 @@
 --   · un icono del clima junto al nombre de la zona del minimapa (el asa «moverMapa» que rotula game_zonas).
 -- Opción (Opciones > Gráficos > Efectos > Clima): 0 apagado, 1 bajo, 2 medio, 3 alto. Apagado solo quita lo que se ve y
 -- se oye: los efectos de juego (ventisca, rayos, niebla) los aplica el servidor igual.
--- Bajo techo (hay suelo en el piso de arriba) no se dibujan partículas y el velo y el sonido bajan.
+-- Bajo techo o en una cueva (algo en los pisos de arriba, la misma regla con la que el cliente los esconde) no hay
+-- clima: ni partículas, ni velo, ni bordes, ni destellos, ni sonido de ambiente; solo se oyen los truenos, lejos.
 -- Todo protegido con pcall: un error en onPositionChange cortaría la cadena (lección de game_zonas).
 local OPCODE = 151
 local CANAL = 12 -- SoundChannels.secundaryChannel: libre (el de Ambient lo usa el servidor para los sonidos del mapa)
@@ -39,8 +40,8 @@ local BORDES = {
 }
 -- sonido: archivo y volumen relativo
 local SONIDO = {
-    lluvia = { 'lluvia', 0.55 }, tormenta = { 'lluvia', 0.8 }, temporal = { 'temporal', 0.7 }, niebla = { 'brisa', 0.35 },
-    niebla_espesa = { 'brisa', 0.45 }, nieve = { 'brisa', 0.4 }, ventisca = { 'viento', 0.75 }, ceniza = { 'brisa', 0.45 },
+    lluvia = { 'lluvia', 0.22 }, tormenta = { 'lluvia', 0.32 }, temporal = { 'temporal', 0.3 }, niebla = { 'brisa', 0.14 },
+    niebla_espesa = { 'brisa', 0.18 }, nieve = { 'brisa', 0.16 }, ventisca = { 'viento', 0.32 }, ceniza = { 'brisa', 0.18 },
 }
 local NIVEL = { [1] = 'bajo', [2] = 'medio', [3] = 'alto' }
 local FACTOR = { [0] = 0, 0.65, 1.0, 1.15 } -- velo y sonido por intensidad
@@ -117,12 +118,14 @@ local function sonar()
     if not s or intensidad == 0 then return pararSonido() end
     local c = canal()
     if not c then return end
-    local gain = volumenAmbiente() * s[2] * FACTOR[intensidad] * (techo and 0.45 or 1)
+    if techo then return pararSonido() end
+    local gain = volumenAmbiente() * s[2] * FACTOR[intensidad]
     if gain <= 0.01 then return pararSonido() end
     c:setGain(gain)
     if sonidoActual ~= s[1] then
-        c:stop(0.8)
-        c:enqueue('/sounds/clima/' .. s[1] .. '.ogg', 1.5, 1.0)
+        -- bucle de la propia fuente (sin huecos); la cola del canal lo volvía a empezar con fundido de entrada
+        local src = c:play('/sounds/clima/' .. s[1] .. '.ogg', 1.5, 1.0)
+        if src then src:setLooping(true) end
         sonidoActual = s[1]
     end
 end
@@ -130,7 +133,7 @@ end
 local function trueno(fuerza)
     if not g_sounds or intensidad == 0 then return end
     pcall(function()
-        g_sounds.play('/sounds/clima/trueno.ogg', 0, math.max(0.02, volumenAmbiente() * fuerza * FACTOR[intensidad]), 1.0)
+        g_sounds.play('/sounds/clima/trueno.ogg', 0, math.max(0.02, volumenAmbiente() * fuerza * 0.5 * FACTOR[intensidad] * (techo and 0.4 or 1)), 1.0)
     end)
 end
 
@@ -140,8 +143,8 @@ local function pintar()
     local tipo = estado.tipo
     local f = FACTOR[intensidad] or 1
     local v = VELO[tipo]
-    if v and f > 0 then
-        capa.velo:setBackgroundColor(hex(v[1], v[2], v[3], v[4] * f * (techo and 0.5 or 1)))
+    if v and f > 0 and not techo then
+        capa.velo:setBackgroundColor(hex(v[1], v[2], v[3], v[4] * f))
         capa.velo:show()
     else
         capa.velo:hide()
@@ -248,9 +251,14 @@ end
 
 -- Estado -----------------------------------------------------------------------------------------------------------
 local function techoEn(pos)
-    if not pos or pos.z <= 0 then return false end
-    local t = g_map.getTile({ x = pos.x, y = pos.y, z = pos.z - 1 })
-    return t ~= nil and t:getGround() ~= nil
+    if not pos then return false end
+    for d = 1, pos.z do
+        for _, q in ipairs({ { x = pos.x, y = pos.y, z = pos.z - d }, { x = pos.x + d, y = pos.y + d, z = pos.z - d } }) do
+            local t = g_map.getTile(q)
+            if t and (t:getGround() or t:getThingCount() > 0) then return true end
+        end
+    end
+    return false
 end
 
 local function alMoverse(_, pos)
@@ -285,7 +293,7 @@ local function onOpcode(protocol, opcode, buffer)
             local jugador = g_game.getLocalPlayer()
             if intensidad > 0 and jugador and jugador:getPosition().z == pos.z then
                 relampago(pos)
-                destello(techo and 0.2 or 0.45)
+                if not techo then destello(0.45) end
                 scheduleEvent(function() trueno(0.85) end, 120)
             end
         end
