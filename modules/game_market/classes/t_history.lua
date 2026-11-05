@@ -254,8 +254,8 @@ function MarketHistory.onParseMarketHistory(buyOffers, sellOffers)
         window.buyOffersList:onChildFocusChange(firstChild, nil, KeyboardFocusReason)
     end
 
-    window.sellOffersLabel:setText("Sell Offers (" .. #sellOffers .. "):")
-    window.buyOffersLabel:setText("Buy Offers (" .. #buyOffers .. "):")
+    window.sellOffersLabel:setText(tr("Sell Offers (") .. #sellOffers .. "):")
+    window.buyOffersLabel:setText(tr("Buy Offers (") .. #buyOffers .. "):")
 end
 
 function MarketHistory.onSelectHistoryChild(widget, selected, selling)

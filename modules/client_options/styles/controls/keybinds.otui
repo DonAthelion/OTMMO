@@ -94,25 +94,25 @@ UIWidget
 
     SmallButton
       id: add
-      width: 30
+      width: 44
       !text: tr("Add")
       @onClick: addNewPreset()
 
     SmallButton
       id: copy
-      width: 35
+      width: 52
       !text: tr("Copy")
       @onClick: copyPreset()
 
     SmallButton
       id: rename
-      width: 45
+      width: 70
       !text: tr("Rename")
       @onClick : renamePreset()
 
     SmallButton
       id: remove
-      width: 45
+      width: 62
       !text: tr("Remove")
       @onClick : removePreset()
   
@@ -280,7 +280,7 @@ UIWidget
       id: reset
       anchors.top: parent.top
       anchors.right: parent.right
-      width: 45
+      width: 80
       margin-top: 8
       !text: tr('Reset')
       @onClick : resetActions()

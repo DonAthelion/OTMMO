@@ -690,7 +690,7 @@ local function showQuestTracker()
         contextMenuButton.onClick = function(widget, mousePos)
             local menu = g_ui.createWidget('PopupMenu')
             menu:setGameMenu(true)
-            menu:addOption('Remove All quest', function()
+            menu:addOption(tr('Remove All quest'), function()
                 if settings[namePlayer] then
                     -- Store the mission IDs that are being removed for checkbox updates
                     local removedMissionIds = {}
@@ -729,7 +729,7 @@ local function showQuestTracker()
                     trackerMiniWindow.contentsPanel.list:getLayout():update()
                 end
             end)
-            menu:addOption('Remove completed quests', function()
+            menu:addOption(tr('Remove completed quests'), function()
                 if not settings[namePlayer] then
                     return
                 end

@@ -3,7 +3,7 @@ UIWidget
   visible: false
   Label
     id: info
-    text: "The sound is currently deactivated. \nIncrease the master volume in the Options menu 'Sound'."
+    text: El sonido está desactivado. Sube el volumen general en Opciones > Sonido.
     text-vertical-auto-resize: true
     color: #FF9854
     anchors.left: parent.left

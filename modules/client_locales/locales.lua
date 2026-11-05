@@ -71,14 +71,9 @@ function init()
 
     installLocales('/locales')
 
-    local userLocaleName = g_settings.get('locale', 'false')
-    if userLocaleName ~= 'false' and setLocale(userLocaleName) then
-        pdebug('Using configured locale: ' .. userLocaleName)
-    else
-        -- OT-MMO: español por defecto y sin la ventana «Select your language» (se puede cambiar en Opciones).
-        setLocale('es')
-        g_settings.set('locale', 'es')
-    end
+    -- VALDREN: el juego es solo en español (latinoamericano). Se ignora un idioma guardado de antes.
+    setLocale('es')
+    g_settings.set('locale', 'es')
 
     ProtocolGame.registerExtendedOpcode(ExtendedIds.Locale, onExtendedLocales)
     connect(g_game, {

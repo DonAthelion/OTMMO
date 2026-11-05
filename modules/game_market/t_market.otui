@@ -856,7 +856,7 @@ MarketMainWindow < Panel
     UIWidget
       id: nameButton
       size: 243 15
-      text: Name
+      !text: tr('Name')
       color: #C0C0C0
       font: Verdana Bold-11px
       text-offset: 1 -1
@@ -883,7 +883,7 @@ MarketMainWindow < Panel
     UIWidget
       id: amountButton
       size: 128 15
-      text: Amount
+      !text: tr('Amount')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 34 -1
@@ -909,7 +909,7 @@ MarketMainWindow < Panel
     UIWidget
       id: piecepriceButton
       size: 128 15
-      text: Piece Price
+      !text: tr('Piece Price')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 23 -1
@@ -935,7 +935,7 @@ MarketMainWindow < Panel
     UIWidget
       id: totalpriceButton
       size: 128 15
-      text: Total Price
+      !text: tr('Total Price')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 24 -1
@@ -961,7 +961,7 @@ MarketMainWindow < Panel
     UIWidget
       id: endButton
       size: 150 15
-      text: Ends At
+      !text: tr('Ends At')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 1 -1
@@ -1108,7 +1108,7 @@ MarketMainWindow < Panel
     UIWidget
       id: nameButton
       size: 243 15
-      text: Name
+      !text: tr('Name')
       color: #C0C0C0
       font: Verdana Bold-11px
       text-offset: 1 -1
@@ -1135,7 +1135,7 @@ MarketMainWindow < Panel
     UIWidget
       id: amountButton
       size: 128 15
-      text: Amount
+      !text: tr('Amount')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 34 -1
@@ -1161,7 +1161,7 @@ MarketMainWindow < Panel
     UIWidget
       id: piecepriceButton
       size: 128 15
-      text: Piece Price
+      !text: tr('Piece Price')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 23 -1
@@ -1187,7 +1187,7 @@ MarketMainWindow < Panel
     UIWidget
       id: totalpriceButton
       size: 128 15
-      text: Total Price
+      !text: tr('Total Price')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 24 -1
@@ -1213,7 +1213,7 @@ MarketMainWindow < Panel
     UIWidget
       id: endButton
       size: 150 15
-      text: Ends At
+      !text: tr('Ends At')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 1 -1
@@ -1659,7 +1659,7 @@ MarketHistory < Panel
     UIWidget
       id: itemButton
       size: 502 15
-      text: Item
+      !text: tr('Item')
       color: #C0C0C0
       font: Verdana Bold-11px
       text-offset: 1 -1
@@ -1686,7 +1686,7 @@ MarketHistory < Panel
     UIWidget
       id: amountButton
       size: 59 15
-      text: Amount
+      !text: tr('Amount')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 4 -1
@@ -1713,7 +1713,7 @@ MarketHistory < Panel
     UIWidget
       id: piecepriceButton
       size: 84 15
-      text: Piece Price
+      !text: tr('Piece Price')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 7 -1
@@ -1740,7 +1740,7 @@ MarketHistory < Panel
     UIWidget
       id: totalpriceButton
       size: 84 15
-      text: Total Price
+      !text: tr('Total Price')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 7 -1
@@ -1768,7 +1768,7 @@ MarketHistory < Panel
       id: sellEndButton
       size: 220 15
       //220 tela 1 - 149 tela 2
-      text: Ended At
+      !text: tr('Ended At')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 1 -1
@@ -1875,7 +1875,7 @@ MarketHistory < Panel
     UIWidget
       id: itemButton
       size: 502 15
-      text: Item
+      !text: tr('Item')
       color: #C0C0C0
       font: Verdana Bold-11px
       text-offset: 1 -1
@@ -1902,7 +1902,7 @@ MarketHistory < Panel
     UIWidget
       id: amountButton
       size: 59 15
-      text: Amount
+      !text: tr('Amount')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 4 -1
@@ -1929,7 +1929,7 @@ MarketHistory < Panel
     UIWidget
       id: piecepriceButton
       size: 84 15
-      text: Piece Price
+      !text: tr('Piece Price')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 7 -1
@@ -1956,7 +1956,7 @@ MarketHistory < Panel
     UIWidget
       id: totalpriceButton
       size: 84 15
-      text: Total Price
+      !text: tr('Total Price')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 7 -1
@@ -1983,7 +1983,7 @@ MarketHistory < Panel
     UIWidget
       id: buyEndButton
       size: 220 15
-      text: Ended At
+      !text: tr('Ended At')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 1 -1
@@ -2187,7 +2187,7 @@ MarketHistory < Panel
     UIWidget
       id: itemButton
       size: 502 15
-      text: Item
+      !text: tr('Item')
       color: #C0C0C0
       font: Verdana Bold-11px
       text-offset: 1 -1
@@ -2210,7 +2210,7 @@ MarketHistory < Panel
     UIWidget
       id: amountButton
       size: 59 15
-      text: Amount
+      !text: tr('Amount')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 4 -1
@@ -2233,7 +2233,7 @@ MarketHistory < Panel
     UIWidget
       id: piecepriceButton
       size: 84 15
-      text: Piece Price
+      !text: tr('Piece Price')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 7 -1
@@ -2256,7 +2256,7 @@ MarketHistory < Panel
     UIWidget
       id: totalpriceButton
       size: 84 15
-      text: Total Price
+      !text: tr('Total Price')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 7 -1
@@ -2279,7 +2279,7 @@ MarketHistory < Panel
     UIWidget
       id: sellEndButton
       size: 149 15
-      text: Ended At
+      !text: tr('Ended At')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 1 -1
@@ -2366,7 +2366,7 @@ MarketHistory < Panel
     UIWidget
       id: itemButton
       size: 502 15
-      text: Item
+      !text: tr('Item')
       color: #C0C0C0
       font: Verdana Bold-11px
       text-offset: 1 -1
@@ -2389,7 +2389,7 @@ MarketHistory < Panel
     UIWidget
       id: amountButton
       size: 59 15
-      text: Amount
+      !text: tr('Amount')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 4 -1
@@ -2412,7 +2412,7 @@ MarketHistory < Panel
     UIWidget
       id: piecepriceButton
       size: 84 15
-      text: Piece Price
+      !text: tr('Piece Price')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 7 -1
@@ -2435,7 +2435,7 @@ MarketHistory < Panel
     UIWidget
       id: totalpriceButton
       size: 84 15
-      text: Total Price
+      !text: tr('Total Price')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 7 -1
@@ -2458,7 +2458,7 @@ MarketHistory < Panel
     UIWidget
       id: buyEndButton
       size: 149 15
-      text: Ended At
+      !text: tr('Ended At')
       font: Verdana Bold-11px
       color: #C0C0C0
       text-offset: 1 -1

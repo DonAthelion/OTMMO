@@ -607,7 +607,7 @@ function newPreset()
     local presetWidget = g_ui.createWidget("PresetButton", window.presetsList)
     local presetId = #settings.presets + 1
     presetWidget:setId(presetId)
-    presetWidget.title:setText("New Preset")
+    presetWidget.title:setText(tr("New Preset"))
     local outfitCopy = table.copy(tempOutfit)
     presetWidget.creature:setOutfit(outfitCopy)
     --  presetWidget.creature:setCenter(true)
@@ -1052,7 +1052,7 @@ function showShaders()
         button.outfit:setCenter(true)
 
         button.outfit:getCreature():setShader("Outfit - Default")
-        button.name:setText("Outfit - Default")
+        button.name:setText(tr("Outfit - Default"))
         if tempOutfit.shaders == "Outfit - Default" then
             focused = "Outfit - Default"
         end

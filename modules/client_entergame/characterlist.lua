@@ -1067,9 +1067,9 @@ function CharacterList.show()
     autoReconnectButton:setOn(autoReconnect)
     local reconnectStatus = autoReconnect and 'On' or 'Off'
     if not shouldShowAppearance() then
-        autoReconnectButton:setText('Auto reconnect:\n ' .. reconnectStatus)
+        autoReconnectButton:setText(tr('Auto reconnect:\n ') .. reconnectStatus)
     else
-        autoReconnectButton:setText('Auto reconnect: ' .. reconnectStatus)
+        autoReconnectButton:setText(tr('Auto reconnect: ') .. reconnectStatus)
     end
 end
 

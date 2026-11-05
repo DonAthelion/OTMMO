@@ -201,7 +201,7 @@ function editKeybindPrimary(button)
         action = row.action
     }
 
-    keyEditWindow:setText(tr('Edit Primary Key for \'%s\'', string.format('%s: %s', keybind.category, keybind.action)))
+    keyEditWindow:setText(tr('Edit Primary Key for \'%s\'', string.format('%s: %s', tr(keybind.category), tr(keybind.action))))
     keyEditWindow.keyCombo:setText(Keybind.getKeybindKeys(row.category, row.action, getChatMode(), preset).primary)
 
     editKeybind(keybind)
@@ -269,7 +269,7 @@ function editKeybindSecondary(button)
         action = row.action
     }
 
-    keyEditWindow:setText(tr('Edit Secondary Key for \'%s\'', string.format('%s: %s', keybind.category, keybind.action)))
+    keyEditWindow:setText(tr('Edit Secondary Key for \'%s\'', string.format('%s: %s', tr(keybind.category), tr(keybind.action))))
     keyEditWindow.keyCombo:setText(Keybind.getKeybindKeys(row.category, row.action, getChatMode(), preset).secondary)
 
     editKeybind(keybind)
@@ -397,8 +397,8 @@ function preAddHotkey(action, data)
 end
 
 function addKeybind(category, action, primary, secondary)
-    local rawText = string.format('%s: %s', category, action)
-    local text = string.format('[color=#ffffff]%s:[/color] %s', category, action)
+    local rawText = string.format('%s: %s', tr(category), tr(action))
+    local text = string.format('[color=#ffffff]%s:[/color] %s', tr(category), tr(action))
     local tooltip = nil
 
     if rawText:len() > actionNameLimit then

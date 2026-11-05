@@ -734,7 +734,7 @@ function addToOptionsModule()
     opacityScrollbar = optionPanel:recursiveGetChildById('opacityScrollbar')
 
     -- ComboBox start values
-    chooseSkillComboBox:addOption('Magic Level', 'magic')
+    chooseSkillComboBox:addOption(tr('Magic Level'), 'magic')
     chooseSkillComboBox:addOption('Fist Fighting', 'fist')
     chooseSkillComboBox:addOption('Club Fighting', 'club')
     chooseSkillComboBox:addOption('Sword Fighting', 'sword')

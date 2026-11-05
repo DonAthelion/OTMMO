@@ -1,6 +1,6 @@
 MainWindow
   width: 360
-  text: Add hotkey preset
+  !text: tr('Add hotkey preset')
   layout:
     type: verticalBox
     fit-children: true
@@ -9,7 +9,7 @@ MainWindow
     id: info
     font: verdana-11px-monochrome
     color: #c0c0c0
-    text: Enter a name for the new preset:
+    !text: tr('Enter a name for the new preset:')
   
   TextEdit
     id: field
@@ -38,6 +38,6 @@ MainWindow
     
     SmallButton
       id: cancel
-      width: 45
+      width: 64
       !text: tr("Cancel")
   

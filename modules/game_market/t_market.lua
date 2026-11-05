@@ -1143,7 +1143,7 @@ function onSelectChildCategory(widget, selected, keepFilter)
 
         if table.contains(enableClassification, selected.categoryId) then
             marketWindow.contentPanel.classFilter:clearOptions()
-            marketWindow.contentPanel.classFilter:addOption("All", nil, true)
+            marketWindow.contentPanel.classFilter:addOption(tr("All"), nil, true)
             marketWindow.contentPanel.classFilter:addOption("None", nil, true)
             for i = 1, 4 do
                 marketWindow.contentPanel.classFilter:addOption("Class " .. i, nil, true)
@@ -1612,7 +1612,7 @@ function updateCreateCount(widget, value)
         value = math.cround(value, widget:getIncrementValue())
     end
 
-    mainMarket.createOfferAmount:setText("Amount: " .. value)
+    mainMarket.createOfferAmount:setText(tr("Amount: ") .. value)
 
     -- Revalidate price when amount changes to catch overflow conditions
     if #mainMarket.piecePriceCreate:getText() > 0 then
@@ -1787,13 +1787,13 @@ function changeOfferType(widget, primary)
         mainMarket.createOfferBuy:setChecked(false)
         currentActionType = 1
         mainMarket.grossProfit:setText("Gross Profit:")
-        mainMarket.profitLabel:setText("Total Profit:")
+        mainMarket.profitLabel:setText(tr("Total Profit:"))
     else
         widget:setChecked(true)
         mainMarket.createOfferSell:setChecked(false)
         currentActionType = 0
-        mainMarket.grossProfit:setText("Price:")
-        mainMarket.profitLabel:setText("Total Price:")
+        mainMarket.grossProfit:setText(tr("Price:"))
+        mainMarket.profitLabel:setText(tr("Total Price:"))
     end
 
     mainMarket.piecePriceCreate:clearText()
@@ -1942,7 +1942,7 @@ function onSearchItem(textField)
 
     if sortButtons["classFilter"] == -1 then
         marketWindow.contentPanel.classFilter:clearOptions()
-        marketWindow.contentPanel.classFilter:addOption("All", nil, true)
+        marketWindow.contentPanel.classFilter:addOption(tr("All"), nil, true)
         marketWindow.contentPanel.classFilter:addOption("None", nil, true)
         for i = 1, 4 do
             marketWindow.contentPanel.classFilter:addOption("Class " .. i, nil, true)
@@ -2081,7 +2081,7 @@ function onShowRedirect(item)
 
     if sortButtons["classFilter"] == -1 then
         marketWindow.contentPanel.classFilter:clearOptions()
-        marketWindow.contentPanel.classFilter:addOption("All", nil, true)
+        marketWindow.contentPanel.classFilter:addOption(tr("All"), nil, true)
         marketWindow.contentPanel.classFilter:addOption("None", nil, true)
         for i = 1, 4 do
             marketWindow.contentPanel.classFilter:addOption("Class " .. i, nil, true)
@@ -2308,7 +2308,7 @@ function onMarketDetail(itemID, details, purchase, sale, tier)
 
     marketWindow.contentPanel.detailsMarket.statisticsList:destroyChildren()
     local purchaseWidget = g_ui.createWidget('StatisticWidget', marketWindow.contentPanel.detailsMarket.statisticsList)
-    purchaseWidget.header:setText("Buy Offers:")
+    purchaseWidget.header:setText(tr("Buy Offers:"))
     if #purchase > 0 then
         local stats = purchase[1]
         local numTransactions = stats[3]
@@ -2331,7 +2331,7 @@ function onMarketDetail(itemID, details, purchase, sale, tier)
     end
 
     local saleWidget = g_ui.createWidget('StatisticWidget', marketWindow.contentPanel.detailsMarket.statisticsList)
-    saleWidget.header:setText("Sell Offers:")
+    saleWidget.header:setText(tr("Sell Offers:"))
     if #sale > 0 then
         local stats = sale[1]
         local numTransactions = stats[3]

@@ -186,10 +186,10 @@ function onSkullChange(localPlayer, skull)
 
     if skull == SkullRed or skull == SkullBlack then
         currentSkullWidget:setIcon(getSkullImagePath(skull))
-        currentSkullWidget:setTooltip('Remaining skull time')
+        currentSkullWidget:setTooltip(tr('Remaining skull time'))
     else
         currentSkullWidget:setIcon('')
-        currentSkullWidget:setTooltip('You have no skull')
+        currentSkullWidget:setTooltip(tr('You have no skull'))
     end
 
     daySkullWidget:setIcon(getSkullImagePath(getNextSkullId(skull)))
@@ -200,7 +200,7 @@ end
 function onOpenPvpSituationsChange(amount)
     -- This shows the actual open PvP situations count
     local validAmount = tonumber(amount) or 0
-    openPvpSituationsLabel:setText('Open: ' .. validAmount)
+    openPvpSituationsLabel:setText(tr('Open: ') .. validAmount)
 end
 
 local function getImageByKills(kills, maxKills, period)
@@ -278,10 +278,10 @@ end
 function onUnjustifiedPointsChange(unjustifiedPoints)    
     if unjustifiedPoints.skullTime == 0 then
         skullTimeLabel:setText('0 days')
-        skullTimeLabel:setTooltip('No Skull time active')
+        skullTimeLabel:setTooltip(tr('No Skull time active'))
     else
         skullTimeLabel:setText(unjustifiedPoints.skullTime .. ' days')
-        skullTimeLabel:setTooltip('Remaining skull time')
+        skullTimeLabel:setTooltip(tr('Remaining skull time'))
     end
 
     -- Check if player has red skull to determine max kill thresholds

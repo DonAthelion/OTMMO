@@ -258,7 +258,7 @@ MainWindow
 
   QtButton
     !text: tr('Ok')
-    size: 42 20
+    size: 56 20
     color: #c0c0c0ff
     anchors.right: next.left
     anchors.bottom: parent.bottom
@@ -270,7 +270,7 @@ MainWindow
   
   QtButton
     !text: tr('Apply')
-    size: 42 20
+    size: 64 20
     color: #c0c0c0ff
     anchors.right: next.left
     anchors.bottom: parent.bottom
@@ -281,7 +281,7 @@ MainWindow
 
   QtButton
     !text: tr('Cancel')
-    size: 42 20
+    size: 72 20
     color: #c0c0c0ff
     anchors.right: parent.right
     anchors.bottom: parent.bottom

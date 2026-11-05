@@ -224,7 +224,7 @@ UIWidget
       anchors.top: conditionsList.top
       anchors.right: parent.right
       margin-right: -2
-      tooltip: Click to move the selected button up.
+      !tooltip: tr('Click to move the selected button up.')
       image-source: /images/ui/buttons/automap-button-moveup-up
       $pressed:
         image-source: /images/ui/buttons/automap-button-moveup-down
@@ -237,7 +237,7 @@ UIWidget
       anchors.right: parent.right
       margin-right: -2
       margin-top: 5
-      tooltip: Click to move the selected button down.
+      !tooltip: tr('Click to move the selected button down.')
       image-source: /images/ui/buttons/automap-button-movedown-up
       $pressed:
         image-source: /images/ui/buttons/automap-button-movedown-down

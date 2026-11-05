@@ -352,7 +352,7 @@ MainWindow
     anchors.bottom: prev.bottom
     margin: 7
     margin-right: 29
-    placeholder: Type to search
+    !placeholder: tr('Type to search')
     placeholder-color: #667070
     color: #C0C0C0
     @onTextChange: modules.game_shop.onTypeSearch(self)
@@ -384,7 +384,7 @@ MainWindow
 
   Button
     id: buttonCancel
-    !text: 'Close'
+    !text: tr('Close')
     width: 64
     anchors.right: parent.right
     anchors.bottom: parent.bottom
@@ -512,7 +512,7 @@ MainWindow
 
     Button
       id: nextPageButton
-      text: Next Page
+      !text: tr('Next Page')
       width: 96
       anchors.bottom: parent.bottom
       anchors.right: parent.right

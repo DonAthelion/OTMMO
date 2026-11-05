@@ -504,7 +504,7 @@ end
 function LootAnalyser:openTargetConfig()
 	local window = configPopupWindow["lootButton"]
 	window:show()
-	window:setText('Set Loot Target')
+	window:setText(tr('Set Loot Target'))
 	window.contentPanel.text:setImageSource('/images/game/analyzer/labels/loot')
 
 	window.onEnter = function()

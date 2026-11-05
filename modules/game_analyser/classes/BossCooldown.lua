@@ -184,7 +184,7 @@ function BossCooldown:checkTicks()
 		local bossCooldownLabel = widget:recursiveGetChildById("bossNCooldown")
 		if bossCooldownLabel then
 			if widget.tick <= 0 then
-				bossCooldownLabel:setText("No Cooldown")
+				bossCooldownLabel:setText(tr("No Cooldown"))
 				bossCooldownLabel:setColor("#c0c0c0")
 				if widget.type ~= "nocd" then
 					needUpdate = true
@@ -303,7 +303,7 @@ function BossCooldown:updateWindow()
 		local resttime = math.max(0, info.cooldown - os.time())
 		if bossCooldownLabel then
 			if resttime <= 0 then
-				bossCooldownLabel:setText("No Cooldown")
+				bossCooldownLabel:setText(tr("No Cooldown"))
 				bossCooldownLabel:setColor("#c0c0c0")
 				widget.type = "nocd"
 			elseif resttime <= 60 then

@@ -485,11 +485,11 @@ end
 function DropTrackerAnalyser:showItemContextMenu(widget, mousePos, itemId)
 	local menu = g_ui.createWidget('PopupMenu')
 	
-	menu:addOption('Remove', function()
+	menu:addOption(tr('Remove'), function()
 		DropTrackerAnalyser:removeItem(itemId)
 	end)
 	
-	menu:addOption('Remove All', function()
+	menu:addOption(tr('Remove All'), function()
 		DropTrackerAnalyser:removeAllItems()
 	end)
 	

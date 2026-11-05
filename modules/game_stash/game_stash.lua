@@ -552,7 +552,7 @@ local function ensureWindow()
     W.panels.items.onScrollChange = onItemsPanelScroll
     local oldSuppress = suppressRenderEvents
     suppressRenderEvents = true
-    W.combos.stash:addOption("Show All")
+    W.combos.stash:addOption(tr("Show All"))
     W.combos.stash:setCurrentOption("Show All", true)
     for _, name in ipairs(sellers) do
         W.combos.seller:addOption(name)
@@ -599,14 +599,14 @@ local function onSupplyStashEnter(payload)
     local oldSuppress = suppressRenderEvents
     suppressRenderEvents = true
     W.combos.stash:clearOptions()
-    W.combos.stash:addOption("Show All")
+    W.combos.stash:addOption(tr("Show All"))
     for catName in pairs(categorySet) do
         table.insert(categoryList, catName)
     end
     table.sort(categoryList)
     table.insert(categoryList, "Imbuement Items")
     for _, catName in ipairs(categoryList) do
-        W.combos.stash:addOption("Show " .. catName)
+        W.combos.stash:addOption(tr("Show ") .. catName)
     end
     W.combos.stash:setCurrentOption("Show All", true)
     suppressRenderEvents = oldSuppress

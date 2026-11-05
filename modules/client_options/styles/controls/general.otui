@@ -44,7 +44,7 @@ UIWidget
 
       QtComboBox
         id: mouseControlMode
-        width: 120
+        width: 170
         margin-left: 10
         anchors.verticalCenter: prev.verticalCenter
         anchors.left: prev.right
@@ -56,7 +56,7 @@ UIWidget
 
       QtComboBox
         id: lootControlMode
-        width: 120
+        width: 200
         margin-left: 10
         anchors.verticalCenter: prev.verticalCenter
         anchors.left: prev.right

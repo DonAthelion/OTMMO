@@ -17,7 +17,7 @@ MainWindow
     margin-top: 4
     text-wrap: true
     height: 56
-    text: Please select the amount of Tibia Coins you like to gift and enter the name of the character that should receive the Tibia Coins.
+    !text: tr('Please select the amount of Tibia Coins you like to gift and enter the name of the character that should receive the Tibia Coins.')
 
   GiftCoinsLabel
     anchors.top: prev.bottom
@@ -55,7 +55,7 @@ MainWindow
     margin-top: 10
     text-align: left
     text-horizontal-auto-resize: true
-    text: Amount to gift: 0
+    !text: tr('Amount to gift: 0')
 
   UIWidget
     anchors.left: prev.right
@@ -99,7 +99,7 @@ MainWindow
     margin-top: 10
     text-align: left
     text-horizontal-auto-resize: true
-    text: Amount to gift: 0
+    !text: tr('Amount to gift: 0')
 
   UIWidget
     id: taskPointsLabelCoin

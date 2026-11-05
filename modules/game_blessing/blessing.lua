@@ -162,7 +162,7 @@ function onBlessingsChange(player, blessings, oldBlessings, blessVisualState)
         return
     end
     if blessings == Blessings.None then
-        blessedButton:setTooltip('You are currently not protected by any blessing.')
+        blessedButton:setTooltip(tr('You are currently not protected by any blessing.'))
     else
         local lines = {'You are protected by the following blessings:'}
         for _, blessing in ipairs(BLESSINGS_LIST) do

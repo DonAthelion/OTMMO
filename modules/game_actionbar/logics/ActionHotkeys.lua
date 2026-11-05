@@ -68,12 +68,12 @@ local function manageKeyPress(window, keyCode, keyboardModifiers, keyText)
     window.buttonOk:setEnabled(true)
     if isHotkeyUsed(keyCombo) then
         window.warning:setVisible(true)
-        window.warning:setText("This hotkey is already in use and will be overwritten.")
+        window.warning:setText(tr("This hotkey is already in use and will be overwritten."))
     end
 
     if table.contains(blockedKeys, keyCombo) then
         window.warning:setVisible(true)
-        window.warning:setText("This hotkey is already in use and cannot be overwritten.")
+        window.warning:setText(tr("This hotkey is already in use and cannot be overwritten."))
         window.buttonOk:setEnabled(false)
     end
     return true

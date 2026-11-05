@@ -1,6 +1,6 @@
 MainWindow
   size: 400 110
-  !text: 'Enter player name'
+  !text: tr('Enter player name')
   @onEnter: modules.game_shop.confirmGift()
 
   Button
@@ -15,7 +15,7 @@ MainWindow
     id: buttonCancel
     anchors.bottom: parent.bottom
     anchors.left: parent.left
-    !text: 'Cancel'
+    !text: tr('Cancel')
     width: 64
     @onClick: modules.game_shop.cancelGift()
 

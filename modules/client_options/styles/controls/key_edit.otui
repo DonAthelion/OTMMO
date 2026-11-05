@@ -57,10 +57,10 @@ MainWindow
     
     SmallButton
       id: clear
-      width: 45
+      width: 52
       !text: tr("Clear")
     SmallButton
       id: cancel
-      width: 45
+      width: 64
       !text: tr("Cancel")
 

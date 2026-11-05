@@ -150,9 +150,9 @@ local function updateLabelText()
         enterGame:getChildById('emailLabel'):setText(tr("Email"))
         enterGame:getChildById('rememberEmailBox'):setText(tr("Recordar email"))
     else
-        enterGame:setText("Enter Game")
-        enterGame:getChildById('emailLabel'):setText("Acc Name:")
-        enterGame:getChildById('rememberEmailBox'):setText("Remember password:")
+        enterGame:setText(tr("Enter Game"))
+        enterGame:getChildById('emailLabel'):setText(tr("Acc Name:"))
+        enterGame:getChildById('rememberEmailBox'):setText(tr("Remember password:"))
     end
 end
 
