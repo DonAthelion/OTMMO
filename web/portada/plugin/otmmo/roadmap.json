@@ -3,12 +3,17 @@
   "ahora": {
     "trabajando": [
       {
-        "titulo": "Tierras Altas: puntos de interés y recolección",
-        "detalle": "Altar orco, carro de mineral volcado, la tumba del explorador congelado y la estatua de Garra Blanca, bordes del pinar y nodos de recolección en toda la región. Con eso se cierra la región.",
+        "titulo": "Marismas de Cenagal (20-30)",
+        "detalle": "Estudio de la región y plan de pisos y cosas que hacer, para el visto bueno, con el mismo método que la Calzada, el Bosque y las Tierras Altas.",
         "tarjeta": "mundo-1-30"
       }
     ],
     "entregado": [
+      {
+        "titulo": "Tierras Altas terminadas: puntos de interés y 38 nodos de recolección",
+        "fecha": "2026-11-05",
+        "tarjeta": "mundo-1-30"
+      },
       {
         "titulo": "Río del Deshielo: puente de piedra, vado y molino en ruinas",
         "fecha": "2026-11-05",
@@ -295,15 +300,15 @@
           true
         ],
         [
-          "Tierras Altas (10-20): macizo, cueva de hielo, crestas, río del deshielo y los pastores hechos; siguen los puntos de interés y la recolección",
-          false
+          "Tierras Altas (10-20) terminadas: macizo, cueva de hielo, crestas, río del deshielo, pastores, puntos de interés y recolección",
+          true
         ],
         [
           "Marismas de Cenagal (20-30)",
           false
         ]
       ],
-      "detalle": "Tierras Altas en construcción: el Macizo del Rompehielo con su Cueva de Hielo, las Crestas del Desfiladero, el Río del Deshielo con su puente, el vado y el molino en ruinas, y los Pastores del Collado con la cadena «El rebaño de Aldra».",
+      "detalle": "Tierras Altas terminadas: el Macizo del Rompehielo con su Cueva de Hielo, las Crestas del Desfiladero, el Río del Deshielo, los Pastores del Collado y sus puntos de interés y nodos de recolección. Sigue: Marismas de Cenagal.",
       "capturas": [
         "rm:loma-tuerto.jpg",
         "rm:arroyo-tuerto.jpg",
@@ -474,6 +479,10 @@
         [
           "Resto de regiones",
           false
+        ],
+        [
+          "Nodos de recolección en las Tierras Altas",
+          true
         ]
       ]
     },
@@ -644,6 +653,37 @@
         [
           "El clima en el Atlas de la web",
           true
+        ]
+      ]
+    },
+    {
+      "id": "pvp-dinamico",
+      "version": "0.7",
+      "categoria": "Combate",
+      "estado": "planeado",
+      "imagen": "arte:region-mesetas-del-viento-roto.png",
+      "titulo": "PvP dinámico",
+      "resumen": "Peleas entre jugadores que terminan: las curas rinden menos cuanto más dura la pelea, pociones con espera, huir cuesta y el equilibrio entre clases se mide en el Coliseo.",
+      "tareas": [
+        [
+          "Diseño completo en el vault",
+          false
+        ],
+        [
+          "Desgaste de curas y espera de pociones en PvP",
+          false
+        ],
+        [
+          "Huir cuesta: sin zona protegida ni escaleras tras recibir daño",
+          false
+        ],
+        [
+          "Registro de duelos del Coliseo y ajuste por clase en el panel",
+          false
+        ],
+        [
+          "Herramientas de alcance y escape por clase, con rendimientos decrecientes",
+          false
         ]
       ]
     },

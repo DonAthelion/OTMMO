@@ -1,0 +1,46 @@
+-- GENERADO por tools/map-editor/scripts/altas_recursos.mts: no editar a mano (se sobrescribe).
+-- Nodos de recolección de las Tierras Altas (el mapa los lleva con su actionId; esto es para «Buscar recursos»).
+Recoleccion = Recoleccion or {}
+Recoleccion.NODOS = Recoleccion.NODOS or {}
+for _, n in ipairs({
+	{ "veta", 1419, 1123, 7 },
+	{ "veta", 1366, 1099, 7 },
+	{ "veta", 1445, 1098, 7 },
+	{ "veta", 1377, 1091, 7 },
+	{ "veta", 1401, 1119, 7 },
+	{ "veta", 1465, 1126, 7 },
+	{ "veta", 1429, 1097, 7 },
+	{ "veta", 1402, 1105, 7 },
+	{ "veta", 1371, 1116, 7 },
+	{ "veta", 1466, 1096, 7 },
+	{ "hierba", 1457, 1195, 7 },
+	{ "hierba", 1397, 1129, 7 },
+	{ "hierba", 1443, 1093, 7 },
+	{ "hierba", 1474, 1174, 7 },
+	{ "hierba", 1391, 1155, 7 },
+	{ "hierba", 1480, 1105, 7 },
+	{ "hierba", 1428, 1208, 7 },
+	{ "hierba", 1485, 1205, 7 },
+	{ "hierba", 1391, 1231, 7 },
+	{ "hierba", 1374, 1197, 7 },
+	{ "tronco", 1418, 1177, 7 },
+	{ "tronco", 1440, 1179, 7 },
+	{ "tronco", 1447, 1149, 7 },
+	{ "tronco", 1465, 1117, 7 },
+	{ "tronco", 1459, 1226, 7 },
+	{ "tronco", 1385, 1206, 7 },
+	{ "tronco", 1447, 1197, 7 },
+	{ "tronco", 1350, 1165, 7 },
+	{ "tronco", 1407, 1119, 7 },
+	{ "tronco", 1435, 1244, 7 },
+	{ "fibra", 1357, 1164, 7 },
+	{ "fibra", 1372, 1222, 7 },
+	{ "fibra", 1488, 1249, 7 },
+	{ "fibra", 1351, 1100, 7 },
+	{ "fibra", 1502, 1248, 7 },
+	{ "fibra", 1351, 1189, 7 },
+	{ "fibra", 1352, 1124, 7 },
+	{ "fibra", 1499, 1261, 7 },
+}) do
+	Recoleccion.NODOS[#Recoleccion.NODOS + 1] = { clave = n[1], pos = Position(n[2], n[3], n[4]), zona = "Tierras Altas" }
+end
