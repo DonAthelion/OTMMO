@@ -1397,6 +1397,54 @@ function disconnecting(gameEvent)
     return true
 end
 
+-- VALDREN (opcion A de la ventana de batalla): "Te atacan" primero. El servidor manda un cuadro negro temporal
+-- (Player::blockHit -> sendCreatureSquare) cada vez que alguien te golpea: quien te golpeo en los ultimos 6 s sube
+-- arriba, del golpe mas reciente al mas viejo, con fondo ambar. Al acabar la pelea vuelve el orden elegido.
+local ATACA_MS = 6000
+local ATACA_FONDO = '#D99A4530'
+local ultimoGolpe = {}
+local eventoAtacantes = nil
+
+local function marcarAtacantes()
+    local ahora = g_clock.millis()
+    for _, inst in pairs(BattleListManager:getAllInstances()) do
+        if inst.panel and inst.battleButtons then
+            local arriba = {}
+            for id, b in pairs(inst.battleButtons) do
+                local c = b.creature
+                if c and c:isTimedSquareVisible() then
+                    ultimoGolpe[id] = ahora
+                end
+                local ataca = ultimoGolpe[id] ~= nil and ahora - ultimoGolpe[id] < ATACA_MS
+                if ataca then
+                    arriba[#arriba + 1] = { b, ultimoGolpe[id] }
+                end
+                if ataca ~= (b.teAtaca == true) then
+                    b.teAtaca = ataca
+                    b:setBackgroundColor(ataca and ATACA_FONDO or '#00000000')
+                end
+            end
+            if #arriba > 0 then
+                table.sort(arriba, function(x, y) return x[2] > y[2] end)
+                for i, e in ipairs(arriba) do
+                    if inst.panel:getChildIndex(e[1]) ~= i then
+                        inst.panel:moveChildToIndex(e[1], i)
+                    end
+                end
+                inst.huboAtacantes = true
+            elseif inst.huboAtacantes then
+                inst.huboAtacantes = false
+                inst:correctBattleButtons()
+            end
+        end
+    end
+    for id, t in pairs(ultimoGolpe) do
+        if ahora - t > ATACA_MS * 4 then
+            ultimoGolpe[id] = nil
+        end
+    end
+end
+
 function init()
     -- Initialize Battle Button Pool
     if not ObjectPool then
@@ -1616,6 +1664,8 @@ function init()
     if g_game.isOnline() then
         battleWindow:setupOnStart()
     end
+    removeEvent(eventoAtacantes)
+    eventoAtacantes = cycleEvent(marcarAtacantes, 300)
 end
 
 -- Binary Search and utility functions
@@ -2563,6 +2613,8 @@ function toggle() -- Close/Open the battle window or Pressing Ctrl + B
 end
 
 function terminate() -- Terminating the Module (unload)
+    removeEvent(eventoAtacantes)
+    eventoAtacantes = nil
     -- Save battle list instances state before destroying
     BattleListManager:saveInstancesState()
     
