@@ -13,6 +13,13 @@ R.TIPOS = {
 	[46543] = { clave = "tronco", material = 5901, nombre = "madera", oficio = "carpinteria", verbo = "Cortando leña", efecto = CONST_ME_BLOCKHIT },
 	[46544] = { clave = "fibra", material = 5909, nombre = "tela", oficio = "sastreria", verbo = "Arrancando fibra", efecto = CONST_ME_SMALLPLANTS },
 }
+-- Más cantidad cuanto más alta es la región (5-nov): así a un oficio de nivel alto le conviene recolectar donde caza.
+-- Región = la de clima.lua (zonas de prioridad 1 de zonas.lua y la Calzada Vieja).
+R.EXTRA = { ["Bosque del Tuerto"] = 0, ["Calzada Vieja"] = 1, ["Tierras Altas"] = 1, ["Marismas de Cenagal"] = 2 }
+local function extraRegion(x, y, z)
+	local ok, r = pcall(function() return Clima and Clima.regionEn and Clima.regionEn(Position(x, y, z)) end)
+	return ok and r and R.EXTRA[r.nombre] or 0
+end
 local ESPERA, CARGA = 300, 3000
 local usados = {}   -- [guid] = { [«x,y,z»] = os.time() }
 local cargando = {} -- [cid] = true
@@ -27,7 +34,7 @@ local function terminar(cid, k, aid, x, y, z)
 		return
 	end
 	local t = R.TIPOS[aid]
-	local n = math.random(1, 2) + ((Crafteo and Crafteo.profesion and Crafteo.profesion(p) == t.oficio) and 1 or 0)
+	local n = math.random(1, 2) + extraRegion(x, y, z) + ((Crafteo and Crafteo.profesion and Crafteo.profesion(p) == t.oficio) and 1 or 0)
 	-- clima.lua: hierba y fibra dan +1 con lluvia o nieve
 	local ok, bono = pcall(function() return Clima and Clima.bonoRecoleccion and Clima.bonoRecoleccion(p, t.clave) or 0 end)
 	bono = ok and bono or 0
