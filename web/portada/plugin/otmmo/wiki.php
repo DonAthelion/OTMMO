@@ -15,6 +15,7 @@ $secciones = [
 	'clases' => ['Clases', 'Siete clases con sus ramas de talento.'],
 	'hechizos' => ['Hechizos', 'Los que tiene cada clase al empezar y los que enseña su maestro.'],
 	'regiones' => ['Regiones', 'Diez regiones, del nivel 1 al 100.'],
+	'oficios' => ['Oficios', 'Fabricar, recolectar por el mundo y lo que cambia con el clima.'],
 	'dungeons' => ['Dungeons', 'Once dungeons para grupos de 4, todas con versión heroica.'],
 	'raids' => ['Raids', 'Incursiones de nivel 100 para grupos de 10 y 20.'],
 	'bestiario' => ['Bestiario', 'Élites, jefes y sus habilidades, dungeon por dungeon. Algunas páginas siguen en blanco.'],
@@ -46,13 +47,14 @@ if ($seccion === '') {
 		'clases' => count($w['clases']) . ' clases',
 		'hechizos' => array_sum(array_map(fn($c) => count($c['hechizos']), $w['clases'])) . ' hechizos y ' . array_sum(array_map(fn($c) => count($c['ramas']), $w['clases'])) . ' ramas',
 		'regiones' => count($w['regiones']) . ' regiones',
+		'oficios' => count($w['oficios']['oficios'] ?? []) . ' oficios y ' . array_sum($w['oficios']['recoleccion']['nodos'] ?? []) . ' nodos',
 		'dungeons' => count($w['dungeons']) . ' dungeons y ' . count(array_filter($w['dungeons'], fn($d) => $d['heroica'])) . ' heroicas',
 		'raids' => count($w['raids']['lista']) . ' raids',
 		'monstruos' => count($w['monstruos']) . ' criaturas',
 		'bestiario' => array_sum(array_map(fn($d) => count($d['jefes']), $w['bestiario']['dungeons'] ?? [])) . ' jefes',
 	];
 	// La misma ilustración que la cabecera de cada sección.
-	$artes = ['clases' => 'region-isla-de-la-raiz-antigua.png', 'hechizos' => 'region-bovedas-de-micelio.png', 'regiones' => 'region-tierras-altas.png',
+	$artes = ['clases' => 'region-isla-de-la-raiz-antigua.png', 'hechizos' => 'region-bovedas-de-micelio.png', 'regiones' => 'region-tierras-altas.png', 'oficios' => 'gremio-salon.png',
 		'dungeons' => 'region-marismas-de-cenagal.png', 'raids' => 'region-umbral-de-brasa.png', 'monstruos' => 'region-bosque-del-tuerto.png',
 		'bestiario' => 'region-ruinas-de-ardamar.png'];
 	?>
@@ -215,6 +217,77 @@ if ($seccion === 'regiones') {
 	</li>
 	<?php endforeach; ?>
 </ol>
+	<?php
+	return;
+}
+
+// --- Oficios (y clima) -----------------------------------------------------------------------------------------------
+if ($seccion === 'oficios') {
+	$title = 'Oficios';
+	$o = $w['oficios'];
+	$rc = $o['recoleccion'];
+	$mayus = fn(string $t) => mb_strtoupper(mb_substr($t, 0, 1)) . mb_substr($t, 1);
+	otmmo_cabecera('Oficios', 'Cada personaje elige un oficio de fabricación; la Cocina es para todos. Lo que no fabricas lo consigues comerciando.', otmmo_arte('gremio-salon.png'), $miga);
+	?>
+<section class="bloque" aria-labelledby="t-oficios">
+	<header class="bloque-cab"><h2 id="t-oficios">Los cinco oficios</h2><span class="bloque-nota">Talleres en el Barrio de los Oficios de Vigilia</span></header>
+	<div class="tabla-desliza">
+		<table class="tabla">
+			<thead><tr><th scope="col">Oficio</th><th scope="col">Minijuego</th><th scope="col">Cómo se juega</th></tr></thead>
+			<tbody>
+				<?php foreach ($o['oficios'] as $f): ?>
+				<tr>
+					<th scope="row"><?= oe($f['nombre']) ?><?php if ($f['libre']): ?> <span class="tenue">· libre para todos</span><?php endif; ?></th>
+					<td><?= $f['minijuego'] ? '«' . oe($f['minijuego']) . '»' : '—' ?></td>
+					<td class="tenue"><?= oe($mayus($f['como'] ?? '')) ?></td>
+				</tr>
+				<?php endforeach; ?>
+			</tbody>
+		</table>
+	</div>
+	<p class="nota">Los minijuegos son opcionales. Cuanto mejor lo haces, mejor calidad sale; una partida perfecta firma la pieza como «Obra maestra». Si lo saltas, se fabrica como siempre.</p>
+</section>
+
+<section class="bloque" aria-labelledby="t-calidad">
+	<header class="bloque-cab"><h2 id="t-calidad">Calidad</h2><span class="bloque-nota">El oficio llega a nivel <span class="cifra"><?= (int)$o['nivel_max'] ?></span></span></header>
+	<div class="tabla-desliza">
+		<table class="tabla">
+			<thead><tr><th scope="col">Calidad</th><th scope="col">Con oficio 1</th><th scope="col">Con oficio <?= (int)$o['nivel_max'] ?></th></tr></thead>
+			<tbody>
+				<?php foreach ($o['calidades'] as $c): ?>
+				<tr><th scope="row"><?= oe($mayus($c['nombre'])) ?></th><td class="cifra"><?= (int)$c['nivel1'] ?> %</td><td class="cifra"><?= (int)$c['nivel_max'] ?> %</td></tr>
+				<?php endforeach; ?>
+			</tbody>
+		</table>
+	</div>
+	<p class="nota">Probabilidad de cada calidad al fabricar equipo, sin minijuego. Cada calidad sube un punto el atributo de la pieza.</p>
+</section>
+
+<section class="bloque" aria-labelledby="t-recoleccion">
+	<header class="bloque-cab"><h2 id="t-recoleccion">Recolección</h2><span class="bloque-nota"><span class="cifra"><?= array_sum($rc['nodos']) ?></span> nodos en <?= count($rc['nodos']) ?> regiones</span></header>
+	<ul class="filas-simples">
+		<?php foreach ($rc['tipos'] as $t): ?>
+		<li><span class="fuerte"><?= oe($mayus($t['clave'])) ?></span> <span class="tenue">da <?= oe($t['material']) ?>, y uno más si tu oficio es <?= oe($t['oficio']) ?></span></li>
+		<?php endforeach; ?>
+	</ul>
+	<p>Un clic en el nodo y <span class="cifra"><?= (int)$rc['carga_s'] ?></span> s quieto. Cada nodo vuelve a servirte a los <span class="cifra"><?= (int)$rc['espera_min'] ?></span> min, y los demás jugadores no te lo gastan. El botón «Buscar recursos» del minimapa marca los nodos de tu oficio.</p>
+	<dl class="datos datos-linea">
+		<?php foreach ($rc['extra'] as $region => $mas): ?>
+		<div><dt><?= oe($region) ?></dt><dd class="cifra"><?= $mas ? '+' . (int)$mas . ' por nodo' : 'base' ?></dd></div>
+		<?php endforeach; ?>
+	</dl>
+	<p class="nota">Cuanto más lejos de Vigilia, más da cada nodo.<?php foreach ($rc['regional'] as $region => $mats): ?> En <?= oe($region) ?> además sale material propio de la región: <?= oe(implode(', ', array_map(fn($m) => $m['material'] . ' (' . $m['nodo'] . ')', $mats))) ?>.<?php endforeach; ?></p>
+</section>
+
+<section class="bloque" aria-labelledby="t-clima">
+	<header class="bloque-cab"><h2 id="t-clima">Clima</h2><span class="bloque-nota">Cambia solo cada <span class="cifra"><?= (int)$w['clima']['minutos'][0] ?>-<?= (int)$w['clima']['minutos'][1] ?></span> min en cada región</span></header>
+	<p><?= oe(implode(', ', $w['clima']['tipos'])) ?>. Cada región tiene el suyo, y el de ahora se ve en el <a href="<?= oe(getLink('atlas')) ?>">Atlas</a>.</p>
+	<ul class="filas-simples">
+		<?php foreach ($w['clima']['efectos'] as $e): [$quien, $que] = array_pad(explode(':', $e, 2), 2, ''); ?>
+		<li><span class="fuerte"><?= oe($mayus($quien)) ?>:</span> <span class="tenue"><?= oe(trim($que)) ?></span></li>
+		<?php endforeach; ?>
+	</ul>
+</section>
 	<?php
 	return;
 }

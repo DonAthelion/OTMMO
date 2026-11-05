@@ -385,6 +385,50 @@ def regiones():
     return out
 
 
+# --- Oficios y clima (5-nov) -----------------------------------------------------------------------------------------
+# Todo sale del código: crafteo/crafteo.lua (oficios, minijuegos, calidades), recoleccion/ (nodos y materiales) y
+# clima.lua (tipos y efectos). La página solo pone las frases de unión.
+
+def oficios():
+    cr = leer(SCRIPTS / "crafteo" / "crafteo.lua")
+    nombres = dict(re.findall(r'^\t(\w+) = \{ nombre = "([^"]+)", storage', cr, re.M))
+    juegos = {k: (n, d.strip()) for k, n, d in re.findall(r"^--\s+(\w+) «([^»]+)»\s+(.+?);", cr, re.M) if k in nombres}
+    nivel_max = int(re.search(r"local NIVEL_MAX = (\d+)", cr).group(1))
+    calidades = [{"nombre": n, "nivel1": int(a), "nivel_max": int(b)} for n, a, b in
+                 re.findall(r'\{ nombre = "([^"]+)", n1 = (\d+), n20 = (\d+), bono = \d+ \}', cr)]
+    rc = leer(SCRIPTS / "recoleccion" / "recoleccion.lua")
+    tipos = [{"clave": c, "material": m, "oficio": nombres.get(o, o)} for c, m, o in
+             re.findall(r'clave = "(\w+)", material = \d+, nombre = "([^"]+)", oficio = "(\w+)"', rc)]
+    extra = {lua_texto(n): int(v) for n, v in re.findall(r'\["([^"]+)"\] = (\d+)', re.search(r"R\.EXTRA = \{([^}]*)\}", rc).group(1))}
+    regional = {}
+    m = re.search(r'R\.REGIONAL = \{ \["([^"]+)"\] = \{(.*)\} \}', rc)
+    if m:
+        regional[lua_texto(m.group(1))] = [{"nodo": k, "material": lua_texto(n)} for k, n in re.findall(r'(\w+) = \{ \d+, "([^"]+)" \}', m.group(2))]
+    espera, carga = map(int, re.search(r"local ESPERA, CARGA = (\d+), (\d+)", rc).groups())
+    nodos = {}
+    for f in sorted((SCRIPTS / "recoleccion").glob("nodos_*.lua")):
+        t = leer(f)
+        region = re.search(r"Nodos de recolección (?:del |de las |de la |de los |de )?(.+?) \(", t)
+        nodos[region.group(1) if region else f.stem] = len(re.findall(r'^\t\{ "\w+", \d+', t, re.M))
+    lista = []
+    for k, n in nombres.items():
+        j = juegos.get(k)
+        lista.append({"clave": k, "nombre": n, "minijuego": j[0] if j else None,
+                      "como": j[1] if j else None, "libre": k == "cocina"})
+    return {"oficios": lista, "nivel_max": nivel_max, "calidades": calidades,
+            "recoleccion": {"tipos": tipos, "extra": extra, "regional": regional, "espera_min": espera // 60,
+                            "carga_s": carga // 1000, "nodos": nodos}}
+
+
+def clima():
+    t = leer(SCRIPTS / "clima.lua")
+    tipos = [lua_texto(n) for n in re.findall(r'^\t\w+ = \{ nombre = "([^"]+)"', t, re.M)]
+    efectos = [lua_texto(e.strip()) for e in re.findall(r"^--\s+· (.+?)[;.]?$", t.split("Clima = Clima")[0], re.M)]
+    efectos = [re.sub(r"\s*\([^)]*[:/][^)]*\)", "", e) for e in efectos]   # fuera las notas de código «(a/b.lua)»
+    return {"tipos": tipos, "efectos": efectos,
+            "minutos": [int(x) for x in re.search(r"DUR_MIN, DUR_MAX = (\d+) \* 60, (\d+) \* 60", t).groups()]}
+
+
 # --- Raids ---------------------------------------------------------------------------------------------------------
 
 def raids():
@@ -852,6 +896,8 @@ SPOILERS = [
     (" Una manifestación del Pozo, no el Pozo entero.", ""),
     ("deuda de memoria, refugios", "refugios"),
     ("custodio del primer sacrificio", "custodio del faro"),
+    # no es spoiler: el juego llama «Arrabal del Molino» a la zona (zonas.lua) y la Biblia aún dice «Aldea»
+    ("Aldea del Molino", "Arrabal del Molino"),
 ]
 
 
@@ -890,7 +936,7 @@ def main():
         "_doc": "GENERADO por scripts/generar-wiki.py desde server/scripts y el vault: no editar a mano.",
         "clases": clases, "prisa": [{"nombre": n, "palabras": w, "clases": re.findall(r'"(\w+)"', v)} for n, w, v in prisa()],
         "dungeons": dg, "heroica": heroica, "monstruos": mons,
-        "regiones": regiones(), "raids": raids(),
+        "regiones": regiones(), "raids": raids(), "oficios": oficios(), "clima": clima(),
     }
     datos["bestiario"] = bestiario(dg, mons, ver, jefes_h, datos["raids"].get("lista", []))
     SALIDA.write_text(sin_spoilers(json.dumps(datos, ensure_ascii=False, indent=1)) + "\n", encoding="utf-8")

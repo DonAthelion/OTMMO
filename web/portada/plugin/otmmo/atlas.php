@@ -64,6 +64,7 @@ function otmmo_atlas_icono(string $tipo): string
 		'cueva' => ['.........', '...kkk...', '..kcccck.', '.kcckkcck', '.kckddkck', 'kcckddkcc', 'kckdddkck', 'kckdddkck', 'kkkkkkkkk'],
 		'raid' => ['k...k...k', 'kr.krk.rk', 'krkrrrkrk', 'krrrrrrrk', 'kryrrryrk', 'krrrrrrrk', '.krrrrrk.', '.kyyyyyk.', '.kkkkkkk.'],
 		'barco' => ['....k....', '...kgk...', '...kggk..', '...kgggk.', '...k.....', 'kkkkkkkkk', 'kbbbbbbbk', '.kbbbbbk.', '..kkkkk..'],
+		'lugar' => ['..kkkk...', '..kgggk..', '..kggggk.', '..kgggk..', '..kkkk...', '..k......', '..k......', '.kdk.....', 'kkkkk....'],
 		'camino' => ['.........', '.........', 'kkkkkkkk.', 'kgggggggk', 'kgggggggk', 'kkkkkkkkk', '.kdk.kdk.', '.kkk.kkk.', '.........'],
 	];
 	static $color = ['k' => '#1A130C', 'g' => '#C7A86B', 'l' => '#EDE4CF', 'd' => '#3A2E22', 'y' => '#F2C66B', 'r' => '#B8553A', 'c' => '#8A7A66', 'b' => '#6F8E93'];
@@ -111,6 +112,7 @@ $capas = [
 	'regiones' => ['Regiones y niveles', 'ciudad'],
 	'ciudades' => ['Ciudades y pueblos', 'pueblo'],
 	'viaje' => ['Viaje y faros', 'barco'], // apagada al entrar (las paradas casi coinciden con los pueblos)
+	'lugares' => ['Lugares', 'lugar'],
 	'dungeons' => ['Dungeons y cuevas', 'dungeon'],
 	'raids' => ['Raids', 'raid'],
 ];
@@ -151,6 +153,7 @@ $marca = function (array $m, string $capa, string $tipo, string $etiqueta, strin
 					<?php foreach ($a['faros'] as $m) echo $marca($m, 'viaje', 'faro', $m['nombre']); ?>
 					<?php foreach ($a['dungeons'] as $m) echo $marca($m, 'dungeons', 'dungeon', $m['nombre'], ' <span class="cifra">' . oe(otmmo_rango_nivel($m['nivel'])) . '</span>'); ?>
 					<?php foreach ($a['cuevas'] as $m) echo $marca($m, 'dungeons', 'cueva', $m['nombre']); ?>
+					<?php foreach ($a['sitios'] ?? [] as $m) echo $marca($m, 'lugares', 'lugar', $m['nombre']); ?>
 					<?php foreach ($a['raids'] as $m) echo $marca($m, 'raids', 'raid', $m['nombre'], ' <span class="cifra">' . oe($m['nivel']) . '</span> · en diseño'); ?>
 				</div>
 			</div>
@@ -208,7 +211,8 @@ $marca = function (array $m, string $capa, string $tipo, string $etiqueta, strin
 					<li><a href="<?= oe(getLink('wiki/dungeons') . '#' . $id) ?>"><?= oe($d['nombre']) ?></a> <span class="cifra tenue"><?= oe(otmmo_rango_nivel($d['nivel'])) ?></span><?php if ($d['heroica']): ?> <span class="tenue">· heroica a 100</span><?php endif; ?> <span class="tenue">·</span> <a class="tenue" href="<?= oe(getLink('wiki/bestiario/' . $id)) ?>">sus jefes</a></li>
 					<?php endforeach; ?>
 				</ul></dd></div><?php endif; ?>
-				<?php if ($r['cueva']): ?><div><dt><?= otmmo_atlas_icono('cueva') ?>Cueva</dt><dd><?= oe($r['cueva']) ?></dd></div><?php endif; ?>
+				<?php $cuevasR = $c['cuevas'] ?? []; if ($cuevasR || $r['cueva']): ?><div><dt><?= otmmo_atlas_icono('cueva') ?>Cuevas</dt><dd><?= oe(implode(' · ', $cuevasR ?: [$r['cueva']])) ?></dd></div><?php endif; ?>
+				<?php if (!empty($c['sitios'])): ?><div><dt><?= otmmo_atlas_icono('lugar') ?>Lugares</dt><dd><?= oe(implode(' · ', $c['sitios'])) ?></dd></div><?php endif; ?>
 				<?php if ($c['raids']): ?><div><dt><?= otmmo_atlas_icono('raid') ?>Raid</dt><dd><?php foreach ($c['raids'] as $id): $x = $raidsPorId[$id]; ?><a href="<?= oe(getLink('wiki/bestiario/raids') . '#' . strtolower($id)) ?>"><?= oe($x['nombre']) ?></a> <span class="tenue">· nivel <?= oe($x['nivel']) ?>, <?= (int)$x['jugadores'] ?> jugadores, en diseño</span><?php endforeach; ?></dd></div><?php endif; ?>
 			</dl>
 			<p class="ficha-mas"><a href="<?= oe(getLink('wiki/regiones') . '#' . $r['id']) ?>">La región en la Wiki</a><a href="<?= oe(getLink('wiki/monstruos') . '?region=' . $r['id']) ?>">Monstruos de la región</a></p>

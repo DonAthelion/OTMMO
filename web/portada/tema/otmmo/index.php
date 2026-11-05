@@ -180,7 +180,7 @@ $otmmoHeroe = otmmo_arte('faro-vigilia.png');
 			<nav class="caja" aria-labelledby="t-wiki">
 				<header class="caja-cab"><h2 id="t-wiki"><a class="caja-titulo" href="<?= oe(getLink('wiki')) ?>">Wiki</a></h2></header>
 				<ul class="caja-menu">
-					<?php foreach (['clases' => 'Clases', 'hechizos' => 'Hechizos', 'regiones' => 'Regiones', 'dungeons' => 'Dungeons y heroicas', 'raids' => 'Raids', 'monstruos' => 'Monstruos', 'bestiario' => 'Bestiario'] as $k => $t): ?>
+					<?php foreach (['clases' => 'Clases', 'hechizos' => 'Hechizos', 'regiones' => 'Regiones', 'oficios' => 'Oficios', 'dungeons' => 'Dungeons y heroicas', 'raids' => 'Raids', 'monstruos' => 'Monstruos', 'bestiario' => 'Bestiario'] as $k => $t): ?>
 					<li><a href="<?= oe(getLink('wiki/' . $k)) ?>"<?= $otmmoActual('wiki/' . $k) ?>><?= oe($t) ?></a></li>
 					<?php endforeach; ?>
 					<li><a href="<?= oe(getLink('lore')) ?>">Lore</a></li>

@@ -5366,7 +5366,7 @@
     10
    ],
    "ambiente": "Bosque templado",
-   "poblados": "Vigilia y Aldea del Molino",
+   "poblados": "Vigilia y Arrabal del Molino",
    "cueva": "Cueva de los Contrabandistas",
    "dungeon": "Fortaleza de los Bandidos / Varg el Tuerto",
    "proposito": "Descubrir el tráfico irregular de materiales del faro.",
@@ -5593,6 +5593,144 @@
     "jefes": 12,
     "canon": false
    }
+  ]
+ },
+ "oficios": {
+  "oficios": [
+   {
+    "clave": "herreria",
+    "nombre": "Herrería",
+    "minijuego": "Al rojo",
+    "como": "5 golpes al vaivén",
+    "libre": false
+   },
+   {
+    "clave": "alquimia",
+    "nombre": "Alquimia",
+    "minijuego": "Matiz",
+    "como": "3 ingredientes al color pedido",
+    "libre": false
+   },
+   {
+    "clave": "carpinteria",
+    "nombre": "Carpintería",
+    "minijuego": "La veta",
+    "como": "8 flechas, una por ventana",
+    "libre": false
+   },
+   {
+    "clave": "sastreria",
+    "nombre": "Sastrería",
+    "minijuego": "Puntadas",
+    "como": "10 puntadas a pulso fijo",
+    "libre": false
+   },
+   {
+    "clave": "cocina",
+    "nombre": "Cocina",
+    "minijuego": "En su punto",
+    "como": "1 gesto: retirar del fuego",
+    "libre": true
+   }
+  ],
+  "nivel_max": 20,
+  "calidades": [
+   {
+    "nombre": "común",
+    "nivel1": 85,
+    "nivel_max": 40
+   },
+   {
+    "nombre": "poco común",
+    "nivel1": 14,
+    "nivel_max": 40
+   },
+   {
+    "nombre": "rara",
+    "nivel1": 1,
+    "nivel_max": 17
+   },
+   {
+    "nombre": "épica",
+    "nivel1": 0,
+    "nivel_max": 3
+   }
+  ],
+  "recoleccion": {
+   "tipos": [
+    {
+     "clave": "veta",
+     "material": "mineral de hierro",
+     "oficio": "Herrería"
+    },
+    {
+     "clave": "hierba",
+     "material": "hierba estrella",
+     "oficio": "Alquimia"
+    },
+    {
+     "clave": "tronco",
+     "material": "madera",
+     "oficio": "Carpintería"
+    },
+    {
+     "clave": "fibra",
+     "material": "tela",
+     "oficio": "Sastrería"
+    }
+   ],
+   "extra": {
+    "Bosque del Tuerto": 0,
+    "Calzada Vieja": 1,
+    "Tierras Altas": 1,
+    "Marismas de Cenagal": 2
+   },
+   "regional": {
+    "Marismas de Cenagal": [
+     {
+      "nodo": "veta",
+      "material": "pan de turba"
+     },
+     {
+      "nodo": "hierba",
+      "material": "flor de ciénaga"
+     },
+     {
+      "nodo": "fibra",
+      "material": "junco"
+     }
+    ]
+   },
+   "espera_min": 5,
+   "carga_s": 3,
+   "nodos": {
+    "Tierras Altas": 38,
+    "Bosque del Tuerto": 35,
+    "Marismas de Cenagal": 39
+   }
+  }
+ },
+ "clima": {
+  "tipos": [
+   "Despejado",
+   "Lluvia",
+   "Tormenta",
+   "Temporal",
+   "Niebla",
+   "Niebla espesa",
+   "Nieve",
+   "Ventisca",
+   "Lluvia de ceniza"
+  ],
+  "efectos": [
+   "ventisca: más lento y frío lento, salvo al abrigo (fogata encendida a ≤ 3 casillas, techo o zona protegida)",
+   "niebla: los monstruos cercanos te notan más tarde",
+   "tormenta: rayo cerca de un jugador al raso, con aviso de 1,5 s (anillos amarillos), nunca en zona protegida",
+   "lluvia, tormenta, temporal, nieve y ventisca: +1 en los nodos de hierba y fibra"
+  ],
+  "minutos": [
+   20,
+   40
   ]
  },
  "bestiario": {

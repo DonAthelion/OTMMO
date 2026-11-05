@@ -358,7 +358,7 @@
      "caja": [1470, 1320, 1616, 1470]
     },
     {
-     "nombre": "Aldea del Molino",
+     "nombre": "Arrabal del Molino",
      "caja": [1370, 1370, 1420, 1400]
     },
     {
@@ -695,7 +695,7 @@
    "k": "ciudad"
   },
   {
-   "n": "Aldea del Molino",
+   "n": "Arrabal del Molino",
    "p": [1395, 1389],
    "k": "pueblo"
   },
@@ -853,6 +853,91 @@
    "n": "Faro del Umbral",
    "p": [2228, 470],
    "k": "faro"
+  },
+  {
+   "n": "Cueva de los Contrabandistas",
+   "p": [1247, 1337],
+   "k": "cueva"
+  },
+  {
+   "n": "Cloaca de Vigilia",
+   "p": [1495, 1408],
+   "k": "cueva"
+  },
+  {
+   "n": "Cueva de Hielo",
+   "p": [1392, 1118],
+   "k": "cueva"
+  },
+  {
+   "n": "Galería del Turbal",
+   "p": [1341, 1768],
+   "k": "cueva"
+  },
+  {
+   "n": "Ojos del Fango",
+   "p": [1404, 2091],
+   "k": "cueva"
+  },
+  {
+   "n": "Calzada Vieja",
+   "p": [1404, 1640],
+   "k": "lugar"
+  },
+  {
+   "n": "El Lomo",
+   "p": [1360, 1735],
+   "k": "lugar"
+  },
+  {
+   "n": "Colonos del Rastrojo",
+   "p": [1452, 1595],
+   "k": "lugar"
+  },
+  {
+   "n": "Libres de Hondahierro",
+   "p": [1480, 1882],
+   "k": "lugar"
+  },
+  {
+   "n": "Macizo del Rompehielo",
+   "p": [1440, 1110],
+   "k": "lugar"
+  },
+  {
+   "n": "Crestas del Desfiladero",
+   "p": [1523, 1150],
+   "k": "lugar"
+  },
+  {
+   "n": "Río del Deshielo",
+   "p": [1435, 1200],
+   "k": "lugar"
+  },
+  {
+   "n": "Pastores del Collado",
+   "p": [1430, 1146],
+   "k": "lugar"
+  },
+  {
+   "n": "Canales de los Anguileros",
+   "p": [1500, 2090],
+   "k": "lugar"
+  },
+  {
+   "n": "Otero de las Garzas",
+   "p": [1293, 2161],
+   "k": "lugar"
+  },
+  {
+   "n": "Palafitos de los Anguileros",
+   "p": [1538, 2054],
+   "k": "lugar"
+  },
+  {
+   "n": "Campamento de los Turberos",
+   "p": [1312, 2048],
+   "k": "lugar"
   }
  ],
  "transporte": {

@@ -340,6 +340,8 @@ def datos():
         dungeons.append({"id": d["id"], "nombre": d["nombre"], "tipo": "dungeon", "region": reg["id"],
                          "nivel": d["nivel"], "jugadores": d["jugadores"], "heroica": bool(d.get("heroica")), "p": pct(pos)})
     cuevas = [marca(l, "cueva") for l in lugares if l["k"] == "cueva"]
+    # lugares que se ven desde el camino (pase de pisos y cosas que hacer de 0.6): montañas, campamentos, ríos
+    sitios = [marca(l, "lugar") for l in lugares if l["k"] == "lugar"]
 
     # raids (en diseño): el lugar dice dónde están, sin contar más que la wiki
     raids = []
@@ -361,7 +363,7 @@ def datos():
 
     # marcas que caerían encima de otra (p. ej. la Cámara bajo el Faro del Umbral): se corren un poco al este
     puestas = []
-    for grupo in (asentamientos, faros, dungeons, cuevas, raids):
+    for grupo in (asentamientos, faros, dungeons, cuevas, raids, sitios):
         for m in grupo:
             while any(math.dist(m["p"], q) < 1.6 for q in puestas):
                 m["p"] = [round(m["p"][0] + 1.4, 2), round(m["p"][1] + 0.6, 2)]
@@ -385,13 +387,15 @@ def datos():
             "dungeons": [d["id"] for d in dungeons if d["region"] == r["id"]],
             "faros": [f["nombre"] for f in faros if f["region"] == r["id"]],
             "raids": [x["id"] for x in raids if x["region"] == r["id"]],
+            "sitios": [x["nombre"] for x in sitios if x["region"] == r["id"]],
+            "cuevas": [x["nombre"] for x in cuevas if x["region"] == r["id"]],
         }
 
     return {
         "_doc": "GENERADO por scripts/generar-atlas.py desde maps/atlas/isla.json, server/scripts/viaje.lua y wiki.json: no editar a mano.",
         "lienzo": {"ancho": AN, "alto": AL, "rejilla": [FW, FH]},
         "regiones": regiones, "asentamientos": asentamientos, "paradas": paradas, "faros": faros,
-        "dungeons": dungeons, "cuevas": cuevas, "raids": raids, "rutas": rutas,
+        "dungeons": dungeons, "cuevas": cuevas, "raids": raids, "rutas": rutas, "sitios": sitios,
     }
 
 if __name__ == "__main__":
@@ -401,4 +405,4 @@ if __name__ == "__main__":
         d = datos()
         SALIDA.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         print(f"{SALIDA.relative_to(RAIZ)}: {len(d['regiones'])} regiones, {len(d['paradas'])} paradas, "
-              f"{len(d['dungeons'])} dungeons, {len(d['cuevas'])} cuevas, {len(d['faros'])} faros, {len(d['raids'])} raids")
+              f"{len(d['dungeons'])} dungeons, {len(d['cuevas'])} cuevas, {len(d['sitios'])} lugares, {len(d['faros'])} faros, {len(d['raids'])} raids")
