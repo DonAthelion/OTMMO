@@ -43,7 +43,7 @@ UIWidget
     anchors.right: parent.right
     anchors.top: prev.bottom
     margin-top: 7
-    height: 44
+    height: 66
 
     OptionScaleScroll
       id: soundMusic
@@ -61,6 +61,12 @@ UIWidget
     OptionCheckBox
       id: soundAnthem
       !text: tr('Anthem')
+      margin-top: 5
+      anchors.top: prev.bottom
+
+    OptionCheckBox
+      id: musicaRegiones
+      !text: tr('Música de ambiente en el mundo')
       margin-top: 5
       anchors.top: prev.bottom
 

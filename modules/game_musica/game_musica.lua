@@ -10,7 +10,7 @@ local PISTAS = {
     ['Tierras Altas'] = 'altas',
     ['Marismas de Cenagal'] = 'marismas',
 }
-local VOLUMEN, FUNDIDO, CADA = 0.6, 2.5, 2000 -- debajo del juego; segundos de fundido; ms entre comprobaciones
+local VOLUMEN, FUNDIDO, CADA = 0.3, 2.5, 2000 -- bajita, debajo del juego (pedido 5-nov); segundos de fundido; ms entre comprobaciones
 
 musicaController = Controller:new()
 
@@ -39,9 +39,20 @@ local function poner(pista)
     end, math.floor(FUNDIDO * 1000) + 100)
 end
 
+local function activa()
+    local ok, v = pcall(function() return modules.client_options.getOption('musicaRegiones') end)
+    return not ok or v ~= false
+end
+
 local function comprobar()
+    if not activa() then return poner(nil) end
     local ok, _, region = pcall(function() return modules.game_clima.actual() end)
     poner(ok and PISTAS[region or ''] or nil)
+end
+
+-- Opciones > Sonido > "Musica de ambiente en el mundo": se aplica al momento
+function refrescar()
+    if g_game.isOnline() then comprobar() end
 end
 
 function musicaController:onInit()

@@ -756,6 +756,15 @@ return {
             end
         end
     },
+    -- VALDREN: música de ambiente por región (game_musica); el tema de la pantalla de entrada sigue con soundAnthem
+    musicaRegiones = {
+        value = true,
+        action = function(value, options, controller, panels, extraWidgets)
+            if modules.game_musica and modules.game_musica.refrescar then
+                modules.game_musica.refrescar()
+            end
+        end
+    },
     soundFoodAndBeverages = true,
     soundMoveItem = true,
     soundUIsubChannelsInteractions = {
