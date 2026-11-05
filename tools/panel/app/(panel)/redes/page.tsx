@@ -32,11 +32,13 @@ export default async function Redes({ searchParams }: { searchParams: Promise<{ 
       <section className="seccion mt-6">
         <h2 className="seccion-titulo mb-2">Conexiones</h2>
         <p className="mb-6 max-w-[72ch] text-sm text-fg-muted">
-          Crea la app de desarrollador de cada red, pega la URI de redirección que sale aquí, guarda sus claves y pulsa Conectar.
+          YouTube publica solo. Instagram y TikTok se suben a mano: cada clip de la cola trae el vídeo para descargar y el texto para copiar.
           Las claves y los tokens se quedan en el servidor; el secreto no vuelve a mostrarse.
         </p>
         <div className="divide-y divide-border">
-          {lista.map((e) => (
+          {/* ponytail: decisión del 5-nov, solo YouTube automático; Instagram y TikTok se suben a mano desde la cola.
+              El código de sus conexiones queda en lib/redes.ts por si se retoman. */}
+          {lista.filter((e) => e.red === "youtube").map((e) => (
             <RedesConexion key={e.red} f={{
               red: e.red, nombre: NOMBRE[e.red], portal: PORTAL[e.red], etiquetaId: ETIQUETA_ID[e.red], etiquetaSecreto: ETIQUETA_SECRETO[e.red], etiquetaExtra: ETIQUETA_EXTRA[e.red], extra: e.extra,
               vuelta: urlVuelta(e.red), tieneClaves: e.tieneClaves, clientId: e.clientId, conectado: e.conectado, cuenta: e.cuenta, nota: NOTA[e.red],
