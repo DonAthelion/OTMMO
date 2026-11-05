@@ -31,6 +31,11 @@ module.exports = {
   CRONICAS: true,
   CRONICAS_CADA_MS: 5_000,
 
+  // Anuncios del servidor (#avisos): lee la cola otmmo_discord_anuncios que escribe el juego (server/scripts/anuncios.lua)
+  // con lo que se manda desde el panel (/ot-admin/anuncios), el Admin Panel del juego y los reinicios programados.
+  // Hora en el pie: la del panel (Mazatlán). Si el canal no existe, las filas esperan; las de más de 1 h se descartan.
+  ANUNCIOS: { activo: true, canal: 'avisos', zona: 'America/Mazatlan', CADA_MS: 5_000 },
+
   // Portador de Luz (portador.js). rolesPatreon: ids de los roles que da la integración oficial Patreon ↔ Discord (uno
   // por nivel; con uno basta). Vacío = sin Patreon (no suma días ni escribe DMs). sincronizarRol: el rol «Portador de
   // Luz» lo tiene quien tenga la cuenta vinculada con días, y se quita a quien no. Enlaces para /portador estado.

@@ -15,6 +15,7 @@
 -- las gemas para elegir; el servidor responde «U|<json>»);
 -- «H|lista», «H|1|<nombre>» / «H|0|<nombre>» (desbloquear / bloquear un hechizo aprendible de su clase);
 -- «R|estado», «R|rama|<id>», «R|rango|<id>|<n>», «R|vaciar» (talentos sin reglas; los hace talentos.lua, Talentos.admin*);
+-- «W|lista», «W|crear|…», «W|cancelar|<id>» (anuncios del servidor; los hace anuncios.lua, responde «W|<json>»);
 -- «C|estado», «C|<vocación>» (cambiar de clase: borra talentos y hechizos aprendidos, recalcula vida/maná/capacidad y
 -- desconecta a los 3 s para que el cliente vea la clase nueva al volver a entrar);
 -- servidor -> cliente «G|1» (admin) o «G|0», «C|<vocación base>», «L|<json>» (lista de misiones), «D|<json>» (detalle),
@@ -396,6 +397,15 @@ function pide.onExtendedOpcode(player, op, buffer)
 			local gemas = {}
 			for g in (resto or ""):gmatch("%d+") do gemas[#gemas + 1] = tonumber(g) end
 			darArticulo(player, tonumber(id), math.max(1, tonumber(cantidad)), math.min(4, tonumber(calidad)), gemas)
+		end
+		return
+	end
+	if tipo == "W|" then -- Anuncios (anuncios.lua): lista, crear, cancelar
+		if not admin then
+			return logger.warn("[Admin] {} pidió anuncios sin ser admin ({})", player:getName(), buffer:sub(1, 40))
+		end
+		if Anuncios and Anuncios.admin then
+			Anuncios.admin(player, buffer:sub(3))
 		end
 		return
 	end

@@ -18,6 +18,8 @@ ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PANEL_BASE_PATH=/ot-admin
 COPY --from=build --chown=node:node /app/package.json /app/next.config.mjs ./
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/.next ./.next
+# public/: estáticos (sonidos de los anuncios para «Oír» en /anuncios; copia de client/otclient/data/sounds/anuncios)
+COPY --from=build --chown=node:node /app/public ./public
 USER node
 EXPOSE 3020
 CMD ["node_modules/.bin/next", "start", "-H", "0.0.0.0", "-p", "3020"]

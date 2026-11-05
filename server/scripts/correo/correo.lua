@@ -129,6 +129,9 @@ local function serializar(item, n)
 	if cal > 0 then partes[#partes + 1] = "calidad=" .. cal end
 	local tier = item.getTier and item:getTier() or 0
 	if (tier or 0) > 0 then partes[#partes + 1] = "tier=" .. tier end
+	-- gemas engarzadas (equipo/gemas.lua): ids por hueco, «60200,0,60213»; sin esto se perdían al viajar
+	local gemas = tostring(item:getCustomAttribute("gemas") or ""):gsub("[^%d,]", "")
+	if gemas:find("[1-9]") then partes[#partes + 1] = "gemas=" .. gemas end
 	return table.concat(partes, "\t")
 end
 
@@ -175,6 +178,7 @@ local function crear(o)
 	end
 	local tier = tonumber(o.attrs.tier) or (cal > 0 and cal or 0)
 	if tier > 0 and item.setTier then item:setTier(tier) end -- marco de color en el cliente (equipo/equipo.lua)
+	if o.attrs.gemas and o.attrs.gemas:find("[1-9]") then item:setCustomAttribute("gemas", o.attrs.gemas) end
 	return item
 end
 

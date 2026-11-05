@@ -39,6 +39,7 @@ const CATEGORIAS = [
     { nombre: 'novedades', tipo: T.GuildText, soloLectura: true, tema: 'Novedades del juego (se publican desde la web).' },
     { nombre: 'estado-del-servidor', tipo: T.GuildText, soloLectura: true, tema: 'Estado del servidor de juego (se actualiza cada minuto).' },
     { nombre: 'crónicas', tipo: T.GuildText, soloLectura: true, tema: 'Hazañas del juego: primeros nivel 100 de cada clase, jefes de mundo y primeras victorias en dungeons.' },
+    { nombre: 'avisos', tipo: T.GuildText, soloLectura: true, tema: 'Avisos del juego: eventos, mantenimientos y reinicios (los mismos que salen en pantalla).' },
   ] },
   { nombre: 'LA TABERNA', acceso: 'publico', canales: [
     { nombre: 'general', tipo: T.GuildText, reutilizar: true, tema: 'Charla general de Valdren.' },

@@ -77,7 +77,10 @@ do
 	function Player.sendExtendedOpcode(self, opcode, buffer, ...)
 		if opcode == 111 or opcode == 122 or opcode == 115 or opcode == 125 or opcode == 131 or opcode == 132 or (opcode >= 133 and opcode <= 138) or (opcode == 109 and tostring(buffer):sub(1, 1) == "M")
 			or (opcode == 141 and tostring(buffer):sub(1, 2) == "D|")
-			or (opcode == 103 and tostring(buffer):sub(1, 2) == "P|") then -- 103 P: ventana de profesión (crafteo.lua) -- 141 D: stats y puntuación del equipo (Equipo.puntuacion)
+			or opcode == 147 or (opcode == 140 and tostring(buffer):sub(1, 2) == "W|") -- 147: anuncios (anuncios.lua); 140 W: su sección del Admin Panel
+			or (opcode == 103 and tostring(buffer):sub(1, 2) == "P|")
+			or (opcode == 107 and tostring(buffer):sub(1, 2) == "I|") -- 107 I: cinematica con ilustraciones (cinematica.lua)
+			or opcode == 104 then -- 104: casa de subastas (subastas/subastas.lua) -- 103 P: ventana de profesión (crafteo.lua) -- 141 D: stats y puntuación del equipo (Equipo.puntuacion)
 			log("{} OP{} {}", self:getName(), opcode, tostring(buffer):sub(1, 900))
 		end
 		return op(self, opcode, buffer, ...)
@@ -624,6 +627,29 @@ function qa.onSay(player, words, param)
 	elseif c == "storage" then -- !qa storage clave valor (oficios 47100-47104, emblemas 47912)
 		player:setStorageValue(tonumber(a[2]), tonumber(a[3]))
 		log("{} storage {} = {}", player:getName(), a[2], player:getStorageValue(tonumber(a[2])))
+	elseif c == "semilla" then -- !qa semilla n: fija la semilla del minijuego de crafteo (0 = al azar otra vez)
+		Crafteo.semillaPrueba = (tonumber(a[2]) or 0) > 0 and tonumber(a[2]) or nil
+		log("{} semilla minijuego {}", player:getName(), tostring(Crafteo.semillaPrueba))
+	elseif c == "calidades" then -- !qa calidades oficio minimo puntuacion|saltar veces: reparto real de Crafteo.tirarCalidad
+		local n, minimo, veces = tonumber(a[2]) or 1, tonumber(a[3]) or 1, tonumber(a[5]) or 10000
+		local p = a[4] ~= "saltar" and tonumber(a[4]) or nil
+		local orden, cuenta = { ["común"] = 1, ["poco común"] = 2, ["rara"] = 3, ["épica"] = 4 }, { 0, 0, 0, 0 }
+		for _ = 1, veces do
+			local q = orden[Crafteo.tirarCalidad(n, minimo, p).nombre]
+			cuenta[q] = cuenta[q] + 1
+		end
+		for i = 1, 4 do cuenta[i] = ("%.1f"):format(100 * cuenta[i] / veces) end
+		log("calidades oficio {} minimo {} puntuacion {} ({} tiradas): {}", n, minimo, a[4] or "saltar", veces, table.concat(cuenta, " / "))
+	elseif c == "obra" then -- !qa obra id: nombre, descripción, calidad y «obra» de cada objeto con ese id en la mochila y el buzón
+		local m, b, l = player:getSlotItem(CONST_SLOT_BACKPACK), player:getInbox(), {}
+		for _, it in ipairs(m and m:getItems(true) or {}) do l[#l + 1] = it end
+		for _, it in ipairs(b and b:getItems(true) or {}) do l[#l + 1] = it end
+		for _, it in ipairs(l) do
+			if it:getId() == tonumber(a[2]) then
+				log("{} obra {}: nombre={} calidad={} obra={} desc={}", player:getName(), a[2], tostring(it:getAttribute(ITEM_ATTRIBUTE_NAME)),
+					tostring(it:getCustomAttribute("calidad")), tostring(it:getCustomAttribute("obra")), tostring(it:getAttribute(ITEM_ATTRIBUTE_DESCRIPTION)))
+			end
+		end
 	elseif c == "ponerse" then -- !qa ponerse id: de la mochila a su ranura si Equipo.permite lo deja (como al arrastrarlo)
 		local id = tonumber(a[2]) or 0
 		local it = player:getItemById(id, true)
@@ -643,6 +669,31 @@ function qa.onSay(player, words, param)
 		local puesto = player:getSlotItem(destino)
 		log("{} ponerse {}: permite {} {} -> ranura {} = {}", player:getName(), id, tostring(ok), tostring(motivo or ""), destino,
 			puesto and (puesto:getId() .. " " .. (puesto:getAttribute(ITEM_ATTRIBUTE_NAME) or puesto:getName())) or "vacía")
+	elseif c == "pieza" then -- !qa pieza id calidad [gemas]: pieza con calidad (Equipo.dar) y gemas engarzadas («60200,0»)
+		local it = Equipo.dar(player, tonumber(a[2]) or 0, tonumber(a[3]) or 0)
+		if it and a[4] then it:setCustomAttribute("gemas", a[4]) end
+		log("{} pieza {} calidad {} gemas {}: {}", player:getName(), a[2], a[3] or 0, a[4] or "", tostring(it ~= nil))
+	elseif c == "attrs" then -- !qa attrs id: calidad, tier y gemas de cada objeto con ese id en la mochila
+		local l = {}
+		local m = player:getSlotItem(CONST_SLOT_BACKPACK)
+		for _, it in ipairs(m and m:getItems(true) or {}) do
+			if it:getId() == tonumber(a[2]) then
+				l[#l + 1] = ("x%d calidad=%s tier=%s gemas=%s"):format(it:getCount(), tostring(it:getCustomAttribute("calidad")),
+					tostring(it.getTier and it:getTier() or 0), tostring(it:getCustomAttribute("gemas")))
+			end
+		end
+		log("{} attrs {}: {}", player:getName(), a[2], #l > 0 and table.concat(l, " | ") or "ninguno")
+	elseif c == "subasta" then -- !qa subasta vencer id | migrar | resolver | oro: ganchos de prueba de subastas/subastas.lua
+		if a[2] == "vencer" then
+			db.query(("UPDATE `otmmo_subastas` SET `vence` = %d WHERE `id` = %d"):format(os.time() - 1, tonumber(a[3]) or 0))
+			log("{} subasta vencer {}: {} cerradas", player:getName(), a[3], Subastas.cerrarVencidas())
+		elseif a[2] == "migrar" then
+			log("{} subasta migrar: {}", player:getName(), Subastas.migrar())
+		elseif a[2] == "resolver" then
+			Subastas.resolver(false)
+		elseif a[2] == "oro" then
+			log("{} oro: mochila {} banco {}", player:getName(), player:getMoney(), player:getBankBalance())
+		end
 	elseif c == "vocacion" then
 		player:setVocation(Vocation(tonumber(a[2])))
 		log("{} vocacion {}", player:getName(), player:getVocation():getName())

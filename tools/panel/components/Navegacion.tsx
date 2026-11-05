@@ -22,6 +22,7 @@ const ITEMS: Item[] = [
   { href: "/atuendos/anclas", texto: "Anclas", min: "viewer" },
   { href: "/dungeons", texto: "Dungeons", min: "viewer" },
   { href: "/reinicios", texto: "Reinicios", min: "viewer" },
+  { href: "/anuncios", texto: "Anuncios", min: "admin" },
   { href: "/registro", texto: "Registro", min: "admin" },
 ];
 const NIVEL: Record<Rol, number> = { viewer: 1, moderador: 1, mapper: 2, admin: 3 };

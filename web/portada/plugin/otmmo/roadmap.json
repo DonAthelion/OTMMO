@@ -3,51 +3,46 @@
   "ahora": {
     "trabajando": [
       {
-        "titulo": "Bosque del Tuerto (e-f): puntos de interés, bordes y recolección",
-        "detalle": "Carro volcado, altar del Tuerto, pozo y los primeros nodos de recolección.",
+        "titulo": "Tierras Altas (10-20): plan listo",
+        "detalle": "Macizo de 3 pisos, cueva de hielo, crestas con atalayas, río del deshielo y los pastores del collado. Esperando el visto bueno.",
         "tarjeta": "mundo-1-30"
       },
       {
-        "titulo": "Casa de subastas: construcción",
-        "detalle": "En paralelo, con el diseño aprobado.",
-        "tarjeta": "subastas"
-      },
-      {
-        "titulo": "Cinemática de creación, minijuegos de crafteo y avisos: diseños",
-        "detalle": "En paralelo, para aprobar antes de construir.",
-        "tarjeta": "cinematica-creacion"
+        "titulo": "Minijuegos: Sastrería, Carpintería, Cocina y Alquimia",
+        "detalle": "La Herrería ya está; siguen los otros cuatro oficios.",
+        "tarjeta": "minijuegos"
       }
     ],
     "entregado": [
       {
+        "titulo": "Casa de subastas",
+        "fecha": "2026-11-05",
+        "tarjeta": "subastas"
+      },
+      {
+        "titulo": "Avisos a todo el servidor, con sonido y copia en Discord",
+        "fecha": "2026-11-05",
+        "tarjeta": "anuncios"
+      },
+      {
+        "titulo": "Cinemática de creación de personaje",
+        "fecha": "2026-11-05",
+        "tarjeta": "cinematica-creacion"
+      },
+      {
+        "titulo": "Minijuego de Herrería: «Al rojo»",
+        "fecha": "2026-11-05",
+        "tarjeta": "minijuegos"
+      },
+      {
+        "titulo": "Bosque del Tuerto terminado y los primeros puntos de recolección",
+        "fecha": "2026-11-05",
+        "tarjeta": "mundo-1-30"
+      },
+      {
         "titulo": "Títulos y gremio bajo el nombre",
         "fecha": "2026-11-05",
         "tarjeta": "titulos"
-      },
-      {
-        "titulo": "Los leñadores del arroyo y su cadena",
-        "fecha": "2026-11-05",
-        "tarjeta": "mundo-1-30"
-      },
-      {
-        "titulo": "La Madriguera de la Loma: pasadizo atajo por dentro de la loma, con un cofre",
-        "fecha": "2026-11-05",
-        "tarjeta": "mundo-1-30"
-      },
-      {
-        "titulo": "El Arroyo del Tuerto, con puente en el camino y un vado",
-        "fecha": "2026-11-05",
-        "tarjeta": "mundo-1-30"
-      },
-      {
-        "titulo": "La Loma del Tuerto: primer monte del juego, con la torre en ruinas y la primera cuerda",
-        "fecha": "2026-11-05",
-        "tarjeta": "mundo-1-30"
-      },
-      {
-        "titulo": "Calzada Vieja terminada: los Libres de Hondahierro",
-        "fecha": "2026-11-04",
-        "tarjeta": "calzada-vieja"
       }
     ]
   },
@@ -266,19 +261,11 @@
       "resumen": "Lo aprendido en la Calzada Vieja, en orden: Bosque del Tuerto, Tierras Altas y Marismas de Cenagal.",
       "tareas": [
         [
-          "Bosque del Tuerto: la Loma del Tuerto (2 pisos, torre y la primera cuerda)",
+          "Bosque del Tuerto terminado: loma, arroyo, madriguera, leñadores, puntos de interés y recolección",
           true
         ],
         [
-          "Bosque del Tuerto: arroyo, puente y vado",
-          true
-        ],
-        [
-          "Bosque del Tuerto: puntos de interés y recolección (cueva atajo y leñadores hechos)",
-          false
-        ],
-        [
-          "Tierras Altas (10-20)",
+          "Tierras Altas (10-20): plan listo, esperando el visto bueno",
           false
         ],
         [
@@ -353,23 +340,26 @@
       "id": "cinematica-creacion",
       "version": "0.6",
       "categoria": "Comunidad",
-      "estado": "en-curso",
+      "estado": "en-pruebas",
       "imagen": "arte:faro-vigilia.png",
       "titulo": "Cinemática de creación de personaje",
       "resumen": "Al estilo de las del SNES: ilustraciones en pixel art y texto que cuenta la llegada a Vigilia.",
       "tareas": [
         [
           "Visor de cinemáticas (imagen, texto letra a letra, saltar)",
-          false
+          true
         ],
         [
           "6-8 ilustraciones",
-          false
+          true
         ],
         [
           "Texto y música",
-          false
+          true
         ]
+      ],
+      "capturas": [
+        "rm:cine-hoja.jpg"
       ]
     },
     {
@@ -410,7 +400,7 @@
       "tareas": [
         [
           "Herrería: golpear al rojo",
-          false
+          true
         ],
         [
           "Alquimia: el color justo",
@@ -434,22 +424,22 @@
       "id": "recursos",
       "version": "0.6",
       "categoria": "Oficios",
-      "estado": "planeado",
+      "estado": "en-pruebas",
       "imagen": "arte:region-tierras-altas.png",
       "titulo": "Recursos en el mundo y botón para encontrarlos",
       "resumen": "Vetas, hierbas, troncos y pieles repartidos por cada región, y un botón por oficio que los marca en el minimapa, como el «Buscar minerales» de WoW.",
       "tareas": [
         [
-          "Nodos de recolección en las regiones 1-30",
-          false
+          "Nodos de recolección en el Bosque del Tuerto",
+          true
         ],
         [
           "Botón «Buscar recursos» por oficio",
-          false
+          true
         ],
         [
-          "Marcas en el minimapa y en el mapa (M)",
-          false
+          "Marcas en el minimapa",
+          true
         ],
         [
           "Resto de regiones",
@@ -461,7 +451,7 @@
       "id": "subastas",
       "version": "0.6",
       "categoria": "Oficios",
-      "estado": "en-curso",
+      "estado": "en-pruebas",
       "imagen": "arte:gremio-salon.png",
       "titulo": "Casa de subastas",
       "resumen": "El tablón del mercado pasa a ser una casa de subastas estilo WoW: búsqueda, filtros, puja y compra directa.",
@@ -472,43 +462,43 @@
         ],
         [
           "Búsqueda y filtros",
-          false
+          true
         ],
         [
           "Puja y compra directa",
-          false
+          true
         ],
         [
           "Depósito y comisión",
-          false
+          true
         ]
       ],
-      "detalle": "Diseño aprobado: 12/24/48 h, puja (el oro se reserva) y compra directa, depósito del 0,5 % por 12 h, comisión del 5 %, cierre seco, sin pujas entre personajes de la misma cuenta, historial de precios y las gemas se conservan."
+      "detalle": "Diseño aprobado: 12/24/48 h, puja (el oro se reserva) y compra directa, depósito del 0,5 % por 12 h, comisión del 5 %, cierre seco, sin pujas entre personajes de la misma cuenta, historial de precios y las gemas se conservan. Publicada para probar."
     },
     {
       "id": "anuncios",
       "version": "0.6",
       "categoria": "Comunidad",
-      "estado": "en-curso",
+      "estado": "en-pruebas",
       "imagen": "arte:faro-vigilia.png",
       "titulo": "Avisos a todo el servidor",
       "resumen": "Los administradores envían avisos desde el panel que todos ven como un cartel cuidado en pantalla: eventos, mantenimiento con cuenta atrás, celebraciones.",
       "tareas": [
         [
           "Diseño y maqueta",
-          false
+          true
         ],
         [
           "Cartel en el juego",
-          false
+          true
         ],
         [
           "Formulario en el panel",
-          false
+          true
         ],
         [
           "Programar y repetir en Discord",
-          false
+          true
         ]
       ]
     },

@@ -180,6 +180,13 @@ def articulos(c):  # cofre: Artículos del Admin Panel (menú creativo de objeto
     c.rect(7.5, 8, 10.5, 11.5, radio=0.8, w=1.2)
 
 
+def anuncios(c):  # megáfono: Anuncios del Admin Panel (banner a todo el servidor)
+    c.poligono((3, 7), (6, 7), (13, 3.5), (13, 14.5), (6, 11), (3, 11))
+    c.linea((6, 7), (6, 11))
+    c.linea((6.5, 11.5), (7.5, 15))
+    c.arco(12, 6.5, 17, 11.5, -60, 60, w=1.2)
+
+
 # Orden del menú creativo (Admin Panel > Artículos): misma familia, 18 px.
 def orden_nombre(c):  # «A» y «Z» con flecha
     c.linea((2.5, 9), (4.75, 3), (7, 9))
@@ -316,7 +323,7 @@ def main():
     grande = SALIDA / "grande"
     grande.mkdir(exist_ok=True)
     for nombre, fn in [("personaje", personaje), ("misiones", misiones), ("articulos", articulos),
-                       ("hechizos", hechizos), ("talentos", talentos)]:
+                       ("hechizos", hechizos), ("talentos", talentos), ("anuncios", anuncios)]:
         c = Lienzo()
         fn(c)
         c.guardar(nombre, 24, grande)

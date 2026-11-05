@@ -84,6 +84,12 @@ uksort($porAutor, 'strcasecmp');
 			<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>.
 			Mezcla y bucle: <a href="https://opengameart.org/content/leap-into-eternity-matthew-pablo-of-far-different-nature" rel="noopener">OpenGameArt</a>.
 			Cambios para el juego: volumen más bajo y recodificación.</li>
+		<li>Sonidos de los avisos del servidor, todos <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener license">CC0</a> en OpenGameArt:
+			<a href="https://opengameart.org/content/classic-fanfare-lick" rel="noopener">Classic fanfare lick</a> (fvcalderan),
+			<a href="https://opengameart.org/content/bell-dingschimes" rel="noopener">Bell dings/chimes</a> (PWL),
+			<a href="https://opengameart.org/content/correct-bell" rel="noopener">Correct Bell</a> (Fupi),
+			<a href="https://opengameart.org/content/alertnotification-sound" rel="noopener">Alert/Notification Sound</a> (frosty ham) y
+			<a href="https://opengameart.org/content/their-coming-generic-horn-sound" rel="noopener">Their Coming</a> (StumpyStrust).</li>
 	</ul>
 </section>
 

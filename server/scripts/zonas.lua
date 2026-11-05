@@ -202,3 +202,35 @@ function Zonas.en(pos)
 		return mejor[8], mejor[9]
 	end
 end
+
+-- Anuncios (anuncios.lua): destinatarios «zona». Una zona es la unión de los rectángulos que llevan ese nombre (las de
+-- prioridad 1, p. ej. «Vigilia», ya contienen sus barrios).
+function Zonas.dentro(pos, nombre)
+	for _, z in ipairs(ZONAS) do
+		if z[8] == nombre and pos.x >= z[1] and pos.x <= z[3] and pos.y >= z[2] and pos.y <= z[4] and pos.z >= z[5] and pos.z <= z[6] then
+			return true
+		end
+	end
+	return false
+end
+
+function Zonas.existe(nombre)
+	for _, z in ipairs(ZONAS) do
+		if z[8] == nombre then
+			return true
+		end
+	end
+	return false
+end
+
+-- Nombres sin repetir, en el orden de la lista (regiones antes que sus barrios).
+function Zonas.nombres()
+	local vistos, out = {}, {}
+	for _, z in ipairs(ZONAS) do
+		if not vistos[z[8]] then
+			vistos[z[8]] = true
+			out[#out + 1] = z[8]
+		end
+	end
+	return out
+end

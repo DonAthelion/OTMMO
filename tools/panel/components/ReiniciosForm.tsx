@@ -82,7 +82,7 @@ export function ReiniciosForm({ inicial, mensajes, proximo, puedeCambiar, ejecut
         <ol className="space-y-1 text-sm text-fg-muted" data-testid="mensajes">
           {mensajes.map((m) => <li key={m}>{m}</li>)}
         </ol>
-        <p className="mt-3 text-xs text-fg-faint">Se emiten como mensaje global en el juego (tabla otmmo_avisos, cada 5 s). Con 0 minutos solo se avisa en el instante del reinicio.</p>
+        <p className="mt-3 text-xs text-fg-faint">Con el juego al día sale UN anuncio de mantenimiento (banner con cuenta atrás que vuelve en cada marca; ver Anuncios) y se copia en #avisos de Discord; con scripts viejos, como antes, texto global en cada marca (tabla otmmo_avisos). Con 0 minutos solo se avisa en el instante del reinicio.</p>
       </section>
 
       {puedeCambiar && (

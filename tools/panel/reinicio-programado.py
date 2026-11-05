@@ -8,7 +8,11 @@
 
 Seguridad: lo leído de la BD se valida con expresiones fijas (horas HH:MM, zona de zoneinfo, enteros); los avisos se
 construyen SOLO con plantillas fijas y números. Nada pasa por una shell: todo son listas de argumentos.
-Los avisos van a la tabla otmmo_avisos; dungeon_admin.lua (servidor del juego) los emite como mensaje global.
+Avisos: si el juego tiene los anuncios (server/scripts/anuncios.lua escribe un latido en otmmo_anuncios_estado cada
+30 s), se deja UN anuncio «mantenimiento» en otmmo_anuncios con la cuenta atrás hasta el reinicio: el cliente lo pinta
+como banner y lo vuelve a sacar en las marcas (60/30/15/10/5/3/2/1 min), y el bot lo copia en #avisos de Discord. Si no
+hay latido reciente (servidor con scripts viejos), como antes: texto en otmmo_avisos en cada marca, que dungeon_admin.lua
+emite como mensaje global.
 """
 import fcntl, json, os, re, subprocess, sys, time
 from datetime import datetime, timedelta
@@ -39,6 +43,30 @@ def avisar(minutos):
     sql("INSERT INTO otmmo_avisos (texto, creado) VALUES ('%s', UNIX_TIMESTAMP())" % texto_aviso(minutos).replace("'", ""))
 
 
+def con_anuncios():
+    """¿El juego emite otmmo_anuncios? (latido de anuncios.lua en los últimos 120 s)"""
+    try:
+        v = sql("SELECT valor FROM otmmo_anuncios_estado WHERE clave = 'latido'", True).strip()
+        return v.isdigit() and time.time() - int(v) <= 120
+    except Exception:
+        return False
+
+
+def anunciar(segundos):
+    """Un anuncio de mantenimiento con cuenta atrás de «segundos» (plantillas fijas y un entero: nada de la BD)."""
+    segundos = max(5, int(segundos))
+    minutos = (segundos + 59) // 60
+    if segundos <= 30:
+        titulo, texto = "El servidor se reinicia ahora", "Volverá en unos minutos."
+    else:
+        titulo = "Reinicio en %d minuto%s" % (minutos, "" if minutos == 1 else "s")
+        texto = "Termina lo que estés haciendo y ponte a salvo. Volverá en unos minutos."
+    print("anuncio:", titulo, "(%d s)" % segundos, flush=True)
+    sql("INSERT INTO otmmo_anuncios (tipo, titulo, texto, duracion, sonido, cuenta, proximo, origen, creado_por, creado_por_id, creado) "
+        "VALUES ('mantenimiento', '%s', '%s', 10, 'alerta', %d, UNIX_TIMESTAMP(), 'reinicios', 'Reinicio programado', 'reinicios', UNIX_TIMESTAMP())"
+        % (titulo, texto, segundos))
+
+
 def reiniciar():
     desde = datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
     dc = ["docker", "compose", "-f", RAIZ + "/deploy/docker-compose.yml", "--env-file", RAIZ + "/deploy/.env"]
@@ -66,6 +94,12 @@ def registrar(accion, objetivo, codigo):
 
 
 def ahora_n(n):
+    if con_anuncios():
+        anunciar(n * 60)  # un solo anuncio: la cuenta atrás y las marcas las pinta el cliente
+        time.sleep(max(5, n * 60))
+        c = reiniciar()
+        registrar("ahora", "ahora-%d" % n, c)
+        return c
     marcas = sorted([m for m in MARCAS if m <= n], reverse=True)
     if n not in marcas and n > 0:
         marcas.insert(0, n)
@@ -121,12 +155,23 @@ def tick():
                     continue
                 hechos.add(clave + "!")
                 guardar(hechos)
-                avisar(0)
+                if clave + "@anuncio" not in hechos:  # con anuncio, su cuenta atrás ya llega a 0 en pantalla
+                    if con_anuncios():
+                        anunciar(5)
+                    else:
+                        avisar(0)
                 time.sleep(5)
                 c = reiniciar()
                 registrar("programado", clave, c)
                 return c
             if 5 < falta <= aviso * 60 + 30:
+                if clave + "@anuncio" in hechos:
+                    continue
+                if con_anuncios():  # un solo anuncio con la cuenta atrás entera
+                    hechos.add(clave + "@anuncio")
+                    guardar(hechos)
+                    anunciar(falta - 3)
+                    continue
                 minutos = int((falta + 59) // 60)
                 marcas = [m for m in MARCAS if m < aviso] + [aviso]
                 if minutos in marcas and "%s@%d" % (clave, minutos) not in hechos:

@@ -9,6 +9,8 @@
 --                        nivelPj: nivel de personaje que pide (0 = ninguno); calidadMin: 2 = sale como mínimo poco común
 --                        tramo (desde el 27-oct): rótulo del grupo en la lista («Cenagal · personaje 20»)
 --   cliente -> servidor  «F|receta|veces»  fabricar (cada una es una carga de 2 s que moverse interrumpe)
+--   Minijuegos (5-nov): «M|receta|veces|asistido», «K|n|ms», «G|ms,...», «X», «Q» y servidor -> cliente «S|...», «T|...»:
+--                        ver «Minijuegos de crafteo», más abajo.
 --   Profesión (30-oct): servidor -> cliente «P|modo|precio|actual|clave^nombre^nivel^resumen~...» abre la ventana para
 --                        elegirla; modo = crear (aún no tiene), conservar (tenía varias: se queda con una) o cambiar (con
 --                        Telmo, el maestro de oficios, pagando oro); actual = la que tiene ahora (vacío si ninguna)
@@ -442,17 +444,40 @@ local function enviarRecetas(player, prof)
 		n < NIVEL_MAX and xpParaNivel(n + 1) or xpParaNivel(n), table.concat(filas, "~"))))
 end
 
--- minimo = 2: la común no sale y el resto se reparte en proporción (a oficio 20: poco común 67, rara 28, épica 5, como el
--- botín de los jefes, 70/25/5).
-local function tirarCalidad(n, minimo)
+-- Minijuegos (5-nov, vault OT-MMO/crafteo/minijuegos.md §2): la puntuación (0-100) multiplica los pesos de poco común,
+-- rara y épica y se renormaliza con la común tal cual. Saltar o < 40 = pesos de siempre: jugar nunca empeora.
+local BANDAS = { -- desde, ×poco común, ×rara, ×épica, nombre
+	{ 100, 3, 7, 15, "Perfecto" }, { 90, 2.2, 4.5, 8, "Excelente" }, { 70, 1.7, 2.8, 4, "Muy bien" },
+	{ 40, 1.3, 1.7, 2, "Bien" }, { 0, 1, 1, 1, "Normal" } }
+
+function Crafteo.banda(puntuacion)
+	for _, b in ipairs(BANDAS) do
+		if (puntuacion or 0) >= b[1] then
+			return b
+		end
+	end
+	return BANDAS[#BANDAS]
+end
+
+-- Pesos de cada calidad (índice 1-4) a ese nivel de oficio y puntuación (nil = saltado). Pura: la usa la prueba.
+function Crafteo.pesosCalidad(n, minimo, puntuacion)
 	minimo = minimo or 1
 	local t = (n - 1) / (NIVEL_MAX - 1)
+	local b = Crafteo.banda(puntuacion)
 	local peso, total = {}, 0
 	for i = minimo, #CALIDADES do
 		local c = CALIDADES[i]
-		peso[i] = c.n1 + (c.n20 - c.n1) * t
+		peso[i] = (c.n1 + (c.n20 - c.n1) * t) * (i == 1 and 1 or b[i])
 		total = total + peso[i]
 	end
+	return peso, total
+end
+
+-- minimo = 2: la común no sale y el resto se reparte en proporción (a oficio 20: poco común 67, rara 28, épica 5, como el
+-- botín de los jefes, 70/25/5).
+local function tirarCalidad(n, minimo, puntuacion)
+	minimo = minimo or 1
+	local peso, total = Crafteo.pesosCalidad(n, minimo, puntuacion)
 	local tirada, acum = math.random() * total, 0
 	for i = #CALIDADES, minimo + 1, -1 do -- de la mejor a la peor: la más baja se queda con el resto
 		acum = acum + peso[i]
@@ -462,13 +487,20 @@ local function tirarCalidad(n, minimo)
 	end
 	return CALIDADES[minimo]
 end
+Crafteo.tirarCalidad = tirarCalidad -- para la sonda de pruebas (!qa calidades)
 
 -- La calidad (poco común, rara, épica) la guarda Equipo en el objeto: el extra al atributo y el multiplicador de los
 -- bonus salen de otmmo_calidades y se editan en el panel.
-local function aplicarCalidad(item, receta, calidad, autor)
-	local descripcion = ("Calidad %s. Hecho por %s."):format(calidad.nombre, autor)
+-- obra = true: «Obra maestra» (minijuego perfecto en la pieza jugada): cosmética, una línea en la descripción y el
+-- atributo propio «obra» (el autor), que viaja con el objeto por comercio, correo y subastas.
+local function aplicarCalidad(item, receta, calidad, autor, obra)
+	local hecho = obra and ("Obra maestra de %s"):format(autor) or ("Hecho por %s"):format(autor)
+	local descripcion = ("Calidad %s. %s."):format(calidad.nombre, hecho)
 	if receta.indice then
-		descripcion = ("Calidad %s. Hecho por %s · índice de objeto %d."):format(calidad.nombre, autor, receta.indice)
+		descripcion = ("Calidad %s. %s · índice de objeto %d."):format(calidad.nombre, hecho, receta.indice)
+	end
+	if obra then
+		item:setCustomAttribute("obra", cp(autor))
 	end
 	if calidad.bono > 0 and Equipo then
 		Equipo.marcarCalidad(item, calidad.bono, receta.nombre:lower(), descripcion)
@@ -517,7 +549,18 @@ local function puedeFabricar(player, receta)
 	return true
 end
 
-local function fabricarUna(player, receta)
+-- Unidades extra de Alquimia y Cocina por puntuación (§4b.4, decidido 5-nov): ≥ 70 = +1, 100 = +2.
+local function extraPorPuntuacion(receta, puntuacion)
+	if not puntuacion or receta.equipo or not (receta.prof == "alquimia" or receta.prof == "cocina") then
+		return 0
+	end
+	return puntuacion >= 100 and 2 or (puntuacion >= 70 and 1 or 0)
+end
+
+-- res (minijuego; nil = saltado): { puntuacion = 0-100, jugada = true solo en la pieza que se jugó (la que puede ser
+-- «Obra maestra»), quemado = true (Cocina: el plato se pierde, los ingredientes también) }.
+local function fabricarUna(player, receta, res)
+	res = res or {}
 	local ok, motivo = puedeFabricar(player, receta)
 	if not ok then
 		aviso(player, motivo)
@@ -546,22 +589,26 @@ local function fabricarUna(player, receta)
 	end
 	-- 2) crear el resultado
 	local antes = nivel(xpDe(player, receta.prof))
-	local calidad = receta.equipo and tirarCalidad(antes, receta.calidadMin) or nil
+	local calidad = receta.equipo and tirarCalidad(antes, receta.calidadMin, res.puntuacion) or nil
+	local obra = calidad and res.jugada and (res.puntuacion or 0) >= 100
+	local cantidad = receta.cantidad + extraPorPuntuacion(receta, res.puntuacion)
 	local item
-	if calidad then
+	if res.quemado then
+		item = nil -- Cocina quemada: no hay plato (saltar sigue siendo lo seguro)
+	elseif calidad then
 		-- equipo: se crea con su calidad antes de dárselo (el tier del marco de color tiene que ir ya en el objeto)
 		item = Game.createItem(receta.resultado, 1)
 		if item then
-			aplicarCalidad(item, receta, calidad, player:getName())
+			aplicarCalidad(item, receta, calidad, player:getName(), obra)
 			if player:addItemEx(item, false) ~= RETURNVALUE_NOERROR then
 				player:getInbox():addItemEx(item, INDEX_WHEREEVER, FLAG_NOLIMIT)
 				aviso(player, "No cabía en tu mochila: está en tu buzón.")
 			end
 		end
 	else
-		item = player:addItem(receta.resultado, receta.cantidad, false)
+		item = player:addItem(receta.resultado, cantidad, false)
 		if not item then
-			item = player:getInbox():addItem(receta.resultado, receta.cantidad, INDEX_WHEREEVER, FLAG_NOLIMIT)
+			item = player:getInbox():addItem(receta.resultado, cantidad, INDEX_WHEREEVER, FLAG_NOLIMIT)
 			aviso(player, "No cabía en tu mochila: está en tu buzón.")
 		end
 	end
@@ -592,7 +639,19 @@ local function fabricarUna(player, receta)
 	if calidad and calidad.bono > 0 and Equipo then
 		fabricado = Equipo.nombreColor(fabricado, calidad.bono) -- nombre en el color de su calidad (cp ya aplicado)
 	end
-	aviso(player, ("Fabricas %s. +%d de %s."):format(fabricado, ganada, PROFESIONES[receta.prof].nombre))
+	if cantidad > receta.cantidad then
+		fabricado = ("%s x%d (+%d por el minijuego)"):format(fabricado, cantidad, cantidad - receta.cantidad)
+	end
+	if res.puntuacion then
+		logger.info("[Crafteo] {} fabrica {} (receta {}) puntuacion {} jugada {} calidad {} obra {} cantidad {}{}", player:getName(),
+			receta.nombre, receta.id, res.puntuacion, tostring(res.jugada == true), calidad and calidad.nombre or "-", tostring(obra == true),
+			cantidad, res.quemado and " QUEMADO" or "")
+	end
+	if res.quemado then
+		aviso(player, ("Se te quema %s: no sale plato. +%d de %s."):format(receta.nombre:lower(), ganada, PROFESIONES[receta.prof].nombre))
+	else
+		aviso(player, ("Fabricas %s. +%d de %s.%s"):format(fabricado, ganada, PROFESIONES[receta.prof].nombre, obra and " ¡Obra maestra!" or ""))
+	end
 	if despues > antes then
 		aviso(player, ("¡%s sube a nivel %d!"):format(PROFESIONES[receta.prof].nombre, despues))
 		player:getPosition():sendMagicEffect(CONST_ME_FIREWORK_YELLOW)
@@ -600,24 +659,246 @@ local function fabricarUna(player, receta)
 	return true
 end
 
-local function fabricar(player, receta, veces)
+-- puntuacion: la heredada del minijuego de la primera pieza (xN, §5); nil = saltado (como siempre).
+local function fabricar(player, receta, veces, puntuacion)
 	local ok, motivo = puedeFabricar(player, receta)
 	if not ok then
 		aviso(player, motivo)
 		return
 	end
 	Lanzamiento.iniciar(player, nil, 0, receta.nombre, CARGA, function(p)
-		local hecho = fabricarUna(p, receta)
+		local hecho = fabricarUna(p, receta, puntuacion and { puntuacion = puntuacion } or nil)
 		enviarRecetas(p, receta.prof)
 		if hecho and veces > 1 then
 			addEvent(function(id)
 				local pp = Player(id)
 				if pp then
-					fabricar(pp, receta, veces - 1)
+					fabricar(pp, receta, veces - 1, puntuacion)
 				end
 			end, 100, p:getId())
 		end
 	end)
+end
+
+-- Minijuegos de crafteo (5-nov; vault OT-MMO/crafteo/minijuegos.md) ------------------------------------------------
+-- Piloto: Herrería «Al rojo». Opcionales: saltar = lo de siempre (F|receta|veces, la carga de 2 s). Protocolo (103):
+--   cliente -> servidor  «M|receta|veces|asistido»  quiere jugar (si la receta no tiene minijuego, se fabrica normal)
+--                        «K|n|ms»                   golpe n (ms desde que llegó «S», reloj del cliente), al momento
+--                        «G|ms,ms,...»               fin: los tiempos de todos los golpes (los mismos de los K)
+--                        «X»  saltar a mitad (fabrica normal) · «Q»  cancelar (cerró la ventana: no fabrica nada)
+--   servidor -> cliente  «S|receta|juego|golpes|lead|pausa|asistido|tol100|tol0|periodo:centro~...»  empieza; el
+--                        patrón lo decide el servidor: golpe i = vaivén (1 - cos(2π·τ/periodo))/2 que arranca en
+--                        lead (golpe 1) o en el golpe anterior + pausa; centro (milésimas de la barra) = punto caliente
+--                        «T|puntuacion|banda|motivo»                       resultado (motivo vacío = válido)
+-- Anti-trampa (como Bardo.ritmo): el servidor anota cuándo llega cada K; los tiempos del cliente tienen que cuadrar con
+-- esos dentro de JITTER tras quitar el desfase medio (el ping constante no penaliza), y la puntuación se calcula con los
+-- tiempos del SERVIDOR menos ese desfase. Si no cuadra: puntuación 0 (calidad normal; no se castiga, no se premia).
+-- xN: se juega solo la primera; las demás heredan la puntuación (la «Obra maestra», solo en la jugada).
+local JUEGOS = {
+	herreria = { clave = "herreria", golpes = 5, lead = 800, pausa = 460 }, -- pausa = la animación del golpe (455 ms)
+}
+local JITTER_JUEGO = 200 -- ms: variación máxima de la red entre lo que dice el cliente y lo que vio el servidor
+local TOL_PERFECTO, TOL_CERO = 40, 250 -- ms de error: 100 puntos hasta 40, 0 a partir de 250 (asistido ×1,5)
+local CADUCA = 20000
+local sesiones = {} -- [playerId] = { receta, veces, juego, patron, inicio, servidor = { ms }, asistido, semilla }
+local racha = {} -- [playerId] = partidas seguidas con todos los golpes a < 5 ms (aviso de posible bot)
+
+local function juegoDe(receta)
+	local j = JUEGOS[receta.prof]
+	if not j then
+		return nil
+	end
+	if receta.equipo or ((receta.prof == "alquimia" or receta.prof == "cocina") and extraPorPuntuacion(receta, 100) > 0) then
+		return j
+	end
+	return nil -- materiales: sin minijuego (§5)
+end
+
+-- Park-Miller: determinista y sin desbordar el double (s·16807 < 2^46).
+local function azar(s)
+	s = (s * 16807) % 2147483647
+	return s, s / 2147483647
+end
+
+-- Patrón de la Herrería: por golpe, periodo del vaivén (se acelera un poco) y punto caliente (300-700 milésimas).
+function Crafteo.patron(semilla, golpes)
+	local s, l = semilla, {}
+	for i = 1, golpes do
+		local u, v
+		s, u = azar(s)
+		s, v = azar(s)
+		l[i] = { periodo = 1500 - 70 * (i - 1) + math.floor(u * 120) - 60, centro = 300 + math.floor(v * 400) }
+	end
+	return l
+end
+
+-- ms entre tau (ms desde que arrancó el vaivén) y el paso más cercano del marcador por el centro.
+local function errorGolpe(tau, periodo, centro)
+	if tau < 0 then
+		return math.huge
+	end
+	local th = math.acos(1 - 2 * centro / 1000) / (2 * math.pi) -- fracción del periodo del primer paso (subida)
+	local f = tau / periodo
+	local k, mejor = math.floor(f), math.huge
+	for base = k - 1, k + 1 do
+		for _, x in ipairs({ base + th, base + 1 - th }) do
+			if x >= 0 then
+				mejor = math.min(mejor, math.abs(f - x) * periodo)
+			end
+		end
+	end
+	return mejor
+end
+
+-- Pura (prueba): tiempos de cada golpe (ms desde el inicio) -> puntuación 0-100, puntos y error de cada golpe.
+function Crafteo.puntuar(tiempos, patron, juego, asistido)
+	local m = asistido and 1.5 or 1
+	local t100, t0 = TOL_PERFECTO * m, TOL_CERO * m
+	local suma, todos, puntos, errores = 0, true, {}, {}
+	local arranque = juego.lead
+	for i, g in ipairs(patron) do
+		local t = tiempos[i] or -1
+		local e = errorGolpe(t - arranque, g.periodo, g.centro)
+		local p = e <= t100 and 100 or math.max(0, 100 * (t0 - e) / (t0 - t100))
+		puntos[i], errores[i] = math.floor(p), e
+		suma = suma + p
+		todos = todos and p > 70
+		arranque = t + juego.pausa
+	end
+	local total = math.floor(suma / #patron) + (todos and 5 or 0) -- bono de racha: todos los golpes > 70
+	total = math.min(asistido and 89 or 100, total) -- asistido: como mucho «Muy bien»
+	return total, puntos, errores
+end
+
+-- Pura (prueba): ¿los tiempos del cliente son plausibles? Devuelve ok, motivo y los tiempos con los que se puntúa
+-- (los del servidor menos el desfase medio).
+function Crafteo.validar(cliente, servidor, total, juego)
+	local n = juego.golpes
+	if #cliente ~= n or #servidor ~= n then
+		return false, "faltan golpes"
+	end
+	local media = 0
+	for i = 1, n do
+		media = media + servidor[i] - cliente[i]
+	end
+	media = media / n
+	if media < -JITTER_JUEGO / 2 then
+		return false, "tiempos del futuro" -- el golpe no puede llegar antes de darlo
+	end
+	local corregidos = {}
+	for i = 1, n do
+		if math.abs(servidor[i] - cliente[i] - media) > JITTER_JUEGO then
+			return false, "tiempos que no cuadran con la red"
+		end
+		if cliente[i] < (i == 1 and juego.lead or cliente[i - 1] + juego.pausa) then
+			return false, "golpes demasiado seguidos"
+		end
+		corregidos[i] = servidor[i] - media
+	end
+	if cliente[n] > total + JITTER_JUEGO then
+		return false, "tiempos del futuro"
+	end
+	return true, nil, corregidos
+end
+
+local function empezarJuego(player, receta, veces, asistido)
+	local juego = juegoDe(receta)
+	if not juego then
+		return fabricar(player, receta, veces)
+	end
+	local ok, motivo = puedeFabricar(player, receta)
+	if not ok then
+		return aviso(player, motivo)
+	end
+	local pid = player:getId()
+	if sesiones[pid] then
+		return aviso(player, "Ya estás fabricando.")
+	end
+	local semilla = Crafteo.semillaPrueba or math.random(1, 2147483646) -- semillaPrueba: solo la sonda de pruebas
+	local patron = Crafteo.patron(semilla, juego.golpes)
+	local filas = {}
+	for i, g in ipairs(patron) do
+		filas[i] = g.periodo .. ":" .. g.centro
+	end
+	local m = asistido and 1.5 or 1
+	local sesion = { receta = receta, veces = veces, juego = juego, patron = patron, inicio = systemTime(), servidor = {},
+		asistido = asistido, semilla = semilla }
+	sesiones[pid] = sesion
+	player:sendExtendedOpcode(OPCODE, ("S|%d|%s|%d|%d|%d|%d|%d|%d|%s"):format(receta.id, juego.clave, juego.golpes, juego.lead,
+		juego.pausa, asistido and 1 or 0, TOL_PERFECTO * m, TOL_CERO * m, table.concat(filas, "~")))
+	addEvent(function()
+		if sesiones[pid] == sesion then -- la misma partida (no otra que empezó después)
+			sesiones[pid] = nil
+			local p = Player(pid)
+			if p then
+				p:sendExtendedOpcode(OPCODE, "T|0|Normal|caducado")
+				aviso(p, "El minijuego se agotó: no se fabricó nada.")
+			end
+		end
+	end, CADUCA)
+end
+
+local function golpe(player, n, ms)
+	local s = sesiones[player:getId()]
+	if s and n == #s.servidor + 1 and n <= s.juego.golpes then
+		s.servidor[n] = systemTime() - s.inicio
+	end
+end
+
+local function terminarJuego(player, lista)
+	local pid = player:getId()
+	local s = sesiones[pid]
+	if not s then
+		return
+	end
+	sesiones[pid] = nil
+	local cliente = {}
+	for x in (lista or ""):gmatch("%-?%d+") do
+		cliente[#cliente + 1] = tonumber(x)
+	end
+	local ok, porque, corregidos = Crafteo.validar(cliente, s.servidor, systemTime() - s.inicio, s.juego)
+	local puntuacion, errores = 0, {}
+	if ok then
+		local puntos
+		puntuacion, puntos, errores = Crafteo.puntuar(corregidos, s.patron, s.juego, s.asistido)
+		local exacto = true
+		for _, e in ipairs(errores) do
+			exacto = exacto and e < 5
+		end
+		racha[pid] = exacto and (racha[pid] or 0) + 1 or 0
+		if racha[pid] >= 3 then -- §3.6: se acepta (el premio es calidad, no oro), pero queda para revisión
+			logger.warn("[Crafteo] {}: {} minijuegos seguidos con error < 5 ms en todos los golpes (¿bot?)", player:getName(), racha[pid])
+		end
+	else
+		logger.info("[Crafteo] {}: minijuego no plausible ({}) cliente {} servidor {}", player:getName(), porque,
+			table.concat(cliente, ","), table.concat(s.servidor, ","))
+	end
+	local e = {}
+	for i, x in ipairs(errores) do
+		e[i] = math.floor(x)
+	end
+	logger.info("[Crafteo] {} minijuego {} receta {} semilla {}: puntuacion {} ({}) errores {}", player:getName(), s.juego.clave,
+		s.receta.id, s.semilla, puntuacion, ok and "valido" or porque, table.concat(e, ","))
+	local banda = Crafteo.banda(puntuacion)
+	player:sendExtendedOpcode(OPCODE, cp(("T|%d|%s|%s"):format(puntuacion, banda[5], ok and "" or "no cuenta")))
+	local hecho = fabricarUna(player, s.receta, { puntuacion = puntuacion, jugada = true })
+	enviarRecetas(player, s.receta.prof)
+	if hecho and s.veces > 1 then
+		addEvent(function()
+			local p = Player(pid)
+			if p then
+				fabricar(p, s.receta, s.veces - 1, puntuacion)
+			end
+		end, 100)
+	end
+end
+
+local function saltarJuego(player, fabricarIgual)
+	local s = sesiones[player:getId()]
+	sesiones[player:getId()] = nil
+	if s and fabricarIgual then
+		fabricar(player, s.receta, s.veces)
+	end
 end
 
 -- Profesión única (30-oct) ------------------------------------------------------------------------
@@ -772,10 +1053,24 @@ function opcode.onExtendedOpcode(player, op, buffer)
 	elseif que == "C" then
 		return Crafteo.cambiarProfesion(player, clave)
 	end
-	local id, veces = buffer:match("^F|(%d+)|(%d+)")
+	local c = buffer:sub(1, 1)
+	if c == "K" then
+		local n, ms = buffer:match("^K|(%d+)|(%-?%d+)")
+		return golpe(player, tonumber(n), tonumber(ms))
+	elseif c == "G" then
+		return terminarJuego(player, buffer:sub(3))
+	elseif buffer == "X" or buffer == "Q" then
+		return saltarJuego(player, buffer == "X")
+	end
+	local id, veces, asistido = buffer:match("^[FM]|(%d+)|(%d+)|?(%d?)")
 	local receta = POR_ID[tonumber(id)]
 	if receta then
-		fabricar(player, receta, math.max(1, math.min(10, tonumber(veces) or 1)))
+		veces = math.max(1, math.min(10, tonumber(veces) or 1))
+		if c == "M" then
+			empezarJuego(player, receta, veces, asistido == "1")
+		else
+			fabricar(player, receta, veces)
+		end
 	end
 end
 opcode:register()

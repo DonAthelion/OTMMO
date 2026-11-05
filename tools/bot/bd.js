@@ -85,6 +85,14 @@ const TABLAS = [
     avisado TINYINT(1) NOT NULL DEFAULT 0, canjeado_por INT NULL, canjeado_en INT NULL,
     KEY pendientes (canjeado_por, caduca)
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+  // Cola de anuncios del servidor para #avisos: la escribe el juego (server/scripts/anuncios.lua, mismo DDL) al emitir
+  // un anuncio (los repetibles, solo la primera vez); el bot la lee y marca enviado (1) o descartado (2).
+  `CREATE TABLE IF NOT EXISTS otmmo_discord_anuncios (
+    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY, anuncio_id INT NOT NULL, tipo VARCHAR(16) NOT NULL,
+    titulo VARCHAR(80) NOT NULL, texto VARCHAR(320) NOT NULL DEFAULT '', por VARCHAR(100) NOT NULL DEFAULT '',
+    destino VARCHAR(100) NOT NULL DEFAULT '', repite VARCHAR(100) NOT NULL DEFAULT '', fin INT NOT NULL DEFAULT 0,
+    fecha INT NOT NULL, enviado TINYINT(1) NOT NULL DEFAULT 0, KEY pendientes (enviado, id)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
   // «Primeros» ya anunciados (o que ya existían al encender las crónicas): nivel100:<clase>, dungeon:<id>.
   `CREATE TABLE IF NOT EXISTS otmmo_discord_primeros (
     clave VARCHAR(80) NOT NULL PRIMARY KEY,

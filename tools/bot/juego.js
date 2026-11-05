@@ -7,6 +7,8 @@
 //   · #crónicas: lee la cola otmmo_discord_cronicas que llena el juego (primer nivel 100 de cada clase, jefes de mundo,
 //     primera vez que se completa cada dungeon o heroica).
 //   · #capturas: las fotos del juego que el staff aprueba en el panel (cola otmmo_discord_cronicas, tipo «foto»).
+//   · #avisos: los anuncios del servidor (banner del juego) que emite server/scripts/anuncios.lua (cola
+//     otmmo_discord_anuncios), con quién lo mandó y a qué hora.
 // Lo que necesita BD lo dice y no hace nada sin ella. Interruptores en ajustes.js.
 const net = require('node:net');
 const { SlashCommandBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
@@ -418,6 +420,40 @@ module.exports = function juego(ctx) {
     }
   }
 
+  // Anuncios del servidor -> #avisos. Color por tipo (los del banner del juego: mantenimiento rojo, evento y celebración
+  // oro, aviso gris). Pie: «Enviado por X · 21:02 (hora de Mazatlán)».
+  const ANUNCIO = { aviso: ['Aviso', 0x9aa7ae], evento: ['Evento', 0xc1a16b], mantenimiento: ['Mantenimiento', 0xc94242],
+    celebracion: ['Celebración', 0xc1a16b] };
+  const horaMx = (seg, conDia = false) => new Date(seg * 1000).toLocaleString('es-MX', { timeZone: ajustes.ANUNCIOS.zona,
+    ...(conDia ? { day: 'numeric', month: 'long' } : {}), hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  async function leerAnuncios() {
+    if (!ajustes.ANUNCIOS?.activo) return;
+    const b = await bdONada();
+    if (!b) return;
+    const ch = canal(ajustes.ANUNCIOS.canal);
+    if (!ch) {
+      await b.query('UPDATE otmmo_discord_anuncios SET enviado = 2 WHERE enviado = 0 AND fecha < ?', [ahora() - 3600]).catch(() => {});
+      return;
+    }
+    const [filas] = await b.query('SELECT * FROM otmmo_discord_anuncios WHERE enviado = 0 ORDER BY id LIMIT 10');
+    for (const f of filas) {
+      const [etiqueta, color] = ANUNCIO[f.tipo] || ANUNCIO.aviso;
+      const viejo = f.fecha < ahora() - 3600;
+      if (!viejo) {
+        const lineas = [f.texto].filter(Boolean);
+        if (f.fin) lineas.push(`**Reinicio a las ${horaMx(f.fin)}** (hora de Mazatlán).`);
+        const extra = [f.destino, f.repite].filter(Boolean).join(' · ');
+        if (extra) lineas.push(`-# ${extra}`);
+        const e = embed().setColor(color).setAuthor({ name: etiqueta }).setTitle(recortar(f.titulo, 256))
+          .setDescription(lineas.join('\n') || null)
+          .setFooter({ text: `Enviado por ${recortar(f.por || 'el equipo', 80)} · ${horaMx(f.fecha, true)} (hora de Mazatlán)` })
+          .setTimestamp(f.fecha * 1000);
+        await ch.send({ embeds: [e], allowedMentions: { parse: [] } });
+      }
+      await b.query('UPDATE otmmo_discord_anuncios SET enviado = ? WHERE id = ?', [viejo ? 2 : 1, f.id]);
+    }
+  }
+
   return {
     nombre: 'juego',
     comandos: COMANDOS,
@@ -428,6 +464,7 @@ module.exports = function juego(ctx) {
       await actualizarEstado().catch((e) => console.error('[juego] estado:', e.message));
       cada(ajustes.ESTADO_CADA_MS, actualizarEstado);
       cada(ajustes.CRONICAS_CADA_MS, leerCronicas);
+      cada(ajustes.ANUNCIOS.CADA_MS, leerAnuncios);
       cada(ajustes.VINCULOS_CADA_MS, vinculosNuevos);
       cada(ajustes.ROLES_CADA_MS, repasoRoles);
       cada(ajustes.ROLES_CADA_MS, repasoTesters);
@@ -439,7 +476,7 @@ module.exports = function juego(ctx) {
       await vinculosNuevos().catch(() => {});
     },
     parar() { temporizadores.forEach(clearInterval); },
-    pruebas: { vinculo: async (id) => { await rolesDe(await bd(), id, true); return claseVinculada(id); }, estado: actualizarEstado, estadoDosVeces: async () => { await actualizarEstado(); await actualizarEstado(); }, consultar: () => consultarJuego().then(JSON.stringify), cronicas: leerCronicas, fotos: async () => leerFotos(await bd()), vinculos: vinculosNuevos, roles: repasoRoles },
+    pruebas: { vinculo: async (id) => { await rolesDe(await bd(), id, true); return claseVinculada(id); }, estado: actualizarEstado, estadoDosVeces: async () => { await actualizarEstado(); await actualizarEstado(); }, consultar: () => consultarJuego().then(JSON.stringify), cronicas: leerCronicas, anuncios: leerAnuncios, fotos: async () => leerFotos(await bd()), vinculos: vinculosNuevos, roles: repasoRoles },
   };
 };
 module.exports.consultarJuego = consultarJuego;
