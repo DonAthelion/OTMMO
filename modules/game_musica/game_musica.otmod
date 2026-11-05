@@ -1,0 +1,9 @@
+Module
+  name: game_musica
+  description: VALDREN - musica de ambiente por region (cruce suave al cambiar de region)
+  author: Equipo VALDREN
+  website: https://valdren-online.com
+  sandboxed: true
+  scripts: [ game_musica ]
+  @onLoad: musicaController:init()
+  @onUnload: musicaController:terminate()
