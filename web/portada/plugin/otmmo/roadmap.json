@@ -10,6 +10,16 @@
     ],
     "entregado": [
       {
+        "titulo": "Títulos de raid: «el Farero» y «Rompeanclas»",
+        "fecha": "2026-11-05",
+        "tarjeta": "titulos"
+      },
+      {
+        "titulo": "Música de ambiente en cada región 1-30",
+        "fecha": "2026-11-05",
+        "tarjeta": "musica"
+      },
+      {
         "titulo": "Wiki de Oficios y Atlas con los lugares nuevos",
         "fecha": "2026-11-05",
         "tarjeta": "web"
@@ -410,11 +420,11 @@
           true
         ],
         [
-          "Títulos de PvP y de raid",
-          false
+          "Títulos de raid",
+          true
         ]
       ],
-      "detalle": "Publicado para probar: el título elegido y el gremio salen bajo el nombre. Falta verlo con testers."
+      "detalle": "El título elegido y el gremio salen bajo el nombre. Títulos de raid: «el Farero» y «Rompeanclas», para todo el grupo. Los de PvP llegan en la 0.7 con el PvP dinámico."
     },
     {
       "id": "cinematica-creacion",
@@ -446,7 +456,7 @@
       "id": "musica",
       "version": "0.6",
       "categoria": "Comunidad",
-      "estado": "en-curso",
+      "estado": "en-pruebas",
       "imagen": "arte:faro-vigilia.png",
       "titulo": "Música de login y de las zonas",
       "resumen": "Un tema para la pantalla de entrada y ambiente por región, con licencia que permita usarlo en el juego.",
@@ -461,13 +471,14 @@
         ],
         [
           "Ambiente por región",
-          false
+          true
         ],
         [
           "Créditos en la web",
           true
         ]
-      ]
+      ],
+      "detalle": "Cada región de los niveles 1-30 tiene su música (Vigilia, Bosque del Tuerto, Calzada Vieja, Tierras Altas y Marismas), con fundido al cambiar de región y silencio en cuevas y dungeons. Todas con licencia libre y crédito en la web."
     },
     {
       "id": "minijuegos",
@@ -733,6 +744,10 @@
         ],
         [
           "Herramientas de alcance y escape por clase, con rendimientos decrecientes",
+          false
+        ],
+        [
+          "Títulos de PvP",
           false
         ]
       ]
