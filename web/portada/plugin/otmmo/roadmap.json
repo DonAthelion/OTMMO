@@ -3,12 +3,17 @@
   "ahora": {
     "trabajando": [
       {
-        "titulo": "Tierras Altas: Crestas del Desfiladero",
-        "detalle": "Los muros del Desfiladero de los Colmillos se vuelven crestas con sendero de vigía y atalayas orcas. Después: el río del deshielo y los pastores del collado.",
+        "titulo": "Tierras Altas: el Río del Deshielo",
+        "detalle": "Un río que baja del lago central al mar del oeste cruzando el Pinar, con un puente de piedra, un vado y un molino en ruinas. Después: los pastores del collado.",
         "tarjeta": "mundo-1-30"
       }
     ],
     "entregado": [
+      {
+        "titulo": "Crestas del Desfiladero: sendero de vigía, atalayas orcas y el nido",
+        "fecha": "2026-11-05",
+        "tarjeta": "mundo-1-30"
+      },
       {
         "titulo": "Cueva de Hielo del Rompehielo: atajo a la terraza alta y sala secreta",
         "fecha": "2026-11-05",
@@ -280,7 +285,7 @@
           true
         ],
         [
-          "Tierras Altas (10-20): Macizo del Rompehielo y Cueva de Hielo hechos; siguen las crestas, el río, los pastores y la recolección",
+          "Tierras Altas (10-20): Macizo del Rompehielo, Cueva de Hielo y Crestas del Desfiladero hechos; siguen el río, los pastores y la recolección",
           false
         ],
         [
@@ -288,7 +293,7 @@
           false
         ]
       ],
-      "detalle": "Tierras Altas en construcción: el Macizo del Rompehielo, la primera montaña de 3 pisos, con un mirador en la cima (durante la ventisca hay que subir a encender su señal), y la Cueva de Hielo, un atajo por dentro de la montaña con una sala secreta.",
+      "detalle": "Tierras Altas en construcción: el Macizo del Rompehielo (3 pisos y la señal del mirador), la Cueva de Hielo por dentro de la montaña y las Crestas del Desfiladero, con su sendero de vigía, las atalayas orcas y el nido de los vigías.",
       "capturas": [
         "rm:loma-tuerto.jpg",
         "rm:arroyo-tuerto.jpg",

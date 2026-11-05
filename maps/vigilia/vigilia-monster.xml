@@ -14155,4 +14155,23 @@
 		<monster name="Troll de Escarcha" x="0" y="0" z="6" spawntime="75" />
 		<monster name="Troll de Escarcha" x="-4" y="1" z="6" spawntime="75" />
 	</monster>
+	<monster centerx="1521" centery="1132" centerz="6" radius="2">
+		<monster name="Orco Guerrero" x="0" y="1" z="6" spawntime="75" />
+		<monster name="Orco Guerrero" x="0" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1512" centery="1164" centerz="6" radius="2">
+		<monster name="Orco Guerrero" x="0" y="1" z="6" spawntime="75" />
+		<monster name="Orco Guerrero" x="0" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1535" centery="1139" centerz="6" radius="2">
+		<monster name="Orco Guerrero" x="0" y="1" z="6" spawntime="75" />
+		<monster name="Orco Guerrero" x="0" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1527" centery="1168" centerz="6" radius="2">
+		<monster name="Orco Guerrero" x="0" y="1" z="6" spawntime="75" />
+		<monster name="Orco Guerrero" x="0" y="2" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1544" centery="1106" centerz="6" radius="2">
+		<monster name="Orco Berserker" x="0" y="1" z="6" spawntime="75" />
+	</monster>
 </monsters>
