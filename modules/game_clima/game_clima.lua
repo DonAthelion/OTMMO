@@ -23,20 +23,20 @@ local NOMBRE = {
 }
 -- velo: r, g, b, alfa (las maquetas: oscurecer + tinte, en una sola capa)
 local VELO = {
-    lluvia = { 22, 32, 44, 64 },
-    tormenta = { 12, 16, 30, 128 },
-    temporal = { 18, 28, 40, 84 },
-    niebla = { 0, 0, 0, 22 },
-    niebla_espesa = { 8, 10, 12, 40 },
-    nieve = { 220, 230, 240, 30 },
-    ventisca = { 22, 26, 32, 38 },
-    ceniza = { 46, 22, 8, 96 },
+    lluvia = { 22, 32, 44, 36 },
+    tormenta = { 12, 16, 30, 72 },
+    temporal = { 18, 28, 40, 48 },
+    niebla = { 0, 0, 0, 12 },
+    niebla_espesa = { 8, 10, 12, 24 },
+    nieve = { 220, 230, 240, 18 },
+    ventisca = { 22, 26, 32, 22 },
+    ceniza = { 46, 22, 8, 56 },
 }
 -- bordes lechosos: color y opacidad (se ve menos lejos)
 local BORDES = {
-    niebla = { '#CDD4DA', 0.60 },
-    niebla_espesa = { '#C8D0D6', 0.80 },
-    ventisca = { '#E1E8F0', 0.68 },
+    niebla = { '#CDD4DA', 0.38 },
+    niebla_espesa = { '#C8D0D6', 0.52 },
+    ventisca = { '#E1E8F0', 0.44 },
 }
 -- sonido: archivo y volumen relativo
 local SONIDO = {
@@ -52,6 +52,7 @@ local techo = false
 local capa, icono = nil, nil
 local efectoActual, sonidoActual = nil, nil
 local eventos = {}
+local actualizarFuera -- lluvia de fuera vista desde dentro (más abajo)
 
 local function log(err)
     ultimoError = tostring(err) -- visible desde la terminal: modules.game_clima.ultimoError
@@ -169,6 +170,7 @@ local function pintar()
         efectoActual = efecto
     end
     sonar()
+    if actualizarFuera then actualizarFuera() end
 end
 
 local function destello(fuerza)
@@ -217,7 +219,7 @@ local function lejanos()
     eventos.lejanos = scheduleEvent(function()
         eventos.lejanos = nil
         if estado.tipo ~= 'tormenta' then return end
-        if not techo then destello(0.16 + math.random() * 0.1) end
+        if not techo then destello(0.07 + math.random() * 0.05) end
         if math.random() < 0.6 then
             scheduleEvent(function() trueno(0.35) end, math.random(400, 1800))
         end
@@ -261,9 +263,135 @@ local function techoEn(pos)
     return false
 end
 
+-- Lluvia de fuera vista desde dentro ---------------------------------------------------------------------------------------
+-- Bajo techo la capa de pantalla completa se apaga, pero por puertas y ventanas se ve la calle: ahí caen gotas sueltas
+-- con su salpicadura (o copos, o ceniza) casilla a casilla, solo en las casillas sin nada encima. Un puñado de widgets
+-- que se reciclan y un ciclo de 50 ms; la lista de casillas de fuera se rehace cada segundo y al moverse.
+local FUERA = { -- imagen, gotas por segundo (en Medio), cae (true) o deriva despacio
+    lluvia = { 'gota', 18, true }, tormenta = { 'gota-tormenta', 28, true }, temporal = { 'gota-temporal', 24, true },
+    nieve = { 'copo', 7, false }, ventisca = { 'copo', 12, false }, ceniza = { 'ceniza', 6, false },
+}
+local MAX_GOTAS = 48
+local fuera = { casillas = {}, gotas = {}, libres = {}, acum = 0, rehecho = 0 }
+
+local function casillasFuera()
+    local m, j = mapa(), g_game.getLocalPlayer()
+    if not (m and j) then return {} end
+    local c = j:getPosition()
+    local ok, dim = pcall(m.getVisibleDimension, m)
+    local hw, hh = 8, 6
+    if ok and dim and dim.width then hw, hh = math.floor(dim.width / 2), math.floor(dim.height / 2) end
+    local L = {}
+    for y = c.y - hh, c.y + hh do
+        for x = c.x - hw, c.x + hw do
+            local p = { x = x, y = y, z = c.z }
+            local t = g_map.getTile(p)
+            if t and t:getGround() and not techoEn(p) then
+                local okW, andable = pcall(t.isWalkable, t)
+                if not okW or andable then L[#L + 1] = p end
+            end
+        end
+    end
+    return L
+end
+
+local function soltarGota(g)
+    g.w:hide()
+    fuera.gotas[g] = nil
+    fuera.libres[#fuera.libres + 1] = g.w
+end
+
+local function pasoFuera()
+    local def = FUERA[estado.tipo]
+    local m = mapa()
+    if not (def and capa and m) then return end
+    local ahora = g_clock.millis()
+    if ahora - fuera.rehecho > 1000 then
+        fuera.casillas = casillasFuera()
+        fuera.rehecho = ahora
+    end
+    -- nuevas
+    fuera.acum = fuera.acum + def[2] * (FACTOR[intensidad] or 1) * 0.05
+    local activas = 0
+    for _ in pairs(fuera.gotas) do activas = activas + 1 end
+    while fuera.acum >= 1 do
+        fuera.acum = fuera.acum - 1
+        if #fuera.casillas > 0 and activas < MAX_GOTAS then
+            local p = fuera.casillas[math.random(#fuera.casillas)]
+            local w = table.remove(fuera.libres) or g_ui.createWidget('ClimaCapa', capa.fuera)
+            fuera.gotas[{ w = w, p = p, t0 = ahora, dx = math.random(), dy = math.random(), cae = def[3], img = def[1] }] = true
+            activas = activas + 1
+        end
+    end
+    -- animar
+    for g in pairs(fuera.gotas) do
+        local r = m:getTileRect(g.p)
+        local t = ahora - g.t0
+        if not r or not r.width or r.width <= 0 then
+            soltarGota(g)
+        elseif g.cae then
+            local k = r.width / 32
+            if t < 140 then -- la gota cae dentro de la casilla
+                local f = t / 140
+                g.w:setImageSource('/game_clima/images/' .. g.img)
+                g.w:setOpacity(0.55)
+                g.w:setRect({ x = math.floor(r.x + (4 + g.dx * 22) * k), y = math.floor(r.y + (-14 + f * 26 + g.dy * 4) * k),
+                    width = math.max(2, math.floor(4 * k)), height = math.max(8, math.floor(16 * k)) })
+                g.w:show()
+            elseif t < 340 then -- salpicadura que se desvanece
+                g.w:setImageSource('/game_clima/images/salpicadura')
+                g.w:setOpacity(0.5 * (1 - (t - 140) / 200))
+                g.w:setRect({ x = math.floor(r.x + (g.dx * 22) * k), y = math.floor(r.y + (14 + g.dy * 4) * k),
+                    width = math.floor(12 * k), height = math.floor(7 * k) })
+            else
+                soltarGota(g)
+            end
+        else
+            local dur = 1400
+            if t >= dur then
+                soltarGota(g)
+            else
+                local f, k = t / dur, r.width / 32
+                g.w:setImageSource('/game_clima/images/' .. g.img)
+                g.w:setOpacity(0.7 * math.sin(math.pi * f))
+                g.w:setRect({ x = math.floor(r.x + (4 + g.dx * 20 + math.sin(f * 6 + g.dy * 6) * 3) * k),
+                    y = math.floor(r.y + (f * 28) * k), width = math.max(2, math.floor(3 * k)), height = math.max(2, math.floor(3 * k)) })
+                g.w:show()
+            end
+        end
+    end
+end
+
+local function pararFuera()
+    removeEvent(eventos.fuera)
+    eventos.fuera = nil
+    for g in pairs(fuera.gotas) do soltarGota(g) end
+    fuera.acum = 0
+end
+
+actualizarFuera = function()
+    if not capa then return end
+    if not capa.fuera then
+        capa.fuera = g_ui.createWidget('ClimaCapa', capa)
+        capa.fuera:fill('parent')
+    end
+    if techo and intensidad > 0 and FUERA[estado.tipo] then
+        fuera.rehecho = 0
+        if not eventos.fuera then
+            eventos.fuera = cycleEvent(function()
+                local ok, err = pcall(pasoFuera)
+                if not ok then log(err) pararFuera() end
+            end, 50)
+        end
+    else
+        pararFuera()
+    end
+end
+
 local function alMoverse(_, pos)
     local ok, err = pcall(function()
         local t = techoEn(pos)
+        fuera.rehecho = 0
         if t ~= techo then
             techo = t
             pintar()
@@ -293,7 +421,7 @@ local function onOpcode(protocol, opcode, buffer)
             local jugador = g_game.getLocalPlayer()
             if intensidad > 0 and jugador and jugador:getPosition().z == pos.z then
                 relampago(pos)
-                if not techo then destello(0.45) end
+                if not techo then destello(0.22) end
                 scheduleEvent(function() trueno(0.85) end, 120)
             end
         end
@@ -346,6 +474,7 @@ local function limpiar()
     end
     pararSonido()
     if capa then capa:destroy() capa = nil end
+    fuera = { casillas = {}, gotas = {}, libres = {}, acum = 0, rehecho = 0 }
     if icono then icono:destroy() icono = nil end
     efectoActual = nil
     estado = { tipo = 'despejado', region = '', fin = 0 }
