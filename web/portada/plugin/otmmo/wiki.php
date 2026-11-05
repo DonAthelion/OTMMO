@@ -16,7 +16,7 @@ $secciones = [
 	'hechizos' => ['Hechizos', 'Los que tiene cada clase al empezar y los que enseña su maestro.'],
 	'regiones' => ['Regiones', 'Diez regiones, del nivel 1 al 100.'],
 	'dungeons' => ['Dungeons', 'Once dungeons para grupos de 4, todas con versión heroica.'],
-	'raids' => ['Raids', 'Incursiones de nivel 100: todavía en diseño.'],
+	'raids' => ['Raids', 'Incursiones de nivel 100 para grupos de 10 y 20.'],
 	'bestiario' => ['Bestiario', 'Élites, jefes y sus habilidades, dungeon por dungeon. Algunas páginas siguen en blanco.'],
 	'monstruos' => ['Monstruos', 'Lo que te vas a encontrar en cada región y en cada dungeon.'],
 ];
@@ -47,7 +47,7 @@ if ($seccion === '') {
 		'hechizos' => array_sum(array_map(fn($c) => count($c['hechizos']), $w['clases'])) . ' hechizos y ' . array_sum(array_map(fn($c) => count($c['ramas']), $w['clases'])) . ' ramas',
 		'regiones' => count($w['regiones']) . ' regiones',
 		'dungeons' => count($w['dungeons']) . ' dungeons y ' . count(array_filter($w['dungeons'], fn($d) => $d['heroica'])) . ' heroicas',
-		'raids' => count($w['raids']['lista']) . ' en diseño',
+		'raids' => count($w['raids']['lista']) . ' raids',
 		'monstruos' => count($w['monstruos']) . ' criaturas',
 		'bestiario' => array_sum(array_map(fn($d) => count($d['jefes']), $w['bestiario']['dungeons'] ?? [])) . ' jefes',
 	];
@@ -263,7 +263,7 @@ if ($seccion === 'raids') {
 	$title = 'Raids';
 	otmmo_cabecera('Raids', 'Incursiones de nivel 100 para grupos grandes. Están en diseño: todavía no se pueden jugar.', otmmo_arte('region-umbral-de-brasa.png'), $miga);
 	?>
-<p class="aviso">Estado: <span class="fuerte">en diseño</span>. Nada de esto está en el juego todavía; los números pueden cambiar. Lo poco que se sabe de sus jefes está en el <a href="<?= oe(getLink('wiki/bestiario/raids')) ?>">Bestiario</a>.</p>
+<p class="aviso">Estado: <span class="fuerte"><?= oe($w['raids']['estado']) ?></span>. Todavía no están abiertas a todos los jugadores; los números pueden cambiar. Lo poco que se sabe de sus jefes está en el <a href="<?= oe(getLink('wiki/bestiario/raids')) ?>">Bestiario</a>.</p>
 <ol class="dungeons">
 	<?php foreach ($w['raids']['lista'] as $r): ?>
 	<li class="dungeon">
@@ -426,7 +426,7 @@ if ($seccion === 'bestiario') {
 
 	// Raids: casi todo en blanco, a propósito.
 	?>
-<p class="bst-intro bst-intro-raids">Más allá del nivel <span class="cifra">100</span> esperan incursiones para grupos grandes. Todavía no se pueden jugar, y de lo que hay dentro se sabe muy poco.</p>
+<p class="bst-intro bst-intro-raids">Más allá del nivel <span class="cifra">100</span> esperan incursiones para grupos grandes. Todavía no están abiertas a todos, y de lo que hay dentro se sabe muy poco.</p>
 <ol class="bst-raids">
 	<?php foreach ($b['raids'] ?? [] as $r): ?>
 	<li class="bst-raid" id="<?= oe($r['id']) ?>">

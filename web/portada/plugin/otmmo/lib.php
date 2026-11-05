@@ -5,6 +5,9 @@
  */
 defined('MYAAC') or die('Direct access not allowed!');
 
+// Invitación al servidor de Discord de Valdren (botón «Únete al Discord» de la cabecera, /jugar y /novedades).
+const OTMMO_DISCORD = 'https://discord.gg/ZmJDdDZsn';
+
 // Personaje inicial: ciudad 1 («Vigilia») del mapa propio.
 const OTMMO_TOWN_ID = 1;
 const OTMMO_LOOKTYPE = ['hombre' => 128, 'mujer' => 136];

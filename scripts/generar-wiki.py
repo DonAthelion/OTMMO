@@ -842,6 +842,25 @@ def talentos():
     return out, nivel_espec
 
 
+# La web la lee gente de nivel 1: nada de «La verdad secreta» (Biblia §3) ni de lo que se descubre a nivel 50+.
+# El juego sí lo cuenta en su momento (misiones, NPC, jefes); aquí se cambia por una frase vaga.
+SPOILERS = [
+    ("Aquí se votó la Noche de las Cenizas. ", ""),
+    ("Conseguir mapas que demuestran la existencia de nueve faros.", "Conseguir mapas de los faros perdidos."),
+    ("Recuperar pruebas sobre memoria y el Rey Hueco.", "Recuperar pruebas sobre el Rey Hueco."),
+    (", la cámara donde se hizo el primer sacrificio", ""),
+    (" Una manifestación del Pozo, no el Pozo entero.", ""),
+    ("deuda de memoria, refugios", "refugios"),
+    ("custodio del primer sacrificio", "custodio del faro"),
+]
+
+
+def sin_spoilers(texto):
+    for a, b in SPOILERS:
+        texto = texto.replace(a, b)
+    return texto
+
+
 def main():
     jefes_h, heroica = heroicas()
     jefes = {j for l in jefes_h.values() for j in l}
@@ -874,7 +893,7 @@ def main():
         "regiones": regiones(), "raids": raids(),
     }
     datos["bestiario"] = bestiario(dg, mons, ver, jefes_h, datos["raids"].get("lista", []))
-    SALIDA.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    SALIDA.write_text(sin_spoilers(json.dumps(datos, ensure_ascii=False, indent=1)) + "\n", encoding="utf-8")
     n = sum(len(c["hechizos"]) for c in clases)
     print(f"{SALIDA.relative_to(RAIZ)}: {len(clases)} clases, {n} hechizos, {len(dg)} dungeons, "
           f"{len(datos['monstruos'])} monstruos, {len(datos['regiones'])} regiones, {len(datos['raids'].get('lista', []))} raids")

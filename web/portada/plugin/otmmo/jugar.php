@@ -48,9 +48,10 @@ otmmo_cabecera('Jugar', 'Dos puertas al mismo mundo, con la misma cuenta: el lau
 <section class="bloque" aria-labelledby="t-pasos">
 	<header class="bloque-cab"><h2 id="t-pasos">Primeros pasos</h2></header>
 	<ol class="pasos">
-		<li><span class="paso-num">1</span><div><span class="fuerte">Crea tu cuenta</span> con un email y una contraseña. Sirve igual en Windows y en el navegador. <?php if (!$logged): ?><a href="<?= oe(getLink('account/create')) ?>">Crear cuenta</a><?php endif; ?></div></li>
-		<li><span class="paso-num">2</span><div><span class="fuerte">Elige tu clase.</span> La rama de talento se elige más tarde, a nivel 10. <a href="<?= oe(getLink('wiki/clases')) ?>">Ver las clases</a></div></li>
-		<li><span class="paso-num">3</span><div><span class="fuerte">Entra en Vigilia,</span> la ciudad del Último Faro. Las primeras misiones están en la ciudad y en el Bosque del Tuerto.</div></li>
-		<li><span class="paso-num">4</span><div><span class="fuerte">Busca grupo</span> para las dungeons: tanque, sanador y dos de daño. <a href="<?= oe(getLink('wiki/dungeons')) ?>">Ver las dungeons</a></div></li>
+		<li><span class="paso-num">1</span><div><span class="fuerte">Crea tu cuenta:</span> primero conectas tu Discord y después eliges email, contraseña y personaje. Sirve igual en Windows y en el navegador. <?php if (!$logged): ?><a href="<?= oe(getLink('account/create')) ?>">Crear cuenta</a><?php endif; ?></div></li>
+		<li><span class="paso-num">2</span><div><span class="fuerte">Pide acceso de tester.</span> Valdren está en pruebas cerradas: entra a nuestro Discord y pídelo allí. <a href="<?= oe(OTMMO_DISCORD) ?>" rel="noopener">Únete al Discord</a></div></li>
+		<li><span class="paso-num">3</span><div><span class="fuerte">Elige tu clase.</span> La rama de talento se elige más tarde, a nivel 10. <a href="<?= oe(getLink('wiki/clases')) ?>">Ver las clases</a></div></li>
+		<li><span class="paso-num">4</span><div><span class="fuerte">Entra en Vigilia,</span> la ciudad del Último Faro. Las primeras misiones están en la ciudad y en el Bosque del Tuerto.</div></li>
+		<li><span class="paso-num">5</span><div><span class="fuerte">Busca grupo</span> para las dungeons: tanque, sanador y dos de daño. <a href="<?= oe(getLink('wiki/dungeons')) ?>">Ver las dungeons</a></div></li>
 	</ol>
 </section>

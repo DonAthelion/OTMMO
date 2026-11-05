@@ -40,6 +40,7 @@ $lista = $db->query('SELECT `id`, `title`, `body`, `date`, `article_text`, `arti
 	->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <?php otmmo_cabecera('Noticias', 'Lo nuevo en el juego, de lo más reciente a lo más antiguo. Se publican a la vez aquí y en el Discord.', otmmo_arte('faro-vigilia.png')); ?>
+<p class="nota"><a class="boton boton-sec" href="<?= oe(OTMMO_DISCORD) ?>" rel="noopener">Únete al Discord</a> para recibirlas al momento y hablar con el equipo.</p>
 <nav class="pestanas" aria-label="Noticias">
 	<a href="<?= oe(getLink('novedades')) ?>" aria-current="page">Noticias</a>
 	<a href="<?= oe(getLink('cambios')) ?>">Registro de cambios</a>

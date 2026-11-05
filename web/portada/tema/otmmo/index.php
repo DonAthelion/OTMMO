@@ -114,6 +114,7 @@ $otmmoHeroe = otmmo_arte('faro-vigilia.png');
 			<nav class="nav" aria-label="Principal"><ul><?= $otmmoEnlacesNav(false) ?></ul></nav>
 			<div class="cab-der">
 				<a class="cab-estado" href="<?= oe(getLink('en-linea')) ?>"><span class="luz<?= $otmmoArriba ? ' es-arriba' : '' ?>" aria-hidden="true"></span><?php if ($otmmoArriba): ?><span class="cifra"><?= $otmmoEnLinea ?></span> en línea<?php else: ?>Fuera de línea<?php endif; ?></a>
+				<a class="cab-cuenta" href="<?= oe(OTMMO_DISCORD) ?>" rel="noopener">Discord</a>
 				<a class="cab-cuenta" href="<?= oe(getLink('account/manage')) ?>"><?= $logged ? 'Mi cuenta' : 'Entrar' ?></a>
 				<details class="jugar-menu">
 					<summary class="boton boton-pri">Jugar</summary>
@@ -156,7 +157,7 @@ $otmmoHeroe = otmmo_arte('faro-vigilia.png');
 				<a class="boton boton-pri boton-grande" href="<?= oe($otmmoCliente) ?>">Jugar en el navegador</a>
 				<a class="boton boton-sec boton-grande" href="<?= oe($otmmoLauncher['url']) ?>" download>Descargar para Windows</a>
 			</div>
-			<p class="heroe-nota entra" style="--i: 5"><?= oe($otmmoLauncherLinea) ?> · <a href="<?= oe(getLink('jugar')) ?>#windows">Cómo instalar</a><?php if (!$logged): ?><span class="heroe-nota-cuenta">¿Primera vez? <a href="<?= oe(getLink('account/create')) ?>">Crea tu cuenta</a></span><?php endif; ?></p>
+			<p class="heroe-nota entra" style="--i: 5"><?= oe($otmmoLauncherLinea) ?> · <a href="<?= oe(getLink('jugar')) ?>#windows">Cómo instalar</a> · <a href="<?= oe(OTMMO_DISCORD) ?>" rel="noopener">Únete al Discord</a><?php if (!$logged): ?><span class="heroe-nota-cuenta">¿Primera vez? <a href="<?= oe(getLink('account/create')) ?>">Crea tu cuenta</a></span><?php endif; ?></p>
 			<dl class="heroe-estado entra" style="--i: 6">
 				<div><dt>Mundo</dt><dd class="<?= $otmmoArriba ? 'es-arriba' : '' ?>"><span class="luz" aria-hidden="true"></span><?= $otmmoArriba ? 'En línea' : 'Fuera de línea' ?></dd></div>
 				<?php if ($otmmoArriba): ?><div><dt>Jugando ahora</dt><dd class="cifra"><?= $otmmoEnLinea ?></dd></div><?php endif; ?>
@@ -287,6 +288,7 @@ $otmmoHeroe = otmmo_arte('faro-vigilia.png');
 					<li><a href="<?= oe(getLink('casas')) ?>">Casas</a></li>
 					<li><a href="<?= oe(getLink('galeria')) ?>">Galería</a></li>
 					<li><a href="<?= oe(getLink('en-linea')) ?>">En línea</a></li>
+					<li><a href="<?= oe(OTMMO_DISCORD) ?>" rel="noopener">Discord</a></li>
 				</ul></div>
 				<div><h2>Novedades</h2><ul>
 					<li><a href="<?= oe(getLink('novedades')) ?>">Noticias</a></li>

@@ -289,7 +289,7 @@ def forma_regiones():
     return formas, W, H
 
 def datos():
-    viaje = (RAIZ / "server/scripts/viaje.lua").read_text(encoding="ascii")
+    viaje = (RAIZ / "server/scripts/viaje.lua").read_text(encoding="utf-8")
     paradas = []
     for m in re.finditer(r'\{ id = "(\w+)", nombre = "([^"]+)", region = "([^"]+)", niveles = "([^"]+)"(.*?)npc = \{ (\d+), (\d+), \d+ \}.*?agente = "([^"]+)"', viaje, re.S):
         puerto = "puerto = true" in m.group(5)

@@ -768,7 +768,7 @@
      "id": 271,
      "precio": 100,
      "mision": false,
-     "texto": "Luz alrededor durante 10 min."
+     "texto": "Luz grande, 20 min."
     },
     {
      "nombre": "Chispa",
@@ -1863,7 +1863,7 @@
       "abajo",
       "arriba"
      ],
-     "texto": "Una nota que queda brillando a tu alrededor 10 min. Canción (Ctrl + flechas): arriba, abajo, arriba."
+     "texto": "Una nota que queda brillando a tu alrededor (10 min; 20 y más luz con Disonancia o Himno). Canción (Ctrl + flechas): arriba, abajo, arriba."
     },
     {
      "nombre": "Pulla",
@@ -2788,7 +2788,7 @@
     90
    ],
    "jugadores": 4,
-   "lema": "Aquí se votó la Noche de las Cenizas. Tres jefes, ~30 min. Si caes, vuelves a la última hoguera.",
+   "lema": "Tres jefes, ~30 min. Si caes, vuelves a la última hoguera.",
    "jefe": "El Regente de los Ecos",
    "mecanicas": "El eco que se repite · las voces · la Corona y las lámparas",
    "encuentros": [
@@ -4107,6 +4107,60 @@
    "jefe": false
   },
   {
+   "nombre": "Murcielago del Turbal",
+   "region": "turbal",
+   "dungeon": null,
+   "zona": null,
+   "vida": 130,
+   "experiencia": 55,
+   "jefe": false
+  },
+  {
+   "nombre": "Sapo del Turbal",
+   "region": "turbal",
+   "dungeon": null,
+   "zona": null,
+   "vida": 180,
+   "experiencia": 70,
+   "jefe": false
+  },
+  {
+   "nombre": "Arana del Turbal",
+   "region": "turbal",
+   "dungeon": null,
+   "zona": null,
+   "vida": 220,
+   "experiencia": 95,
+   "jefe": false
+  },
+  {
+   "nombre": "Jabali del Rastrojo",
+   "region": "turbal",
+   "dungeon": null,
+   "zona": null,
+   "vida": 170,
+   "experiencia": 65,
+   "jefe": false
+  },
+  {
+   "nombre": "Madre del Turbal",
+   "region": "turbal",
+   "dungeon": null,
+   "zona": null,
+   "vida": 1800,
+   "experiencia": 900,
+   "jefe": false
+  },
+  {
+   "nombre": "Lobo de Turbera",
+   "region": "turbal",
+   "dungeon": null,
+   "zona": null,
+   "vida": 750,
+   "experiencia": 320,
+   "jefe": false
+  },
+  {
    "nombre": "Sabueso de Ceniza",
    "region": "Umbral de Brasa",
    "dungeon": null,
@@ -5376,7 +5430,7 @@
    "poblados": "Salmuera, posada La Campana Rota",
    "cueva": "Gruta de los Náufragos",
    "dungeon": "Bastión del Campanario Hundido / Capitán Neral",
-   "proposito": "Conseguir mapas que demuestran la existencia de nueve faros.",
+   "proposito": "Conseguir mapas de los faros perdidos.",
    "en_mapa": true,
    "cueva_en_mapa": true,
    "lugares": [
@@ -5437,7 +5491,7 @@
    "poblados": "Candela Baja, posada La Última Seta",
    "cueva": "Sima del Eco",
    "dungeon": "Archivo de los Nombres / El Tasador",
-   "proposito": "Recuperar pruebas sobre memoria y el Rey Hueco.",
+   "proposito": "Recuperar pruebas sobre el Rey Hueco.",
    "en_mapa": true,
    "cueva_en_mapa": true,
    "lugares": [
@@ -5510,14 +5564,14 @@
   }
  ],
  "raids": {
-  "estado": "solo diseño, nada construido",
+  "estado": "El Primer Farero en pruebas cerradas; la Ciudadela del Faro Muerto, en construcción; La Voz del Pozo, en diseño",
   "lista": [
    {
     "id": "R1",
     "nombre": "El Primer Farero",
     "jugadores": 10,
     "nivel": "100",
-    "donde": "Bajo el faro de Vigilia: sótano de la torre, la cámara donde se hizo el primer sacrificio. Entrada por el fondo de la cripta de la Guardia (puerta que solo abre la Llave del Farero, misión de 100).",
+    "donde": "Bajo el faro de Vigilia: sótano de la torre. Entrada por el fondo de la cripta de la Guardia (puerta que solo abre la Llave del Farero, misión de 100).",
     "jefes": 4,
     "canon": true
    },
@@ -5526,9 +5580,18 @@
     "nombre": "La Voz del Pozo",
     "jugadores": 20,
     "nivel": "100",
-    "donde": "Profundidad bajo la grieta del Faro del Umbral (región 10), tras el final de campaña. Una manifestación del Pozo, no el Pozo entero.",
+    "donde": "Profundidad bajo la grieta del Faro del Umbral (región 10), tras el final de campaña.",
     "jefes": 5,
     "canon": true
+   },
+   {
+    "id": "R5",
+    "nombre": "La Ciudadela del Faro Muerto",
+    "jugadores": 20,
+    "nivel": "100",
+    "donde": "Más allá del Umbral de Brasa: el cierre de la expansión.",
+    "jefes": 12,
+    "canon": false
    }
   ]
  },
@@ -7469,7 +7532,7 @@
     "nombre": "El Primer Farero",
     "jugadores": 10,
     "nivel": "100",
-    "donde": "Bajo el faro de Vigilia: sótano de la torre, la cámara donde se hizo el primer sacrificio.",
+    "donde": "Bajo el faro de Vigilia: sótano de la torre.",
     "duracion": "75-90",
     "tema": "braseros y posiciones por casillas",
     "jefes": [
@@ -7498,7 +7561,7 @@
     "nivel": "100",
     "donde": "Profundidad bajo la grieta del Faro del Umbral (región 10), tras el final de campaña.",
     "duracion": "110-140",
-    "tema": "deuda de memoria, refugios y sincronización de sellos",
+    "tema": "refugios y sincronización de sellos",
     "jefes": [
      {
       "secreto": true,
