@@ -42,6 +42,7 @@ $config['otmmo_clasificacion_excluir_nombres'] = [
 	'Kitguardian', 'Kitdruida', 'Kithechicero', 'Kitcazador', 'Kitcazadora', 'Kitbrujo',
 	// Equipo
 	'Juanerix', 'Cacas',
+	'Popo',          // equipo (decisión 5-nov)
 	'Kaisyl',        // configurable: quitar esta línea si Kaisyl debe salir en la clasificación
 ];
 
