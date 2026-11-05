@@ -192,10 +192,10 @@ function verPerfil(nombre)
 end
 
 -- Titulos bajo el nombre (OT-MMO): al aparecer un jugador se pide «Q|id,id» y el servidor contesta «N|id|titulo|gremio».
--- Se pinta con Creature:setText (el texto extra que el motor dibuja bajo el nombre, verdana-11px): titulo y, debajo,
--- el gremio entre \139 \155 (comillas simples angulares). Un solo color por texto: gris text-2 si hay titulo, dorado
--- atenuado si solo hay gremio.
-local COLOR_TITULO, COLOR_GREMIO = '#A3ACB2', '#9C8657'
+-- Se pinta con Creature:setText; el motor (creature.cpp) lo dibuja ENCIMA del nombre, como el título de FFXIV: arriba el
+-- gremio entre \139 \155 y, pegado al nombre, el título entre «». Un solo color por texto: oro si hay título,
+-- oro atenuado si solo hay gremio.
+local COLOR_TITULO, COLOR_GREMIO = '#C7A86B', '#9C8657'
 local pidiendo, pendientes = false, {}
 
 local function pedirTitulos()
@@ -222,8 +222,8 @@ local function pintarTitulo(buffer)
     local c = id and g_map.getCreatureById(tonumber(id))
     if not c then return end
     local lineas = {}
-    if titulo ~= '' then lineas[#lineas + 1] = titulo end
     if gremio ~= '' then lineas[#lineas + 1] = '\139' .. gremio .. '\155' end
+    if titulo ~= '' then lineas[#lineas + 1] = '\171' .. titulo .. '\187' end
     if #lineas == 0 then
         c:clearText()
     else
