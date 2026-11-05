@@ -35,6 +35,14 @@ local ESTADOS = {
     borracho = { 'Borracho', 'Te cuesta caminar en línea recta.', cond('03'), ACENTO },
     pz_bloqueado = { 'Marcado', 'Atacaste a otro jugador: no puedes entrar en zona segura ni salir del juego.', cond('13'), ROJO },
     en_combate = { 'En combate', 'Sin regenerar vida ni usar la piedra de hogar hasta 10 s sin pelear.', cond('07'), GRIS },
+    -- PvP dinámico (server/scripts/pvp/dinamico.lua)
+    agotamiento = { 'Agotamiento', 'La pelea contra jugadores se alarga: las curas que recibes rinden menos.', cond('24'), ROJO },
+    herida = { 'Herida', 'Las curas que recibes rinden un 25 % menos.', cond('21'), ROJO },
+    huida = { 'Sin escapatoria', 'Peleaste con otro jugador: no puedes entrar en zona segura, cambiar de piso ni viajar.', cond('13'), ROJO },
+    firme_aturdir = { 'Firme', 'Inmune a los aturdimientos por un momento.', cond('26') },
+    firme_raiz = { 'Firme', 'Inmune a las raíces por un momento.', cond('26') },
+    firme_incapacitar = { 'Firme', 'Inmune a dormir, aterrar, silenciar y convertir en oveja por un momento.', cond('26') },
+    firme_desplazar = { 'Firme', 'Inmune a que te arrastren o te teletransporten por un momento.', cond('26') },
     -- beneficios
     prisa = { 'Prisa', 'Te mueves más rápido.', cond('06') },
     invisible = { 'Invisible', 'Los monstruos no te ven.', cond('12') },
@@ -96,6 +104,8 @@ local function tooltip(e, resta)
         t = t .. '\nAbsorbe ' .. e.extra .. ' de daño más.'
     elseif e.extra and e.clave == 'cargas_arcanas' then
         t = t .. '\nCargas: ' .. e.extra .. ' de 4.'
+    elseif e.extra and e.clave == 'agotamiento' then
+        t = t .. '\nCuras: -' .. e.extra .. ' %.'
     end
     if resta >= 0 then
         local s = math.ceil(resta / 1000)
@@ -127,7 +137,8 @@ local function pintarIcono(w, e)
     end
     -- perjuicios: borde del color de su tipo; beneficios, el borde neutro de la guía
     c:setBorderColor(e.c ~= 'b' and (d[4] or ROJO) or BORDE)
-    c.cuenta:setText((e.clave == 'cargas_arcanas' or e.clave == 'correo') and e.extra and tostring(e.extra) or '')
+    c.cuenta:setText((e.clave == 'cargas_arcanas' or e.clave == 'correo') and e.extra and tostring(e.extra)
+        or (e.clave == 'agotamiento' and e.extra and ('-' .. e.extra)) or '')
 end
 
 -- Tiempo, barrido y parpadeo. Lo llama el reloj cada 100 ms.

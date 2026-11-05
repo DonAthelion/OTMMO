@@ -866,6 +866,10 @@ function createThingMenu(menuPosition, lookThing, useThing, creatureThing)
                         modules.game_intercambio.invitar(creatureName)
                     end)
                 end
+                -- PvP dinámico (server/scripts/pvp/duelo.lua): duelo hasta 1 de vida, el otro acepta en una ventana
+                menu:addOption('Retar a duelo', function()
+                    g_game.talk('!duelo ' .. creatureName)
+                end)
                 menu:addOption(tr('Message to %s', creatureName), function()
                     g_game.openPrivateChannel(creatureName)
                 end)
