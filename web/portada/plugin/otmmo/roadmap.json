@@ -1,14 +1,28 @@
 {
   "actualizado": "2026-11-05",
   "ahora": {
-    "trabajando": [
-      {
-        "titulo": "Marismas de Cenagal (20-30)",
-        "detalle": "Plan aprobado: canales hechos; siguen el Otero de las Garzas, los palafitos de los anguileros, el campamento de los turberos y los puntos de interés con recolección propia.",
-        "tarjeta": "mundo-1-30"
-      }
-    ],
+    "trabajando": [],
     "entregado": [
+      {
+        "titulo": "Marismas: el Otero de las Garzas, con su garcera, mirador y gruta",
+        "fecha": "2026-11-05",
+        "tarjeta": "mundo-1-30"
+      },
+      {
+        "titulo": "Marismas: los Palafitos de los Anguileros",
+        "fecha": "2026-11-05",
+        "tarjeta": "mundo-1-30"
+      },
+      {
+        "titulo": "Marismas: el Campamento de los Turberos y la cadena «Los secaderos de Ivo»",
+        "fecha": "2026-11-05",
+        "tarjeta": "mundo-1-30"
+      },
+      {
+        "titulo": "Marismas: recolección con material propio (pan de turba, flor de ciénaga, junco) y puntos de interés",
+        "fecha": "2026-11-05",
+        "tarjeta": "recursos"
+      },
       {
         "titulo": "Marismas: canales, lagunas, puentes de tablas y un vado",
         "fecha": "2026-11-05",
@@ -300,7 +314,7 @@
       "id": "mundo-1-30",
       "version": "0.6",
       "categoria": "Mundo",
-      "estado": "en-curso",
+      "estado": "hecho",
       "imagen": "arte:region-tierras-altas.png",
       "titulo": "Pisos y vida en las regiones 1-30",
       "resumen": "Lo aprendido en la Calzada Vieja, en orden: Bosque del Tuerto, Tierras Altas y Marismas de Cenagal.",
@@ -314,11 +328,11 @@
           true
         ],
         [
-          "Marismas de Cenagal (20-30)",
-          false
+          "Marismas de Cenagal (20-30) terminadas: canales, Otero de las Garzas, palafitos de los anguileros, campamento de los turberos, puntos de interés y recolección",
+          true
         ]
       ],
-      "detalle": "Tierras Altas terminadas: el Macizo del Rompehielo con su Cueva de Hielo, las Crestas del Desfiladero, el Río del Deshielo, los Pastores del Collado y sus puntos de interés y nodos de recolección. Sigue: Marismas de Cenagal.",
+      "detalle": "Las tres regiones 1-30 terminadas: Bosque del Tuerto, Tierras Altas y Marismas de Cenagal, con pisos, cuevas, campamentos con cadenas, puntos de interés y recolección.",
       "capturas": [
         "rm:loma-tuerto.jpg",
         "rm:arroyo-tuerto.jpg",
@@ -487,8 +501,8 @@
           true
         ],
         [
-          "Resto de regiones",
-          false
+          "Nodos de recolección en las Marismas, con material propio de la región",
+          true
         ],
         [
           "Nodos de recolección en las Tierras Altas",
