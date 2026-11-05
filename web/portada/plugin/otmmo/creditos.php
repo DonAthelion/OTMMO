@@ -84,6 +84,15 @@ uksort($porAutor, 'strcasecmp');
 			<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>.
 			Mezcla y bucle: <a href="https://opengameart.org/content/leap-into-eternity-matthew-pablo-of-far-different-nature" rel="noopener">OpenGameArt</a>.
 			Cambios para el juego: volumen más bajo y recodificación.</li>
+		<li>Música de cada región:
+			<span class="fuerte">Medieval: Market Day</span> de RandomMind (Vigilia, <a href="https://opengameart.org/content/medieval-market-day" rel="noopener">OpenGameArt</a>),
+			<span class="fuerte">Dark Forest Theme</span> de cynicmusic (Bosque del Tuerto, <a href="https://opengameart.org/content/dark-forest-theme" rel="noopener">OpenGameArt</a>),
+			<span class="fuerte">Ice Village</span> de KarateStudios (Tierras Altas, <a href="https://opengameart.org/content/ice-village" rel="noopener">OpenGameArt</a>) y
+			<span class="fuerte">Cathedral in the forest</span> de congusbongus (Marismas de Cenagal, <a href="https://opengameart.org/content/cathedral-in-the-forest-ambient-loop" rel="noopener">OpenGameArt</a>),
+			las cuatro <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener license">CC0</a>;
+			y <span class="fuerte">Forest Exploration</span> de Tsorthan Grove (Calzada Vieja, <a href="https://opengameart.org/content/forest-exploration" rel="noopener">OpenGameArt</a>),
+			licencia <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>.
+			Cambios para el juego: volumen igualado, recodificación y fundidos de entrada y salida.</li>
 		<li>Sonidos de los avisos del servidor, todos <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener license">CC0</a> en OpenGameArt:
 			<a href="https://opengameart.org/content/classic-fanfare-lick" rel="noopener">Classic fanfare lick</a> (fvcalderan),
 			<a href="https://opengameart.org/content/bell-dingschimes" rel="noopener">Bell dings/chimes</a> (PWL),
