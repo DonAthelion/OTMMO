@@ -4,11 +4,21 @@
     "trabajando": [
       {
         "titulo": "Marismas de Cenagal (20-30)",
-        "detalle": "Estudio de la región y plan de pisos y cosas que hacer, para el visto bueno, con el mismo método que la Calzada, el Bosque y las Tierras Altas.",
+        "detalle": "Plan aprobado: canales hechos; siguen el Otero de las Garzas, los palafitos de los anguileros, el campamento de los turberos y los puntos de interés con recolección propia.",
         "tarjeta": "mundo-1-30"
       }
     ],
     "entregado": [
+      {
+        "titulo": "Marismas: canales, lagunas, puentes de tablas y un vado",
+        "fecha": "2026-11-05",
+        "tarjeta": "mundo-1-30"
+      },
+      {
+        "titulo": "Ventana de batalla: quien te ataca sube arriba",
+        "fecha": "2026-11-05",
+        "tarjeta": "pvp-dinamico"
+      },
       {
         "titulo": "Tierras Altas terminadas: puntos de interés y 38 nodos de recolección",
         "fecha": "2026-11-05",
