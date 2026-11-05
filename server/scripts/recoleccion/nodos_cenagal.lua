@@ -1,0 +1,47 @@
+-- GENERADO por tools/map-editor/scripts/cenagal_recursos.mts: no editar a mano (se sobrescribe).
+-- Nodos de recolección de las Marismas de Cenagal (el mapa los lleva con su actionId; esto es para «Buscar recursos»).
+Recoleccion = Recoleccion or {}
+Recoleccion.NODOS = Recoleccion.NODOS or {}
+for _, n in ipairs({
+	{ "veta", 1298, 2175, 7 },
+	{ "veta", 1309, 2169, 7 },
+	{ "veta", 1283, 2154, 7 },
+	{ "veta", 1285, 2174, 7 },
+	{ "veta", 1295, 2146, 7 },
+	{ "hierba", 1447, 2090, 7 },
+	{ "hierba", 1317, 1982, 7 },
+	{ "hierba", 1499, 1986, 7 },
+	{ "hierba", 1461, 2076, 7 },
+	{ "hierba", 1458, 1988, 7 },
+	{ "hierba", 1312, 2030, 7 },
+	{ "hierba", 1247, 2185, 7 },
+	{ "hierba", 1263, 2030, 7 },
+	{ "hierba", 1435, 2131, 7 },
+	{ "hierba", 1543, 2180, 7 },
+	{ "hierba", 1367, 2120, 7 },
+	{ "hierba", 1325, 1997, 7 },
+	{ "tronco", 1538, 2181, 7 },
+	{ "tronco", 1481, 2036, 7 },
+	{ "tronco", 1417, 2112, 7 },
+	{ "tronco", 1560, 1976, 7 },
+	{ "tronco", 1241, 2158, 7 },
+	{ "tronco", 1319, 2011, 7 },
+	{ "tronco", 1312, 2164, 7 },
+	{ "tronco", 1524, 2039, 7 },
+	{ "tronco", 1377, 2131, 7 },
+	{ "tronco", 1364, 2049, 7 },
+	{ "fibra", 1393, 2048, 7 },
+	{ "fibra", 1370, 2148, 7 },
+	{ "fibra", 1548, 2077, 7 },
+	{ "fibra", 1286, 2189, 7 },
+	{ "fibra", 1306, 2191, 7 },
+	{ "fibra", 1435, 2168, 7 },
+	{ "fibra", 1526, 2066, 7 },
+	{ "fibra", 1334, 2063, 7 },
+	{ "fibra", 1242, 2042, 7 },
+	{ "fibra", 1339, 2092, 7 },
+	{ "fibra", 1481, 1982, 7 },
+	{ "fibra", 1522, 2125, 7 },
+}) do
+	Recoleccion.NODOS[#Recoleccion.NODOS + 1] = { clave = n[1], pos = Position(n[2], n[3], n[4]), zona = "Marismas de Cenagal" }
+end

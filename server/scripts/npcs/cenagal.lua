@@ -251,13 +251,17 @@ local NPCS = {
 		nombre = "Ivo", descripcion = "Ivo Juncal, jefe de los turberos",
 		outfit = { lookType = 129, lookHead = 78, lookBody = 58, lookLegs = 58, lookFeet = 115, lookAddons = 1 },
 		voz = "Turba que no arde no vale nada. Y la de abajo no arde.",
-		saludo = "Campamento de los turberos, |PLAYERNAME|. Si sabes manejar una pala, hay {trabajo}. Pregunta por los {cortes}.",
+		saludo = "Campamento de los turberos, |PLAYERNAME|. Si sabes manejar una pala, hay {trabajo}. Pregunta por los {cortes} o por los {secaderos}.",
 		adios = "No bajes solo a los cortes hondos.",
 		responder = function(npc, player, msg, h)
 			if msg:find("corte") then
 				return decir(npc, player, h, "Cortamos en escalones. Los de arriba dan turba negra, buena. En los hondos sale gris, fría. Y hay cuerpos en la turba que se levantan.")
 			elseif msg:find("trabajo") then
 				return decir(npc, player, h, "Panes de turba para Vigilia y alguien que limpie los cortes de trolls. Pregúntame cuando quieras.")
+			elseif msg:find("secadero") then
+				return decir(npc, player, h, "Los bastidores de madera, junto a la hoguera. La turba se seca ahí antes de mandarla a Vigilia. Si las garzas nos dejan.")
+			elseif msg:find("otero") or msg:find("garza") then
+				return decir(npc, player, h, "El Otero de las Garzas, al sur, entre las Turberas y el Bosque Ahogado. La única loma en toda la ciénaga. Las garzas anidan arriba.")
 			end
 			return false
 		end,

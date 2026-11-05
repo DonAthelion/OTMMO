@@ -67,7 +67,8 @@ S.CALIDADES = { [0] = "Común", "Poco común", "Rara", "Épica", "Legendaria" }
 -- Nombres en español de lo que más se vende (los de Tibia vienen en inglés), los mismos que tenía el tablón.
 S.NOMBRES = { [5880] = "mineral de hierro", [5901] = "madera", [3736] = "hierba estrella", [3115] = "hueso",
 	[3110] = "lingote de hierro", [5941] = "mango", [7876] = "poción de vida pequeña", [266] = "poción de vida",
-	[268] = "poción de maná", [3457] = "pala", [3003] = "cuerda", [5878] = "cuero", [3577] = "carne" }
+	[268] = "poción de maná", [3457] = "pala", [3003] = "cuerda", [5878] = "cuero", [3577] = "carne",
+	[940] = "pan de turba", [3740] = "flor de ciénaga", [3737] = "junco" } -- materiales de las Marismas (recoleccion.lua)
 S.CONSUMIBLES = { [7876] = true, [266] = true, [268] = true, [5941] = true, -- pociones y comida común (Canary no marca la comida)
 	[3577] = true, [3578] = true, [3582] = true, [3583] = true, [3585] = true, [3600] = true, [3601] = true, [3606] = true, [3607] = true }
 

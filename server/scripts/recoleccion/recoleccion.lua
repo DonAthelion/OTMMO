@@ -16,9 +16,16 @@ R.TIPOS = {
 -- Más cantidad cuanto más alta es la región (5-nov): así a un oficio de nivel alto le conviene recolectar donde caza.
 -- Región = la de clima.lua (zonas de prioridad 1 de zonas.lua y la Calzada Vieja).
 R.EXTRA = { ["Bosque del Tuerto"] = 0, ["Calzada Vieja"] = 1, ["Tierras Altas"] = 1, ["Marismas de Cenagal"] = 2 }
-local function extraRegion(x, y, z)
+-- Material propio de la región (5-nov, decisión del usuario): además del material de siempre (las recetas no cambian),
+-- 1 de lo que da esa tierra. ponytail: objetos de Tibia con el nombre español en el mensaje y en la subasta; recetas
+-- que los usen, cuando el crafteo 20-30 los pida.
+R.REGIONAL = { ["Marismas de Cenagal"] = { veta = { 940, "pan de turba" }, hierba = { 3740, "flor de ciénaga" }, fibra = { 3737, "junco" } } }
+local function region(x, y, z)
 	local ok, r = pcall(function() return Clima and Clima.regionEn and Clima.regionEn(Position(x, y, z)) end)
-	return ok and r and R.EXTRA[r.nombre] or 0
+	return ok and r and r.nombre or nil
+end
+local function extraRegion(x, y, z)
+	return R.EXTRA[region(x, y, z) or ""] or 0
 end
 local ESPERA, CARGA = 300, 3000
 local usados = {}   -- [guid] = { [«x,y,z»] = os.time() }
@@ -40,11 +47,13 @@ local function terminar(cid, k, aid, x, y, z)
 	bono = ok and bono or 0
 	n = n + bono
 	p:addItem(t.material, n)
+	local propio = (R.REGIONAL[region(x, y, z) or ""] or {})[t.clave]
+	if propio then p:addItem(propio[1], 1) end
 	local u = usados[p:getGuid()] or {}
 	usados[p:getGuid()] = u
 	u[k] = os.time()
 	Position(x, y, z):sendMagicEffect(t.efecto)
-	p:sendTextMessage(MESSAGE_LOOK, ("Consigues %d de %s%s."):format(n, t.nombre, bono > 0 and " (+1 por el clima)" or ""))
+	p:sendTextMessage(MESSAGE_LOOK, ("Consigues %d de %s%s%s."):format(n, t.nombre, propio and (" y 1 de " .. propio[2]) or "", bono > 0 and " (+1 por el clima)" or ""))
 end
 
 for aid in pairs(R.TIPOS) do
