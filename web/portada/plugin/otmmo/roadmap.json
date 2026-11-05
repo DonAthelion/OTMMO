@@ -3,12 +3,17 @@
   "ahora": {
     "trabajando": [
       {
-        "titulo": "Bosque del Tuerto (c): la Madriguera de la Loma",
-        "detalle": "Cueva corta de caza que une las dos laderas de la loma, con un cofre al fondo.",
+        "titulo": "Bosque del Tuerto (d): el campamento de leñadores",
+        "detalle": "Serrería junto al arroyo con una cadena de 3 misiones para nivel 2-5.",
         "tarjeta": "mundo-1-30"
       }
     ],
     "entregado": [
+      {
+        "titulo": "La Madriguera de la Loma: pasadizo atajo por dentro de la loma, con un cofre",
+        "fecha": "2026-11-05",
+        "tarjeta": "mundo-1-30"
+      },
       {
         "titulo": "El Arroyo del Tuerto, con puente en el camino y un vado",
         "fecha": "2026-11-05",
@@ -31,11 +36,6 @@
       },
       {
         "titulo": "Los objetos de misión ya no se pueden coger del suelo",
-        "fecha": "2026-11-04",
-        "tarjeta": "calzada-vieja"
-      },
-      {
-        "titulo": "Los Sin Bandera: campamento en la cima y cadena con dos finales",
         "fecha": "2026-11-04",
         "tarjeta": "calzada-vieja"
       }
@@ -264,7 +264,7 @@
           true
         ],
         [
-          "Bosque del Tuerto: cueva atajo, leñadores, puntos de interés y recolección",
+          "Bosque del Tuerto: leñadores, puntos de interés y recolección (cueva atajo hecha)",
           false
         ],
         [
@@ -279,7 +279,8 @@
       "detalle": "Bosque del Tuerto en construcción: la Loma del Tuerto (2 pisos, torre en ruinas y la primera cuerda), el arroyo con puente, una cueva atajo, los leñadores y los primeros puntos de recolección.",
       "capturas": [
         "rm:loma-tuerto.jpg",
-        "rm:arroyo-tuerto.jpg"
+        "rm:arroyo-tuerto.jpg",
+        "rm:madriguera.jpg"
       ]
     },
     {
