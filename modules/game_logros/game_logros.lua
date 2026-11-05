@@ -191,8 +191,52 @@ function verPerfil(nombre)
     enviar('V|' .. (nombre or ''))
 end
 
+-- Titulos bajo el nombre (OT-MMO): al aparecer un jugador se pide «Q|id,id» y el servidor contesta «N|id|titulo|gremio».
+-- Se pinta con Creature:setText (el texto extra que el motor dibuja bajo el nombre, verdana-11px): titulo y, debajo,
+-- el gremio entre \139 \155 (comillas simples angulares). Un solo color por texto: gris text-2 si hay titulo, dorado
+-- atenuado si solo hay gremio.
+local COLOR_TITULO, COLOR_GREMIO = '#A3ACB2', '#9C8657'
+local pidiendo, pendientes = false, {}
+
+local function pedirTitulos()
+    pidiendo = false
+    local ids = {}
+    for id in pairs(pendientes) do ids[#ids + 1] = id end
+    pendientes = {}
+    if #ids > 0 and g_game.isOnline() then
+        enviar('Q|' .. table.concat(ids, ','))
+    end
+end
+
+local function alAparecer(creature)
+    if not creature:isPlayer() then return end
+    pendientes[creature:getId()] = true
+    if not pidiendo then
+        pidiendo = true
+        scheduleEvent(pedirTitulos, 250)
+    end
+end
+
+local function pintarTitulo(buffer)
+    local id, titulo, gremio = buffer:match('^N|(%d+)|([^|]*)|(.*)$')
+    local c = id and g_map.getCreatureById(tonumber(id))
+    if not c then return end
+    local lineas = {}
+    if titulo ~= '' then lineas[#lineas + 1] = titulo end
+    if gremio ~= '' then lineas[#lineas + 1] = '\139' .. gremio .. '\155' end
+    if #lineas == 0 then
+        c:clearText()
+    else
+        c:setText(table.concat(lineas, '\n'), titulo ~= '' and COLOR_TITULO or COLOR_GREMIO)
+    end
+end
+
 local function onOpcode(protocol, opcode, buffer)
     local tipo, resto = buffer:sub(1, 1), buffer:sub(3)
+    if tipo == 'N' then
+        pintarTitulo(buffer)
+        return
+    end
     local ok, d = pcall(json.decode, resto)
     if not ok or type(d) ~= 'table' then
         return
@@ -234,6 +278,7 @@ function logrosController:onInit()
     OtmmoVentanas.recordar(perfil, 'perfil') -- posición entre sesiones (fase 4)
     perfil:hide()
     ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
+    connect(Creature, { onAppear = alAparecer })
     Keybind.new('Ventanas', 'Logros', { [CHAT_MODE.ON] = '', [CHAT_MODE.OFF] = 'Y' }, '')
     Keybind.bind('Ventanas', 'Logros', { { type = KEY_DOWN, callback = function() if not escribiendo() then toggle() end end } })
     if modules.game_interface.addMenuHook then
@@ -257,6 +302,7 @@ end
 
 function logrosController:onTerminate()
     ProtocolGame.unregisterExtendedOpcode(OPCODE)
+    disconnect(Creature, { onAppear = alAparecer })
     Keybind.delete('Ventanas', 'Logros')
     if modules.game_interface.removeMenuHook then
         modules.game_interface.removeMenuHook('logros', 'Ver perfil')
