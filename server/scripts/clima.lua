@@ -586,6 +586,10 @@ end
 -- Eventos ---------------------------------------------------------------------------------------------------------------
 local pedir = CreatureEvent("ClimaOpcode")
 function pedir.onExtendedOpcode(player, op, buffer)
+	if op == OPCODE and buffer:sub(1, 2) == "D|" then -- diagnóstico del cliente (game_clima: lluvia de fuera)
+		logger.info("[Clima] diag de {}: {}", player:getName(), buffer:sub(3, 400))
+		return
+	end
 	if op ~= OPCODE or buffer ~= "P" then return end
 	local ok, err = pcall(function()
 		local r = C.regionEn(player:getPosition())
