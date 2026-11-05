@@ -4,6 +4,6 @@ Module
   author: Equipo OT-MMO
   website: https://cacas.duckhosting.com.mx/ot/
   sandboxed: true
-  scripts: [ game_cine ]
+  scripts: [ game_cine, cinematicas, cinematica ]
   @onLoad: cineController:init()
   @onUnload: cineController:terminate()

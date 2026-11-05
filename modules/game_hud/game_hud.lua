@@ -73,6 +73,7 @@ local BOTONES_MAPA_IZQ = {
     { 'zoomMenos', 'Alejar', 'zoom-menos', function() modules.game_minimap.zoomOut() refrescarZoom() end },
     { 'centrar', 'Centrar en mí', 'centrar', function() modules.game_minimap.resetMap() end },
     { 'mapa', 'Mapa (M)', 'mapa', function() modules.game_mapa.toggle() end },
+    { 'recursos', 'Buscar recursos de tu oficio', 'recursos', function() modules.game_recursos.toggle() end },
 }
 local BOTONES_MAPA_DER = {
     { 'buscador', 'Buscar grupo (O)', 'grupo', function() modules.game_buscador.toggle() end },

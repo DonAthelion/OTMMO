@@ -53,3 +53,23 @@ UIWidget
       anchors.left: parent.left
       @onClick: |
         modules.client_locales.createWindow()
+
+  // VALDREN: volver a ver la cinemática de creación de personaje (modules/game_cine/cinematica.lua). Solo cliente.
+  SmallReversedQtPanel
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    height: 30
+    margin-top: 5
+
+    QtButton
+      id: verIntroduccion
+      text: Ver introducción
+      size: 130 20
+      anchors.left: parent.left
+      anchors.top: parent.top
+      @onClick: |
+        if modules.game_cine and modules.game_cine.reproducirCinematica then
+          modules.client_options.hide()
+          modules.game_cine.reproducirCinematica('creacion')
+        end

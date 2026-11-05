@@ -76,6 +76,61 @@ FilaIngrediente < Panel
     anchors.verticalCenter: parent.verticalCenter
     margin-right: 8
 
+// Minijuego (5-nov, vault OT-MMO/crafteo/minijuegos.md §4b): el pixel art vive solo dentro de la escena (160x96 x3,
+// vecino más cercano: image-smooth va antes que image-source); el marco sigue la guía (bordes 1 px, Geist, Geist Mono).
+FilaProb < Panel
+  height: 16
+
+  GameTextSmall
+    id: rotulo
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    width: 42
+    text-auto-resize: false
+
+  GameNumber
+    id: c1
+    anchors.left: rotulo.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 30
+    ttf-font-size: $otmmo-size-xs
+    text-auto-resize: false
+    text-align: right
+
+  GameNumber
+    id: c2
+    anchors.left: c1.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 30
+    ttf-font-size: $otmmo-size-xs
+    text-auto-resize: false
+    text-align: right
+
+  GameNumber
+    id: c3
+    anchors.left: c2.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 30
+    ttf-font-size: $otmmo-size-xs
+    text-auto-resize: false
+    text-align: right
+
+  GameNumber
+    id: c4
+    anchors.left: c3.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 30
+    ttf-font-size: $otmmo-size-xs
+    text-auto-resize: false
+    text-align: right
+
+MarcaGolpe < UIWidget
+  size: 10 10
+  border-width: 1
+  border-color: $otmmo-border
+  background-color: $otmmo-bg
+  phantom: true
+
 ValdrenVentana
   id: crafteo
   text: Crafteo
@@ -141,7 +196,7 @@ ValdrenVentana
     anchors.top: lista.top
     anchors.left: listaScroll.right
     anchors.right: parent.right
-    anchors.bottom: botones.top
+    anchors.bottom: opcionesJuego.top
     margin-left: 16
     margin-bottom: 8
 
@@ -206,6 +261,34 @@ ValdrenVentana
       layout:
         type: verticalBox
 
+  // Opciones del minijuego (se guardan en este cliente, g_settings): solo se ven en recetas con minijuego.
+  Panel
+    id: opcionesJuego
+    anchors.left: listaScroll.right
+    anchors.right: parent.right
+    anchors.bottom: botones.top
+    margin-left: 16
+    margin-bottom: 8
+    height: 16
+
+    CheckBox
+      id: saltar
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      width: 170
+      text: Saltar siempre el minijuego
+      @onCheckChange: modules.game_crafteo.opcion('crafteo-saltar', self:isChecked())
+
+    CheckBox
+      id: asistido
+      anchors.left: saltar.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 16
+      width: 110
+      text: Modo asistido
+      !tooltip: tr('Ventanas de acierto 1,5 veces más anchas. Como mucho llega a «Muy bien» (89).')
+      @onCheckChange: modules.game_crafteo.opcion('crafteo-asistido', self:isChecked())
+
   Panel
     id: botones
     anchors.left: listaScroll.right
@@ -234,3 +317,237 @@ ValdrenVentana
       width: 80
       height: 30
       @onClick: modules.game_crafteo.cerrar()
+
+  // Minijuego: tapa la lista y el detalle mientras dura (6-9 s). Opaco y no fantasma: los clics no pasan a la lista.
+  UIWidget
+    id: juego
+    anchors.top: barra.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 12
+    background-color: $otmmo-bg-2
+    phantom: false
+    focusable: false
+    visible: false
+
+    UIWidget
+      id: marco
+      anchors.top: parent.top
+      anchors.left: parent.left
+      size: 482 290
+      border-width: 1
+      border-color: $otmmo-border
+      background-color: #0A0E12
+      phantom: true
+
+      UIWidget
+        id: escena
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin: 1
+        size: 480 288
+        image-smooth: false
+        image-source: /images/crafteo/herreria
+        image-clip: 0 0 160 96
+        phantom: false
+        @onMousePress: modules.game_crafteo.golpear()
+
+      UIWidget
+        id: palabra
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-top: 24
+        size: 165 33
+        image-smooth: false
+        image-source: /images/crafteo/texto/perfecto
+        phantom: true
+        visible: false
+
+      GameNumber
+        id: contador
+        anchors.top: parent.top
+        anchors.right: parent.right
+        margin-top: 9
+        margin-right: 9
+        padding: 2 6
+        background-color: #10161CCC
+        border-width: 1
+        border-color: $otmmo-border
+        ttf-font-size: $otmmo-size-xs
+        color: $otmmo-text-2
+        text: Golpe 1/5
+
+    UIWidget
+      id: calor
+      anchors.top: marco.bottom
+      anchors.left: marco.left
+      margin-top: 8
+      size: 482 14
+      background-color: $otmmo-bg
+      border-width: 1
+      border-color: $otmmo-border
+      phantom: true
+
+      UIWidget
+        id: zona
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        margin-top: 1
+        margin-bottom: 1
+        width: 1
+        background-color: #C1A16B40
+        phantom: true
+
+      UIWidget
+        id: zonaOro
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        margin-top: 1
+        margin-bottom: 1
+        width: 1
+        background-color: $otmmo-accent
+        phantom: true
+
+      UIWidget
+        id: marcador
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        margin-top: -3
+        margin-bottom: -3
+        width: 2
+        background-color: $otmmo-text
+        phantom: true
+
+    GameTextSmall
+      id: frio
+      anchors.top: calor.bottom
+      anchors.left: calor.left
+      margin-top: 4
+      text: Frío
+
+    GameTextSmall
+      id: alrojo
+      anchors.top: calor.bottom
+      anchors.horizontalCenter: calor.horizontalCenter
+      margin-top: 4
+      text: Al rojo
+
+    GameTextSmall
+      id: blanco
+      anchors.top: calor.bottom
+      anchors.right: calor.right
+      margin-top: 4
+      text: Blanco
+
+    Panel
+      id: lado
+      anchors.top: parent.top
+      anchors.left: marco.right
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-left: 12
+
+      GameTitle
+        id: titulo
+        anchors.top: parent.top
+        anchors.left: parent.left
+        text: Al rojo
+
+      GameParagraph
+        id: ayuda
+        anchors.top: titulo.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 4
+        text-auto-resize: false
+        text-vertical-auto-resize: true
+        text: Golpea cuando el marcador pase por la zona dorada.
+
+      GameNumber
+        id: puntos
+        anchors.top: ayuda.bottom
+        anchors.left: parent.left
+        margin-top: 12
+        ttf-font-size: $otmmo-size-xl
+        text: 0
+
+      GameNumber
+        id: sobre
+        anchors.bottom: puntos.bottom
+        anchors.left: puntos.right
+        margin-left: 4
+        margin-bottom: 1
+        color: $otmmo-text-2
+        text: / 100
+
+      Panel
+        id: golpes
+        anchors.top: puntos.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 8
+        height: 10
+        layout:
+          type: horizontalBox
+          spacing: 4
+
+      GameText
+        id: banda
+        anchors.top: golpes.bottom
+        anchors.left: parent.left
+        margin-top: 6
+        color: $otmmo-text-2
+        text: Normal
+
+      FilaProb
+        id: cabecera
+        anchors.top: banda.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 12
+
+      FilaProb
+        id: probSaltar
+        anchors.top: cabecera.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+
+      FilaProb
+        id: probAhora
+        anchors.top: probSaltar.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+
+      GameTextSmall
+        id: nota
+        anchors.top: probAhora.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 8
+        text-auto-resize: false
+        text-wrap: true
+        text-vertical-auto-resize: true
+        text: Perfecto añade la marca «Obra maestra» (cosmética). Saltar = calidad normal.
+
+      ValdrenBoton
+        id: saltarBoton
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        width: 80
+        text: Saltar
+        @onClick: modules.game_crafteo.saltar()
+
+      GameTextSmall
+        id: tecla
+        anchors.left: parent.left
+        anchors.right: saltarBoton.left
+        anchors.verticalCenter: saltarBoton.verticalCenter
+        margin-right: 8
+        text-auto-resize: false
+        text-wrap: true
+        text-vertical-auto-resize: true
+        text: Espacio, Intro o clic en la escena. Esc salta.

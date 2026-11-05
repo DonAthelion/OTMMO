@@ -2,6 +2,7 @@
 -- decide qué y cuándo. Opcode extendido 107:
 --   «B|1»/«B|0» franjas · «T|titulo|sub|ms» cartel · «D|nombre|lookType|texto|ms» diálogo con retrato
 --   «K|x|y|z|ms» cámara a una casilla · «K|0» cámara al jugador · «O|titulo|t^0~t^1» objetivos · «V|texto|ms»
+--   «I|id» cinemática con ilustraciones a pantalla completa (cinematica.lua, datos en cinematicas.lua)
 local OPCODE = 107
 local FRANJA = 64 -- alto de las franjas de cine
 local PASO = 30
@@ -136,9 +137,13 @@ local function victoria(texto, ms)
 end
 
 local function onOpcode(protocol, opcode, buffer)
-    if not capa then return end
     local p = buffer:split('|')
     local c = p[1]
+    if c == 'I' then -- «I|id»: cinemática con ilustraciones a pantalla completa (cinematica.lua)
+        reproducirCinematica(p[2] or '')
+        return
+    end
+    if not capa then return end
     if c == 'B' then
         franjas(p[2] == '1')
     elseif c == 'T' then
@@ -181,6 +186,7 @@ end
 
 function cineController:onTerminate()
     ProtocolGame.unregisterExtendedOpcode(OPCODE)
+    cerrarCinematica()
     limpiar()
     if capa then capa:destroy() capa = nil end
 end
@@ -195,6 +201,7 @@ end
 
 function cineController:onGameEnd()
     limpiar()
+    cerrarCinematica()
     local m = mapa()
     local j = g_game.getLocalPlayer()
     if m and j then m:followCreature(j) end

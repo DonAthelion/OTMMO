@@ -3,7 +3,10 @@
 --   «R|profesion|nombre|nivel|xp|xpNivel|xpSiguiente|r1~r2~...»
 --   receta: id^nombre^nivel^resultado^cantidad^ingredientes^xp^equipo^nivelPj^calidadMin^indice^tramo (los cuatro últimos y el
 --   nombre de cada ingrediente «id:necesita:tiene:nombre», desde el 27-oct; con un servidor viejo faltan y no pasa nada)
---   El cliente envía «F|receta|veces».
+--   El cliente envía «F|receta|veces» (saltar el minijuego) o «M|receta|veces|asistido» (jugarlo).
+--   Minijuegos (5-nov, vault OT-MMO/crafteo/minijuegos.md): «S|receta|juego|golpes|lead|pausa|asistido|tol100|tol0|
+--   periodo:centro~...» empieza; el cliente juega la escena y manda «K|n|ms» en cada golpe y «G|ms,...» al final
+--   (ms desde que llegó «S»); «X» salta a mitad. El servidor valida los tiempos, puntúa y responde «T|puntos|banda|motivo».
 --   Profesión (30-oct): «P|modo|precio|actual|clave^nombre^nivel^resumen~...» abre la ventana de profesión
 --   (profesion.otui); el cliente envía «E|clave» (elegir o conservar) o «C|clave» (cambiar con Telmo).
 local OPCODE = 103
@@ -17,6 +20,9 @@ local ventana = nil
 local recetas = {}
 local nivelOficio = 1
 local elegida = nil
+local oficio = nil
+-- Oficios con minijuego (el servidor decide igual: si no lo tiene, fabrica normal). Piloto: Herrería.
+local CON_JUEGO = { herreria = true }
 
 local function nivelPj()
     local p = g_game.getLocalPlayer()
@@ -83,7 +89,12 @@ local function mostrar(r)
     if r.indice > 0 then
         calidad = calidad .. string.format(' Índice de objeto %d.', r.indice)
     end
+    local conJuego = CON_JUEGO[oficio] and r.equipo
+    if conJuego then
+        calidad = calidad .. ' Minijuego \171Al rojo\187: jugar mejor sube la calidad.'
+    end
     d.calidad:setText(calidad)
+    ventana.opcionesJuego:setVisible(conJuego and true or false)
     d.ingredientes:destroyChildren()
     for _, i in ipairs(r.ing) do
         local fila = g_ui.createWidget('FilaIngrediente', d.ingredientes)
@@ -98,6 +109,7 @@ local function mostrar(r)
 end
 
 local function abrir(partes)
+    oficio = partes[2]
     nivelOficio = tonumber(partes[4]) or 1
     local xp, xpNivel, xpSig = tonumber(partes[5]) or 0, tonumber(partes[6]) or 0, tonumber(partes[7]) or 1
     recetas = {}
@@ -121,6 +133,9 @@ local function abrir(partes)
         g_ui.importStyle('/game_viaje/valdren') -- marco y estilos VALDREN (modules/game_viaje/valdren.otui)
         ventana = g_ui.displayUI('crafteo')
         OtmmoVentanas.recordar(ventana, 'crafteo') -- posición entre sesiones (fase 4)
+        ventana.opcionesJuego.saltar:setChecked(g_settings.getBoolean('crafteo-saltar'))
+        ventana.opcionesJuego.asistido:setChecked(g_settings.getBoolean('crafteo-asistido'))
+        connect(ventana, { onKeyDown = teclaJuego })
     end
     ventana:setText(partes[3] or 'Crafteo')
     ventana:show()
@@ -241,10 +256,319 @@ function confirmarProfesion()
     end
 end
 
+
+-- Minijuego de Herrería «Al rojo» (5-nov) ----------------------------------------------------------------------------
+-- Escena: data/images/crafteo/herreria.png, 7 fotogramas de 160x96 (fuente: arte/crafteo/build.py). El 1 se queda
+-- mientras oscila el marcador; al golpear: 3 -> 4 (golpe) -> 5 -> 6 -> 7 -> 1. El texto de cada golpe sale de la cuenta
+-- del cliente (cosmético); la puntuación que cuenta es la del servidor («T»).
+local FOTO_W, FOTO_H, ESCALA = 160, 96, 3
+local GOLPE_ANIM = { { 2, 45 }, { 3, 120 }, { 4, 80 }, { 5, 90 }, { 6, 120 } } -- fotograma (desde 0) y ms
+local PALABRAS = { perfecto = 55, excelente = 61, muybien = 53, bien = 31, fallo = 33 } -- ancho a 1x (alto 11)
+local PALABRA_BANDA = { Perfecto = 'perfecto', Excelente = 'excelente', ['Muy bien'] = 'muybien', Bien = 'bien' }
+-- Calidades (crafteo.lua CALIDADES y BANDAS, para la tabla de probabilidades): pesos a oficio 1 y 20, multiplicadores.
+local CAL = { { 85, 40 }, { 14, 40 }, { 1, 17 }, { 0, 3 } }
+local BANDAS = { { 100, 3, 7, 15, 'Perfecto' }, { 90, 2.2, 4.5, 8, 'Excelente' }, { 70, 1.7, 2.8, 4, 'Muy bien' },
+                 { 40, 1.3, 1.7, 2, 'Bien' }, { 0, 1, 1, 1, 'Normal' } }
+local COLOR_GOLPE = { [100] = '#C1A16B', [70] = '#52A674', [35] = '#9AA7AE', [0] = '#C94242' }
+
+local juego = nil
+local cicloJuego = nil
+
+local function ahora()
+    return g_clock.millis()
+end
+
+local function banda(p)
+    for _, b in ipairs(BANDAS) do
+        if p >= b[1] then
+            return b
+        end
+    end
+    return BANDAS[#BANDAS]
+end
+
+local function probabilidades(puntos, minimo)
+    local t = (math.max(1, nivelOficio) - 1) / 19
+    local b = banda(puntos or 0)
+    local peso, total = {}, 0
+    for i = 1, 4 do
+        peso[i] = i >= minimo and (CAL[i][1] + (CAL[i][2] - CAL[i][1]) * t) * (i == 1 and 1 or b[i]) or 0
+        total = total + peso[i]
+    end
+    for i = 1, 4 do
+        peso[i] = math.floor(100 * peso[i] / total + 0.5)
+    end
+    return peso
+end
+
+local function pintarFila(fila, rotulo, valores, color)
+    fila.rotulo:setText(rotulo)
+    for i = 1, 4 do
+        fila['c' .. i]:setText(type(valores[i]) == 'number' and tostring(valores[i]) or valores[i])
+        fila['c' .. i]:setColor(color or OtmmoTheme.color.text2)
+    end
+end
+
+-- Error (ms) entre tau y el paso más cercano del marcador por el centro (igual que crafteo.lua errorGolpe).
+local function errorGolpe(tau, g)
+    if tau < 0 then
+        return math.huge
+    end
+    local th = math.acos(1 - 2 * g.centro / 1000) / (2 * math.pi)
+    local f = tau / g.periodo
+    local k, mejor = math.floor(f), math.huge
+    for base = k - 1, k + 1 do
+        for _, x in ipairs({ base + th, base + 1 - th }) do
+            if x >= 0 then
+                mejor = math.min(mejor, math.abs(f - x) * g.periodo)
+            end
+        end
+    end
+    return mejor
+end
+
+-- Tramo de la barra (0-1) en el que el error es <= tol: alrededor del paso de subida (la bajada pasa por el mismo).
+local function rango(g, tol)
+    local th = math.acos(1 - 2 * g.centro / 1000)
+    local d = 2 * math.pi * tol / g.periodo
+    return (1 - math.cos(math.max(0, th - d))) / 2, (1 - math.cos(math.min(math.pi, th + d))) / 2
+end
+
+local function foto(k)
+    ventana.juego.marco.escena:setImageClip({ x = k * FOTO_W, y = 0, width = FOTO_W, height = FOTO_H })
+end
+
+local function palabra(nombre)
+    local w = ventana.juego.marco.palabra
+    local ancho = PALABRAS[nombre]
+    if not ancho then
+        w:hide()
+        return
+    end
+    w:setImageSource('/images/crafteo/texto/' .. nombre)
+    w:setSize({ width = ancho * (ESCALA + 1), height = 11 * (ESCALA + 1) }) -- «pop»: x4 40 ms y luego x3 (escala entera)
+    w:show()
+    w:raise()
+    juego.palabraDesde = ahora()
+    juego.palabraAncho = ancho
+end
+
+local function pintarZonas()
+    local g = juego.patron[juego.n]
+    local calor = ventana.juego.calor
+    local ancho = calor:getWidth() - 2
+    local a, b = rango(g, juego.t100)
+    calor.zonaOro:setMarginLeft(1 + math.floor(a * ancho))
+    calor.zonaOro:setWidth(math.max(2, math.floor((b - a) * ancho)))
+    a, b = rango(g, (juego.t100 + juego.t0) / 2)
+    calor.zona:setMarginLeft(1 + math.floor(a * ancho))
+    calor.zona:setWidth(math.max(2, math.floor((b - a) * ancho)))
+    ventana.juego.marco.contador:setText(string.format('Golpe %d/%d', juego.n, juego.golpes))
+end
+
+local function pintarPuntos(p, nombreBanda)
+    local lado = ventana.juego.lado
+    lado.puntos:setText(tostring(p))
+    lado.banda:setText(nombreBanda)
+    local minimo = elegida and elegida.calidadMin or 1
+    pintarFila(lado.probAhora, 'Ahora', probabilidades(p, minimo), OtmmoTheme.color.text)
+end
+
+local function cerrarJuego()
+    if cicloJuego then
+        removeEvent(cicloJuego)
+        cicloJuego = nil
+    end
+    juego = nil
+    if ventana then
+        ventana.juego:hide()
+    end
+end
+
+local function ticJuego()
+    if not juego or not ventana then
+        return cerrarJuego()
+    end
+    local t = ahora() - juego.inicio
+    -- marcador
+    local g = juego.patron[juego.n]
+    local x = 0
+    if not juego.fin and t >= juego.arranque then
+        x = (1 - math.cos(2 * math.pi * (t - juego.arranque) / g.periodo)) / 2
+    elseif juego.fin or juego.anim then
+        x = juego.ultimaX or 0
+    end
+    juego.ultimaX = x
+    local calor = ventana.juego.calor
+    calor.marcador:setMarginLeft(math.floor(x * (calor:getWidth() - 4)) + 1)
+    -- animación del golpe
+    if juego.anim then
+        local e, k = ahora() - juego.anim, nil
+        for _, f in ipairs(GOLPE_ANIM) do
+            if e < f[2] then
+                k = f[1]
+                break
+            end
+            e = e - f[2]
+        end
+        foto(k or 0)
+        if not k then
+            juego.anim = nil
+        end
+    end
+    -- texto de feedback: x4 -> x3 a los 40 ms, fuera a los 400 ms (el final se queda)
+    if juego.palabraDesde then
+        local e = ahora() - juego.palabraDesde
+        local w = ventana.juego.marco.palabra
+        if e >= 40 and w:getWidth() ~= juego.palabraAncho * ESCALA then
+            w:setSize({ width = juego.palabraAncho * ESCALA, height = 11 * ESCALA })
+        end
+        if e >= 400 and not juego.resultado then
+            w:hide()
+            juego.palabraDesde = nil
+        end
+    end
+    if juego.fin and not juego.resultado and ahora() - juego.finDesde > 3000 then
+        cerrarJuego() -- sin respuesta del servidor
+    end
+end
+
+local function empezarJuego(partes)
+    if not ventana or not partes[10] then
+        return
+    end
+    juego = { receta = tonumber(partes[2]), clave = partes[3], golpes = tonumber(partes[4]) or 5, lead = tonumber(partes[5]) or 800,
+              pausa = tonumber(partes[6]) or 460, asistido = partes[7] == '1', t100 = tonumber(partes[8]) or 40,
+              t0 = tonumber(partes[9]) or 250, patron = {}, tiempos = {}, puntos = {}, n = 1 }
+    for _, par in ipairs(partes[10]:split('~')) do
+        local periodo, centro = par:match('^(%d+):(%d+)$')
+        if periodo then
+            juego.patron[#juego.patron + 1] = { periodo = tonumber(periodo), centro = tonumber(centro) }
+        end
+    end
+    if #juego.patron < juego.golpes then
+        juego = nil
+        return
+    end
+    juego.inicio = ahora()
+    juego.arranque = juego.lead
+    local j = ventana.juego
+    j:show()
+    j:raise()
+    ventana:focus()
+    j.marco.palabra:hide()
+    foto(0)
+    j.lado.golpes:destroyChildren()
+    for i = 1, juego.golpes do
+        g_ui.createWidget('MarcaGolpe', j.lado.golpes)
+    end
+    local minimo = elegida and elegida.calidadMin or 1
+    pintarFila(j.lado.cabecera, '', { 'Com\250n', 'Poco', 'Rara', '\201pica' })
+    pintarFila(j.lado.probSaltar, 'Saltar', probabilidades(nil, minimo))
+    pintarPuntos(0, juego.asistido and 'Normal \183 asistido' or 'Normal')
+    pintarZonas()
+    if cicloJuego then
+        removeEvent(cicloJuego)
+    end
+    cicloJuego = cycleEvent(ticJuego, 16)
+end
+
+local function enviar(texto)
+    local protocol = g_game.getProtocolGame()
+    if protocol then
+        protocol:sendExtendedOpcode(OPCODE, texto)
+    end
+end
+
+function golpear()
+    if not juego or juego.fin or juego.anim then
+        return
+    end
+    local t = ahora() - juego.inicio
+    if t < juego.arranque then
+        return -- el marcador aún no se mueve
+    end
+    local n = juego.n
+    juego.tiempos[n] = t
+    enviar(string.format('K|%d|%d', n, t))
+    local e = errorGolpe(t - juego.arranque, juego.patron[n])
+    local p = e <= juego.t100 and 100 or math.max(0, math.floor(100 * (juego.t0 - e) / (juego.t0 - juego.t100)))
+    juego.puntos[n] = p
+    palabra(p >= 100 and 'perfecto' or p >= 85 and 'excelente' or p >= 65 and 'muybien' or p >= 35 and 'bien' or 'fallo')
+    local marca = ventana.juego.lado.golpes:getChildByIndex(n)
+    for umbral, color in pairs(COLOR_GOLPE) do
+        if p >= umbral and (not marca.umbral or umbral > marca.umbral) then
+            marca.umbral = umbral
+            marca:setBackgroundColor(color)
+        end
+    end
+    local suma = 0
+    for _, x in ipairs(juego.puntos) do
+        suma = suma + x
+    end
+    local media = math.floor(suma / n)
+    pintarPuntos(media, banda(media)[5])
+    juego.anim = ahora()
+    if n >= juego.golpes then
+        juego.fin = true
+        juego.finDesde = ahora()
+        enviar('G|' .. table.concat(juego.tiempos, ','))
+    else
+        juego.n = n + 1
+        juego.arranque = t + juego.pausa
+        pintarZonas()
+    end
+end
+
+local function resultadoJuego(partes)
+    if not juego or not ventana then
+        return
+    end
+    juego.resultado = true
+    local p = tonumber(partes[2]) or 0
+    local nombre = partes[3] or 'Normal'
+    pintarPuntos(p, (partes[4] and partes[4] ~= '') and 'No cuenta: calidad normal' or (nombre .. ' \183 ' .. p))
+    palabra(PALABRA_BANDA[nombre] or 'fallo')
+    scheduleEvent(function()
+        if juego and juego.resultado then
+            cerrarJuego()
+        end
+    end, 1600)
+end
+
+function teclaJuego(widget, keyCode, mods)
+    if not juego then
+        return false
+    end
+    if keyCode == KeySpace or keyCode == KeyEnter or keyCode == KeyReturn then
+        golpear()
+        return true
+    end
+    return false
+end
+
+-- Saltar a mitad: el servidor fabrica como siempre (la carga de 2 s).
+function saltar()
+    if juego and not juego.fin then
+        enviar('X')
+    end
+    cerrarJuego()
+end
+
+function opcion(clave, valor)
+    g_settings.set(clave, valor)
+end
+
 local function onOpcode(protocol, opcode, buffer)
     local partes = buffer:split('|')
     if partes[1] == 'R' then
         abrir(partes)
+    elseif partes[1] == 'S' then
+        empezarJuego(partes)
+    elseif partes[1] == 'T' then
+        -- split('|') se salta los vacíos: el motivo puede ir vacío
+        local p, b, m = buffer:match('^T|([^|]*)|([^|]*)|(.*)$')
+        resultadoJuego({ 'T', p, b, m })
     elseif partes[1] == 'P' then
         if partes[2] == 'hecho' or partes[2] == 'cerrar' then
             cerrarProfesion()
@@ -263,12 +587,20 @@ end
 
 function fabricar(veces)
     local protocol = g_game.getProtocolGame()
-    if protocol and elegida then
+    if not protocol or not elegida or juego then
+        return
+    end
+    if CON_JUEGO[oficio] and elegida.equipo and not g_settings.getBoolean('crafteo-saltar') then
+        protocol:sendExtendedOpcode(OPCODE, string.format('M|%d|%d|%d', elegida.id, veces, g_settings.getBoolean('crafteo-asistido') and 1 or 0))
+    else
         protocol:sendExtendedOpcode(OPCODE, string.format('F|%d|%d', elegida.id, veces))
     end
 end
 
 function cerrar()
+    if juego then
+        return saltar() -- Esc (o cerrar) durante el minijuego = Saltar
+    end
     if ventana then
         ventana:hide()
     end
@@ -279,6 +611,10 @@ function crafteoController:onInit()
 end
 
 function crafteoController:onTerminate()
+    if juego then
+        enviar('Q') -- se descarga el módulo a mitad: no se fabrica nada
+    end
+    cerrarJuego()
     ProtocolGame.unregisterExtendedOpcode(OPCODE)
     cerrarProfesion()
     if ventana then
@@ -288,6 +624,7 @@ function crafteoController:onTerminate()
 end
 
 function crafteoController:onGameEnd()
+    cerrarJuego()
     cerrar()
     cerrarProfesion()
 end

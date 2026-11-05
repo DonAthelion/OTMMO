@@ -39,7 +39,7 @@ MarcoMinimapa < GameHudPanel
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
     margin-left: 8
-    size: 28 130
+    size: 28 164
     layout:
       type: verticalBox
       spacing: 6

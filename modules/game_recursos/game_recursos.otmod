@@ -1,0 +1,9 @@
+Module
+  name: game_recursos
+  description: OT-MMO - Buscar recursos: marca en el minimapa los nodos de recoleccion de tu oficio (boton del minimapa)
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_recursos ]
+  @onLoad: recursosController:init()
+  @onUnload: recursosController:terminate()

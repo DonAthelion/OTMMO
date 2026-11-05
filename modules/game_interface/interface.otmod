@@ -39,7 +39,7 @@ Module
     - game_plano
     - game_libro
     - game_maestro
-    - game_mercado
+    - game_subastas
     - game_correo
     - game_fotos
     - game_tocadiscos
@@ -59,6 +59,8 @@ Module
     - game_abatido
     - game_cine
     - game_zonas
+    - game_recursos
+    - game_anuncios
     - game_impacto
     - game_consejos
     - game_outfit

@@ -1,0 +1,1191 @@
+// OT-MMO: casa de subastas de Vigilia (opcode 104, server/scripts/subastas/subastas.lua). La abre el servidor al usar el
+// tablón de la Plaza del Mercado. Maqueta: vault OT-MMO/mercado/casa-de-subastas.md (Buscar · Vender · Mis subastas).
+// Plano, bordes de 1 px, Geist para texto y Geist Mono para números; colores de calidad desde game_subastas.lua.
+
+SubPestana < UIButton
+  height: 26
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text-2
+  background-color: alpha
+  text-auto-resize: true
+  padding-left: 12
+  padding-right: 12
+
+  $hover !on:
+    color: $otmmo-text
+
+  $on:
+    color: $otmmo-text
+
+  UIWidget
+    id: raya
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 2
+    background-color: $otmmo-accent
+    phantom: true
+    visible: false
+
+SubBadge < Label
+  ttf-font: $otmmo-font-num
+  ttf-font-size: $otmmo-size-xs
+  color: $otmmo-text-2
+  background-color: $otmmo-surface
+  border-width: 1
+  border-color: $otmmo-border
+  text-align: center
+  height: 16
+  width: 22
+  phantom: true
+
+SubEtiqueta < Label
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-xs
+  color: $otmmo-text-2
+  text-auto-resize: true
+
+SubTexto < Label
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text-2
+  text-auto-resize: true
+
+SubNumero < Label
+  ttf-font: $otmmo-font-num
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text
+  text-align: right
+
+SubCampo < TextEdit
+  height: 24
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-sm
+  padding-left: 8
+
+SubCampoNum < SubCampo
+  ttf-font: $otmmo-font-num
+  text-align: center
+  padding-left: 0
+
+SubBoton < UIButton
+  height: 24
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text
+  background-color: $otmmo-surface
+  border-width: 1
+  border-color: $otmmo-border
+  text-auto-resize: true
+  padding-left: 12
+  padding-right: 12
+  click-sound: 2774
+
+  $hover !disabled:
+    background-color: $otmmo-surface-hover
+    border-color: $otmmo-border-hover
+
+  $pressed !disabled:
+    text-offset: 0 1
+
+  $disabled:
+    color: $otmmo-text-disabled
+    border-color: $otmmo-border
+
+SubBotonPri < SubBoton
+  color: $otmmo-accent
+  border-color: $otmmo-accent
+
+  $hover !disabled:
+    background-color: #C1A16B1F
+    border-color: $otmmo-accent
+
+  $disabled:
+    color: $otmmo-text-disabled
+    border-color: $otmmo-border
+
+SubFlecha < UIButton
+  size: 20 20
+  ttf-font: $otmmo-font-num
+  ttf-font-size: $otmmo-size-xs
+  color: $otmmo-text-2
+  background-color: alpha
+
+  $hover !disabled:
+    color: $otmmo-text
+
+  $disabled:
+    color: $otmmo-text-disabled
+
+SubSegmento < UIButton
+  height: 24
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text-2
+  background-color: $otmmo-bg
+  border-width: 1
+  border-color: $otmmo-border
+
+  $hover !on:
+    color: $otmmo-text
+
+  $on:
+    color: $otmmo-text
+    background-color: $otmmo-surface
+    border-color: $otmmo-accent
+
+SubCategoria < UIButton
+  height: 22
+  background-color: alpha
+  border-width: 1
+  border-color: alpha
+
+  $hover !on:
+    background-color: $otmmo-surface-hover
+
+  $on:
+    background-color: $otmmo-surface
+    border-color: $otmmo-accent
+
+  Label
+    id: nombre
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text-2
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: n
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text-2
+    text-auto-resize: true
+    phantom: true
+
+// Cabecera de columna: se pulsa para ordenar. La flecha queda en el hueco entre columnas.
+SubCabecera < UIButton
+  height: 24
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-xs
+  color: $otmmo-text-2
+  background-color: alpha
+  text-align: right
+
+  $hover:
+    color: $otmmo-text
+
+  UIWidget
+    id: flecha
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: -10
+    size: 7 7
+    image-source: /images/ui/icon-arrow7x7-down
+    phantom: true
+    visible: false
+
+SubCabeceraFija < Label
+  height: 24
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-xs
+  color: $otmmo-text-2
+  text-align: right
+
+SubLinea < UIWidget
+  height: 1
+  background-color: $otmmo-border
+  phantom: true
+
+SubLineaV < UIWidget
+  width: 1
+  background-color: $otmmo-border
+  phantom: true
+
+// Casilla del objeto: borde del color de su calidad (lo pone el Lua), cantidad abajo a la derecha.
+SubIcono < UIItem
+  size: 28 28
+  virtual: true
+  phantom: true
+  padding: 1
+  background-color: $otmmo-bg-2
+  border-width: 1
+  border-color: $otmmo-border
+  ttf-font: $otmmo-font-num
+  ttf-font-size: 10
+
+// Fila de resultados (Buscar): objeto · Nv · Tiempo · Puja actual · Compra directa
+SubFila < UIWidget
+  height: 36
+  background-color: alpha
+  border-width: 1
+  border-color: alpha
+
+  $hover !checked:
+    background-color: $otmmo-surface-hover
+
+  $checked:
+    background-color: $otmmo-surface
+    border-color: $otmmo-accent
+
+  UIWidget
+    id: linea
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 1
+    background-color: #1D262D
+    phantom: true
+
+  SubIcono
+    id: icono
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 12
+
+  SubNumero
+    id: compra
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 12
+    width: 92
+    phantom: true
+
+  SubNumero
+    id: puja
+    anchors.right: compra.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+    width: 92
+    phantom: true
+
+  Label
+    id: pujas
+    anchors.top: puja.bottom
+    anchors.right: puja.right
+    width: 92
+    height: 12
+    text-align: right
+    ttf-font: $otmmo-font
+    ttf-font-size: 10
+    color: $otmmo-text-2
+    phantom: true
+
+  SubNumero
+    id: tiempo
+    anchors.right: puja.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+    width: 56
+    color: $otmmo-text-2
+    phantom: true
+
+  SubNumero
+    id: nivel
+    anchors.right: tiempo.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+    width: 40
+    phantom: true
+
+  Label
+    id: nombre
+    anchors.top: parent.top
+    anchors.left: icono.right
+    anchors.right: nivel.left
+    margin-top: 3
+    margin-left: 8
+    margin-right: 8
+    height: 16
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-md
+    color: $otmmo-text
+    phantom: true
+
+  Label
+    id: sub
+    anchors.top: nombre.bottom
+    anchors.left: nombre.left
+    anchors.right: nombre.right
+    height: 14
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    phantom: true
+
+// Fila de Mis subastas: objeto · Estado · Tiempo · Puja actual · Compra directa
+// (la columna «nivel» hace de Estado: 70 px, alineada a la izquierda; lo ajusta game_subastas.lua)
+SubFilaMia < SubFila
+
+// Fila de la mochila (Vender)
+SubFilaMochila < UIWidget
+  height: 36
+  background-color: alpha
+  border-width: 1
+  border-color: alpha
+
+  $hover !checked:
+    background-color: $otmmo-surface-hover
+
+  $checked:
+    background-color: $otmmo-surface
+    border-color: $otmmo-accent
+
+  UIWidget
+    id: linea
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 1
+    background-color: #1D262D
+    phantom: true
+
+  SubIcono
+    id: icono
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+
+  Label
+    id: nombre
+    anchors.left: icono.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    margin-right: 8
+    height: 16
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-md
+    color: $otmmo-text
+    phantom: true
+
+SubLista < TextList
+  background-color: $otmmo-bg
+  border-width: 1
+  border-color: $otmmo-border
+  padding: 1
+
+SubResumenFila < UIWidget
+  height: 16
+
+  Label
+    id: texto
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text-2
+    text-auto-resize: true
+
+  SubNumero
+    id: valor
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 120
+
+MainWindow
+  id: subastas
+  text: Casa de subastas
+  size: 832 572
+  @onEscape: modules.game_subastas.cerrar()
+
+  SubPestana
+    id: tabBuscar
+    anchors.top: parent.top
+    anchors.left: parent.left
+    text: Buscar
+    @onClick: modules.game_subastas.pestana('buscar')
+
+  SubPestana
+    id: tabVender
+    anchors.top: tabBuscar.top
+    anchors.left: tabBuscar.right
+    margin-left: 4
+    text: Vender
+    @onClick: modules.game_subastas.pestana('vender')
+
+  SubPestana
+    id: tabMis
+    anchors.top: tabBuscar.top
+    anchors.left: tabVender.right
+    margin-left: 4
+    padding-right: 40
+    text: Mis subastas
+    @onClick: modules.game_subastas.pestana('mis')
+
+  SubBadge
+    id: badge
+    anchors.right: tabMis.right
+    anchors.verticalCenter: tabMis.verticalCenter
+    margin-right: 12
+    text: 0
+
+  SubLinea
+    id: rayaTabs
+    anchors.top: tabBuscar.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+
+  // ---------------------------------------------------------------- BUSCAR
+  Panel
+    id: panelBuscar
+    anchors.top: rayaTabs.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+
+    Panel
+      id: filtros
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.bottom: parent.bottom
+      width: 176
+      padding-top: 12
+      padding-right: 12
+
+      SubEtiqueta
+        id: etNombre
+        anchors.top: parent.top
+        anchors.left: parent.left
+        text: Nombre
+
+      SubCampo
+        id: nombre
+        anchors.top: etNombre.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 4
+        @onTextChange: modules.game_subastas.buscarPronto()
+
+      SubEtiqueta
+        id: etCategoria
+        anchors.top: nombre.bottom
+        anchors.left: parent.left
+        margin-top: 12
+        text: Categoría
+
+      Panel
+        id: categorias
+        anchors.top: etCategoria.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 4
+        height: 178
+        padding: 1
+        background-color: $otmmo-bg
+        border-width: 1
+        border-color: $otmmo-border
+        layout: verticalBox
+
+      SubEtiqueta
+        id: etNivel
+        anchors.top: categorias.bottom
+        anchors.left: parent.left
+        margin-top: 12
+        text: Nivel
+
+      SubCampoNum
+        id: nivMin
+        anchors.top: etNivel.bottom
+        anchors.left: parent.left
+        margin-top: 4
+        width: 70
+        @onTextChange: modules.game_subastas.buscarPronto()
+
+      SubTexto
+        id: etA
+        anchors.verticalCenter: nivMin.verticalCenter
+        anchors.horizontalCenter: parent.horizontalCenter
+        text: a
+
+      SubCampoNum
+        id: nivMax
+        anchors.top: nivMin.top
+        anchors.right: parent.right
+        width: 70
+        @onTextChange: modules.game_subastas.buscarPronto()
+
+      SubEtiqueta
+        id: etCalidad
+        anchors.top: nivMin.bottom
+        anchors.left: parent.left
+        margin-top: 12
+        text: Calidad mínima
+
+      ComboBox
+        id: calidad
+        anchors.top: etCalidad.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 4
+        height: 20
+        @onOptionChange: modules.game_subastas.buscarPronto()
+
+      CheckBox
+        id: soloCD
+        anchors.top: calidad.bottom
+        anchors.left: parent.left
+        margin-top: 14
+        width: 164
+        text: Solo con compra directa
+        @onCheckChange: modules.game_subastas.buscarPronto()
+
+      SubBotonPri
+        id: botonBuscar
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        text-auto-resize: false
+        width: 86
+        text: Buscar
+        @onClick: modules.game_subastas.buscar(1)
+
+      SubBoton
+        id: botonLimpiar
+        anchors.bottom: parent.bottom
+        anchors.left: botonBuscar.right
+        anchors.right: parent.right
+        margin-left: 8
+        text-auto-resize: false
+        text: Limpiar
+        @onClick: modules.game_subastas.limpiarFiltros()
+
+    SubLineaV
+      id: rayaFiltros
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.left: filtros.right
+
+    Panel
+      id: tabla
+      anchors.top: parent.top
+      anchors.left: rayaFiltros.right
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+
+      Panel
+        id: cabecera
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        height: 24
+        background-color: $otmmo-surface
+
+        SubCabecera
+          id: colCompra
+          anchors.top: parent.top
+          anchors.right: parent.right
+          margin-right: 24
+          width: 92
+          text: Compra directa
+          @onClick: modules.game_subastas.ordenar('compra')
+
+        SubCabecera
+          id: colPuja
+          anchors.top: parent.top
+          anchors.right: colCompra.left
+          margin-right: 8
+          width: 92
+          text: Puja actual
+          @onClick: modules.game_subastas.ordenar('puja')
+
+        SubCabecera
+          id: colTiempo
+          anchors.top: parent.top
+          anchors.right: colPuja.left
+          margin-right: 8
+          width: 56
+          text: Tiempo
+          @onClick: modules.game_subastas.ordenar('tiempo')
+
+        SubCabecera
+          id: colNivel
+          anchors.top: parent.top
+          anchors.right: colTiempo.left
+          margin-right: 8
+          width: 40
+          text: Nv
+          @onClick: modules.game_subastas.ordenar('nivel')
+
+        SubCabecera
+          id: colNombre
+          anchors.top: parent.top
+          anchors.left: parent.left
+          anchors.right: colNivel.left
+          margin-left: 12
+          margin-right: 18
+          text-align: left
+          text: Objeto
+          @onClick: modules.game_subastas.ordenar('nombre')
+
+      SubLinea
+        id: rayaCabecera
+        anchors.top: cabecera.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+
+      Panel
+        id: pie
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        height: 48
+        background-color: $otmmo-surface
+
+        Label
+          id: elegidaNombre
+          anchors.top: parent.top
+          anchors.left: parent.left
+          margin-top: 8
+          margin-left: 12
+          width: 170
+          height: 16
+          ttf-font: $otmmo-font-strong
+          ttf-font-size: $otmmo-size-sm
+          color: $otmmo-text
+          text: Elige una subasta
+
+        Label
+          id: elegidaMinima
+          anchors.top: elegidaNombre.bottom
+          anchors.left: elegidaNombre.left
+          width: 170
+          height: 16
+          ttf-font: $otmmo-font
+          ttf-font-size: $otmmo-size-sm
+          color: $otmmo-text-2
+
+        SubNumero
+          id: oro
+          anchors.right: parent.right
+          anchors.verticalCenter: parent.verticalCenter
+          margin-right: 12
+          width: 90
+          color: $otmmo-accent
+
+        SubTexto
+          id: etOro
+          anchors.right: oro.left
+          anchors.verticalCenter: parent.verticalCenter
+          margin-right: 6
+          ttf-font: $otmmo-font-num
+          color: $otmmo-text
+          text: Oro
+
+        SubBoton
+          id: botonComprar
+          anchors.right: etOro.left
+          anchors.verticalCenter: parent.verticalCenter
+          margin-right: 16
+          text: Comprar ya
+          @onClick: modules.game_subastas.comprar()
+
+        SubBotonPri
+          id: botonPujar
+          anchors.right: botonComprar.left
+          anchors.verticalCenter: parent.verticalCenter
+          margin-right: 8
+          text: Pujar
+          @onClick: modules.game_subastas.pujar()
+
+        SubCampoNum
+          id: monto
+          anchors.right: botonPujar.left
+          anchors.verticalCenter: parent.verticalCenter
+          margin-right: 8
+          width: 96
+
+      SubLinea
+        id: rayaPie
+        anchors.bottom: pie.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+
+      Panel
+        id: paginas
+        anchors.bottom: rayaPie.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        height: 28
+
+        Label
+          id: cuenta
+          anchors.left: parent.left
+          anchors.verticalCenter: parent.verticalCenter
+          margin-left: 12
+          ttf-font: $otmmo-font-num
+          ttf-font-size: $otmmo-size-xs
+          color: $otmmo-text-2
+          text-auto-resize: true
+
+        SubFlecha
+          id: siguiente
+          anchors.right: parent.right
+          anchors.verticalCenter: parent.verticalCenter
+          margin-right: 8
+          @onClick: modules.game_subastas.cambiarPagina(1)
+
+        Label
+          id: pagina
+          anchors.right: siguiente.left
+          anchors.verticalCenter: parent.verticalCenter
+          ttf-font: $otmmo-font-num
+          ttf-font-size: $otmmo-size-xs
+          color: $otmmo-text-2
+          text-auto-resize: true
+          text: 1 / 1
+
+        SubFlecha
+          id: anterior
+          anchors.right: pagina.left
+          anchors.verticalCenter: parent.verticalCenter
+          @onClick: modules.game_subastas.cambiarPagina(-1)
+
+        Label
+          id: aviso
+          anchors.left: cuenta.right
+          anchors.right: anterior.left
+          anchors.verticalCenter: parent.verticalCenter
+          margin-left: 12
+          margin-right: 12
+          text-align: center
+          ttf-font: $otmmo-font
+          ttf-font-size: $otmmo-size-xs
+          color: $otmmo-accent
+
+      SubLinea
+        id: rayaPaginas
+        anchors.bottom: paginas.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+
+      SubLista
+        id: lista
+        anchors.top: rayaCabecera.bottom
+        anchors.left: parent.left
+        anchors.right: listaScroll.left
+        anchors.bottom: rayaPaginas.top
+        border-width: 0
+        vertical-scrollbar: listaScroll
+
+      VerticalScrollBar
+        id: listaScroll
+        anchors.top: rayaCabecera.bottom
+        anchors.bottom: rayaPaginas.top
+        anchors.right: parent.right
+        step: 36
+        pixels-scroll: true
+
+      Label
+        id: vacio
+        anchors.centerIn: lista
+        ttf-font: $otmmo-font
+        ttf-font-size: $otmmo-size-sm
+        color: $otmmo-text-2
+        text-auto-resize: true
+        text: Nada coincide con la búsqueda.
+        visible: false
+
+  // ---------------------------------------------------------------- VENDER
+  Panel
+    id: panelVender
+    anchors.top: rayaTabs.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    visible: false
+
+    Panel
+      id: bolsa
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.bottom: parent.bottom
+      width: 300
+      padding-top: 12
+      padding-right: 12
+
+      SubEtiqueta
+        id: etMochila
+        anchors.top: parent.top
+        anchors.left: parent.left
+        text: Tu mochila
+
+      SubCampo
+        id: filtroMochila
+        anchors.top: etMochila.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 8
+        placeholder: Filtrar...
+        placeholder-color: $otmmo-text-2
+        @onTextChange: modules.game_subastas.mostrarMochila()
+
+      SubLista
+        id: mochila
+        anchors.top: filtroMochila.bottom
+        anchors.left: parent.left
+        anchors.right: mochilaScroll.left
+        anchors.bottom: parent.bottom
+        margin-top: 12
+        vertical-scrollbar: mochilaScroll
+
+      VerticalScrollBar
+        id: mochilaScroll
+        anchors.top: mochila.top
+        anchors.bottom: mochila.bottom
+        anchors.right: parent.right
+        step: 36
+        pixels-scroll: true
+
+      Label
+        id: mochilaVacia
+        anchors.centerIn: mochila
+        ttf-font: $otmmo-font
+        ttf-font-size: $otmmo-size-sm
+        color: $otmmo-text-2
+        text-auto-resize: true
+        text: No llevas nada que se pueda subastar.
+        visible: false
+
+    SubLineaV
+      id: rayaBolsa
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.left: bolsa.right
+
+    Panel
+      id: form
+      anchors.top: parent.top
+      anchors.left: rayaBolsa.right
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      padding-top: 12
+      padding-left: 12
+
+      SubIcono
+        id: pickIcono
+        anchors.top: parent.top
+        anchors.left: parent.left
+        size: 40 40
+
+      Label
+        id: pickNombre
+        anchors.top: pickIcono.top
+        anchors.left: pickIcono.right
+        anchors.right: parent.right
+        margin-top: 2
+        margin-left: 12
+        height: 18
+        ttf-font: $otmmo-font-strong
+        ttf-font-size: $otmmo-size-lg
+        color: $otmmo-text
+        text: Elige un objeto de tu mochila
+
+      Label
+        id: pickSub
+        anchors.top: pickNombre.bottom
+        anchors.left: pickNombre.left
+        anchors.right: parent.right
+        margin-top: 2
+        height: 14
+        ttf-font: $otmmo-font
+        ttf-font-size: $otmmo-size-xs
+        color: $otmmo-text-2
+
+      SubLinea
+        id: rayaPick
+        anchors.top: pickIcono.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 12
+
+      SubEtiqueta
+        id: etDuracion
+        anchors.top: rayaPick.bottom
+        anchors.left: parent.left
+        margin-top: 12
+        text: Duración
+
+      SubSegmento
+        id: h12
+        anchors.top: etDuracion.bottom
+        anchors.left: parent.left
+        margin-top: 4
+        width: 158
+        text: 12 h
+        @onClick: modules.game_subastas.duracion(12)
+
+      SubSegmento
+        id: h24
+        anchors.top: h12.top
+        anchors.left: h12.right
+        margin-left: 4
+        width: 158
+        text: 24 h
+        @onClick: modules.game_subastas.duracion(24)
+
+      SubSegmento
+        id: h48
+        anchors.top: h12.top
+        anchors.left: h24.right
+        anchors.right: parent.right
+        margin-left: 4
+        text: 48 h
+        @onClick: modules.game_subastas.duracion(48)
+
+      SubEtiqueta
+        id: etIni
+        anchors.top: h12.bottom
+        anchors.left: parent.left
+        margin-top: 12
+        text: Puja inicial
+
+      SubCampoNum
+        id: ini
+        anchors.top: etIni.bottom
+        anchors.left: parent.left
+        margin-top: 4
+        width: 190
+        @onTextChange: modules.game_subastas.calcular()
+
+      SubEtiqueta
+        id: etCD
+        anchors.top: etIni.top
+        anchors.left: ini.right
+        margin-left: 12
+        text: Compra directa (opcional)
+
+      SubCampoNum
+        id: cd
+        anchors.top: ini.top
+        anchors.left: etCD.left
+        width: 190
+        @onTextChange: modules.game_subastas.calcular()
+
+      SubEtiqueta
+        id: etCantidad
+        anchors.top: etIni.top
+        anchors.left: cd.right
+        anchors.right: parent.right
+        margin-left: 12
+        text: Cantidad
+
+      SubCampoNum
+        id: cantidad
+        anchors.top: ini.top
+        anchors.left: etCantidad.left
+        anchors.right: parent.right
+        @onTextChange: modules.game_subastas.calcular()
+
+      Panel
+        id: resumen
+        anchors.top: ini.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 12
+        height: 80
+        padding: 8 12
+        background-color: $otmmo-bg
+        border-width: 1
+        border-color: $otmmo-border
+
+        SubResumenFila
+          id: filaDeposito
+          anchors.top: parent.top
+          anchors.left: parent.left
+          anchors.right: parent.right
+
+        SubResumenFila
+          id: filaComision
+          anchors.top: filaDeposito.bottom
+          anchors.left: parent.left
+          anchors.right: parent.right
+          margin-top: 4
+
+        SubLinea
+          id: rayaResumen
+          anchors.top: filaComision.bottom
+          anchors.left: parent.left
+          anchors.right: parent.right
+          margin-top: 6
+
+        SubResumenFila
+          id: filaTras
+          anchors.top: rayaResumen.bottom
+          anchors.left: parent.left
+          anchors.right: parent.right
+          margin-top: 5
+
+      Label
+        id: historial
+        anchors.top: resumen.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 12
+        height: 16
+        ttf-font: $otmmo-font
+        ttf-font-size: $otmmo-size-sm
+        color: $otmmo-text-2
+
+      Label
+        id: problema
+        anchors.top: historial.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 4
+        height: 32
+        text-wrap: true
+        ttf-font: $otmmo-font
+        ttf-font-size: $otmmo-size-sm
+        color: $otmmo-warn
+
+      SubBotonPri
+        id: publicar
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        text: Publicar subasta
+        @onClick: modules.game_subastas.publicar()
+
+      Label
+        id: limite
+        anchors.left: publicar.right
+        anchors.right: parent.right
+        anchors.verticalCenter: publicar.verticalCenter
+        margin-left: 8
+        height: 16
+        ttf-font: $otmmo-font
+        ttf-font-size: $otmmo-size-xs
+        color: $otmmo-text-2
+
+  // ---------------------------------------------------------------- MIS SUBASTAS
+  Panel
+    id: panelMis
+    anchors.top: rayaTabs.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    visible: false
+
+    Panel
+      id: cabecera
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      height: 24
+      background-color: $otmmo-surface
+
+      SubCabeceraFija
+        id: colCompra
+        anchors.top: parent.top
+        anchors.right: parent.right
+        margin-right: 24
+        width: 92
+        text: Compra directa
+
+      SubCabeceraFija
+        id: colPuja
+        anchors.top: parent.top
+        anchors.right: colCompra.left
+        margin-right: 8
+        width: 92
+        text: Puja actual
+
+      SubCabeceraFija
+        id: colTiempo
+        anchors.top: parent.top
+        anchors.right: colPuja.left
+        margin-right: 8
+        width: 56
+        text: Tiempo
+
+      SubCabeceraFija
+        id: colEstado
+        anchors.top: parent.top
+        anchors.right: colTiempo.left
+        margin-right: 8
+        width: 70
+        text-align: left
+        text: Estado
+
+      SubCabeceraFija
+        id: colNombre
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: colEstado.left
+        margin-left: 12
+        text-align: left
+        text: Objeto
+
+    SubLinea
+      id: rayaCabecera
+      anchors.top: cabecera.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+
+    Panel
+      id: pie
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      height: 48
+      background-color: $otmmo-surface
+
+      Label
+        id: info
+        anchors.left: parent.left
+        anchors.right: cancelar.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 12
+        margin-right: 12
+        height: 16
+        ttf-font: $otmmo-font
+        ttf-font-size: $otmmo-size-sm
+        color: $otmmo-text-2
+        text: Lo vendido y lo devuelto llega por correo, sin esperas.
+
+      SubBoton
+        id: cancelar
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-right: 12
+        text: Cancelar subasta
+        @onClick: modules.game_subastas.cancelar()
+
+    SubLinea
+      id: rayaPie
+      anchors.bottom: pie.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+
+    SubLista
+      id: lista
+      anchors.top: rayaCabecera.bottom
+      anchors.left: parent.left
+      anchors.right: misScroll.left
+      anchors.bottom: rayaPie.top
+      border-width: 0
+      vertical-scrollbar: misScroll
+
+    VerticalScrollBar
+      id: misScroll
+      anchors.top: rayaCabecera.bottom
+      anchors.bottom: rayaPie.top
+      anchors.right: parent.right
+      step: 36
+      pixels-scroll: true
+
+    Label
+      id: vacio
+      anchors.centerIn: lista
+      ttf-font: $otmmo-font
+      ttf-font-size: $otmmo-size-sm
+      color: $otmmo-text-2
+      text-auto-resize: true
+      text: No tienes subastas ni pujas en curso.
+      visible: false

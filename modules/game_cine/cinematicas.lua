@@ -1,0 +1,49 @@
+-- OT-MMO: cinemáticas con ilustraciones (las pinta cinematica.lua). Datos, no código: una entrada por id.
+-- El servidor solo manda el id (server/scripts/cinematica.lua, opcode 107 «I|id»); imágenes y textos viven aquí.
+--   musica   = pista de data/sounds sin extensión (p. ej. 'cinematicas/vigilia'); si el archivo no existe, en silencio
+--   carpeta  = carpeta de las ilustraciones (320x180, se escalan por entero sin suavizar)
+--   escenas  = { { img = '01', lugar = 'rótulo opcional', musica = 'cambia la pista', cajas = { 'texto', ... } } }
+--   final    = cartel al terminar { titulo, sub } (opcional)
+-- Para dungeons y raids: Cinematicas['cripta'] = { carpeta = '/images/cine/cripta', escenas = { ... } } y en el
+-- servidor Cinematica.reproducir(jugadores, 'cripta'). Textos: sin guiones largos ni puntos suspensivos de un carácter (la fuente no los tiene).
+Cinematicas = Cinematicas or {}
+
+-- Diseño: vault OT-MMO/cinematicas/creacion-personaje.md. Narrador anónimo, una sola para todos los pueblos.
+Cinematicas['creacion'] = {
+    titulo = 'La luz de Vigilia',
+    carpeta = '/images/cine/creacion',
+    musica = 'startup', -- el tema del login (Leap into Eternity, CC-BY; créditos en la web)
+    escenas = {
+        { img = '01', lugar = 'Cabo de Vigilia', cajas = {
+            'En el extremo este de la isla, un faro sigue encendido.',
+            'Nadie recuerda quién lo encendió por primera vez.',
+        } },
+        { img = '02', lugar = 'Vigilia', cajas = {
+            'Vigilia es un puerto. Se vende pescado, se levantan casas, se forjan armas.',
+            'La vida continúa.',
+        } },
+        { img = '03', lugar = 'Los muelles', cajas = {
+            'Los pescadores temen la niebla.',
+            'Los mercaderes desconfían de los caminos de montaña.',
+        } },
+        { img = '04', lugar = 'Más allá del mar', cajas = {
+            'Los ancianos cuentan que una noche se apagaron ocho fuegos más allá del mar.',
+            'Sus torres siguen en pie, oscuras. Nadie se pone de acuerdo en por qué.',
+            'Y sobre todas ellas, en lo más alto, se alza la Ciudadela del Faro Muerto.',
+            'Dicen que algún día alguien subirá hasta su cima y la recuperará.',
+        } },
+        { img = '05', lugar = 'El cargamento', cajas = {
+            'Llegan cargamentos con marcas de nueve rayos que nadie sabe leer.',
+            'Y el faro pide cuidados que sus propios fareros apenas comprenden.',
+        } },
+        { img = '06', lugar = 'La llegada', cajas = {
+            'Y tú llegas, como llegan todos: con poco equipaje y muchas preguntas.',
+            'Alguien tiene que seguir caminando hacia el faro.',
+        } },
+        { img = '07', lugar = 'El último faro', cajas = {
+            'El último faro sigue encendido.',
+            'Por ahora.',
+        } },
+    },
+    final = { titulo = 'VALDREN', sub = 'El último faro' },
+}

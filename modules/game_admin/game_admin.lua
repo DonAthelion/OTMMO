@@ -5,7 +5,8 @@
 -- («Q|<accion>|<id>|<i>» -> «L|lista» / «D|detalle»); Artículos, el menú creativo de objetos («A|<pestaña>|<página>|
 -- <texto>» -> «I|página», «T|<id>|<cantidad>|<calidad>» para dárselos); Hechizos, réplica del libro con Bloquear /
 -- Desbloquear («H|lista», «H|1|nombre», «H|0|nombre»); Talentos, el árbol sin reglas («R|estado», «R|rama|id»,
--- «R|rango|id|n», «R|vaciar»). El servidor revalida y aplica todo.
+-- «R|rango|id|n», «R|vaciar»); Anuncios, el banner a todo el servidor («W|lista», «W|crear|…», «W|cancelar|id» ->
+-- «W|json»; los hace server/scripts/anuncios.lua). El servidor revalida y aplica todo.
 local OPCODE = 140
 local NIVEL_MAX = 100 -- tope del juego (server/canary/data/events/scripts/player.lua)
 
@@ -16,11 +17,13 @@ local TARJETAS = {
     { 'articulos', 'Artículos' },
     { 'hechizos', 'Hechizos' },
     { 'talentos', 'Talentos' },
+    { 'anuncios', 'Anuncios' },
 }
 
 adminController = Controller:new()
 
 local ventana, ventanaPj, ventanaMi, ventanaAr, ventanaHe, ventanaTa = nil, nil, nil, nil, nil, nil
+local ventanaAn = nil
 local esGM = false
 local sincronizando = false -- evita el eco barra <-> input
 
@@ -1034,18 +1037,167 @@ function toggleTalentos()
     enviar('R|estado')
 end
 
+-- Anuncios -----------------------------------------------------------------------------------------------------------
+-- Formulario del banner (anuncios.otui). Se manda «W|crear|tipo|duración|sonido|destino|valor|cuenta_min|hora|repetir|
+-- cada_min|durante_h|título|texto»; el servidor valida (los mismos límites que el panel web) y responde «W|{ok, msg,
+-- lista, zonas, ahora}». Las horas son de Mazatlán, como en el panel.
+local AN_TIPOS = { { 'aviso', 'Aviso' }, { 'evento', 'Evento' }, { 'mantenimiento', 'Mantenimiento' }, { 'celebracion', 'Celebración' } }
+local AN_DURACION = { aviso = 8, evento = 10, mantenimiento = 10, celebracion = 8 }
+local AN_SONIDO = { aviso = 'campana', evento = 'cuerno', mantenimiento = 'alerta', celebracion = 'fanfarria' }
+local AN_SONIDOS = { { 'Ninguno', '' }, { 'Fanfarria', 'fanfarria' }, { 'Campana', 'campana' }, { 'Acierto', 'acierto' },
+    { 'Alerta', 'alerta' }, { 'Cuerno', 'cuerno' } }
+local AN_ESTADO = { pendiente = 'Programado', emitido = 'Emitido', cancelado = 'Cancelado', caducado = 'Caducado' }
+local an = { tipo = 'aviso', zonas = false }
+
+local function datoDe(combo)
+    local o = combo:getCurrentOption()
+    return o and o.data or ''
+end
+
+local function sinBarras(t)
+    return (t or ''):gsub('|', '/'):gsub('^%s+', ''):gsub('%s+$', '')
+end
+
+local function pintarCamposAn()
+    for _, b in ipairs(ventanaAn.tipos:getChildren()) do
+        b:setOn(b:getId() == an.tipo)
+    end
+    local mant = an.tipo == 'mantenimiento'
+    ventanaAn.cuenta:setEnabled(mant)
+    if not mant then ventanaAn.cuenta:setText('') end
+    local d = datoDe(ventanaAn.destino)
+    ventanaAn.nivel:setVisible(d == 'nivel')
+    ventanaAn.zona:setVisible(d == 'zona')
+    ventanaAn.hora:setVisible(datoDe(ventanaAn.cuando) == 'hora')
+    local r = datoDe(ventanaAn.repetir)
+    ventanaAn.cada:setVisible(r == 'intervalo')
+    ventanaAn.durante:setVisible(r == 'intervalo')
+end
+
+local function elegirTipoAn(id)
+    an.tipo = id
+    ventanaAn.duracion:setText(tostring(AN_DURACION[id]))
+    ventanaAn.sonido:setCurrentOptionByData(AN_SONIDO[id], true)
+    pintarCamposAn()
+end
+
+local function recibirAnuncios(d)
+    if type(d.zonas) == 'table' and not an.zonas and #d.zonas > 0 then
+        an.zonas = true
+        ventanaAn.zona:clearOptions()
+        for _, z in ipairs(d.zonas) do ventanaAn.zona:addOption(z, z) end
+    end
+    if d.ahora then ventanaAn.reloj:setText('Ahora son las ' .. d.ahora .. ' (Mazatlán)') end
+    if d.msg and d.msg ~= '' then
+        ventanaAn.estado:setText(d.msg)
+        ventanaAn.estado:setColor(d.ok and OtmmoTheme.color.ok or OtmmoTheme.color.errorText)
+        if d.ok then
+            ventanaAn.titulo:setText('')
+            ventanaAn.texto:setText('')
+        end
+    end
+    ventanaAn.lista:destroyChildren()
+    for i, f in ipairs(d.lista or {}) do
+        if i > 5 then break end -- caben 5; el resto, en el panel web
+        local w = g_ui.createWidget('AdmAnFila', ventanaAn.lista)
+        local tipo = f[2]
+        for _, t in ipairs(AN_TIPOS) do if t[1] == f[2] then tipo = t[2] end end
+        w.titulo:setText(tipo .. '  \183  ' .. tostring(f[3]))
+        w.info:setText((AN_ESTADO[f[4]] or f[4]) .. (f[5] ~= '' and ('  \183  ' .. f[5]) or '') .. '  \183  ' .. tostring(f[6]))
+        w.cancelar:setVisible(f[4] == 'pendiente')
+        w.cancelar.onClick = function()
+            confirmar('Cancelar anuncio', 'No se volverá a emitir: ' .. tostring(f[3]), function() enviar('W|cancelar|' .. f[1]) end)
+        end
+    end
+end
+
+local function enviarAnuncio()
+    local titulo = sinBarras(ventanaAn.titulo:getText())
+    if titulo == '' then
+        ventanaAn.estado:setColor(OtmmoTheme.color.errorText)
+        return ventanaAn.estado:setText('Falta el título.')
+    end
+    local d = datoDe(ventanaAn.destino)
+    local valor = d == 'nivel' and ventanaAn.nivel:getText() or d == 'zona' and datoDe(ventanaAn.zona) or ''
+    local hora = datoDe(ventanaAn.cuando) == 'hora' and ventanaAn.hora:getText() or ''
+    local r = datoDe(ventanaAn.repetir)
+    local campos = { an.tipo, ventanaAn.duracion:getText(), datoDe(ventanaAn.sonido), d, sinBarras(valor),
+        ventanaAn.cuenta:getText(), hora, r, r == 'intervalo' and ventanaAn.cada:getText() or '',
+        r == 'intervalo' and ventanaAn.durante:getText() or '', titulo, sinBarras(ventanaAn.texto:getText()) }
+    local function mandar()
+        ventanaAn.estado:setText('Enviando...')
+        ventanaAn.estado:setColor(OtmmoTheme.color.text2)
+        enviar('W|crear|' .. table.concat(campos, '|'))
+    end
+    -- como en el panel: confirmar el mantenimiento y lo que va a todos sin filtro
+    if an.tipo == 'mantenimiento' or d == 'todos' then
+        return confirmar('Enviar anuncio', (d == 'todos' and 'Lo verán todos los jugadores en línea.' or 'Anuncio de mantenimiento.') ..
+            ' ¿Enviar?', mandar)
+    end
+    mandar()
+end
+
+local function montarAnuncios()
+    for _, t in ipairs(AN_TIPOS) do
+        local b = g_ui.createWidget('AdmAnTipo', ventanaAn.tipos)
+        b:setId(t[1])
+        b:setText(t[2])
+        b.onClick = function() elegirTipoAn(t[1]) end
+    end
+    for _, s in ipairs(AN_SONIDOS) do ventanaAn.sonido:addOption(s[1], s[2]) end
+    ventanaAn.destino:addOption('Todos', 'todos')
+    ventanaAn.destino:addOption('Nivel mínimo', 'nivel')
+    ventanaAn.destino:addOption('Zona', 'zona')
+    ventanaAn.cuando:addOption('Ahora', 'ahora')
+    ventanaAn.cuando:addOption('A una hora', 'hora')
+    ventanaAn.repetir:addOption('Una vez', 'no')
+    ventanaAn.repetir:addOption('Cada día', 'diario')
+    ventanaAn.repetir:addOption('Cada N minutos', 'intervalo')
+    for _, c in ipairs({ ventanaAn.destino, ventanaAn.cuando, ventanaAn.repetir }) do
+        c.onOptionChange = pintarCamposAn
+    end
+    ventanaAn.probar.onClick = function()
+        local s = datoDe(ventanaAn.sonido)
+        if s ~= '' and g_sounds then
+            pcall(function() g_sounds.getChannel(SoundChannels.SoundUI):play('/sounds/anuncios/' .. s .. '.ogg', 0, 1.0, 1.0) end)
+        end
+    end
+    ventanaAn.enviar.onClick = enviarAnuncio
+    elegirTipoAn('aviso')
+end
+
+function toggleAnuncios()
+    if not ventanaAn or not esGM then
+        return
+    end
+    if ventanaAn:isVisible() then
+        return ventanaAn:hide()
+    end
+    ventanaAn:show()
+    ventanaAn:raise()
+    ventanaAn:focus()
+    ventanaAn.estado:setText('')
+    enviar('W|lista')
+end
+
 local ACCIONES = {
     personaje = togglePersonaje,
     misiones = toggleMisiones,
     articulos = toggleArticulos,
     hechizos = toggleHechizos,
     talentos = toggleTalentos,
+    anuncios = toggleAnuncios,
 }
 
 local function onOpcode(protocol, opcode, buffer)
     local tipo = buffer:sub(1, 2)
     if tipo == 'C|' then
         return recibirClase(buffer:sub(3))
+    end
+    if tipo == 'W|' and ventanaAn then
+        local ok, d = pcall(json.decode, buffer:sub(3))
+        if ok and type(d) == 'table' then recibirAnuncios(d) end
+        return
     end
     if tipo == 'U|' and ventanaAr then
         local ok, d = pcall(json.decode, buffer:sub(3))
@@ -1073,6 +1225,7 @@ local function onOpcode(protocol, opcode, buffer)
         if ventanaAr then ventanaAr:hide() end
         if ventanaHe then ventanaHe:hide() end
         if ventanaTa then ventanaTa:hide() end
+        if ventanaAn then ventanaAn:hide() end
     end
     avisarHud()
 end
@@ -1085,18 +1238,21 @@ function adminController:onInit()
     ventanaAr = g_ui.displayUI('articulos')
     ventanaHe = g_ui.displayUI('hechizos')
     ventanaTa = g_ui.displayUI('talentos')
+    ventanaAn = g_ui.displayUI('anuncios')
     OtmmoVentanas.recordar(ventana, 'admin')
     OtmmoVentanas.recordar(ventanaPj, 'adminPersonaje')
     OtmmoVentanas.recordar(ventanaMi, 'adminMisiones')
     OtmmoVentanas.recordar(ventanaAr, 'adminArticulos')
     OtmmoVentanas.recordar(ventanaHe, 'adminHechizos')
     OtmmoVentanas.recordar(ventanaTa, 'adminTalentos')
+    OtmmoVentanas.recordar(ventanaAn, 'adminAnuncios')
     ventana:hide()
     ventanaPj:hide()
     ventanaMi:hide()
     ventanaAr:hide()
     ventanaHe:hide()
     ventanaTa:hide()
+    ventanaAn:hide()
     for _, t in ipairs(TARJETAS) do
         local w = g_ui.createWidget('AdminTarjeta', ventana.tarjetas)
         w:setId(t[1])
@@ -1111,6 +1267,7 @@ function adminController:onInit()
     montarArticulos()
     montarHechizos()
     montarTalentos()
+    montarAnuncios()
     -- Optional build stamp: missing on older Windows packages. Avoid raising a
     -- native exception just to detect an absent file (LuaJIT/Win64 unwinding).
     local version = 'sin sello (compilado a mano)'
@@ -1144,6 +1301,7 @@ function adminController:onGameEnd()
     if ventanaAr then ventanaAr:hide() end
     if ventanaHe then ventanaHe:hide() end
     if ventanaTa then ventanaTa:hide() end
+    if ventanaAn then ventanaAn:hide() end
     avisarHud()
 end
 
@@ -1152,8 +1310,9 @@ function adminController:onTerminate()
     filas, misiones, elegida = {}, {}, nil
     removeEvent(art.buscando)
     removeEvent(ta.reintento)
-    for _, w in ipairs({ ventana, ventanaPj, ventanaMi, ventanaAr, ventanaHe, ventanaTa }) do
+    for _, w in ipairs({ ventana, ventanaPj, ventanaMi, ventanaAr, ventanaHe, ventanaTa, ventanaAn }) do
         if w then w:destroy() end
     end
-    ventana, ventanaPj, ventanaMi, ventanaAr, ventanaHe, ventanaTa = nil, nil, nil, nil, nil, nil
+    ventana, ventanaPj, ventanaMi, ventanaAr, ventanaHe, ventanaTa, ventanaAn = nil, nil, nil, nil, nil, nil, nil
+    an.zonas = false
 end

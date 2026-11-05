@@ -1,0 +1,9 @@
+Module
+  name: game_subastas
+  description: OT-MMO - casa de subastas de Vigilia (pujas entre jugadores)
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_subastas ]
+  @onLoad: subastasController:init()
+  @onUnload: subastasController:terminate()

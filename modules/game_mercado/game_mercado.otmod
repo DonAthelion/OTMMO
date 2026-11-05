@@ -1,9 +1,0 @@
-Module
-  name: game_mercado
-  description: OT-MMO - mercado de Refugio (ventas entre jugadores)
-  author: Equipo OT-MMO
-  website: https://cacas.duckhosting.com.mx/ot/
-  sandboxed: true
-  scripts: [ game_mercado ]
-  @onLoad: mercadoController:init()
-  @onUnload: mercadoController:terminate()

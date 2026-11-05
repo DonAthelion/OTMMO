@@ -1,0 +1,79 @@
+// OT-MMO: banner de anuncio del servidor (opcode 147, server/scripts/anuncios.lua). Arriba al centro del mapa, 16 px bajo
+// el borde (el cartel de zona de game_zonas va más abajo, a 90 px: no chocan). Phantom: nunca tapa clics del mapa.
+// Guía de diseño: caja bg al 92 %, borde de 1 px teñido con el color del tipo (SIN franja lateral), esquina 3 px,
+// etiqueta pequeña del tipo en su color, título 18 semibold, texto 13 en text-2 (hasta 2-3 líneas), cuenta atrás en
+// geistmono a la derecha (solo mantenimiento) y barra fina de 2 px abajo que se vacía con el tiempo. Sin brillo ni serif.
+// Colores, alto y animación los pone game_anuncios.lua.
+AnuncioBanner < UIWidget
+  size: 520 84
+  phantom: true
+  focusable: false
+  visible: false
+  background-color: #10161CEB
+  border-width: 1
+  border-color: $otmmo-border
+
+  Label
+    id: tipo
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 12
+    margin-left: 16
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: cuenta
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 14
+    margin-right: 16
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-xl
+    color: $otmmo-error-text
+    text-auto-resize: true
+    visible: false
+    phantom: true
+
+  Label
+    id: titulo
+    anchors.top: tipo.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 2
+    margin-left: 16
+    margin-right: 16
+    height: 22
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-xl
+    color: $otmmo-text
+    phantom: true
+
+  Label
+    id: texto
+    anchors.top: titulo.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 4
+    margin-left: 16
+    margin-right: 16
+    height: 17
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-md
+    color: $otmmo-text-2
+    text-wrap: true
+    text-align: topLeft
+    phantom: true
+
+  UIWidget
+    id: barra
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    margin-bottom: 1
+    margin-left: 1
+    size: 518 2
+    background-color: $otmmo-accent
+    phantom: true

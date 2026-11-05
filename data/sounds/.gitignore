@@ -2,3 +2,6 @@
 !.gitignore
 !README.md
 !startup.ogg
+!anuncios/
+!anuncios/*.ogg
+!anuncios/CREDITOS.md

@@ -1,0 +1,292 @@
+// Admin Panel > Anuncios: banner a todo el servidor (o por nivel / zona), ahora o a una hora, una vez o repetido. Lo
+// guarda y lo emite el servidor (anuncios.lua, «W|crear|…» por admin.lua); el mismo canal que el panel web
+// (/ot-admin/anuncios) y los reinicios. Abajo, lo programado (con Cancelar) y lo último enviado.
+
+// Elegir el tipo: botón de texto; el elegido con borde y texto oro (como las clases de Personaje).
+AdmAnTipo < UIButton
+  height: 26
+  width: 98
+  background-color: $otmmo-bg-2
+  border-width: 1
+  border-color: $otmmo-border
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text-2
+  change-cursor-image: true
+  cursor: pointer
+
+  $hover:
+    background-color: $otmmo-surface
+    color: $otmmo-text
+
+  $on:
+    background-color: $otmmo-surface
+    border-color: $otmmo-accent
+    color: $otmmo-accent
+
+AdmAnEtiqueta < GameTextMuted
+  ttf-font-size: $otmmo-size-xs
+  height: 14
+
+// Fila de la lista: tipo, título y cuándo; Cancelar solo en los pendientes.
+AdmAnFila < Panel
+  height: 30
+
+  GameText
+    id: titulo
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: cancelar.left
+    margin-right: 8
+    text-auto-resize: false
+    height: 15
+
+  GameTextSmall
+    id: info
+    anchors.top: titulo.bottom
+    anchors.left: parent.left
+    anchors.right: cancelar.left
+    margin-right: 8
+    height: 14
+
+  Button
+    id: cancelar
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    size: 72 22
+    text: Cancelar
+
+ValdrenVentana
+  id: ventanaAnuncios
+  size: 480 640
+  text: Anuncios
+  @onEscape: modules.game_admin.toggleAnuncios()
+
+  Panel
+    id: tipos
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 26
+    layout:
+      type: horizontalBox
+      spacing: 4
+
+  AdmAnEtiqueta
+    id: eTitulo
+    anchors.top: tipos.bottom
+    anchors.left: parent.left
+    margin-top: 12
+    text: Título (máx. 40)
+
+  TextEdit
+    id: titulo
+    anchors.top: eTitulo.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 4
+    height: 24
+    max-length: 40
+
+  AdmAnEtiqueta
+    id: eTexto
+    anchors.top: titulo.bottom
+    anchors.left: parent.left
+    margin-top: 8
+    text: Texto (máx. 160)
+
+  TextEdit
+    id: texto
+    anchors.top: eTexto.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 4
+    height: 24
+    max-length: 160
+
+  // Duración y sonido
+  AdmAnEtiqueta
+    id: eDuracion
+    anchors.top: texto.bottom
+    anchors.left: parent.left
+    margin-top: 8
+    text: Duración (s, 5-30)
+
+  TextEdit
+    id: duracion
+    anchors.top: eDuracion.bottom
+    anchors.left: parent.left
+    margin-top: 4
+    size: 64 24
+    max-length: 2
+
+  AdmAnEtiqueta
+    id: eSonido
+    anchors.top: eDuracion.top
+    anchors.left: sonido.left
+    text: Sonido
+
+  ComboBox
+    id: sonido
+    anchors.top: duracion.top
+    anchors.left: duracion.right
+    margin-left: 16
+    size: 140 24
+
+  Button
+    id: probar
+    anchors.verticalCenter: sonido.verticalCenter
+    anchors.left: sonido.right
+    margin-left: 6
+    size: 64 22
+    text: Probar
+
+  AdmAnEtiqueta
+    id: eCuenta
+    anchors.top: eDuracion.top
+    anchors.left: cuenta.left
+    text: Cuenta atrás (min)
+
+  TextEdit
+    id: cuenta
+    anchors.top: duracion.top
+    anchors.right: parent.right
+    size: 96 24
+    max-length: 2
+    tooltip: Solo mantenimiento: minutos hasta el reinicio (0 = sin cuenta atrás)
+
+  // Destinatarios
+  AdmAnEtiqueta
+    id: eDestino
+    anchors.top: duracion.bottom
+    anchors.left: parent.left
+    margin-top: 8
+    text: Destinatarios
+
+  ComboBox
+    id: destino
+    anchors.top: eDestino.bottom
+    anchors.left: parent.left
+    margin-top: 4
+    size: 140 24
+
+  TextEdit
+    id: nivel
+    anchors.top: destino.top
+    anchors.left: destino.right
+    margin-left: 8
+    size: 72 24
+    max-length: 4
+    placeholder: Nivel
+    visible: false
+
+  ComboBox
+    id: zona
+    anchors.top: destino.top
+    anchors.left: destino.right
+    anchors.right: parent.right
+    margin-left: 8
+    height: 24
+    menu-scroll: true
+    menu-height: 300
+    menu-scroll-step: 20
+    visible: false
+
+  // Cuándo y repetición (horas de Mazatlán, las del panel)
+  AdmAnEtiqueta
+    id: eCuando
+    anchors.top: destino.bottom
+    anchors.left: parent.left
+    margin-top: 8
+    text: Cuándo
+
+  ComboBox
+    id: cuando
+    anchors.top: eCuando.bottom
+    anchors.left: parent.left
+    margin-top: 4
+    size: 140 24
+
+  TextEdit
+    id: hora
+    anchors.top: cuando.top
+    anchors.left: cuando.right
+    margin-left: 8
+    size: 72 24
+    max-length: 5
+    placeholder: HH:MM
+    visible: false
+
+  GameTextSmall
+    id: reloj
+    anchors.verticalCenter: cuando.verticalCenter
+    anchors.left: hora.right
+    anchors.right: parent.right
+    margin-left: 8
+
+  AdmAnEtiqueta
+    id: eRepetir
+    anchors.top: cuando.bottom
+    anchors.left: parent.left
+    margin-top: 8
+    text: Repetir
+
+  ComboBox
+    id: repetir
+    anchors.top: eRepetir.bottom
+    anchors.left: parent.left
+    margin-top: 4
+    size: 140 24
+
+  TextEdit
+    id: cada
+    anchors.top: repetir.top
+    anchors.left: repetir.right
+    margin-left: 8
+    size: 72 24
+    max-length: 4
+    placeholder: Cada min
+    visible: false
+
+  TextEdit
+    id: durante
+    anchors.top: repetir.top
+    anchors.left: cada.right
+    margin-left: 8
+    size: 96 24
+    max-length: 3
+    placeholder: Durante h
+    visible: false
+
+  ValdrenBoton
+    id: enviar
+    anchors.top: repetir.bottom
+    anchors.left: parent.left
+    margin-top: 16
+    width: 112
+    text: Enviar
+
+  GameText
+    id: estado
+    anchors.verticalCenter: enviar.verticalCenter
+    anchors.left: enviar.right
+    anchors.right: parent.right
+    margin-left: 12
+
+  GameSection
+    id: tLista
+    anchors.top: enviar.bottom
+    anchors.left: parent.left
+    margin-top: 20
+    text: Programados y recientes
+
+  Panel
+    id: lista
+    anchors.top: tLista.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 8
+    layout:
+      type: verticalBox
+      spacing: 4

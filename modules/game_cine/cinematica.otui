@@ -1,0 +1,174 @@
+// OT-MMO: cinemática con ilustraciones a pantalla completa (estilo cutscene de SNES). La pinta cinematica.lua
+// con los datos de cinematicas.lua. Va SOBRE todo (hija de la raíz) y no es phantom: tapa el mapa y el HUD.
+RayaProgreso < UIWidget
+  size: 18 3
+  background-color: $otmmo-border-hover
+  phantom: true
+
+CinematicaCapa < UIWidget
+  anchors.fill: parent
+  background-color: $otmmo-bg
+  focusable: true
+  phantom: false
+
+  // La ilustración: 320x180 escalada por entero (nearest). El tamaño lo pone cinematica.lua.
+  UIWidget
+    id: imagen
+    anchors.centerIn: parent
+    size: 1280 720
+    image-smooth: false
+    phantom: true
+
+  // Progreso: una raya por ilustración (la actual con el acento).
+  UIWidget
+    id: progreso
+    anchors.top: imagen.top
+    anchors.left: imagen.left
+    margin: 24 0 0 24
+    size: 200 3
+    phantom: true
+    layout:
+      type: horizontalBox
+      spacing: 4
+
+  UIButton
+    id: saltar
+    anchors.top: imagen.top
+    anchors.right: imagen.right
+    margin: 16 16 0 0
+    height: 24
+    padding: 0 10
+    text-auto-resize: true
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text-2
+    background-color: #10161CD0
+    border-width: 1
+    border-color: $otmmo-border
+    $hover:
+      color: $otmmo-text
+      border-color: $otmmo-border-hover
+
+  // Caja de texto abajo: márgenes de 96/32 a 1280x720 (los escala cinematica.lua).
+  UIWidget
+    id: caja
+    anchors.bottom: imagen.bottom
+    anchors.left: imagen.left
+    anchors.right: imagen.right
+    margin: 0 96 32 96
+    height: 108
+    background-color: #10161CF0
+    border-width: 1
+    border-color: $otmmo-border
+    phantom: true
+
+    Label
+      id: etiqueta
+      anchors.bottom: parent.top
+      anchors.left: parent.left
+      margin-left: 20
+      margin-bottom: -1
+      height: 20
+      padding: 0 8
+      text-auto-resize: true
+      ttf-font: $otmmo-font-strong
+      ttf-font-size: $otmmo-size-sm
+      color: $otmmo-accent
+      background-color: $otmmo-surface
+      border-width: 1
+      border-color: $otmmo-border
+      phantom: true
+      visible: false
+
+    Label
+      id: texto
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin: 16 28 12 28
+      text-align: topLeft
+      ttf-font: $otmmo-font
+      ttf-font-size: $otmmo-size-xl
+      ttf-stroke: 1 #10161C
+      color: $otmmo-text
+      phantom: true
+
+    // «Continuar»: triángulo del acento que parpadea cuando el texto terminó.
+    UIWidget
+      id: continuar
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      margin: 0 16 12 0
+      size: 12 7
+      image-source: /images/cine/continuar
+      image-smooth: false
+      phantom: true
+      visible: false
+
+  // Medidor invisible con la misma fuente: corta las líneas ANTES de escribir (si no, las palabras saltan
+  // de línea mientras se escriben).
+  Label
+    id: medidor
+    anchors.top: parent.top
+    anchors.left: parent.left
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-xl
+    text-auto-resize: true
+    phantom: true
+    opacity: 0
+
+  // Velo negro para los fundidos entre ilustraciones.
+  UIWidget
+    id: velo
+    anchors.fill: parent
+    background-color: #000000
+    phantom: true
+    opacity: 1
+
+  // Cartel final: separador fino, título y subtítulo (como el «T|» de game_cine).
+  UIWidget
+    id: final
+    anchors.centerIn: parent
+    size: 640 110
+    phantom: true
+    visible: false
+
+    UIWidget
+      id: linea1
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      size: 360 1
+      background-color: $otmmo-border-hover
+      phantom: true
+
+    Label
+      id: nombre
+      anchors.top: linea1.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 12
+      ttf-font: $otmmo-font-strong
+      ttf-font-size: 32
+      color: $otmmo-text
+      text-auto-resize: true
+      phantom: true
+
+    Label
+      id: sub
+      anchors.top: nombre.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 4
+      ttf-font: $otmmo-font
+      ttf-font-size: $otmmo-size-lg
+      color: $otmmo-text-2
+      text-auto-resize: true
+      phantom: true
+
+    UIWidget
+      id: linea2
+      anchors.top: sub.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 12
+      size: 360 1
+      background-color: $otmmo-border-hover
+      phantom: true
