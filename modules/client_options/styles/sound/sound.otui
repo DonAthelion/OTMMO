@@ -89,6 +89,26 @@ UIWidget
     anchors.right: parent.right
     anchors.top: prev.bottom
     margin-top: 7
+    height: 25
+    OptionScaleScroll
+      id: soundClima
+      margin-top: 2
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      &minimumScrollValue: 0
+      &maximumScrollValue: 100
+      &scrollSize: 21
+      margin-left: -15
+      @onSetup: |
+        local value = modules.client_options.getOption('soundClima')
+        self:setText(('Clima: %d %%'):format(value))
+
+  SmallReversedQtPanel
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 7
     height: 55
 
     OptionScaleScroll

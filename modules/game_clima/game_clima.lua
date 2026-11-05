@@ -5,7 +5,7 @@
 --     las mueve en C++, sin widgets por gota (barato también en el cliente web);
 --   · un velo de color (tormenta más oscura) y, en niebla y ventisca, un velo lechoso más espeso en los bordes;
 --   · el destello y el relámpago del rayo; destellos lejanos sueltos en tormenta;
---   · el sonido de ambiente en bucle (data/sounds/clima, CC0) en su propio canal, al volumen de «Ambience»;
+--   · el sonido de ambiente en bucle (data/sounds/clima, CC0) en su propio canal, al volumen de Opciones > Sonido > «Clima»;
 --   · un icono del clima junto al nombre de la zona del minimapa (el asa «moverMapa» que rotula game_zonas).
 -- Opción (Opciones > Gráficos > Efectos > Clima): 0 apagado, 1 bajo, 2 medio, 3 alto. Apagado solo quita lo que se ve y
 -- se oye: los efectos de juego (ventisca, rayos, niebla) los aplica el servidor igual.
@@ -96,7 +96,7 @@ end
 local function volumenAmbiente()
     local ok, v = pcall(function()
         local o = modules.client_options
-        return (o.getOption('soundAmbience') or 100) / 100 * (o.getOption('soundMaster') or 100) / 100
+        return (o.getOption('soundClima') or 100) / 100 * (o.getOption('soundMaster') or 100) / 100
     end)
     return ok and v or 1
 end
@@ -304,6 +304,17 @@ end
 -- Para pruebas desde la terminal: modules.game_clima.probar('C|tormenta|Bosque del Tuerto|600')
 function probar(buffer)
     onOpcode(nil, OPCODE, buffer)
+end
+
+-- Opciones > Sonido > Clima (y el volumen general): vuelve a aplicar el volumen del bucle.
+function actualizarVolumen()
+    local ok, err = pcall(function()
+        if not sonidoActual then return sonar() end
+        local s, c = SONIDO[estado.tipo], canal()
+        if s and c and not techo then c:setGain(volumenAmbiente() * s[2] * (FACTOR[intensidad] or 1)) end
+        if (FACTOR[intensidad] or 0) == 0 or volumenAmbiente() <= 0.001 then pararSonido() end
+    end)
+    if not ok then log(err) end
 end
 
 function setIntensidad(v)

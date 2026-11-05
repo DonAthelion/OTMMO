@@ -906,6 +906,8 @@ return {
                     channel:setGain(channelVolume / 100 * value / 100)
                 end
             end
+            -- OT-MMO: el canal del clima (secundaryChannel) lleva su propio volumen (soundClima)
+            if modules.game_clima and modules.game_clima.actualizarVolumen then modules.game_clima.actualizarVolumen() end
             local shouldDisable = value <= 1
             local hasChanged = shouldDisable ~= (options.soundMaster.aux or false)
             if not hasChanged then
@@ -984,6 +986,13 @@ return {
                     channel:setGain(value / 100 * masterVolume)
                 end
             end
+        end
+    },
+    soundClima = { -- OT-MMO game_clima: lluvia, viento y truenos, aparte del ambiente del mapa
+        value = 100,
+        action = function(value, options, controller, panels, extraWidgets)
+            panels.soundPanel:recursiveGetChildById('soundClima'):setText(('Clima: %d %%'):format(value))
+            if modules.game_clima and modules.game_clima.actualizarVolumen then modules.game_clima.actualizarVolumen() end
         end
     },
     soundItems = {
