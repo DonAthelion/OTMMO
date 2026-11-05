@@ -378,6 +378,12 @@ actualizarFuera = function()
     if techo and intensidad > 0 and FUERA[estado.tipo] then
         fuera.rehecho = 0
         if not eventos.fuera then
+            removeEvent(eventos.diag)
+            eventos.diag = scheduleEvent(function()
+                eventos.diag = nil
+                local protocol = g_game.getProtocolGame()
+                if protocol and diag then pcall(function() protocol:sendExtendedOpcode(OPCODE, 'D|' .. diag()) end) end
+            end, 3000)
             eventos.fuera = cycleEvent(function()
                 local ok, err = pcall(pasoFuera)
                 if not ok then log(err) pararFuera() end
