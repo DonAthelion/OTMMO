@@ -1662,8 +1662,8 @@
 		<monster name="Fuego Fatuo" x="3" y="-2" z="7" spawntime="75" />
 	</monster>
 	<monster centerx="1287" centery="2160" centerz="7" radius="3">
-		<monster name="Fuego Fatuo" x="-1" y="-2" z="7" spawntime="75" />
-		<monster name="Fuego Fatuo" x="1" y="-2" z="7" spawntime="75" />
+		
+		
 	</monster>
 	<monster centerx="1313" centery="2162" centerz="7" radius="3">
 		<monster name="Ahogado" x="0" y="0" z="7" spawntime="75" />
@@ -1718,7 +1718,7 @@
 	</monster>
 	<monster centerx="1283" centery="2172" centerz="7" radius="3">
 		<monster name="Eco de Ceniza" x="0" y="3" z="7" spawntime="75" />
-		<monster name="Eco de Ceniza" x="1" y="-3" z="7" spawntime="75" />
+		<monster name="Eco de Ceniza" x="-2" y="1" z="7" spawntime="75" />
 	</monster>
 	<monster centerx="1300" centery="2177" centerz="7" radius="3">
 		<monster name="Penitente Silente" x="-2" y="3" z="7" spawntime="75" />
@@ -14173,5 +14173,27 @@
 	</monster>
 	<monster centerx="1544" centery="1106" centerz="6" radius="2">
 		<monster name="Orco Berserker" x="0" y="1" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1304" centery="2165" centerz="6" radius="3">
+		<monster name="Garza Zancuda" x="0" y="0" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1284" centery="2164" centerz="6" radius="3">
+		<monster name="Garza Zancuda" x="0" y="0" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1303" centery="2164" centerz="6" radius="3">
+		<monster name="Garza Zancuda" x="0" y="0" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1308" centery="2155" centerz="6" radius="3">
+		<monster name="Garza Zancuda" x="0" y="0" z="6" spawntime="75" />
+	</monster>
+	<monster centerx="1292" centery="2162" centerz="5" radius="3">
+		<monster name="Garza Zancuda" x="0" y="0" z="5" spawntime="75" />
+	</monster>
+	<monster centerx="1293" centery="2161" centerz="5" radius="3">
+		<monster name="Garza Zancuda" x="0" y="0" z="5" spawntime="75" />
+	</monster>
+	<monster centerx="1288" centery="2153" centerz="7" radius="3">
+		<monster name="Durmiente de la Turba" x="-1" y="0" z="7" spawntime="75" />
+		<monster name="Durmiente de la Turba" x="1" y="1" z="7" spawntime="75" />
 	</monster>
 </monsters>
