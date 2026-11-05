@@ -236,15 +236,15 @@ def otps():
     P = []
     # tipos de partícula (velocity-angle: 270 = hacia abajo; más de 270 = abajo a la derecha)
     P.append(particula("clima_gota", min_position_radius=0, max_position_radius=ANCHO, position_angle=0,
-                       velocity=850, velocity_angle=280, duration=0.5, size="4 22",
+                       velocity=850, velocity_angle=280, duration=0.6, size="4 22",
                        colors="#C8D7E600 #C8D7E6C0 #C8D7E6C0 #C8D7E600", colors_stops="0 0.15 0.85 1",
                        texture="/game_clima/images/gota", composition_mode="normal"))
     P.append(particula("clima_gota_tormenta", min_position_radius=0, max_position_radius=ANCHO, position_angle=0,
-                       velocity=1150, velocity_angle=290, duration=0.42, size="8 28",
+                       velocity=1150, velocity_angle=290, duration=0.5, size="8 28",
                        colors="#C8D7E600 #C8D7E6D0 #C8D7E6D0 #C8D7E600", colors_stops="0 0.12 0.88 1",
                        texture="/game_clima/images/gota-tormenta", composition_mode="normal"))
     P.append(particula("clima_gota_temporal", min_position_radius=0, max_position_radius=ANCHO, position_angle=0,
-                       velocity=1150, velocity_angle=300, duration=0.42, size="12 24",
+                       velocity=1150, velocity_angle=300, duration=0.5, size="12 24",
                        colors="#C8D7E600 #C8D7E6C0 #C8D7E6C0 #C8D7E600", colors_stops="0 0.12 0.88 1",
                        texture="/game_clima/images/gota-temporal", composition_mode="normal"))
     P.append(particula("clima_copo", min_position_radius=0, max_position_radius=ANCHO, position_angle=0,
@@ -285,18 +285,21 @@ def otps():
 
     E = []
     for nivel, k in INTENSIDAD.items():
-        # lluvia: 4 filas a 450 px (850 px/s × 0,5 s ≈ 425 px), ~2,5e-4 gotas por px² en medio
-        E.append(efecto(f"clima-lluvia-{nivel}", filas(-450, 450, 4, 700 * k, "clima_gota")))
-        E.append(efecto(f"clima-tormenta-{nivel}", filas(-480, 480, 4, 1050 * k, "clima_gota_tormenta")))
-        E.append(efecto(f"clima-temporal-{nivel}", filas(-480, 480, 4, 850 * k, "clima_gota_temporal", x=-400)))
-        # nieve: 5 filas a 300 px (70 px/s × 4,3 s)
-        E.append(efecto(f"clima-nieve-{nivel}", filas(-300, 300, 5, 40 * k, "clima_copo")))
-        # ventisca: 6 columnas a 380 px (420 px/s × 0,9 s), y su niebla que barre
-        E.append(efecto(f"clima-ventisca-{nivel}", columnas(-400, 380, 7, 380 * k, "clima_ventisca")
+        # Cada fila de emisores cubre ~2 veces su separación (la caída de una gota es el doble que la distancia entre
+        # filas): así los fundidos de entrada y salida se solapan y no quedan franjas horizontales sin lluvia.
+        # Misma densidad que antes (ritmo × duración / separación).
+        # lluvia: filas a 225 px (850 px/s × 0,6 s ≈ 510 px)
+        E.append(efecto(f"clima-lluvia-{nivel}", filas(-450, 225, 10, 292 * k, "clima_gota")))
+        E.append(efecto(f"clima-tormenta-{nivel}", filas(-480, 240, 10, 441 * k, "clima_gota_tormenta")))
+        E.append(efecto(f"clima-temporal-{nivel}", filas(-480, 240, 10, 357 * k, "clima_gota_temporal", x=-400)))
+        # nieve: filas a 150 px (70 px/s × 4,3 s ≈ 300 px)
+        E.append(efecto(f"clima-nieve-{nivel}", filas(-300, 150, 14, 20 * k, "clima_copo")))
+        # ventisca: columnas a 190 px (420 px/s × 0,9 s ≈ 380 px), y su niebla que barre
+        E.append(efecto(f"clima-ventisca-{nivel}", columnas(-400, 190, 16, 190 * k, "clima_ventisca")
                         + filas(-150, 260, 5, 0.9 * min(k, 1.3), "clima_niebla_ventisca", x=-500)))
-        # ceniza: 6 filas a 250 px; chispas, un tercio
-        E.append(efecto(f"clima-ceniza-{nivel}", filas(-250, 250, 6, 24 * k, "clima_ceniza")
-                        + filas(-250, 250, 6, 14 * k, "clima_chispa")))
+        # ceniza: filas a 125 px; chispas, un tercio
+        E.append(efecto(f"clima-ceniza-{nivel}", filas(-250, 125, 16, 12 * k, "clima_ceniza")
+                        + filas(-250, 125, 16, 7 * k, "clima_chispa")))
         # niebla: manchas grandes que derivan; pocas
         E.append(efecto(f"clima-niebla-{nivel}", filas(-120, 220, 6, 0.8 * min(k, 1.4), "clima_niebla", x=-300)))
         E.append(efecto(f"clima-niebla_espesa-{nivel}", filas(-120, 200, 7, 1.1 * min(k, 1.4), "clima_niebla_espesa", x=-300)))

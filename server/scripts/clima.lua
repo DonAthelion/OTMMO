@@ -147,10 +147,17 @@ local function enPZ(pos)
 	return t ~= nil and t:hasFlag(TILESTATE_PROTECTIONZONE)
 end
 
+-- Bajo techo o dentro de una cueva: algo en cualquier piso de arriba, justo encima o en la casilla que el cliente dibuja
+-- encima (el piso de arriba se pinta una casilla al noroeste por piso). Es la misma regla con la que el cliente esconde
+-- los pisos de arriba y quita la lluvia (game_clima).
 local function techo(pos)
-	if pos.z <= 0 then return false end
-	local t = Tile(Position(pos.x, pos.y, pos.z - 1))
-	return t ~= nil and t:getGround() ~= nil
+	for d = 1, pos.z do
+		for _, q in ipairs({ Position(pos.x, pos.y, pos.z - d), Position(pos.x + d, pos.y + d, pos.z - d) }) do
+			local t = Tile(q)
+			if t and (t:getGround() or t:getThingCount() > 0) then return true end
+		end
+	end
+	return false
 end
 
 local function fogataCerca(pos)
@@ -325,7 +332,9 @@ end
 -- Recolección: +1 en hierba y fibra con lluvia o nieve.
 function C.bonoRecoleccion(player, clave)
 	if clave ~= "hierba" and clave ~= "fibra" then return 0 end
-	local tipo = C.tipoEn(player:getPosition())
+	local pos = player:getPosition()
+	if techo(pos) then return 0 end -- bajo techo o en una cueva no llueve
+	local tipo = C.tipoEn(pos)
 	return C.TIPOS[tipo] and C.TIPOS[tipo].mojado and 1 or 0
 end
 
@@ -463,7 +472,7 @@ local function efectos(p, tipo, frioAhora)
 	else
 		quitarLento(p)
 	end
-	if t.aviso then
+	if t.aviso and not techo(p:getPosition()) then -- la niebla no entra en casas ni cuevas
 		nieblaCerca(p, t.aviso)
 	end
 end
