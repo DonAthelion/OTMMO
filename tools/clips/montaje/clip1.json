@@ -1,0 +1,15 @@
+{
+  "tomas": "/root/proyectos/ot-mmo/tools/clips/salida/2026-11-05-20-04",
+  "velocidad": 0.92,
+  "musica": "/root/proyectos/ot-mmo/client/otclient/data/sounds/musica/vigilia.ogg",
+  "lineas": [
+    {"dice": "¡Escuchen, escuchen! Si jugaste Tibia, esto te va a sonar... pero no del todo.", "cartel": "Si jugaste Tibia…", "tomas": ["01-faro-tormenta-1"], "pose": "der", "animo": "feliz", "campana": true},
+    {"dice": "Esto es Valdren: un MMORPG en pixel art, gratis, en Windows o en el navegador.", "cartel": "MMORPG en pixel art · gratis", "tomas": ["10-marismas-lluvia-1"], "pose": "abajo", "animo": "feliz"},
+    {"dice": "Aquí hay siete clases, y a nivel diez eliges tu rama de talentos.", "cartel": "7 clases · ramas de talentos", "tomas": ["04-combate-altas-1", "05-talentos-elegir-1"], "pose": "senalar", "animo": "neutral"},
+    {"dice": "Las dungeons son de grupo: tanque, sanador y daño, con buscador y jefes con mecánicas de verdad.", "cartel": "Dungeons de grupo con jefes", "tomas": ["07-buscador-1", "08-jefe-madre-sorda-1"], "pose": "abajo", "animo": "serio"},
+    {"dice": "El mundo cambia solo: lluvia, niebla, ventisca. Y el clima afecta al juego.", "cartel": "Clima vivo por región", "tomas": ["09-ventisca-altas-1", "11-marismas-niebla-1"], "pose": "senalar", "animo": "sorprendido"},
+    {"dice": "Cinco oficios con minijuegos: hazlo bien y sale una obra maestra.", "cartel": "5 oficios con minijuegos", "tomas": ["12-herreria-al-rojo-1"], "pose": "abajo", "animo": "feliz"},
+    {"dice": "Y una historia propia: ocho faros se apagaron. El de Vigilia sigue encendido.", "cartel": "Una historia propia", "tomas": ["13-faro-cierre-1"], "pose": "leer", "animo": "misterioso"},
+    {"dice": "Estamos en pruebas cerradas. Únete al Discord y pide tu lugar. ¡Nos vemos en Vigilia!", "cartel": "discord.gg/ZmJDdDZsn", "tomas": ["01-faro-tormenta-2"], "pose": "saludo1", "animo": "feliz", "final": true}
+  ]
+}
