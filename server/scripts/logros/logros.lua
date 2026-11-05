@@ -30,9 +30,12 @@ Logros.LISTA = {
 	{ "rey_hueco", "El Rey Hueco", "Derrota al Rey Hueco en la Cripta.", "Jefes", 15, "Rompehuesos" },
 	{ "gorruk", "Rompehielos roto", "Derrota a Gorruk Rompehielos.", "Jefes", 20, "el Valiente" },
 	{ "garra_blanca", "Garra Blanca", "Derrota a Garra Blanca, el oso de las cumbres.", "Jefes", 20, "Cazaosos" },
+	-- Raids (5-nov): los da el jefe final a todo el grupo de la raid (RAID_JEFES, abajo), no solo a quien remata.
+	{ "raid_farero", "La primera luz", "Derrota al Primer Farero en su raid.", "Jefes", 50, "el Farero" },
+	{ "raid_escollera", "Rompeanclas", "Derrota al Ancla Rota en la Escollera de la Ciudadela del Faro Muerto.", "Jefes", 50, "Rompeanclas" },
 	{ "buscador1", "Desconocidos", "Entra en una mazmorra con el buscador de grupo.", "Grupo", 10 },
 	{ "buscador10", "Siempre en la cola", "Entra 10 veces en mazmorras con el buscador.", "Grupo", 15, nil, 10 },
-	{ "aldea", "Camino del Molino", "Llega a la Aldea del Molino.", "Exploración", 5 },
+	{ "aldea", "Camino del Molino", "Llega al Arrabal del Molino.", "Exploración", 5 },
 	{ "bosque", "Bajo los árboles", "Entra en el Bosque del Tuerto.", "Exploración", 5 },
 	{ "tierras_altas", "Más allá del derrumbe", "Llega a las Tierras Altas.", "Exploración", 10 },
 	{ "mina", "Hondahierro", "Baja a la Mina de Hondahierro.", "Exploración", 10 },
@@ -404,11 +407,20 @@ function salir.onLogout(player)
 end
 salir:register()
 
+-- Jefes finales de raid: el logro (y su título) es para todos los jugadores que estén cerca del jefe al morir (la copia
+-- de la raid es suya; 30 casillas cubren la sala), no solo para quien da el último golpe.
+local RAID_JEFES = { ["El Primer Farero"] = "raid_farero", ["El Ancla Rota"] = "raid_escollera" }
 local matar = EventCallback("LogrosAlMatar")
 function matar.playerOnKill(player, monster)
 	local id = monster and JEFES[monster:getName()]
 	if id then
 		Logros.dar(player, id)
+	end
+	local raid = monster and RAID_JEFES[monster:getName()]
+	if raid then
+		for _, p in ipairs(Game.getSpectators(monster:getPosition(), false, true, 30, 30, 30, 30)) do
+			Logros.dar(p, raid)
+		end
 	end
 end
 matar:register()
