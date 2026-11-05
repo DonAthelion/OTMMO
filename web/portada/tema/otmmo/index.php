@@ -295,6 +295,8 @@ $otmmoHeroe = otmmo_arte('faro-vigilia.png');
 					<li><a href="<?= oe(getLink('cambios')) ?>">Cambios</a></li>
 					<li><a href="<?= oe(getLink('roadmap')) ?>">Roadmap</a></li>
 					<li><a href="<?= oe(getLink('creditos')) ?>">Créditos</a></li>
+					<li><a href="<?= oe(getLink('terminos')) ?>">Términos</a></li>
+					<li><a href="<?= oe(getLink('privacidad')) ?>">Privacidad</a></li>
 				</ul></div>
 			</nav>
 		</div>
