@@ -1,12 +1,15 @@
 """Escenas pixel art de los minijuegos de crafteo de Valdren (160x96, x3 nearest).
 Regenera todo: python3 build.py
-El cliente usa herreria_sheet.png -> client/otclient/data/images/crafteo/herreria.png y texto/<palabra>.png ->
-client/otclient/data/images/crafteo/texto/ (copiar a mano tras regenerar). Depende de pixelstudio (skill pixel-art-studio)."""
+Escribe tambien lo que usa el cliente en client/otclient/data/images/crafteo/: <oficio>.png (hojas del juego: herreria 7,
+sastreria 22, carpinteria 9, cocina 4 con QUEMADO, alquimia 2 + alquimia_liquido.png, la mascara que se tiñe),
+flechas.png (veta) y texto/<palabra>.png. Depende de pixelstudio (skill pixel-art-studio)."""
 import sys, math, random, os
 sys.path.insert(0, "/root/.claude/skills/pixel-art-studio/scripts")
 from pixelstudio import Sprite, mix
 
-OUT = os.path.dirname(os.path.abspath(__file__))
+AQUI = os.path.dirname(os.path.abspath(__file__))
+OUT = os.environ.get("SALIDA", AQUI)  # hojas de muestra, GIF y previas (SALIDA=/tmp/... para no llenar el repo)
+CLIENTE = os.path.join(AQUI, "..", "..", "client", "otclient", "data", "images", "crafteo")
 W, H = 160, 96
 
 # ---------------- paleta Valdren ----------------
@@ -328,7 +331,9 @@ def build_herreria():
 # ====================================================================
 LIQ = {"verde": ["#1E4A2E", "#2F7A45", "#52A674", "#9AD7A0"],
        "violeta": ["#2E1E4A", "#4E3584", "#7A5BC0", "#B9A2EC"],
-       "mezcla": ["#253A44", "#3B5E78", "#5C83A8", "#A3C2DC"]}
+       "mezcla": ["#253A44", "#3B5E78", "#5C83A8", "#A3C2DC"],
+       # neutro para el juego: el cliente pone encima la mascara (alquimia_liquido.png) tenida con el matiz del instante
+       "gris": ["#3C3C3C", "#6E6E6E", "#A8A8A8", "#E6E6E6"]}
 
 
 def alq_bg(s, seed):
@@ -402,6 +407,30 @@ def build_alquimia():
     s.frame(2); alq_bg(s, 2); cauldron(s, "mezcla", 2, drop_y=None, splash=1)
     s.frame(3); alq_bg(s, 3); cauldron(s, "violeta", 3)
     return s
+
+
+def build_alquimia_juego():
+    """Juego «Matiz»: 0 calmo, 1 salpicadura; el liquido en grises (la mascara lo tiñe en el cliente)."""
+    s = new_sprite(2, [360, 160])
+    s.frame(1); alq_bg(s, 1); cauldron(s, "gris", 1)
+    s.frame(2); alq_bg(s, 2); cauldron(s, "gris", 2, splash=1)
+    return s
+
+
+def mascara_liquido(sheet_path, out_path):
+    """Solo los pixeles del liquido gris (y su salpicadura), en blanco a gris: setImageColor los tiñe."""
+    from PIL import Image
+    im = Image.open(sheet_path).convert("RGBA")
+    grises = {hex_to(c) for c in LIQ["gris"]}
+    out = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    pi, po = im.load(), out.load()
+    for y in range(im.size[1]):
+        for x in range(im.size[0]):
+            r, g, b, a = pi[x, y]
+            if a and (r, g, b) in grises:
+                v = min(255, int(r * 1.1) + 20)
+                po[x, y] = (v, v, v, 255)
+    out.save(out_path)
 
 
 # ====================================================================
@@ -481,6 +510,15 @@ def build_carpinteria():
     return s
 
 
+def build_carpinteria_juego(n=8):
+    """Juego «La veta»: fotograma k = la gubia tras k flechas (0..n), el corte oscuro hasta ahi."""
+    s = new_sprite(n + 1, [200] * (n + 1))
+    for k in range(n + 1):
+        x = 14 + round(k * 120 / n)
+        s.frame(k + 1); carp_bg(s); plank(s, x); chisel(s, x, k)
+    return s
+
+
 # ====================================================================
 # SASTRERIA: aguja e hilo cosiendo tela
 # ====================================================================
@@ -504,7 +542,7 @@ def sast_bg(s):
     s.layer("fg")
 
 
-def cloth(s, stitches):
+def cloth(s, stitches, base=14, total=16):
     x0, x1, y0, y1 = 8, 152, 46, 84
     s.rect(x0, y0, x1, y1, CL[2])
     s.rect(x0, y0, x1, 62, CL[2]); s.rect(x0, 66, x1, y1, LIN[1])  # dos piezas
@@ -515,11 +553,11 @@ def cloth(s, stitches):
     s.outline(INK, where="outside")
     # puntadas hechas (hilo dorado sobre la union)
     for i in range(stitches):
-        x = 14 + i * 9
+        x = base + i * 9
         s.line(x, 62, x + 5, 67, GD[3]); s.px(x + 5, 67, GD[2])
     # guia: marcas de las que faltan
-    for i in range(stitches, 16):
-        x = 14 + i * 9
+    for i in range(stitches, total):
+        x = base + i * 9
         s.px(x, 62, CL[0]); s.px(x + 5, 67, LIN[0])
 
 
@@ -532,8 +570,8 @@ def needle(s, x, y, ang_up):
     return (tx, ty, ex, ey)
 
 
-def stitch_frame(s, stitches, tip, thread_from, inside):
-    cloth(s, stitches)
+def stitch_frame(s, stitches, tip, thread_from, inside, base=14, total=16):
+    cloth(s, stitches, base, total)
     tx, ty = tip
     ex, ey = tx + 10, ty - 18
     # hilo
@@ -567,12 +605,24 @@ def build_sastreria():
     return s
 
 
+def build_sastreria_juego(n=10, base=36):
+    """Juego «Puntadas»: fotograma 2k = aguja arriba sobre la marca k (k puntadas hechas), 2k+1 = aguja dentro."""
+    s = new_sprite(2 * (n + 1), [200] * (2 * (n + 1)))
+    for k in range(n + 1):
+        x = base + k * 9
+        desde = (base + (k - 1) * 9 + 5, 67) if k else (base - 6, 64)
+        s.frame(2 * k + 1); sast_bg(s); stitch_frame(s, k, (x + 2, 52), desde, False, base, n)
+        s.frame(2 * k + 2); sast_bg(s); stitch_frame(s, k, (x, 64), desde, True, base, n)
+    return s
+
+
 # ====================================================================
 # COCINA: sarten al fuego, el filete se dora
 # ====================================================================
 MEAT = {"crudo": ["#6E2A2E", "#A2434A", "#C9686A", "#E59A8E"],
         "dorado": ["#5A2C16", "#8E4A22", "#B8702E", "#D99A52"],
-        "punto": ["#3E1E10", "#6B3518", "#94532A", "#C27E42"]}
+        "punto": ["#3E1E10", "#6B3518", "#94532A", "#C27E42"],
+        "quemado": ["#0E0B0A", "#1C1512", "#2E2420", "#463831"]}
 
 
 def coc_bg(s, seed):
@@ -613,7 +663,13 @@ def pan(s, meat, seed, sizzle):
     s.ellipse(59, 52, 99, 62, M[1])
     s.ellipse(62, 53, 92, 59, M[2])
     s.line(66, 53, 84, 53, M[3])
-    s.circle(70, 57, 2, "#E8DCC2", fill=True) if meat == "crudo" else s.circle(70, 57, 2, "#CDB894", fill=True)  # hueso/grasa
+    grasa = {"crudo": "#E8DCC2", "quemado": "#3A302A"}.get(meat, "#CDB894")
+    s.circle(70, 57, 2, grasa, fill=True)  # hueso/grasa
+    if meat == "quemado":
+        for x in (66, 74, 83, 90):  # grietas carbonizadas y brasas
+            s.line(x, 55, x - 4, 61, INK)
+        for x, y in ((72, 58), (86, 56), (64, 60)):
+            s.px(x, y, FI[3])
     if meat == "punto":
         for x in (68, 76, 84, 92):
             s.line(x, 55, x - 6, 61, M[0])
@@ -624,6 +680,17 @@ def pan(s, meat, seed, sizzle):
     for _ in range(sizzle):
         x, y = rnd.randint(46, 114), rnd.randint(42, 54)
         s.px(x, y, "#E2E5E6" if rnd.random() < 0.5 else FI[6])
+    if meat == "quemado":  # humo negro en columnas, sin vapor blanco
+        for k in range(4):
+            bx = 62 + k * 11
+            for j in range(5):
+                xx, yy = bx + int(3 * math.sin(j * 1.1 + k + seed)), 46 - j * 8
+                c = mix("#1A1614", SL[3], 0.35 + 0.12 * j)
+                s.circle(xx, yy, 1 + j // 2, c, fill=j > 0)
+        verd = ((52, "#2A2A1E"), (104, "#3A2A18"), (108, "#2A2A1E"))
+        for x, c in verd:
+            s.circle(x, 61, 2, c, fill=True)
+        return
     # vapor
     if sizzle > 4:
         for k in range(4):
@@ -633,10 +700,52 @@ def pan(s, meat, seed, sizzle):
 
 
 def build_cocina():
-    s = new_sprite(3, [300, 300, 360])
-    for i, (m, z) in enumerate((("crudo", 2), ("dorado", 6), ("punto", 9))):
+    """0 crudo, 1 dorandose, 2 en su punto, 3 QUEMADO (el juego elige el fotograma por el medidor)."""
+    s = new_sprite(4, [300, 300, 360, 400])
+    for i, (m, z) in enumerate((("crudo", 2), ("dorado", 6), ("punto", 9), ("quemado", 3))):
         s.frame(i + 1); coc_bg(s, 20 + i); pan(s, m, i, z)
     return s
+
+
+# ====================================================================
+# FLECHAS de la veta (Carpinteria): 4 direcciones x 4 estados, 13x13
+# ====================================================================
+FLECHA = ["0000001000000", "0000011100000", "0000111110000", "0001111111000", "0011111111100", "0111111111110",
+          "0000111110000", "0000111110000", "0000111110000", "0000111110000", "0000111110000", "0000111110000",
+          "0000000000000"]  # hacia arriba
+
+
+def build_flechas(path):
+    """Hoja 208x13: x = (estado*4 + dir-1)*13; dir 1 arriba 2 abajo 3 izquierda 4 derecha; estado 0 pendiente,
+    1 la actual (oro), 2 bien (verde), 3 mal (rojo)."""
+    from PIL import Image
+    rampas = [("#36424A", "#6B787F"), ("#8E7444", "#E2C98F"), ("#2F7A45", "#9AD7A0"), ("#6E1D12", "#DC6B6B")]
+    im = Image.new("RGBA", (13 * 16, 13), (0, 0, 0, 0))
+    base = [[c == "1" for c in fila] for fila in FLECHA]
+    def girar(m, d):
+        n = len(m)
+        if d == 1:
+            return m
+        if d == 2:
+            return [fila[:] for fila in m[::-1]]
+        if d == 3:
+            return [[m[x][y] for x in range(n)] for y in range(n)]
+        izq = [[m[x][y] for x in range(n)] for y in range(n)]
+        return [fila[::-1] for fila in izq]
+    for e, (osc, cla) in enumerate(rampas):
+        for d in range(1, 5):
+            m = girar(base, d)
+            ox = (e * 4 + d - 1) * 13
+            for y in range(13):
+                for x in range(13):
+                    if m[y][x]:
+                        borde = any(not (0 <= x + dx < 13 and 0 <= y + dy < 13 and m[y + dy][x + dx])
+                                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+                        im.putpixel((ox + x, y), hex_to(osc if borde else cla) + (255,))
+                    elif any(0 <= x + dx < 13 and 0 <= y + dy < 13 and m[y + dy][x + dx]
+                             for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                        im.putpixel((ox + x, y), hex_to(INK) + (255,))
+    im.save(path)
 
 
 # ====================================================================
@@ -646,6 +755,7 @@ G = {
     "A": ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
     "B": ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
     "C": ["01111", "10000", "10000", "10000", "10000", "10000", "01111"],
+    "D": ["11110", "10001", "10001", "10001", "10001", "10001", "11110"],
     "E": ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
     "F": ["11111", "10000", "10000", "11110", "10000", "10000", "10000"],
     "I": ["11111", "00100", "00100", "00100", "00100", "00100", "11111"],
@@ -654,6 +764,7 @@ G = {
     "N": ["10001", "11001", "10101", "10011", "10001", "10001", "10001"],
     "O": ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
     "P": ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
+    "Q": ["01110", "10001", "10001", "10001", "10101", "10010", "01101"],
     "R": ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
     "T": ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
     "U": ["10001", "10001", "10001", "10001", "10001", "10001", "01110"],
@@ -691,6 +802,8 @@ def text_sprite(txt, ramp):
 
 # ====================================================================
 def main():
+    for d in (os.path.join(OUT, "frames"), os.path.join(OUT, "texto"), os.path.join(CLIENTE, "texto")):
+        os.makedirs(d, exist_ok=True)
     scenes = {"herreria": build_herreria(), "alquimia": build_alquimia(),
               "carpinteria": build_carpinteria(), "sastreria": build_sastreria(),
               "cocina": build_cocina()}
@@ -705,11 +818,21 @@ def main():
              "muybien": ("¡MUY BIEN!", ["#2F7A45", "#52A674", "#9AD7A0"]),
              "excelente": ("¡EXCELENTE!", ["#8E7444", "#C7A86B", "#E2C98F"]),
              "perfecto": ("¡PERFECTO!", [FI[4], FI[5], FI[7]]),
-             "fallo": ("FALLO", ["#6E1D12", "#C94242", "#DC6B6B"])}
+             "fallo": ("FALLO", ["#6E1D12", "#C94242", "#DC6B6B"]),
+             "quemado": ("¡QUEMADO!", ["#3B1210", "#A8321A", "#EE8A35"])}
     for k, (t, r) in texts.items():
         ts = text_sprite(t, r)
         ts.save_png(os.path.join(OUT, "texto", f"{k}.png"))
         ts.save_png(os.path.join(OUT, "texto", f"{k}_x3.png"), scale=3)
+        ts.save_png(os.path.join(CLIENTE, "texto", f"{k}.png"))
+    # hojas que usa el cliente (5-nov): data/images/crafteo/<oficio>.png
+    juego = {"herreria": scenes["herreria"], "sastreria": build_sastreria_juego(), "carpinteria": build_carpinteria_juego(),
+             "cocina": scenes["cocina"], "alquimia": build_alquimia_juego()}
+    for name, s in juego.items():
+        s.save_spritesheet(os.path.join(CLIENTE, f"{name}.png"), layout="horizontal", scale=1, json_path=None)
+        s.preview(os.path.join(OUT, f"juego_{name}.png"), scale=2, labels=True, cols=6)
+    mascara_liquido(os.path.join(CLIENTE, "alquimia.png"), os.path.join(CLIENTE, "alquimia_liquido.png"))
+    build_flechas(os.path.join(CLIENTE, "flechas.png"))
 
 
 if __name__ == "__main__":

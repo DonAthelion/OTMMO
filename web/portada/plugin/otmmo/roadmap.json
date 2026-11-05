@@ -3,17 +3,27 @@
   "ahora": {
     "trabajando": [
       {
-        "titulo": "Tierras Altas (10-20): plan listo",
-        "detalle": "Macizo de 3 pisos, cueva de hielo, crestas con atalayas, río del deshielo y los pastores del collado. Esperando el visto bueno.",
+        "titulo": "Tierras Altas: la Cueva de Hielo",
+        "detalle": "Atajo por dentro del Macizo del Rompehielo, de la llanura a la terraza alta, con trolls, escarabajos y una sala secreta. Después: crestas, río del deshielo y los pastores.",
         "tarjeta": "mundo-1-30"
-      },
-      {
-        "titulo": "Minijuegos: Sastrería, Carpintería, Cocina y Alquimia",
-        "detalle": "La Herrería ya está; siguen los otros cuatro oficios.",
-        "tarjeta": "minijuegos"
       }
     ],
     "entregado": [
+      {
+        "titulo": "Clima dinámico por región, con efectos en el juego y en el Atlas",
+        "fecha": "2026-11-05",
+        "tarjeta": "clima"
+      },
+      {
+        "titulo": "Minijuegos de Sastrería, Carpintería, Cocina y Alquimia",
+        "fecha": "2026-11-05",
+        "tarjeta": "minijuegos"
+      },
+      {
+        "titulo": "Macizo del Rompehielo y la señal del mirador",
+        "fecha": "2026-11-05",
+        "tarjeta": "mundo-1-30"
+      },
       {
         "titulo": "Casa de subastas",
         "fecha": "2026-11-05",
@@ -265,7 +275,7 @@
           true
         ],
         [
-          "Tierras Altas (10-20): plan listo, esperando el visto bueno",
+          "Tierras Altas (10-20): Macizo del Rompehielo (3 pisos y la señal del mirador) hecho; siguen la cueva de hielo, las crestas, el río, los pastores y la recolección",
           false
         ],
         [
@@ -273,7 +283,7 @@
           false
         ]
       ],
-      "detalle": "Bosque del Tuerto en construcción: la Loma del Tuerto (2 pisos, torre en ruinas y la primera cuerda), el arroyo con puente, una cueva atajo, los leñadores y los primeros puntos de recolección.",
+      "detalle": "Tierras Altas en construcción: el Macizo del Rompehielo, la primera montaña de 3 pisos, con terrazas, cuerda y un mirador en la cima. Durante la ventisca hay que subir a encender su señal.",
       "capturas": [
         "rm:loma-tuerto.jpg",
         "rm:arroyo-tuerto.jpg",
@@ -393,10 +403,10 @@
       "id": "minijuegos",
       "version": "0.6",
       "categoria": "Oficios",
-      "estado": "en-curso",
+      "estado": "hecho",
       "imagen": "arte:gremio-salon.png",
       "titulo": "Minijuegos de crafteo",
-      "resumen": "Opcionales en cada mesa: cuanto mejor lo haces, mejor calidad sale. Si lo saltas, calidad normal.",
+      "resumen": "Opcionales en cada mesa: cuanto mejor lo haces, mejor calidad sale. Una partida perfecta da obra maestra (o 2 pociones o platos más); si se quema la comida, no hay plato. Si lo saltas, calidad normal.",
       "tareas": [
         [
           "Herrería: golpear al rojo",
@@ -404,19 +414,19 @@
         ],
         [
           "Alquimia: el color justo",
-          false
+          true
         ],
         [
           "Carpintería: seguir la veta",
-          false
+          true
         ],
         [
           "Sastrería: puntadas a ritmo",
-          false
+          true
         ],
         [
           "Cocina: sacar a tiempo",
-          false
+          true
         ]
       ]
     },
@@ -580,6 +590,40 @@
         [
           "Devlog semanal en Twitch y Kick",
           false
+        ]
+      ]
+    },
+    {
+      "id": "clima",
+      "version": "0.6",
+      "categoria": "Mundo",
+      "estado": "hecho",
+      "imagen": "rm:clima.jpg",
+      "titulo": "Clima dinámico por región",
+      "resumen": "Lluvia, tormenta, niebla, nieve, ventisca y ceniza que cambian solas en cada región, con efectos en el juego y el clima de cada región en la web.",
+      "capturas": [
+        "rm:clima.jpg"
+      ],
+      "tareas": [
+        [
+          "Muestras de cómo se ve",
+          true
+        ],
+        [
+          "Clima por región en el servidor",
+          true
+        ],
+        [
+          "Efectos visuales y sonido en el cliente",
+          true
+        ],
+        [
+          "Efectos en el juego (ventisca, niebla, tormenta)",
+          true
+        ],
+        [
+          "El clima en el Atlas de la web",
+          true
         ]
       ]
     },

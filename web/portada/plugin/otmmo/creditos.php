@@ -90,6 +90,12 @@ uksort($porAutor, 'strcasecmp');
 			<a href="https://opengameart.org/content/correct-bell" rel="noopener">Correct Bell</a> (Fupi),
 			<a href="https://opengameart.org/content/alertnotification-sound" rel="noopener">Alert/Notification Sound</a> (frosty ham) y
 			<a href="https://opengameart.org/content/their-coming-generic-horn-sound" rel="noopener">Their Coming</a> (StumpyStrust).</li>
+		<li>Sonidos del clima, todos <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener license">CC0</a> en OpenGameArt:
+			<a href="https://opengameart.org/content/amb-rain-loop-1" rel="noopener">AMB Rain Loop 1</a> (kresiek-the-furry),
+			<a href="https://opengameart.org/content/wind-whoosh-loop" rel="noopener">wind whoosh loop</a> (sketchman3),
+			<a href="https://opengameart.org/content/mild-wind-background-noise" rel="noopener">Mild Wind Background Noise</a> (bashar3a) y
+			<a href="https://opengameart.org/content/rain-long-thunder" rel="noopener">Rain + Long Thunder</a> (wuxiascrub).
+			Cambios para el juego: bucles con fundido y volumen igualado.</li>
 	</ul>
 </section>
 

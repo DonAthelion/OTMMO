@@ -9,6 +9,10 @@
  * portales ni requisitos de los tramos.
  *
  * Sin JavaScript: el mapa se ve entero y la lista de regiones lleva a cada ficha (todas visibles, una tras otra).
+ *
+ * Clima (5-nov): el juego escribe el clima vigente de cada región en otmmo_clima (server/scripts/clima.lua); aquí se
+ * enseña con un icono y la palabra en la lista y en la ficha. Si la tabla no existe o el dato está viejo (servidor caído),
+ * no se enseña nada.
  */
 defined('MYAAC') or die('Direct access not allowed!');
 require_once __DIR__ . '/lib.php';
@@ -33,6 +37,21 @@ foreach ($w['dungeons'] as $d) {
 $dungeonsPorId = array_column($a['dungeons'], null, 'id');
 $raidsPorId = array_column($a['raids'], null, 'id');
 $paradasPorNombre = array_column($a['paradas'], null, 'nombre');
+
+$climaNombre = ['despejado' => 'Despejado', 'lluvia' => 'Lluvia', 'tormenta' => 'Tormenta', 'temporal' => 'Temporal',
+	'niebla' => 'Niebla', 'niebla_espesa' => 'Niebla espesa', 'nieve' => 'Nieve', 'ventisca' => 'Ventisca', 'ceniza' => 'Lluvia de ceniza'];
+$clima = [];
+try {
+	if ($db->hasTable('otmmo_clima')) {
+		foreach ($db->query('SELECT `region`, `tipo` FROM `otmmo_clima` WHERE `hasta` > UNIX_TIMESTAMP() - 600')->fetchAll(PDO::FETCH_ASSOC) as $f) {
+			if (isset($climaNombre[$f['tipo']])) {
+				$clima[$f['region']] = $f['tipo'];
+			}
+		}
+	}
+} catch (Throwable $e) {
+	$clima = [];
+}
 
 /** Icono pixel art de 9×9 (SVG con rectángulos, nítido a cualquier zoom). */
 function otmmo_atlas_icono(string $tipo): string
@@ -59,6 +78,33 @@ function otmmo_atlas_icono(string $tipo): string
 		}
 	}
 	return '<svg class="icono-px" viewBox="0 0 9 9" aria-hidden="true" focusable="false" shape-rendering="crispEdges">' . $r . '</svg>';
+}
+
+/** Icono de clima, pixel art de 9×9 como los del atlas. */
+function otmmo_atlas_clima(string $tipo): string
+{
+	static $dibujos = [
+		'despejado' => ['....y....', '.y.....y.', '...yyy...', '..yyyyy..', 'y.yyyyy.y', '..yyyyy..', '...yyy...', '.y.....y.', '....y....'],
+		'lluvia' => ['...lll...', '.lllllll.', 'lllllllll', '.lllllll.', '.........', '.b..b..b.', 'b..b..b..', '.........', '.b..b..b.'],
+		'tormenta' => ['..ccc....', '.ccccccc.', 'ccccccccc', '.ccccccc.', '....yy...', '...yy....', '..yyyy...', '....y....', '...y.....'],
+		'temporal' => ['..ccc....', '.ccccccc.', 'ccccccccc', '.ccccccc.', '..b..b..b', '.b..b..b.', 'b..b..b..', '..b..b..b', '.b..b..b.'],
+		'niebla' => ['.........', 'lllllll..', '.........', '..lllllll', '.........', 'lllllll..', '.........', '..lllllll', '.........'],
+		'niebla_espesa' => ['lllllll..', '..lllllll', 'lllllll..', '.........', '..lllllll', 'lllllll..', '..lllllll', '.........', 'lllllll..'],
+		'nieve' => ['....l....', '.l..l..l.', '..l.l.l..', '...lll...', 'lllllllll', '...lll...', '..l.l.l..', '.l..l..l.', '....l....'],
+		'ventisca' => ['.........', 'lllll..l.', '.........', '..lllllll', '.l.......', 'lllll....', '.....l...', '..llllll.', '.........'],
+		'ceniza' => ['..ccc....', '.ccccccc.', 'ccccccccc', '.ccccccc.', '.........', '.o...c...', '....o..c.', '..c......', '......o..'],
+	];
+	static $color = ['y' => '#F2C66B', 'l' => '#EDE4CF', 'b' => '#8FB3C9', 'c' => '#8A7A66', 'o' => '#E07832'];
+	$r = '';
+	foreach ($dibujos[$tipo] ?? $dibujos['despejado'] as $y => $fila) {
+		for ($x = 0; $x < 9; $x++) {
+			$c = $fila[$x] ?? '.';
+			if ($c !== '.') {
+				$r .= '<rect x="' . $x . '" y="' . $y . '" width="1" height="1" fill="' . $color[$c] . '"/>';
+			}
+		}
+	}
+	return '<svg class="icono-px" width="14" height="14" viewBox="0 0 9 9" aria-hidden="true" focusable="false" shape-rendering="crispEdges">' . $r . '</svg>';
 }
 
 $capas = [
@@ -124,7 +170,7 @@ $marca = function (array $m, string $capa, string $tipo, string $etiqueta, strin
 			<h2 id="t-atlas-lista" class="antetitulo">Las diez regiones</h2>
 			<ol>
 				<?php foreach ($a['regiones'] as $r): ?>
-				<li><a href="#region-<?= oe($r['id']) ?>" data-region="<?= oe($r['id']) ?>"><span class="cifra atlas-lista-n"><?= str_pad((string)$r['n'], 2, '0', STR_PAD_LEFT) ?></span><span class="atlas-lista-nombre"><?= oe($r['nombre']) ?></span><span class="cifra atlas-lista-nivel"><?= oe(otmmo_rango_nivel($r['nivel'])) ?></span></a></li>
+				<li><a href="#region-<?= oe($r['id']) ?>" data-region="<?= oe($r['id']) ?>"><span class="cifra atlas-lista-n"><?= str_pad((string)$r['n'], 2, '0', STR_PAD_LEFT) ?></span><span class="atlas-lista-nombre"><?= oe($r['nombre']) ?><?php if (isset($clima[$r['id']])): ?><span class="atlas-clima" title="Clima ahora"><?= otmmo_atlas_clima($clima[$r['id']]) ?><?= oe($climaNombre[$clima[$r['id']]]) ?></span><?php endif; ?></span><span class="cifra atlas-lista-nivel"><?= oe(otmmo_rango_nivel($r['nivel'])) ?></span></a></li>
 				<?php endforeach; ?>
 			</ol>
 			<p class="nota">Las bandas de nivel orientan, no cierran el paso. Regiones 1 a 5 en la isla de Vigilia; 6 y 7, islas exteriores; 8 a 10, la costa del continente.</p>
@@ -150,6 +196,7 @@ $marca = function (array $m, string $capa, string $tipo, string $etiqueta, strin
 			<?php if ($r['ambiente']): ?><p class="ficha-ambiente"><?= oe($r['ambiente']) ?>.</p><?php endif; ?>
 			<?php if ($r['historia']): ?><p class="ficha-historia"><?= oe($r['historia']) ?></p><?php endif; ?>
 			<dl class="ficha-datos">
+				<?php if (isset($clima[$r['id']])): ?><div><dt><?= otmmo_atlas_clima($clima[$r['id']]) ?>Clima ahora</dt><dd><?= oe($climaNombre[$clima[$r['id']]]) ?> <span class="tenue">· cambia cada 20-40 min</span></dd></div><?php endif; ?>
 				<?php if ($c['asentamientos']): ?><div><dt><?= otmmo_atlas_icono('pueblo') ?>Poblados</dt><dd><?= oe(implode(' · ', $c['asentamientos'])) ?></dd></div><?php endif; ?>
 				<?php if ($c['paradas']): ?><div><dt><?= otmmo_atlas_icono('barco') ?>Liga del Puerto</dt><dd><?= implode(' · ', array_map(function ($n) use ($paradasPorNombre) {
 					$p = $paradasPorNombre[$n] ?? null;
@@ -169,4 +216,4 @@ $marca = function (array $m, string $capa, string $tipo, string $etiqueta, strin
 		<?php endforeach; ?>
 	</div>
 </div>
-<script src="<?= oe(BASE_URL) ?>templates/otmmo/atlas.js?v=1" defer></script>
+<script src="<?= oe(BASE_URL) ?>templates/otmmo/atlas.js?v=2" defer></script>

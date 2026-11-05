@@ -28,12 +28,16 @@ local function terminar(cid, k, aid, x, y, z)
 	end
 	local t = R.TIPOS[aid]
 	local n = math.random(1, 2) + ((Crafteo and Crafteo.profesion and Crafteo.profesion(p) == t.oficio) and 1 or 0)
+	-- clima.lua: hierba y fibra dan +1 con lluvia o nieve
+	local ok, bono = pcall(function() return Clima and Clima.bonoRecoleccion and Clima.bonoRecoleccion(p, t.clave) or 0 end)
+	bono = ok and bono or 0
+	n = n + bono
 	p:addItem(t.material, n)
 	local u = usados[p:getGuid()] or {}
 	usados[p:getGuid()] = u
 	u[k] = os.time()
 	Position(x, y, z):sendMagicEffect(t.efecto)
-	p:sendTextMessage(MESSAGE_LOOK, ("Consigues %d de %s."):format(n, t.nombre))
+	p:sendTextMessage(MESSAGE_LOOK, ("Consigues %d de %s%s."):format(n, t.nombre, bono > 0 and " (+1 por el clima)" or ""))
 end
 
 for aid in pairs(R.TIPOS) do

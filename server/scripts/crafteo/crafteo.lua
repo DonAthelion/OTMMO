@@ -9,7 +9,7 @@
 --                        nivelPj: nivel de personaje que pide (0 = ninguno); calidadMin: 2 = sale como mínimo poco común
 --                        tramo (desde el 27-oct): rótulo del grupo en la lista («Cenagal · personaje 20»)
 --   cliente -> servidor  «F|receta|veces»  fabricar (cada una es una carga de 2 s que moverse interrumpe)
---   Minijuegos (5-nov): «M|receta|veces|asistido», «K|n|ms», «G|ms,...», «X», «Q» y servidor -> cliente «S|...», «T|...»:
+--   Minijuegos (5-nov): «M|receta|veces|asistido», «K|n|ms[|dir]», «G|ms,...», «X», «Q» y servidor -> cliente «S|...», «T|...»:
 --                        ver «Minijuegos de crafteo», más abajo.
 --   Profesión (30-oct): servidor -> cliente «P|modo|precio|actual|clave^nombre^nivel^resumen~...» abre la ventana para
 --                        elegirla; modo = crear (aún no tiene), conservar (tenía varias: se queda con una) o cambiar (con
@@ -549,9 +549,13 @@ local function puedeFabricar(player, receta)
 	return true
 end
 
--- Unidades extra de Alquimia y Cocina por puntuación (§4b.4, decidido 5-nov): ≥ 70 = +1, 100 = +2.
+-- Unidades extra de Alquimia y Cocina por puntuación (§4b.4, decidido 5-nov): ≥ 70 = +1, 100 = +2. Solo pociones y
+-- platos: los refinados de Alquimia (esencias, untos...) y la bola de cristal no se multiplican.
 local function extraPorPuntuacion(receta, puntuacion)
-	if not puntuacion or receta.equipo or not (receta.prof == "alquimia" or receta.prof == "cocina") then
+	if not puntuacion or receta.equipo or receta.bola then
+		return 0
+	end
+	if not ((receta.prof == "alquimia" and receta.nombre:lower():find("poci")) or (receta.prof == "cocina" and receta.comida)) then
 		return 0
 	end
 	return puntuacion >= 100 and 2 or (puntuacion >= 70 and 1 or 0)
@@ -612,19 +616,23 @@ local function fabricarUna(player, receta, res)
 			aviso(player, "No cabía en tu mochila: está en tu buzón.")
 		end
 	end
-	if item and receta.marco and Fotos and Fotos.marcar then
-		Fotos.marcar(item)
-	end
-	if item and receta.tocadiscos and Tocadiscos and Tocadiscos.marcar then
-		Tocadiscos.marcar(item)
-	end
-	if item and receta.bola and BolaCristal and BolaCristal.marcar then
-		BolaCristal.marcar(item)
-	end
-	if item and receta.comida then
-		item:setActionId(receta.comida)
-		item:setAttribute(ITEM_ATTRIBUTE_NAME, cp(receta.nombre:lower()))
-		item:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, cp(Comida and Comida.describir(receta.comida) or ""))
+	-- addItem con cantidad > 1 de algo que no se apila (platos: las unidades extra del minijuego) devuelve una TABLA de
+	-- objetos, no uno: se marca cada uno (si no, el plato sale sin efecto y lo de abajo ni se ejecuta).
+	for _, it in ipairs(type(item) == "table" and item or { item }) do
+		if receta.marco and Fotos and Fotos.marcar then
+			Fotos.marcar(it)
+		end
+		if receta.tocadiscos and Tocadiscos and Tocadiscos.marcar then
+			Tocadiscos.marcar(it)
+		end
+		if receta.bola and BolaCristal and BolaCristal.marcar then
+			BolaCristal.marcar(it)
+		end
+		if receta.comida then
+			it:setActionId(receta.comida)
+			it:setAttribute(ITEM_ATTRIBUTE_NAME, cp(receta.nombre:lower()))
+			it:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, cp(Comida and Comida.describir(receta.comida) or ""))
+		end
 	end
 	-- 3) experiencia de profesión y registro
 	local ganada = Razas and Razas.xpOficio(player, receta.prof, receta.xp) or receta.xp -- +10 % de oficio racial
@@ -681,26 +689,39 @@ local function fabricar(player, receta, veces, puntuacion)
 end
 
 -- Minijuegos de crafteo (5-nov; vault OT-MMO/crafteo/minijuegos.md) ------------------------------------------------
--- Piloto: Herrería «Al rojo». Opcionales: saltar = lo de siempre (F|receta|veces, la carga de 2 s). Protocolo (103):
+-- Cinco juegos, uno por oficio. Opcionales: saltar = lo de siempre (F|receta|veces, la carga de 2 s). Protocolo (103):
 --   cliente -> servidor  «M|receta|veces|asistido»  quiere jugar (si la receta no tiene minijuego, se fabrica normal)
---                        «K|n|ms»                   golpe n (ms desde que llegó «S», reloj del cliente), al momento
---                        «G|ms,ms,...»               fin: los tiempos de todos los golpes (los mismos de los K)
+--                        «K|0|ms»                   acuse: llegó «S» (mide el desfase de red; el cliente nuevo lo manda)
+--                        «K|n|ms[|dir]»             entrada n (ms desde que llegó «S», reloj del cliente), al momento;
+--                                                   dir (Carpintería): 1 arriba, 2 abajo, 3 izquierda, 4 derecha
+--                        «G|ms,ms,...»               fin: los tiempos de todas las entradas (los mismos de los K)
 --                        «X»  saltar a mitad (fabrica normal) · «Q»  cancelar (cerró la ventana: no fabrica nada)
---   servidor -> cliente  «S|receta|juego|golpes|lead|pausa|asistido|tol100|tol0|periodo:centro~...»  empieza; el
---                        patrón lo decide el servidor: golpe i = vaivén (1 - cos(2π·τ/periodo))/2 que arranca en
---                        lead (golpe 1) o en el golpe anterior + pausa; centro (milésimas de la barra) = punto caliente
---                        «T|puntuacion|banda|motivo»                       resultado (motivo vacío = válido)
+--   servidor -> cliente  «S|receta|juego|golpes|lead|pausa|asistido|tol100|tol0|fila~fila~...»  empieza; el patrón lo
+--                        decide el servidor (filas por juego, ver JUEGOS) · «T|puntuacion|banda|motivo» resultado
 -- Anti-trampa (como Bardo.ritmo): el servidor anota cuándo llega cada K; los tiempos del cliente tienen que cuadrar con
--- esos dentro de JITTER tras quitar el desfase medio (el ping constante no penaliza), y la puntuación se calcula con los
--- tiempos del SERVIDOR menos ese desfase. Si no cuadra: puntuación 0 (calidad normal; no se castiga, no se premia).
--- xN: se juega solo la primera; las demás heredan la puntuación (la «Obra maestra», solo en la jugada).
+-- esos dentro de JITTER tras quitar el desfase (medio, o el del acuse si solo hay una entrada), y la puntuación se
+-- calcula con los tiempos del SERVIDOR menos ese desfase. Si no cuadra: puntuación 0 (calidad normal; no se castiga).
+-- xN: se juega solo la primera; las demás heredan la puntuación (la «Obra maestra», solo en la jugada; el quemado, no).
+--
+-- Juegos (pausa significa algo distinto en cada uno; las filas del «S» también):
+--   herreria «Al rojo»     5 golpes al vaivén; pausa = animación del golpe; fila «periodo:centro»
+--   sastreria «Puntadas»   10 puntadas a pulso fijo; pausa = pulso (600 ms oficio 1 -> 450 oficio 11+); fila «t» (ms)
+--   carpinteria «La veta»  8 flechas, una por ventana; pausa = ventana (ms); fila «dir:inicio»
+--   alquimia «Matiz»       3 ingredientes al color pedido; pausa = ciclo de matiz (ms); fila «tono:h0» (grados)
+--   cocina «En su punto»   1 gesto: retirar del fuego; fila «T:W:A:fase:centro:medio» (medidor, ver medidorCocina)
 local JUEGOS = {
-	herreria = { clave = "herreria", golpes = 5, lead = 800, pausa = 460 }, -- pausa = la animación del golpe (455 ms)
+	herreria = { clave = "herreria", golpes = 5, exacto = true, lead = 800, pausa = 460, hueco = 460, tol100 = 40, tol0 = 250 },
+	sastreria = { clave = "sastreria", golpes = 10, lead = 900, pausa = 600, hueco = 180, antes = 220, tol100 = 50, tol0 = 220 },
+	carpinteria = { clave = "carpinteria", golpes = 8, lead = 900, pausa = 900, hueco = 150, tol100 = 110, tol0 = 450 },
+	alquimia = { clave = "alquimia", golpes = 3, exacto = true, lead = 600, pausa = 3000, hueco = 400, tol100 = 125, tol0 = 500 },
+	cocina = { clave = "cocina", golpes = 1, lead = 600, pausa = 0, hueco = 0, tol100 = 0, tol0 = 0 },
 }
+Crafteo.JUEGOS = JUEGOS
 local JITTER_JUEGO = 200 -- ms: variación máxima de la red entre lo que dice el cliente y lo que vio el servidor
-local TOL_PERFECTO, TOL_CERO = 40, 250 -- ms de error: 100 puntos hasta 40, 0 a partir de 250 (asistido ×1,5)
+local MAX_DESFASE = 1000 -- ms: más desfase que esto no es red, es un cliente que retrasa sus golpes
+local TOL_PERFECTO, TOL_CERO = 40, 250 -- Herrería (compatibilidad con la prueba del piloto)
 local CADUCA = 20000
-local sesiones = {} -- [playerId] = { receta, veces, juego, patron, inicio, servidor = { ms }, asistido, semilla }
+local sesiones = {} -- [playerId] = { receta, veces, juego, patron, inicio, servidor = { ms }, dirs, ack, asistido, semilla }
 local racha = {} -- [playerId] = partidas seguidas con todos los golpes a < 5 ms (aviso de posible bot)
 
 local function juegoDe(receta)
@@ -709,7 +730,15 @@ local function juegoDe(receta)
 		return nil
 	end
 	if receta.equipo or ((receta.prof == "alquimia" or receta.prof == "cocina") and extraPorPuntuacion(receta, 100) > 0) then
-		return j
+		local copia = {}
+		for k, v in pairs(j) do
+			copia[k] = v
+		end
+		if j.clave == "sastreria" then -- más rápido cuanto más alta la receta
+			copia.pausa = 600 - 15 * math.min(10, math.max(0, receta.nivel - 1))
+		end
+		copia.nivel = receta.nivel
+		return copia
 	end
 	return nil -- materiales: sin minijuego (§5)
 end
@@ -732,6 +761,97 @@ function Crafteo.patron(semilla, golpes)
 	return l
 end
 
+-- Medidor de la Cocina (0-1000) a tau ms del arranque: avance lineal en T ms con un temblor (seno de periodo W y
+-- amplitud A ms; A·2π/W < 1, así nunca baja). Pura: el cliente lo dibuja con la misma fórmula.
+local function medidorCocina(g, tau)
+	if tau <= 0 then
+		return 0
+	end
+	local f = math.rad(g.fase)
+	return 1000 * (tau + g.A * math.sin(2 * math.pi * tau / g.W + f) - g.A * math.sin(f)) / g.T
+end
+Crafteo.medidorCocina = medidorCocina
+
+-- ms (desde el arranque) en que el medidor llega a m: bisección (es monótono).
+local function tiempoCocina(g, m)
+	local a, b = 0, 3 * g.T
+	for _ = 1, 40 do
+		local c = (a + b) / 2
+		if medidorCocina(g, c) < m then
+			a = c
+		else
+			b = c
+		end
+	end
+	return (a + b) / 2
+end
+Crafteo.tiempoCocina = tiempoCocina
+
+-- Patrón de cualquier juego (pura: la prueba lo reproduce). asistido ensancha la zona de la Cocina (×1,5).
+function Crafteo.patronDe(juego, semilla, asistido)
+	if juego.clave == "herreria" then
+		return Crafteo.patron(semilla, juego.golpes)
+	end
+	local s, l = semilla, {}
+	local u, v, w, x
+	if juego.clave == "sastreria" then
+		for i = 1, juego.golpes do
+			l[i] = { t = juego.lead + (i - 1) * juego.pausa }
+		end
+	elseif juego.clave == "carpinteria" then
+		local antes = 0
+		for i = 1, juego.golpes do
+			s, u = azar(s)
+			local d = 1 + math.floor(u * 4)
+			if d == antes then
+				d = d % 4 + 1 -- dos iguales seguidas no: la veta gira
+			end
+			antes = d
+			l[i] = { dir = d, inicio = juego.lead + (i - 1) * juego.pausa }
+		end
+	elseif juego.clave == "alquimia" then
+		s, u = azar(s)
+		local h0, antes = math.floor(u * 360), -1
+		for i = 1, juego.golpes do
+			s, v = azar(s)
+			local k = math.floor(v * 6)
+			if k == antes then
+				k = (k + 2 + math.floor(v * 1000) % 3) % 6 -- el siguiente, otro color
+			end
+			antes = k
+			l[i] = { tono = 30 + 60 * k, h0 = h0 }
+		end
+	elseif juego.clave == "cocina" then
+		s, u = azar(s)
+		s, v = azar(s)
+		s, w = azar(s)
+		s, x = azar(s)
+		local W = 700 + math.floor(v * 400)
+		local medio = math.max(60, 110 - 3 * ((juego.nivel or 1) - 1)) -- platos altos: zona más estrecha
+		l[1] = { T = 3200 + math.floor(u * 1000), W = W, A = math.floor(W * 0.55 / (2 * math.pi)), fase = math.floor(w * 360),
+			centro = 560 + math.floor(x * 200), medio = math.floor(medio * (asistido and 1.5 or 1)) }
+	end
+	return l
+end
+
+local function filasPatron(juego, patron)
+	local filas = {}
+	for i, g in ipairs(patron) do
+		if juego.clave == "herreria" then
+			filas[i] = g.periodo .. ":" .. g.centro
+		elseif juego.clave == "sastreria" then
+			filas[i] = tostring(g.t)
+		elseif juego.clave == "carpinteria" then
+			filas[i] = g.dir .. ":" .. g.inicio
+		elseif juego.clave == "alquimia" then
+			filas[i] = g.tono .. ":" .. g.h0
+		else
+			filas[i] = table.concat({ g.T, g.W, g.A, g.fase, g.centro, g.medio }, ":")
+		end
+	end
+	return table.concat(filas, "~")
+end
+
 -- ms entre tau (ms desde que arrancó el vaivén) y el paso más cercano del marcador por el centro.
 local function errorGolpe(tau, periodo, centro)
 	if tau < 0 then
@@ -750,47 +870,152 @@ local function errorGolpe(tau, periodo, centro)
 	return mejor
 end
 
--- Pura (prueba): tiempos de cada golpe (ms desde el inicio) -> puntuación 0-100, puntos y error de cada golpe.
-function Crafteo.puntuar(tiempos, patron, juego, asistido)
-	local m = asistido and 1.5 or 1
-	local t100, t0 = TOL_PERFECTO * m, TOL_CERO * m
-	local suma, todos, puntos, errores = 0, true, {}, {}
-	local arranque = juego.lead
-	for i, g in ipairs(patron) do
-		local t = tiempos[i] or -1
-		local e = errorGolpe(t - arranque, g.periodo, g.centro)
-		local p = e <= t100 and 100 or math.max(0, 100 * (t0 - e) / (t0 - t100))
-		puntos[i], errores[i] = math.floor(p), e
-		suma = suma + p
-		todos = todos and p > 70
-		arranque = t + juego.pausa
+-- ms entre tau (desde el arranque del ciclo) y el instante más cercano en que el matiz pasa por el tono pedido.
+local function errorMatiz(tau, g, ciclo)
+	if tau < 0 then
+		return math.huge
 	end
-	local total = math.floor(suma / #patron) + (todos and 5 or 0) -- bono de racha: todos los golpes > 70
-	total = math.min(asistido and 89 or 100, total) -- asistido: como mucho «Muy bien»
-	return total, puntos, errores
+	local fase = ((g.tono - g.h0) % 360) / 360 * ciclo
+	local k, mejor = math.floor((tau - fase) / ciclo), math.huge
+	for j = k - 1, k + 1 do
+		mejor = math.min(mejor, math.abs(tau - (fase + j * ciclo)))
+	end
+	return mejor
+end
+
+local function puntosError(e, t100, t0)
+	return e <= t100 and 100 or math.max(0, 100 * (t0 - e) / (t0 - t100))
+end
+
+-- Pura (prueba): tiempos (ms desde el inicio) -> puntuación 0-100, puntos y error (ms) de cada entrada, quemado
+-- (Cocina). dirs: la dirección de cada entrada (Carpintería; la que llegó en el K, no la del G).
+function Crafteo.puntuar(tiempos, patron, juego, asistido, dirs)
+	local m = asistido and 1.5 or 1
+	local t100, t0 = (juego.tol100 or TOL_PERFECTO) * m, (juego.tol0 or TOL_CERO) * m
+	local clave = juego.clave or "herreria"
+	local suma, todos, puntos, errores, castigo = 0, true, {}, {}, 0
+	local n = #patron
+	if clave == "herreria" or clave == "alquimia" then
+		local arranque = juego.lead
+		for i, g in ipairs(patron) do
+			local t = tiempos[i] or -1
+			local e = clave == "herreria" and errorGolpe(t - arranque, g.periodo, g.centro) or errorMatiz(t - juego.lead, g, juego.pausa)
+			local p = puntosError(e, t100, t0)
+			puntos[i], errores[i] = math.floor(p), e
+			suma = suma + p
+			todos = todos and p > 70
+			arranque = t + juego.pausa
+		end
+	elseif clave == "sastreria" then
+		-- cada pulsación cuenta para la marca libre más cercana (si está a menos de t0); marcas sin pulsar = 0
+		for i = 1, n do
+			puntos[i], errores[i] = 0, math.huge
+		end
+		for _, t in ipairs(tiempos) do
+			local mejor, e = nil, math.huge
+			for i, g in ipairs(patron) do
+				local d = math.abs(t - g.t)
+				if errores[i] == math.huge and d < e then
+					mejor, e = i, d
+				end
+			end
+			if mejor and e < t0 then
+				puntos[mejor], errores[mejor] = math.floor(puntosError(e, t100, t0)), e
+			end
+		end
+		for i = 1, n do
+			suma = suma + puntos[i]
+			todos = todos and puntos[i] > 70
+		end
+	elseif clave == "carpinteria" then
+		-- cada pulsación va a la ventana en la que cae (la primera de cada ventana); dirección equivocada = 0 y −10
+		local ventana = juego.pausa
+		local medio = ventana / 2
+		for i = 1, n do
+			puntos[i], errores[i] = 0, math.huge
+		end
+		local usada = {}
+		for j, t in ipairs(tiempos) do
+			local i = math.floor((t - juego.lead) / ventana) + 1
+			local g = patron[i]
+			if g and not usada[i] then
+				usada[i] = true
+				local e = math.abs(t - (g.inicio + medio))
+				if dirs and dirs[j] == g.dir then
+					puntos[i] = math.floor(e <= t100 and 100 or math.max(50, 100 - 50 * (e - t100) / (medio - t100)))
+					errores[i] = e
+				else
+					castigo = castigo + 10 -- rompe la veta
+				end
+			end
+		end
+		for i = 1, n do
+			suma = suma + puntos[i]
+			todos = todos and puntos[i] > 70
+		end
+	elseif clave == "cocina" then
+		local g, t = patron[1], tiempos[1]
+		if not t then
+			return 0, { 0 }, { math.huge }, true -- no lo retiró: se quema
+		end
+		local medida = medidorCocina(g, t - juego.lead)
+		local d = medida - g.centro
+		errores[1] = math.abs(t - juego.lead - tiempoCocina(g, g.centro))
+		if d > g.medio then
+			puntos[1] = 0
+			return 0, puntos, errores, true
+		end
+		local ad = math.abs(d)
+		local p
+		if ad <= g.medio * 0.3 then
+			p = 100
+		elseif ad <= g.medio then
+			p = 100 - 30 * (ad - 0.3 * g.medio) / (0.7 * g.medio) -- dentro de la zona: 100 -> 70
+		else
+			p = math.max(0, 20 * (1 - (ad - g.medio) / 150)) -- crudo: 20 -> 0
+		end
+		puntos[1] = math.floor(p)
+		return math.min(asistido and 89 or 100, puntos[1]), puntos, errores, false
+	end
+	local total = math.floor(suma / n) + (todos and 5 or 0) - castigo -- bono de racha: todas > 70
+	total = math.max(0, math.min(asistido and 89 or 100, total)) -- asistido: como mucho «Muy bien»
+	return total, puntos, errores, false
 end
 
 -- Pura (prueba): ¿los tiempos del cliente son plausibles? Devuelve ok, motivo y los tiempos con los que se puntúa
--- (los del servidor menos el desfase medio).
-function Crafteo.validar(cliente, servidor, total, juego)
-	local n = juego.golpes
-	if #cliente ~= n or #servidor ~= n then
+-- (los del servidor menos el desfase). ack = desfase medido con el acuse «K|0» (nil: cliente sin acuse).
+function Crafteo.validar(cliente, servidor, total, juego, ack)
+	local n = #cliente
+	if n ~= #servidor or n > juego.golpes or (juego.exacto and n ~= juego.golpes) then
 		return false, "faltan golpes"
 	end
-	local media = 0
-	for i = 1, n do
-		media = media + servidor[i] - cliente[i]
+	if n == 0 then
+		return true, nil, {}
 	end
-	media = media / n
+	local media = 0
+	if n == 1 and ack then
+		media = ack -- una sola entrada: la media no dice nada, manda el acuse
+	else
+		for i = 1, n do
+			media = media + servidor[i] - cliente[i]
+		end
+		media = media / n
+	end
+	if ack and math.abs(media - ack) > JITTER_JUEGO then
+		return false, "tiempos que no cuadran con la red"
+	end
 	if media < -JITTER_JUEGO / 2 then
 		return false, "tiempos del futuro" -- el golpe no puede llegar antes de darlo
+	end
+	if media > MAX_DESFASE then
+		return false, "golpes retrasados"
 	end
 	local corregidos = {}
 	for i = 1, n do
 		if math.abs(servidor[i] - cliente[i] - media) > JITTER_JUEGO then
 			return false, "tiempos que no cuadran con la red"
 		end
-		if cliente[i] < (i == 1 and juego.lead or cliente[i - 1] + juego.pausa) then
+		if cliente[i] < (i == 1 and juego.lead - (juego.antes or 0) or cliente[i - 1] + (juego.hueco or juego.pausa)) then
 			return false, "golpes demasiado seguidos"
 		end
 		corregidos[i] = servidor[i] - media
@@ -815,17 +1040,13 @@ local function empezarJuego(player, receta, veces, asistido)
 		return aviso(player, "Ya estás fabricando.")
 	end
 	local semilla = Crafteo.semillaPrueba or math.random(1, 2147483646) -- semillaPrueba: solo la sonda de pruebas
-	local patron = Crafteo.patron(semilla, juego.golpes)
-	local filas = {}
-	for i, g in ipairs(patron) do
-		filas[i] = g.periodo .. ":" .. g.centro
-	end
+	local patron = Crafteo.patronDe(juego, semilla, asistido)
 	local m = asistido and 1.5 or 1
 	local sesion = { receta = receta, veces = veces, juego = juego, patron = patron, inicio = systemTime(), servidor = {},
-		asistido = asistido, semilla = semilla }
+		dirs = {}, asistido = asistido, semilla = semilla }
 	sesiones[pid] = sesion
 	player:sendExtendedOpcode(OPCODE, ("S|%d|%s|%d|%d|%d|%d|%d|%d|%s"):format(receta.id, juego.clave, juego.golpes, juego.lead,
-		juego.pausa, asistido and 1 or 0, TOL_PERFECTO * m, TOL_CERO * m, table.concat(filas, "~")))
+		juego.pausa, asistido and 1 or 0, juego.tol100 * m, juego.tol0 * m, filasPatron(juego, patron)))
 	addEvent(function()
 		if sesiones[pid] == sesion then -- la misma partida (no otra que empezó después)
 			sesiones[pid] = nil
@@ -838,10 +1059,30 @@ local function empezarJuego(player, receta, veces, asistido)
 	end, CADUCA)
 end
 
-local function golpe(player, n, ms)
+local function golpe(player, n, ms, dir)
 	local s = sesiones[player:getId()]
-	if s and n == #s.servidor + 1 and n <= s.juego.golpes then
+	if not s then
+		return
+	end
+	if n == 0 then
+		if not s.ack then
+			s.ack = systemTime() - s.inicio - math.max(0, ms or 0) -- acuse de «S»: el desfase de la red
+		end
+	elseif n == #s.servidor + 1 and n <= s.juego.golpes then
 		s.servidor[n] = systemTime() - s.inicio
+		s.dirs[n] = dir
+	end
+end
+
+-- Sigue la serie xN con la puntuación heredada (la Cocina quemada hereda 0: el resto sale normal, no quemado).
+local function seguirSerie(pid, s, puntuacion)
+	if s.veces > 1 then
+		addEvent(function()
+			local p = Player(pid)
+			if p then
+				fabricar(p, s.receta, s.veces - 1, puntuacion)
+			end
+		end, 100)
 	end
 end
 
@@ -856,12 +1097,12 @@ local function terminarJuego(player, lista)
 	for x in (lista or ""):gmatch("%-?%d+") do
 		cliente[#cliente + 1] = tonumber(x)
 	end
-	local ok, porque, corregidos = Crafteo.validar(cliente, s.servidor, systemTime() - s.inicio, s.juego)
-	local puntuacion, errores = 0, {}
+	local ok, porque, corregidos = Crafteo.validar(cliente, s.servidor, systemTime() - s.inicio, s.juego, s.ack)
+	local puntuacion, errores, quemado = 0, {}, false
 	if ok then
 		local puntos
-		puntuacion, puntos, errores = Crafteo.puntuar(corregidos, s.patron, s.juego, s.asistido)
-		local exacto = true
+		puntuacion, puntos, errores, quemado = Crafteo.puntuar(corregidos, s.patron, s.juego, s.asistido, s.dirs)
+		local exacto = #errores > 0
 		for _, e in ipairs(errores) do
 			exacto = exacto and e < 5
 		end
@@ -870,33 +1111,49 @@ local function terminarJuego(player, lista)
 			logger.warn("[Crafteo] {}: {} minijuegos seguidos con error < 5 ms en todos los golpes (¿bot?)", player:getName(), racha[pid])
 		end
 	else
-		logger.info("[Crafteo] {}: minijuego no plausible ({}) cliente {} servidor {}", player:getName(), porque,
-			table.concat(cliente, ","), table.concat(s.servidor, ","))
+		logger.info("[Crafteo] {}: minijuego no plausible ({}) cliente {} servidor {} acuse {}", player:getName(), porque,
+			table.concat(cliente, ","), table.concat(s.servidor, ","), tostring(s.ack))
 	end
 	local e = {}
 	for i, x in ipairs(errores) do
-		e[i] = math.floor(x)
+		e[i] = x == math.huge and -1 or math.floor(x)
 	end
-	logger.info("[Crafteo] {} minijuego {} receta {} semilla {}: puntuacion {} ({}) errores {}", player:getName(), s.juego.clave,
-		s.receta.id, s.semilla, puntuacion, ok and "valido" or porque, table.concat(e, ","))
-	local banda = Crafteo.banda(puntuacion)
-	player:sendExtendedOpcode(OPCODE, cp(("T|%d|%s|%s"):format(puntuacion, banda[5], ok and "" or "no cuenta")))
-	local hecho = fabricarUna(player, s.receta, { puntuacion = puntuacion, jugada = true })
+	logger.info("[Crafteo] {} minijuego {} receta {} semilla {}: puntuacion {} ({}) errores {}{}", player:getName(), s.juego.clave,
+		s.receta.id, s.semilla, puntuacion, ok and "valido" or porque, table.concat(e, ","), quemado and " QUEMADO" or "")
+	local banda = quemado and "Quemado" or Crafteo.banda(puntuacion)[5]
+	player:sendExtendedOpcode(OPCODE, cp(("T|%d|%s|%s"):format(puntuacion, banda, ok and "" or "no cuenta")))
+	local hecho = fabricarUna(player, s.receta, { puntuacion = puntuacion, jugada = true, quemado = quemado })
 	enviarRecetas(player, s.receta.prof)
-	if hecho and s.veces > 1 then
-		addEvent(function()
-			local p = Player(pid)
-			if p then
-				fabricar(p, s.receta, s.veces - 1, puntuacion)
-			end
-		end, 100)
+	if hecho then
+		seguirSerie(pid, s, puntuacion)
 	end
 end
 
+-- Cocina: saltar o cerrar cuando ya se pasó del punto (según el reloj del servidor) no salva el plato: se quema.
+local function yaQuemado(s)
+	if s.juego.clave ~= "cocina" then
+		return false
+	end
+	local g = s.patron[1]
+	return systemTime() - s.inicio - (s.ack or 0) > s.juego.lead + tiempoCocina(g, g.centro + g.medio)
+end
+
 local function saltarJuego(player, fabricarIgual)
-	local s = sesiones[player:getId()]
-	sesiones[player:getId()] = nil
-	if s and fabricarIgual then
+	local pid = player:getId()
+	local s = sesiones[pid]
+	sesiones[pid] = nil
+	if not s then
+		return
+	end
+	if yaQuemado(s) then
+		logger.info("[Crafteo] {} minijuego cocina receta {} semilla {}: sale tarde ({}) QUEMADO", player:getName(), s.receta.id,
+			s.semilla, fabricarIgual and "saltar" or "cerrar")
+		player:sendExtendedOpcode(OPCODE, "T|0|Quemado|")
+		if fabricarUna(player, s.receta, { puntuacion = 0, jugada = true, quemado = true }) and fabricarIgual then
+			seguirSerie(pid, s, nil)
+		end
+		enviarRecetas(player, s.receta.prof)
+	elseif fabricarIgual then
 		fabricar(player, s.receta, s.veces)
 	end
 end
@@ -1055,8 +1312,8 @@ function opcode.onExtendedOpcode(player, op, buffer)
 	end
 	local c = buffer:sub(1, 1)
 	if c == "K" then
-		local n, ms = buffer:match("^K|(%d+)|(%-?%d+)")
-		return golpe(player, tonumber(n), tonumber(ms))
+		local n, ms, dir = buffer:match("^K|(%d+)|(%-?%d+)|?(%d?)")
+		return golpe(player, tonumber(n), tonumber(ms), tonumber(dir))
 	elseif c == "G" then
 		return terminarJuego(player, buffer:sub(3))
 	elseif buffer == "X" or buffer == "Q" then

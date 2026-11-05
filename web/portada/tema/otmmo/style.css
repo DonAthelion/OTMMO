@@ -875,6 +875,8 @@ html:not(.js) .atlas-panel { position: static; max-height: none; overflow: visib
 .atlas-lista-n { color: var(--text-2); font-size: 12px; }
 .atlas-lista-nombre { font-weight: 500; }
 .atlas-lista-nivel { color: var(--accent); font-size: 12px; }
+.atlas-clima { display: flex; align-items: center; gap: 6px; margin-top: 3px; font: 400 12px/1.2 var(--sans); color: var(--text-2); }
+.atlas-clima .icono-px { width: 14px; height: 14px; flex: none; }
 .atlas-lista a:hover, .atlas-lista a.es-sobre { background: color-mix(in oklab, var(--accent) 7%, transparent); padding-left: 12px; }
 .atlas-lista a:hover .atlas-lista-nombre, .atlas-lista a.es-sobre .atlas-lista-nombre { color: var(--titulo); }
 .atlas-lista .nota { margin-top: 14px; font-size: 12px; line-height: 1.55; }

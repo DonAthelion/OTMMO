@@ -3,6 +3,8 @@ import { Cabecera, Aviso, Vacio, fecha } from "@/components/ui";
 import { BotonAccion } from "@/components/Acciones";
 import { AnunciosForm } from "@/components/AnunciosForm";
 import { ETIQUETA, estadoJuego, historial, textoRepetir } from "@/lib/anuncios";
+import { ClimaForm } from "@/components/ClimaForm";
+import { TIPOS as TIPOS_CLIMA, regiones as regionesClima } from "@/lib/clima";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +17,7 @@ const ESTADO: Record<string, { texto: string; clase: string }> = {
 
 export default async function Anuncios() {
   await exigirPagina("admin");
-  const [lista, juego] = await Promise.all([historial(), estadoJuego()]);
+  const [lista, juego, clima] = await Promise.all([historial(), estadoJuego(), regionesClima().catch(() => [])]);
   return (
     <>
       <Cabecera ceja="Servidor" titulo="Anuncios" />
@@ -26,6 +28,14 @@ export default async function Anuncios() {
       <section className="seccion mt-6">
         <h2 className="seccion-titulo mb-4">Nuevo anuncio</h2>
         <AnunciosForm zonas={juego.zonas} juegoVivo={juego.vivo} />
+      </section>
+      <section className="seccion">
+        <h2 className="seccion-titulo mb-2">Clima por región</h2>
+        <p className="mb-4 text-sm text-fg-muted">
+          Cada región cambia sola cada 20-40 min (server/scripts/clima.lua). Forzar uno lo deja esos minutos y luego vuelve
+          al ciclo; el juego lo aplica en menos de 10 s. Para avisar de una tormenta, manda además un anuncio con destino «Zona».
+        </p>
+        <ClimaForm filas={clima.map((f) => ({ region: f.region, nombre: f.nombre, tipo: f.tipo, hasta: f.hasta, forzado_por: f.forzado_por, orden: f.orden }))} tipos={TIPOS_CLIMA} />
       </section>
       <section className="seccion">
         <h2 className="seccion-titulo mb-4">Historial <span className="text-fg-faint">({lista.length})</span></h2>

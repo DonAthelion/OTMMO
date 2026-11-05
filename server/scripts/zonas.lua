@@ -34,11 +34,12 @@ local ZONAS = {
 	{ 1142, 1375, 1183, 1425, 7, 7, 2, "Fortaleza de los Bandidos", "Bosque del Tuerto", 1 },
 	{ 1215, 1313, 1280, 1362, 8, 9, 2, "Cueva de los Contrabandistas", "Niveles 7 a 10", 1 },
 	-- Tierras Altas
-	{ 1350, 1064, 1663, 1262, 6, 7, 1, "Tierras Altas", "Niveles 10 a 20", 1 },
+	{ 1350, 1064, 1663, 1262, 4, 7, 1, "Tierras Altas", "Niveles 10 a 20", 1 },
 	{ 1488, 1262, 1496, 1326, 6, 7, 2, "Paso del Norte", "Tierras Altas", 1 },
 	{ 1474, 1208, 1516, 1244, 7, 7, 3, "Fuerte Brasa", "Tierras Altas", 1 },
 	{ 1365, 1140, 1465, 1258, 7, 7, 2, "Pinar Blanco", "Tierras Altas", 1 },
 	{ 1345, 1057, 1469, 1144, 7, 7, 2, "Cumbres de Escarcha", "Tierras Altas", 1 },
+	{ 1388, 1092, 1472, 1144, 4, 6, 2, "Macizo del Rompehielo", "Cumbres de Escarcha", 1 },
 	{ 1505, 1102, 1542, 1195, 7, 7, 2, "Desfiladero de los Colmillos", "Niveles 12 a 17", 1 },
 	{ 1584, 1118, 1685, 1232, 8, 10, 2, "Mina de Hondahierro", "Niveles 15 a 20", 1 },
 	-- Calzada Vieja y Marismas de Cenagal
@@ -230,6 +231,17 @@ function Zonas.nombres()
 		if not vistos[z[8]] then
 			vistos[z[8]] = true
 			out[#out + 1] = z[8]
+		end
+	end
+	return out
+end
+
+-- Clima (clima.lua): los rectángulos { x1, y1, x2, y2, z1, z2 } de una zona, para precalcular sus regiones.
+function Zonas.rectangulos(nombre)
+	local out = {}
+	for _, z in ipairs(ZONAS) do
+		if z[8] == nombre then
+			out[#out + 1] = { z[1], z[2], z[3], z[4], z[5], z[6] }
 		end
 	end
 	return out

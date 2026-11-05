@@ -176,6 +176,8 @@
 			var t = aviso.querySelector('[data-aviso-texto]'), niv = document.createElement('span');
 			niv.className = 'cifra'; niv.textContent = et ? et.querySelector('.rotulo-nivel').textContent : '';
 			t.textContent = ficha.querySelector('h2').textContent + ' '; t.appendChild(niv);
+			var cl = panel.querySelector('.atlas-lista a[data-region="' + id + '"] .atlas-clima'); // clima ahora (otmmo_clima)
+			if (cl) { var c = document.createElement('span'); c.className = 'tenue'; c.textContent = ' · ' + cl.textContent; t.appendChild(c); }
 			aviso.hidden = !estrecho.matches;
 		}
 		if (op.enfocar) ficha.focus({ preventScroll: estrecho.matches ? false : true });

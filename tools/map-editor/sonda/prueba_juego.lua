@@ -52,6 +52,14 @@
 --      !qa canciones            qué canciones sabe el bardo y su espera
 --      !qa arma id              pone ese objeto en la mano (instrumentos 60100-60138) y dice su familia
 --      !qa bardo                diagnóstico de clase: atuendos, equipo de cuero e instrumentos (Equipo.info), escalera de botín
+--   Clima (5-nov, clima.lua):
+--      !qa clima                el clima de la región en la que está, velocidad, vida y si está al abrigo
+--      !qa clima REGION TIPO [min]  fuerza el clima de una región (ids de Clima.REGIONES; «soltar» como TIPO)
+--      !qa rayo [aqui]          marca un rayo ahora en la región en la que está (Clima.rayo) o en su casilla
+--      !qa fogata [dx dy]       pone una fogata encendida (1998) a (dx, dy) del jugador (por defecto 1, 0)
+--      !qa nodo hierba|fibra|veta [dx dy]  pone un nodo de recolección (actionId de recoleccion.lua) a (dx, dy)
+--      !qa techo                pone suelo en el piso de arriba del jugador (techo de prueba)
+--      !qa senal                Clima.terminar("Tierras Altas"), como la señal del Rompehielo (tierras_altas/senal.lua)
 --   Gunslinger (27-oct): !qa gs        diagnóstico: atuendos, cuero y armas (Equipo.info), escalera de botín, recámara
 --      !qa balas                recámara de la familia que empuña (balas, capacidad, dorada, recargando, encasquillada)
 --      !qa recargaen D|B|F|T|N  empieza a recargar y pulsa como lo haría el cliente: en medio de la zona dorada (D), de la
@@ -78,6 +86,7 @@ do
 		if opcode == 111 or opcode == 122 or opcode == 115 or opcode == 125 or opcode == 131 or opcode == 132 or (opcode >= 133 and opcode <= 138) or (opcode == 109 and tostring(buffer):sub(1, 1) == "M")
 			or (opcode == 141 and tostring(buffer):sub(1, 2) == "D|")
 			or opcode == 147 or (opcode == 140 and tostring(buffer):sub(1, 2) == "W|") -- 147: anuncios (anuncios.lua); 140 W: su sección del Admin Panel
+			or opcode == 151 or (opcode == 140 and tostring(buffer):sub(1, 2) == "K|") -- 151: clima (clima.lua); 140 K: su sección del Admin Panel
 			or (opcode == 103 and tostring(buffer):sub(1, 2) == "P|")
 			or (opcode == 107 and tostring(buffer):sub(1, 2) == "I|") -- 107 I: cinematica con ilustraciones (cinematica.lua)
 			or opcode == 104 then -- 104: casa de subastas (subastas/subastas.lua) -- 103 P: ventana de profesión (crafteo.lua) -- 141 D: stats y puntuación del equipo (Equipo.puntuacion)
@@ -398,6 +407,44 @@ function qa.onSay(player, words, param)
 			doTargetCombatHealth(m, player, COMBAT_PHYSICALDAMAGE, -n, -n, CONST_ME_DRAWBLOOD, a[4] == "melee" and ORIGIN_MELEE or ORIGIN_SPELL)
 		end
 		log("{} golpe {} {}: vida {} -> {}", player:getName(), nombre, a[3], antes, player:getHealth())
+	elseif c == "clima" and a[2] and a[3] then
+		local ok = a[3] == "soltar" and Clima.soltar(a[2]) or Clima.forzar(a[2], a[3], tonumber(a[4]) or 30, "qa")
+		log("{} clima {} {} -> {}", player:getName(), a[2], a[3], tostring(ok))
+	elseif c == "clima" then
+		local tipo, r = Clima.tipoEn(player:getPosition())
+		local n, aviso = 0, "-"
+		for _ in pairs(Clima.nieblas) do n = n + 1 end
+		local m = cerca(player, 8)[1]
+		if m then
+			local x, y = m:getAggroRange()
+			aviso = ("%s %d,%d"):format(m:getName(), x, y)
+		end
+		log("{} clima: region {} tipo {} abrigo {} vel {} base {} vida {}/{} nieblas {} aviso {}", player:getName(), r and r.id or "-", tipo,
+			tostring(Clima.alAbrigo(player:getPosition())), player:getSpeed(), player:getBaseSpeed(), player:getHealth(), player:getMaxHealth(), n, aviso)
+	elseif c == "senal" then
+		local antes = Clima.actual("Tierras Altas")
+		local ok = Clima.terminar("Tierras Altas") -- como lo llama tierras_altas/senal.lua
+		log("{} senal del Rompehielo: {} -> terminar {} -> {}", player:getName(), tostring(antes), tostring(ok), tostring(Clima.actual("Tierras Altas")))
+	elseif c == "rayo" then
+		local _, r = Clima.tipoEn(player:getPosition())
+		local q
+		if a[2] == "aqui" then q = Clima.marcarRayo(player:getPosition()) else q = r and Clima.rayo(r.id) end
+		log("{} rayo en {} -> {}", player:getName(), r and r.id or "-", q and q:toString() or "nada")
+	elseif c == "fogata" or c == "nodo" or c == "techo" then
+		local pos = player:getPosition()
+		local dx, dy = tonumber(a[c == "nodo" and 3 or 2]) or 1, tonumber(a[c == "nodo" and 4 or 3]) or 0
+		local q = Position(pos.x + dx, pos.y + dy, pos.z)
+		if c == "techo" then
+			q = Position(pos.x, pos.y, pos.z - 1)
+			local ok = Game.createTile(q) ~= nil
+			local suelo = Game.createItem(106, 1, q)
+			log("{} techo en {} -> {} {}", player:getName(), q:toString(), tostring(ok), tostring(suelo ~= nil))
+		else
+			local AID = { veta = 46541, hierba = 46542, tronco = 46543, fibra = 46544 }
+			local it = Game.createItem(c == "fogata" and 1998 or 3681, 1, q)
+			if it and c == "nodo" then it:setActionId(AID[a[2] or "hierba"] or 46542) end
+			log("{} {} en {} -> {} id {}", player:getName(), c, q:toString(), tostring(it ~= nil), it and it:getId() or 0)
+		end
 	elseif c == "mortal" then
 		player:unregisterEvent("QaInmortal")
 		log("{} mortal", player:getName())
@@ -640,6 +687,14 @@ function qa.onSay(player, words, param)
 		end
 		for i = 1, 4 do cuenta[i] = ("%.1f"):format(100 * cuenta[i] / veces) end
 		log("calidades oficio {} minimo {} puntuacion {} ({} tiradas): {}", n, minimo, a[4] or "saltar", veces, table.concat(cuenta, " / "))
+	elseif c == "cuenta" then -- !qa cuenta id [storage]: cuántos hay en mochila + buzón (y el valor de un storage: xp de oficio)
+		local id, st = tonumber(a[2]) or 0, tonumber(a[3])
+		local b, enBuzon = player:getInbox(), 0
+		for _, it in ipairs(b and b:getItems(true) or {}) do
+			if it:getId() == id then enBuzon = enBuzon + it:getCount() end
+		end
+		log("{} cuenta {}: mochila {} buzon {}{}", player:getName(), id, player:getItemCount(id), enBuzon,
+			st and (" storage " .. st .. " = " .. player:getStorageValue(st)) or "")
 	elseif c == "obra" then -- !qa obra id: nombre, descripción, calidad y «obra» de cada objeto con ese id en la mochila y el buzón
 		local m, b, l = player:getSlotItem(CONST_SLOT_BACKPACK), player:getInbox(), {}
 		for _, it in ipairs(m and m:getItems(true) or {}) do l[#l + 1] = it end

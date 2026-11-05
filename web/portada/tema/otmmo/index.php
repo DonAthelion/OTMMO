@@ -97,7 +97,7 @@ $otmmoHeroe = otmmo_arte('faro-vigilia.png');
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="<?= oe(BASE_URL . $template_path) ?>/style.css?v=9">
+	<link rel="stylesheet" href="<?= oe(BASE_URL . $template_path) ?>/style.css?v=10">
 	<script>document.documentElement.classList.add('js');window.__otmmoVida=setTimeout(function(){document.documentElement.classList.add('sin-vida');},2500);</script>
 	<script src="<?= oe(BASE_URL . $template_path) ?>/vida.js?v=2" defer></script>
 	<?php if ($otmmoHeroe && $otmmoEsPortada): ?><link rel="preload" as="image" href="<?= oe($otmmoHeroe) ?>"><?php endif; ?>

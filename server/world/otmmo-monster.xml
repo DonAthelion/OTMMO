@@ -287,13 +287,13 @@
 		<monster name="Troll de Escarcha" x="-2" y="-4" z="7" spawntime="120" />
 		<monster name="Troll de Escarcha" x="3" y="1" z="7" spawntime="120" />
 	</monster>
-	<monster centerx="1410" centery="1118" centerz="7" radius="4">
-		<monster name="Troll de Escarcha" x="-4" y="-2" z="7" spawntime="120" />
-		<monster name="Troll de Escarcha" x="-1" y="-1" z="7" spawntime="120" />
+	<monster centerx="1410" centery="1118" centerz="5" radius="4">
+		<monster name="Troll de Escarcha" x="-4" y="-2" z="5" spawntime="120" />
+		<monster name="Troll de Escarcha" x="-1" y="-1" z="5" spawntime="120" />
 	</monster>
-	<monster centerx="1440" centery="1110" centerz="7" radius="4">
-		<monster name="Troll de Escarcha" x="0" y="-2" z="7" spawntime="120" />
-		<monster name="Troll de Escarcha" x="0" y="3" z="7" spawntime="120" />
+	<monster centerx="1440" centery="1110" centerz="5" radius="4">
+		<monster name="Troll de Escarcha" x="0" y="-2" z="5" spawntime="120" />
+		<monster name="Troll de Escarcha" x="0" y="3" z="5" spawntime="120" />
 	</monster>
 	<monster centerx="1372" centery="1100" centerz="7" radius="4">
 		<monster name="Troll de Escarcha" x="1" y="0" z="7" spawntime="120" />
@@ -488,7 +488,7 @@
 		<monster name="Troll de Escarcha" x="-2" y="0" z="7" spawntime="120" />
 	</monster>
 	<monster centerx="1415" centery="1097" centerz="7" radius="3">
-		<monster name="Troll de Escarcha" x="-1" y="2" z="7" spawntime="120" />
+		<monster name="Troll de Escarcha" x="-1" y="2" z="6" spawntime="120" />
 		<monster name="Troll de Escarcha" x="0" y="-2" z="7" spawntime="120" />
 	</monster>
 	<monster centerx="1446" centery="1095" centerz="7" radius="3">
@@ -507,21 +507,21 @@
 		<monster name="Troll de Escarcha" x="-3" y="3" z="7" spawntime="120" />
 		<monster name="Troll de Escarcha" x="-2" y="-1" z="7" spawntime="120" />
 	</monster>
-	<monster centerx="1401" centery="1111" centerz="7" radius="3">
-		<monster name="Troll de Escarcha" x="-2" y="-1" z="7" spawntime="120" />
-		<monster name="Troll de Escarcha" x="2" y="-1" z="7" spawntime="120" />
+	<monster centerx="1401" centery="1111" centerz="6" radius="3">
+		<monster name="Troll de Escarcha" x="-2" y="-1" z="6" spawntime="120" />
+		<monster name="Troll de Escarcha" x="2" y="-1" z="6" spawntime="120" />
 	</monster>
-	<monster centerx="1414" centery="1111" centerz="7" radius="3">
-		<monster name="Troll de Escarcha" x="0" y="-2" z="7" spawntime="120" />
-		<monster name="Troll de Escarcha" x="0" y="1" z="7" spawntime="120" />
+	<monster centerx="1414" centery="1111" centerz="5" radius="3">
+		<monster name="Troll de Escarcha" x="0" y="-2" z="5" spawntime="120" />
+		<monster name="Troll de Escarcha" x="0" y="1" z="5" spawntime="120" />
 	</monster>
-	<monster centerx="1428" centery="1109" centerz="7" radius="3">
-		<monster name="Troll de Escarcha" x="-1" y="-1" z="7" spawntime="120" />
-		<monster name="Troll de Escarcha" x="3" y="-1" z="7" spawntime="120" />
+	<monster centerx="1428" centery="1109" centerz="4" radius="3">
+		<monster name="Troll de Escarcha" x="-1" y="-1" z="5" spawntime="120" />
+		<monster name="Troll de Escarcha" x="3" y="-1" z="5" spawntime="120" />
 	</monster>
-	<monster centerx="1456" centery="1111" centerz="7" radius="3">
-		<monster name="Troll de Escarcha" x="0" y="2" z="7" spawntime="120" />
-		<monster name="Troll de Escarcha" x="3" y="-3" z="7" spawntime="120" />
+	<monster centerx="1456" centery="1111" centerz="6" radius="3">
+		<monster name="Troll de Escarcha" x="0" y="2" z="6" spawntime="120" />
+		<monster name="Troll de Escarcha" x="3" y="-3" z="6" spawntime="120" />
 	</monster>
 	<monster centerx="1361" centery="1128" centerz="7" radius="3">
 		<monster name="Troll de Escarcha" x="-2" y="-3" z="7" spawntime="120" />
@@ -531,21 +531,21 @@
 		<monster name="Troll de Escarcha" x="-2" y="2" z="7" spawntime="120" />
 		<monster name="Troll de Escarcha" x="-1" y="-1" z="7" spawntime="120" />
 	</monster>
-	<monster centerx="1415" centery="1123" centerz="7" radius="3">
-		<monster name="Troll de Escarcha" x="0" y="-2" z="7" spawntime="120" />
-		<monster name="Troll de Escarcha" x="0" y="3" z="7" spawntime="120" />
+	<monster centerx="1415" centery="1123" centerz="5" radius="3">
+		<monster name="Troll de Escarcha" x="0" y="-2" z="5" spawntime="120" />
+		<monster name="Troll de Escarcha" x="0" y="3" z="5" spawntime="120" />
 	</monster>
 	<monster centerx="1431" centery="1129" centerz="7" radius="3">
-		<monster name="Troll de Escarcha" x="0" y="1" z="7" spawntime="120" />
-		<monster name="Troll de Escarcha" x="1" y="-2" z="7" spawntime="120" />
+		<monster name="Troll de Escarcha" x="0" y="1" z="5" spawntime="120" />
+		<monster name="Troll de Escarcha" x="1" y="-2" z="5" spawntime="120" />
 	</monster>
-	<monster centerx="1445" centery="1129" centerz="7" radius="3">
-		<monster name="Troll de Escarcha" x="-3" y="-3" z="7" spawntime="120" />
-		<monster name="Troll de Escarcha" x="-2" y="1" z="7" spawntime="120" />
+	<monster centerx="1445" centery="1129" centerz="6" radius="3">
+		<monster name="Troll de Escarcha" x="-3" y="-3" z="5" spawntime="120" />
+		<monster name="Troll de Escarcha" x="-2" y="1" z="6" spawntime="120" />
 	</monster>
-	<monster centerx="1459" centery="1129" centerz="7" radius="3">
-		<monster name="Troll de Escarcha" x="-2" y="2" z="7" spawntime="120" />
-		<monster name="Troll de Escarcha" x="0" y="2" z="7" spawntime="120" />
+	<monster centerx="1459" centery="1129" centerz="6" radius="3">
+		<monster name="Troll de Escarcha" x="-2" y="2" z="6" spawntime="120" />
+		<monster name="Troll de Escarcha" x="-1" y="1" z="6" spawntime="120" />
 	</monster>
 	<monster centerx="1363" centery="1139" centerz="7" radius="3">
 		<monster name="Troll de Escarcha" x="-3" y="2" z="7" spawntime="120" />

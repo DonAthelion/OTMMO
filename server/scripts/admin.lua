@@ -16,6 +16,8 @@
 -- «H|lista», «H|1|<nombre>» / «H|0|<nombre>» (desbloquear / bloquear un hechizo aprendible de su clase);
 -- «R|estado», «R|rama|<id>», «R|rango|<id>|<n>», «R|vaciar» (talentos sin reglas; los hace talentos.lua, Talentos.admin*);
 -- «W|lista», «W|crear|…», «W|cancelar|<id>» (anuncios del servidor; los hace anuncios.lua, responde «W|<json>»);
+-- «K|lista», «K|forzar|<región>|<tipo>|<minutos>», «K|soltar|<región>» (clima por región; los hace clima.lua, responde
+-- «K|<json>»);
 -- «C|estado», «C|<vocación>» (cambiar de clase: borra talentos y hechizos aprendidos, recalcula vida/maná/capacidad y
 -- desconecta a los 3 s para que el cliente vea la clase nueva al volver a entrar);
 -- servidor -> cliente «G|1» (admin) o «G|0», «C|<vocación base>», «L|<json>» (lista de misiones), «D|<json>» (detalle),
@@ -406,6 +408,15 @@ function pide.onExtendedOpcode(player, op, buffer)
 		end
 		if Anuncios and Anuncios.admin then
 			Anuncios.admin(player, buffer:sub(3))
+		end
+		return
+	end
+	if tipo == "K|" then -- Clima (clima.lua): lista, forzar, soltar
+		if not admin then
+			return logger.warn("[Admin] {} pidió el clima sin ser admin ({})", player:getName(), buffer:sub(1, 60))
+		end
+		if Clima and Clima.admin then
+			Clima.admin(player, buffer:sub(3))
 		end
 		return
 	end
