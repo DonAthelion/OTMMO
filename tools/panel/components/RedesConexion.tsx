@@ -8,7 +8,7 @@ import { BotonAccion } from "@/components/Acciones";
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export type FilaRed = {
-  red: string; nombre: string; portal: string; etiquetaId: string; etiquetaSecreto: string; vuelta: string;
+  red: string; nombre: string; portal: string; etiquetaId: string; etiquetaSecreto: string; etiquetaExtra?: string; extra: string; vuelta: string;
   tieneClaves: boolean; clientId: string; conectado: boolean; cuenta: string; nota: string;
 };
 
@@ -17,6 +17,7 @@ export function RedesConexion({ f }: { f: FilaRed }) {
   const [abierto, setAbierto] = useState(!f.tieneClaves);
   const [id, setId] = useState(f.clientId);
   const [secreto, setSecreto] = useState("");
+  const [extra, setExtra] = useState(f.extra);
   const [ocupado, setOcupado] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; t: string } | null>(null);
   const [copiado, setCopiado] = useState(false);
@@ -32,7 +33,7 @@ export function RedesConexion({ f }: { f: FilaRed }) {
     try {
       const r = await fetch(`${BASE}/api/redes/claves`, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ red: f.red, clientId: id, clientSecret: secreto }),
+        body: JSON.stringify({ red: f.red, clientId: id, clientSecret: secreto, extra }),
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || `Error ${r.status}`);
@@ -75,6 +76,12 @@ export function RedesConexion({ f }: { f: FilaRed }) {
               <input className="campo mono" type="password" autoComplete="new-password" spellCheck={false} value={secreto} onChange={(e) => setSecreto(e.target.value)} required
                 placeholder={f.tieneClaves ? "Guardado: escribe uno nuevo para cambiarlo" : ""} />
             </label>
+            {f.etiquetaExtra && (
+              <label className="block sm:col-span-2">
+                <span className="ceja mb-2 block">{f.etiquetaExtra}</span>
+                <input className="campo mono" autoComplete="off" spellCheck={false} inputMode="numeric" value={extra} onChange={(e) => setExtra(e.target.value)} required />
+              </label>
+            )}
             <div className="flex gap-2 sm:col-span-2">
               <button className="boton boton-oro" disabled={ocupado}>{ocupado ? "…" : "Guardar claves"}</button>
               {f.tieneClaves && <button className="boton" type="button" onClick={() => setAbierto(false)}>Cancelar</button>}

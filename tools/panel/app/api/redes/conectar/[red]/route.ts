@@ -12,7 +12,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ red: str
   const c = await credenciales(red);
   if (!c?.client_id || !c?.client_secret) return NextResponse.redirect(urlPanel(`/redes?error=${encodeURIComponent("Primero guarda las claves de la app.")}`));
   const state = randomBytes(18).toString("base64url");
-  const r = NextResponse.redirect(urlAutorizar(red, c.client_id, state));
+  const r = NextResponse.redirect(urlAutorizar(red, c.client_id, state, c.extra));
   r.cookies.set(`redes_state_${red}`, state, { httpOnly: true, secure: true, sameSite: "lax", maxAge: 600, path: "/" });
   return r;
 }

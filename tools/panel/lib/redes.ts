@@ -14,8 +14,12 @@ export const PORTAL: Record<Red, string> = {
   instagram: "developers.facebook.com",
   tiktok: "developers.tiktok.com",
 };
-export const ETIQUETA_ID: Record<Red, string> = { youtube: "ID de cliente", instagram: "ID de la app de Instagram", tiktok: "Client key" };
-export const ETIQUETA_SECRETO: Record<Red, string> = { youtube: "Secreto del cliente", instagram: "Secreto de la app", tiktok: "Client secret" };
+export const ETIQUETA_ID: Record<Red, string> = { youtube: "ID de cliente", instagram: "Identificador de la app (Meta)", tiktok: "Client key" };
+export const ETIQUETA_SECRETO: Record<Red, string> = { youtube: "Secreto del cliente", instagram: "Clave secreta de la app (Meta)", tiktok: "Client secret" };
+/** Instagram con «API setup with Unified login» (apps nuevas de Meta, 2026): Facebook Login para empresas con un
+ *  identificador de configuración en vez de scope. El login clásico de instagram.com ya no acepta apps nuevas. */
+export const ETIQUETA_EXTRA: Partial<Record<Red, string>> = { instagram: "Identificador de configuración" };
+const GRAPH = "https://graph.facebook.com/v23.0";
 
 /** https://admin.valdren-online.com/ot-admin/api/redes/oauth/<red> (sale de AUTH_URL, que ya apunta al panel público). */
 export function urlVuelta(red: Red): string {
@@ -40,23 +44,24 @@ async function asegurar() {
     programado INT NOT NULL DEFAULT 0, aprobado_por VARCHAR(100) NOT NULL DEFAULT '', resultado TEXT NULL, creado INT NOT NULL,
     KEY cola (estado, programado)
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`);
+  await escribir("ALTER TABLE otmmo_redes ADD COLUMN IF NOT EXISTS extra VARCHAR(80) NOT NULL DEFAULT ''");
   listo = true;
 }
 
 const ahora = () => Math.floor(Date.now() / 1000);
 
-export type Estado = { red: Red; tieneClaves: boolean; clientId: string; conectado: boolean; cuenta: string; expira: number; actualizado: number };
+export type Estado = { red: Red; tieneClaves: boolean; clientId: string; extra: string; conectado: boolean; cuenta: string; expira: number; actualizado: number };
 
 /** Para la página: nada de secretos ni tokens, solo si existen. */
 export async function estados(): Promise<Estado[]> {
   await asegurar();
-  const filas = await leer<{ red: string; client_id: string; client_secret: string; refresh_token: string | null; access_token: string | null; cuenta: string; expira: number; actualizado: number }>(
-    "SELECT red, client_id, client_secret, refresh_token, access_token, cuenta, expira, actualizado FROM otmmo_redes",
+  const filas = await leer<{ red: string; client_id: string; client_secret: string; extra: string; refresh_token: string | null; access_token: string | null; cuenta: string; expira: number; actualizado: number }>(
+    "SELECT red, client_id, client_secret, extra, refresh_token, access_token, cuenta, expira, actualizado FROM otmmo_redes",
   );
   return REDES.map((red) => {
     const f = filas.find((x) => x.red === red);
     return {
-      red, tieneClaves: !!(f?.client_id && f?.client_secret), clientId: f?.client_id || "",
+      red, tieneClaves: !!(f?.client_id && f?.client_secret && (!ETIQUETA_EXTRA[red] || f?.extra)), clientId: f?.client_id || "", extra: f?.extra || "",
       conectado: !!(f?.access_token || f?.refresh_token), cuenta: f?.cuenta || "", expira: f?.expira || 0, actualizado: f?.actualizado || 0,
     };
   });
@@ -64,20 +69,20 @@ export async function estados(): Promise<Estado[]> {
 
 export async function credenciales(red: Red) {
   await asegurar();
-  const [f] = await leer<{ client_id: string; client_secret: string; access_token: string | null; refresh_token: string | null; expira: number; cuenta_id: string }>(
-    "SELECT client_id, client_secret, access_token, refresh_token, expira, cuenta_id FROM otmmo_redes WHERE red = ?", [red]);
+  const [f] = await leer<{ client_id: string; client_secret: string; extra: string; access_token: string | null; refresh_token: string | null; expira: number; cuenta_id: string }>(
+    "SELECT client_id, client_secret, extra, access_token, refresh_token, expira, cuenta_id FROM otmmo_redes WHERE red = ?", [red]);
   return f || null;
 }
 
 /** Guarda las claves de la app. Si cambian, la conexión anterior deja de valer y se borra. */
-export async function guardarClaves(red: Red, clientId: string, clientSecret: string) {
+export async function guardarClaves(red: Red, clientId: string, clientSecret: string, extra = "") {
   await asegurar();
   await escribir(
-    `INSERT INTO otmmo_redes (red, client_id, client_secret, actualizado) VALUES (?, ?, ?, ?)
+    `INSERT INTO otmmo_redes (red, client_id, client_secret, extra, actualizado) VALUES (?, ?, ?, ?, ?)
      ON DUPLICATE KEY UPDATE access_token = IF(client_id = VALUES(client_id), access_token, NULL),
        refresh_token = IF(client_id = VALUES(client_id), refresh_token, NULL), cuenta = IF(client_id = VALUES(client_id), cuenta, ''),
-       client_id = VALUES(client_id), client_secret = VALUES(client_secret), actualizado = VALUES(actualizado)`,
-    [red, clientId, clientSecret, ahora()],
+       client_id = VALUES(client_id), client_secret = VALUES(client_secret), extra = VALUES(extra), actualizado = VALUES(actualizado)`,
+    [red, clientId, clientSecret, extra, ahora()],
   );
 }
 
@@ -96,7 +101,7 @@ export async function desconectar(red: Red) {
 }
 
 /** URL de autorización de cada red. */
-export function urlAutorizar(red: Red, clientId: string, state: string): string {
+export function urlAutorizar(red: Red, clientId: string, state: string, extra = ""): string {
   const v = urlVuelta(red);
   const q = (o: Record<string, string>) => new URLSearchParams(o).toString();
   if (red === "youtube")
@@ -105,8 +110,8 @@ export function urlAutorizar(red: Red, clientId: string, state: string): string 
       scope: "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly",
     });
   if (red === "instagram")
-    return "https://www.instagram.com/oauth/authorize?" + q({
-      client_id: clientId, redirect_uri: v, response_type: "code", state, scope: "instagram_business_basic,instagram_business_content_publish",
+    return "https://www.facebook.com/v23.0/dialog/oauth?" + q({
+      client_id: clientId, redirect_uri: v, response_type: "code", state, config_id: extra, override_default_response_type: "true",
     });
   return "https://www.tiktok.com/v2/auth/authorize/?" + q({
     client_key: clientId, redirect_uri: v, response_type: "code", state, scope: "user.info.basic,video.upload,video.publish",
@@ -132,10 +137,21 @@ export async function canjear(red: Red, code: string, clientId: string, secreto:
     return { access: t.access_token, refresh: t.refresh_token, expiraEn: t.expires_in, cuenta: canal?.snippet?.title || "(sin canal)", cuentaId: canal?.id || "" };
   }
   if (red === "instagram") {
-    const corto = await json(await fetch("https://api.instagram.com/oauth/access_token", form({ client_id: clientId, client_secret: secreto, grant_type: "authorization_code", redirect_uri: v, code })));
-    const largo = await json(await fetch("https://graph.instagram.com/access_token?" + new URLSearchParams({ grant_type: "ig_exchange_token", client_secret: secreto, access_token: corto.access_token })));
-    const yo = await json(await fetch("https://graph.instagram.com/me?" + new URLSearchParams({ fields: "user_id,username", access_token: largo.access_token })));
-    return { access: largo.access_token, expiraEn: largo.expires_in, cuenta: "@" + (yo.username || "?"), cuentaId: String(yo.user_id || corto.user_id || "") };
+    const corto = await json(await fetch(`${GRAPH}/oauth/access_token?` + new URLSearchParams({ client_id: clientId, client_secret: secreto, redirect_uri: v, code })));
+    const largo = await json(await fetch(`${GRAPH}/oauth/access_token?` + new URLSearchParams({ grant_type: "fb_exchange_token", client_id: clientId, client_secret: secreto, fb_exchange_token: corto.access_token })));
+    const tok = largo.access_token || corto.access_token;
+    // La cuenta de Instagram elegida al dar permiso: primero las asignadas a la configuración; si no, la ligada a una página.
+    let ig: { id: string; username: string } | null = null;
+    try {
+      const a = await json(await fetch(`${GRAPH}/me/assigned_instagram_accounts?` + new URLSearchParams({ fields: "id,username", access_token: tok })));
+      ig = a.data?.[0] || null;
+    } catch { /* sigue con las páginas */ }
+    if (!ig) {
+      const p = await json(await fetch(`${GRAPH}/me/accounts?` + new URLSearchParams({ fields: "instagram_business_account{id,username}", access_token: tok })));
+      ig = p.data?.map((x: any) => x.instagram_business_account).find(Boolean) || null;
+    }
+    if (!ig) throw new Error("Meta no devolvió ninguna cuenta de Instagram. Al dar permiso, elige la cuenta de Instagram de Valdren (y que sea profesional).");
+    return { access: tok, expiraEn: largo.expires_in || corto.expires_in, cuenta: "@" + ig.username, cuentaId: String(ig.id) };
   }
   const t = await json(await fetch("https://open.tiktokapis.com/v2/oauth/token/", form({ client_key: clientId, client_secret: secreto, code, grant_type: "authorization_code", redirect_uri: v })));
   const u = await json(await fetch("https://open.tiktokapis.com/v2/user/info/?fields=open_id,display_name", { headers: { Authorization: `Bearer ${t.access_token}` } }));

@@ -1,14 +1,14 @@
 import { exigirPagina } from "@/lib/guard";
 import { Cabecera, Aviso, Vacio, fecha } from "@/components/ui";
 import { RedesConexion } from "@/components/RedesConexion";
-import { cola, estados, ETIQUETA_ID, ETIQUETA_SECRETO, NOMBRE, PORTAL, urlVuelta, type Red } from "@/lib/redes";
+import { cola, estados, ETIQUETA_EXTRA, ETIQUETA_ID, ETIQUETA_SECRETO, NOMBRE, PORTAL, urlVuelta, type Red } from "@/lib/redes";
 
 export const dynamic = "force-dynamic";
 
 // Qué pasa hoy en cada red sin la revisión de su plataforma (lo que se sabe en nov-2026; se confirma al conectar).
 const NOTA: Record<Red, string> = {
   youtube: "Sube los clips por la API de YouTube. Hasta que Google apruebe la auditoría del proyecto, los vídeos quedan privados y se hacen públicos con un clic en YouTube Studio.",
-  instagram: "Publica Reels en la cuenta profesional de Instagram que conectes. No necesita página de Facebook.",
+  instagram: "Publica Reels en la cuenta profesional de Instagram que conectes (API de Instagram con inicio de sesión unificado). Las claves están en la app de Meta: Configuración de la app → Básica; el identificador de configuración, en el caso de uso de Instagram.",
   tiktok: "Publica por la Content Posting API. Hasta que TikTok revise la app, los vídeos salen como privados («solo yo»).",
 };
 
@@ -38,7 +38,7 @@ export default async function Redes({ searchParams }: { searchParams: Promise<{ 
         <div className="divide-y divide-border">
           {lista.map((e) => (
             <RedesConexion key={e.red} f={{
-              red: e.red, nombre: NOMBRE[e.red], portal: PORTAL[e.red], etiquetaId: ETIQUETA_ID[e.red], etiquetaSecreto: ETIQUETA_SECRETO[e.red],
+              red: e.red, nombre: NOMBRE[e.red], portal: PORTAL[e.red], etiquetaId: ETIQUETA_ID[e.red], etiquetaSecreto: ETIQUETA_SECRETO[e.red], etiquetaExtra: ETIQUETA_EXTRA[e.red], extra: e.extra,
               vuelta: urlVuelta(e.red), tieneClaves: e.tieneClaves, clientId: e.clientId, conectado: e.conectado, cuenta: e.cuenta, nota: NOTA[e.red],
             }} />
           ))}
