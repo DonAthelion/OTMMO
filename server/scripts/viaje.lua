@@ -44,7 +44,7 @@ V.DESTINOS = {
 		agente = "Tomasa", descripcion = "Tomasa, barquera de la Liga del Puerto en el Muelle del Faro", outfit = ropa(136, 0),
 		voz = "La Liga lleva a quien sepa d\243nde quiere bajar. Del Faro sale todo.",
 		saludo = "Liga del Puerto, |PLAYERNAME|. Del Muelle del Faro sale barco a toda la costa que conozcas. Di {viajar} o {destinos}." },
-	{ id = "molino", nombre = "Aldea del Molino", region = "Bosque del Tuerto", niveles = "1-10", masa = "isla",
+	{ id = "molino", nombre = "Arrabal del Molino", region = "Bosque del Tuerto", niveles = "1-10", masa = "isla",
 		area = { 1355, 1370, 1445, 1420, 4, 7 }, npc = { 1390, 1387, 7 }, llegada = { 1389, 1389, 7 },
 		agente = "Benito", descripcion = "Benito, carretero de la Liga del Puerto", outfit = ropa(128, 0, { lookBody = 116, lookLegs = 87 }),
 		voz = "Harina para el puerto, gente para donde haga falta. La carreta no espera.",
