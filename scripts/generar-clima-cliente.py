@@ -72,6 +72,17 @@ def cuadro(nombre, w, h):
     Image.new("RGBA", (w, h), BLANCO).save(IMG / f"{nombre}.png", optimize=True)
 
 
+def salpicadura(nombre):
+    """Salpicadura de una gota en el suelo: anillo achatado y dos gotitas, para la lluvia vista desde dentro."""
+    K, w, h = 8, 12, 7
+    im = Image.new("RGBA", (w * K, h * K), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([1 * K, 3 * K, 11 * K, 7 * K - 1], outline=(255, 255, 255, 200), width=K)
+    for x, y in ((3, 1), (8, 0)):
+        d.ellipse([x * K, y * K, (x + 1) * K, (y + 1) * K], fill=(255, 255, 255, 170))
+    im.resize((w, h), Image.LANCZOS).save(IMG / f"{nombre}.png", optimize=True)
+
+
 def mancha(nombre):
     """Mancha de niebla: elipse muy difuminada (las de la maqueta: 80-200 × 25-60 con desenfoque 14)."""
     w, h = 256, 112
@@ -237,25 +248,25 @@ def otps():
     # tipos de partícula (velocity-angle: 270 = hacia abajo; más de 270 = abajo a la derecha)
     P.append(particula("clima_gota", min_position_radius=0, max_position_radius=ANCHO, position_angle=0,
                        velocity=850, velocity_angle=280, duration=0.6, size="4 22",
-                       colors="#C8D7E600 #C8D7E6C0 #C8D7E6C0 #C8D7E600", colors_stops="0 0.15 0.85 1",
+                       colors="#C8D7E600 #C8D7E68C #C8D7E68C #C8D7E600", colors_stops="0 0.15 0.85 1",
                        texture="/game_clima/images/gota", composition_mode="normal"))
     P.append(particula("clima_gota_tormenta", min_position_radius=0, max_position_radius=ANCHO, position_angle=0,
                        velocity=1150, velocity_angle=290, duration=0.5, size="8 28",
-                       colors="#C8D7E600 #C8D7E6D0 #C8D7E6D0 #C8D7E600", colors_stops="0 0.12 0.88 1",
+                       colors="#C8D7E600 #C8D7E69C #C8D7E69C #C8D7E600", colors_stops="0 0.12 0.88 1",
                        texture="/game_clima/images/gota-tormenta", composition_mode="normal"))
     P.append(particula("clima_gota_temporal", min_position_radius=0, max_position_radius=ANCHO, position_angle=0,
                        velocity=1150, velocity_angle=300, duration=0.5, size="12 24",
-                       colors="#C8D7E600 #C8D7E6C0 #C8D7E6C0 #C8D7E600", colors_stops="0 0.12 0.88 1",
+                       colors="#C8D7E600 #C8D7E690 #C8D7E690 #C8D7E600", colors_stops="0 0.12 0.88 1",
                        texture="/game_clima/images/gota-temporal", composition_mode="normal"))
     P.append(particula("clima_copo", min_position_radius=0, max_position_radius=ANCHO, position_angle=0,
                        min_velocity=55, max_velocity=85, min_velocity_angle=255, max_velocity_angle=290,
                        min_duration=4.0, max_duration=4.6, size="4 4", random_size_multiplier="0.6 1.2",
-                       colors="#F5F8FF00 #FFFFFFF5 #FFFFFFF5 #F5F8FF00", colors_stops="0 0.1 0.85 1",
+                       colors="#F5F8FF00 #FFFFFFC8 #FFFFFFC8 #F5F8FF00", colors_stops="0 0.1 0.85 1",
                        texture="/game_clima/images/copo", composition_mode="normal"))
     P.append(particula("clima_ventisca", min_position_radius=0, max_position_radius=1400, position_angle=90,
                        min_velocity=380, max_velocity=460, min_velocity_angle=350, max_velocity_angle=356,
                        duration=0.9, size="16 2",
-                       colors="#F5F8FF00 #FFFFFFF0 #FFFFFFF0 #F5F8FF00", colors_stops="0 0.15 0.85 1",
+                       colors="#F5F8FF00 #FFFFFFA0 #FFFFFFA0 #F5F8FF00", colors_stops="0 0.15 0.85 1",
                        texture="/game_clima/images/raya", composition_mode="normal"))
     P.append(particula("clima_ceniza", min_position_radius=0, max_position_radius=ANCHO, position_angle=0,
                        min_velocity=40, max_velocity=65, min_velocity_angle=250, max_velocity_angle=295,
@@ -270,36 +281,36 @@ def otps():
     P.append(particula("clima_niebla", min_position_radius=0, max_position_radius=ANCHO, position_angle=0,
                        min_velocity=8, max_velocity=18, min_velocity_angle=-12, max_velocity_angle=12,
                        min_duration=12, max_duration=16, size="420 170", random_size_multiplier="0.7 1.3",
-                       colors="#CDD4DA00 #CDD4DA46 #CDD4DA46 #CDD4DA00", colors_stops="0 0.25 0.75 1",
+                       colors="#CDD4DA00 #CDD4DA2E #CDD4DA2E #CDD4DA00", colors_stops="0 0.25 0.75 1",
                        texture="/game_clima/images/niebla", composition_mode="normal"))
     P.append(particula("clima_niebla_espesa", min_position_radius=0, max_position_radius=ANCHO, position_angle=0,
                        min_velocity=6, max_velocity=14, min_velocity_angle=-12, max_velocity_angle=12,
                        min_duration=12, max_duration=16, size="460 190", random_size_multiplier="0.7 1.3",
-                       colors="#C8D0D600 #C8D0D664 #C8D0D664 #C8D0D600", colors_stops="0 0.25 0.75 1",
+                       colors="#C8D0D600 #C8D0D644 #C8D0D644 #C8D0D600", colors_stops="0 0.25 0.75 1",
                        texture="/game_clima/images/niebla", composition_mode="normal"))
     P.append(particula("clima_niebla_ventisca", min_position_radius=0, max_position_radius=ANCHO, position_angle=0,
                        min_velocity=40, max_velocity=70, min_velocity_angle=-8, max_velocity_angle=4,
                        min_duration=10, max_duration=13, size="420 160", random_size_multiplier="0.7 1.3",
-                       colors="#E1E8F000 #E1E8F03C #E1E8F03C #E1E8F000", colors_stops="0 0.25 0.75 1",
+                       colors="#E1E8F000 #E1E8F028 #E1E8F028 #E1E8F000", colors_stops="0 0.25 0.75 1",
                        texture="/game_clima/images/niebla", composition_mode="normal"))
 
     E = []
     for nivel, k in INTENSIDAD.items():
         # Cada fila de emisores cubre ~2 veces su separación (la caída de una gota es el doble que la distancia entre
         # filas): así los fundidos de entrada y salida se solapan y no quedan franjas horizontales sin lluvia.
-        # Misma densidad que antes (ritmo × duración / separación).
+        # 5-nov: todo más suave a pedido (≈55 % de densidad y gotas más transparentes).
         # lluvia: filas a 225 px (850 px/s × 0,6 s ≈ 510 px)
-        E.append(efecto(f"clima-lluvia-{nivel}", filas(-450, 225, 10, 292 * k, "clima_gota")))
-        E.append(efecto(f"clima-tormenta-{nivel}", filas(-480, 240, 10, 441 * k, "clima_gota_tormenta")))
-        E.append(efecto(f"clima-temporal-{nivel}", filas(-480, 240, 10, 357 * k, "clima_gota_temporal", x=-400)))
+        E.append(efecto(f"clima-lluvia-{nivel}", filas(-450, 225, 10, 160 * k, "clima_gota")))
+        E.append(efecto(f"clima-tormenta-{nivel}", filas(-480, 240, 10, 250 * k, "clima_gota_tormenta")))
+        E.append(efecto(f"clima-temporal-{nivel}", filas(-480, 240, 10, 200 * k, "clima_gota_temporal", x=-400)))
         # nieve: filas a 150 px (70 px/s × 4,3 s ≈ 300 px)
-        E.append(efecto(f"clima-nieve-{nivel}", filas(-300, 150, 14, 20 * k, "clima_copo")))
+        E.append(efecto(f"clima-nieve-{nivel}", filas(-300, 150, 14, 12 * k, "clima_copo")))
         # ventisca: columnas a 190 px (420 px/s × 0,9 s ≈ 380 px), y su niebla que barre
-        E.append(efecto(f"clima-ventisca-{nivel}", columnas(-400, 190, 16, 190 * k, "clima_ventisca")
+        E.append(efecto(f"clima-ventisca-{nivel}", columnas(-400, 190, 16, 105 * k, "clima_ventisca")
                         + filas(-150, 260, 5, 0.9 * min(k, 1.3), "clima_niebla_ventisca", x=-500)))
         # ceniza: filas a 125 px; chispas, un tercio
-        E.append(efecto(f"clima-ceniza-{nivel}", filas(-250, 125, 16, 12 * k, "clima_ceniza")
-                        + filas(-250, 125, 16, 7 * k, "clima_chispa")))
+        E.append(efecto(f"clima-ceniza-{nivel}", filas(-250, 125, 16, 7 * k, "clima_ceniza")
+                        + filas(-250, 125, 16, 4 * k, "clima_chispa")))
         # niebla: manchas grandes que derivan; pocas
         E.append(efecto(f"clima-niebla-{nivel}", filas(-120, 220, 6, 0.8 * min(k, 1.4), "clima_niebla", x=-300)))
         E.append(efecto(f"clima-niebla_espesa-{nivel}", filas(-120, 200, 7, 1.1 * min(k, 1.4), "clima_niebla_espesa", x=-300)))
@@ -314,6 +325,7 @@ def main():
     raya("gota-temporal", 12, 24, 0.45, grosor=1.8)
     horizontal("raya", 16, 2)
     cuadro("copo", 4, 4)
+    salpicadura("salpicadura")
     cuadro("ceniza", 3, 2)
     cuadro("chispa", 3, 3)
     mancha("niebla")
