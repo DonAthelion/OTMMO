@@ -1,8 +1,24 @@
 {
   "actualizado": "2026-11-05",
   "ahora": {
-    "trabajando": [],
+    "trabajando": [
+      {
+        "titulo": "Ulric: primer clip «Qué es Valdren»",
+        "detalle": "Gameplay nuevo grabado para el clip, voz de Ulric y montaje vertical para YouTube, TikTok e Instagram.",
+        "tarjeta": "ulric"
+      }
+    ],
     "entregado": [
+      {
+        "titulo": "Web revisada: sin spoilers, raids al día, Discord, términos y privacidad",
+        "fecha": "2026-11-05",
+        "tarjeta": "web"
+      },
+      {
+        "titulo": "Cuentas de YouTube, TikTok e Instagram y cola de publicación",
+        "fecha": "2026-11-05",
+        "tarjeta": "marketing"
+      },
       {
         "titulo": "Marismas: el Otero de las Garzas, con su garcera, mirador y gruta",
         "fecha": "2026-11-05",
@@ -569,7 +585,7 @@
       "id": "web",
       "version": "0.6",
       "categoria": "Comunidad",
-      "estado": "planeado",
+      "estado": "en-curso",
       "imagen": "arte:atlas-valdren.png",
       "titulo": "Sitio web al día y Discord",
       "resumen": "Cada página revisada contra el juego real, capturas nuevas y Discord en la web y en la cuenta.",
@@ -580,19 +596,20 @@
         ],
         [
           "Botón de Discord y vínculo en Mi cuenta",
-          false
+          true
         ],
         [
           "Capturas actuales",
           false
         ]
-      ]
+      ],
+      "detalle": "Revisadas todas las páginas contra el juego: sin spoilers en la wiki y el Atlas, raids con su estado real, «Jugar» explica Discord y testers, términos y privacidad. Faltan oficios en la wiki, la Calzada en el Atlas y capturas actuales."
     },
     {
       "id": "ulric",
       "version": "0.6",
       "categoria": "Comunidad",
-      "estado": "planeado",
+      "estado": "en-curso",
       "imagen": "arte:faro-vigilia.png",
       "titulo": "Ulric explica Valdren",
       "resumen": "El Viejo Ulric, pregonero de Vigilia, en un vídeo de qué es Valdren y en videoguías con capturas actuales.",
@@ -623,17 +640,21 @@
       "id": "marketing",
       "version": "0.6",
       "categoria": "Comunidad",
-      "estado": "planeado",
+      "estado": "en-curso",
       "imagen": "arte:faro-vigilia.png",
       "titulo": "Campaña en redes",
       "resumen": "Cuentas de Valdren en redes, publicaciones y reels automáticos que se aprueban por semana.",
       "tareas": [
         [
-          "Crear cuentas (TikTok, YouTube, Instagram, X, Facebook)",
-          false
+          "Crear cuentas (YouTube, TikTok, Instagram)",
+          true
         ],
         [
-          "Calendario semanal con aprobación",
+          "Cola de publicación con aprobación en el panel",
+          true
+        ],
+        [
+          "YouTube publica solo; Instagram y TikTok desde la cola",
           false
         ],
         [
