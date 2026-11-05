@@ -10,6 +10,11 @@
     ],
     "entregado": [
       {
+        "titulo": "Wiki de Oficios y Atlas con los lugares nuevos",
+        "fecha": "2026-11-05",
+        "tarjeta": "web"
+      },
+      {
         "titulo": "Web revisada: sin spoilers, raids al día, Discord, términos y privacidad",
         "fecha": "2026-11-05",
         "tarjeta": "web"
@@ -592,7 +597,7 @@
       "tareas": [
         [
           "Revisar todas las páginas",
-          false
+          true
         ],
         [
           "Botón de Discord y vínculo en Mi cuenta",
@@ -603,7 +608,7 @@
           false
         ]
       ],
-      "detalle": "Revisadas todas las páginas contra el juego: sin spoilers en la wiki y el Atlas, raids con su estado real, «Jugar» explica Discord y testers, términos y privacidad. Faltan oficios en la wiki, la Calzada en el Atlas y capturas actuales."
+      "detalle": "Todas las páginas revisadas contra el juego: sin spoilers, raids al día, Discord, términos y privacidad, la wiki de Oficios (minijuegos, calidad, recolección y clima) y el Atlas con la Calzada Vieja, los lugares nuevos y sus cuevas. Faltan capturas actuales del juego."
     },
     {
       "id": "ulric",
