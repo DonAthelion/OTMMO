@@ -137,6 +137,23 @@ function Logros.titulo(player)
 	return (l and l.titulo and e and e[t]) and l.titulo or nil
 end
 
+-- Títulos bajo el nombre: «N|id|título|gremio» (cp1252, sin JSON). El cliente lo pide con «Q|id,id» al ver aparecer a
+-- jugadores; aquí se empuja además al cambiar el título o el gremio (Logros.difundir) y al entrar.
+local function paqueteNombre(p)
+	local g = p:getGuild()
+	return "N|" .. p:getId() .. "|" .. cp(Logros.titulo(p) or "") .. "|" .. cp(g and g:getName() or "")
+end
+
+function Logros.difundir(player)
+	local paq = paqueteNombre(player)
+	player:sendExtendedOpcode(OPCODE, paq)
+	for _, c in ipairs(Game.getSpectators(player:getPosition(), false, true, 12, 12, 10, 10) or {}) do
+		if c:getId() ~= player:getId() then
+			c:sendExtendedOpcode(OPCODE, paq)
+		end
+	end
+end
+
 function Logros.enviarEstado(player)
 	local e = conseguidos[player:getGuid()] or {}
 	local l = lista()
@@ -301,6 +318,18 @@ function op.onExtendedOpcode(player, opcode, buffer)
 	local tipo, resto = buffer:sub(1, 1), buffer:sub(3)
 	if tipo == "P" then
 		Logros.enviarEstado(player)
+	elseif tipo == "Q" then
+		local n = 0
+		for id in resto:gmatch("%d+") do
+			n = n + 1
+			if n > 40 then
+				break
+			end
+			local t = Player(tonumber(id))
+			if t and t:getPosition():getDistance(player:getPosition()) <= 20 then
+				player:sendExtendedOpcode(OPCODE, paqueteNombre(t))
+			end
+		end
 	elseif tipo == "T" then
 		local d = POR_ID[resto]
 		if resto == "" then
@@ -311,6 +340,7 @@ function op.onExtendedOpcode(player, opcode, buffer)
 			return
 		end
 		Logros.enviarEstado(player)
+		Logros.difundir(player)
 	elseif tipo == "E" then
 		kv(player):set("mostrar-equipo", resto == "1")
 		Logros.enviarEstado(player)
@@ -360,6 +390,7 @@ function entrar.onLogin(player)
 				end
 			end
 			Logros.enviarEstado(p)
+			Logros.difundir(p)
 		end
 	end, 2000, player:getId())
 	return true

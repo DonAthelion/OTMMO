@@ -556,6 +556,20 @@ local NPCS = {
 		saludo = "*El orco joven forcejea con las telarañas. Al verte deja de moverse, asustado, y luego te tiende las manos atadas.*",
 		adios = "*Urak se frota las muñecas y mira hacia la boca este de la cueva.*",
 	}),
+	-- Bosque del Tuerto (d): el capataz de los leñadores del arroyo (bosque/lenadores.lua).
+	crear({
+		nombre = "Abel", descripcion = "Abel, capataz de los leñadores del arroyo", pos = Position(1290, 1371, 7),
+		outfit = { lookType = 128, lookHead = 78, lookBody = 59, lookLegs = 59, lookFeet = 115, lookAddons = 0 },
+		voz = "Un hacha afilada vale más que dos brazos fuertes.",
+		saludo = "Hola, |PLAYERNAME|. Aquí cortamos la {leña} de toda la Aldea. Si te sobran fuerzas, hay trabajo.",
+		adios = "Mira por dónde caen los árboles.",
+		responder = function(npc, player, msg, h)
+			if msg:find("leña") or msg:find("lena") or msg:find("madera") then
+				return decir(npc, player, h, "Roble del linde y pino de la loma. Lo bajamos en carro por el camino, cruzando el puente. Cuando el carro no se atasca, claro.")
+			end
+			return false
+		end,
+	}),
 	-- Maestro de oficios de los Talleres (30-oct, profesión única: crafteo/crafteo.lua). Cambia la profesión por oro y
 	-- con ella se pierde todo el nivel de la anterior; la ventana (opcode 103 «P|cambiar») confirma la elección.
 	crear({

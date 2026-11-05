@@ -333,6 +333,7 @@ local function soltar(nombre)
 		if x and not G.miembro(x:getGuid()) then
 			x:setGuild(nil)
 			G.enviar(x)
+			if Logros and Logros.difundir then Logros.difundir(x) end
 		end
 	end, 1200, p:getId())
 end
@@ -350,6 +351,7 @@ local function enganchar(player, gid, nivel)
 		g:setMotd(G.cp(limpio(gr.carta)))
 	end
 	enviar(player, "K")
+	if Logros and Logros.difundir then Logros.difundir(player) end
 	return true
 end
 
