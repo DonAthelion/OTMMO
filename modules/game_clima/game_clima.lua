@@ -453,6 +453,23 @@ function setIntensidad(v)
     end
 end
 
+-- Para la terminal (Ctrl+T): modules.game_clima.diag()
+function diag()
+    local n, ej = 0, nil
+    for g in pairs(fuera.gotas) do n = n + 1; ej = ej or g end
+    local m, j = mapa(), g_game.getLocalPlayer()
+    local p = j and j:getPosition()
+    local r = (m and p) and m:getTileRect(p)
+    local txt = ('clima %s en %s | techo %s | intensidad %s | lluvia de fuera %s | casillas de fuera %d | gotas %d | '
+        .. 'casilla del jugador %s | gota %s | version 2 | error %s'):format(estado.tipo, estado.region, tostring(techo),
+        tostring(intensidad), eventos.fuera and 'activa' or 'parada', #fuera.casillas, n,
+        r and ('%d,%d %dx%d'):format(r.x or -1, r.y or -1, r.width or -1, r.height or -1) or 'sin rect',
+        ej and ej.w.getRect and (function() local q = ej.w:getRect(); return ('%d,%d %dx%d'):format(q.x, q.y, q.width, q.height) end)() or '-',
+        tostring(ultimoError))
+    print(txt)
+    return txt
+end
+
 function actual()
     return estado.tipo, estado.region
 end
