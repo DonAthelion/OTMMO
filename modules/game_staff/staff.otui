@@ -151,9 +151,11 @@ ValdrenVentana
 
     VerticalScrollBar
       id: barra
-      anchors.top: lista.top
-      anchors.bottom: lista.bottom
+      anchors.top: buscar.bottom
+      anchors.bottom: sancion.top
       anchors.right: parent.right
+      margin-top: 8
+      margin-bottom: 8
       step: 36
       pixels-scroll: true
 
@@ -222,7 +224,8 @@ ValdrenVentana
 
       Button
         id: aplicar
-        anchors.verticalCenter: motivo.verticalCenter
+        anchors.top: tipos.bottom
+        margin-top: 8
         anchors.right: cancelar.left
         margin-right: 6
         size: 84 24
@@ -230,7 +233,8 @@ ValdrenVentana
 
       Button
         id: cancelar
-        anchors.verticalCenter: motivo.verticalCenter
+        anchors.top: tipos.bottom
+        margin-top: 8
         anchors.right: parent.right
         size: 76 24
         text: Cancelar
@@ -256,9 +260,10 @@ ValdrenVentana
 
     VerticalScrollBar
       id: barra
-      anchors.top: lista.top
-      anchors.bottom: lista.bottom
+      anchors.top: buscar.bottom
+      anchors.bottom: parent.bottom
       anchors.right: parent.right
+      margin-top: 8
       step: 26
       pixels-scroll: true
 
