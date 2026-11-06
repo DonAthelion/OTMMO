@@ -837,8 +837,9 @@ MainWindow
 
       VerticalScrollBar
         id: mochilaScroll
-        anchors.top: mochila.top
-        anchors.bottom: mochila.bottom
+        anchors.top: filtroMochila.bottom
+        anchors.bottom: parent.bottom
+        margin-top: 12
         anchors.right: parent.right
         step: 36
         pixels-scroll: true

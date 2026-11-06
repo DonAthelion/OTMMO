@@ -327,10 +327,11 @@ void Creature::drawInformation(const MapPosInfo& mapRect, const Point& dest, con
             g_drawPool.resetShaderProgram();
 
         if (m_text) {
-            auto extraTextSize = m_text->getTextSize();
-            // OT-MMO: título y gremio ENCIMA del nombre (como el título de FFXIV), no a los pies del personaje
-            Rect extraTextRect = Rect(p.x - extraTextSize.width() / 2.0, textRect.top() - extraTextSize.height(), extraTextSize);
-            m_text->drawText(extraTextRect.center(), extraTextRect);
+            // OT-MMO: título y gremio ENCIMA del nombre (como el título de FFXIV), no a los pies del personaje.
+            // StaticText::drawText pone el fondo del texto en dest.y + 5 y lo corre +20 en x (pensado para mensajes):
+            // se compensa para que quede centrado sobre el nombre y a 1 px de él.
+            const Point off = Point(20, 5) / g_app.getStaticTextScale();
+            m_text->drawText(Point(textRect.center().x, textRect.top() - 1) - off, parentRect);
         }
     }
 
