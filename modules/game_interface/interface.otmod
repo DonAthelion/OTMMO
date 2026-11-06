@@ -35,6 +35,7 @@ Module
     - game_misiones
     - game_logros
     - game_admin
+    - game_staff
     - game_mapa
     - game_plano
     - game_libro

@@ -1,0 +1,9 @@
+Module
+  name: game_staff
+  description: OT-MMO - Menu rapido del staff (opcode 146; F10 y boton del HUD solo para admins y moderadores)
+  author: Equipo OT-MMO
+  website: https://valdren-online.com
+  sandboxed: true
+  scripts: [ game_staff ]
+  @onLoad: staffController:init()
+  @onUnload: staffController:terminate()

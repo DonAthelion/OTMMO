@@ -65,6 +65,7 @@ local BOTONES = {
     end },
     { 'mas', 'Más', 'mas', function(boton) abrirMas(boton) end },
     { 'admin', 'Admin Panel', 'admin', function() modules.game_admin.toggle() end }, -- solo GM: ver mostrarAdmin
+    { 'staff', 'Staff (F10)', 'staff', function() modules.game_staff.toggle() end }, -- solo staff: ver mostrarStaff
 }
 
 -- Columnas del minimapa: izquierda = el mapa; derecha = accesos.
@@ -257,6 +258,13 @@ function mostrarAdmin(gm)
     end
 end
 
+-- Lo llama game_staff cuando el servidor dice el rango (admin o moderador). Oculto no deja hueco.
+function mostrarStaff(si)
+    if botones.staff then
+        botones.staff:setVisible(si and true or false)
+    end
+end
+
 -- El borde oro de un botón = su ventana está abierta (estado real, mirando la ventana).
 function refrescarEstados()
     local vip = modules.game_viplist and modules.game_viplist.vipWindow
@@ -270,6 +278,7 @@ function refrescarEstados()
     marcar('personaje', personaje and personaje:isVisible() or false)
     marcar('bolsas', bolsas and bolsas:isVisible() or false)
     marcar('admin', modules.game_admin and modules.game_admin.abierta() or false)
+    marcar('staff', modules.game_staff and modules.game_staff.abierta() or false)
 end
 
 -- Personaje -------------------------------------------------------------------------------------
@@ -1121,6 +1130,7 @@ function hudController:onGameStart()
             crearBoton('BotonMicro', micromenu, b)
         end
         mostrarAdmin(modules.game_admin and modules.game_admin.puede())
+        mostrarStaff(modules.game_staff and modules.game_staff.puede())
         marcoMapa = g_ui.createWidget('MarcoMinimapa', raiz)
         marcoMapa:addAnchor(AnchorTop, 'parent', AnchorTop)
         marcoMapa:addAnchor(AnchorRight, 'parent', AnchorRight)

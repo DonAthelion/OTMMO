@@ -1,0 +1,365 @@
+// Menú rápido del staff (F10 / botón del HUD; solo lo ve quien el servidor dice que es admin o moderador:
+// server/scripts/staff/staff.lua, opcode 146). Pestañas: Jugadores (en línea y recientes, con sanciones en línea, sin
+// ventana modal), Lugares (solo admin) y Yo (solo admin: invisible, dios, isla y accesos al Admin Panel).
+
+// Pestaña: texto; la activa con borde y texto oro (como los tipos de Anuncios).
+StaffTab < UIButton
+  height: 28
+  width: 108
+  background-color: $otmmo-bg-2
+  border-width: 1
+  border-color: $otmmo-border
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text-2
+  change-cursor-image: true
+  cursor: pointer
+
+  $hover:
+    background-color: $otmmo-surface
+    color: $otmmo-text
+
+  $on:
+    background-color: $otmmo-surface
+    border-color: $otmmo-accent
+    color: $otmmo-accent
+
+// Opción de un grupo (tipo de sanción, interruptores de Yo): igual que la pestaña pero más baja.
+StaffOpcion < StaffTab
+  height: 24
+  width: 96
+
+StaffEtiqueta < GameTextMuted
+  ttf-font-size: $otmmo-size-xs
+  height: 14
+
+// Fila de jugador: nombre (rango en oro si es staff), línea de datos y botones a la derecha.
+StaffFila < Panel
+  height: 36
+  background-color: alpha
+  border-width: 0
+
+  $hover:
+    background-color: $otmmo-bg-2
+
+  GameText
+    id: nombre
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: botones.left
+    margin-top: 3
+    margin-left: 6
+    margin-right: 8
+    text-auto-resize: false
+    height: 15
+
+  GameTextSmall
+    id: info
+    anchors.top: nombre.bottom
+    anchors.left: parent.left
+    anchors.right: botones.left
+    margin-left: 6
+    margin-right: 8
+    height: 14
+
+  Panel
+    id: botones
+    anchors.top: parent.top
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-right: 4
+    width: 220
+    layout:
+      type: horizontalBox
+      spacing: 4
+      align-right: true
+
+StaffBoton < Button
+  size: 70 22
+  margin-top: 7
+
+// Fila de lugar: un clic lleva allí.
+StaffLugar < UIButton
+  height: 26
+  background-color: alpha
+  text-align: left
+  text-offset: 8 0
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text
+  change-cursor-image: true
+  cursor: pointer
+
+  $hover:
+    background-color: $otmmo-bg-2
+    color: $otmmo-accent
+
+StaffGrupo < GameTextMuted
+  height: 22
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-xs
+  color: $otmmo-accent
+  text-offset: 6 6
+
+ValdrenVentana
+  id: ventanaStaff
+  size: 600 520
+  text: Staff
+  @onEscape: modules.game_staff.toggle()
+
+  Panel
+    id: pestanas
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 28
+    layout:
+      type: horizontalBox
+      spacing: 6
+
+  GameTextSmall
+    id: rango
+    anchors.right: parent.right
+    anchors.verticalCenter: pestanas.verticalCenter
+    color: $otmmo-accent
+
+  // -- Jugadores --
+  Panel
+    id: pJugadores
+    anchors.top: pestanas.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: estado.top
+    margin-top: 10
+    margin-bottom: 6
+
+    TextEdit
+      id: buscar
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: actualizar.left
+      margin-right: 6
+      height: 24
+      placeholder: Buscar jugador
+
+    Button
+      id: actualizar
+      anchors.top: parent.top
+      anchors.right: parent.right
+      size: 90 24
+      text: Actualizar
+
+    VerticalScrollBar
+      id: barra
+      anchors.top: lista.top
+      anchors.bottom: lista.bottom
+      anchors.right: parent.right
+      step: 36
+      pixels-scroll: true
+
+    ScrollablePanel
+      id: lista
+      anchors.top: buscar.bottom
+      anchors.left: parent.left
+      anchors.right: barra.left
+      anchors.bottom: sancion.top
+      margin-top: 8
+      margin-bottom: 8
+      vertical-scrollbar: barra
+      border-width: 1
+      border-color: $otmmo-border
+      layout:
+        type: verticalBox
+        spacing: 0
+
+    // Sanción en línea (sin ventana modal): aparece al pulsar Sancionar en una fila.
+    Panel
+      id: sancion
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      height: 0
+      visible: false
+      background-color: $otmmo-bg-2
+      border-width: 1
+      border-color: $otmmo-accent
+      padding: 10
+
+      GameText
+        id: quien
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        height: 16
+
+      Panel
+        id: tipos
+        anchors.top: quien.bottom
+        anchors.left: parent.left
+        margin-top: 8
+        size: 320 24
+        layout:
+          type: horizontalBox
+          spacing: 6
+
+      ComboBox
+        id: duracion
+        anchors.verticalCenter: tipos.verticalCenter
+        anchors.left: tipos.right
+        margin-left: 10
+        size: 150 24
+
+      TextEdit
+        id: motivo
+        anchors.top: tipos.bottom
+        anchors.left: parent.left
+        anchors.right: aplicar.left
+        margin-top: 8
+        margin-right: 6
+        height: 24
+        max-length: 180
+        placeholder: Motivo (lo verá el jugador)
+
+      Button
+        id: aplicar
+        anchors.verticalCenter: motivo.verticalCenter
+        anchors.right: cancelar.left
+        margin-right: 6
+        size: 84 24
+        text: Aplicar
+
+      Button
+        id: cancelar
+        anchors.verticalCenter: motivo.verticalCenter
+        anchors.right: parent.right
+        size: 76 24
+        text: Cancelar
+
+  // -- Lugares (admin) --
+  Panel
+    id: pLugares
+    anchors.top: pestanas.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: estado.top
+    margin-top: 10
+    margin-bottom: 6
+    visible: false
+
+    TextEdit
+      id: buscar
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      height: 24
+      placeholder: Buscar ciudad o lugar
+
+    VerticalScrollBar
+      id: barra
+      anchors.top: lista.top
+      anchors.bottom: lista.bottom
+      anchors.right: parent.right
+      step: 26
+      pixels-scroll: true
+
+    ScrollablePanel
+      id: lista
+      anchors.top: buscar.bottom
+      anchors.left: parent.left
+      anchors.right: barra.left
+      anchors.bottom: parent.bottom
+      margin-top: 8
+      vertical-scrollbar: barra
+      border-width: 1
+      border-color: $otmmo-border
+      layout:
+        type: verticalBox
+        spacing: 0
+
+  // -- Yo (admin) --
+  Panel
+    id: pYo
+    anchors.top: pestanas.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: estado.top
+    margin-top: 14
+    visible: false
+
+    StaffEtiqueta
+      id: eModos
+      anchors.top: parent.top
+      anchors.left: parent.left
+      text: MODOS
+
+    Panel
+      id: modos
+      anchors.top: eModos.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 6
+      height: 24
+      layout:
+        type: horizontalBox
+        spacing: 6
+
+    GameTextSmall
+      id: modosInfo
+      anchors.top: modos.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 6
+      text-wrap: true
+      text-auto-resize: true
+      text: Invisible: los jugadores no te ven. Dios: no recibes daño. Los dos quedan en el registro.
+
+    StaffEtiqueta
+      id: eIsla
+      anchors.top: modosInfo.bottom
+      anchors.left: parent.left
+      margin-top: 18
+      text: ISLA DEL STAFF
+
+    ValdrenBoton
+      id: isla
+      anchors.top: eIsla.bottom
+      anchors.left: parent.left
+      margin-top: 6
+      width: 200
+      text: Ir a la isla
+
+    GameTextSmall
+      id: islaInfo
+      anchors.verticalCenter: isla.verticalCenter
+      anchors.left: isla.right
+      anchors.right: parent.right
+      margin-left: 12
+      text-wrap: true
+      text-auto-resize: true
+      text: Portales a cada mazmorra y raid, kits, oro, oficios y muñecos de prueba. Al salir vuelves a donde estabas.
+
+    StaffEtiqueta
+      id: eAdmin
+      anchors.top: isla.bottom
+      anchors.left: parent.left
+      margin-top: 18
+      text: ADMIN PANEL
+
+    Panel
+      id: accesos
+      anchors.top: eAdmin.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 6
+      height: 24
+      layout:
+        type: horizontalBox
+        spacing: 6
+
+  GameTextSmall
+    id: estado
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 16
+    text-auto-resize: false
