@@ -1,0 +1,176 @@
+// Reputaciones (Shift+Y) y Tablón del Faro (server/scripts/reputacion/reputacion.lua opcode 156,
+// server/scripts/bucle/semana.lua opcode 157). Lista con divisores, no tarjetas; barra fina de oro hasta el rango
+// siguiente; cifras en mono. Sin anclas cruzadas: la barra de desplazamiento se ancla a la pestaña y al pie, nunca a la
+// lista que la usa.
+
+RepTab < UIButton
+  height: 28
+  width: 132
+  background-color: $otmmo-bg-2
+  border-width: 1
+  border-color: $otmmo-border
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text-2
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    background-color: $otmmo-surface
+    color: $otmmo-text
+  $on:
+    background-color: $otmmo-surface
+    border-color: $otmmo-accent
+    color: $otmmo-accent
+
+// Una facción: nombre y sede a la izquierda, rango en oro a la derecha, barra fina debajo, semana y próxima recompensa.
+RepFila < Panel
+  height: 64
+  border-width-bottom: 1
+  border-color: $otmmo-border
+
+  GameText
+    id: nombre
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 8
+    margin-left: 6
+    text-auto-resize: true
+
+  GameTextSmall
+    id: sede
+    anchors.left: nombre.right
+    anchors.bottom: nombre.bottom
+    margin-left: 8
+    text-auto-resize: true
+
+  GameText
+    id: rango
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 8
+    margin-right: 6
+    text-auto-resize: true
+    color: $otmmo-accent
+
+  Panel
+    id: barra
+    anchors.top: nombre.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    margin-left: 6
+    margin-right: 6
+    height: 3
+    background-color: $otmmo-bg-2
+
+    Panel
+      id: relleno
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.bottom: parent.bottom
+      width: 0
+      background-color: $otmmo-accent
+
+  GameTextSmall
+    id: cifras
+    anchors.top: barra.bottom
+    anchors.left: parent.left
+    margin-top: 5
+    margin-left: 6
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-xs
+    text-auto-resize: true
+
+  GameTextSmall
+    id: proxima
+    anchors.top: barra.bottom
+    anchors.right: parent.right
+    margin-top: 5
+    margin-right: 6
+    text-auto-resize: true
+
+// Encargo del Tablón: texto, facción, progreso y acción (Cambiar / Entregar).
+RepEncargo < Panel
+  height: 46
+  border-width-bottom: 1
+  border-color: $otmmo-border
+
+  GameText
+    id: texto
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: accion.left
+    margin-top: 6
+    margin-left: 6
+    margin-right: 8
+    height: 16
+
+  GameTextSmall
+    id: info
+    anchors.top: texto.bottom
+    anchors.left: parent.left
+    anchors.right: accion.left
+    margin-left: 6
+    margin-right: 8
+    height: 14
+
+  Button
+    id: accion
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 6
+    size: 84 22
+
+ValdrenVentana
+  id: ventanaReputacion
+  size: 560 500
+  text: Reputación
+  @onEscape: modules.game_reputacion.toggle()
+
+  Panel
+    id: pestanas
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 28
+    layout:
+      type: horizontalBox
+      spacing: 6
+
+    RepTab
+      id: facciones
+      text: Facciones
+      @onClick: modules.game_reputacion.irA('facciones')
+
+    RepTab
+      id: semana
+      text: Esta semana
+      @onClick: modules.game_reputacion.irA('semana')
+
+  GameTextSmall
+    id: tope
+    anchors.right: parent.right
+    anchors.verticalCenter: pestanas.verticalCenter
+    text-auto-resize: true
+
+  VerticalScrollBar
+    id: barraLista
+    anchors.top: pestanas.bottom
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin-top: 10
+    step: 32
+    pixels-scroll: true
+
+  ScrollablePanel
+    id: lista
+    anchors.top: pestanas.bottom
+    anchors.left: parent.left
+    anchors.right: barraLista.left
+    anchors.bottom: parent.bottom
+    margin-top: 10
+    margin-right: 4
+    vertical-scrollbar: barraLista
+    layout:
+      type: verticalBox
+      fit-children: true

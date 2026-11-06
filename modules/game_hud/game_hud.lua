@@ -109,6 +109,9 @@ function abrirMas(boton)
     if modules.game_gremio then
         menu:addOption('Gremio', function() modules.game_gremio.toggle() end, 'G')
     end
+    if modules.game_reputacion then
+        menu:addOption('Reputación', function() modules.game_reputacion.toggle() end, 'Shift+Y')
+    end
     menu:addOption('Oficios', function() g_game.talk('!oficios') end)
     menu:addOption('Contratos', contrato)
     if modules.game_consejos then

@@ -1,0 +1,9 @@
+Module
+  name: game_reputacion
+  description: OT-MMO - reputaciones de las cinco facciones (Shift+Y), esta semana y el Tablón del Faro (encargos diarios de nivel 100)
+  author: Equipo OT-MMO
+  website: https://valdren-online.com
+  sandboxed: true
+  scripts: [ game_reputacion ]
+  @onLoad: reputacionController:init()
+  @onUnload: reputacionController:terminate()
