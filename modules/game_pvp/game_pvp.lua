@@ -1,5 +1,5 @@
 -- OT-MMO: PvP instanciado (vault OT-MMO/pvp/plan-pvp.md). Solo dibuja y pide: el servidor (server/scripts/pvp/cola.lua y
--- arena.lua) decide colas, equipos, rating y puntos. Cuatro piezas:
+-- arena.lua, campos.lua) decide colas, equipos, rating y puntos. Cinco piezas (la quinta, el HUD de campo, abajo):
 --   · Ventana PvP (H): pestañas Arenas / Campos de batalla / Temporada; saldos con tope semanal; la cola.     opcode 133
 --     «E|cab|modos|cola|ratings» · «M|texto»  ·  cliente «P» · «B|modo» · «Q»
 --   · «Tu partida está lista»: cuenta atrás, tu equipo, Entrar / Salir de la cola.                            opcode 134
@@ -472,7 +472,8 @@ local function pintarFin(p)
     local d = despues - antes
     fin.rating:setText(string.format('%d  %s%d', despues, d >= 0 and '+' or '', d))
     fin.rating:setColor(d > 0 and ORO or d < 0 and C.errorText or C.text)
-    fin.puntos:setText(puntos > 0 and string.format('+%d Puntos de arena', puntos) or 'Tope semanal de puntos alcanzado')
+    local moneda = (cab[2] or ''):find('Arena') and 'Puntos de arena' or 'Puntos de batalla'
+    fin.puntos:setText(puntos > 0 and string.format('+%d %s', puntos, moneda) or 'Tope semanal de puntos alcanzado')
     fin.filas:destroyChildren()
     local lados = { A = {}, B = {} }
     for _, x in ipairs(partir(p[2], '~')) do
@@ -487,7 +488,17 @@ local function pintarFin(p)
         t:setHeight(22)
         t:setMarginTop(lado == 'B' and 8 or 2)
         t:setColor(lado == 'A' and ORO or C.errorText)
-        for _, m in ipairs(lados[lado]) do
+        local MAX_FILAS = 8 -- campos de 10 o 20 por lado: los 8 con más daño; el resto en una línea
+        for i, m in ipairs(lados[lado]) do
+          if i > MAX_FILAS then
+            if i == MAX_FILAS + 1 then
+                local mas = g_ui.createWidget('GameSection', fin.filas)
+                mas:setText(string.format('y %d más', #lados[lado] - MAX_FILAS))
+                mas:setHeight(22)
+                mas:setColor(C.text2)
+                n = n + 1
+            end
+          else
             local w = g_ui.createWidget('PvpFilaFin', fin.filas)
             w.nombre:setText(m[2])
             if m[2] == yo then w:setBackgroundColor('#C7A86B14') end
@@ -502,6 +513,7 @@ local function pintarFin(p)
             n = n + 1
             w:setOpacity(0)
             scheduleEvent(function() if not w:isDestroyed() then fundir(w, 0, 1, 240) end end, 200 + n * 60)
+          end
         end
     end
     local alto = n * 26 + 2 * 22 + 12
@@ -555,9 +567,125 @@ local function onFin(protocol, opcode, buffer)
     pintarFin(partir(buffer:sub(3), '|'))
 end
 
+-- Campo de batalla (opcode 145, server/scripts/pvp/campos.lua) ------------------------------------------------------
+--   «H|modo^mapa^fase^segundos^limiteS|mios^suyos^meta|extra» desde tu bando · «S»
+--   reliquia: tuya~rival (tipo:nombre:x:y:z, tipo C casa / L la lleva / S en el suelo)
+--   dominación: nombre:dueño(M/R/N):progreso:x:y:z~...   escolta: paso:total:medio:x:y:z:empuja(M/R/'')
+local OP_CAMPO = 145
+local ROJO = '#C94242'
+local ICONO_CAMPO = '/images/game/minimap/campo_'
+local campo = nil
+local banderas = {} -- puestas en el minimapa
+
+local function minimapa()
+    return modules.game_minimap and modules.game_minimap.getMiniMapUi and modules.game_minimap.getMiniMapUi()
+end
+
+local function quitarBanderas()
+    local mm = minimapa()
+    if mm then
+        for _, f in ipairs(banderas) do mm:removeFlag(f.pos, f.icono, f.texto) end
+    end
+    banderas = {}
+end
+
+local function bandera(x, y, z, icono, texto)
+    local mm = minimapa()
+    if not mm then return end
+    local f = { pos = { x = tonumber(x), y = tonumber(y), z = tonumber(z) }, icono = ICONO_CAMPO .. icono, texto = texto }
+    mm:addFlag(f.pos, f.icono, f.texto, true)
+    banderas[#banderas + 1] = f
+end
+
+local function textoReliquia(r, tuya)
+    if r[1] == 'C' then return tuya and 'Tu reliquia: a salvo' or 'Reliquia rival: en su sala' end
+    if r[1] == 'L' then return (tuya and 'Tu reliquia: la lleva ' or 'Reliquia rival: la lleva ') .. (r[2] or '?') end
+    return tuya and 'Tu reliquia: en el suelo' or 'Reliquia rival: en el suelo'
+end
+
+local function pintarCampo(p)
+    local cab = partir(p[1], '^')
+    local modo, fase, seg, limite = cab[1], cab[3], tonumber(cab[4]) or 0, tonumber(cab[5]) or 0
+    local marc = partir(p[2], '^')
+    local panel = campo.panel
+    panel.mios:setText(marc[1] or '0')
+    panel.suyos:setText(marc[2] or '0')
+    local meta = tonumber(marc[3]) or 0
+    panel.tMios:setText(meta > 0 and ('Tu bando  /' .. meta) or 'Tu bando')
+    if fase == 'P' then
+        panel.fase:setText('Preparación')
+        panel.tiempo:setText(reloj(seg))
+        panel.tiempo:setColor(seg <= 5 and ORO or C.text)
+    elseif fase == 'C' then
+        panel.fase:setText(cab[2] or '')
+        panel.tiempo:setText(reloj(math.max(0, limite - seg)))
+        panel.tiempo:setColor(limite - seg <= 60 and BRASA or C.text)
+    else
+        panel.fase:setText('Fin de la partida')
+        panel.tiempo:setColor(C.text2)
+    end
+    panel:setTooltip(cab[2] or '')
+    panel.relTuya:hide(); panel.relRival:hide(); panel.bases:hide(); panel.camino:hide(); panel.empuja:hide()
+    quitarBanderas()
+    local extra = p[3] or ''
+    if modo == 'cb_reliquia' then
+        local dos = partir(extra, '~')
+        local tuya, rival = partir(dos[1] or '', ':'), partir(dos[2] or '', ':')
+        panel.relTuya:setText(textoReliquia(tuya, true)); panel.relTuya:show()
+        panel.relTuya:setColor(tuya[1] == 'C' and C.text2 or ROJO)
+        panel.relRival:setText(textoReliquia(rival, false)); panel.relRival:show()
+        panel.relRival:setColor(rival[1] == 'L' and ORO or C.text2)
+        if tuya[3] then bandera(tuya[3], tuya[4], tuya[5], 'oro', textoReliquia(tuya, true)) end
+        if rival[3] then bandera(rival[3], rival[4], rival[5], 'rojo', textoReliquia(rival, false)) end
+    elseif modo == 'cb_dominacion' then
+        panel.bases:show()
+        local lista = partir(extra, '~')
+        local hijos = panel.bases:getChildren()
+        for i, b in ipairs(lista) do
+            local d = partir(b, ':')
+            local w = hijos[i] or g_ui.createWidget('CampoBase', panel.bases)
+            local nombre = d[1] or ''
+            w.letra:setText((nombre:gsub('^La ', ''):gsub('^El ', ''):gsub('^Hoguera ', '')):sub(1, 3))
+            local color = d[2] == 'M' and ORO or d[2] == 'R' and ROJO or C.text2
+            w:setBorderColor(color)
+            w.letra:setColor(color)
+            local prog = tonumber(d[3]) or 0
+            w.fill:setBackgroundColor(prog >= 0 and ORO or ROJO)
+            w.fill:setWidth(math.floor(42 * math.abs(prog) / 100))
+            w:setTooltip(nombre .. (d[2] == 'M' and ': tuya' or d[2] == 'R' and ': del rival' or ': sin dueño'))
+            bandera(d[4], d[5], d[6], d[2] == 'M' and 'oro' or d[2] == 'R' and 'rojo' or 'gris', nombre)
+        end
+        for i = #lista + 1, #hijos do hijos[i]:destroy() end
+    elseif modo == 'cb_escolta' then
+        local d = partir(extra, ':')
+        local paso, total, medio = tonumber(d[1]) or 1, math.max(2, tonumber(d[2]) or 2), tonumber(d[3]) or 1
+        local c = panel.camino
+        c:show()
+        local ancho = c:getWidth() - 2
+        local function x(i) return math.floor((i - 1) / (total - 1) * ancho) end
+        c.medio:setMarginLeft(x(medio))
+        c.carro:setMarginLeft(x(paso) - 6)
+        local color = d[7] == 'M' and ORO or d[7] == 'R' and ROJO or C.text2
+        c.carro:setBackgroundColor(color)
+        panel.empuja:show()
+        panel.empuja:setText(d[7] == 'M' and 'Tu bando empuja el carro' or d[7] == 'R' and 'El rival empuja el carro' or 'Nadie empuja el carro')
+        panel.empuja:setColor(color)
+        bandera(d[4], d[5], d[6], 'carro', 'Carro de ceniza')
+    end
+    if not campo:isVisible() then mostrar(campo, 300) end
+end
+
+local function onCampo(protocol, opcode, buffer)
+    if buffer:sub(1, 1) == 'S' then
+        quitarBanderas()
+        return ocultar(campo, 300)
+    end
+    pintarCampo(partir(buffer:sub(3), '|'))
+end
+
 -- Para probar sin servidor: modules.game_pvp.probar(133, 'E|...')
 function probar(op, texto)
-    local f = ({ [OP_VENTANA] = onVentana, [OP_LISTA] = onLista, [OP_HUD] = onHud, [OP_FIN] = onFin })[op]
+    local f = ({ [OP_VENTANA] = onVentana, [OP_LISTA] = onLista, [OP_HUD] = onHud, [OP_FIN] = onFin, [OP_CAMPO] = onCampo })[op]
     if f then f(nil, op, texto) end
 end
 
@@ -593,12 +721,15 @@ function pvpController:onInit()
     local raiz = modules.game_interface.getRootPanel()
     hud = g_ui.loadUI('hud', raiz)
     hud:hide()
+    campo = g_ui.loadUI('campos', raiz)
+    campo:hide()
     fin = g_ui.displayUI('fin')
     fin:hide()
     ProtocolGame.registerExtendedOpcode(OP_VENTANA, onVentana)
     ProtocolGame.registerExtendedOpcode(OP_LISTA, onLista)
     ProtocolGame.registerExtendedOpcode(OP_HUD, onHud)
     ProtocolGame.registerExtendedOpcode(OP_FIN, onFin)
+    ProtocolGame.registerExtendedOpcode(OP_CAMPO, onCampo)
     Keybind.new('Ventanas', 'Jugador contra jugador', { [CHAT_MODE.ON] = '', [CHAT_MODE.OFF] = 'H' }, '')
     Keybind.bind('Ventanas', 'Jugador contra jugador', { { type = KEY_DOWN, callback = function() if not escribiendo() then toggle() end end } })
     ciclo = cycleEvent(tic, 250)
@@ -619,19 +750,20 @@ function pvpController:onGameEnd()
         ciclo = nil
     end
     estado, colaDesde, listaFin = nil, nil, nil
-    for _, w in ipairs({ ventana, lista, hud, fin }) do
+    quitarBanderas()
+    for _, w in ipairs({ ventana, lista, hud, fin, campo }) do
         if w then w:hide() end
     end
 end
 
 function pvpController:onTerminate()
     self:onGameEnd()
-    for _, op in ipairs({ OP_VENTANA, OP_LISTA, OP_HUD, OP_FIN }) do
+    for _, op in ipairs({ OP_VENTANA, OP_LISTA, OP_HUD, OP_FIN, OP_CAMPO }) do
         ProtocolGame.unregisterExtendedOpcode(op)
     end
     Keybind.delete('Ventanas', 'Jugador contra jugador')
-    for _, w in ipairs({ ventana, lista, hud, fin }) do
+    for _, w in ipairs({ ventana, lista, hud, fin, campo }) do
         if w then w:destroy() end
     end
-    ventana, lista, hud, fin = nil, nil, nil, nil
+    ventana, lista, hud, fin, campo = nil, nil, nil, nil, nil
 end

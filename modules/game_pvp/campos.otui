@@ -1,0 +1,194 @@
+// OT-MMO: HUD de campo de batalla (opcode 145, server/scripts/pvp/campos.lua). Arriba al centro: tu marcador y el rival,
+// la fase y el reloj; debajo, una sola fila con lo que decide el modo: las dos reliquias, las cinco bases o el camino
+// del carro. Oro = tu bando; rojo = el rival; gris = nadie. Se lee de reojo y no tapa el combate.
+CampoBase < UIWidget
+  size: 44 30
+  background-color: #10161C
+  border-width: 1
+  border-color: $otmmo-border
+  phantom: false
+
+  UIWidget
+    id: fill
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    margin: 1
+    height: 3
+    width: 0
+    background-color: #C7A86B
+    phantom: true
+
+  Label
+    id: letra
+    anchors.centerIn: parent
+    margin-top: -2
+    ttf-font: geistsemibold
+    ttf-font-size: 11
+    color: $otmmo-text-2
+    text-auto-resize: true
+    phantom: true
+
+UIWidget
+  id: campoHud
+  anchors.fill: parent
+  phantom: true
+  focusable: false
+
+  UIWidget
+    id: panel
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 40
+    size: 320 92
+    background-color: #10161CD8
+    border-width: 1
+    border-color: $otmmo-border
+    phantom: true
+
+    Label
+      id: fase
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 6
+      ttf-font: geistsemibold
+      ttf-font-size: 11
+      color: $otmmo-text-2
+      text-auto-resize: true
+
+    Label
+      id: tiempo
+      anchors.top: fase.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 1
+      ttf-font: geistmono
+      ttf-font-size: 20
+      color: $otmmo-text
+      text-auto-resize: true
+
+    Label
+      id: tMios
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin-top: 6
+      margin-left: 12
+      ttf-font: geist
+      ttf-font-size: 10
+      color: $otmmo-text-2
+      text: Tu bando
+      text-auto-resize: true
+
+    Label
+      id: mios
+      anchors.top: tMios.bottom
+      anchors.left: tMios.left
+      margin-top: 1
+      ttf-font: geistmono
+      ttf-font-size: 20
+      color: #C7A86B
+      text-auto-resize: true
+
+    Label
+      id: tSuyos
+      anchors.top: parent.top
+      anchors.right: parent.right
+      margin-top: 6
+      margin-right: 12
+      ttf-font: geist
+      ttf-font-size: 10
+      color: $otmmo-text-2
+      text: Rival
+      text-auto-resize: true
+
+    Label
+      id: suyos
+      anchors.top: tSuyos.bottom
+      anchors.right: tSuyos.right
+      margin-top: 1
+      ttf-font: geistmono
+      ttf-font-size: 20
+      color: $otmmo-error-text
+      text-auto-resize: true
+
+    // Reliquia: dos líneas cortas
+    Label
+      id: relTuya
+      anchors.top: tiempo.bottom
+      anchors.left: parent.left
+      anchors.right: parent.horizontalCenter
+      margin-top: 8
+      margin-left: 12
+      margin-right: 4
+      height: 16
+      ttf-font: geist
+      ttf-font-size: 11
+      color: $otmmo-text
+      text-align: left
+
+    Label
+      id: relRival
+      anchors.top: relTuya.top
+      anchors.left: parent.horizontalCenter
+      anchors.right: parent.right
+      margin-left: 4
+      margin-right: 12
+      height: 16
+      ttf-font: geist
+      ttf-font-size: 11
+      color: $otmmo-text
+      text-align: right
+
+    // Dominación: cinco casillas
+    Panel
+      id: bases
+      anchors.top: tiempo.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 6
+      size: 244 30
+      phantom: true
+      layout:
+        type: horizontalBox
+        spacing: 6
+
+    // Escolta: el camino de tu sala (izquierda) a la rival (derecha)
+    UIWidget
+      id: camino
+      anchors.top: tiempo.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 14
+      margin-left: 16
+      margin-right: 16
+      height: 6
+      background-color: #1C252E
+      border-width: 1
+      border-color: $otmmo-border
+      phantom: true
+
+      UIWidget
+        id: medio
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        width: 1
+        background-color: $otmmo-text-2
+        phantom: true
+
+      UIWidget
+        id: carro
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        size: 12 12
+        background-color: #C7A86B
+        border-width: 1
+        border-color: #10161C
+        phantom: true
+
+    Label
+      id: empuja
+      anchors.top: camino.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 4
+      ttf-font: geist
+      ttf-font-size: 10
+      color: $otmmo-text-2
+      text-auto-resize: true
