@@ -123,7 +123,7 @@ GrBotonRango < Button
 
 // Fila de la pestaña Rangos: icono, nombre editable, cuatro permisos y Guardar.
 GrRango < UIWidget
-  height: 40
+  height: 66
   background-color: $otmmo-bg
   border-width: 1
   border-color: $otmmo-border
@@ -131,13 +131,15 @@ GrRango < UIWidget
   GrIcono
     id: icono
     anchors.left: parent.left
-    anchors.verticalCenter: parent.verticalCenter
+    anchors.top: parent.top
+    margin-top: 10
     margin-left: 12
 
   GameInput
     id: nombre
     anchors.left: icono.right
-    anchors.verticalCenter: parent.verticalCenter
+    anchors.top: parent.top
+    margin-top: 6
     margin-left: 10
     size: 156 28
     max-length: 20
@@ -145,7 +147,8 @@ GrRango < UIWidget
   CheckBox
     id: p1
     anchors.left: nombre.right
-    anchors.verticalCenter: parent.verticalCenter
+    anchors.top: parent.top
+    margin-top: 12
     margin-left: 18
     width: 76
     text: Invitar
@@ -153,7 +156,8 @@ GrRango < UIWidget
   CheckBox
     id: p2
     anchors.left: p1.right
-    anchors.verticalCenter: parent.verticalCenter
+    anchors.top: parent.top
+    margin-top: 12
     margin-left: 8
     width: 84
     text: Expulsar
@@ -161,7 +165,8 @@ GrRango < UIWidget
   CheckBox
     id: p4
     anchors.left: p2.right
-    anchors.verticalCenter: parent.verticalCenter
+    anchors.top: parent.top
+    margin-top: 12
     margin-left: 8
     width: 76
     text: Rangos
@@ -169,15 +174,58 @@ GrRango < UIWidget
   CheckBox
     id: p8
     anchors.left: p4.right
-    anchors.verticalCenter: parent.verticalCenter
+    anchors.top: parent.top
+    margin-top: 12
     margin-left: 8
     width: 70
     text: Carta
 
+  // segunda línea (6-nov, gremios/valor.lua): banco, estandartes y emblema
+  CheckBox
+    id: p16
+    anchors.left: nombre.left
+    anchors.top: nombre.bottom
+    margin-top: 8
+    width: 84
+    text: Depositar
+
+  CheckBox
+    id: p32
+    anchors.left: p16.right
+    anchors.top: p16.top
+    margin-left: 8
+    width: 104
+    text: Sacar objetos
+
+  CheckBox
+    id: p64
+    anchors.left: p32.right
+    anchors.top: p16.top
+    margin-left: 8
+    width: 84
+    text: Sacar oro
+
+  CheckBox
+    id: p128
+    anchors.left: p64.right
+    anchors.top: p16.top
+    margin-left: 8
+    width: 96
+    text: Estandartes
+
+  CheckBox
+    id: p256
+    anchors.left: p128.right
+    anchors.top: p16.top
+    margin-left: 8
+    width: 76
+    text: Emblema
+
   Button
     id: guardar
     anchors.right: parent.right
-    anchors.verticalCenter: parent.verticalCenter
+    anchors.top: parent.top
+    margin-top: 8
     margin-right: 10
     size: 78 24
     text: Guardar
@@ -225,3 +273,161 @@ GrInvitacion < UIWidget
     margin-right: 8
     size: 84 30
     text: Rechazar
+
+// ---- Gremios con valor (6-nov) ------------------------------------------------------------------------------------
+// Raya de progreso fina en oro (Renombre, encargos): fondo bg, relleno «fill» con el ancho desde Lua.
+GrRaya < UIWidget
+  height: 6
+  background-color: $otmmo-bg
+  border-width: 1
+  border-color: $otmmo-border
+  phantom: true
+
+  UIWidget
+    id: fill
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    margin: 1
+    width: 0
+    background-color: #C7A86B
+    phantom: true
+
+// Fila de nivel del gremio: número, Renombre necesario y lo que desbloquea (ganado en color pleno, lo demás apagado).
+GrNivel < UIWidget
+  height: 22
+  phantom: true
+
+  Label
+    id: n
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    width: 28
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text-2
+
+  Label
+    id: pts
+    anchors.left: n.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 72
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text-2
+
+  Label
+    id: texto
+    anchors.left: pts.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text-2
+
+// Encargo semanal: texto, raya y «progreso / meta».
+GrEncargo < GamePanel
+  height: 58
+
+  Label
+    id: texto
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: prog.left
+    margin: 10 12 0 12
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-md
+    color: $otmmo-text
+    height: 20
+
+  GameNumber
+    id: prog
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 10
+    margin-right: 12
+
+  GrRaya
+    id: raya
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin: 0 12 12 12
+
+// Estandarte: nombre, efecto, coste y estado; un solo botón de oro.
+GrEstandarte < GamePanel
+  height: 66
+
+  Label
+    id: nombre
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin: 10 0 0 12
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-lg
+    color: #E8D3A2
+    text-auto-resize: true
+
+  GameNumber
+    id: coste
+    anchors.left: nombre.right
+    anchors.verticalCenter: nombre.verticalCenter
+    margin-left: 10
+    color: $otmmo-text-2
+
+  GameTextMuted
+    id: efecto
+    anchors.top: nombre.bottom
+    anchors.left: nombre.left
+    margin-top: 4
+
+  GameTextSmall
+    id: estado
+    anchors.right: alzar.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 12
+
+  ValdrenBoton
+    id: alzar
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 12
+    width: 128
+    text: Alzar estandarte
+
+// Objeto de la mochila que se puede guardar en el banco.
+GrMochila < GameRow
+  height: 30
+
+  Item
+    id: item
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    size: 26 26
+    virtual: true
+    phantom: true
+
+  Label
+    id: nombre
+    anchors.left: item.right
+    anchors.right: guardar.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text
+
+  Button
+    id: guardar
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    size: 62 22
+    text: Guardar
+
+// Línea del registro del banco: fecha · quién · qué.
+GrRegistro < Label
+  height: 18
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-xs
+  color: $otmmo-text-2
+  text-auto-resize: false

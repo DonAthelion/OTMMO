@@ -44,6 +44,18 @@ ValdrenVentana
     text-auto-resize: true
     phantom: true
 
+  // Emblema aprobado del gremio (64 px, lo baja game_gremio.lua del servicio de fotos)
+  UIWidget
+    id: emblema
+    anchors.top: arte.top
+    anchors.right: arte.right
+    margin-top: 8
+    margin-right: 12
+    size: 56 56
+    image-smooth: false
+    phantom: true
+    visible: false
+
   // Mi rango, a la derecha de la franja.
   GrIcono
     id: miIcono
@@ -339,6 +351,282 @@ ValdrenVentana
         layout:
           type: verticalBox
           spacing: 6
+
+    // -- Renombre (6-nov, gremios/valor.lua): nivel, raya hasta el siguiente, esta semana y lo que desbloquea cada nivel
+    Panel
+      id: renombre
+      anchors.top: pestanas.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: pie.top
+      margin-top: 14
+      margin-bottom: 12
+      visible: false
+
+      Label
+        id: nivel
+        anchors.top: parent.top
+        anchors.left: parent.left
+        ttf-font: geistsemibold
+        ttf-font-size: 26
+        ttf-stroke: 2 #10161C
+        color: #E8D3A2
+        text-auto-resize: true
+
+      GameNumber
+        id: puntos
+        anchors.left: nivel.right
+        anchors.bottom: nivel.bottom
+        margin-left: 14
+        margin-bottom: 5
+        color: $otmmo-text-2
+
+      GrRaya
+        id: raya
+        anchors.top: nivel.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 8
+
+      GameTextSmall
+        id: falta
+        anchors.top: raya.bottom
+        anchors.left: parent.left
+        margin-top: 6
+
+      GameNumber
+        id: semana
+        anchors.top: falta.bottom
+        anchors.left: parent.left
+        margin-top: 16
+
+      GameParagraph
+        id: semanaNota
+        anchors.top: semana.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 4
+        text-vertical-auto-resize: true
+        text: Cada miembro suma hasta 300 de Renombre por semana (de lunes a domingo) con jefes, heroicas y raids junto a 3 o más del gremio, misiones, entregas al banco y arenas. El Renombre no se pierde nunca.
+
+      GameSection
+        id: tNiveles
+        anchors.top: semanaNota.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 16
+        text: Lo que da cada nivel
+
+      Panel
+        id: niveles
+        anchors.top: tNiveles.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        margin-top: 6
+        layout:
+          type: verticalBox
+          spacing: 1
+
+    // -- Encargos de la semana
+    Panel
+      id: encargos
+      anchors.top: pestanas.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: pie.top
+      margin-top: 14
+      margin-bottom: 12
+      visible: false
+
+      GameParagraph
+        id: encNota
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        text-vertical-auto-resize: true
+
+      Panel
+        id: encLista
+        anchors.top: encNota.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        margin-top: 14
+        layout:
+          type: verticalBox
+          spacing: 8
+
+    // -- Estandartes
+    Panel
+      id: estandartes
+      anchors.top: pestanas.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: pie.top
+      margin-top: 14
+      margin-bottom: 12
+      visible: false
+
+      GameParagraph
+        id: estNota
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        text-vertical-auto-resize: true
+
+      Panel
+        id: estLista
+        anchors.top: estNota.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        margin-top: 14
+        layout:
+          type: verticalBox
+          spacing: 8
+
+    // -- Banco: oro, pestañas de 40 casillas, tu mochila y el registro
+    Panel
+      id: banco
+      anchors.top: pestanas.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: pie.top
+      margin-top: 14
+      margin-bottom: 12
+      visible: false
+
+      GameNumber
+        id: oro
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-top: 6
+        ttf-font-size: $otmmo-size-lg
+        color: #E8D3A2
+
+      Button
+        id: sacarOro
+        anchors.right: parent.right
+        anchors.verticalCenter: oro.verticalCenter
+        size: 92 28
+        text: Sacar oro
+        @onClick: modules.game_gremio.oro('so')
+
+      Button
+        id: depositarOro
+        anchors.right: sacarOro.left
+        anchors.verticalCenter: oro.verticalCenter
+        margin-right: 6
+        size: 104 28
+        text: Depositar oro
+        @onClick: modules.game_gremio.oro('do')
+
+      GameInput
+        id: cantidad
+        anchors.right: depositarOro.left
+        anchors.verticalCenter: oro.verticalCenter
+        margin-right: 6
+        size: 96 28
+        max-length: 9
+        placeholder: Cantidad
+
+      GameTextSmall
+        id: hoy
+        anchors.top: oro.bottom
+        anchors.left: parent.left
+        margin-top: 8
+
+      Panel
+        id: pestanasBanco
+        anchors.top: hoy.bottom
+        anchors.left: parent.left
+        margin-top: 12
+        size: 314 24
+        layout:
+          type: horizontalBox
+          spacing: 4
+
+      GamePanel
+        id: rejilla
+        anchors.top: pestanasBanco.bottom
+        anchors.left: parent.left
+        margin-top: 6
+        size: 314 200
+        padding: 4
+        layout:
+          type: grid
+          cell-size: 36 36
+          cell-spacing: 2
+          num-columns: 8
+
+      GameTextSmall
+        id: rejillaNota
+        anchors.top: rejilla.bottom
+        anchors.left: rejilla.left
+        anchors.right: rejilla.right
+        margin-top: 6
+        text-wrap: true
+        text-auto-resize: true
+        text: Clic en una casilla para sacar (la cantidad de arriba, o todo si está vacía). Solo se guardan objetos que se apilan.
+
+      GameSection
+        id: tMochila
+        anchors.top: pestanasBanco.top
+        anchors.left: rejilla.right
+        anchors.right: parent.right
+        margin-left: 16
+        text: Tu mochila
+
+      ScrollablePanel
+        id: mochila
+        anchors.top: tMochila.bottom
+        anchors.left: tMochila.left
+        anchors.right: mochilaScroll.left
+        height: 196
+        margin-top: 6
+        vertical-scrollbar: mochilaScroll
+        layout:
+          type: verticalBox
+          spacing: 2
+
+      VerticalScrollBar
+        id: mochilaScroll
+        anchors.top: tMochila.bottom
+        anchors.right: parent.right
+        height: 196
+        margin-top: 6
+        step: 32
+        pixels-scroll: true
+
+      GameSection
+        id: tRegistro
+        anchors.top: rejillaNota.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 12
+        text: Registro
+
+      ScrollablePanel
+        id: registro
+        anchors.top: tRegistro.bottom
+        anchors.left: parent.left
+        anchors.right: registroScroll.left
+        anchors.bottom: parent.bottom
+        margin-top: 6
+        vertical-scrollbar: registroScroll
+        layout:
+          type: verticalBox
+          spacing: 0
+
+      VerticalScrollBar
+        id: registroScroll
+        anchors.top: tRegistro.bottom
+        anchors.bottom: parent.bottom
+        anchors.right: parent.right
+        margin-top: 6
+        step: 18
+        pixels-scroll: true
 
     // -- Pie: canal, aviso y salir
     Panel

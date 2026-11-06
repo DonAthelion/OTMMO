@@ -48,6 +48,10 @@ local ESTADOS = {
     invisible = { 'Invisible', 'Los monstruos no te ven.', cond('12') },
     zona_segura = { 'Zona segura', 'Aquí nadie puede atacarte.', cond('14') },
     luz_portador = { 'Luz del Portador', '+10 % de experiencia de monstruos para ti y tu grupo.', cond('12') },
+    -- estandartes del gremio (server/scripts/gremios/valor.lua)
+    gremio_brasa = { 'Brasa del Faro', 'Estandarte de tu gremio: +5 % de experiencia de monstruos.', cond('12') },
+    gremio_mano = { 'Mano del Gremio', 'Estandarte de tu gremio: +10 % de experiencia de oficio y a veces un material de más al recolectar.', cond('12') },
+    gremio_bolsa = { 'Bolsa Común', 'Estandarte de tu gremio: el viaje de la Liga del Puerto cuesta un 10 % menos.', cond('12') },
     montado = { 'Montado', 'Vas un 20 % más rápido. No puedes atacar ni lanzar hechizos.', hechizo(23) },
     escudo_arcano = { 'Escudo Arcano', 'El daño se descuenta de tu maná en vez de tu vida.', hechizo(8) },
     muro_escudos = { 'Muro de Escudos', 'Recibes la mitad del daño.', hechizo(2) },
