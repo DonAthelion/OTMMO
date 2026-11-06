@@ -52,6 +52,13 @@ local ESTADOS = {
     gremio_brasa = { 'Brasa del Faro', 'Estandarte de tu gremio: +5 % de experiencia de monstruos.', cond('12') },
     gremio_mano = { 'Mano del Gremio', 'Estandarte de tu gremio: +10 % de experiencia de oficio y a veces un material de más al recolectar.', cond('12') },
     gremio_bolsa = { 'Bolsa Común', 'Estandarte de tu gremio: el viaje de la Liga del Puerto cuesta un 10 % menos.', cond('12') },
+    -- 0.7: sets de equipo, frascos y descanso (server/scripts/equipo/bufos.lua)
+    set_faro = { 'Set del Faro', 'Heroica y Crisol, mismas piezas de armadura.\n(2) +4 % de vida o man• m•ximo\n(4) +1 a tu habilidad principal (placas: +1 escudo y armadura)', { objeto = 39147 } },
+    set_farero = { 'Set del Primer Farero', 'Raid del Primer Farero.\n(2) +5 % de vida y man• m•ximos\n(4) +2 a tu habilidad principal (cuero: +3 % de velocidad; placas: +2 escudo y -3 % de da¡o)', { objeto = 28719 } },
+    frasco_vigor = { 'Frasco de Vigor', '+5 % de vida m•xima. Se conserva al morir.', { objeto = 5885 } },
+    frasco_claridad = { 'Frasco de Claridad', '+5 % de man• m•ximo y m•s regeneraci£n de man•. Se conserva al morir.', { objeto = 6558 } },
+    frasco_acierto = { 'Frasco del Acierto', '+1 a tu habilidad principal. Se conserva al morir.', { objeto = 9112 } },
+    descanso = { 'Descansado', '+50 % de experiencia de monstruos hasta gastar la reserva. Se llena desconectado en una ciudad o en tu casa.', { objeto = 2394 } },
     montado = { 'Montado', 'Vas un 20 % más rápido. No puedes atacar ni lanzar hechizos.', hechizo(23) },
     escudo_arcano = { 'Escudo Arcano', 'El daño se descuenta de tu maná en vez de tu vida.', hechizo(8) },
     muro_escudos = { 'Muro de Escudos', 'Recibes la mitad del daño.', hechizo(2) },
@@ -109,6 +116,10 @@ local function tooltip(e, resta)
         t = t .. '\nAbsorbe ' .. e.extra .. ' de daño más.'
     elseif e.extra and e.clave == 'cargas_arcanas' then
         t = t .. '\nCargas: ' .. e.extra .. ' de 4.'
+    elseif e.extra and e.clave:sub(1, 4) == 'set_' then
+        t = t .. '\nLlevas ' .. e.extra .. ' de 4 piezas.'
+    elseif e.extra and e.clave == 'descanso' then
+        t = t .. '\nTe queda el ' .. e.extra .. ' % de la reserva.'
     elseif e.extra and e.clave == 'agotamiento' then
         t = t .. '\nCuras: -' .. e.extra .. ' %.'
     end
@@ -143,6 +154,7 @@ local function pintarIcono(w, e)
     -- perjuicios: borde del color de su tipo; beneficios, el borde neutro de la guía
     c:setBorderColor(e.c ~= 'b' and (d[4] or ROJO) or BORDE)
     c.cuenta:setText((e.clave == 'cargas_arcanas' or e.clave == 'correo') and e.extra and tostring(e.extra)
+        or (e.clave:sub(1, 4) == 'set_' and e.extra and (e.extra .. '/4'))
         or (e.clave == 'agotamiento' and e.extra and ('-' .. e.extra)) or '')
 end
 
@@ -200,16 +212,37 @@ local function ajustarGrupo(bajo)
     g:setMarginTop(math.max(GRUPO_TOP, bajo + 8))
 end
 
+local function categoria(clave)
+    if clave:sub(1, 7) == 'comida_' then return 1 end
+    if clave:sub(1, 7) == 'frasco_' then return 2 end
+    if clave:sub(1, 7) == 'gremio_' then return 3 end
+    if clave == 'luz_portador' then return 4 end
+    if clave == 'descanso' then return 5 end
+    if clave:sub(1, 4) == 'set_' then return 6 end
+    return 7
+end
+
+local GRUPO_HUECO = 8 -- px de más entre categorías de beneficios (comida, frasco, gremio...): agrupa sin líneas ni cajas
 local function colocarFila(fila, estados, max)
     fila:destroyChildren()
-    local porFila = math.max(1, math.floor((max + 4) / PASO))
+    local x, y, ancho, filas, previa = 0, 0, 0, #estados > 0 and 1 or 0, nil
     for i, e in ipairs(estados) do
+        local cat = categoria(e.clave)
+        if previa and cat ~= previa and x > 0 then
+            x = x + GRUPO_HUECO
+        end
+        if x > 0 and x + PASO - 4 > max then -- no cabe: fila siguiente
+            x, y, filas = 0, y + ALTO + 4, filas + 1
+        end
+        previa = cat
         local w = g_ui.createWidget('EstadoIcono', fila)
         w.estado = e
         w:addAnchor(AnchorTop, 'parent', AnchorTop)
         w:addAnchor(AnchorLeft, 'parent', AnchorLeft)
-        w:setMarginLeft(((i - 1) % porFila) * PASO)
-        w:setMarginTop(math.floor((i - 1) / porFila) * (ALTO + 4))
+        w:setMarginLeft(x)
+        w:setMarginTop(y)
+        x = x + PASO
+        ancho = math.max(ancho, x - 4)
         pintarIcono(w, e)
         w:setTooltip(tooltip(e, e.fin and math.max(0, e.fin - g_clock.millis()) or -1))
         if CLIC[e.clave] then
@@ -217,8 +250,7 @@ local function colocarFila(fila, estados, max)
             w.onClick = CLIC[e.clave]
         end
     end
-    local filas = math.ceil(#estados / porFila)
-    fila:setWidth(math.max(1, math.min(#estados, porFila) * PASO - 4))
+    fila:setWidth(math.max(1, ancho))
     fila:setHeight(filas > 0 and (filas * (ALTO + 4) - 4) or 0)
     return filas
 end
@@ -234,8 +266,13 @@ local function dibujar()
     for clave, extra in pairs(locales) do
         buenos[#buenos + 1] = { clave = clave, c = 'b', extra = tonumber(extra) }
     end
-    -- primero los que tienen tiempo (de menos a más), después los permanentes; WoW los ordena parecido
+    -- Beneficios agrupados por categoría (0.7): comida, frasco, gremio, Portador, descanso, equipo, y después hechizos y
+    -- lo demás; dentro de cada grupo, primero los que tienen tiempo (de menos a más) y después los permanentes.
     local function orden(a, b)
+        local ca, cb = categoria(a.clave), categoria(b.clave)
+        if ca ~= cb then
+            return ca < cb
+        end
         local ta, tb = a.fin or math.huge, b.fin or math.huge
         if ta ~= tb then
             return ta < tb
