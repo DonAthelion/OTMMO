@@ -134,5 +134,5 @@ jobs:
         with:
           name: valdren-windows
           path: paquete/
-          retention-days: 14
+          retention-days: 3
           if-no-files-found: error
