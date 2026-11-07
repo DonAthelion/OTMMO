@@ -189,6 +189,16 @@ int AttachedEffect::getCurrentAnimationPhase()
     const auto thingType = getThingType();
     if (!thingType) return 0;
 
+    // Criatura pegada a un dueño que camina: anima sus propios cuadros de paso al ritmo del dueño (con módulo, por si
+    // tiene otro número de cuadros que el dueño). Mismo orden de cuadros que Creature::getCurrentAnimationPhase.
+    if (m_ownerWalkPhase > 0 && thingType->isCreature()) {
+        const auto* idleAnimator = thingType->getIdleAnimator();
+        const int idle = idleAnimator ? idleAnimator->getAnimationPhases() : 1;
+        const int walkCount = thingType->getAnimationPhases() - idle;
+        if (walkCount > 0)
+            return idle + (m_ownerWalkPhase - 1) % walkCount;
+    }
+
     const auto* animator = thingType->getIdleAnimator();
     if (!animator && thingType->isAnimateAlways())
         animator = thingType->getAnimator();

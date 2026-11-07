@@ -6,8 +6,9 @@
       - teñida como fantasma: un shader propio pasa la luminancia del sprite a una rampa del color de la rama, así se
         conserva el sombreado de Tibia (misma fórmula que la lámina aprobada, tinte.py);
       - semitransparente (la opacidad entra en el mismo shader con u_Opacity);
-      - más grande que el sprite original (pulse: escala fija + una respiración muy lenta);
-      - detrás del personaje según hacia dónde mira (dirOffset) y debajo de él (onTop = false).
+      - a su tamaño de Tibia (escala ~1), con una respiración muy lenta (pulse) y un flote suave (bounce);
+      - detrás del personaje según hacia dónde mira (dirOffset) y debajo de él (onTop = false);
+      - caminando con él: el motor le pasa la fase de paso del dueño (AttachedEffect::m_ownerWalkPhase).
 
     Ids 100-103: los 1-11 de effects.lua son los ejemplos del módulo y Canary usa 2, 7, 8 y 11 para alas y auras
     (data/XML/attachedeffects.xml). Si cambian aquí, cambian también en el servidor.
@@ -68,12 +69,12 @@ local function detras(desp)
     return r
 end
 
--- escala = 1 + minimo/100 (pulse: el motor suma minimo/100 a la escala, más una respiración de «alto»/100)
+-- escala = 1 + crece/100 (pulse: el motor suma minimo/100 a la escala, más una respiración de «alto»/100, aquí 2 %)
 local function espiritu(id, nombre, looktype, shader, crece, desp)
     AttachedEffectManager.register(id, nombre, looktype, ThingCategoryCreature, {
         opacity = OPACIDAD,
         shader = shader,
-        pulse = { crece, 3, 40000 },
+        pulse = { crece, 2, 60000 },
         bounce = { 0, 3, 3000 },
         dirOffset = detras(desp),
         -- el shader se crea en el despachador del motor: se vuelve a fijar al pegarlo por si no existía al registrar
@@ -83,20 +84,20 @@ local function espiritu(id, nombre, looktype, shader, crece, desp)
     })
 end
 
-local GRANDE = {
+local DETRAS = {
     [West] = { 22, -16 },
     [East] = { -15, -14 },
     [South] = { -2, -16 },
     [North] = { 22, -16 },
 }
 
-espiritu(100, 'Espiritu - Ira', 35, 'Espiritu - Morado', 40, GRANDE)
-espiritu(101, 'Espiritu - Alcance', 104, 'Espiritu - Azul', 40, GRANDE)
-espiritu(102, 'Espiritu - Amparo', 51, 'Espiritu - Verde', 40, GRANDE)
+espiritu(100, 'Espiritu - Ira', 35, 'Espiritu - Morado', 0, DETRAS)
+espiritu(101, 'Espiritu - Alcance', 104, 'Espiritu - Azul', 0, DETRAS)
+espiritu(102, 'Espiritu - Amparo', 51, 'Espiritu - Verde', 0, DETRAS)
 -- el fantasma pequeño es un sprite de 1x1 casilla: el motor lo dibuja más abajo y a la derecha que los de 2x2
-espiritu(103, 'Espiritu - Chispa', 48, 'Espiritu - Gris', 60, {
-    [West] = { 12, -24 },
-    [East] = { -20, -22 },
-    [South] = { -8, -28 },
-    [North] = { 12, -24 },
+espiritu(103, 'Espiritu - Chispa', 48, 'Espiritu - Gris', 0, {
+    [West] = { 14, -26 },
+    [East] = { -14, -24 },
+    [South] = { -6, -28 },
+    [North] = { 14, -26 },
 })

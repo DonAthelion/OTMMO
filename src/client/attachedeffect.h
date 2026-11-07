@@ -127,6 +127,9 @@ private:
 
     uint32_t m_frame{ 0 };
 
+    // fase de paso del dueño (Creature::m_walkAnimationPhase: 0 quieto, 1..N caminando); la pone Creature al dibujar
+    uint8_t m_ownerWalkPhase{ 0 };
+
     bool m_hideOwner{ false };
     bool m_transform{ false };
     bool m_canDrawOnUI{ true };

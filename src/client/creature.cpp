@@ -400,6 +400,15 @@ void Creature::internalDraw(Point dest, const Color& color)
         dest -= minHeight + (height - std::abs(height - static_cast<int>(m_bounce.timer.ticksElapsed() / (m_bounce.speed / 100.f)) % static_cast<int>(height * 2)));
     }
 
+    // las criaturas pegadas (p. ej. el espíritu del monje) caminan con su dueño
+    if (hasAttachedEffects()) {
+        const uint8_t walkPhase = isDisabledWalkAnimation() ? 0 : m_walkAnimationPhase;
+        for (const auto& effect : getAttachedEffects()) {
+            if (!effect->isDisabledWalkAnimation())
+                effect->m_ownerWalkPhase = walkPhase;
+        }
+    }
+
     const bool replaceColorShader = color != Color::white;
     if (replaceColorShader)
         g_drawPool.setShaderProgram(g_painter->getReplaceColorShader());
@@ -1321,7 +1330,7 @@ void Creature::onStartAttachEffect(const AttachedEffectPtr& effect) {
     }
 
     if (effect->getThingType() && (effect->getThingType()->isCreature() || effect->getThingType()->isMissile()))
-        effect->m_direction = getDirection();
+        effect->m_direction = static_cast<Otc::Direction>(m_numPatternX);
 }
 
 void Creature::onDispatcherAttachEffect(const AttachedEffectPtr& effect) {
