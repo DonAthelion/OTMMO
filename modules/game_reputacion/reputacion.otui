@@ -173,4 +173,3 @@ ValdrenVentana
     vertical-scrollbar: barraLista
     layout:
       type: verticalBox
-      fit-children: true
