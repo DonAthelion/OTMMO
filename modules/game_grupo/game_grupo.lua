@@ -23,6 +23,7 @@ local CLASES = {
     [11] = { nombre = 'Brujo', rol = 'Daño', color = VIDA, fondo = FONDO, simbolo = 'D' },
     [12] = { nombre = 'Bardo', rol = 'Daño', color = VIDA, fondo = FONDO, simbolo = 'D' }, -- el de Himno cura: el rol lo fija la rama en el buscador
     [13] = { nombre = 'Gunslinger', rol = 'Daño', color = VIDA, fondo = FONDO, simbolo = 'D' },
+    [9] = { nombre = 'Monje del Eco', rol = 'Daño', color = VIDA, fondo = FONDO, simbolo = 'D' }, -- el de Amparo del Eco cura (rol por rama)
 }
 local FORMAS = { 'columna', 'fila', 'cuadricula' }
 local ETIQUETA = { columna = 'Columna', fila = 'Fila', cuadricula = 'Rejilla' }
@@ -33,6 +34,8 @@ local CON_ALIADO = {
     ['curar'] = true, ['gran curacion'] = true, ['floracion'] = true, ['corteza protectora'] = true,
     ['semilla de vida'] = true, ['purificar'] = true, ['brote'] = true, ['revivir'] = true, ['escudo de savia'] = true,
     ['renacer'] = true, ['sauce lloron'] = true, ['espinas'] = true, ['piel de roble'] = true, ['interponerse'] = true,
+    ['palma serena'] = true, ['gran palma serena'] = true, ['mano del reflejo'] = true, ['cubrir'] = true, -- Monje del Eco
+    ['escudo del eco'] = true, ['alas del djinn'] = true,
 }
 
 grupoController = Controller:new()

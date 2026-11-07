@@ -5,7 +5,7 @@
 -- La elección se guarda (g_settings otmmoBandaModo) y vale para las siguientes partidas.
 local OP = 144
 local ORO = '#C7A86B'
-local CLASE = { [1] = 'Hechicero', [2] = 'Druida', [3] = 'Cazador', [4] = 'Guardián', [11] = 'Brujo', [12] = 'Bardo', [13] = 'Gunslinger' }
+local CLASE = { [1] = 'Hechicero', [2] = 'Druida', [3] = 'Cazador', [4] = 'Guardián', [11] = 'Brujo', [12] = 'Bardo', [13] = 'Gunslinger', [9] = 'Monje del Eco' }
 local LETRA = { [1] = 'H', [2] = 'D', [3] = 'C', [4] = 'G', [11] = 'B', [12] = 'T', [13] = 'P' } -- como game_pvp
 local MODOS = { { 'todo', 'Toda la banda' }, { 'mio', 'Solo mi grupo' }, { 'plegado', 'Plegado' } }
 

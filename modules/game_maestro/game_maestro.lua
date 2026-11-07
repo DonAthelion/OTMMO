@@ -5,7 +5,7 @@
 --   El cliente envía «C|nombre» (aprender). Íconos y datos: SpellInfo (gamelib/spells.lua) y LIBRO_DATOS (game_libro).
 local OPCODE = 125
 local C = OtmmoTheme.color
-local CLASES = { guardian = 'Guardián', cazador = 'Cazador', druida = 'Druida', brujo = 'Brujo', hechicero = 'Hechicero', bardo = 'Bardo', gunslinger = 'Gunslinger' }
+local CLASES = { guardian = 'Guardián', cazador = 'Cazador', druida = 'Druida', brujo = 'Brujo', hechicero = 'Hechicero', bardo = 'Bardo', gunslinger = 'Gunslinger', monje = 'Monje del Eco' }
 local ESTADOS = { -- texto de la fila y color
     S = { 'Aprendido', C.ok },
     D = { 'Disponible', C.accent },

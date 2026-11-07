@@ -10,6 +10,9 @@
       - detrás del personaje según hacia dónde mira (dirOffset) y debajo de él (onTop = false);
       - caminando con él: el motor le pasa la fase de paso del dueño (AttachedEffect::m_ownerWalkPhase).
 
+    7-nov (clase construida): etapas Despertar 104-106, Forma 107-109, Plenitud 100-102 y Ascenso 110-112, y sus sueltos
+    (+20: tapan a la criatura «Reflejo» cuando el espíritu se separa). Los pega server/scripts/clases/monje.lua.
+
     Ids 100-103: los 1-11 de effects.lua son los ejemplos del módulo y Canary usa 2, 7, 8 y 11 para alas y auras
     (data/XML/attachedeffects.xml). Si cambian aquí, cambian también en el servidor.
 ]]
@@ -70,18 +73,27 @@ local function detras(desp)
 end
 
 -- escala = 1 + crece/100 (pulse: el motor suma minimo/100 a la escala, más una respiración de «alto»/100, aquí 2 %)
-local function espiritu(id, nombre, looktype, shader, crece, desp)
-    AttachedEffectManager.register(id, nombre, looktype, ThingCategoryCreature, {
+-- o.suelto: el espíritu separado (criatura «Reflejo» del servidor): sin desplazamiento y tapando a esa criatura.
+-- o.luz: { color, intensity } (el Ascenso brilla); o.alto y o.ritmo: la respiración (% de escala y ms).
+local function espiritu(id, nombre, looktype, shader, crece, desp, o)
+    o = o or {}
+    local config = {
         opacity = OPACIDAD,
         shader = shader,
-        pulse = { crece, 2, 60000 },
+        pulse = { crece, o.alto or 2, o.ritmo or 60000 },
         bounce = { 0, 3, 3000 },
-        dirOffset = detras(desp),
+        light = o.luz,
         -- el shader se crea en el despachador del motor: se vuelve a fijar al pegarlo por si no existía al registrar
         onAttach = function(effect)
             effect:setShader(shader)
         end
-    })
+    }
+    if o.suelto then
+        config.hideOwner = true
+    else
+        config.dirOffset = detras(desp)
+    end
+    AttachedEffectManager.register(id, nombre, looktype, ThingCategoryCreature, config)
 end
 
 local DETRAS = {
@@ -90,14 +102,47 @@ local DETRAS = {
     [South] = { -2, -16 },
     [North] = { 22, -16 },
 }
-
-espiritu(100, 'Espiritu - Ira', 35, 'Espiritu - Morado', 0, DETRAS)
-espiritu(101, 'Espiritu - Alcance', 104, 'Espiritu - Azul', 0, DETRAS)
-espiritu(102, 'Espiritu - Amparo', 51, 'Espiritu - Verde', 0, DETRAS)
--- el fantasma pequeño es un sprite de 1x1 casilla: el motor lo dibuja más abajo y a la derecha que los de 2x2
-espiritu(103, 'Espiritu - Chispa', 48, 'Espiritu - Gris', 0, {
+-- el fantasma pequeño (y los de 1x1 casilla) los dibuja el motor más abajo y a la derecha que los de 2x2
+local DETRAS_1X1 = {
     [West] = { 14, -26 },
     [East] = { -14, -24 },
     [South] = { -6, -28 },
     [North] = { 14, -26 },
-})
+}
+
+-- Etapas (servidor: Monje.EF en server/scripts/clases/monje.lua). 100-102 Plenitud (los adultos aprobados: demonio,
+-- marid y djinn), 103 Chispa, 104-106 Despertar, 107-109 Forma, 110-112 Ascenso (el adulto un 15 % más grande, con
+-- luz). Los sueltos son el mismo id + 20.
+local SHADER = { 'Espiritu - Morado', 'Espiritu - Azul', 'Espiritu - Verde' }
+local RAMA = { 'Ira', 'Alcance', 'Amparo' }
+local LUZ = { 199, 89, 30 } -- color de la luz del Ascenso por rama (paleta de 8 bits de Tibia)
+local ETAPAS = {
+    -- id base, nombre, looktype por rama, crecimiento, desplazamiento, opciones
+    { 104, 'Despertar', { 235, 78, 241 }, 0, DETRAS_1X1 },
+    { 107, 'Forma', { 1068, 1068, 1068 }, 20, DETRAS }, -- el asura es menudo: un 20 % más grande que su sprite
+    { 100, 'Plenitud', { 35, 104, 51 }, 0, DETRAS },
+    { 110, 'Ascenso', { 35, 104, 51 }, 15, DETRAS, { alto = 4, ritmo = 4000 } },
+}
+for _, e in ipairs(ETAPAS) do
+    for r = 1, 3 do
+        local o = {}
+        for k, v in pairs(e[6] or {}) do o[k] = v end
+        if e[2] == 'Ascenso' then o.luz = { color = LUZ[r], intensity = 3 } end
+        local id = e[1] + r - 1
+        espiritu(id, 'Espiritu - ' .. RAMA[r] .. ' ' .. e[2], e[3][r], SHADER[r], e[4], e[5], o)
+        o.suelto = true
+        espiritu(id + 20, 'Espiritu suelto - ' .. RAMA[r] .. ' ' .. e[2], e[3][r], SHADER[r], e[4], e[5], o)
+    end
+end
+espiritu(103, 'Espiritu - Chispa', 48, 'Espiritu - Gris', 0, DETRAS_1X1)
+espiritu(123, 'Espiritu suelto - Chispa', 48, 'Espiritu - Gris', 0, DETRAS_1X1, { suelto = true })
+
+-- Para el HUD de Concentración (modules/game_monje): looktype y shader de cada forma.
+EspiritusMonje = { shader = { ira = SHADER[1], alcance = SHADER[2], amparo_eco = SHADER[3], chispa = 'Espiritu - Gris' } }
+EspiritusMonje.look = { chispa = { [0] = 48 } }
+for i, k in ipairs({ 'ira', 'alcance', 'amparo_eco' }) do
+    EspiritusMonje.look[k] = {}
+    for et, e in ipairs({ ETAPAS[1], ETAPAS[2], ETAPAS[3], ETAPAS[4] }) do
+        EspiritusMonje.look[k][et] = e[3][i]
+    end
+end

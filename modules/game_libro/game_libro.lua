@@ -3,7 +3,7 @@
 -- van al primer hueco libre (mismo camino que ponerEnBarra de game_talentos: ApiJson.createOrUpdateText + updateButton).
 -- La barra de OTClient solo acepta soltar objetos, así que el arrastre es propio: al soltar se busca la casilla bajo
 -- el ratón (id «barra.botón») y se le asignan las palabras del hechizo.
-local CLASES = { [8] = 'Guardián', [7] = 'Cazador', [5] = 'Hechicero', [6] = 'Druida', [11] = 'Brujo', [12] = 'Bardo', [13] = 'Gunslinger' } -- translateVocation()
+local CLASES = { [8] = 'Guardián', [7] = 'Cazador', [5] = 'Hechicero', [6] = 'Druida', [11] = 'Brujo', [12] = 'Bardo', [13] = 'Gunslinger', [10] = 'Monje del Eco' } -- translateVocation()
 -- Tokens (corelib/ui/theme.lua): acento = elegida o en la barra; borde = reposo; borde claro = hover.
 local ORO, CENIZA, APAGADO = OtmmoTheme.color.accent, OtmmoTheme.color.border, OtmmoTheme.color.text2
 local HOVER, BLOQUEADA = OtmmoTheme.color.borderHover, OtmmoTheme.color.textDisabled
@@ -90,6 +90,15 @@ end
 
 -- ¿Se puede usar ya? Devuelve nil o el motivo para pintarla en gris.
 local function bloqueo(s)
+    if s.monje then -- Monje del Eco: habilidad de rama que pide una etapa del espíritu (modules/game_monje)
+        local m = modules.game_monje and modules.game_monje.bloqueo and modules.game_monje.bloqueo(s)
+        if m then
+            return m
+        end
+        if not s.talento then
+            return s.level > nivel() and ('Nivel ' .. s.level) or nil
+        end
+    end
     if s.talento then -- activa del árbol: se gana poniendo el punto
         local _, _, _, _, activas = ramas()
         local a = activas[s.name]

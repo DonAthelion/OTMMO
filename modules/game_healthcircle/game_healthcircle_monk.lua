@@ -140,7 +140,9 @@ function checkMonkVocation()
     if not player then
         return false
     end
-    local isMonk = player:isMonk() and g_game.getFeature(GameVocationMonk)
+    -- OT-MMO (7-nov): el hueco Monk de Canary es el Monje del Eco; no usa la armonía ni la serenidad de Tibia
+    -- (su recurso es la Concentración, modules/game_monje): sin el círculo de armonía.
+    local isMonk = false
     if isMonk ~= isMonkMode then
         switchToMonkMode(isMonk)
     end

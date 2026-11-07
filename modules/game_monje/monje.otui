@@ -1,0 +1,63 @@
+// OT-MMO: el Monje del Eco (server/scripts/clases/monje.lua, opcode 177). Franja fina pegada encima del bloque de vida,
+// maná y experiencia (game_vitals, id «vitals»), como la recámara del Gunslinger y la tira del Bardo: a la izquierda la
+// forma del espíritu (teñida del color de la rama; apagada si está guardado), la barra de Concentración (0-100) con la
+// marca de 25 (lo que hace falta para manifestarlo) y, a la derecha, el estado: Fuera, Guardado o Disperso 3,2 s.
+MonjeHud < UIWidget
+  id: monjeHud
+  height: 26
+  background-color: #192127E6
+  border-width: 1
+  border-color: $otmmo-border
+  phantom: true
+  focusable: false
+
+  UICreature
+    id: forma
+    size: 24 24
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    phantom: true
+
+  Label
+    id: titulo
+    anchors.left: forma.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    text: Concentración
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: estado
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+    width: 92
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    text-align: right
+    phantom: true
+
+  GameProgressBar
+    id: barra
+    anchors.left: titulo.right
+    anchors.right: estado.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    margin-right: 8
+    height: 16
+
+  UIWidget
+    id: umbral
+    anchors.top: barra.top
+    anchors.bottom: barra.bottom
+    anchors.left: barra.left
+    width: 1
+    background-color: $otmmo-text-2
+    opacity: 0.7
+    phantom: true

@@ -19,7 +19,7 @@
 --   el micromenú (a la izquierda de Enemigos si chocarían). Lo que el jugador arrastra a mano se queda donde lo dejó.
 hudController = Controller:new()
 
-local CLASES = { [1] = 'Guardián', [2] = 'Cazador', [3] = 'Hechicero', [4] = 'Druida', [6] = 'Brujo', [7] = 'Bardo', [8] = 'Gunslinger' } -- vocación del cliente
+local CLASES = { [1] = 'Guardián', [2] = 'Cazador', [3] = 'Hechicero', [4] = 'Druida', [6] = 'Brujo', [7] = 'Bardo', [8] = 'Gunslinger', [5] = 'Monje del Eco' } -- vocación del cliente
 local MAX_BOLSAS = 6
 
 local personaje, bolsas, micromenu, marcoMapa = nil, nil, nil, nil

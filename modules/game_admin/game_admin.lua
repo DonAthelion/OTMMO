@@ -194,7 +194,7 @@ end
 -- actual («C|<id>») y hace el cambio (borra talentos y hechizos, recalcula vida/maná/capacidad y saca del juego).
 local CLASES_PJ = {
     { 4, 'Guardián', 'guardian' }, { 3, 'Cazador', 'cazador' }, { 1, 'Hechicero', 'hechicero' }, { 2, 'Druida', 'druida' },
-    { 11, 'Brujo', 'brujo' }, { 12, 'Bardo', 'bardo' }, { 13, 'Gunslinger', 'gunslinger' },
+    { 11, 'Brujo', 'brujo' }, { 12, 'Bardo', 'bardo' }, { 13, 'Gunslinger', 'gunslinger' }, { 9, 'Monje del Eco', 'monje' },
 }
 local claseActual = nil
 
@@ -213,7 +213,9 @@ local function montarPersonaje()
     for _, c in ipairs(CLASES_PJ) do
         local b = g_ui.createWidget('AdmClase', ventanaPj.clases)
         b:setId('clase_' .. c[1])
-        b:setIcon('/images/login/clases/' .. c[3])
+        if g_resources.fileExists('/images/login/clases/' .. c[3] .. '.png') then -- el Monje del Eco aún no tiene retrato
+            b:setIcon('/images/login/clases/' .. c[3])
+        end
         b:setTooltip(c[2])
         b.onClick = function()
             if c[1] == claseActual then return end

@@ -1,0 +1,9 @@
+Module
+  name: game_monje
+  description: OT-MMO - Monje del Eco: barra de Concentración y estado del espíritu (opcode 177)
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_monje ]
+  @onLoad: monjeController:init()
+  @onUnload: monjeController:terminate()
