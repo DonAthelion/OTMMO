@@ -36,13 +36,13 @@ local CLASES = {
       texto = 'Firmó un contrato con las manifestaciones del Pozo. Roba la vida del enemigo, la convierte en Reserva de Ceniza y la gasta en sus invocaciones o en ráfagas de fuego gris. Exigente, pero nadie aguanta tanto solo.',
       specs = { { 'Marchitez', 'Daño en el tiempo' }, { 'Vínculo', 'Invocaciones del Pozo' }, { 'Brasa', 'Ráfagas del Pozo' } },
       habs = { 'Saeta de Ceniza', 'Beber Aliento', 'Llamar al Tizón' } },
-    { id = 'bardo', nombre = 'Bardo', resumen = 'Canciones que golpean, hieren o curan.',
+    { id = 'bardo', nombre = 'Bardo', resumen = 'Canta para golpear, herir o curar.',
       roles = 'Cuerpo a cuerpo · Distancia · Sanador', dificultad = 3,
       vida = 200, mana = 140, cap = 420,
       texto = 'Toca la guerra, la disonancia o el himno. Sus hechizos son canciones: mantén Ctrl y marca las flechas al pulso, y si caen a tiempo la canción sale Afinada. Sirve para todo, pero hay que llevar el ritmo.',
       specs = { { 'Canción de Guerra', 'Daño cuerpo a cuerpo' }, { 'Disonancia', 'Daño a distancia' }, { 'Himno', 'Curación' } },
       habs = { 'Acorde Hiriente', 'Tonada de Ánimo', 'Marcha Ligera' } },
-    { id = 'gunslinger', nombre = 'Gunslinger', resumen = 'Pólvora de ceniza: pistolas, rifle o metralleta.',
+    { id = 'gunslinger', nombre = 'Gunslinger', resumen = 'Pistolas, rifle o metralleta de ceniza.',
       roles = 'Distancia · Recarga activa', dificultad = 3,
       vida = 220, mana = 100, cap = 440,
       texto = 'Dispara la pólvora de ceniza que inventó la Fundición. Cuenta las balas de su recámara y recarga con R: si vuelves a pulsar en la franja dorada, la recámara pega más; si fallas, el arma se encasquilla. La Vigilia lo mira mal.',
@@ -83,6 +83,39 @@ local T = { acento = '#C1A16B', borde = '#39444C', hp = '#C94242', mana = '#347C
 
 local ventana, botones, opciones, giro
 local elegida, sexo, raza = CLASES[1], 'hombre', RAZAS[1]
+local medidores = {}
+-- Columnas según el ancho de la ventana (7-nov). Las fija ajustar(); pintarClase() las usa para partir textos.
+local cols = { lista = 280, ficha = 400, compacta = false }
+
+-- Ancho real de un texto con la fuente de `estilo` (CPMedidaSm o CPMedidaMd, ver el .otui).
+local function anchoDe(estilo, texto)
+    local m = medidores[estilo]
+    if not m then
+        m = g_ui.createWidget(estilo, ventana)
+        medidores[estilo] = m
+    end
+    m:setText(texto)
+    return m:getTextSize().width
+end
+
+-- Parte `texto` en líneas de `ancho` px como mucho y ajusta el alto del widget. Sustituye a text-wrap, que mide distinto
+-- de como dibuja: se pasaba del borde (Brujo) o cortaba antes de tiempo en las líneas con acentos (Gunslinger).
+local function envolver(w, estilo, texto, ancho, altoLinea)
+    local lineas, actual = {}, ''
+    for palabra in texto:gmatch('%S+') do
+        local prueba = actual == '' and palabra or (actual .. ' ' .. palabra)
+        if actual ~= '' and anchoDe(estilo, prueba) > ancho then
+            table.insert(lineas, actual)
+            actual = palabra
+        else
+            actual = prueba
+        end
+    end
+    if actual ~= '' then table.insert(lineas, actual) end
+    w:setText(table.concat(lineas, '\n'))
+    w:setHeight(math.max(1, #lineas) * altoLinea)
+    return #lineas
+end
 -- Profesión (30-oct): una por personaje; server/cuentas/cuentas.py la guarda y crafteo.lua la hace cumplir.
 local OFICIOS = {
     { id = 'herreria', nombre = 'Herrería', estacion = 3458, texto = 'Armaduras de placas, armas del Guardián y lingotes.' },
@@ -217,7 +250,8 @@ local function pintarClase()
     for i, barra in ipairs(f.dificultad.barras:getChildren()) do
         barra:setBackgroundColor(i <= c.dificultad and T.acento or T.borde)
     end
-    f.texto:setText(c.texto)
+    local interior = cols.ficha - 56 -- padding de la ficha: 24 + 32
+    envolver(f.texto, 'CPMedidaMd', c.texto, interior, 18)
     f.specs:destroyChildren()
     for _, s in ipairs(c.specs) do
         local w = g_ui.createWidget('CPEspecialidad', f.specs)
@@ -225,12 +259,18 @@ local function pintarClase()
         w.r:setText(s[2])
     end
     f.habs:destroyChildren()
+    local celda = math.floor((interior - 16) / 3) -- tres por fila, separadas 8
+    local lineas = 1
     for _, nombre in ipairs(c.habs) do
         local w = g_ui.createWidget('CPHabilidad', f.habs)
-        w.nombre:setText(nombre)
+        w:setWidth(celda)
+        lineas = math.max(lineas, envolver(w.nombre, 'CPMedidaSm', nombre, celda, 17))
         w:setTooltip(nombre)
         iconoDe(w.marco.icono, nombre)
     end
+    local alto = 36 + 6 + lineas * 17
+    f.habs:setHeight(alto)
+    for _, w in ipairs(f.habs:getChildren()) do w:setHeight(alto) end
     cifra(f.cifras.vida, tr('Vida'), c.vida, T.hp)
     cifra(f.cifras.mana, tr('Maná'), c.mana, T.mana)
     cifra(f.cifras.carga, tr('Carga'), c.cap)
@@ -239,6 +279,37 @@ end
 
 -- En pantallas anchas el contenido no pasa de ANCHO_MAX: los márgenes laterales crecen (no se estira la ficha).
 local ANCHO_MAX = 1440
+-- Columnas de mayor a menor (7-nov). Se usa la primera en la que suelo + apariencia caben entre la lista y la ficha.
+-- Antes solo había 4x/3x con lista 280 y ficha 400: por debajo de ~1310 px el suelo pisaba la lista y la ficha.
+-- compacta = la lista enseña solo los íconos (nombre y resumen van al tooltip).
+local DISPOSICIONES = {
+    { lista = 280, ficha = 400, hueco = 40, escala = 4 },
+    { lista = 280, ficha = 400, hueco = 40, escala = 3 },
+    { lista = 280, ficha = 352, hueco = 24, escala = 3 },
+    { lista = 280, ficha = 352, hueco = 24, escala = 2 },
+    { lista = 58, ficha = 400, hueco = 24, escala = 2, compacta = true },
+    { lista = 58, ficha = 352, hueco = 16, escala = 2, compacta = true },
+}
+
+local function ajustarPie(lado)
+    local pie = ventana.pie
+    local disponible = ventana:getWidth() - 2 * lado
+    -- Profesiones: 124 si cabe todo como en el diseño (1232 px); si no, 118 (lo justo para «Carpintería» + ícono).
+    local bw = disponible >= 1232 and 124 or 118
+    for _, b in ipairs(pie.oficio.botones:getChildren()) do b:setWidth(bw) end
+    local ow = 4 * (bw + 8)
+    pie.oficio:setWidth(ow)
+    local c = pie.centro
+    local cw = math.min(680, disponible - ow - 24)
+    local crear = cw >= 680 and 248 or math.max(160, math.floor(cw * 0.36))
+    local dado = cw >= 600 and 96 or 80
+    local hueco = cw >= 680 and 32 or 16
+    c:setWidth(cw)
+    c.crear:setWidth(crear)
+    c.dado:setWidth(dado)
+    c.nombre:setWidth(cw - crear - dado - 8 - hueco)
+end
+
 local function ajustar()
     if not ventana then return end
     local lado = math.max(24, math.floor((ventana:getWidth() - ANCHO_MAX) / 2))
@@ -248,25 +319,47 @@ local function ajustar()
     ventana.ficha:setMarginRight(lado - 24)
     ventana.pie.centro:setMarginRight(lado)
     ventana.pie.oficio:setMarginLeft(lado)
-    -- Figura a 4x si la escena da para suelo + apariencia lado a lado; si no, 3x (1366x768).
+    ajustarPie(lado)
     local esc = ventana.escena
     local g = esc.grupo
     local aw = g.apariencia:getWidth()
-    local escala = (esc:getWidth() >= 128 * 3 + 40 + aw + 48 and esc:getHeight() >= 128 * 3 + 48) and 4 or 3
+    local altoEsc = ventana:getHeight() - ventana.barra:getHeight() - ventana.pie:getHeight()
+    local d
+    for _, x in ipairs(DISPOSICIONES) do
+        d = x
+        local anchoEsc = ventana:getWidth() - lado - x.lista - x.ficha - (lado - 24)
+        if anchoEsc >= 96 * x.escala + x.hueco + aw + 32 and altoEsc >= math.max(96 * x.escala, g.apariencia:getHeight()) + 32 then
+            break
+        end
+    end
+    local cambia = cols.lista ~= d.lista or cols.ficha ~= d.ficha
+    cols = d
+    ventana.lista:setWidth(d.lista)
+    ventana.tituloLista:setWidth(d.lista)
+    ventana.ficha:setWidth(d.ficha)
+    for _, b in ipairs(botones or {}) do
+        b.nombre:setVisible(not d.compacta)
+        b.resumen:setVisible(not d.compacta)
+        if d.compacta then b:setTooltip(b.clase.nombre .. '\n' .. b.clase.resumen) else b:removeTooltip() end
+    end
+    local escala = d.escala
     local baldosa = 32 * escala
     g.suelo:setSize({ width = baldosa * 3, height = baldosa * 3 })
     g.suelo:getLayout():setCellSize({ width = baldosa, height = baldosa })
     g.figura:setSize({ width = 64 * escala, height = 64 * escala })
     g.figura:setMarginRight(baldosa + 8 * escala) -- baldosa central + desplazamiento 8,8 del atuendo
     g.figura:setMarginBottom(baldosa + 8 * escala)
-    g:setSize({ width = baldosa * 3 + 40 + aw, height = math.max(baldosa * 3, g.apariencia:getHeight()) })
+    g:setSize({ width = baldosa * 3 + d.hueco + aw, height = math.max(baldosa * 3, g.apariencia:getHeight()) })
+    if cambia and botones then pintarClase() end -- la ficha cambió de ancho: volver a partir sus textos
 end
 
 local function avisar(texto)
     if not ventana then return end
-    local campo, etiqueta = ventana.pie.centro.nombre, ventana.pie.centro.error
-    campo:setOn(texto ~= nil)
-    etiqueta:setText(texto or '')
+    local c = ventana.pie.centro
+    c.nombre:setOn(texto ~= nil)
+    -- Los errores del servidor llegan a ~95 caracteres: se parten en líneas que crecen hacia arriba, sobre «Nombre».
+    local ancho = c:getWidth() - c.etiqueta:getWidth() - 12
+    envolver(c.error, 'CPMedidaSm', texto or '', ancho, 17)
 end
 
 function CrearPersonaje.sexo(s)
@@ -290,6 +383,8 @@ function CrearPersonaje.abrir(opts)
     look = { atuendo = 1, head = 78, body = 106, legs = 116, feet = 95 }
     parte = 'head'
     raza = RAZAS[1]
+    medidores = {}
+    cols = { lista = 280, ficha = 400, compacta = false }
     ventana = g_ui.displayUI('crearPersonaje')
     ventana.barra.titulo:setText(opts.modo == 'cuenta' and tr('Tu primer personaje') or tr('Nuevo personaje'))
     ventana.barra.cupo:setText(opts.cupo or '')
@@ -318,7 +413,7 @@ function CrearPersonaje.abrir(opts)
         local b = g_ui.createWidget('CPOficio', ventana.pie.oficio.botones)
         b:setText(o.nombre)
         b.icono:setItemId(o.estacion)
-        b:setTooltip(o.texto .. ' ' .. tr('La Cocina es libre para todos.'))
+        b:setTooltip(o.texto .. '\n' .. tr('La Cocina es libre para todos.'))
         b.onClick = function()
             oficio = o
             for _, x in ipairs(botonesOficio) do x:setChecked(x == b) end
@@ -339,8 +434,8 @@ function CrearPersonaje.abrir(opts)
             ventana.escena.grupo.figura:setDirection(dir)
         end
     end, 2000)
+    -- El nombre empieza vacío (7-nov): solo se propone uno si el jugador pulsa «Sugerir».
     ventana.pie.centro.nombre:focus()
-    CrearPersonaje.sugerir()
 end
 
 function CrearPersonaje.cerrar()

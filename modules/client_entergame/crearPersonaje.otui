@@ -44,8 +44,22 @@ CPClase < UIWidget
     anchors.right: parent.right
     anchors.top: nombre.bottom
     margin-top: 2
+    height: 17
     color: $otmmo-text-2
     phantom: true
+
+// Medidores ocultos (7-nov): el ajuste de línea del motor (text-wrap) calcula con otros anchos que los del dibujo y a
+// veces corta antes de tiempo o se pasa del borde (el texto del Brujo se salía de la ficha). Lua parte las líneas
+// midiendo con estos dos, que usan la misma fuente que el texto a partir.
+CPMedidaSm < Label
+  visible: false
+  phantom: true
+
+CPMedidaMd < Label
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-md
+  visible: false
+  phantom: true
 
 CPSeccion < Label
   ttf-font: $otmmo-font-strong
@@ -91,13 +105,15 @@ CPHabilidad < UIWidget
       anchors.centerIn: parent
       phantom: true
 
+  // Nombre partido en líneas desde Lua (envolver): en fichas estrechas «Granada de Ceniza» ocupa dos.
   Label
     id: nombre
     anchors.top: marco.bottom
     anchors.left: parent.left
     anchors.right: parent.right
     margin-top: 6
-    height: 16
+    height: 17
+    text-align: topLeft
     color: $otmmo-text-2
 
 // Cifra de la ficha: etiqueta pequeña arriba, número en Geist Mono debajo.
@@ -146,10 +162,11 @@ CPColor < UIWidget
     border-color: $otmmo-text
 
 // Profesión (30-oct): una de las cuatro, elegida al crear (la Cocina es libre). Botón conmutable con el icono de su estación.
+// El dibujo de las estaciones (objetos de 2x2) cae a la derecha de su caja: el texto empieza en 44 para no pisarlo.
 CPOficio < Button
   size: 124 32
   text-align: left
-  text-offset: 34 0
+  text-offset: 44 0
   margin-right: 8
   $checked:
     border-color: $otmmo-accent
@@ -266,7 +283,7 @@ UIWidget
       id: dificultad
       anchors.right: parent.right
       anchors.verticalCenter: nombre.verticalCenter
-      size: 120 16
+      size: 152 16
 
       Label
         id: texto
@@ -292,14 +309,14 @@ UIWidget
         UIWidget
           size: 12 6
 
+    // Líneas y alto los pone Lua (envolver), no text-wrap: ver CPMedidaMd.
     Label
       id: texto
       anchors.top: roles.bottom
       anchors.left: parent.left
       anchors.right: parent.right
       margin-top: 16
-      text-wrap: true
-      text-auto-resize: true
+      text-align: topLeft
       ttf-font: $otmmo-font
       ttf-font-size: $otmmo-size-md
       color: $otmmo-text
@@ -395,11 +412,12 @@ UIWidget
         creature-center: false
         phantom: true
 
+      // Alto = lo que ocupa de verdad (Cuerpo, Atuendo y Colores). Con 520 el grupo no cabía en 1020x644 y se montaba en la barra.
       UIWidget
         id: apariencia
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
-        size: 280 520
+        size: 280 344
 
         // Razas (25-oct): solo Humano desde el 25-oct (las otras no pueden montar); la seccion queda oculta.
         CPSeccion
@@ -498,6 +516,7 @@ UIWidget
             anchors.left: anterior.right
             anchors.right: siguiente.left
             anchors.verticalCenter: parent.verticalCenter
+            height: 18
             text-align: center
             ttf-font-size: $otmmo-size-md
 
@@ -579,9 +598,10 @@ UIWidget
         id: etiqueta
         anchors.left: parent.left
         anchors.top: parent.top
-        width: 300
+        text-auto-resize: true
+        phantom: false
         !text: tr('Profesión')
-        !tooltip: tr('Una por personaje. Se cambia con Telmo, en los Talleres de Vigilia, pagando oro y perdiendo el nivel de la anterior. La Cocina es libre para todos.')
+        !tooltip: tr('Una por personaje. La Cocina es libre para todos.\nSe cambia con Telmo, en los Talleres de Vigilia,\npagando oro y perdiendo el nivel de la anterior.')
 
       UIWidget
         id: botones
@@ -592,27 +612,34 @@ UIWidget
         layout:
           type: horizontalBox
 
+    // Anchos de centro, nombre, dado y crear: los ajusta ajustar() según el ancho de la ventana. El error va junto a
+    // «Nombre» y llega hasta el borde derecho; si no cabe en una línea, Lua lo parte y crece hacia arriba (hay 34 px).
     UIWidget
       id: centro
       anchors.right: parent.right
-      anchors.verticalCenter: parent.verticalCenter
+      anchors.bottom: parent.bottom
       margin-right: 24
-      size: 680 52
+      margin-bottom: 18
+      size: 680 70
 
       FieldLabel
         id: etiqueta
         anchors.left: parent.left
-        anchors.top: parent.top
-        width: 120
+        anchors.bottom: nombre.top
+        margin-bottom: 4
+        text-auto-resize: true
         !text: tr('Nombre')
 
       FieldError
         id: error
         anchors.left: etiqueta.right
-        anchors.top: parent.top
-        anchors.right: dado.right
+        anchors.right: parent.right
+        anchors.bottom: nombre.top
+        margin-left: 12
+        margin-bottom: 4
+        text-wrap: false
         text-auto-resize: false
-        text-align: right
+        text-align: bottomLeft
         height: 16
 
       GameInput
@@ -630,7 +657,7 @@ UIWidget
         margin-left: 8
         size: 96 32
         !text: tr('Sugerir')
-        !tooltip: tr('Sugerir otro nombre')
+        !tooltip: tr('Sugerir un nombre')
         @onClick: CrearPersonaje.sugerir()
 
       PrimaryButton
