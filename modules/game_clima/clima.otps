@@ -9,7 +9,7 @@ Particle
   velocity-angle: 280
   duration: 0.6
   size: 4 22
-  colors: #C8D7E600 #C8D7E68C #C8D7E68C #C8D7E600
+  colors: #C8D7E600 #C8D7E6B4 #C8D7E6B4 #C8D7E600
   colors-stops: 0 0.15 0.85 1
   texture: /game_clima/images/gota
   composition-mode: normal
@@ -23,7 +23,7 @@ Particle
   velocity-angle: 290
   duration: 0.5
   size: 8 28
-  colors: #C8D7E600 #C8D7E69C #C8D7E69C #C8D7E600
+  colors: #C8D7E600 #C8D7E6C8 #C8D7E6C8 #C8D7E600
   colors-stops: 0 0.12 0.88 1
   texture: /game_clima/images/gota-tormenta
   composition-mode: normal
@@ -37,7 +37,7 @@ Particle
   velocity-angle: 300
   duration: 0.5
   size: 12 24
-  colors: #C8D7E600 #C8D7E690 #C8D7E690 #C8D7E600
+  colors: #C8D7E600 #C8D7E6B9 #C8D7E6B9 #C8D7E600
   colors-stops: 0 0.12 0.88 1
   texture: /game_clima/images/gota-temporal
   composition-mode: normal
@@ -89,7 +89,7 @@ Particle
   max-duration: 5.2
   size: 4 3
   random-size-multiplier: 0.7 1.3
-  colors: #7A746C00 #7A746CE6 #5E5852DC #5E585200
+  colors: #7A746C00 #7A746CFF #5E5852F0 #5E585200
   colors-stops: 0 0.1 0.85 1
   texture: /game_clima/images/ceniza
   composition-mode: normal
@@ -174,7 +174,7 @@ Particle
   velocity: 0
   duration: 0.24
   size: 14 8
-  colors: #C8D7E6A0 #C8D7E600
+  colors: #C8D7E6CE #C8D7E600
   colors-stops: 0 1
   texture: /game_clima/images/salpicadura
   composition-mode: normal
@@ -188,7 +188,7 @@ Particle
   velocity-angle: 280
   duration: 0.065
   size: 4 22
-  colors: #C8D7E68C #C8D7E68C
+  colors: #C8D7E6B4 #C8D7E6B4
   colors-stops: 0 1
   texture: /game_clima/images/gota
   composition-mode: normal
@@ -202,7 +202,7 @@ Particle
   velocity-angle: 290
   duration: 0.056
   size: 8 28
-  colors: #C8D7E69C #C8D7E69C
+  colors: #C8D7E6C8 #C8D7E6C8
   colors-stops: 0 1
   texture: /game_clima/images/gota-tormenta
   composition-mode: normal
@@ -216,7 +216,7 @@ Particle
   velocity-angle: 300
   duration: 0.056
   size: 12 24
-  colors: #C8D7E690 #C8D7E690
+  colors: #C8D7E6B9 #C8D7E6B9
   colors-stops: 0 1
   texture: /game_clima/images/gota-temporal
   composition-mode: normal
@@ -248,7 +248,7 @@ Particle
   max-velocity-angle: 295
   duration: 0.965
   size: 4 3
-  colors: #7A746C00 #7A746CE6 #5E5852DC #5E585200
+  colors: #7A746C00 #7A746CFF #5E5852F0 #5E585200
   colors-stops: 0 0.04 0.96 1
   texture: /game_clima/images/ceniza
   composition-mode: normal
@@ -293,7 +293,7 @@ Particle
   velocity: 0
   duration: 0.24
   size: 14 8
-  colors: #C8D7E6A0 #C8D7E600
+  colors: #C8D7E6CE #C8D7E600
   colors-stops: 0 1
   texture: /game_clima/images/salpicadura
   composition-mode: normal
@@ -307,7 +307,7 @@ Particle
   velocity-angle: 280
   duration: 0.065
   size: 4 22
-  colors: #C8D7E68C #C8D7E68C
+  colors: #C8D7E6B4 #C8D7E6B4
   colors-stops: 0 1
   texture: /game_clima/images/gota
   composition-mode: normal
@@ -321,7 +321,7 @@ Particle
   velocity-angle: 290
   duration: 0.056
   size: 8 28
-  colors: #C8D7E69C #C8D7E69C
+  colors: #C8D7E6C8 #C8D7E6C8
   colors-stops: 0 1
   texture: /game_clima/images/gota-tormenta
   composition-mode: normal
@@ -335,7 +335,7 @@ Particle
   velocity-angle: 300
   duration: 0.056
   size: 12 24
-  colors: #C8D7E690 #C8D7E690
+  colors: #C8D7E6B9 #C8D7E6B9
   colors-stops: 0 1
   texture: /game_clima/images/gota-temporal
   composition-mode: normal
@@ -367,7 +367,7 @@ Particle
   max-velocity-angle: 295
   duration: 0.965
   size: 4 3
-  colors: #7A746C00 #7A746CE6 #5E5852DC #5E585200
+  colors: #7A746C00 #7A746CFF #5E5852F0 #5E585200
   colors-stops: 0 0.04 0.96 1
   texture: /game_clima/images/ceniza
   composition-mode: normal
@@ -412,7 +412,7 @@ Particle
   velocity: 0
   duration: 0.24
   size: 14 8
-  colors: #C8D7E6A0 #C8D7E600
+  colors: #C8D7E6CE #C8D7E600
   colors-stops: 0 1
   texture: /game_clima/images/salpicadura
   composition-mode: normal
@@ -426,7 +426,7 @@ Particle
   velocity-angle: 280
   duration: 0.074
   size: 4 22
-  colors: #C8D7E68C #C8D7E68C
+  colors: #C8D7E6B4 #C8D7E6B4
   colors-stops: 0 1
   texture: /game_clima/images/gota
   composition-mode: normal
@@ -440,7 +440,7 @@ Particle
   velocity-angle: 290
   duration: 0.063
   size: 8 28
-  colors: #C8D7E69C #C8D7E69C
+  colors: #C8D7E6C8 #C8D7E6C8
   colors-stops: 0 1
   texture: /game_clima/images/gota-tormenta
   composition-mode: normal
@@ -454,7 +454,7 @@ Particle
   velocity-angle: 300
   duration: 0.064
   size: 12 24
-  colors: #C8D7E690 #C8D7E690
+  colors: #C8D7E6B9 #C8D7E6B9
   colors-stops: 0 1
   texture: /game_clima/images/gota-temporal
   composition-mode: normal
@@ -486,7 +486,7 @@ Particle
   max-velocity-angle: 295
   duration: 1.186
   size: 4 3
-  colors: #7A746C00 #7A746CE6 #5E5852DC #5E585200
+  colors: #7A746C00 #7A746CFF #5E5852F0 #5E585200
   colors-stops: 0 0.04 0.96 1
   texture: /game_clima/images/ceniza
   composition-mode: normal
@@ -531,7 +531,7 @@ Particle
   velocity: 0
   duration: 0.24
   size: 14 8
-  colors: #C8D7E6A0 #C8D7E600
+  colors: #C8D7E6CE #C8D7E600
   colors-stops: 0 1
   texture: /game_clima/images/salpicadura
   composition-mode: normal
@@ -545,7 +545,7 @@ Particle
   velocity-angle: 280
   duration: 0.074
   size: 4 22
-  colors: #C8D7E68C #C8D7E68C
+  colors: #C8D7E6B4 #C8D7E6B4
   colors-stops: 0 1
   texture: /game_clima/images/gota
   composition-mode: normal
@@ -559,7 +559,7 @@ Particle
   velocity-angle: 290
   duration: 0.063
   size: 8 28
-  colors: #C8D7E69C #C8D7E69C
+  colors: #C8D7E6C8 #C8D7E6C8
   colors-stops: 0 1
   texture: /game_clima/images/gota-tormenta
   composition-mode: normal
@@ -573,7 +573,7 @@ Particle
   velocity-angle: 300
   duration: 0.064
   size: 12 24
-  colors: #C8D7E690 #C8D7E690
+  colors: #C8D7E6B9 #C8D7E6B9
   colors-stops: 0 1
   texture: /game_clima/images/gota-temporal
   composition-mode: normal
@@ -605,7 +605,7 @@ Particle
   max-velocity-angle: 295
   duration: 1.186
   size: 4 3
-  colors: #7A746C00 #7A746CE6 #5E5852DC #5E585200
+  colors: #7A746C00 #7A746CFF #5E5852F0 #5E585200
   colors-stops: 0 0.04 0.96 1
   texture: /game_clima/images/ceniza
   composition-mode: normal
@@ -650,7 +650,7 @@ Particle
   velocity: 0
   duration: 0.24
   size: 14 8
-  colors: #C8D7E6A0 #C8D7E600
+  colors: #C8D7E6CE #C8D7E600
   colors-stops: 0 1
   texture: /game_clima/images/salpicadura
   composition-mode: normal
@@ -664,7 +664,7 @@ Particle
   velocity-angle: 280
   duration: 0.084
   size: 4 22
-  colors: #C8D7E68C #C8D7E68C
+  colors: #C8D7E6B4 #C8D7E6B4
   colors-stops: 0 1
   texture: /game_clima/images/gota
   composition-mode: normal
@@ -678,7 +678,7 @@ Particle
   velocity-angle: 290
   duration: 0.07
   size: 8 28
-  colors: #C8D7E69C #C8D7E69C
+  colors: #C8D7E6C8 #C8D7E6C8
   colors-stops: 0 1
   texture: /game_clima/images/gota-tormenta
   composition-mode: normal
@@ -692,7 +692,7 @@ Particle
   velocity-angle: 300
   duration: 0.072
   size: 12 24
-  colors: #C8D7E690 #C8D7E690
+  colors: #C8D7E6B9 #C8D7E6B9
   colors-stops: 0 1
   texture: /game_clima/images/gota-temporal
   composition-mode: normal
@@ -724,7 +724,7 @@ Particle
   max-velocity-angle: 295
   duration: 1.407
   size: 4 3
-  colors: #7A746C00 #7A746CE6 #5E5852DC #5E585200
+  colors: #7A746C00 #7A746CFF #5E5852F0 #5E585200
   colors-stops: 0 0.04 0.96 1
   texture: /game_clima/images/ceniza
   composition-mode: normal
@@ -769,7 +769,7 @@ Particle
   velocity: 0
   duration: 0.24
   size: 14 8
-  colors: #C8D7E6A0 #C8D7E600
+  colors: #C8D7E6CE #C8D7E600
   colors-stops: 0 1
   texture: /game_clima/images/salpicadura
   composition-mode: normal
@@ -783,7 +783,7 @@ Particle
   velocity-angle: 280
   duration: 0.084
   size: 4 22
-  colors: #C8D7E68C #C8D7E68C
+  colors: #C8D7E6B4 #C8D7E6B4
   colors-stops: 0 1
   texture: /game_clima/images/gota
   composition-mode: normal
@@ -797,7 +797,7 @@ Particle
   velocity-angle: 290
   duration: 0.07
   size: 8 28
-  colors: #C8D7E69C #C8D7E69C
+  colors: #C8D7E6C8 #C8D7E6C8
   colors-stops: 0 1
   texture: /game_clima/images/gota-tormenta
   composition-mode: normal
@@ -811,7 +811,7 @@ Particle
   velocity-angle: 300
   duration: 0.072
   size: 12 24
-  colors: #C8D7E690 #C8D7E690
+  colors: #C8D7E6B9 #C8D7E6B9
   colors-stops: 0 1
   texture: /game_clima/images/gota-temporal
   composition-mode: normal
@@ -843,7 +843,7 @@ Particle
   max-velocity-angle: 295
   duration: 1.407
   size: 4 3
-  colors: #7A746C00 #7A746CE6 #5E5852DC #5E585200
+  colors: #7A746C00 #7A746CFF #5E5852F0 #5E585200
   colors-stops: 0 0.04 0.96 1
   texture: /game_clima/images/ceniza
   composition-mode: normal
@@ -888,7 +888,7 @@ Particle
   velocity: 0
   duration: 0.24
   size: 14 8
-  colors: #C8D7E6A0 #C8D7E600
+  colors: #C8D7E6CE #C8D7E600
   colors-stops: 0 1
   texture: /game_clima/images/salpicadura
   composition-mode: normal
@@ -902,7 +902,7 @@ Particle
   velocity-angle: 280
   duration: 0.093
   size: 4 22
-  colors: #C8D7E68C #C8D7E68C
+  colors: #C8D7E6B4 #C8D7E6B4
   colors-stops: 0 1
   texture: /game_clima/images/gota
   composition-mode: normal
@@ -916,7 +916,7 @@ Particle
   velocity-angle: 290
   duration: 0.078
   size: 8 28
-  colors: #C8D7E69C #C8D7E69C
+  colors: #C8D7E6C8 #C8D7E6C8
   colors-stops: 0 1
   texture: /game_clima/images/gota-tormenta
   composition-mode: normal
@@ -930,7 +930,7 @@ Particle
   velocity-angle: 300
   duration: 0.08
   size: 12 24
-  colors: #C8D7E690 #C8D7E690
+  colors: #C8D7E6B9 #C8D7E6B9
   colors-stops: 0 1
   texture: /game_clima/images/gota-temporal
   composition-mode: normal
@@ -962,7 +962,7 @@ Particle
   max-velocity-angle: 295
   duration: 1.627
   size: 4 3
-  colors: #7A746C00 #7A746CE6 #5E5852DC #5E585200
+  colors: #7A746C00 #7A746CFF #5E5852F0 #5E585200
   colors-stops: 0 0.04 0.96 1
   texture: /game_clima/images/ceniza
   composition-mode: normal
@@ -1007,7 +1007,7 @@ Particle
   velocity: 0
   duration: 0.24
   size: 14 8
-  colors: #C8D7E6A0 #C8D7E600
+  colors: #C8D7E6CE #C8D7E600
   colors-stops: 0 1
   texture: /game_clima/images/salpicadura
   composition-mode: normal
@@ -1021,7 +1021,7 @@ Particle
   velocity-angle: 280
   duration: 0.093
   size: 4 22
-  colors: #C8D7E68C #C8D7E68C
+  colors: #C8D7E6B4 #C8D7E6B4
   colors-stops: 0 1
   texture: /game_clima/images/gota
   composition-mode: normal
@@ -1035,7 +1035,7 @@ Particle
   velocity-angle: 290
   duration: 0.078
   size: 8 28
-  colors: #C8D7E69C #C8D7E69C
+  colors: #C8D7E6C8 #C8D7E6C8
   colors-stops: 0 1
   texture: /game_clima/images/gota-tormenta
   composition-mode: normal
@@ -1049,7 +1049,7 @@ Particle
   velocity-angle: 300
   duration: 0.08
   size: 12 24
-  colors: #C8D7E690 #C8D7E690
+  colors: #C8D7E6B9 #C8D7E6B9
   colors-stops: 0 1
   texture: /game_clima/images/gota-temporal
   composition-mode: normal
@@ -1081,7 +1081,7 @@ Particle
   max-velocity-angle: 295
   duration: 1.627
   size: 4 3
-  colors: #7A746C00 #7A746CE6 #5E5852DC #5E585200
+  colors: #7A746C00 #7A746CFF #5E5852F0 #5E585200
   colors-stops: 0 0.04 0.96 1
   texture: /game_clima/images/ceniza
   composition-mode: normal
@@ -1126,7 +1126,7 @@ Particle
   velocity: 0
   duration: 0.24
   size: 14 8
-  colors: #C8D7E6A0 #C8D7E600
+  colors: #C8D7E6CE #C8D7E600
   colors-stops: 0 1
   texture: /game_clima/images/salpicadura
   composition-mode: normal
@@ -1140,7 +1140,7 @@ Particle
   velocity-angle: 280
   duration: 0.103
   size: 4 22
-  colors: #C8D7E68C #C8D7E68C
+  colors: #C8D7E6B4 #C8D7E6B4
   colors-stops: 0 1
   texture: /game_clima/images/gota
   composition-mode: normal
@@ -1154,7 +1154,7 @@ Particle
   velocity-angle: 290
   duration: 0.085
   size: 8 28
-  colors: #C8D7E69C #C8D7E69C
+  colors: #C8D7E6C8 #C8D7E6C8
   colors-stops: 0 1
   texture: /game_clima/images/gota-tormenta
   composition-mode: normal
@@ -1168,7 +1168,7 @@ Particle
   velocity-angle: 300
   duration: 0.088
   size: 12 24
-  colors: #C8D7E690 #C8D7E690
+  colors: #C8D7E6B9 #C8D7E6B9
   colors-stops: 0 1
   texture: /game_clima/images/gota-temporal
   composition-mode: normal
@@ -1200,7 +1200,7 @@ Particle
   max-velocity-angle: 295
   duration: 1.848
   size: 4 3
-  colors: #7A746C00 #7A746CE6 #5E5852DC #5E585200
+  colors: #7A746C00 #7A746CFF #5E5852F0 #5E585200
   colors-stops: 0 0.04 0.96 1
   texture: /game_clima/images/ceniza
   composition-mode: normal
@@ -1245,7 +1245,7 @@ Particle
   velocity: 0
   duration: 0.24
   size: 14 8
-  colors: #C8D7E6A0 #C8D7E600
+  colors: #C8D7E6CE #C8D7E600
   colors-stops: 0 1
   texture: /game_clima/images/salpicadura
   composition-mode: normal
@@ -1259,7 +1259,7 @@ Particle
   velocity-angle: 280
   duration: 0.103
   size: 4 22
-  colors: #C8D7E68C #C8D7E68C
+  colors: #C8D7E6B4 #C8D7E6B4
   colors-stops: 0 1
   texture: /game_clima/images/gota
   composition-mode: normal
@@ -1273,7 +1273,7 @@ Particle
   velocity-angle: 290
   duration: 0.085
   size: 8 28
-  colors: #C8D7E69C #C8D7E69C
+  colors: #C8D7E6C8 #C8D7E6C8
   colors-stops: 0 1
   texture: /game_clima/images/gota-tormenta
   composition-mode: normal
@@ -1287,7 +1287,7 @@ Particle
   velocity-angle: 300
   duration: 0.088
   size: 12 24
-  colors: #C8D7E690 #C8D7E690
+  colors: #C8D7E6B9 #C8D7E6B9
   colors-stops: 0 1
   texture: /game_clima/images/gota-temporal
   composition-mode: normal
@@ -1319,7 +1319,7 @@ Particle
   max-velocity-angle: 295
   duration: 1.848
   size: 4 3
-  colors: #7A746C00 #7A746CE6 #5E5852DC #5E585200
+  colors: #7A746C00 #7A746CFF #5E5852F0 #5E585200
   colors-stops: 0 0.04 0.96 1
   texture: /game_clima/images/ceniza
   composition-mode: normal
@@ -1364,7 +1364,7 @@ Particle
   velocity: 0
   duration: 0.24
   size: 14 8
-  colors: #C8D7E6A0 #C8D7E600
+  colors: #C8D7E6CE #C8D7E600
   colors-stops: 0 1
   texture: /game_clima/images/salpicadura
   composition-mode: normal
@@ -1378,7 +1378,7 @@ Particle
   velocity-angle: 280
   duration: 0.122
   size: 4 22
-  colors: #C8D7E68C #C8D7E68C
+  colors: #C8D7E6B4 #C8D7E6B4
   colors-stops: 0 1
   texture: /game_clima/images/gota
   composition-mode: normal
@@ -1392,7 +1392,7 @@ Particle
   velocity-angle: 290
   duration: 0.1
   size: 8 28
-  colors: #C8D7E69C #C8D7E69C
+  colors: #C8D7E6C8 #C8D7E6C8
   colors-stops: 0 1
   texture: /game_clima/images/gota-tormenta
   composition-mode: normal
@@ -1406,7 +1406,7 @@ Particle
   velocity-angle: 300
   duration: 0.104
   size: 12 24
-  colors: #C8D7E690 #C8D7E690
+  colors: #C8D7E6B9 #C8D7E6B9
   colors-stops: 0 1
   texture: /game_clima/images/gota-temporal
   composition-mode: normal
@@ -1438,7 +1438,7 @@ Particle
   max-velocity-angle: 295
   duration: 2.29
   size: 4 3
-  colors: #7A746C00 #7A746CE6 #5E5852DC #5E585200
+  colors: #7A746C00 #7A746CFF #5E5852F0 #5E585200
   colors-stops: 0 0.04 0.96 1
   texture: /game_clima/images/ceniza
   composition-mode: normal
@@ -1483,7 +1483,7 @@ Particle
   velocity: 0
   duration: 0.24
   size: 14 8
-  colors: #C8D7E6A0 #C8D7E600
+  colors: #C8D7E6CE #C8D7E600
   colors-stops: 0 1
   texture: /game_clima/images/salpicadura
   composition-mode: normal
@@ -1497,7 +1497,7 @@ Particle
   velocity-angle: 280
   duration: 0.122
   size: 4 22
-  colors: #C8D7E68C #C8D7E68C
+  colors: #C8D7E6B4 #C8D7E6B4
   colors-stops: 0 1
   texture: /game_clima/images/gota
   composition-mode: normal
@@ -1511,7 +1511,7 @@ Particle
   velocity-angle: 290
   duration: 0.1
   size: 8 28
-  colors: #C8D7E69C #C8D7E69C
+  colors: #C8D7E6C8 #C8D7E6C8
   colors-stops: 0 1
   texture: /game_clima/images/gota-tormenta
   composition-mode: normal
@@ -1525,7 +1525,7 @@ Particle
   velocity-angle: 300
   duration: 0.104
   size: 12 24
-  colors: #C8D7E690 #C8D7E690
+  colors: #C8D7E6B9 #C8D7E6B9
   colors-stops: 0 1
   texture: /game_clima/images/gota-temporal
   composition-mode: normal
@@ -1557,7 +1557,7 @@ Particle
   max-velocity-angle: 295
   duration: 2.29
   size: 4 3
-  colors: #7A746C00 #7A746CE6 #5E5852DC #5E585200
+  colors: #7A746C00 #7A746CFF #5E5852F0 #5E585200
   colors-stops: 0 0.04 0.96 1
   texture: /game_clima/images/ceniza
   composition-mode: normal
@@ -1602,7 +1602,7 @@ Particle
   velocity: 0
   duration: 0.24
   size: 14 8
-  colors: #C8D7E6A0 #C8D7E600
+  colors: #C8D7E6CE #C8D7E600
   colors-stops: 0 1
   texture: /game_clima/images/salpicadura
   composition-mode: normal
@@ -1616,7 +1616,7 @@ Particle
   velocity-angle: 280
   duration: 0.141
   size: 4 22
-  colors: #C8D7E68C #C8D7E68C
+  colors: #C8D7E6B4 #C8D7E6B4
   colors-stops: 0 1
   texture: /game_clima/images/gota
   composition-mode: normal
@@ -1630,7 +1630,7 @@ Particle
   velocity-angle: 290
   duration: 0.115
   size: 8 28
-  colors: #C8D7E69C #C8D7E69C
+  colors: #C8D7E6C8 #C8D7E6C8
   colors-stops: 0 1
   texture: /game_clima/images/gota-tormenta
   composition-mode: normal
@@ -1644,7 +1644,7 @@ Particle
   velocity-angle: 300
   duration: 0.12
   size: 12 24
-  colors: #C8D7E690 #C8D7E690
+  colors: #C8D7E6B9 #C8D7E6B9
   colors-stops: 0 1
   texture: /game_clima/images/gota-temporal
   composition-mode: normal
@@ -1676,7 +1676,7 @@ Particle
   max-velocity-angle: 295
   duration: 2.731
   size: 4 3
-  colors: #7A746C00 #7A746CE6 #5E5852DC #5E585200
+  colors: #7A746C00 #7A746CFF #5E5852F0 #5E585200
   colors-stops: 0 0.04 0.96 1
   texture: /game_clima/images/ceniza
   composition-mode: normal
@@ -1721,7 +1721,7 @@ Particle
   velocity: 0
   duration: 0.24
   size: 14 8
-  colors: #C8D7E6A0 #C8D7E600
+  colors: #C8D7E6CE #C8D7E600
   colors-stops: 0 1
   texture: /game_clima/images/salpicadura
   composition-mode: normal
@@ -1735,7 +1735,7 @@ Particle
   velocity-angle: 280
   duration: 0.141
   size: 4 22
-  colors: #C8D7E68C #C8D7E68C
+  colors: #C8D7E6B4 #C8D7E6B4
   colors-stops: 0 1
   texture: /game_clima/images/gota
   composition-mode: normal
@@ -1749,7 +1749,7 @@ Particle
   velocity-angle: 290
   duration: 0.115
   size: 8 28
-  colors: #C8D7E69C #C8D7E69C
+  colors: #C8D7E6C8 #C8D7E6C8
   colors-stops: 0 1
   texture: /game_clima/images/gota-tormenta
   composition-mode: normal
@@ -1763,7 +1763,7 @@ Particle
   velocity-angle: 300
   duration: 0.12
   size: 12 24
-  colors: #C8D7E690 #C8D7E690
+  colors: #C8D7E6B9 #C8D7E6B9
   colors-stops: 0 1
   texture: /game_clima/images/gota-temporal
   composition-mode: normal
@@ -1795,7 +1795,7 @@ Particle
   max-velocity-angle: 295
   duration: 2.731
   size: 4 3
-  colors: #7A746C00 #7A746CE6 #5E5852DC #5E585200
+  colors: #7A746C00 #7A746CFF #5E5852F0 #5E585200
   colors-stops: 0 0.04 0.96 1
   texture: /game_clima/images/ceniza
   composition-mode: normal
@@ -1840,7 +1840,7 @@ Particle
   velocity: 0
   duration: 0.24
   size: 14 8
-  colors: #C8D7E6A0 #C8D7E600
+  colors: #C8D7E6CE #C8D7E600
   colors-stops: 0 1
   texture: /game_clima/images/salpicadura
   composition-mode: normal
@@ -1854,7 +1854,7 @@ Particle
   velocity-angle: 280
   duration: 0.179
   size: 4 22
-  colors: #C8D7E68C #C8D7E68C
+  colors: #C8D7E6B4 #C8D7E6B4
   colors-stops: 0 1
   texture: /game_clima/images/gota
   composition-mode: normal
@@ -1868,7 +1868,7 @@ Particle
   velocity-angle: 290
   duration: 0.144
   size: 8 28
-  colors: #C8D7E69C #C8D7E69C
+  colors: #C8D7E6C8 #C8D7E6C8
   colors-stops: 0 1
   texture: /game_clima/images/gota-tormenta
   composition-mode: normal
@@ -1882,7 +1882,7 @@ Particle
   velocity-angle: 300
   duration: 0.153
   size: 12 24
-  colors: #C8D7E690 #C8D7E690
+  colors: #C8D7E6B9 #C8D7E6B9
   colors-stops: 0 1
   texture: /game_clima/images/gota-temporal
   composition-mode: normal
@@ -1914,7 +1914,7 @@ Particle
   max-velocity-angle: 295
   duration: 3.614
   size: 4 3
-  colors: #7A746C00 #7A746CE6 #5E5852DC #5E585200
+  colors: #7A746C00 #7A746CFF #5E5852F0 #5E585200
   colors-stops: 0 0.04 0.96 1
   texture: /game_clima/images/ceniza
   composition-mode: normal
@@ -1959,7 +1959,7 @@ Particle
   velocity: 0
   duration: 0.24
   size: 14 8
-  colors: #C8D7E6A0 #C8D7E600
+  colors: #C8D7E6CE #C8D7E600
   colors-stops: 0 1
   texture: /game_clima/images/salpicadura
   composition-mode: normal
@@ -1973,7 +1973,7 @@ Particle
   velocity-angle: 280
   duration: 0.179
   size: 4 22
-  colors: #C8D7E68C #C8D7E68C
+  colors: #C8D7E6B4 #C8D7E6B4
   colors-stops: 0 1
   texture: /game_clima/images/gota
   composition-mode: normal
@@ -1987,7 +1987,7 @@ Particle
   velocity-angle: 290
   duration: 0.144
   size: 8 28
-  colors: #C8D7E69C #C8D7E69C
+  colors: #C8D7E6C8 #C8D7E6C8
   colors-stops: 0 1
   texture: /game_clima/images/gota-tormenta
   composition-mode: normal
@@ -2001,7 +2001,7 @@ Particle
   velocity-angle: 300
   duration: 0.153
   size: 12 24
-  colors: #C8D7E690 #C8D7E690
+  colors: #C8D7E6B9 #C8D7E6B9
   colors-stops: 0 1
   texture: /game_clima/images/gota-temporal
   composition-mode: normal
@@ -2033,7 +2033,7 @@ Particle
   max-velocity-angle: 295
   duration: 3.614
   size: 4 3
-  colors: #7A746C00 #7A746CE6 #5E5852DC #5E585200
+  colors: #7A746C00 #7A746CFF #5E5852F0 #5E585200
   colors-stops: 0 0.04 0.96 1
   texture: /game_clima/images/ceniza
   composition-mode: normal
@@ -2078,7 +2078,7 @@ Particle
   velocity: 0
   duration: 0.24
   size: 14 8
-  colors: #C8D7E6A0 #C8D7E600
+  colors: #C8D7E6CE #C8D7E600
   colors-stops: 0 1
   texture: /game_clima/images/salpicadura
   composition-mode: normal
@@ -2092,7 +2092,7 @@ Particle
   velocity-angle: 280
   duration: 0.217
   size: 4 22
-  colors: #C8D7E68C #C8D7E68C
+  colors: #C8D7E6B4 #C8D7E6B4
   colors-stops: 0 1
   texture: /game_clima/images/gota
   composition-mode: normal
@@ -2106,7 +2106,7 @@ Particle
   velocity-angle: 290
   duration: 0.174
   size: 8 28
-  colors: #C8D7E69C #C8D7E69C
+  colors: #C8D7E6C8 #C8D7E6C8
   colors-stops: 0 1
   texture: /game_clima/images/gota-tormenta
   composition-mode: normal
@@ -2120,7 +2120,7 @@ Particle
   velocity-angle: 300
   duration: 0.185
   size: 12 24
-  colors: #C8D7E690 #C8D7E690
+  colors: #C8D7E6B9 #C8D7E6B9
   colors-stops: 0 1
   texture: /game_clima/images/gota-temporal
   composition-mode: normal
@@ -2152,7 +2152,7 @@ Particle
   max-velocity-angle: 295
   duration: 4.496
   size: 4 3
-  colors: #7A746C00 #7A746CE6 #5E5852DC #5E585200
+  colors: #7A746C00 #7A746CFF #5E5852F0 #5E585200
   colors-stops: 0 0.04 0.96 1
   texture: /game_clima/images/ceniza
   composition-mode: normal
@@ -2197,7 +2197,7 @@ Particle
   velocity: 0
   duration: 0.24
   size: 14 8
-  colors: #C8D7E6A0 #C8D7E600
+  colors: #C8D7E6CE #C8D7E600
   colors-stops: 0 1
   texture: /game_clima/images/salpicadura
   composition-mode: normal
@@ -2211,7 +2211,7 @@ Particle
   velocity-angle: 280
   duration: 0.217
   size: 4 22
-  colors: #C8D7E68C #C8D7E68C
+  colors: #C8D7E6B4 #C8D7E6B4
   colors-stops: 0 1
   texture: /game_clima/images/gota
   composition-mode: normal
@@ -2225,7 +2225,7 @@ Particle
   velocity-angle: 290
   duration: 0.174
   size: 8 28
-  colors: #C8D7E69C #C8D7E69C
+  colors: #C8D7E6C8 #C8D7E6C8
   colors-stops: 0 1
   texture: /game_clima/images/gota-tormenta
   composition-mode: normal
@@ -2239,7 +2239,7 @@ Particle
   velocity-angle: 300
   duration: 0.185
   size: 12 24
-  colors: #C8D7E690 #C8D7E690
+  colors: #C8D7E6B9 #C8D7E6B9
   colors-stops: 0 1
   texture: /game_clima/images/gota-temporal
   composition-mode: normal
@@ -2271,7 +2271,7 @@ Particle
   max-velocity-angle: 295
   duration: 4.496
   size: 4 3
-  colors: #7A746C00 #7A746CE6 #5E5852DC #5E585200
+  colors: #7A746C00 #7A746CFF #5E5852F0 #5E585200
   colors-stops: 0 0.04 0.96 1
   texture: /game_clima/images/ceniza
   composition-mode: normal

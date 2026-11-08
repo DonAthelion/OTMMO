@@ -95,6 +95,69 @@ local ESTADOS = {
     escudo = { 'Escudo', 'Un escudo absorbe el daño que recibes.', hechizo(12), nil, 'Un talento' },
     comida_regen = { 'Caldo de huesos', 'Recuperas 8 de vida cada 2 segundos.', { objeto = 9079 }, nil, 'Comida de la Cocina' },
     comida_vigor = { 'Asado del cazador', '+10 % de vida máxima.', { objeto = 22187 }, nil, 'Comida de la Cocina' },
+    -- 8-nov: buffs de clase que no salían (server/scripts/estados.lua: subids de prisa y defensa y X.estadosClase de cada
+    -- clase). Textos: los del libro de hechizos (game_libro/datos.lua), contados desde quien lo lleva encima.
+    -- Prisas (una por clase: el mismo subid 4977) y demás velocidad
+    prisa_guardian = { 'Prisa', 'Te mueves un 30 % más rápido.', { hab = 'Prisa' }, nil, 'Habilidad del Guardián' },
+    paso_ciervo = { 'Paso del Ciervo', 'Te mueves un 70 % más rápido.', { hab = 'Paso del Ciervo' }, nil, 'Habilidad del Druida' },
+    zancada_pozo = { 'Zancada del Pozo', 'Te mueves un 70 % más rápido.', { hab = 'Zancada del Pozo' }, nil, 'Habilidad del Brujo' },
+    prisa_arcana = { 'Prisa Arcana', 'Te mueves un 70 % más rápido.', { hab = 'Prisa Arcana' }, nil, 'Habilidad del Hechicero' },
+    paso_danza = { 'Paso de Danza', 'Te mueves un 50 % más rápido.', { hab = 'Paso de Danza' }, nil, 'Habilidad del Bardo' },
+    paso_ligero = { 'Paso Ligero', 'Te mueves un 30 % más rápido.', { hab = 'Paso Ligero' }, nil, 'Habilidad del Monje del Eco' },
+    prisa_clase = { 'Prisa', 'Te mueves más rápido.', cond('06'), nil, 'La habilidad de prisa de tu clase' },
+    salto_ciervo = { 'Salto del Ciervo', 'Te mueves un 40 % más rápido. Al usarlo te quitaste las ralentizaciones.', { hab = 'Salto del Ciervo' }, nil, 'Habilidad del Druida' },
+    paso_rastreador = { 'Paso del Rastreador', 'Corres un 50 % más rápido mientras no golpeas: cada flecha o hechizo con daño te frena y la velocidad vuelve 1,5 s después.', { hab = 'Paso del Rastreador' }, nil, 'Habilidad del Cazador' },
+    carrera_forajido = { 'Carrera del Forajido', 'Corres un 45 % más rápido.', { hab = 'Carrera del Forajido' }, nil, 'Habilidad del Gunslinger (o una recarga en la franja dorada)' },
+    -- Guardián (server/scripts/clases/guardian.lua)
+    bastion_aguante = { 'Último Bastión', 'Ningún golpe te baja de 1 de vida y los enemigos a 7 casillas quedan fijados en ti.', { hab = 'Último Bastión' }, nil, 'Habilidad del Guardián' },
+    bastion_inquebrantable = { 'Bastión Inquebrantable', 'Ningún golpe te baja de 1 de vida y generas el doble de amenaza.', { hab = 'Bastión Inquebrantable' }, nil, 'Habilidad del Guardián (Protector)' },
+    muralla_viva = { 'Muralla Viva', 'Recibes un 20 % menos de daño.', { hab = 'Muralla Viva' }, nil, 'Habilidad del Guardián (Protector)' },
+    interponerse = { 'Interponerse', 'Un Guardián recibe por ti el daño que te hacen.', { hab = 'Interponerse' }, nil, 'Habilidad de un Guardián' },
+    -- Druida (server/scripts/clases/druida.lua)
+    semilla_vida = { 'Semilla de Vida', 'Si bajas del 30 % de vida, la semilla brota y te cura.', { hab = 'Semilla de Vida' }, nil, 'Habilidad del Druida' },
+    escudo_savia = { 'Escudo de Savia', 'Un escudo de savia absorbe el daño que recibes.', { hab = 'Escudo de Savia' }, nil, 'Habilidad del Druida' },
+    renacer = { 'Renacer', 'Si un golpe fuera a matarte, te quedas en pie con el 40 % de vida.', { hab = 'Renacer' }, nil, 'Habilidad del Druida' },
+    espinas = { 'Espinas', 'Quien te pega cuerpo a cuerpo recibe daño de tierra.', { hab = 'Espinas' }, nil, 'Habilidad del Druida' },
+    sauce_lloron = { 'Sauce Llorón', 'Recibes un 15 % menos de daño y recuperas vida cada 2 segundos.', { hab = 'Sauce Llorón' }, nil, 'Habilidad del Druida' },
+    piel_roble = { 'Piel de Roble', 'Recibes un 25 % menos de daño.', { hab = 'Piel de Roble' }, nil, 'Habilidad del Druida' },
+    muralla_verde = { 'Muralla Verde', 'Dentro del círculo de raíces recibes un 30 % menos de daño y te curas cada segundo.', { hab = 'Muralla Verde' }, nil, 'Habilidad del Druida' },
+    -- Hechicero, Brujo y Cazador
+    barrera_mana = { 'Barrera de Maná', 'El daño sale de tu maná en vez de tu vida y recibes un 20 % menos.', { hab = 'Barrera de Maná' }, nil, 'Habilidad del Hechicero' },
+    claridad = { 'Claridad', 'Tu próximo hechizo no cuesta maná.', hechizo(21), nil, 'Talento del Hechicero (Arcano)' },
+    pacto_sangre = { 'Pacto de Sangre', 'Haces un 30 % más de daño.', { hab = 'Pacto de Sangre' }, nil, 'Habilidad del Brujo' },
+    despertar_pozo = { 'Despertar del Pozo', 'Tus hechizos cuestan vida en vez de maná (nunca bajas de 1) y haces un 20 % más de daño.', { hab = 'Despertar del Pozo' }, nil, 'Habilidad del Brujo' },
+    furia_siervo = { 'Furia del Siervo', 'Tus demonios hacen el doble de daño y ningún golpe los baja de 1 de vida.', { hab = 'Furia del Siervo' }, nil, 'Habilidad del Brujo' },
+    ojo_halcon = { 'Ojo de Halcón', 'Tus hechizos de arco llegan 2 casillas más lejos.', { hab = 'Ojo de Halcón' }, nil, 'Habilidad del Cazador' },
+    sangre_fria = { 'Sangre Fría', 'Tu próximo Disparo Certero puede ser crítico (33, 66 o 100 %, según el talento).', { hab = 'Disparo Certero' }, nil, 'Talento del Cazador (Puntería)' },
+    -- Bardo (server/scripts/clases/bardo.lua): canciones que te tocan a ti o a tu grupo
+    marcha_ligera = { 'Marcha Ligera', 'Te mueves un 25 % más rápido.', { hab = 'Marcha Ligera' }, nil, 'Canción del Bardo' },
+    tambor_guerra = { 'Tambor de Guerra', '+8 % de vida máxima y te mueves un 15 % más rápido.', { hab = 'Tambor de Guerra' }, nil, 'Canción del Bardo' },
+    redoble = { 'Redoble', 'Haces un 10 % más de daño.', { hab = 'Redoble' }, nil, 'Canción del Bardo' },
+    coro_guerra = { 'Coro de Guerra', 'Haces un 10 % más de daño.', { hab = 'Coro de Guerra' }, nil, 'Canción del Bardo' },
+    sinfonia_batalla = { 'Sinfonía de Batalla', 'Haces un 20 % más de daño y recuperas el 2 % de tu vida cada 2 segundos.', { hab = 'Sinfonía de Batalla' }, nil, 'Canción del Bardo' },
+    carga_epica = { 'Carga Épica', 'Haces un 25 % más de daño.', { hab = 'Carga Épica' }, nil, 'Canción del Bardo' },
+    balada_valor = { 'Balada de Valor', 'Recibes un 10 % menos de daño.', { hab = 'Balada de Valor' }, nil, 'Canción del Bardo' },
+    canon = { 'Canon', 'La próxima canción que toques vuelve a sonar sola al 60 %, sin coste.', { hab = 'Canon' }, nil, 'Canción del Bardo' },
+    himno_alivio = { 'Himno de Alivio', 'Recuperas vida cada 2 segundos.', { hab = 'Himno de Alivio' }, nil, 'Canción del Bardo' },
+    nana_sanadora = { 'Nana Sanadora', 'Recuperas vida cada 2 segundos.', { hab = 'Nana Sanadora' }, nil, 'Canción del Bardo' },
+    -- Gunslinger (server/scripts/clases/gunslinger.lua)
+    ojo_fundicion = { 'Ojo de la Fundición', 'Tus disparos hacen un 15 % más de daño y tienen un 15 % más de crítico.', { hab = 'Ojo de la Fundición' }, nil, 'Habilidad del Gunslinger' },
+    gatillo_rapido = { 'Gatillo Rápido', 'Cada ataque con las pistolas suelta 3 disparos en lugar de 2.', { hab = 'Gatillo Rápido' }, nil, 'Habilidad del Gunslinger (Pistolero)' },
+    posicion_tirador = { 'Posición de Tirador', '+25 % de daño con el rifle y su crítico a distancia empieza 2 casillas antes. Se rompe si te mueves.', { hab = 'Posición de Tirador' }, nil, 'Habilidad del Gunslinger (Tirador)' },
+    duelo_sol = { 'Duelo al Sol', 'Tus disparos a tu rival hacen un 40 % más de daño y cada uno te devuelve la bala.', { hab = 'Duelo al Sol' }, nil, 'Habilidad del Gunslinger (Pistolero)' },
+    cartucho_incendiario = { 'Cartucho Incendiario', 'Tus próximos disparos llevan pólvora viva: queman al objetivo.', { hab = 'Cartucho Incendiario' }, nil, 'Habilidad del Gunslinger' },
+    -- Monje del Eco (server/scripts/clases/monje.lua)
+    piel_piedra = { 'Piel de Piedra', 'Recibes un 20 % menos de daño.', { hab = 'Piel de Piedra' }, nil, 'Habilidad del Monje del Eco' },
+    eco_protector = { 'Eco Protector', 'Si un golpe te iba a matar, tu espíritu lo recibe, se dispersa y te deja con un 20 % de vida.', { hab = 'Eco Protector' }, nil, 'Habilidad del Monje del Eco' },
+    espiritu_firme = { 'Espíritu Firme', 'Tu espíritu no gasta Concentración.', { hab = 'Espíritu Firme' }, nil, 'Habilidad del Monje del Eco' },
+    colera_eco = { 'Cólera del Eco', 'El golpe extra del espíritu pasa del 40 al 80 % y tus golpes de puño cargan la mitad de Concentración.', { hab = 'Cólera del Eco' }, nil, 'Habilidad del Monje del Eco' },
+    orbita_piedras = { 'Órbita de Piedras', 'Cada 2 segundos una piedra golpea al enemigo más cercano a 5 casillas; el primero que llega a tu lado sale empujado.', { hab = 'Órbita de Piedras' }, nil, 'Habilidad del Monje del Eco' },
+    cubierto = { 'Cubierto', 'El espíritu de un Monje recibe tus golpes.', { hab = 'Cubrir' }, nil, 'Habilidad de un Monje del Eco' },
+    alas_djinn = { 'Alas del Djinn', 'El espíritu de un Monje recibe la mitad de tus golpes y cura a los que tiene cerca.', { hab = 'Alas del Djinn' }, nil, 'Habilidad de un Monje del Eco' },
+    -- Activas raciales (server/scripts/razas/razas.lua)
+    furia_hondahierro = { 'Furia de Hondahierro', 'Haces un 10 % más de daño a los monstruos.', { hab = 'Furia de Hondahierro' }, nil, 'Activa racial del orco' },
+    forma_piedra = { 'Forma de Piedra', 'Recibes un 10 % menos de daño.', { hab = 'Forma de Piedra' }, nil, 'Activa racial del enano' },
+    don_raiz = { 'Don de la Raíz', 'Recuperas el 3 % de tu vida máxima cada segundo.', { hab = 'Don de la Raíz' }, nil, 'Activa racial del elfo' },
     -- del propio cliente (fijarLocal): no los manda el opcode 121
     autobotin = { 'Botín automático', 'Lo que sueltan las criaturas va directo a tu mochila.',
                   { imagen = '/images/game/hud/iconos/botin', chico = true }, nil, 'Tu opción de botín (clic para apagarlo)' },
@@ -102,7 +165,7 @@ local ESTADOS = {
 }
 -- Escudos que absorben daño: el número extra es lo que aún absorben
 local ESCUDOS = { corteza = true, golpe_escudo = true, coral = true, escudo_eco = true, ultimo_bastion = true,
-    ultimo_verso = true, reflejos_duelo = true, escudo = true, floracion = true }
+    ultimo_verso = true, reflejos_duelo = true, escudo = true, floracion = true, escudo_savia = true, cubierto = true }
 local DESCONOCIDO = { 'Efecto', '', cond('12'), GRIS, nil }
 
 estadosController = Controller:new()
@@ -173,12 +236,14 @@ local function ficha(e, resta)
         f.extra = 'Llevas ' .. (string.format('%.1f', x / 10):gsub('%.0$', ''):gsub('%.', ',')) .. ' de 10 puntos.'
     elseif x and e.clave == 'tenacidad' then
         f.extra = '+' .. x .. ' % de Templanza.'
+    elseif x and e.clave == 'cartucho_incendiario' then
+        f.extra = x == 1 and 'Queda 1 disparo.' or ('Quedan ' .. x .. ' disparos.')
     end
     if resta >= 0 then
         f.etiqueta = quedan(resta)
     end
     f.meta = d[5] and ('Origen: ' .. d[5]) or nil
-    if resta < 0 and e.clave ~= 'correo' and e.clave ~= 'autobotin' then
+    if resta < 0 and e.clave ~= 'correo' and e.clave ~= 'autobotin' and e.clave ~= 'cartucho_incendiario' and e.clave ~= 'claridad' then
         f.meta = (f.meta and (f.meta .. '\n') or '') .. 'Sin tiempo: dura mientras siga la causa.'
     end
     if CLIC[e.clave] then
@@ -211,7 +276,7 @@ local function pintarIcono(w, e)
     end
     -- perjuicios: borde del color de su tipo; beneficios, el borde neutro de la guía
     c:setBorderColor(e.c ~= 'b' and ((e.clave == 'deuda' and (e.extra or 0) >= 60) and ROJO or (d[4] or ROJO)) or BORDE)
-    c.cuenta:setText((e.clave == 'cargas_arcanas' or e.clave == 'correo') and e.extra and tostring(e.extra)
+    c.cuenta:setText((e.clave == 'cargas_arcanas' or e.clave == 'correo' or e.clave == 'cartucho_incendiario') and e.extra and tostring(e.extra)
         or (e.clave:sub(1, 4) == 'set_' and e.extra and (e.extra .. '/4'))
         or (e.clave == 'agotamiento' and e.extra and ('-' .. e.extra))
         or (e.clave == 'deuda' and e.extra and tostring(e.extra)) or '')

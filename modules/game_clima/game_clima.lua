@@ -24,14 +24,14 @@ local NOMBRE = {
 }
 -- velo: r, g, b, alfa (las maquetas: oscurecer + tinte, en una sola capa)
 local VELO = {
-    lluvia = { 22, 32, 44, 36 },
-    tormenta = { 12, 16, 30, 72 },
-    temporal = { 18, 28, 40, 48 },
+    lluvia = { 22, 32, 44, 50 }, -- 8-nov: 36 -> 50 (la lluvia de fuera se leía muy tenue); tormenta, temporal y ceniza x1,39
+    tormenta = { 12, 16, 30, 100 },
+    temporal = { 18, 28, 40, 67 },
     niebla = { 0, 0, 0, 12 },
     niebla_espesa = { 8, 10, 12, 24 },
     nieve = { 220, 230, 240, 18 },
     ventisca = { 22, 26, 32, 22 },
-    ceniza = { 46, 22, 8, 56 },
+    ceniza = { 46, 22, 8, 78 },
 }
 -- bordes lechosos: color y opacidad (se ve menos lejos)
 local BORDES = {
