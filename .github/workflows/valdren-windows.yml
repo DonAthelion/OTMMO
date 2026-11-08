@@ -23,7 +23,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write # el paquete se sube como Release (los artefactos llenaron la cuota del repo privado)
 
 jobs:
   windows:
@@ -129,10 +129,15 @@ jobs:
           $mb = [math]::Round(((Get-ChildItem -Recurse $out | Measure-Object Length -Sum).Sum / 1MB), 1)
           Write-Host "Paquete: $mb MB"
 
-      - name: Artefacto
-        uses: actions/upload-artifact@v7
-        with:
-          name: valdren-windows
-          path: paquete/
-          retention-days: 3
-          if-no-files-found: error
+      - name: Subir el paquete como Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # ponytail: Release y no artefacto; los Releases no cuentan en la cuota de almacenamiento de Actions.
+          Compress-Archive -Path paquete/* -DestinationPath valdren-windows.zip
+          $tag = "win-$env:GITHUB_RUN_ID"
+          gh release create $tag valdren-windows.zip --target $env:GITHUB_SHA --prerelease --title "Windows $env:GITHUB_RUN_ID" --notes "Paquete del cliente Windows (commit $env:GITHUB_SHA)."
+          # Solo se guardan los 3 más recientes.
+          gh release list --limit 100 --json tagName,createdAt --jq '[.[] | select(.tagName | startswith("win-"))] | sort_by(.createdAt) | reverse | .[3:] | .[].tagName' |
+            ForEach-Object { gh release delete $_ --yes --cleanup-tag }
