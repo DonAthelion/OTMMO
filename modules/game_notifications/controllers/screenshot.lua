@@ -179,7 +179,7 @@ function takeScreenshot(name)
         end
     end, 50, 'screenshotScheduleEvent')
     local directory = g_resources.getWriteDir():gsub("[/\\]+", "\\") .. autoScreenshotDirName
-    local message = string.format("Screenshot has been saved to '%s'.",directory)
+    local message = string.format("Captura guardada en '%s'.",directory)
     local console = modules.game_console
     console.addText(message, console.SpeakTypesSettings, tr("Server Log"))
     modules.game_textmessage.displayStatusMessage(message)
