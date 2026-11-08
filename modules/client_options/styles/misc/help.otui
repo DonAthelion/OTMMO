@@ -73,3 +73,18 @@ UIWidget
           modules.client_options.hide()
           modules.game_cine.reproducirCinematica('creacion')
         end
+
+    // VALDREN: la de La Voz del Pozo, solo para quien ya la vio al cruzar la Boca de la Grieta (game_cine la apunta)
+    QtButton
+      id: verVoz
+      text: La Voz del Pozo
+      size: 130 20
+      anchors.left: prev.right
+      anchors.top: parent.top
+      margin-left: 5
+      @onSetup: self:setVisible(g_settings.getBoolean('cine-vista-voz'))
+      @onClick: |
+        if modules.game_cine and modules.game_cine.reproducirCinematica then
+          modules.client_options.hide()
+          modules.game_cine.reproducirCinematica('voz')
+        end

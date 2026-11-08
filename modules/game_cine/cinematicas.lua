@@ -47,3 +47,32 @@ Cinematicas['creacion'] = {
     },
     final = { titulo = 'VALDREN', sub = 'El último faro' },
 }
+
+-- La Voz del Pozo (raid 3; vault OT-MMO/raids/voz-del-pozo.md §11): sale una vez por personaje al cruzar por primera vez la
+-- Boca de la Grieta (server/scripts/raid/voz.lua). Ilustraciones: PixelLab (8-nov-2026).
+Cinematicas['voz'] = {
+    titulo = 'La Voz del Pozo',
+    carpeta = '/images/cine/voz',
+    musica = 'startup',
+    escenas = {
+        { img = '01', lugar = 'El Faro del Umbral', cajas = {
+            'Encendimos el faro entre muchos.',
+            'Abajo, algo dejó de tener quien le obedeciera.',
+        } },
+        { img = '02', lugar = 'La Boca de la Grieta', cajas = {
+            'La ceniza sube, no cae.',
+        } },
+        { img = '03', lugar = 'Los que la oyeron', cajas = {
+            'Le habló a la Corona. A Edric. Al primero que se ató. A Severo.',
+            'Siempre lo mismo.',
+        } },
+        { img = '04', lugar = 'La Garganta', cajas = {
+            'Que pague uno.',
+        } },
+        { img = '05', lugar = 'La Voz', cajas = {
+            'No soy el Pozo. Soy lo que pide.',
+            'Y hoy no pido: presto.',
+        } },
+    },
+    final = { titulo = 'LA VOZ DEL POZO', sub = 'Raid de 8 a 20 · nivel 100' },
+}

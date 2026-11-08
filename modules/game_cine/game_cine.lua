@@ -141,6 +141,8 @@ local function onOpcode(protocol, opcode, buffer)
     local c = p[1]
     if c == 'I' then -- «I|id»: cinemática con ilustraciones a pantalla completa (cinematica.lua)
         reproducirCinematica(p[2] or '')
+        -- las de raid se pueden volver a ver desde Opciones > Ayuda una vez vistas (client_options/styles/misc/help.otui)
+        if p[2] and p[2] ~= '' and p[2] ~= 'creacion' then g_settings.set('cine-vista-' .. p[2], true) end
         return
     end
     if not capa then return end

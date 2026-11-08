@@ -42,6 +42,10 @@ local ESTADOS = {
     firme_aturdir = { 'Firme', 'Inmune a los aturdimientos por un momento.', cond('26') },
     firme_raiz = { 'Firme', 'Inmune a las raíces por un momento.', cond('26') },
     firme_incapacitar = { 'Firme', 'Inmune a dormir, aterrar, silenciar y convertir en oveja por un momento.', cond('26') },
+    -- La Voz del Pozo (server/scripts/raid/voz.lua): la deuda de memoria con su número, el embargo y el préstamo
+    deuda = { 'Deuda de memoria', 'Lo que la Voz te prestó. Se paga en un refugio (12 por segundo).\nA 60, aura de ceniza; a 100, Embargado.', cond('11'), GRIS },
+    embargado = { 'Embargado', 'Sin hechizos: la Voz cobra lo que debías. Solo el ataque básico.', cond('22'), ROJO },
+    prestamo = { 'Préstamo', '+25 % de daño y curación. La Acreedora lo apunta.', cond('12') },
     firme_desplazar = { 'Firme', 'Inmune a que te arrastren o te teletransporten por un momento.', cond('26') },
     -- beneficios
     prisa = { 'Prisa', 'Te mueves más rápido.', cond('06') },
@@ -120,6 +124,8 @@ local function tooltip(e, resta)
         t = t .. '\nLlevas ' .. e.extra .. ' de 4 piezas.'
     elseif e.extra and e.clave == 'descanso' then
         t = t .. '\nTe queda el ' .. e.extra .. ' % de la reserva.'
+    elseif e.extra and e.clave == 'deuda' then
+        t = t .. '\nDebes ' .. e.extra .. ' de 100.'
     elseif e.extra and e.clave == 'agotamiento' then
         t = t .. '\nCuras: -' .. e.extra .. ' %.'
     end
@@ -152,10 +158,11 @@ local function pintarIcono(w, e)
         c.imagen:setImageColor(ic.chico and C.accent or '#FFFFFF') -- el ícono de línea, en el oro de la guía
     end
     -- perjuicios: borde del color de su tipo; beneficios, el borde neutro de la guía
-    c:setBorderColor(e.c ~= 'b' and (d[4] or ROJO) or BORDE)
+    c:setBorderColor(e.c ~= 'b' and ((e.clave == 'deuda' and (e.extra or 0) >= 60) and ROJO or (d[4] or ROJO)) or BORDE)
     c.cuenta:setText((e.clave == 'cargas_arcanas' or e.clave == 'correo') and e.extra and tostring(e.extra)
         or (e.clave:sub(1, 4) == 'set_' and e.extra and (e.extra .. '/4'))
-        or (e.clave == 'agotamiento' and e.extra and ('-' .. e.extra)) or '')
+        or (e.clave == 'agotamiento' and e.extra and ('-' .. e.extra))
+        or (e.clave == 'deuda' and e.extra and tostring(e.extra)) or '')
 end
 
 -- Tiempo, barrido y parpadeo. Lo llama el reloj cada 100 ms.
