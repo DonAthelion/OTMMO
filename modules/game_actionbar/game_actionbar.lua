@@ -393,7 +393,9 @@ function ActionBarController:onGameStart()
     cachedItemWidget = {}
     player = g_game.getLocalPlayer()
     -- OT-MMO: perfil de teclas por clase (Guardian = Knight, Druida = Druid, Hechicero = Sorcerer, Cazador = Paladin).
-    local perfilPorVocacion = { [1] = "Knight", [11] = "Knight", [4] = "Druid", [14] = "Druid", [3] = "Sorcerer", [13] = "Sorcerer", [2] = "Paladin", [12] = "Paladin", [6] = "Brujo", [7] = "Bardo", [8] = "Gunslinger" }
+    -- Monje del Eco = Monk (8-nov): sin él, el monje se quedaba con la barra del personaje anterior (otra clase) y sus
+    -- botones daban «Tu clase no puede usar este hechizo».
+    local perfilPorVocacion = { [1] = "Knight", [11] = "Knight", [4] = "Druid", [14] = "Druid", [3] = "Sorcerer", [13] = "Sorcerer", [2] = "Paladin", [12] = "Paladin", [6] = "Brujo", [7] = "Bardo", [8] = "Gunslinger", [5] = "Monk", [15] = "Monk" }
     local perfil = player and perfilPorVocacion[player:getVocation()]
     if perfil and ApiJson and ApiJson.setCurrentHotkeySetName then
         ApiJson.setCurrentHotkeySetName(perfil)

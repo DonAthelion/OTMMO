@@ -8,6 +8,7 @@ LIBRO_DATOS = {
     ['Yesca'] = { tipo = 'Utilidad', texto = 'Luz pequeña a tu alrededor durante 10 minutos.' },
     ['Luz del Bosque'] = { tipo = 'Utilidad', texto = 'Luz grande a tu alrededor durante 20 minutos.' },
     ['Fuego Fatuo'] = { tipo = 'Utilidad', texto = 'Luz grande a tu alrededor durante 20 minutos.' },
+    ['Luz Interior'] = { tipo = 'Utilidad', texto = 'Luz pequeña a tu alrededor durante 10 minutos.' },
     ['Torbellino'] = { tipo = 'Movilidad',
         texto = 'Levantas un remolino en tu casilla durante 30 segundos. Cualquiera que esté encima mirando a un desnivel salta un piso: sube a la roca o al muro de delante si arriba se puede pisar, o baja si delante hay un hueco. No funciona en ciudades, casas ni dungeons. Bardo: solo con Disonancia o Himno.' },
     ['Rastrear'] = { tipo = 'Utilidad',
