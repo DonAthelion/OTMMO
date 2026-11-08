@@ -18,72 +18,92 @@ local CONDICION = '/game_healthcircle/images/conditions/player-state-flags-%s.pn
 local function cond(n) return { imagen = CONDICION:format(n) } end
 local function hechizo(clientId) return { hechizo = clientId } end -- índice en la tira de íconos de habilidad
 
--- clave del servidor -> nombre, descripción corta, ícono y color del borde (solo perjuicios)
-local ESTADOS = {
-    -- perjuicios
-    veneno = { 'Envenenado', 'Pierdes vida poco a poco por daño de tierra.', cond('00'), VERDE },
-    fuego = { 'Ardiendo', 'Pierdes vida poco a poco por daño de fuego.', cond('01'), NARANJA },
-    energia = { 'Electrizado', 'Pierdes vida poco a poco por daño de energía.', cond('02'), AZUL },
-    sangrado = { 'Sangrando', 'Pierdes vida poco a poco por una herida abierta.', cond('15'), ROJO },
-    ahogo = { 'Ahogándote', 'Te falta el aire: pierdes vida mientras sigas así.', cond('08'), AZUL },
-    congelacion = { 'Congelado', 'Pierdes vida poco a poco por daño de hielo.', cond('09'), AZUL },
-    deslumbrado = { 'Deslumbrado', 'Pierdes vida poco a poco por daño sagrado.', cond('10'), ACENTO },
-    maldicion = { 'Maldito', 'Pierdes cada vez más vida por daño de muerte.', cond('11'), GRIS },
-    lentitud = { 'Ralentizado', 'Te mueves más despacio (o no te mueves si te aturdieron).', cond('05'), ACENTO },
-    inmovil = { 'Inmovilizado', 'No puedes moverte.', cond('19'), ACENTO },
-    miedo = { 'Aterrado', 'Huyes sin control.', cond('20'), ACENTO },
-    borracho = { 'Borracho', 'Te cuesta caminar en línea recta.', cond('03'), ACENTO },
-    pz_bloqueado = { 'Marcado', 'Atacaste a otro jugador: no puedes entrar en zona segura ni salir del juego.', cond('13'), ROJO },
-    en_combate = { 'En combate', 'Sin regenerar vida ni usar la piedra de hogar hasta 10 s sin pelear.', cond('07'), GRIS },
-    -- PvP dinámico (server/scripts/pvp/dinamico.lua)
-    agotamiento = { 'Agotamiento', 'La pelea contra jugadores se alarga: las curas que recibes rinden menos.', cond('24'), ROJO },
-    herida = { 'Herida', 'Las curas que recibes rinden un 25 % menos.', cond('21'), ROJO },
-    huida = { 'Sin escapatoria', 'Peleaste con otro jugador: no puedes entrar en zona segura, cambiar de piso ni viajar.', cond('13'), ROJO },
-    firme_aturdir = { 'Firme', 'Inmune a los aturdimientos por un momento.', cond('26') },
-    firme_raiz = { 'Firme', 'Inmune a las raíces por un momento.', cond('26') },
-    firme_incapacitar = { 'Firme', 'Inmune a dormir, aterrar, silenciar y convertir en oveja por un momento.', cond('26') },
-    -- La Voz del Pozo (server/scripts/raid/voz.lua): la deuda de memoria con su número, el embargo y el préstamo
-    deuda = { 'Deuda de memoria', 'Lo que la Voz te prestó. Se paga en un refugio (12 por segundo).\nA 60, aura de ceniza; a 100, Embargado.', cond('11'), GRIS },
-    embargado = { 'Embargado', 'Sin hechizos: la Voz cobra lo que debías. Solo el ataque básico.', cond('22'), ROJO },
-    prestamo = { 'Préstamo', '+25 % de daño y curación. La Acreedora lo apunta.', cond('12') },
-    firme_desplazar = { 'Firme', 'Inmune a que te arrastren o te teletransporten por un momento.', cond('26') },
-    -- beneficios
-    prisa = { 'Prisa', 'Te mueves más rápido.', cond('06') },
-    invisible = { 'Invisible', 'Los monstruos no te ven.', cond('12') },
-    zona_segura = { 'Zona segura', 'Aquí nadie puede atacarte.', cond('14') },
-    luz_portador = { 'Luz del Portador', '+10 % de experiencia de monstruos para ti y tu grupo.', cond('12') },
-    -- estandartes del gremio (server/scripts/gremios/valor.lua)
-    gremio_brasa = { 'Brasa del Faro', 'Estandarte de tu gremio: +5 % de experiencia de monstruos.', cond('12') },
-    gremio_mano = { 'Mano del Gremio', 'Estandarte de tu gremio: +10 % de experiencia de oficio y a veces un material de más al recolectar.', cond('12') },
-    gremio_bolsa = { 'Bolsa Común', 'Estandarte de tu gremio: el viaje de la Liga del Puerto cuesta un 10 % menos.', cond('12') },
-    -- 0.7: sets de equipo, frascos y descanso (server/scripts/equipo/bufos.lua)
-    set_faro = { 'Set del Faro', 'Heroica y Crisol, mismas piezas de armadura.\n(2) +4 % de vida o man• m•ximo\n(4) +1 a tu habilidad principal (placas: +1 escudo y armadura)', { objeto = 39147 } },
-    set_farero = { 'Set del Primer Farero', 'Raid del Primer Farero.\n(2) +5 % de vida y man• m•ximos\n(4) +2 a tu habilidad principal (cuero: +3 % de velocidad; placas: +2 escudo y -3 % de da¡o)', { objeto = 28719 } },
-    frasco_vigor = { 'Frasco de Vigor', '+5 % de vida m•xima. Se conserva al morir.', { objeto = 5885 } },
-    frasco_claridad = { 'Frasco de Claridad', '+5 % de man• m•ximo y m•s regeneraci£n de man•. Se conserva al morir.', { objeto = 6558 } },
-    frasco_acierto = { 'Frasco del Acierto', '+1 a tu habilidad principal. Se conserva al morir.', { objeto = 9112 } },
-    descanso = { 'Descansado', '+50 % de experiencia de monstruos hasta gastar la reserva. Se llena desconectado en una ciudad o en tu casa.', { objeto = 2394 } },
-    montado = { 'Montado', 'Vas un 20 % más rápido. No puedes atacar ni lanzar hechizos.', hechizo(23) },
-    escudo_arcano = { 'Escudo Arcano', 'El daño se descuenta de tu maná en vez de tu vida.', hechizo(8) },
-    muro_escudos = { 'Muro de Escudos', 'Recibes la mitad del daño.', hechizo(2) },
-    regeneracion = { 'Regeneración', 'Recuperas vida cada 2 segundos.', hechizo(4) },
-    floracion = { 'Floración', 'Recuperas vida cada 1,5 segundos.', hechizo(16) },
-    corteza = { 'Corteza Protectora', 'Una corteza absorbe el daño que recibes.', hechizo(17) },
-    corteza_ligera = { 'Corteza Ligera', 'Te mueves más rápido mientras dura la corteza.', hechizo(17) },
-    golpe_escudo = { 'Golpe de Escudo', 'Tu escudo absorbe el daño que recibes.', hechizo(12) },
-    cargas_arcanas = { 'Cargas Arcanas', 'Cada carga: +20 % de daño y +50 % de coste a Descarga Arcana.', hechizo(21) },
-    comida_regen = { 'Caldo de huesos', 'Recuperas 8 de vida cada 2 segundos.', { objeto = 9079 } },
-    comida_vigor = { 'Asado del cazador', '+10 % de vida máxima.', { objeto = 22187 } },
-    -- del propio cliente (fijarLocal): no los manda el opcode 121
-    autobotin = { 'Botín automático', 'Lo que sueltan las criaturas va directo a tu mochila.\nClic para apagarlo.',
-                  { imagen = '/images/game/hud/iconos/botin', chico = true } },
-    correo = { 'Cartas sin leer', '', { imagen = '/game_correo/images/sobre', pixel = true } },
-}
 -- Al hacer clic en el ícono de un estado local
 local CLIC = {
     autobotin = function() if modules.game_autobotin then modules.game_autobotin.alternar() end end,
 }
-local DESCONOCIDO = { 'Efecto', '', cond('12'), GRIS }
+
+-- clave del servidor -> nombre, qué hace, ícono, color del borde (solo perjuicios) y de dónde viene (8-nov: la ficha del
+-- tooltip lo enseña todo; corelib/ui/tooltip.lua, UIWidget:setFicha)
+local TIBIA = 'Golpes o hechizos de criaturas y jugadores'
+local PVP = 'PvP dinámico: pelear contra jugadores'
+local ESTADOS = {
+    -- perjuicios
+    veneno = { 'Envenenado', 'Pierdes vida poco a poco por daño de tierra.', cond('00'), VERDE, TIBIA },
+    fuego = { 'Ardiendo', 'Pierdes vida poco a poco por daño de fuego.', cond('01'), NARANJA, TIBIA },
+    energia = { 'Electrizado', 'Pierdes vida poco a poco por daño de energía.', cond('02'), AZUL, TIBIA },
+    sangrado = { 'Sangrando', 'Pierdes vida poco a poco por una herida abierta.', cond('15'), ROJO, TIBIA },
+    ahogo = { 'Ahogándote', 'Te falta el aire: pierdes vida mientras sigas así.', cond('08'), AZUL, 'Estar bajo el agua sin aire' },
+    congelacion = { 'Congelado', 'Pierdes vida poco a poco por daño de hielo.', cond('09'), AZUL, TIBIA },
+    deslumbrado = { 'Deslumbrado', 'Pierdes vida poco a poco por daño sagrado.', cond('10'), ACENTO, TIBIA },
+    maldicion = { 'Maldito', 'Pierdes cada vez más vida por daño de muerte.', cond('11'), GRIS, TIBIA },
+    lentitud = { 'Ralentizado', 'Te mueves más despacio (o no te mueves si te aturdieron).', cond('05'), ACENTO, TIBIA },
+    inmovil = { 'Inmovilizado', 'No puedes moverte.', cond('19'), ACENTO, TIBIA },
+    miedo = { 'Aterrado', 'Huyes sin control.', cond('20'), ACENTO, TIBIA },
+    borracho = { 'Borracho', 'Te cuesta caminar en línea recta.', cond('03'), ACENTO, 'Bebida o golpe que marea' },
+    pz_bloqueado = { 'Marcado', 'Atacaste a otro jugador: no puedes entrar en zona segura ni salir del juego.', cond('13'), ROJO, 'Atacar a otro jugador' },
+    en_combate = { 'En combate', 'No regeneras vida ni puedes usar la piedra de hogar hasta pasar 10 s sin pelear.', cond('07'), GRIS, 'Dar o recibir un golpe' },
+    -- PvP dinámico (server/scripts/pvp/dinamico.lua)
+    agotamiento = { 'Agotamiento', 'La pelea contra jugadores se alarga: las curas que recibes rinden menos.', cond('24'), ROJO, PVP },
+    herida = { 'Herida', 'Las curas que recibes rinden un 25 % menos.', cond('21'), ROJO, PVP },
+    huida = { 'Sin escapatoria', 'Peleaste con otro jugador: no puedes entrar en zona segura, cambiar de piso ni viajar.', cond('13'), ROJO, PVP },
+    firme_aturdir = { 'Firme', 'Inmune a los aturdimientos por un momento.', cond('26'), nil, 'Te aturdieron hace poco (PvP)' },
+    firme_raiz = { 'Firme', 'Inmune a las raíces por un momento.', cond('26'), nil, 'Te enraizaron hace poco (PvP)' },
+    firme_incapacitar = { 'Firme', 'Inmune a dormir, aterrar, silenciar y convertir en oveja por un momento.', cond('26'), nil, 'Te incapacitaron hace poco (PvP)' },
+    firme_desplazar = { 'Firme', 'Inmune a que te arrastren o te teletransporten por un momento.', cond('26'), nil, 'Te desplazaron hace poco (PvP)' },
+    -- La Voz del Pozo (server/scripts/raid/voz.lua): la deuda de memoria con su número, el embargo y el préstamo
+    deuda = { 'Deuda de memoria', 'Lo que la Voz te prestó. Se paga en un refugio (12 por segundo). A 60, aura de ceniza; a 100, Embargado.', cond('11'), GRIS, 'La Voz del Pozo (raid)' },
+    embargado = { 'Embargado', 'Sin hechizos: la Voz cobra lo que debías. Solo el ataque básico.', cond('22'), ROJO, 'La Voz del Pozo: deuda a 100' },
+    prestamo = { 'Préstamo', '+25 % de daño y curación. La Acreedora lo apunta en tu deuda.', cond('12'), nil, 'La Acreedora (La Voz del Pozo)' },
+    -- Monje del Eco (server/scripts/clases/monje.lua)
+    disperso = { 'Disperso', 'Tu espíritu se quedó sin Concentración: no puedes manifestarlo hasta que pase.', { hab = 'Manifestar' }, ACENTO, 'El espíritu llegó a 0 de Concentración' },
+    -- Umbral de Brasa (server/scripts/umbral/brasa.lua)
+    brasa = { 'Brasa', 'Carga de la Grieta: sube al raso (menos si vas en grupo). A 10 se desborda: pierdes un 25 % de vida y quema a los de al lado. Descárgala en una linterna de contención.', cond('01'), NARANJA, 'Andar al raso por el Umbral de Brasa' },
+    -- beneficios
+    prisa = { 'Prisa', 'Te mueves más rápido.', cond('06'), nil, 'Un hechizo o una poción de prisa' },
+    invisible = { 'Invisible', 'Los monstruos no te ven.', cond('12'), nil, 'Un hechizo o un objeto' },
+    zona_segura = { 'Zona segura', 'Aquí nadie puede atacarte.', cond('14'), nil, 'El lugar donde estás' },
+    luz_portador = { 'Luz del Portador', '+10 % de experiencia de monstruos para ti y tu grupo.', cond('12'), nil, 'El Portador de Luz' },
+    templado = { 'Templado', 'Los monstruos del Umbral te hacen un 15 % menos de daño.', { objeto = 22724 }, nil, 'Descargar la brasa en una linterna de contención' },
+    tenacidad = { 'Tenacidad', 'Tu gremio tiene menos gente dentro que el más grande: más Templanza (aguantas mejor el control).', cond('12'), nil, 'Prueba de la Llama (Custodias)' },
+    -- estandartes del gremio (server/scripts/gremios/valor.lua)
+    gremio_brasa = { 'Brasa del Faro', '+5 % de experiencia de monstruos.', cond('12'), nil, 'Estandarte de tu gremio' },
+    gremio_mano = { 'Mano del Gremio', '+10 % de experiencia de oficio y a veces un material de más al recolectar.', cond('12'), nil, 'Estandarte de tu gremio' },
+    gremio_bolsa = { 'Bolsa Común', 'El viaje de la Liga del Puerto cuesta un 10 % menos.', cond('12'), nil, 'Estandarte de tu gremio' },
+    -- 0.7: sets de equipo, frascos y descanso (server/scripts/equipo/bufos.lua)
+    set_faro = { 'Set del Faro', '(2) +4 % de vida o maná máximo.\n(4) +1 a tu habilidad principal (placas: +1 escudo y armadura).', { objeto = 39147 }, nil, 'Equipo de Heroica y Crisol: mismas piezas de armadura' },
+    set_farero = { 'Set del Primer Farero', '(2) +5 % de vida y maná máximos.\n(4) +2 a tu habilidad principal (cuero: +3 % de velocidad; placas: +2 escudo y -3 % de daño).', { objeto = 28719 }, nil, 'Equipo de la raid del Primer Farero' },
+    frasco_vigor = { 'Frasco de Vigor', '+5 % de vida máxima. Se conserva al morir.', { objeto = 5885 }, nil, 'Frasco de alquimia' },
+    frasco_claridad = { 'Frasco de Claridad', '+5 % de maná máximo y más regeneración de maná. Se conserva al morir.', { objeto = 6558 }, nil, 'Frasco de alquimia' },
+    frasco_acierto = { 'Frasco del Acierto', '+1 a tu habilidad principal. Se conserva al morir.', { objeto = 9112 }, nil, 'Frasco de alquimia' },
+    descanso = { 'Descansado', '+50 % de experiencia de monstruos hasta gastar la reserva.', { objeto = 2394 }, nil, 'Estar desconectado en una ciudad o en tu casa' },
+    montado = { 'Montado', 'Vas un 20 % más rápido. No puedes atacar ni lanzar hechizos.', hechizo(23), nil, 'Tu montura' },
+    escudo_arcano = { 'Escudo Arcano', 'El daño se descuenta de tu maná en vez de tu vida.', hechizo(8), nil, 'Hechizo del Hechicero' },
+    muro_escudos = { 'Muro de Escudos', 'Recibes la mitad del daño.', hechizo(2), nil, 'Hechizo del Guardián' },
+    regeneracion = { 'Regeneración', 'Recuperas vida cada 2 segundos.', hechizo(4), nil, 'Hechizo del Druida' },
+    floracion = { 'Floración', 'Recuperas vida cada 1,5 segundos.', hechizo(16), nil, 'Hechizo del Druida' },
+    corteza = { 'Corteza Protectora', 'Una corteza absorbe el daño que recibes.', hechizo(17), nil, 'Hechizo del Druida' },
+    corteza_ligera = { 'Corteza Ligera', 'Te mueves más rápido mientras dura la corteza.', hechizo(17), nil, 'Talento del Druida' },
+    golpe_escudo = { 'Golpe de Escudo', 'Tu escudo absorbe el daño que recibes.', hechizo(12), nil, 'Habilidad del Guardián' },
+    cargas_arcanas = { 'Cargas Arcanas', 'Cada carga: +20 % de daño y +50 % de coste a Descarga Arcana.', hechizo(21), nil, 'Descarga Arcana (Hechicero)' },
+    -- escudos de talentos y habilidades (server/scripts/talentos/efectos.lua, Talentos.escudo)
+    coral = { 'Coral', 'Un escudo absorbe el daño que recibes.', { hab = 'Coral' }, nil, 'Canción del Bardo' },
+    escudo_eco = { 'Escudo del Eco', 'Un escudo absorbe el daño que recibes.', { hab = 'Escudo del Eco' }, nil, 'Habilidad del Monje del Eco' },
+    ultimo_bastion = { 'Último Bastión', 'Bajaste del 30 % de vida: un escudo absorbe el daño que recibes.', hechizo(12), nil, 'Talento del Guardián' },
+    ultimo_verso = { 'Último Verso', 'Bajaste del 30 % de vida: un escudo absorbe el daño que recibes.', hechizo(12), nil, 'Talento del Bardo' },
+    reflejos_duelo = { 'Reflejos de Duelo', 'Bajaste del 30 % de vida: un escudo absorbe el daño que recibes.', hechizo(12), nil, 'Talento del Gunslinger' },
+    escudo = { 'Escudo', 'Un escudo absorbe el daño que recibes.', hechizo(12), nil, 'Un talento' },
+    comida_regen = { 'Caldo de huesos', 'Recuperas 8 de vida cada 2 segundos.', { objeto = 9079 }, nil, 'Comida de la Cocina' },
+    comida_vigor = { 'Asado del cazador', '+10 % de vida máxima.', { objeto = 22187 }, nil, 'Comida de la Cocina' },
+    -- del propio cliente (fijarLocal): no los manda el opcode 121
+    autobotin = { 'Botín automático', 'Lo que sueltan las criaturas va directo a tu mochila.',
+                  { imagen = '/images/game/hud/iconos/botin', chico = true }, nil, 'Tu opción de botín (clic para apagarlo)' },
+    correo = { 'Cartas sin leer', '', { imagen = '/game_correo/images/sobre', pixel = true }, nil, 'Correo de la Liga del Puerto' },
+}
+-- Escudos que absorben daño: el número extra es lo que aún absorben
+local ESCUDOS = { corteza = true, golpe_escudo = true, coral = true, escudo_eco = true, ultimo_bastion = true,
+    ultimo_verso = true, reflejos_duelo = true, escudo = true, floracion = true }
+local DESCONOCIDO = { 'Efecto', '', cond('12'), GRIS, nil }
 
 estadosController = Controller:new()
 
@@ -106,34 +126,65 @@ local function texto(ms)
     return math.ceil(s / 3600) .. ' h'
 end
 
-local function tooltip(e, resta)
+-- «Quedan 1 min 05 s»
+local function quedan(resta)
+    local s = math.ceil(resta / 1000)
+    if s < 60 then
+        return s .. ' s'
+    elseif s < 3600 then
+        return math.floor(s / 60) .. ' min ' .. string.format('%02d', s % 60) .. ' s'
+    end
+    return math.floor(s / 3600) .. ' h ' .. string.format('%02d', math.floor(s / 60) % 60) .. ' min'
+end
+
+-- Ficha del tooltip: qué es (nombre y si es beneficio o perjuicio), qué hace, el dato del momento (escudo, cargas,
+-- piezas...), cuánto le queda y de dónde viene.
+local function ficha(e, resta)
     local d = ESTADOS[e.clave] or DESCONOCIDO
+    local f = { titulo = d[1], texto = d[2] }
+    if not ESTADOS[e.clave] then
+        f.titulo = (e.clave:gsub('_', ' '):gsub('^%l', string.upper))
+    end
+    if e.c == 'b' then
+        f.sub, f.subColor = 'Beneficio', VERDE
+    elseif e.c == 'p' then
+        f.sub, f.subColor = 'Perjuicio', C.errorText
+    else
+        f.sub, f.subColor = 'Estado', GRIS
+    end
     if e.clave == 'correo' then
         local n = tonumber(e.extra) or 1
-        return n == 1 and '1 carta sin leer: ve a un buzón de la Liga' or (n .. ' cartas sin leer: ve a un buzón de la Liga')
+        f.texto = (n == 1 and 'Tienes 1 carta' or ('Tienes ' .. n .. ' cartas')) .. ' sin leer. Ve a un buzón de la Liga para leerlas.'
     end
-    local t = d[1]
-    if d[2] ~= '' then
-        t = t .. '\n' .. d[2]
-    end
-    if e.extra and (e.clave == 'corteza' or e.clave == 'golpe_escudo') then
-        t = t .. '\nAbsorbe ' .. e.extra .. ' de daño más.'
-    elseif e.extra and e.clave == 'cargas_arcanas' then
-        t = t .. '\nCargas: ' .. e.extra .. ' de 4.'
-    elseif e.extra and e.clave:sub(1, 4) == 'set_' then
-        t = t .. '\nLlevas ' .. e.extra .. ' de 4 piezas.'
-    elseif e.extra and e.clave == 'descanso' then
-        t = t .. '\nTe queda el ' .. e.extra .. ' % de la reserva.'
-    elseif e.extra and e.clave == 'deuda' then
-        t = t .. '\nDebes ' .. e.extra .. ' de 100.'
-    elseif e.extra and e.clave == 'agotamiento' then
-        t = t .. '\nCuras: -' .. e.extra .. ' %.'
+    local x = e.extra
+    if x and ESCUDOS[e.clave] then
+        f.extra = 'Absorbe ' .. x .. ' de daño más.'
+    elseif x and e.clave == 'cargas_arcanas' then
+        f.extra = 'Cargas: ' .. x .. ' de 4.'
+    elseif x and e.clave:sub(1, 4) == 'set_' then
+        f.extra = 'Llevas ' .. x .. ' de 4 piezas.'
+    elseif x and e.clave == 'descanso' then
+        f.extra = 'Te queda el ' .. x .. ' % de la reserva.'
+    elseif x and e.clave == 'deuda' then
+        f.extra = 'Debes ' .. x .. ' de 100.'
+    elseif x and e.clave == 'agotamiento' then
+        f.extra = 'Tus curas: -' .. x .. ' %.'
+    elseif x and e.clave == 'brasa' then
+        f.extra = 'Llevas ' .. (string.format('%.1f', x / 10):gsub('%.0$', ''):gsub('%.', ',')) .. ' de 10 puntos.'
+    elseif x and e.clave == 'tenacidad' then
+        f.extra = '+' .. x .. ' % de Templanza.'
     end
     if resta >= 0 then
-        local s = math.ceil(resta / 1000)
-        t = t .. '\n' .. (s < 60 and ('Quedan ' .. s .. ' s') or ('Quedan ' .. math.floor(s / 60) .. ' min ' .. (s % 60) .. ' s'))
+        f.etiqueta = quedan(resta)
     end
-    return t
+    f.meta = d[5] and ('Origen: ' .. d[5]) or nil
+    if resta < 0 and e.clave ~= 'correo' and e.clave ~= 'autobotin' then
+        f.meta = (f.meta and (f.meta .. '\n') or '') .. 'Sin tiempo: dura mientras siga la causa.'
+    end
+    if CLIC[e.clave] then
+        f.aviso, f.avisoColor = 'Clic para apagarlo.', GRIS
+    end
+    return f
 end
 
 local function pintarIcono(w, e)
@@ -147,9 +198,10 @@ local function pintarIcono(w, e)
     else
         c.objeto:hide()
         c.imagen:show()
-        if ic.hechizo then
+        local hab = ic.hab and SpellInfo.Default[ic.hab]
+        if ic.hechizo or hab then
             c.imagen:setImageSource(SpelllistSettings.Default.iconFile)
-            c.imagen:setImageClip(Spells.getImageClip(ic.hechizo, 'Default'))
+            c.imagen:setImageClip(Spells.getImageClip(hab and hab.clientId or ic.hechizo, 'Default'))
         else
             c.imagen:setImageSource(ic.imagen)
         end
@@ -188,8 +240,10 @@ local function avanzar()
                 else
                     w:setOpacity(1)
                 end
-                if w:isHovered() then
-                    w:setTooltip(tooltip(e, resta))
+                local seg = resta >= 0 and math.ceil(resta / 1000) or -1
+                if w:isHovered() and w.segFicha ~= seg then
+                    w.segFicha = seg
+                    w:setFicha(ficha(e, resta))
                 end
             end
         end
@@ -251,7 +305,7 @@ local function colocarFila(fila, estados, max)
         x = x + PASO
         ancho = math.max(ancho, x - 4)
         pintarIcono(w, e)
-        w:setTooltip(tooltip(e, e.fin and math.max(0, e.fin - g_clock.millis()) or -1))
+        w:setFicha(function() return ficha(e, e.fin and math.max(0, e.fin - g_clock.millis()) or -1) end)
         if CLIC[e.clave] then
             w:setPhantom(false)
             w.onClick = CLIC[e.clave]

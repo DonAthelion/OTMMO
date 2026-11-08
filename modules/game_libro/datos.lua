@@ -446,6 +446,11 @@ LIBRO_DATOS = {
         texto = '6 s: cada segundo, un disparo (60 %) a cada enemigo a 3 casillas, una bala por disparo.' },
     ['Tormenta de Plomo'] = { tipo = 'Ataque', rama = true,
         texto = '3 s: 20 disparos (50 %) repartidos entre los enemigos a 4 casillas, sin gastar balas.' },
+    -- PvP dinámico (5/6-nov): escapes del Druida (clases/druida.lua) y del Brujo (clases/brujo.lua)
+    ['Salto del Ciervo'] = { tipo = 'Movilidad',
+        texto = 'Te quitas las ralentizaciones y vas un 40 % más rápido durante 4 segundos. No rompe raíces ni aturdidos.' },
+    ['Paso Gris'] = { tipo = 'Movilidad',
+        texto = 'Te deshaces en ceniza y reapareces hasta 5 casillas hacia donde miras, en el mismo piso y sin cruzar muros. No sirve si estás inmovilizado.' },
     -- Monje del Eco (7-nov; server/scripts/clases/monje.lua). «Espíritu»: solo con el espíritu manifestado (Manifestar).
     -- Con el espíritu guardado, los golpes de puño cargan Concentración.
     ['Manifestar'] = { tipo = 'Espíritu',

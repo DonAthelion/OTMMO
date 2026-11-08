@@ -156,6 +156,23 @@ local function icono(widget, s)
     widget:setImageClip(Spells.getImageClip(s.clientId, 'Default'))
 end
 
+local function alcance(s, d)
+    if s.range and s.range > 0 then
+        return s.range == 1 and 'cuerpo a cuerpo' or (s.range .. ' casillas')
+    end
+    return d.area and 'a tu alrededor' or 'en ti'
+end
+
+local function cifra(d)
+    local c = d.cifra
+    if not c then
+        return nil
+    end
+    local l = nivel()
+    local a, b = math.floor(c[1] + c[2] * l), math.floor(c[3] + c[4] * l)
+    return 'A tu nivel: ' .. (a == b and a or (a .. ' a ' .. b)) .. ' de ' .. c[5]
+end
+
 local function dato(clave, valor)
     local w = g_ui.createWidget('LibroDato', ventana.ficha.datos)
     w.clave:setText(clave)
@@ -178,18 +195,12 @@ local function mostrarFicha(s)
     f.datos:destroyChildren()
     dato('Maná', tostring(s.mana))
     dato('Recarga', segundos(s.exhaustion))
-    dato('Alcance', s.range and s.range > 0 and (s.range == 1 and 'cuerpo a cuerpo' or (s.range .. ' casillas')) or (d.area and 'a tu alrededor' or 'en ti'))
+    dato('Alcance', alcance(s, d))
     dato('Nivel', tostring(s.level))
     dato('Palabras', s.words)
     f.texto:setText(d.texto or '')
-    local c = d.cifra
-    if c then
-        local l = nivel()
-        local a, b = math.floor(c[1] + c[2] * l), math.floor(c[3] + c[4] * l)
-        f.cifra:setText('A tu nivel: ' .. (a == b and a or (a .. ' a ' .. b)) .. ' de ' .. c[5] .. ' (los talentos lo suben).')
-    else
-        f.cifra:setText('')
-    end
+    local c = cifra(d)
+    f.cifra:setText(c and (c .. ' (los talentos lo suben).') or '')
     local tecla = enBarra(s.words)
     if motivo then
         f.estado:setText(motivo .. '.')
@@ -201,6 +212,36 @@ local function mostrarFicha(s)
         f.estado:setText('No está en tu barra: arrástrala o usa clic derecho.')
         f.estado:setColor(APAGADO)
     end
+end
+
+-- Ficha de una habilidad para los tooltips de la barra de acción (8-nov): los mismos textos (datos.lua) y las mismas
+-- cuentas que la ficha del libro. s = entrada de SpellInfo.Default. Devuelve la tabla de UIWidget:setFicha.
+function fichaHechizo(s)
+    if not s or not s.name then
+        return nil
+    end
+    local d = LIBRO_DATOS[s.name] or {}
+    local meta = {}
+    if (s.mana or 0) > 0 then
+        meta[#meta + 1] = 'Maná ' .. s.mana
+    end
+    meta[#meta + 1] = 'Recarga ' .. segundos(s.exhaustion or 0)
+    local a = alcance(s, d)
+    meta[#meta + 1] = a:sub(1, 1):upper() .. a:sub(2)
+    meta[#meta + 1] = 'Nivel ' .. s.level
+    for i, m in ipairs(meta) do
+        meta[i] = m:gsub(' ', '\160') -- espacio duro: «Recarga 8 s» no se parte (corelib/ui/tooltip.lua)
+    end
+    local motivo = bloqueo(s)
+    local c = cifra(d)
+    return {
+        titulo = s.name,
+        sub = (d.tipo or 'Habilidad') .. '  \183  ' .. (d.carga and ('carga de ' .. segundos(d.carga)) or 'instantánea'),
+        texto = d.texto,
+        extra = c and (c .. '.') or nil,
+        meta = table.concat(meta, '  \183  '),
+        aviso = motivo and motivo ~= '' and (motivo:sub(1, 1):upper() .. motivo:sub(2) .. '.') or nil,
+    }
 end
 
 -- Asignar a la barra ---------------------------------------------------------------------------------------------------

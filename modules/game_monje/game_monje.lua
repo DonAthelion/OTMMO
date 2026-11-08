@@ -79,8 +79,22 @@ local function pintar()
     hud.estado:setText(texto)
     hud.estado:setColor(color)
     local nombre = st.rama == 'chispa' and 'Chispa' or (RAMA[st.rama] .. ' · ' .. ETAPA[st.etapa])
-    hud:setTooltip(string.format('Concentración %d / %d\nEspíritu: %s\nFuera la gasta cada segundo; guardado la recuperas. '
-        .. 'Hacen falta 25 para manifestarlo.', st.c, st.max, nombre))
+    -- (el marco es phantom: la ficha va en la barra, que sí recibe el ratón). Solo se rehace si cambia lo que dice.
+    local disperso = st.estado == 'D' and math.ceil(math.max(0, st.disperso - (g_clock.millis() - st.desde)) / 1000) or 0
+    local clave = st.c .. '/' .. st.max .. nombre .. texto:sub(1, 4) .. disperso
+    hud:setTooltip(nil)
+    if hud.barra.fichaClave ~= clave then
+        hud.barra.fichaClave = clave
+        hud.barra:setFicha({
+            titulo = 'Concentración', etiqueta = string.format('%d / %d', st.c, st.max),
+            sub = 'Espíritu: ' .. nombre .. '  \183  ' .. texto:lower():gsub(' [%d,]+ s$', ''),
+            texto = 'El recurso del Monje (no es maná). Con el espíritu fuera baja cada segundo; guardado se recupera '
+                .. '(más rápido fuera de combate) y tus golpes de puño la cargan. Hacen falta 25 para manifestarlo.',
+            extra = disperso > 0 and ('Disperso: llegó a 0 y se guardó solo. Podrás sacarlo en ' .. disperso .. ' s.') or nil,
+            meta = 'Las habilidades de rama solo salen con el espíritu fuera.',
+        })
+    end
+
     pintarForma()
 end
 

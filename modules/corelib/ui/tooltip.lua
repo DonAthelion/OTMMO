@@ -21,6 +21,7 @@ end
 local toolTipLabel
 local SpecialToolTipLabel
 local currentHoveredWidget
+local fichaLabel -- ficha (tooltip con estructura): ver g_tooltip.displayFicha
 
 -- private functions
 local function moveToolTip(first)
@@ -76,8 +77,168 @@ local function moveSpecialToolTip(first)
     SpecialToolTipLabel:setPosition(pos)
 end
 
+-- Ficha (8-nov): mismo GameTooltip (surface, borde 1 px) con estructura: título, etiqueta a la derecha, una línea de
+-- tipo en el acento, el «qué hace» con ajuste de línea y una línea de datos apagada. La usan la barra de acción
+-- (habilidades y objetos) y los estados de arriba a la izquierda (game_estados).
+--   widget:setFicha(f)  f = tabla o función que la devuelve (se llama al entrar el ratón: los datos salen al día)
+--   f = { titulo, etiqueta, sub, subColor, texto, extra, meta, aviso, avisoColor }
+local FICHA_ANCHO, FICHA_PAD = 280, 12
+
+local function colocarJunto(w)
+    local pos = g_window.getMousePosition()
+    local windowSize = g_window.getSize()
+    local size = w:getSize()
+    pos.x = pos.x + 1
+    pos.y = pos.y + 1
+    if windowSize.width - (pos.x + size.width) < 10 then
+        pos.x = pos.x - size.width - 3
+    else
+        pos.x = pos.x + 10
+    end
+    if windowSize.height - (pos.y + size.height) < 10 then
+        pos.y = pos.y - size.height - 3
+    else
+        pos.y = pos.y + 10
+    end
+    w:setPosition(pos)
+end
+
+local function moveFicha()
+    if fichaLabel and fichaLabel:isVisible() then
+        colocarJunto(fichaLabel)
+    end
+end
+
+-- El ajuste de línea de OTClient (Font::wrapText) no vuelve a cero tras un «\n» y no mide como el dibujo: la ficha
+-- parte las líneas aquí, midiendo cada una con un rótulo oculto de la misma fuente (lo que mide es lo que se pinta).
+-- «\160» (espacio duro) une palabras que no deben separarse («Nivel 10»); al pintar vuelve a ser un espacio.
+local sondas = {}
+local function medir(fuente, tam, s)
+    local k = fuente .. tam
+    local l = sondas[k]
+    if not l then
+        l = g_ui.createWidget('UILabel', rootWidget)
+        l:hide()
+        l:setPhantom(true)
+        pcall(function() l:setTTFFont(fuente, tam, 0, '#00000000') end)
+        l:setTextAutoResize(true)
+        sondas[k] = l
+    end
+    l:setText(s)
+    return l:getTextSize().width
+end
+
+local function partir(texto, fuente, tam, ancho)
+    local lineas = {}
+    for parrafo in (texto .. '\n'):gmatch('(.-)\n') do
+        local linea = ''
+        for palabra in parrafo:gmatch('%S+') do
+            local prueba = linea == '' and palabra or (linea .. ' ' .. palabra)
+            if linea ~= '' and medir(fuente, tam, prueba:gsub('\160', ' ')) > ancho then
+                lineas[#lineas + 1] = linea
+                linea = palabra
+            else
+                linea = prueba
+            end
+        end
+        lineas[#lineas + 1] = linea
+    end
+    return (table.concat(lineas, '\n'):gsub('\160', ' '))
+end
+
+-- Una línea (o párrafo) de la ficha: ancho fijo; el alto sale del texto ya partido.
+local function fichaTexto(texto, fuente, tam, color, y, ancho)
+    local l = g_ui.createWidget('UILabel', fichaLabel)
+    l:setPhantom(true)
+    l:setTextAlign(AlignTopLeft)
+    pcall(function() l:setTTFFont(fuente, tam, 0, '#00000000') end)
+    l:setColor(color)
+    l:addAnchor(AnchorTop, 'parent', AnchorTop)
+    l:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+    l:setMarginTop(y)
+    l:setMarginLeft(FICHA_PAD)
+    l:setTextAutoResize(true)
+    l:setText(partir(tostring(texto), fuente, tam, ancho))
+    return l:getHeight()
+end
+
+local function vacio(t)
+    return t == nil or t == false or t == ''
+end
+
+function g_tooltip.displayFicha(f, refresco)
+    if type(f) == 'function' then
+        local ok, r = pcall(f)
+        f = ok and r or nil
+    end
+    if type(f) ~= 'table' or vacio(f.titulo) or not fichaLabel then
+        return false
+    end
+    local C = OtmmoTheme.color
+    local ancho = FICHA_ANCHO - 2 * FICHA_PAD
+    fichaLabel:destroyChildren()
+    local y = FICHA_PAD - 2
+    local etiqueta = 0
+    if not vacio(f.etiqueta) then
+        local e = g_ui.createWidget('UILabel', fichaLabel)
+        e:setPhantom(true)
+        pcall(function() e:setTTFFont(OTMMO_TOOLTIP.font, 11, 0, '#00000000') end)
+        e:setColor(C.text2)
+        e:setTextAutoResize(true)
+        e:setText(f.etiqueta)
+        e:addAnchor(AnchorTop, 'parent', AnchorTop)
+        e:addAnchor(AnchorRight, 'parent', AnchorRight)
+        e:setMarginTop(y + 2)
+        e:setMarginRight(FICHA_PAD)
+        etiqueta = e:getWidth() + 8
+    end
+    y = y + fichaTexto(f.titulo, OTMMO_TOOLTIP.fontStrong, 13, C.text, y, ancho - etiqueta)
+    if not vacio(f.sub) then
+        y = y + 2 + fichaTexto(f.sub, OTMMO_TOOLTIP.font, 11, f.subColor or C.accent, y + 2, ancho)
+    end
+    if not vacio(f.texto) then
+        y = y + 8 + fichaTexto(f.texto, OTMMO_TOOLTIP.font, 12, C.text, y + 8, ancho)
+    end
+    if not vacio(f.extra) then
+        y = y + 4 + fichaTexto(f.extra, OTMMO_TOOLTIP.font, 12, C.text, y + 4, ancho)
+    end
+    if not vacio(f.meta) then
+        y = y + 8 + fichaTexto(f.meta, OTMMO_TOOLTIP.font, 11, C.text2, y + 8, ancho)
+    end
+    if not vacio(f.aviso) then
+        y = y + 4 + fichaTexto(f.aviso, OTMMO_TOOLTIP.font, 11, f.avisoColor or C.warn, y + 4, ancho)
+    end
+    fichaLabel:resize(FICHA_ANCHO, y + FICHA_PAD - 2)
+    local yaVisible = fichaLabel:isVisible() -- al repintar no se vuelve a fundir (quedaría siempre a medias)
+    fichaLabel:show()
+    fichaLabel:raise()
+    if not (refresco and yaVisible) then
+        g_effects.fadeIn(fichaLabel, 100)
+    end
+    colocarJunto(fichaLabel)
+    connect(rootWidget, {
+        onMouseMove = moveFicha
+    })
+    return true
+end
+
+function g_tooltip.hideFicha()
+    if not fichaLabel then
+        return
+    end
+    removeEvent(fichaLabel.fadeEvent)
+    fichaLabel.fadeEvent = nil
+    fichaLabel:hide()
+    disconnect(rootWidget, {
+        onMouseMove = moveFicha
+    })
+end
+
 local function onWidgetDestroy(widget)
     if widget == currentHoveredWidget then
+        if widget.ficha then
+            g_tooltip.hideFicha()
+        end
         if widget.tooltip or widget.parseColoreDisplay then
             g_tooltip.hide()
         end
@@ -92,8 +253,11 @@ local function onWidgetHoverChange(widget, hovered)
     if hovered then
         g_tooltip.hide()
         g_tooltip.hideSpecial()
+        g_tooltip.hideFicha()
         currentHoveredWidget = nil
-        if widget.tooltip and not g_mouse.isPressed() then
+        if widget.ficha and not g_mouse.isPressed() and g_tooltip.displayFicha(widget.ficha) then
+            currentHoveredWidget = widget
+        elseif widget.tooltip and not g_mouse.isPressed() then
             g_tooltip.display(widget.tooltip)
             currentHoveredWidget = widget
         elseif widget.specialtooltip and not g_mouse.isPressed() then
@@ -111,6 +275,7 @@ local function onWidgetHoverChange(widget, hovered)
             if widget.specialtooltip then
                 g_tooltip.hideSpecial()
             end
+            g_tooltip.hideFicha()
             currentHoveredWidget = nil
         end
     end
@@ -182,6 +347,17 @@ function g_tooltip.init()
         SpecialToolTipLabel:hide()
         SpecialToolTipLabel:setPhantom(true)
     end)
+
+    addEvent(function()
+        fichaLabel = g_ui.createWidget('UIWidget', rootWidget)
+        fichaLabel:setId('fichaTooltip')
+        fichaLabel:setBackgroundColor(OTMMO_TOOLTIP.background)
+        fichaLabel:setBorderColor(OTMMO_TOOLTIP.border)
+        fichaLabel:setBorderWidth(1)
+        fichaLabel:setFocusable(false)
+        fichaLabel:hide()
+        fichaLabel:setPhantom(true)
+    end)
 end
 
 function g_tooltip.terminate()
@@ -194,6 +370,14 @@ function g_tooltip.terminate()
     currentHoveredWidget = nil
     toolTipLabel:destroy()
     toolTipLabel = nil
+    if fichaLabel then
+        fichaLabel:destroy()
+        fichaLabel = nil
+    end
+    for _, l in pairs(sondas) do
+        l:destroy()
+    end
+    sondas = {}
 
     g_tooltip = nil
 end
@@ -360,6 +544,17 @@ function UIWidget:removeTooltip()
     self.tooltip = nil
     self.specialtooltip = nil
     self.parseColoreDisplay = nil
+    self.ficha = nil
+end
+
+-- Ficha (ver g_tooltip.displayFicha). Con el ratón encima se repinta al momento (estados con cuenta atrás).
+function UIWidget:setFicha(f)
+    self.ficha = f
+    if currentHoveredWidget == self then
+        if not f or not g_tooltip.displayFicha(f, true) then
+            g_tooltip.hideFicha()
+        end
+    end
 end
 
 function UIWidget:getTooltip()

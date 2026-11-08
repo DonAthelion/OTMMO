@@ -629,10 +629,124 @@ end
 -- =       Tooltip    =
 -- =============================================*/
 --- Sets up the tooltip for a button
+-- OT-MMO 8-nov: habilidades y objetos con ficha (corelib/ui/tooltip.lua, UIWidget:setFicha). La de una habilidad sale
+-- del libro de hechizos (modules.game_libro.fichaHechizo: textos de game_libro/datos.lua y datos de SpellInfo); la de
+-- una poción, de OBJETO_FICHA. Se arma al pasar el ratón, así el nivel, el bloqueo y la recarga salen al día.
+
+-- Qué hace cada poción (server/canary/data/scripts/actions/items/potions.lua: las de OT-MMO curan un % del máximo).
+local ESPERA_POCION = 'Espera compartida entre pociones: 60 s en combate, 10 s fuera.'
+-- { nombre (el del cliente viene en inglés: appearances), qué hace, requisitos y espera }. Nombres de crafteo/crafteo.lua.
+local OBJETO_FICHA = {
+    [7876] = { 'Poción de vida pequeña', 'Recuperas un 15 % de tu vida máxima.', ESPERA_POCION },
+    [266] = { 'Poción de vida', 'Recuperas un 25 % de tu vida máxima.', 'Nivel 10. ' .. ESPERA_POCION },
+    [268] = { 'Poción de maná', 'Recuperas un 20 % de tu maná máximo.', ESPERA_POCION },
+    [236] = { 'Poción de vida fuerte', 'Recuperas de 250 a 350 de vida.', 'Guardián, Cazador y Monje de nivel 50. ' .. ESPERA_POCION },
+    [237] = { 'Poción de maná fuerte', 'Recuperas de 115 a 185 de maná.', 'Nivel 50. ' .. ESPERA_POCION },
+    [238] = { 'Gran poción de maná', 'Recuperas de 150 a 250 de maná.', 'Hechicero, Druida, Cazador y Monje de nivel 80. ' .. ESPERA_POCION },
+    [239] = { 'Gran poción de vida', 'Recuperas de 425 a 575 de vida.', 'Guardián de nivel 80. ' .. ESPERA_POCION },
+    [7642] = { 'Poción de espíritu fuerte', 'Recuperas de 250 a 350 de vida y de 100 a 200 de maná.', 'Cazador y Monje de nivel 80. ' .. ESPERA_POCION },
+    [7643] = { 'Poción de vida suprema', 'Recuperas de 650 a 850 de vida.', 'Guardián de nivel 130. ' .. ESPERA_POCION },
+    [23373] = { 'Poción de maná suprema', 'Recuperas de 425 a 575 de maná.', 'Hechicero y Druida de nivel 130. ' .. ESPERA_POCION },
+    [7644] = { 'Antídoto', 'Te quita el veneno.' },
+}
+
+-- (const.lua se carga después de este archivo: UseTypes se lee al usarla)
+local function textoUso(tipo)
+    local U = UseTypes
+    return ({
+        [U["UseOnYourself"]] = 'Se usa en ti',
+        [U["UseOnTarget"]] = 'Se usa en tu objetivo',
+        [U["SelectUseTarget"]] = 'Se usa con la mira',
+        [U["UseAtCursorPosition"]] = 'Se usa donde apunta el ratón',
+    })[tipo] or 'Se usa'
+end
+
+local function nombreObjeto(itemId)
+    local nombre = getItemNameById(itemId)
+    if nombre == 'this object' then
+        local tt = g_things.getThingType(itemId, ThingCategoryItem)
+        nombre = tt and tt:getName() or ''
+        if nombre == '' then
+            nombre = 'Objeto'
+        end
+    end
+    return nombre:sub(1, 1):upper() .. nombre:sub(2)
+end
+
+local function segundosFicha(ms)
+    local s = ms / 1000
+    return (s == math.floor(s) and tostring(math.floor(s)) or (string.format('%.1f', s):gsub('%.', ','))) .. ' s'
+end
+
+-- Recarga que le queda a una habilidad (spellCooldownCache) o nil
+local function recargaRestante(spellId)
+    local cd = spellId and spellCooldownCache[spellId]
+    local resta = cd and (cd.startTime + cd.exhaustion) - g_clock.millis() or 0
+    return resta > 0 and resta or nil
+end
+
+local function fichaDeBoton(button)
+    local cache = getButtonCache(button)
+    local tecla = cache.hotkey ~= nil and ('Tecla ' .. translateDisplayHotkey(cache.hotkey)) or 'Sin tecla'
+    local spellData = cache.spellData
+    local libro = modules.game_libro
+    if spellData and (cache.isSpell or cache.isRuneSpell) and libro and libro.fichaHechizo then
+        local f = libro.fichaHechizo(SpellInfo.Default[spellData.name] or spellData)
+        if f then
+            f.etiqueta = tecla
+            local resta = recargaRestante(spellData.id)
+            if resta and not f.aviso then
+                f.aviso = 'En recarga: ' .. segundosFicha(math.ceil(resta / 100) * 100) .. '.'
+                f.avisoColor = OtmmoTheme.color.text2
+            end
+            if cache.castParam and cache.castParam ~= '' then
+                f.extra = (f.extra and (f.extra .. '\n') or '') .. 'Sobre: ' .. cache.castParam
+            end
+            return f
+        end
+    end
+    if cache.actionType == UseTypes["chatText"] then
+        return { titulo = 'Decir', etiqueta = tecla, texto = '"' .. (cache.param or '') .. '"',
+                 meta = cache.sendAutomatic and 'Se envía solo' or 'Queda escrito en el chat: lo envías con Enter' }
+    end
+    if cache.actionType == UseTypes["specialAction"] then
+        local specialAction = getActionBarSpecialAction(cache.specialAction)
+        return { titulo = specialAction and specialAction.text or 'Acción', etiqueta = tecla }
+    end
+    if cache.actionType == UseTypes["passiveAbility"] then
+        return nil
+    end
+    local item = button.item and button.item:getItem()
+    if not item then
+        return nil
+    end
+    local id = item:getId()
+    local uso = textoUso(cache.actionType)
+    local nombre = nombreObjeto(id)
+    local f = { titulo = nombre, etiqueta = tecla }
+    local o = OBJETO_FICHA[id]
+    if o then
+        f.titulo, f.sub, f.texto, f.meta = o[1], 'Poción', o[2], o[3]
+    end
+    if cache.actionType == UseTypes["Equip"] then
+        f.sub = button.item:isChecked() and 'Puesto: clic para quitártelo' or 'Clic para equiparlo'
+    else
+        f.sub = (f.sub and (f.sub .. '  \183  ') or '') .. uso
+    end
+    local cuantos = player and player:getInventoryCount(cache.itemId, cache.upgradeTier) or 0
+    f.aviso = cuantos > 0 and ('Llevas ' .. cuantos) or 'No llevas ninguno'
+    f.avisoColor = cuantos > 0 and OtmmoTheme.color.text2 or OtmmoTheme.color.warn
+    return f
+end
+
 function setupButtonTooltip(button, isEmpty)
     if not g_game.isOnline() then
         return true
     end
+    if not button.item then
+        return true
+    end
+    button.item:setFicha(nil)
 
     local cache = getButtonCache(button)
     if isEmpty then
@@ -641,72 +755,16 @@ function setupButtonTooltip(button, isEmpty)
         local tooltip = "Casilla vacía (tecla: " .. hotkeyDesc .. ")"
         tooltip = tooltip .. "\nArrastra aquí un hechizo del libro (P) o un objeto de las bolsas (B)."
         tooltip = tooltip .. "\nClic derecho: asignar o cambiar la tecla."
-        if button.item then
-            button.item:setTooltip(tooltip)
-        end
+        button.item:setTooltip(tooltip)
         return true
     end
 
-    local actionDesc = ""
-    local spellData = cache.spellData
-    local function spellStatsTooltip(data)
-        if not data then
-            return ""
-        end
-        local cooldown = ((data.exhaustion or 0) / 1000)
-        local mana = data.mana or 0
-        return "Recarga:  " .. cooldown .. " s\n" .. "Maná:  " .. mana
-    end
-
-    if cache.actionType == UseTypes["chatText"] then
-        if not cache.isSpell then
-            actionDesc = 'Decir: "' .. lineBreaks(cache.param, 44, 36) .. '"\n'
-            actionDesc = actionDesc .. "Se envía solo:  " .. (cache.sendAutomatic and "sí" or "no")
-        else
-            actionDesc = Spells.getSpellNameByWords(spellData.words) .. "\n"
-            actionDesc = actionDesc .. "Palabras:  " .. cache.param .. "\n"
-            actionDesc = actionDesc .. spellStatsTooltip(spellData)
-        end
-    elseif cache.actionType == UseTypes["specialAction"] then
-        local specialAction = getActionBarSpecialAction(cache.specialAction)
-        actionDesc = specialAction and specialAction.text or "Unknown action"
-    elseif cache.actionType == UseTypes["passiveAbility"] then
-        actionDesc = "Gift of Life"
-    else
-        actionDesc = UseTypesTip[cache.actionType]
-        if actionDesc == nil then
-            actionDesc = "Use %s"
-        end
-
-        if cache.actionType == UseTypes["Equip"] and button.item then
-            local itemName = getItemNameById(button.item:getItem():getId()) ..
-                                 ((cache.upgradeTier and cache.upgradeTier > 0) and " (Tier " .. cache.upgradeTier ..
-                                     ")" or "")
-            actionDesc = tr(actionDesc, (button.item:isChecked() and "Quitarte" or "Equipar"), itemName)
-        elseif button.item and button.item:getItem() then
-            actionDesc = tr(actionDesc, getItemNameById(button.item:getItem():getId()))
-        end
-
-        local itemCount = player:getInventoryCount(button.cache.itemId, button.cache.upgradeTier)
-        actionDesc = actionDesc .. "\nCantidad:  " .. itemCount
-        if cache.isRuneSpell and spellData then
-            actionDesc = actionDesc .. "\n" .. spellStatsTooltip(spellData)
-        end
-    end
-
-    local hotkeyDesc = cache.hotkey ~= nil and cache.hotkey or "sin tecla"
-    local tooltip = ""
-
     if cache.actionType == UseTypes["passiveAbility"] then
-        tooltip = tooltip .. "\n\n Passive Ability:  " .. actionDesc
-        tooltip = tooltip .. "\n            Hotkeys:  " .. hotkeyDesc
-    else
-        tooltip = actionDesc .. "\nTecla:  " .. hotkeyDesc
+        button.item:setTooltip("Gift of Life\nTecla: " .. (cache.hotkey or "sin tecla"))
+        return true
     end
-
-    if button.item then
-        button.item:setTooltip(tooltip)
-    end
+    button.item:setTooltip(nil)
+    button.item:setFicha(function() return fichaDeBoton(button) end)
 end
 
 
