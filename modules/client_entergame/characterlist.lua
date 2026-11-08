@@ -376,6 +376,7 @@ local ICONOS_CLASE = {
     { 'bruj', 'brujo' },
     { 'bard', 'bardo' },
     { 'gunsl', 'gunslinger' },
+    { 'monj', 'monje' }, { 'monk', 'monje' },
 }
 
 local NOMBRE_CLASE = { Guardian = 'Guardián' }

@@ -6,7 +6,7 @@
 -- Posición y forma se guardan en los ajustes.
 local OPCODE = 105
 local ANCHO, ALTO, HUECO = 190, 44, 3
-local ICONOS_CLASE = { [4] = 0, [3] = 9, [1] = 18, [2] = 27, [11] = 36, [12] = 45, [13] = 54 } -- 45: laúd del Bardo, 54: pistola del Gunslinger (añadidos a icons-vocations.png)
+local ICONOS_CLASE = { [4] = 0, [3] = 9, [1] = 18, [2] = 27, [11] = 36, [12] = 45, [13] = 54, [9] = 63, [10] = 63 } -- 45: laúd del Bardo, 54: pistola del Gunslinger (añadidos a icons-vocations.png)
 local marcasMapa = {}
 local cicloMapa
 local plegado = false
