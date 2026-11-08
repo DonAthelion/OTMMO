@@ -585,7 +585,171 @@ local function pintarEmblema()
     end }
 end
 
-local PANELES = { M = 'miembros', R = 'rangos', N = 'renombre', E = 'encargos', S = 'estandartes', B = 'banco' }
+-- Las Tres Custodias (8-nov): pestaña «Custodia». Opcode propio (178, server/scripts/custodias/custodias.lua):
+--   cliente -> «E» (pedir) · «I|clave» (inscribir) · «R» (retirar)
+--   servidor -> «U|ronda|sede~sede~sede|gremio|temporada|galeria» · «M|texto» (resultado de inscribir o retirar)
+local OPCODE_CUSTODIA = 178
+local custodia = nil -- último «U»
+
+local function enviarCustodia(texto)
+    local protocol = g_game.getProtocolGame()
+    if protocol then
+        protocol:sendExtendedOpcode(OPCODE_CUSTODIA, texto)
+    end
+end
+
+local function leerCustodia(buffer)
+    local p = partir(buffer, '|')
+    local r = partir(p[2], '^')
+    local u = { activo = r[1] == '1', enCurso = r[2] == '1', segundos = tonumber(r[3]) or 0, fecha = r[4] or '', cierre = r[5] or '',
+        abierta = r[6] == '1', corte = r[7] or '', duracion = tonumber(r[8]) or 45, sedes = {} }
+    for _, x in ipairs(partir(p[3], '~')) do
+        local a = partir(x, '^')
+        if a[1] and a[1] ~= '' then
+            local ins = {}
+            for _, n in ipairs(partir(a[6], ',')) do if n ~= '' then ins[#ins + 1] = n end end
+            u.sedes[#u.sedes + 1] = { clave = a[1], nombre = a[2] or '', dueno = a[3] or '', racha = tonumber(a[4]) or 0, mia = a[5] == '1', inscritos = ins }
+        end
+    end
+    local g = partir(p[4], '^')
+    u.tengo, u.gremio, u.puedo, u.inscrita, u.mia, u.faltaInscribir, u.faltaPelear = g[1] == '1', g[2] or '', g[3] == '1', g[4] or '', g[5] or '', g[6] or '', g[7] or ''
+    local t = partir(p[5], '^')
+    u.temporada, u.semana, u.rondas, u.primero, u.primeroRondas = tonumber(t[1]) or 1, tonumber(t[2]) or 1, tonumber(t[3]) or 0, t[4] or '', tonumber(t[5]) or 0
+    local a = partir(p[6], '^')
+    u.ascuas, u.jefe, u.diarias = tonumber(a[1]) or 0, a[2] == '1', {}
+    for _, x in ipairs(partir(a[3], ',')) do
+        local d = partir(x, ':')
+        if d[1] and d[1] ~= '' then u.diarias[#u.diarias + 1] = { clave = d[1], nombre = d[2] or d[1], hecha = d[3] == '1' } end
+    end
+    return u
+end
+
+local function nombreSede(u, clave)
+    for _, s in ipairs(u.sedes) do if s.clave == clave then return s.nombre end end
+    return clave
+end
+
+local function pintarCustodia()
+    local p, u = ventana.conGremio.custodia, custodia
+    if not u then
+        p.cuando:setText('...')
+        p.falta:setText('')
+        return
+    end
+    -- La ronda
+    if not u.activo then
+        p.cuando:setText('Sin fecha')
+        p.falta:setText('Las Pruebas de la Llama están paradas por ahora')
+        p.cierre:setText('')
+        p.corte:setText('')
+        p.duracion:setText('')
+    else
+        p.tProxima:setText(u.enCurso and 'Prueba de la Llama en curso' or 'Próxima Prueba de la Llama')
+        p.cuando:setText(u.fecha ~= '' and (u.fecha:sub(1, 1):upper() .. u.fecha:sub(2)) or 'Sin fecha')
+        p.falta:setText(u.enCurso and ('quedan ' .. duracion(u.segundos)) or ('en ' .. duracion(u.segundos)))
+        p.cierre:setText(u.enCurso and 'Inscripción cerrada' or (u.abierta and ('Inscripción abierta hasta el ' .. u.cierre) or 'Inscripción cerrada'))
+        p.cierre:setColor(u.abierta and '#52A674' or '#9AA7AE')
+        p.corte:setText('Corte del gremio: ' .. u.corte)
+        p.duracion:setText(string.format('%d min · hora de Mazatlán', u.duracion))
+    end
+    -- Las tres
+    p.sedes:destroyChildren()
+    local libre = u.puedo and u.abierta and u.inscrita == '' and u.mia == ''
+    for _, s in ipairs(u.sedes) do
+        local w = g_ui.createWidget('GrCustodia', p.sedes)
+        w.nombre:setText(s.nombre)
+        w.inscritos:setText(#s.inscritos > 0 and ('Inscritos: ' .. table.concat(s.inscritos, ', ')) or 'Nadie inscrito')
+        if s.dueno ~= '' then
+            w.dueno:setText(s.dueno)
+            w.dueno:setColor(s.mia and '#C1A16B' or '#E2E5E6')
+            w.racha:setText(s.racha == 1 and 'Primera ronda' or string.format('%d rondas seguidas', s.racha))
+        else
+            w.dueno:setText('El Concejo')
+            w.dueno:setColor('#9AA7AE')
+            w.racha:setText('Sin dueño: Prueba sin rival')
+        end
+        w.vuestra:setVisible(s.mia)
+        if s.mia then
+            w.vuestra:setText('Vuestra')
+        elseif u.inscrita == s.clave then
+            w.vuestra:setText('Inscritos')
+            w.vuestra:setVisible(true)
+        end
+        w.inscribir:setVisible(u.puedo and not s.mia and u.inscrita ~= s.clave)
+        w.inscribir:setEnabled(libre and u.faltaInscribir == '')
+        if not w.inscribir:isEnabled() and u.faltaInscribir ~= '' then w.inscribir:setTooltip(u.faltaInscribir) end
+        w.inscribir.onClick = function()
+            if dosPasos('custodia' .. s.clave, w.inscribir, 'Confirmar') then enviarCustodia('I|' .. s.clave) end
+        end
+    end
+    -- Tu gremio
+    local estadoTxt, nota = '', ''
+    if not u.tengo then
+        estadoTxt = 'No perteneces a ningún gremio.'
+    elseif u.mia ~= '' then
+        estadoTxt = 'Vuestro gremio custodia ' .. nombreSede(u, u.mia) .. '.'
+        nota = 'La defendéis en cada Prueba de la Llama.'
+    elseif u.inscrita ~= '' then
+        estadoTxt = 'Inscritos para ' .. nombreSede(u, u.inscrita) .. '.'
+    else
+        estadoTxt = 'Sin inscribir.'
+        if not u.puedo then
+            nota = 'Solo el Líder o un Oficial pueden inscribir al gremio.'
+        elseif u.faltaInscribir ~= '' then
+            nota = u.faltaInscribir
+        else
+            nota = 'Hace falta un gremio de nivel 3 y 3 miembros de nivel 80. Una Custodia por gremio.'
+        end
+    end
+    if u.tengo and (u.mia ~= '' or u.inscrita ~= '') then
+        local pelea = u.faltaPelear ~= '' and u.faltaPelear or 'Tú puedes pelear.'
+        nota = (nota ~= '' and (nota .. ' ') or '') .. 'Pelean los de nivel 80 que entraron antes del ' .. u.corte .. '. ' .. pelea
+    end
+    p.miEstado:setText(estadoTxt)
+    p.miEstado:setColor(u.faltaPelear ~= '' and '#D99A45' or '#E2E5E6')
+    p.miNota:setText(nota)
+    p.retirar:setVisible(u.puedo and u.inscrita ~= '' and u.abierta)
+    -- Temporada
+    p.tTemporada:setText(string.format('Temporada %d', u.temporada))
+    p.rondas:setText(u.tengo and string.format('%d %s', u.rondas, u.rondas == 1 and 'ronda ganada' or 'rondas ganadas') or '-')
+    p.primero:setText(u.primero ~= '' and string.format('Va primero: %s (%d)', u.primero, u.primeroRondas) or 'Nadie ha ganado una ronda esta temporada')
+    p.semana:setText(string.format('Semana %d de 8. Al final, el gremio con más rondas es Guardián de la Llama.', u.semana))
+    -- La Galería
+    p.ascuas:setText(string.format('%d Ascuas', u.ascuas))
+    p.galeria:destroyChildren()
+    local dueno = u.mia ~= ''
+    local lineas = {}
+    for _, d in ipairs(u.diarias) do lineas[#lineas + 1] = { d.nombre, d.hecha } end
+    lineas[#lineas + 1] = { 'Jefe semanal: La Guarda Olvidada', u.jefe }
+    for _, l in ipairs(lineas) do
+        local w = g_ui.createWidget('GrDiaria', p.galeria)
+        w.texto:setText(l[1])
+        w.estado:setText(l[2] and 'Hecha' or 'Pendiente')
+        w.estado:setColor(l[2] and '#52A674' or '#9AA7AE')
+        w.punto:setBackgroundColor(l[2] and '#52A674' or '#52606A')
+        w.texto:setColor(dueno and '#E2E5E6' or '#9AA7AE')
+    end
+    p.galeriaNota:setText(dueno and 'Se baja junto al brasero de la sede.' or 'Solo para el gremio que custodia una sede.')
+end
+
+function retirarCustodia()
+    local b = ventana.conGremio.custodia.retirar
+    if dosPasos('retirarCustodia', b, '¿Retirar? Otra vez') then enviarCustodia('R') end
+end
+
+local function onOpcodeCustodia(protocol, opcode, buffer)
+    local tipo = buffer:sub(1, 1)
+    if tipo == 'M' then
+        -- el pie tiene una sola línea: la primera frase basta (el detalle ya está en la pestaña)
+        local m = buffer:sub(3)
+        return avisar(m:match('^(.-%.)%s') or m)
+    end
+    if tipo ~= 'U' then return end
+    custodia = leerCustodia(buffer)
+    if ventana and estado and not estado.sin and pestana == 'C' then pintarCustodia() end
+end
+
+local PANELES = { M = 'miembros', R = 'rangos', N = 'renombre', E = 'encargos', S = 'estandartes', B = 'banco', C = 'custodia' }
 
 local function pintar()
     if not ventana or not estado then return end
@@ -603,7 +767,7 @@ local function pintar()
     for clave, id in pairs(PANELES) do
         ventana.conGremio[id]:setVisible(pestana == clave)
     end
-    ventana:setHeight(pestana == 'B' and 780 or (pestana == 'N' and 700 or 640))
+    ventana:setHeight(pestana == 'B' and 780 or (pestana == 'C' and 724 or (pestana == 'N' and 700 or 640)))
     pintarMiembros()
     pintarRangos()
     if valor then
@@ -612,6 +776,7 @@ local function pintar()
         pintarEstandartes()
         pintarBanco()
     end
+    if pestana == 'C' then pintarCustodia() end
     pintarEmblema()
     ventana.conGremio.pie.salir:setText(estado.yo.nivel == 3 and #estado.miembros == 1 and 'Disolver el gremio' or 'Salir del gremio')
 end
@@ -714,6 +879,7 @@ function toggle()
     end
     enviar('P')
     enviar('W')
+    if pestana == 'C' then enviarCustodia('E') end
     pintar()
     ventana:show()
     ventana:raise()
@@ -750,17 +916,19 @@ function gremioController:onInit()
     ventana = g_ui.displayUI('gremio')
     if OtmmoVentanas then OtmmoVentanas.recordar(ventana, 'gremio') end
     ventana:hide()
-    for _, t in ipairs({ { 'M', 'Miembros' }, { 'R', 'Rangos' }, { 'N', 'Renombre' }, { 'E', 'Encargos' }, { 'S', 'Estandartes' }, { 'B', 'Banco' } }) do
+    for _, t in ipairs({ { 'M', 'Miembros' }, { 'R', 'Rangos' }, { 'N', 'Renombre' }, { 'E', 'Encargos' }, { 'S', 'Estandartes' }, { 'B', 'Banco' }, { 'C', 'Custodia' } }) do
         local tab = g_ui.createWidget('GameTab', ventana.conGremio.pestanas)
         tab.clave = t[1]
         tab:setText(t[2])
         tab.onClick = function()
             pestana = t[1]
-            if t[1] ~= 'M' and t[1] ~= 'R' then enviar('W') end
+            if t[1] == 'C' then enviarCustodia('E')
+            elseif t[1] ~= 'M' and t[1] ~= 'R' then enviar('W') end
             pintar()
         end
     end
     ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
+    ProtocolGame.registerExtendedOpcode(OPCODE_CUSTODIA, onOpcodeCustodia)
     connect(g_game, { onChannelList = alListaDeCanales })
     Keybind.new('Ventanas', 'Gremio', { [CHAT_MODE.ON] = '', [CHAT_MODE.OFF] = 'G' }, '')
     Keybind.bind('Ventanas', 'Gremio', { { type = KEY_DOWN, callback = function() if not escribiendo() then toggle() end end } })
@@ -774,13 +942,14 @@ function gremioController:onGameStart()
 end
 
 function gremioController:onGameEnd()
-    estado, elegido, pedirCanal, valor = nil, nil, false, nil
+    estado, elegido, pedirCanal, valor, custodia = nil, nil, false, nil, nil
     if ventana then ventana:hide() end
 end
 
 function gremioController:onTerminate()
     self:onGameEnd()
     ProtocolGame.unregisterExtendedOpcode(OPCODE)
+    ProtocolGame.unregisterExtendedOpcode(OPCODE_CUSTODIA)
     disconnect(g_game, { onChannelList = alListaDeCanales })
     Keybind.delete('Ventanas', 'Gremio')
     if ventana then ventana:destroy() end

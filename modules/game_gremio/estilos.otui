@@ -431,3 +431,74 @@ GrRegistro < Label
   ttf-font-size: $otmmo-size-xs
   color: $otmmo-text-2
   text-auto-resize: false
+
+// ---- Las Tres Custodias (8-nov, opcode 178, server/scripts/custodias/custodias.lua) ----------------------------------
+// Fila de una Custodia: nombre y quién se inscribió; dueño y racha; a la derecha, la insignia «Vuestra» o el botón.
+GrCustodia < UIWidget
+  height: 40
+  border-width: 0
+  phantom: false
+
+  GameLabelStrong
+    id: nombre
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 4
+
+  GameTextSmall
+    id: inscritos
+    anchors.top: nombre.bottom
+    anchors.left: parent.left
+    margin-top: 4
+
+  GameText
+    id: dueno
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 4
+    margin-left: 196
+
+  GameTextSmall
+    id: racha
+    anchors.top: dueno.bottom
+    anchors.left: dueno.left
+    margin-top: 4
+
+  GameBadge
+    id: vuestra
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    color: $otmmo-accent
+    text: Vuestra
+    visible: false
+
+  Button
+    id: inscribir
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    size: 104 28
+    text: Inscribir
+    visible: false
+
+// Línea de la Galería: estado (punto), texto y «Hecha» / «Pendiente» a la derecha.
+GrDiaria < UIWidget
+  height: 20
+  phantom: true
+
+  UIWidget
+    id: punto
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    size: 6 6
+    phantom: true
+
+  GameText
+    id: texto
+    anchors.left: punto.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+
+  GameTextSmall
+    id: estado
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter

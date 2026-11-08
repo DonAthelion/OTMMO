@@ -628,6 +628,210 @@ ValdrenVentana
         step: 18
         pixels-scroll: true
 
+    // -- Custodia (8-nov, opcode 178): la Prueba de la Llama, las tres sedes, tu gremio, la temporada y la Galería
+    Panel
+      id: custodia
+      anchors.top: pestanas.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: pie.top
+      margin-top: 16
+      margin-bottom: 12
+      visible: false
+
+      GameSection
+        id: tProxima
+        anchors.top: parent.top
+        anchors.left: parent.left
+        text: Próxima Prueba de la Llama
+
+      GameNumber
+        id: cuando
+        anchors.top: tProxima.bottom
+        anchors.left: parent.left
+        margin-top: 4
+        ttf-font: $otmmo-font-strong
+        ttf-font-size: $otmmo-size-xl
+
+      GameTextMuted
+        id: falta
+        anchors.left: cuando.right
+        anchors.bottom: cuando.bottom
+        margin-left: 12
+        margin-bottom: 2
+
+      GameTextSmall
+        id: cierre
+        anchors.top: tProxima.top
+        anchors.right: parent.right
+        text-align: right
+
+      GameTextSmall
+        id: corte
+        anchors.top: cierre.bottom
+        anchors.right: parent.right
+        margin-top: 4
+        text-align: right
+
+      GameTextSmall
+        id: duracion
+        anchors.top: corte.bottom
+        anchors.right: parent.right
+        margin-top: 4
+        text-align: right
+
+      GameDivider
+        id: d1
+        anchors.top: cuando.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 12
+
+      GameSection
+        id: tSedes
+        anchors.top: d1.bottom
+        anchors.left: parent.left
+        margin-top: 12
+        text: Las tres Custodias
+
+      GameTextSmall
+        id: cabDueno
+        anchors.top: tSedes.top
+        anchors.left: parent.left
+        margin-left: 196
+        text: Custodiada por
+
+      Panel
+        id: sedes
+        anchors.top: tSedes.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 4
+        height: 120
+        layout:
+          type: verticalBox
+          spacing: 0
+
+      GameDivider
+        id: d2
+        anchors.top: sedes.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 8
+
+      GameSection
+        id: tGremio
+        anchors.top: d2.bottom
+        anchors.left: parent.left
+        margin-top: 12
+        text: Tu gremio
+
+      GameText
+        id: miEstado
+        anchors.top: tGremio.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 6
+
+      GameParagraph
+        id: miNota
+        anchors.top: miEstado.bottom
+        anchors.left: parent.left
+        anchors.right: retirar.left
+        margin-top: 4
+        margin-right: 12
+        text-auto-resize: false
+        text-vertical-auto-resize: true
+
+      Button
+        id: retirar
+        anchors.top: tGremio.bottom
+        anchors.right: parent.right
+        margin-top: 2
+        size: 148 28
+        text: Retirar inscripción
+        visible: false
+        @onClick: modules.game_gremio.retirarCustodia()
+
+      GameDivider
+        id: d3
+        anchors.top: miNota.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 16
+
+      // Abajo, dos columnas: temporada a la izquierda, la Galería a la derecha
+      GameSection
+        id: tTemporada
+        anchors.top: d3.bottom
+        anchors.left: parent.left
+        margin-top: 12
+
+      GameTitle
+        id: rondas
+        anchors.top: tTemporada.bottom
+        anchors.left: parent.left
+        margin-top: 6
+
+      GameTextSmall
+        id: primero
+        anchors.top: rondas.bottom
+        anchors.left: parent.left
+        margin-top: 4
+
+      GameTextSmall
+        id: semana
+        anchors.top: primero.bottom
+        anchors.left: parent.left
+        anchors.right: dv.left
+        margin-top: 4
+        margin-right: 16
+        text-auto-resize: false
+        text-wrap: true
+        text-vertical-auto-resize: true
+
+      GameDividerVertical
+        id: dv
+        anchors.top: d3.bottom
+        anchors.bottom: parent.bottom
+        anchors.left: parent.horizontalCenter
+        margin-top: 12
+        margin-left: -60
+
+      GameSection
+        id: tGaleria
+        anchors.top: d3.bottom
+        anchors.left: dv.right
+        margin-top: 12
+        margin-left: 16
+        text: La Galería
+
+      GameNumber
+        id: ascuas
+        anchors.top: tGaleria.top
+        anchors.right: parent.right
+
+      Panel
+        id: galeria
+        anchors.top: tGaleria.bottom
+        anchors.left: tGaleria.left
+        anchors.right: parent.right
+        margin-top: 6
+        height: 66
+        layout:
+          type: verticalBox
+          spacing: 2
+
+      GameTextSmall
+        id: galeriaNota
+        anchors.top: galeria.bottom
+        anchors.left: tGaleria.left
+        anchors.right: parent.right
+        margin-top: 2
+        text-auto-resize: false
+        text-wrap: true
+        text-vertical-auto-resize: true
+
     // -- Pie: canal, aviso y salir
     Panel
       id: pie
