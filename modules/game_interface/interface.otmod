@@ -66,6 +66,7 @@ Module
     - game_musica
     - game_recursos
     - game_anuncios
+    - game_avances
     - game_impacto
     - game_consejos
     - game_outfit

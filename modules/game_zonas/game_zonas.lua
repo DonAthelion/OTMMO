@@ -123,6 +123,16 @@ local function onOpcode(protocol, opcode, buffer)
     if jugador then alMoverse(nil, jugador:getPosition()) end
 end
 
+-- Para game_avances: la región (zona de prioridad 1, subtítulo «Niveles A a B») que empieza en (antes, despues].
+function regionNueva(antes, despues)
+    for _, z in ipairs(zonas) do
+        local a = z[7] == 1 and tonumber(tostring(z[9] or ''):match('^Niveles (%d+) a'))
+        if a and a > antes and a <= despues then
+            return z[8]
+        end
+    end
+end
+
 -- Para pruebas desde la terminal: modules.game_zonas.recibir('Z|[...]')
 function recibir(buffer)
     onOpcode(nil, OPCODE, buffer)

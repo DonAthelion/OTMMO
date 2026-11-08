@@ -215,6 +215,19 @@ notificationsController.queue = {}
 notificationsController.widgets = {}
 
 function notificationsController:onClientEvent(eventCat, ...)
+    -- OT-MMO: subir de nivel y de habilidad lo enseña game_avances (banner y tarjetas propias, a partir del texto del
+    -- servidor); el cartel de Tibia no sale.
+    if eventCat == eventCategory.CLIENT_EVENT_TYPE_LEVEL or eventCat == eventCategory.CLIENT_EVENT_TYPE_SKILL then
+        -- Desde el protocolo 15.13 este evento SUSTITUYE al paquete de captura (onTakeScreenshot ya no llega con 1525):
+        -- la captura automática de subir de nivel o de habilidad se dispara desde aquí (7 = LEVEL_UP, 12 = SKILL_UP en
+        -- controllers/screenshot.lua; respeta sus opciones). Se espera 350 ms para que el banner de game_avances ya
+        -- haya entrado y salga en la captura.
+        local tipo = eventCat == eventCategory.CLIENT_EVENT_TYPE_LEVEL and 7 or 12
+        scheduleEvent(function()
+            if onScreenShot and g_game.isOnline() then pcall(onScreenShot, tipo) end
+        end, 350)
+        return
+    end
     if not modules.client_options.getOption("showInfoBanner") then
         g_logger.debug("The server has sent infobaner, but the checkbox in client_options is disabled..")
         return

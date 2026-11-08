@@ -1,0 +1,108 @@
+// OT-MMO: avisos de progreso (game_avances.lua). Sustituyen al texto de Tibia en el centro del mapa.
+// NivelBanner: el momento de subir de nivel. Centrado arriba del personaje (24 % del alto del mapa, debajo del cartel de
+//   zona), misma caja que el banner de anuncios (bg al 92 %, borde de 1 px teñido de acento, sin franja ni brillo).
+//   Arriba la etiqueta pequeña, el nivel grande en acento y, si el nivel trae algo, un separador fino y una línea por
+//   novedad (habilidad nueva en el maestro, punto de talento, región a tu nivel). Las líneas las crea el Lua.
+// HabilidadAviso: tarjeta pequeña a la derecha del mapa por cada habilidad que sube; no tapa el combate.
+// Phantom: nada de esto roba clics al mapa.
+NivelBanner < UIWidget
+  width: 360
+  height: 100
+  phantom: true
+  focusable: false
+  visible: false
+  background-color: #10161CEB
+  border-width: 1
+  border-color: #C1A16B99
+
+  Label
+    id: arriba
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 16
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: nivel
+    anchors.top: arriba.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 4
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: 24
+    color: $otmmo-accent
+    text-auto-resize: true
+    phantom: true
+
+  UIWidget
+    id: separador
+    anchors.top: nivel.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 12
+    size: 48 1
+    background-color: $otmmo-border
+    phantom: true
+
+  UIWidget
+    id: lineas
+    anchors.top: separador.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 12
+    margin-left: 16
+    margin-right: 16
+    height: 18
+    phantom: true
+
+NivelLinea < Label
+  height: 18
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-md
+  color: $otmmo-text-2
+  text-align: center
+  phantom: true
+
+HabilidadAviso < UIWidget
+  size: 208 32
+  phantom: true
+  focusable: false
+  background-color: #10161CF0
+  border-width: 1
+  border-color: $otmmo-border
+
+  Label
+    id: nombre
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 12
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-md
+    color: $otmmo-text
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: valor
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 12
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-lg
+    color: $otmmo-accent
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: etiqueta
+    anchors.right: valor.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 4
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    text: nivel
+    text-auto-resize: true
+    phantom: true

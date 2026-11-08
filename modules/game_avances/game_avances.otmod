@@ -1,0 +1,9 @@
+Module
+  name: game_avances
+  description: OT-MMO - aviso propio al subir de nivel (banner) y de habilidad (tarjetas pequeñas); opcode 186
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_avances ]
+  @onLoad: avancesController:init()
+  @onUnload: avancesController:terminate()

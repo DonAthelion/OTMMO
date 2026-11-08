@@ -517,6 +517,7 @@ local function tipoDe(mode, msgtype, text)
 end
 
 function displayMessage(mode, text)
+    local original = text
     text = traducirServidor(text)
     if text == '' then -- OT-MMO: mensaje de un sistema de Tibia que no usamos (TROZOS lo vació)
         return
@@ -548,6 +549,11 @@ function displayMessage(mode, text)
         return
     end
 
+    -- OT-MMO: subir de nivel o de habilidad (y los avisos de talentos que van con el nivel) lo pinta game_avances en
+    -- pantalla (banner / tarjeta a la derecha); la consola conserva su línea corta. Se mira el texto sin traducir.
+    local avances = modules.game_avances
+    local deAvance = msgtype.screenTarget ~= nil and avances ~= nil and avances.interceptar ~= nil and avances.interceptar(original)
+
     -- OT-MMO: nombres con calidad («{q3|...}», server/scripts/equipo/equipo.lua) en su color, en cualquier mensaje
     local conCalidad = text:find("{q%d|") ~= nil
     if conCalidad and msgtype ~= MessageSettings.loot and msgtype ~= MessageSettings.valuableLoot then
@@ -558,7 +564,7 @@ function displayMessage(mode, text)
             tipo.colored = true
             modules.game_console.addText(coloreado, tipo, tr(msgtype.consoleTab))
         end
-        if msgtype.screenTarget then
+        if msgtype.screenTarget and not deAvance then
             local plano = text:gsub('{q%d|(.-)}', '%1')
             mostrarAviso(tipoDe(mode, msgtype, plano), plano, nil, coloreado)
         end
@@ -577,7 +583,7 @@ function displayMessage(mode, text)
         end
     end
 
-    if msgtype.screenTarget then
+    if msgtype.screenTarget and not deAvance then
         if msgtype == MessageSettings.loot and not modules.client_options.getOption('showLootMessagesOnScreen') then
             return
         elseif msgtype == MessageSettings.loot or msgtype == MessageSettings.valuableLoot then
