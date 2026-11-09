@@ -4,7 +4,7 @@
     'Espiritu - Azul' (la luminancia del sprite a una rampa azul) y semitransparente, con una luz azul tenue y una
     respiracion muy lenta. Como el espiritu suelto del Monje, tapa a su dueno (hideOwner): el NPC no se dibuja y en su
     casilla queda el fantasma, que camina con el (fase de paso del dueno).
-    El servidor los pega con npc:attachEffectById(id) (server/scripts/sotavento/fantasma.lua). Ids 140-146: si cambian
+    El servidor los pega con npc:attachEffectById(id) (server/scripts/sotavento/fantasma.lua y bruma.lua). Ids 140-146 (habitantes) y 147-152 (criaturas de la Bruma): si cambian
     aqui, cambian tambien alli. Se carga despues de espiritus.lua (orden alfabetico de scripts: [lib, effects, *]), que
     crea el shader; aun asi se vuelve a fijar al pegarlo, como hace el Monje.
 ]]
@@ -33,3 +33,13 @@ fantasma(143, 'Tobias', 128)
 fantasma(144, 'Ulpiano', 98)
 fantasma(145, 'Dulce', 140)
 fantasma(146, 'Crispin', 129)
+
+-- Criaturas de la Bruma (server/scripts/sotavento/monstruos.lua, SotaventoBruma.EFECTO): el mismo dibujo, sobre el
+-- monstruo (la barra de vida y el nombre siguen saliendo: hideOwner solo esconde el sprite). Sin sus nombres: el
+-- cliente es público y la isla es secreta.
+fantasma(147, 'Bruma 1', 195)
+fantasma(148, 'Bruma 2', 347)
+fantasma(149, 'Bruma 3', 235)
+fantasma(150, 'Bruma 4', 241)
+fantasma(151, 'Bruma 5', 730)
+fantasma(152, 'Bruma 6', 78)
