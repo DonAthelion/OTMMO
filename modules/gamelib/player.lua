@@ -599,20 +599,20 @@ InventorySlotFirst = 1
 InventorySlotLast = 10
 
 vocationNamesByClientId = {
-    [0] = "No Vocation",
-    [1] = "Knight",
-    [2] = "Paladin",
-    [3] = "Sorcerer",
-    [4] = "Druid",
+    [0] = "Sin clase",
+    [1] = "Guardián",
+    [2] = "Cazador",
+    [3] = "Hechicero",
+    [4] = "Druida",
     [5] = "Monje del Eco", -- OT-MMO (el hueco Monk de Canary)
-    [11] = "Elite Knight",
-    [12] = "Royal Paladin",
-    [13] = "Master Sorcerer",
-    [14] = "Elder Druid",
+    [11] = "Guardián Mayor",
+    [12] = "Cazador Mayor",
+    [13] = "Hechicero Mayor",
+    [14] = "Druida Mayor",
     [15] = "Monje del Eco",
     [6] = "Brujo", -- OT-MMO
     [7] = "Bardo", -- OT-MMO
-    [8] = "Gunslinger", -- OT-MMO
+    [8] = "Pistolero", -- OT-MMO
 }
 
 function Player:isPartyLeader()
