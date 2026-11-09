@@ -1,6 +1,7 @@
-// Cuaderno del pescador (piloto, 9-nov; pesca.md §2.6 y §3.2): una casilla por especie (silueta hasta la primera
-// captura), la ficha de la elegida (lo que ya viste que funciona: dónde, cuándo y con qué tiempo; talla récord y
-// perfectas) y la barra «n / total». Lo manda el servidor («C|...»): el cliente solo pinta.
+// Cuaderno del pescador (pesca v2, 9-nov; pesca-v2.md §5.4 y §7): arriba el nivel de pesca con su barra de experiencia y
+// el cupo de hoy; luego una casilla por especie (silueta hasta la primera captura), la ficha de la elegida (rango, dónde,
+// cuándo y con qué tiempo, talla récord y capturas limpias) y la barra «n / total». Lo manda el servidor («C|...»): el
+// cliente solo pinta. Anclas en cadena de arriba abajo (sin ciclos).
 CasillaEspecie < UIWidget
   size: 52 52
   border-width: 1
@@ -25,17 +26,60 @@ CasillaEspecie < UIWidget
     text: ?
     phantom: true
 
+BarraCuaderno < UIWidget
+  height: 8
+  background-color: $otmmo-bg
+  border-width: 1
+  border-color: $otmmo-border
+  phantom: true
+
+  UIWidget
+    id: lleno
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    margin: 1
+    width: 0
+    background-color: $otmmo-accent
+    phantom: true
+
 MainWindow
   id: cuaderno
   text: Cuaderno del pescador
-  size: 420 330
+  size: 420 352
   @onEscape: modules.game_pesca.cerrarCuaderno()
+
+  GameTitle
+    id: nivel
+    anchors.top: parent.top
+    anchors.left: parent.left
+    height: 20
+    text-auto-resize: true
+
+  GameTextMuted
+    id: cupo
+    anchors.verticalCenter: nivel.verticalCenter
+    anchors.right: parent.right
+
+  BarraCuaderno
+    id: barraNivel
+    anchors.top: nivel.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+
+  GameTextMuted
+    id: xp
+    anchors.top: barraNivel.bottom
+    anchors.left: parent.left
+    margin-top: 4
 
   Panel
     id: casillas
-    anchors.top: parent.top
+    anchors.top: xp.bottom
     anchors.left: parent.left
     anchors.right: parent.right
+    margin-top: 16
     height: 52
     layout:
       type: horizontalBox
@@ -55,7 +99,7 @@ MainWindow
     anchors.top: nombre.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin-top: 6
+    margin-top: 4
     text-auto-resize: false
     text-vertical-auto-resize: true
 
@@ -63,29 +107,14 @@ MainWindow
     id: cuenta
     anchors.bottom: barra.top
     anchors.left: parent.left
-    margin-bottom: 6
+    margin-bottom: 4
 
-  UIWidget
+  BarraCuaderno
     id: barra
     anchors.bottom: cerrarBoton.top
     anchors.left: parent.left
     anchors.right: parent.right
     margin-bottom: 12
-    height: 8
-    background-color: $otmmo-bg
-    border-width: 1
-    border-color: $otmmo-border
-    phantom: true
-
-    UIWidget
-      id: lleno
-      anchors.top: parent.top
-      anchors.bottom: parent.bottom
-      anchors.left: parent.left
-      margin: 1
-      width: 0
-      background-color: $otmmo-accent
-      phantom: true
 
   Button
     id: cerrarBoton

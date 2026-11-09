@@ -1,44 +1,83 @@
--- OT-MMO: minijuego de pesca «Tira y afloja» y Cuaderno del pescador (piloto, 9-nov; vault OT-MMO/diseno/pesca.md).
--- Solo dibuja y cuenta lo que hace el jugador: el servidor (server/scripts/pesca/pesca.lua) decide la picada, valida los
--- tiempos y da el resultado. La física es la misma en los dos lados (fisica.lua, PescaFisica): aquí se avanza con el
--- reloj del cliente para dibujar; el servidor la vuelve a simular con los tiempos validados.
+-- OT-MMO: pesca v2 en el mapa (piloto, 9-nov; vault OT-MMO/diseno/pesca-v2.md §7). No hay ventana de minijuego: todo lo
+-- esencial son efectos del servidor (server/scripts/pesca/pesca.lua) y sin este módulo se pesca igual. Aquí solo:
+--   - el acuse «A» de cada lanzamiento (el servidor mide la ida y vuelta y la suma a las ventanas, con tope);
+--   - el clic rápido (decisión 6): durante el modo pesca, un clic izquierdo sobre una casilla de agua usa la caña ahí
+--     (el mismo «usar con» de siempre: el servidor valida igual);
+--   - el color de los bancos (decisión 7): un efecto de burbujas pegado a cada casilla del banco, teñido con un shader;
+--   - el Cuaderno del pescador (nivel, experiencia, cupo y especies).
 -- Opcode extendido 152:
---   «L|sitio|franja|clima|cebo»  lanzaste (se acusa con «A») · «P|ventana»  ¡pica! (se responde «R|ms|asistido»)
---   «S|semilla|comp|dif|alto|asistido|cofreT|cofreY|especie|caña|cebo|cofrePct»  empieza: «K|0|0» y luego
---   «K|n|ms|1» (pulsa) / «K|n|ms|0» (suelta) en directo; al acabar, «G|ms,ms,...|fin» · «Q» soltar el sedal
---   «T|resultado|especie|item|talla|perfecta|cofre|nueva|motivo»  resultado · «C|...»  el Cuaderno (se pide con «N»)
+--   «S|1|caña» / «S|0» modo pesca · «L|...» lanzaste (se contesta «A») · «X|...» resultado (los mensajes los manda el servidor)
+--   «B|id|color|x,y,z;...» banco (color vacío = se deshizo) · «C|nivel|xp|xpNivel|cupo|filas» el Cuaderno (se pide con «N»)
 local OPCODE = 152
-local HUECO = 30 -- ms mínimos entre dos entradas (el servidor rechaza menos)
-local PISTA = 298 -- alto interior de la pista (300 - borde)
-local MEDIDOR = 296 -- alto interior del medidor (300 - margen)
 
 pescaController = Controller:new()
 
-local ventana, cuaderno = nil, nil
-local fase = nil -- nil, espera, picada, reaccion, juego, fin
-local datos = {} -- lo de «L»: sitio, franja, clima, cebo
-local juego = nil
-local ciclo = nil
-local cierre = nil
-local tPicada = 0
-local fotoFila = 0
-local abajo = false -- Espacio o ratón mantenido (sin la repetición del teclado)
+local cuaderno = nil
+local modo = nil -- { cana = id } mientras dura el modo pesca
+local bancos = {} -- [id] = { posiciones }
+local original = nil -- processMouseAction de game_interface, mientras el clic rápido está puesto
 
-local COMP = { tranquilo = 'Tranquilo', mixto = 'Mixto', fondo = 'De fondo', boyante = 'Boyante', huidizo = 'Huidizo' }
-local FRANJA = { Alba = 0, ['Día'] = 1, Ocaso = 2, Noche = 3 }
-local MOJADO = { Lluvia = true, Tormenta = true, Temporal = true }
-local PALABRAS = { pica = 31, atrapado = 55, perfecta = 55, escapo = 55, tarde = 33, cofre = 37 }
-local MOVER = { [KeyUp] = true, [KeyDown] = true, [KeyLeft] = true, [KeyRight] = true, [KeyW] = true, [KeyA] = true,
-                [KeyS] = true, [KeyD] = true }
+-- Agua de Tibia (la misma lista que el servidor; sin el «tar pit»).
+local AGUA = {}
+for _, id in ipairs({ 629, 630, 631, 632, 633, 634, 4597, 4598, 4599, 4600, 4601, 4602, 4609, 4610, 4611, 4612, 4613, 4614,
+    7236, 12560, 12561, 12562, 12563, 13988, 13989 }) do
+    AGUA[id] = true
+end
 
-local AYUDA = {
-    espera = 'Cuando pique, pulsa Espacio o haz clic: tienes un instante.\n\nMoverte o recibir daño recoge el sedal.',
-    juego = 'Mantén Espacio o el botón del ratón: el sedal sube. Suelta: baja.\n\nCon el pez dentro del sedal, la captura sube; fuera, baja.\n\n100 %: lo sacas.\n0 %: se escapa.',
-    cofre = '\n\nPasa por el cofre para llevártelo también.',
+-- Color de los bancos: las burbujas de Tibia (efecto 26) con la luminancia pasada a una rampa del color (como los espíritus
+-- del Monje, game_attachedeffects/espiritus.lua). Ids 140-143 (los 100-123 son de los espíritus).
+local COLORES = {
+    plata = { id = 140, tono = 0.58, sat = 0.10 },
+    verde = { id = 141, tono = 0.36, sat = 1.0 },
+    azul = { id = 142, tono = 0.58, sat = 1.0 },
+    morado = { id = 143, tono = 0.78, sat = 1.0 },
+}
+local BURBUJAS = 26
+local registrados = false
+
+local FRAG = [[
+uniform sampler2D u_Tex0;
+uniform float u_Opacity;
+varying vec2 v_TexCoord;
+
+float canal(float p, float q, float t)
+{
+    if (t < 0.0) t += 1.0;
+    if (t > 1.0) t -= 1.0;
+    if (t < 1.0 / 6.0) return p + (q - p) * 6.0 * t;
+    if (t < 0.5) return q;
+    if (t < 2.0 / 3.0) return p + (q - p) * (2.0 / 3.0 - t) * 6.0;
+    return p;
 }
 
-local function ahora()
-    return g_clock.millis()
+void main()
+{
+    vec4 c = texture2D(u_Tex0, v_TexCoord);
+    float l = dot(c.rgb, vec3(0.3, 0.59, 0.11));
+    l = 0.25 + 0.7 * pow(max(l, 0.0), 0.8);
+    float s = (0.7 - 0.3 * l) * SAT;
+    float q = l < 0.5 ? l * (1.0 + s) : l + s - l * s;
+    float p = 2.0 * l - q;
+    vec3 rgb = vec3(canal(p, q, TONO + 1.0 / 3.0), canal(p, q, TONO), canal(p, q, TONO - 1.0 / 3.0));
+    gl_FragColor = vec4(rgb, c.a * u_Opacity);
+}
+]]
+
+local function registrar()
+    if registrados then
+        return
+    end
+    registrados = true
+    for nombre, c in pairs(COLORES) do
+        local shader = 'Pesca - Banco ' .. nombre
+        g_shaders.createFragmentShaderFromCode(shader, string.format('#define TONO %.3f\n#define SAT %.3f\n', c.tono, c.sat) .. FRAG, false)
+        local e = g_attachedEffects.registerByThing(c.id, 'Pesca - Banco ' .. nombre, BURBUJAS, ThingCategoryEffect)
+        if e then
+            e:setPermanent(true)
+            e:setOpacity(0.9)
+        end
+        c.shader = shader
+    end
 end
 
 local function enviar(texto)
@@ -48,312 +87,106 @@ local function enviar(texto)
     end
 end
 
-local function fila(w, rotulo, valor, color)
-    w.rotulo:setText(rotulo)
-    w.valor:setText(valor)
-    w.valor:setColor(color or OtmmoTheme.color.text)
-end
-
-local function foto(k)
-    ventana.area.escena.foto:setImageClip({ x = k * 120, y = fotoFila * 72, width = 120, height = 72 })
-end
-
-local function palabra(nombre)
-    local w = ventana.area.escena.palabra
-    if not nombre or not PALABRAS[nombre] then
-        w:hide()
+-- Bancos --------------------------------------------------------------------------------------------------------------
+local function quitarBanco(id)
+    local b = bancos[id]
+    if not b then
         return
     end
-    w:setImageSource('/images/pesca/texto/' .. nombre)
-    w:setSize({ width = PALABRAS[nombre] * 2, height = 22 })
-    w:show()
-    w:raise()
-end
-
-local function pararCiclo()
-    if ciclo then
-        removeEvent(ciclo)
-        ciclo = nil
-    end
-end
-
-local function ocultar()
-    pararCiclo()
-    if cierre then
-        removeEvent(cierre)
-        cierre = nil
-    end
-    fase, juego, abajo = nil, nil, false
-    if ventana then
-        ventana:hide()
-    end
-end
-
--- Pista: de 0 (fondo) a 1000 (arriba) -> margen desde arriba en px.
-local function y(u)
-    return 1 + math.floor((1 - u / 1000) * PISTA + 0.5)
-end
-
-local function pintarMedidor(m)
-    local a = ventana.area
-    local h = math.max(0, math.min(MEDIDOR, math.floor(m * MEDIDOR + 0.5)))
-    a.medidor.lleno:setHeight(math.max(1, h))
-    a.medidor.lleno:setVisible(h > 0)
-    a.porcentaje:setMarginTop(math.max(0, math.min(270, 300 - 2 - h - 8)))
-    a.porcentaje:setText(string.format('%d %%', math.floor(m * 100 + 0.0001)))
-end
-
-local function pintarSedal(b, alto)
-    local s = ventana.area.pista.sedal
-    s:setHeight(math.max(4, math.floor(alto / 1000 * PISTA + 0.5)))
-    s:setMarginTop(y(b + alto))
-end
-
-local function pintar()
-    local e, p = juego.e, juego.p
-    local pista = ventana.area.pista
-    pintarSedal(e.b, p.alto)
-    pista.pez:setMarginTop(y(e.pez) - 8)
-    pista.pez:setVisible(e.t >= PescaFisica.LEAD - 200)
-    local k = e.cofre
-    local verCofre = k ~= nil and k.visto and not k.hecho
-    pista.cofre:setVisible(verCofre)
-    pista.anillo:setVisible(verCofre)
-    if verCofre then
-        pista.cofre:setMarginTop(y(k.y) - 8)
-        pista.anillo.lleno:setWidth(math.floor(18 * k.p + 0.5))
-    end
-    if k and k.hecho and not juego.cofreVisto then
-        juego.cofreVisto = true
-        fila(ventana.area.filaCofre, 'Cofre del tesoro', '¡enganchado!', OtmmoTheme.color.accent)
-        palabra('cofre')
-        juego.palabraHasta = ahora() + 900
-    end
-    pintarMedidor(e.m)
-    pista.sedal:setBorderColor(e.dentro and OtmmoTheme.color.accent or OtmmoTheme.color.border)
-end
-
-local function tic()
-    if not ventana or not fase then
-        return pararCiclo()
-    end
-    local t = ahora()
-    if fase == 'espera' then
-        foto(math.floor(t / 500) % 2)
-    elseif fase == 'picada' or fase == 'reaccion' then
-        foto(2)
-    elseif fase == 'juego' and juego then
-        foto(3 + math.floor(t / 180) % 2)
-        PescaFisica.avanzar(juego.e, juego.p, juego.eventos, t - juego.inicio)
-        pintar()
-        if juego.palabraHasta and t > juego.palabraHasta then
-            juego.palabraHasta = nil
-            palabra(nil)
+    for _, pos in ipairs(b.casillas) do
+        local tile = g_map.getTile(pos)
+        if tile then
+            tile:detachEffectById(b.efecto)
         end
-        if juego.e.fin and not juego.enviado then
-            juego.enviado = true
-            local ms = {}
-            for i, ev in ipairs(juego.eventos) do
-                ms[i] = ev[1]
+    end
+    bancos[id] = nil
+end
+
+local function ponerBanco(id, color, lista)
+    quitarBanco(id)
+    local c = COLORES[color]
+    if not c or lista == '' then
+        return
+    end
+    registrar()
+    local b = { casillas = {}, efecto = c.id }
+    for trozo in lista:gmatch('[^;]+') do
+        local x, y, z = trozo:match('^(%d+),(%d+),(%d+)$')
+        if x then
+            local pos = { x = tonumber(x), y = tonumber(y), z = tonumber(z) }
+            b.casillas[#b.casillas + 1] = pos
+            local tile = g_map.getTile(pos)
+            local e = tile and g_attachedEffects.getById(c.id)
+            if e then
+                e:setShader(c.shader)
+                tile:attachEffect(e)
             end
-            enviar(string.format('G|%s|%d', table.concat(ms, ','), t - juego.inicio))
-            ventana.area.estado:setText(juego.e.fin == 'atrapado' and 'Sacando el pez...' or 'Se suelta...')
         end
     end
+    bancos[id] = b
 end
 
-local function abrirVentana()
-    if not ventana then
-        ventana = g_ui.displayUI('pesca')
-        if OtmmoVentanas and OtmmoVentanas.recordar then
-            OtmmoVentanas.recordar(ventana, 'pesca')
+local function vaciarBancos()
+    for id in pairs(bancos) do
+        quitarBanco(id)
+    end
+end
+
+-- Clic rápido ---------------------------------------------------------------------------------------------------------
+local function clic(menuPosition, mouseButton, autoWalkPos, lookThing, useThing, creatureThing, attackCreature)
+    if modo and mouseButton == MouseLeftButton and g_keyboard.getModifiers() == KeyboardNoModifier and autoWalkPos then
+        local tile = g_map.getTile(autoWalkPos)
+        local suelo = tile and tile:getGround()
+        if suelo and AGUA[suelo:getId()] then
+            -- la caña de verdad (mochila o manos) con un «usar con» normal; si no está a la vista, como atajo (el servidor
+            -- la busca, pero avisa «usas el último...»)
+            local cana = g_game.findItemInContainers(modo.cana, -1, 0)
+            local yo = g_game.getLocalPlayer()
+            for slot = InventorySlotFirst, InventorySlotLast do
+                local it = not cana and yo and yo:getInventoryItem(slot)
+                if it and it:getId() == modo.cana then
+                    cana = it
+                end
+            end
+            if cana then
+                g_game.useWith(cana, suelo)
+            else
+                g_game.useInventoryItemWith(modo.cana, suelo)
+            end
+            return true
         end
-        ventana.asistido:setChecked(g_settings.getBoolean('pesca-asistido'))
-        connect(ventana, { onKeyDown = function(_, keyCode) return modules.game_pesca.tecla(keyCode, true) end,
-                           onKeyUp = function(_, keyCode) return modules.game_pesca.tecla(keyCode, false) end })
     end
-    if cierre then
-        removeEvent(cierre)
-        cierre = nil
-    end
-    ventana:show()
-    ventana:raise()
-    ventana:focus()
+    return original(menuPosition, mouseButton, autoWalkPos, lookThing, useThing, creatureThing, attackCreature)
 end
 
--- «L»: lanzaste. Ventana en espera.
-local function lanzado(partes)
-    abrirVentana()
-    datos = { sitio = partes[2] or '', franja = partes[3] or '', clima = partes[4] or '', cebo = partes[5] == '1' }
-    fotoFila = ((datos.sitio:find('Bah') and 0) or 4) + (FRANJA[datos.franja] or 1)
-    local a = ventana.area
-    ventana.cabecera:setText(string.format('%s · %s · %s', datos.sitio, datos.franja, datos.clima))
-    a.escena.lluvia:setVisible(MOJADO[datos.clima] == true)
-    a.estado:setText('Esperando la picada...')
-    fila(a.comp, 'Comportamiento', '-', OtmmoTheme.color.text2)
-    fila(a.especie, 'Especie', '-', OtmmoTheme.color.text2)
-    fila(a.cana, 'Caña de junco', '', OtmmoTheme.color.text2)
-    fila(a.cebo, datos.cebo and 'Lombriz' or 'Sin cebo', datos.cebo and 'picada -30 %' or '', OtmmoTheme.color.text2)
-    fila(a.filaCofre, 'Cofre del tesoro', '-', OtmmoTheme.color.text2)
-    a.ayuda:setText(AYUDA.espera)
-    a.pista.pez:hide()
-    a.pista.cofre:hide()
-    a.pista.anillo:hide()
-    pintarSedal(0, 240)
-    a.pista.sedal:setBorderColor(OtmmoTheme.color.border)
-    pintarMedidor(PescaFisica.INICIO)
-    palabra(nil)
-    fase, juego, abajo = 'espera', nil, false
-    foto(0)
-    enviar('A')
-    pararCiclo()
-    ciclo = cycleEvent(tic, 16)
-end
-
-local function picada(partes)
-    if not ventana or fase ~= 'espera' then
+local function ponerClic()
+    local gi = modules.game_interface
+    if original or not gi or not gi.processMouseAction then
         return
     end
-    fase = 'picada'
-    tPicada = ahora()
-    palabra('pica')
-    ventana.area.estado:setText('¡Pica! Tira ya')
-    ventana:raise()
-    ventana:focus()
+    original = gi.processMouseAction
+    gi.processMouseAction = clic
 end
 
-local function empezar(partes)
-    if not ventana or (fase ~= 'reaccion' and fase ~= 'picada') then
-        return
+local function quitarClic()
+    local gi = modules.game_interface
+    if original and gi and gi.processMouseAction == clic then
+        gi.processMouseAction = original
     end
-    local p = { semilla = tonumber(partes[2]) or 1, comp = partes[3] or 'mixto', dif = tonumber(partes[4]) or 10,
-                alto = tonumber(partes[5]) or 240, asistido = partes[6] == '1', cofreT = tonumber(partes[7]) or 0,
-                cofreY = tonumber(partes[8]) or 0 }
-    juego = { p = p, e = PescaFisica.nuevo(p), eventos = {}, inicio = ahora() }
-    enviar('K|0|0') -- acuse: el servidor mide el desfase con esto
-    fase = 'juego'
-    abajo = false
-    local a = ventana.area
-    palabra(nil)
-    a.estado:setText(partes[9] ~= '?' and 'Algo tira del sedal' or 'Algo tira del sedal')
-    fila(a.comp, 'Comportamiento', COMP[p.comp] or p.comp)
-    fila(a.especie, 'Especie', (partes[9] == '?' or not partes[9]) and '? (sin anotar en el Cuaderno)' or partes[9])
-    fila(a.cana, partes[10] or 'Caña de junco', string.format('sedal %d %%', math.floor(p.alto / 10 + 0.5)), OtmmoTheme.color.text2)
-    local pct = tonumber(partes[12]) or 0
-    if p.asistido then
-        fila(a.filaCofre, 'Cofre del tesoro', 'asistido: no', OtmmoTheme.color.text2)
-    else
-        fila(a.filaCofre, 'Cofre del tesoro', string.format('%d %%', pct), OtmmoTheme.color.accent)
-    end
-    a.ayuda:setText(AYUDA.juego .. (p.cofreT > 0 and AYUDA.cofre or ''))
-    ventana:focus()
+    original = nil
 end
 
-local RESULTADO = {
-    atrapado = { 'atrapado', 5 }, escapado = { 'escapo', 6 }, rechazado = { 'escapo', 6 }, tarde = { 'tarde', 6 },
-    objeto = { nil, 5 }, cortado = { nil, 6 }, soltado = { nil, 6 }, vacio = { nil, 6 },
-}
-
-local function resultado(r, nombre, talla, perfecta, cofre, nueva, motivo)
-    if not ventana or not fase then
-        return
-    end
-    fase = 'fin'
-    local cfg = RESULTADO[r] or { nil, 6 }
-    foto(cfg[2])
-    local a = ventana.area
-    if r == 'atrapado' then
-        palabra(perfecta and 'perfecta' or 'atrapado')
-        a.estado:setText(string.format('%s · %d cm', nombre, talla))
-        fila(a.especie, 'Especie', nueva and (nombre .. ' · nueva') or nombre, nueva and OtmmoTheme.color.accent or nil)
-        if cofre then
-            fila(a.filaCofre, 'Cofre del tesoro', 'tuyo', OtmmoTheme.color.accent)
-        end
-        pintarMedidor(1)
-    elseif r == 'objeto' then
-        a.estado:setText('Sacas: ' .. nombre)
-    elseif r == 'tarde' then
-        palabra('tarde')
-        a.estado:setText('Se fue: tira en cuanto pique')
-    elseif r == 'escapado' or r == 'rechazado' then
-        palabra('escapo')
-        a.estado:setText(r == 'rechazado' and 'Se escapó (no cuenta)' or 'Se escapó')
-        pintarMedidor(0)
-    else
-        a.estado:setText(motivo ~= '' and (motivo:sub(1, 1):upper() .. motivo:sub(2)) or 'Recoges el sedal')
-    end
-    pararCiclo()
-    local espera = (r == 'cortado' or r == 'soltado') and 900 or 2200
-    cierre = scheduleEvent(function()
-        cierre = nil
-        if fase == 'fin' then
-            ocultar()
-        end
-    end, espera)
+local function empezarModo(cana)
+    modo = { cana = cana }
+    ponerClic()
 end
 
--- Entradas ---------------------------------------------------------------------------------------------------------
-local function registrar(mantiene)
-    local t = ahora() - juego.inicio
-    local ev = juego.eventos
-    if #ev >= 250 then
-        return
-    end
-    if #ev > 0 and t < ev[#ev][1] + HUECO then
-        t = ev[#ev][1] + HUECO -- el servidor pide 30 ms entre entradas: esta cuenta un poco más tarde
-    end
-    t = math.max(0, t)
-    ev[#ev + 1] = { t, mantiene }
-    enviar(string.format('K|%d|%d|%d', #ev, t, mantiene and 1 or 0))
+local function terminarModo()
+    modo = nil
+    quitarClic()
 end
 
-local function pulsar(mantiene)
-    if mantiene == abajo then
-        return
-    end
-    abajo = mantiene
-    if fase == 'picada' and mantiene then
-        fase = 'reaccion'
-        palabra(nil)
-        ventana.area.estado:setText('¡Tira!')
-        enviar(string.format('R|%d|%d', ahora() - tPicada, g_settings.getBoolean('pesca-asistido') and 1 or 0))
-    elseif fase == 'juego' and juego and not juego.e.fin then
-        registrar(mantiene)
-    end
-end
-
-function tecla(keyCode, baja)
-    if not fase then
-        return false
-    end
-    if keyCode == KeySpace then
-        pulsar(baja)
-        return true
-    end
-    if MOVER[keyCode] and fase ~= 'espera' then
-        return true -- durante la picada y el juego las flechas no mueven al personaje (moverse corta la pesca)
-    end
-    return false
-end
-
-function raton(mantiene)
-    if fase then
-        pulsar(mantiene)
-    end
-end
-
-function soltar()
-    if fase and fase ~= 'fin' then
-        enviar('Q')
-    end
-    ocultar()
-end
-
-function opcionAsistido(valor)
-    g_settings.set('pesca-asistido', valor)
-end
-
--- Cuaderno -----------------------------------------------------------------------------------------------------------
+-- Cuaderno -------------------------------------------------------------------------------------------------------------
 function pedirCuaderno()
     enviar('N')
 end
@@ -368,30 +201,48 @@ local function ficha(e)
     if e.n > 0 then
         cuaderno.nombre:setText(e.nombre)
         local donde = table.concat({ e.sitio, e.franja, e.clima }, ' · ')
-        cuaderno.ficha:setText(string.format('Capturas: %d · récord: %d cm · perfectas: %d\nLa primera: %s', e.n, e.talla,
-            e.perfectas, donde))
+        cuaderno.ficha:setText(string.format('%s · capturas: %d · récord: %d cm · limpias: %d\nLa primera: %s',
+            (e.rango:gsub('^%l', string.upper)), e.n, e.talla, e.limpias, donde))
     else
         cuaderno.nombre:setText('Sin anotar')
-        cuaderno.ficha:setText('Aún no la has pescado. Prueba otras aguas, otra hora u otro tiempo.')
+        cuaderno.ficha:setText(string.format('Pez %s. Aún no lo has pescado: prueba otras aguas, otra hora u otro tiempo.', e.rango))
     end
 end
 
-local function mostrarCuaderno(buffer)
+local function barra(w, parte, total)
+    local ancho = w:getWidth() - 2
+    w.lleno:setWidth(total > 0 and math.max(0, math.min(ancho, math.floor(ancho * parte / total))) or ancho)
+end
+
+local function mostrarCuaderno(partes, filas)
     if not cuaderno then
         cuaderno = g_ui.displayUI('cuaderno')
     end
     cuaderno:show()
     cuaderno:raise()
     cuaderno:focus()
+    local nivel, xp, pide, cupo = tonumber(partes[2]) or 1, tonumber(partes[3]) or 0, tonumber(partes[4]) or 0, tonumber(partes[5]) or 0
+    cuaderno.nivel:setText(string.format('Nivel de pesca %d', nivel))
+    cuaderno.cupo:setText(string.format('Cupo de hoy: %d', cupo))
+    cuaderno.cupo:setTooltip('Capturas que aún dan experiencia (150 al día, se guardan hasta 450).')
+    if pide > 0 then
+        cuaderno.xp:setText(string.format('%d / %d de experiencia', xp, pide))
+    else
+        cuaderno.xp:setText('Nivel máximo')
+    end
+    barra(cuaderno.barraNivel, xp, pide)
     local caja = cuaderno.casillas
     caja:destroyChildren()
     local conocidas, total, primera = 0, 0, nil
-    for _, f in ipairs((buffer:sub(3)):split('~')) do
-        local c = f:split('^')
+    for _, f in ipairs(filas:split('~')) do
+        local c = {} -- split('^') se salta los campos vacíos (sitio, franja y clima de lo que aún no se pescó)
+        for campo in (f .. '^'):gmatch('([^%^]*)%^') do
+            c[#c + 1] = campo
+        end
         if #c >= 6 then
             total = total + 1
             local e = { id = c[1], nombre = c[2], item = tonumber(c[3]) or 0, n = tonumber(c[4]) or 0, talla = tonumber(c[5]) or 0,
-                        perfectas = tonumber(c[6]) or 0, sitio = c[7] or '', franja = c[8] or '', clima = c[9] or '' }
+                        limpias = tonumber(c[6]) or 0, sitio = c[7] or '', franja = c[8] or '', clima = c[9] or '', rango = c[10] or '' }
             local w = g_ui.createWidget('CasillaEspecie', caja)
             w.icono:setItemId(e.item)
             if e.n > 0 then
@@ -413,8 +264,7 @@ local function mostrarCuaderno(buffer)
         end
     end
     cuaderno.cuenta:setText(string.format('%d / %d especies', conocidas, total))
-    local ancho = cuaderno.barra:getWidth() - 2
-    cuaderno.barra.lleno:setWidth(total > 0 and math.floor(ancho * conocidas / total) or 0)
+    barra(cuaderno.barra, conocidas, math.max(1, total))
     if primera then
         caja:focusChild(primera.w, KeyboardFocusReason)
         ficha(primera.e)
@@ -423,35 +273,30 @@ end
 
 -- Opcode ------------------------------------------------------------------------------------------------------------
 local function onOpcode(protocol, opcode, buffer)
-    local c = buffer:sub(1, 1)
-    if c == 'C' then
-        return mostrarCuaderno(buffer)
-    end
     -- split('|') se salta los campos vacíos: se parte a mano
     local partes = {}
     for campo in (buffer .. '|'):gmatch('([^|]*)|') do
         partes[#partes + 1] = campo
     end
+    local c = partes[1]
     if c == 'L' then
-        lanzado(partes)
-    elseif c == 'P' then
-        picada(partes)
+        enviar('A')
     elseif c == 'S' then
-        empezar(partes)
-    elseif c == 'T' then
-        resultado(partes[2], partes[3] or '', tonumber(partes[5]) or 0, partes[6] == '1', partes[7] == '1', partes[8] == '1',
-            partes[9] or '')
+        if partes[2] == '1' then
+            empezarModo(tonumber(partes[3]) or 3483)
+        else
+            terminarModo()
+        end
+    elseif c == 'B' then
+        ponerBanco(tonumber(partes[2]) or 0, partes[3] or '', partes[4] or '')
+    elseif c == 'C' then
+        mostrarCuaderno(partes, buffer:match('^C|[^|]*|[^|]*|[^|]*|[^|]*|(.*)$') or '')
     end
 end
 
--- Estado para las pruebas (arnés aislado: el conductor XTest lee dónde están el pez y el sedal).
+-- Para las pruebas (arnés aislado): ¿está puesto el clic rápido? ¿qué bancos se pintan?
 function estado()
-    return fase, juego
-end
-
--- Capturas sin servidor: modules.game_pesca.probar('L|Bahía del Faro|Día|Despejado|1').
-function probar(buffer)
-    onOpcode(nil, OPCODE, buffer)
+    return modo, bancos, original ~= nil
 end
 
 function pescaController:onInit()
@@ -459,15 +304,9 @@ function pescaController:onInit()
 end
 
 function pescaController:onTerminate()
-    if fase and fase ~= 'fin' then
-        enviar('Q')
-    end
-    ocultar()
+    terminarModo()
+    vaciarBancos()
     ProtocolGame.unregisterExtendedOpcode(OPCODE)
-    if ventana then
-        ventana:destroy()
-        ventana = nil
-    end
     if cuaderno then
         cuaderno:destroy()
         cuaderno = nil
@@ -475,6 +314,7 @@ function pescaController:onTerminate()
 end
 
 function pescaController:onGameEnd()
-    ocultar()
+    terminarModo()
+    bancos = {}
     cerrarCuaderno()
 end
