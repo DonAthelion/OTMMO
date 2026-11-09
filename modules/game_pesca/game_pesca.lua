@@ -19,8 +19,11 @@ local original = nil -- processMouseAction de game_interface, mientras el clic r
 
 -- Agua de Tibia (la misma lista que el servidor; sin el «tar pit»).
 local AGUA = {}
-for _, id in ipairs({ 629, 630, 631, 632, 633, 634, 4597, 4598, 4599, 4600, 4601, 4602, 4609, 4610, 4611, 4612, 4613, 4614,
-    7236, 12560, 12561, 12562, 12563, 13988, 13989 }) do
+for _, id in ipairs({ 622, 629, 630, 631, 632, 633, 634, 4597, 4598, 4599, 4600, 4601, 4602, 4609, 4610, 4611, 4612, 4613, 4614,
+    7236, 12560, 12561, 12562, 12563, 13988, 13989, 727, 728, 729, 730, 2144, 21479, 21480, 21481, 21482 }) do
+    AGUA[id] = true -- 10-nov: el agua honda (622), la ciénaga y la lava (con la caña de basalto), como el servidor
+end
+for id = 4680, 4744 do
     AGUA[id] = true
 end
 
@@ -271,6 +274,74 @@ local function mostrarCuaderno(partes, filas)
     end
 end
 
+-- Tensión (paso 10, solo las legendarias; vault pesca-v2.md §2.5 y §7.4 plan B): una barra fina en el HUD, encima
+-- de la barra de acciones, con zonas verde, naranja y roja, borde oro y una aguja blanca. El servidor manda
+-- «T|tensión|fase» cada 250 ms (fase «tiron»: el pez se lleva el sedal, no uses la caña) y «T|-1|» al acabar.
+local tension = nil
+
+local function barraTension()
+    if tension then
+        return tension
+    end
+    local raiz = modules.game_interface and modules.game_interface.getRootPanel and modules.game_interface.getRootPanel()
+    if not raiz then
+        return nil
+    end
+    local w = g_ui.createWidget('UIWidget', raiz)
+    w:setId('pescaTension')
+    w:setSize({ width = 180, height = 14 })
+    w:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+    w:addAnchor(AnchorBottom, 'parent', AnchorBottom)
+    w:setMarginBottom(120)
+    w:setBackgroundColor('#C7A86B')
+    w:setPhantom(true)
+    local zonas = { { 0, 0.55, '#3f8f4a' }, { 0.55, 0.8, '#d08a2a' }, { 0.8, 1.0, '#b83a2e' } }
+    for i, z in ipairs(zonas) do
+        local c = g_ui.createWidget('UIWidget', w)
+        c:setSize({ width = math.floor(176 * (z[2] - z[1])), height = 10 })
+        c:addAnchor(AnchorTop, 'parent', AnchorTop)
+        c:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+        c:setMarginTop(2)
+        c:setMarginLeft(2 + math.floor(176 * z[1]))
+        c:setBackgroundColor(z[3])
+        c:setPhantom(true)
+    end
+    local aguja = g_ui.createWidget('UIWidget', w)
+    aguja:setId('aguja')
+    aguja:setSize({ width = 3, height = 14 })
+    aguja:addAnchor(AnchorTop, 'parent', AnchorTop)
+    aguja:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+    aguja:setBackgroundColor('#ffffff')
+    aguja:setPhantom(true)
+    local texto = g_ui.createWidget('UILabel', w)
+    texto:setId('texto')
+    texto:addAnchor(AnchorBottom, 'parent', AnchorTop)
+    texto:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+    texto:setMarginBottom(2)
+    texto:setColor('#ffffff')
+    texto:setTextAutoResize(true)
+    texto:setPhantom(true)
+    tension = w
+    return w
+end
+
+local function mostrarTension(valor, fase)
+    if valor < 0 then
+        if tension then
+            tension:destroy()
+            tension = nil
+        end
+        return
+    end
+    local w = barraTension()
+    if not w then
+        return
+    end
+    w.aguja:setMarginLeft(math.floor(176 * math.min(100, valor) / 100))
+    w.texto:setText(fase == 'tiron' and '\161Tira! No uses la ca\241a' or string.format('Tensi\243n %d', valor))
+    w.texto:setColor(fase == 'tiron' and '#ff6a4a' or '#ffffff')
+end
+
 -- Opcode ------------------------------------------------------------------------------------------------------------
 local function onOpcode(protocol, opcode, buffer)
     -- split('|') se salta los campos vacíos: se parte a mano
@@ -287,6 +358,8 @@ local function onOpcode(protocol, opcode, buffer)
         else
             terminarModo()
         end
+    elseif c == 'T' then
+        mostrarTension(tonumber(partes[2]) or -1, partes[3] or '')
     elseif c == 'B' then
         ponerBanco(tonumber(partes[2]) or 0, partes[3] or '', partes[4] or '')
     elseif c == 'C' then
@@ -314,6 +387,7 @@ function pescaController:onTerminate()
 end
 
 function pescaController:onGameEnd()
+    mostrarTension(-1)
     terminarModo()
     bancos = {}
     cerrarCuaderno()
