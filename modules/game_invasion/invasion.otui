@@ -1,0 +1,260 @@
+// OT-MMO: seguimiento de las Invasiones de Vigilia (vault OT-MMO/diseno/invasiones-vigilia.md). Mismo marco que el
+// seguimiento de misiones (game_misiones/seguimiento.otui): bg-2 casi opaco, borde 1 px, Geist; cifras en Geist Mono.
+// Va bajo el seguimiento de misiones (o a la izquierda del minimapa si no lo hay). Plegable con un clic en la cabecera.
+// Lo rellena game_invasion.lua con el opcode 190 de server/scripts/invasion/invasion.lua.
+
+// Fila de un frente: marca de «tu frente», nombre, barra de abatidos y la cuenta.
+InvFrente < UIWidget
+  height: 16
+  margin-top: 4
+  phantom: true
+  focusable: false
+
+  UIWidget
+    id: marca
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    width: 2
+    background-color: #00000000
+    phantom: true
+
+  Label
+    id: nombre
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    width: 92
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text-2
+    phantom: true
+
+  UIWidget
+    id: barra
+    anchors.left: nombre.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    margin-right: 48
+    height: 6
+    background-color: $otmmo-bg
+    border-width: 1
+    border-color: $otmmo-border
+    phantom: true
+
+    UIWidget
+      id: fill
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      margin: 1
+      width: 0
+      background-color: $otmmo-accent
+      phantom: true
+
+  Label
+    id: cuenta
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 40
+    text-align: right
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    phantom: true
+
+Panel
+  id: seguimientoInvasion
+  width: 248
+  padding: 8 10 10 10
+  background-color: #192127F5
+  border-width: 1
+  border-color: $otmmo-border
+  phantom: false
+  focusable: false
+  visible: false
+  layout:
+    type: verticalBox
+    fit-children: true
+
+  // Cabecera: «Invasión de Vigilia» y la cuenta atrás. Clic: plegar.
+  UIWidget
+    id: cabecera
+    height: 18
+    phantom: false
+    focusable: false
+    @onClick: modules.game_invasion.plegar()
+
+    UIWidget
+      id: punto
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      size: 6 6
+      background-color: $otmmo-accent
+      phantom: true
+
+    Label
+      id: titulo
+      anchors.left: punto.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 6
+      ttf-font: $otmmo-font-strong
+      ttf-font-size: $otmmo-size-md
+      color: $otmmo-accent
+      text: Invasión de Vigilia
+      text-auto-resize: true
+      phantom: true
+
+    Label
+      id: reloj
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      ttf-font: $otmmo-font-num
+      ttf-font-size: $otmmo-size-md
+      color: $otmmo-text
+      text-auto-resize: true
+      phantom: true
+
+  // Qué pasa ahora («Oleada 2 de 3 · se deshace en», «La niebla llega en»…)
+  Label
+    id: fase
+    margin-top: 2
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    text-wrap: true
+    text-auto-resize: true
+    phantom: true
+
+  Panel
+    id: cuerpo
+    phantom: true
+    focusable: false
+    layout:
+      type: verticalBox
+      fit-children: true
+
+    UIWidget
+      id: linea1
+      height: 1
+      margin-top: 7
+      background-color: $otmmo-border
+      phantom: true
+
+    Panel
+      id: frentes
+      phantom: true
+      focusable: false
+      layout:
+        type: verticalBox
+        fit-children: true
+
+    // El Pregonero: nombre y sitio, y su vida
+    Panel
+      id: jefe
+      phantom: true
+      focusable: false
+      margin-top: 8
+      layout:
+        type: verticalBox
+        fit-children: true
+
+      UIWidget
+        id: cab
+        height: 16
+        phantom: true
+
+        Label
+          id: nombre
+          anchors.left: parent.left
+          anchors.verticalCenter: parent.verticalCenter
+          ttf-font: $otmmo-font-strong
+          ttf-font-size: $otmmo-size-sm
+          color: $otmmo-text
+          text: El Pregonero de la Niebla
+          text-auto-resize: true
+          phantom: true
+
+        Label
+          id: pct
+          anchors.right: parent.right
+          anchors.verticalCenter: parent.verticalCenter
+          ttf-font: $otmmo-font-num
+          ttf-font-size: $otmmo-size-sm
+          color: $otmmo-text
+          text-auto-resize: true
+          phantom: true
+
+      UIWidget
+        id: barra
+        height: 8
+        margin-top: 3
+        background-color: $otmmo-bg
+        border-width: 1
+        border-color: $otmmo-border
+        phantom: true
+
+        UIWidget
+          id: fill
+          anchors.top: parent.top
+          anchors.bottom: parent.bottom
+          anchors.left: parent.left
+          margin: 1
+          width: 0
+          background-color: $otmmo-hp
+          phantom: true
+
+      Label
+        id: sitio
+        margin-top: 2
+        ttf-font: $otmmo-font
+        ttf-font-size: $otmmo-size-xs
+        color: $otmmo-text-2
+        text-auto-resize: true
+        phantom: true
+
+    UIWidget
+      id: linea2
+      height: 1
+      margin-top: 8
+      background-color: $otmmo-border
+      phantom: true
+
+    // Tu contribución de la oleada, su escalón y lo que falta para el siguiente
+    UIWidget
+      id: aporte
+      height: 16
+      margin-top: 7
+      phantom: true
+
+      Label
+        id: rotulo
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        ttf-font: $otmmo-font
+        ttf-font-size: $otmmo-size-sm
+        color: $otmmo-text-2
+        text: Tu aporte en la oleada
+        text-auto-resize: true
+        phantom: true
+
+      Label
+        id: puntos
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        ttf-font: $otmmo-font-num
+        ttf-font-size: $otmmo-size-sm
+        color: $otmmo-text
+        text-auto-resize: true
+        phantom: true
+
+    Label
+      id: escalon
+      margin-top: 2
+      ttf-font: $otmmo-font
+      ttf-font-size: $otmmo-size-xs
+      color: $otmmo-text-2
+      text-wrap: true
+      text-auto-resize: true
+      phantom: true

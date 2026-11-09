@@ -1,0 +1,9 @@
+Module
+  name: game_invasion
+  description: OT-MMO - seguimiento en pantalla de las Invasiones de Vigilia (opcode 190)
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_invasion ]
+  @onLoad: invasionController:init()
+  @onUnload: invasionController:terminate()

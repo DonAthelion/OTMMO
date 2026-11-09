@@ -53,6 +53,7 @@ Module
     - game_tiendas
     - game_avisos
     - game_raid
+    - game_invasion
     - game_elite
     - game_incrustaciones
     - game_objetivo
