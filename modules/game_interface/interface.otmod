@@ -31,6 +31,7 @@ Module
     - game_mascota
     - game_tablon
     - game_crafteo
+    - game_pesca
     - game_dungeon
     - game_talentos
     - game_misiones

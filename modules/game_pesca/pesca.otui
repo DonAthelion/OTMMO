@@ -1,0 +1,317 @@
+// OT-MMO: minijuego de pesca «Tira y afloja» (piloto, 9-nov; vault OT-MMO/diseno/pesca.md §3.1, maqueta
+// diseno/capturas-pesca/minijuego-barra.png). Ventana de la guía (pizarra, bordes de 1 px, Geist / Geist Mono); el pixel
+// art vive solo dentro de la escena (120x72 x2, vecino más cercano: image-smooth va antes que image-source). De
+// izquierda a derecha: escena y datos, pista vertical (sedal, pez y cofre), medidor de captura y la ayuda.
+// Sin layouts con fit-children ni anclas en ciclo (cliente web: ver memoria fit-children / ciclo de anclas).
+FilaDato < Panel
+  height: 18
+
+  GameTextMuted
+    id: rotulo
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+
+  GameText
+    id: valor
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+
+MarcaPista < UIWidget
+  anchors.left: parent.left
+  margin-left: 3
+  size: 6 1
+  background-color: $otmmo-border
+  phantom: true
+
+MainWindow
+  id: pesca
+  text: Pesca
+  size: 600 404
+  text-align: topLeft
+  text-offset: 16 7
+  @onEscape: modules.game_pesca.soltar()
+
+  GameTextMuted
+    id: cabecera
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: -28
+    margin-right: 44
+    text: Bahía del Faro · Día · Despejado
+
+  // Todo lo que se pulsa con el ratón (mantener = subir el sedal). No fantasma: el clic no pasa al mapa.
+  UIWidget
+    id: area
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 304
+    phantom: false
+    focusable: false
+    @onMousePress: modules.game_pesca.raton(true)
+    @onMouseRelease: modules.game_pesca.raton(false)
+
+    UIWidget
+      id: escena
+      anchors.top: parent.top
+      anchors.left: parent.left
+      size: 242 146
+      border-width: 1
+      border-color: $otmmo-border
+      background-color: #0A0E12
+      phantom: true
+
+      UIWidget
+        id: foto
+        anchors.fill: parent
+        margin: 1
+        image-smooth: false
+        image-source: /images/pesca/escena
+        image-clip: 0 0 120 72
+        phantom: true
+
+      UIWidget
+        id: lluvia
+        anchors.fill: parent
+        margin: 1
+        image-smooth: false
+        image-source: /images/pesca/lluvia
+        image-clip: 0 0 120 72
+        phantom: true
+        visible: false
+
+      UIWidget
+        id: palabra
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-top: 12
+        size: 62 22
+        image-smooth: false
+        image-source: /images/pesca/texto/pica
+        phantom: true
+        visible: false
+
+    GameTitle
+      id: estado
+      anchors.top: escena.bottom
+      anchors.left: escena.left
+      anchors.right: escena.right
+      margin-top: 12
+      height: 20
+      text-auto-resize: false
+      text: Esperando la picada
+
+    FilaDato
+      id: comp
+      anchors.top: estado.bottom
+      anchors.left: escena.left
+      anchors.right: escena.right
+      margin-top: 4
+
+    FilaDato
+      id: especie
+      anchors.top: comp.bottom
+      anchors.left: escena.left
+      anchors.right: escena.right
+
+    GameDivider
+      id: raya
+      anchors.top: especie.bottom
+      anchors.left: escena.left
+      anchors.right: escena.right
+      margin-top: 6
+
+    FilaDato
+      id: cana
+      anchors.top: raya.bottom
+      anchors.left: escena.left
+      anchors.right: escena.right
+      margin-top: 6
+
+    FilaDato
+      id: cebo
+      anchors.top: cana.bottom
+      anchors.left: escena.left
+      anchors.right: escena.right
+
+    FilaDato
+      id: filaCofre
+      anchors.top: cebo.bottom
+      anchors.left: escena.left
+      anchors.right: escena.right
+
+    // Pista vertical: 300 px; dentro, de abajo (0) a arriba (1000). Lua mueve sedal, pez y cofre con margin-top.
+    UIWidget
+      id: pista
+      anchors.top: parent.top
+      anchors.left: escena.right
+      margin-left: 44
+      size: 46 300
+      background-color: #13212B
+      border-width: 1
+      border-color: $otmmo-border
+      phantom: true
+
+      MarcaPista
+        anchors.top: parent.top
+        margin-top: 50
+      MarcaPista
+        anchors.top: parent.top
+        margin-top: 100
+      MarcaPista
+        anchors.top: parent.top
+        margin-top: 150
+      MarcaPista
+        anchors.top: parent.top
+        margin-top: 200
+      MarcaPista
+        anchors.top: parent.top
+        margin-top: 250
+
+      UIWidget
+        id: sedal
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-left: 3
+        margin-right: 3
+        margin-top: 226
+        height: 72
+        background-color: #3A3426
+        border-width: 1
+        border-color: $otmmo-accent
+        phantom: true
+
+      UIWidget
+        id: cofre
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-top: 60
+        size: 18 16
+        image-smooth: false
+        image-source: /images/pesca/cofre
+        phantom: true
+        visible: false
+
+      // anillo del cofre (aquí, barrita bajo el cofre): solo avanza con el cofre dentro del sedal
+      UIWidget
+        id: anillo
+        anchors.top: cofre.bottom
+        anchors.left: cofre.left
+        margin-top: 2
+        size: 18 3
+        background-color: #10161C
+        phantom: true
+        visible: false
+
+        UIWidget
+          id: lleno
+          anchors.top: parent.top
+          anchors.bottom: parent.bottom
+          anchors.left: parent.left
+          width: 0
+          background-color: $otmmo-accent
+          phantom: true
+
+      UIWidget
+        id: pez
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-top: 250
+        size: 24 16
+        image-smooth: false
+        image-source: /images/pesca/pez
+        phantom: true
+        visible: false
+
+    // Medidor de captura (verde), con el porcentaje en Geist Mono.
+    UIWidget
+      id: medidor
+      anchors.top: pista.top
+      anchors.left: pista.right
+      margin-left: 10
+      size: 12 300
+      background-color: $otmmo-bg
+      border-width: 1
+      border-color: $otmmo-border
+      phantom: true
+
+      UIWidget
+        id: lleno
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin: 2
+        height: 88
+        background-color: $otmmo-ok
+        phantom: true
+
+    GameNumber
+      id: porcentaje
+      anchors.top: medidor.top
+      anchors.left: medidor.right
+      margin-left: 8
+      margin-top: 200
+      text: 30 %
+
+    GameTextSmall
+      id: rotuloCaptura
+      anchors.bottom: medidor.bottom
+      anchors.left: medidor.right
+      margin-left: 8
+      text: captura
+
+    GameSection
+      id: ayudaTitulo
+      anchors.top: parent.top
+      anchors.left: medidor.right
+      anchors.right: parent.right
+      margin-left: 64
+      text-auto-resize: false
+      color: $otmmo-text
+      text: Cómo se juega
+
+    GameParagraph
+      id: ayuda
+      anchors.top: ayudaTitulo.bottom
+      anchors.left: ayudaTitulo.left
+      anchors.right: parent.right
+      margin-top: 8
+      text-auto-resize: false
+      text-vertical-auto-resize: true
+
+  GameDivider
+    id: pie
+    anchors.top: area.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 12
+
+  CheckBox
+    id: asistido
+    anchors.top: pie.bottom
+    anchors.left: parent.left
+    margin-top: 14
+    width: 120
+    text: Modo asistido
+    !tooltip: tr('Sedal más alto y caída más lenta. Sin captura perfecta ni cofre.')
+    @onCheckChange: modules.game_pesca.opcionAsistido(self:isChecked())
+
+  Button
+    id: soltarBoton
+    anchors.top: pie.bottom
+    anchors.right: parent.right
+    margin-top: 8
+    size: 104 28
+    text: Soltar (Esc)
+    @onClick: modules.game_pesca.soltar()
+
+  Button
+    id: cuadernoBoton
+    anchors.top: pie.bottom
+    anchors.right: soltarBoton.left
+    margin-top: 8
+    margin-right: 8
+    size: 96 28
+    text: Cuaderno
+    @onClick: modules.game_pesca.pedirCuaderno()

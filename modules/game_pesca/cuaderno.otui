@@ -1,0 +1,96 @@
+// Cuaderno del pescador (piloto, 9-nov; pesca.md §2.6 y §3.2): una casilla por especie (silueta hasta la primera
+// captura), la ficha de la elegida (lo que ya viste que funciona: dónde, cuándo y con qué tiempo; talla récord y
+// perfectas) y la barra «n / total». Lo manda el servidor («C|...»): el cliente solo pinta.
+CasillaEspecie < UIWidget
+  size: 52 52
+  border-width: 1
+  border-color: $otmmo-border
+  background-color: $otmmo-bg
+  focusable: true
+  $focus:
+    border-color: $otmmo-accent
+    background-color: #2A2418
+
+  UIItem
+    id: icono
+    anchors.centerIn: parent
+    size: 32 32
+    virtual: true
+    phantom: true
+
+  GameLabelStrong
+    id: duda
+    anchors.centerIn: parent
+    color: $otmmo-text-2
+    text: ?
+    phantom: true
+
+MainWindow
+  id: cuaderno
+  text: Cuaderno del pescador
+  size: 420 330
+  @onEscape: modules.game_pesca.cerrarCuaderno()
+
+  Panel
+    id: casillas
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 52
+    layout:
+      type: horizontalBox
+      spacing: 8
+
+  GameTitle
+    id: nombre
+    anchors.top: casillas.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 16
+    height: 20
+    text-auto-resize: false
+
+  GameParagraph
+    id: ficha
+    anchors.top: nombre.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    text-auto-resize: false
+    text-vertical-auto-resize: true
+
+  GameTextMuted
+    id: cuenta
+    anchors.bottom: barra.top
+    anchors.left: parent.left
+    margin-bottom: 6
+
+  UIWidget
+    id: barra
+    anchors.bottom: cerrarBoton.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-bottom: 12
+    height: 8
+    background-color: $otmmo-bg
+    border-width: 1
+    border-color: $otmmo-border
+    phantom: true
+
+    UIWidget
+      id: lleno
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      margin: 1
+      width: 0
+      background-color: $otmmo-accent
+      phantom: true
+
+  Button
+    id: cerrarBoton
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    size: 80 28
+    text: Cerrar
+    @onClick: modules.game_pesca.cerrarCuaderno()
