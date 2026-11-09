@@ -16,31 +16,21 @@ local CreatureButtonColors = {
     }
 }
 
-local LifeBarColors = {} -- Must be sorted by percentAbove
-table.insert(LifeBarColors, {
-    percentAbove = 92,
-    color = '#00BC00'
-})
-table.insert(LifeBarColors, {
-    percentAbove = 60,
-    color = '#50A150'
-})
-table.insert(LifeBarColors, {
-    percentAbove = 30,
-    color = '#A1A100'
-})
-table.insert(LifeBarColors, {
-    percentAbove = 8,
-    color = '#BF0A0A'
-})
-table.insert(LifeBarColors, {
-    percentAbove = 3,
-    color = '#910F0F'
-})
-table.insert(LifeBarColors, {
-    percentAbove = -1,
-    color = '#850C0C'
-})
+-- VALDREN: la vida va con los tokens de estado (guia de diseno A.2): ok, warn, hp
+local LifeBarColors = { -- Must be sorted by percentAbove
+    { percentAbove = 60, color = '#52A674' },
+    { percentAbove = 30, color = '#D99A45' },
+    { percentAbove = -1, color = '#C94242' }
+}
+
+-- VALDREN: la fila de la lista no usa los colores del cuadro del mapa (rojo/verde puros): nombre legible (text,
+-- error-text, ok) y borde de 1 px en la fila (hp objetivo, ok seguir, border-hover al pasar el raton)
+local FilaColors = {
+    idle = { label = '#E2E5E6', border = nil },
+    hovered = { label = '#E2E5E6', border = '#52606A' },
+    target = { label = '#DC6B6B', border = '#C94242' },
+    followed = { label = '#52A674', border = '#52A674' }
+}
 
 function UICreatureButton.create()
     local button = UICreatureButton.internalCreate()
@@ -92,22 +82,27 @@ end
 
 function UICreatureButton:update()
     local color = CreatureButtonColors.onIdle
+    local fila = self.isHovered and FilaColors.hovered or FilaColors.idle
     if self.isTarget then
         color = CreatureButtonColors.onTargeted
+        fila = FilaColors.target
     elseif self.isFollowed then
         color = CreatureButtonColors.onFollowed
+        fila = FilaColors.followed
     end
     color = self.isHovered and color.hovered or color.notHovered
 
     if self.isHovered or self.isTarget or self.isFollowed then
         self.creature:showStaticSquare(color)
-        self:getChildById('creature'):setBorderWidth(1)
-        self:getChildById('creature'):setBorderColor(color)
-        self:getChildById('label'):setColor(color)
     else
         self.creature:hideStaticSquare()
-        self:getChildById('creature'):setBorderWidth(0)
-        self:getChildById('label'):setColor(color)
+    end
+    self:getChildById('label'):setColor(fila.label)
+    if fila.border then
+        self:setBorderWidth(1)
+        self:setBorderColor(fila.border)
+    else
+        self:setBorderWidth(0)
     end
 end
 
@@ -168,6 +163,10 @@ function UICreatureButton:setLifeBarPercent(percent)
     end
 
     lifeBarWidget:setBackgroundColor(color)
+    local pct = self:getChildById('pct')
+    if pct then -- solo si esta herido: a 100 % no dice nada y le quita sitio al nombre
+        pct:setText(percent < 100 and (percent .. '%') or '')
+    end
 end
 
 function UICreatureButton:updateIcons(icons)
@@ -200,7 +199,8 @@ function UICreatureButton:resetState()
         self.creature:hideStaticSquare()
     end
     self:getChildById('creature'):setBorderWidth(0)
-    self:getChildById('label'):setColor(CreatureButtonColors.onIdle.notHovered)
+    self:setBorderWidth(0)
+    self:getChildById('label'):setColor(FilaColors.idle.label)
     self:getChildById('skull'):setImageSource('')
     self:getChildById('emblem'):setImageSource('')
     for i = 1, 3 do

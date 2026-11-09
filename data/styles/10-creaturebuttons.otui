@@ -1,43 +1,62 @@
+// VALDREN: fila de la lista de enemigos (game_battle). 28 px: retrato 24, nombre en text, vida en % (Geist Mono) y una
+// linea de vida de 3 px sobre pista bg, con el color del estado (ok / warn / hp): no se confunde con los marcos de
+// grupo, que rellenan el marco entero de rojo. Objetivo = borde hp; seguir = borde ok; te ataca = fondo ambar
+// (battle.lua). Colores en gamelib/ui/uicreaturebutton.lua.
 CreatureButton < UICreatureButton
-  height: 20
-  margin-bottom: 5
+  height: 28
+  margin-bottom: 2
 
   UICreature
     id: creature
-    size: 20 20
+    size: 24 24
     anchors.left: parent.left
-    anchors.top: parent.top
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 2
     phantom: true
 
   UIWidget
     id: spacer
-    width: 5
+    width: 6
     anchors.left: creature.right
-    anchors.top: creature.top
+    anchors.top: parent.top
     phantom: true
 
   UIWidget
     id: skull
     height: 11
     anchors.left: spacer.right
-    anchors.top: spacer.top
+    anchors.top: parent.top
+    margin-top: 5
     phantom: true
 
   UIWidget
     id: emblem
     height: 11
     anchors.left: skull.right
-    anchors.top: creature.top
+    anchors.top: parent.top
+    margin-top: 5
+    phantom: true
+
+  Label
+    id: pct
+    anchors.right: parent.right
+    anchors.top: parent.top
+    margin-top: 4
+    margin-right: 4
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    text-auto-resize: true
     phantom: true
 
   UIWidget
     id: iconsMonsterSlot1
     height: 11
     width: 11
-    anchors.right: parent.right
-    anchors.top: label.top
+    anchors.right: pct.left
+    anchors.top: parent.top
     margin-right: 4
-    margin-top: 2
+    margin-top: 5
     phantom: true
 
   UIWidget
@@ -45,35 +64,50 @@ CreatureButton < UICreatureButton
     height: 11
     width: 11
     anchors.right: prev.left
-    anchors.top: label.top
-    margin-right: 4
-    margin-top: 2
+    anchors.top: parent.top
+    margin-right: 2
+    margin-top: 5
     phantom: true
-    
+
   UIWidget
     id: iconsMonsterSlot3
     height: 11
     width: 11
     anchors.right: prev.left
-    anchors.top: label.top
-    margin-right: 4
-    margin-top: 2
+    anchors.top: parent.top
+    margin-right: 2
+    margin-top: 5
     phantom: true
 
   Label
     id: label
     anchors.left: emblem.right
-    anchors.top: creature.top
-    color: #888888
-    margin-left: 2
+    anchors.right: pct.left
+    anchors.top: parent.top
+    margin-top: 3
+    margin-right: 4
+    height: 15
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text
+    text-align: left
     phantom: true
-    text-auto-resize: true
 
-  LifeProgressBar
-    id: lifeBar
-    height: 5
+  UIWidget
+    id: lifeTrack
+    height: 3
     anchors.left: spacer.right
     anchors.right: parent.right
-    anchors.top: label.bottom
-    margin-top: 2
+    anchors.bottom: parent.bottom
+    margin-right: 4
+    margin-bottom: 5
+    background-color: $otmmo-bg
+    phantom: true
+
+  UIProgressBar
+    id: lifeBar
+    height: 3
+    anchors.left: lifeTrack.left
+    anchors.right: lifeTrack.right
+    anchors.top: lifeTrack.top
     phantom: true

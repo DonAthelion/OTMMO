@@ -225,14 +225,6 @@ function BattleListManager:createWindowForInstance(instance)
         end
     end
 
-    -- Change icon for battle list instances (not the main battle list)
-    if instance.id ~= 0 then
-        local miniwindowIcon = newWindow:recursiveGetChildById('miniwindowIcon')
-        if miniwindowIcon then
-            miniwindowIcon:setImageSource('/images/game/battle/icon-battlelist-secondary-widget')
-        end
-    end
-    
     instance.panel = newWindow:recursiveGetChildById('battlePanel')
     instance.filterPanel = newWindow:recursiveGetChildById('filterPanel')
     instance.toggleFilterButton = newWindow:recursiveGetChildById('toggleFilterButton')
@@ -333,7 +325,7 @@ function BattleListManager:createWindowForInstance(instance)
             menu:addOption(tr('Edit Name'), function() instance:openEditNameDialog() end)
             menu:addOption(tr('Create New Battle List'), function() BattleListManager:createNewInstance() end)
             if instance.id ~= 0 then
-                menu:addOption('Clear Configurations', function() instance:clearAllConfigurations() end)
+                menu:addOption(tr('Clear Configurations'), function() instance:clearAllConfigurations() end)
                 menu:addOption(tr('Close Battle List'), function() instance:destroy(false) end)
             end
             menu:display(mousePos)
@@ -370,8 +362,8 @@ function BattleListManager:createWindowForInstance(instance)
     -- Set initial scrollbar position for new instances (filters visible by default)
     local scrollbar = newWindow:getChildById('miniwindowScrollBar')
     if scrollbar then
-        -- Header (16px) + filterPanel height (46px) + spacing panel (18px) + separator (2px)
-        scrollbar:setMarginTop(82) -- 16 + 46 + 18 + 2 = 82
+        -- VALDREN: filtros a 20 px del borde + 24 de alto + 4 + separador de 1 (battle.otui)
+        scrollbar:setMarginTop(49)
     end
     
     if g_game.isOnline() then
@@ -864,8 +856,8 @@ function BattleListInstance:hideFilterPanel()
     if HorizontalSeparator then HorizontalSeparator:setVisible(false) end
     self.filterPanel:setVisible(false)
     local contentsPanel = self.window:recursiveGetChildById('contentsPanel')
-    -- Reduce margin by the full filter panel space: 46px (filter) + 18px (spacing) + 2px (separator) + 6px (margin) = 72px
-    if contentsPanel then contentsPanel:setMarginTop(-23) end
+    -- VALDREN: sin filtros, la lista empieza bajo la cabecera (20 + 4 + 1 - 8 = 17)
+    if contentsPanel then contentsPanel:setMarginTop(-8) end
     
     -- Adjust scrollbar to start at header bottom when filter is hidden
     local scrollbar = self.window:getChildById('miniwindowScrollBar')
@@ -897,7 +889,7 @@ function BattleListInstance:showFilterPanel()
     end
     -- Ensure originalHeight is set, fallback to a default height
     if not self.filterPanel.originalHeight then
-        self.filterPanel.originalHeight = 40  -- Default filter panel height
+        self.filterPanel.originalHeight = 24  -- Default filter panel height
     end
     self.filterPanel:setHeight(self.filterPanel.originalHeight)
     self:setHidingFilters(false)
@@ -910,8 +902,8 @@ function BattleListInstance:showFilterPanel()
     -- Adjust scrollbar to start at filter panel bottom when filter is visible
     local scrollbar = self.window:getChildById('miniwindowScrollBar')
     if scrollbar then
-        -- Header (16px) + filterPanel height + spacing panel (18px) + separator (2px)
-        local totalMargin = 16 + self.filterPanel.originalHeight + 18 + 2
+        -- VALDREN: 20 (margen de los filtros) + alto + 4 + separador de 1 (battle.otui)
+        local totalMargin = 20 + self.filterPanel.originalHeight + 4 + 1
         scrollbar:setMarginTop(totalMargin)
     end
     
@@ -1545,8 +1537,8 @@ function init()
         -- Set initial scrollbar position when filters are visible
         local scrollbar = battleWindow:getChildById('miniwindowScrollBar')
         if scrollbar then
-            -- Header (16px) + filterPanel height (46px) + spacing panel (18px) + separator (2px) + margin (6px)
-            scrollbar:setMarginTop(88) -- 16 + 46 + 18 + 2 + 6 = 88
+            -- VALDREN: 20 + 24 + 4 + 1 (battle.otui)
+            scrollbar:setMarginTop(49)
         end
     end
 

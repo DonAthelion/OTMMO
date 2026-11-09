@@ -1,149 +1,18 @@
-BattleIcon < UIButton
-  size: 20 20
-  image-source: /images/options/button_empty
-  image-clip: 0 0 20 20
-  image-border: 3
+// VALDREN: filtros de la lista de enemigos. Iconos de linea del HUD (scripts/generar-iconos-hud.py). Encendido =
+// se muestran; pulsado (checked) = ocultos: icono apagado sobre el fondo de deshabilitado.
+// Alto del panel de filtros ligado a battle.lua (show/hideFilterPanel): 20 + 24 + 4 + 1 = 49 hasta el scroll.
+FiltroEnemigos < GameIconButton
+  size: 24 24
   checkable: true
+  icon-color: $otmmo-text
 
-  $pressed:
-    image-clip: 20 0 20 20
+  $checked !disabled:
+    image-clip: 0 112 28 28
+    icon-color: $otmmo-text-disabled
 
-  $on:
-    image-clip: 20 0 20 20
-
-  $checked:
-    image-clip: 20 0 20 20
-
-  $active:
-    image-clip: 20 0 20 20
-
-  $hover !disabled:
-    image-color: #ffffffcc
-
-  $disabled:
-    image-color: #ffffff88
-
-  UIWidget
-    id: iconWidget
-    anchors.centerIn: parent
-    image-color: white
-    focusable: false
-    phantom: true
-
-BattlePlayers < BattleIcon
-  UIWidget
-    id: iconWidget
-    anchors.centerIn: parent
-    image-color: white
-    focusable: false
-    phantom: true
-    image-source: /images/game/battle/icon-battlelist-players
-
-BattleNPCs < BattleIcon
-  UIWidget
-    id: iconWidget
-    anchors.centerIn: parent
-    image-color: white
-    focusable: false
-    phantom: true
-    image-source: /images/game/battle/icon-battlelist-npc
-
-BattleMonsters < BattleIcon
-  UIWidget
-    id: iconWidget
-    anchors.centerIn: parent
-    image-color: white
-    focusable: false
-    phantom: true
-    image-source: /images/game/battle/icon-battlelist-monster
-
-BattleSkulls < BattleIcon
-  UIWidget
-    id: iconWidget
-    anchors.centerIn: parent
-    image-color: white
-    focusable: false
-    phantom: true
-    image-source: /images/game/battle/icon-battlelist-skull
-
-BattleParty < BattleIcon
-  UIWidget
-    id: iconWidget
-    anchors.centerIn: parent
-    image-color: white
-    focusable: false
-    phantom: true
-    image-source: /images/game/battle/icon-battlelist-party
-
-BattleKnights < BattleIcon
-  UIWidget
-    id: iconWidget
-    anchors.centerIn: parent
-    image-color: white
-    focusable: false
-    phantom: true
-    image-source: /images/game/battle/icon-battlelist-knight
-
-BattlePaladins < BattleIcon
-  UIWidget
-    id: iconWidget
-    anchors.centerIn: parent
-    image-color: white
-    focusable: false
-    phantom: true
-    image-source: /images/game/battle/icon-battlelist-paladin
-
-BattleDruids < BattleIcon
-  UIWidget
-    id: iconWidget
-    anchors.centerIn: parent
-    image-color: white
-    focusable: false
-    phantom: true
-    image-source: /images/game/battle/icon-battlelist-druid
-
-BattleSorcerers < BattleIcon
-  UIWidget
-    id: iconWidget
-    anchors.centerIn: parent
-    image-color: white
-    focusable: false
-    phantom: true
-    image-source: /images/game/battle/icon-battlelist-sorcerer
-
-BattleMonks < BattleIcon
-  @onSetup: |
-    if g_game.getFeature(GameVocationMonk) then
-      self:setVisible(true)
-    else
-      self:setVisible(false)
-    end
-  
-  UIWidget
-    id: iconWidget
-    anchors.centerIn: parent
-    image-color: white
-    focusable: false
-    phantom: true
-    image-source: /images/game/battle/icon-battlelist-monk
-
-BattleSummons < BattleIcon
-  UIWidget
-    id: iconWidget
-    anchors.centerIn: parent
-    image-color: white
-    focusable: false
-    phantom: true
-    image-source: /images/game/battle/icon-battlelist-summon
-
-BattleMembersOwnGuild < BattleIcon
-  UIWidget
-    id: iconWidget
-    anchors.centerIn: parent
-    image-color: white
-    focusable: false
-    phantom: true
-    image-source: /images/game/battle/icon-battlelist-own-guild
+  $checked hover !disabled:
+    image-clip: 0 28 28 28
+    icon-color: $otmmo-text-2
 
 MiniWindow
   id: battleWindow
@@ -159,9 +28,11 @@ MiniWindow
     anchors.left: miniwindowHeader.left
     margin-top: 2
     margin-left: 4
-    image-source: /images/game/battle/icon-battlelist
-    image-rect: 0 0 12 12
-    image-smooth: false
+    size: 12 12
+    image-source: /images/game/hud/iconos/enemigos
+    image-color: $otmmo-text-2
+    image-smooth: true
+    phantom: true
 
   Label
     id: miniwindowTitle
@@ -170,7 +41,7 @@ MiniWindow
     anchors.right: miniwindowHeader.right
     margin-top: 1
     margin-left: 20
-    margin-right: 50
+    margin-right: 90
     ttf-font: $otmmo-font-strong
     ttf-font-size: $otmmo-size-sm
     height: 15
@@ -180,107 +51,69 @@ MiniWindow
   Panel
     id: filterPanel
     margin-top: 20
+    margin-left: 8
     anchors.top: parent.top
-    anchors.horizontalCenter: parent.horizontalCenter
-    height: 46
-    width: 130
+    anchors.left: parent.left
+    height: 24
+    width: 136
     layout:
-      type: grid
-      flow: true
-      cell-spacing: 2
-      num-columns: 6
-      cell-size: 20 20
-      fit-children: false
+      type: horizontalBox
+      spacing: 4
 
-    BattlePlayers
+    FiltroEnemigos
       id: hidePlayers
-      !tooltip: tr('Hide players')
+      icon: /images/game/hud/iconos/personaje
+      !tooltip: tr('Jugadores: clic para ocultarlos o mostrarlos')
       @onClick: modules.game_battle.onFilterButtonClick(self)
 
-    BattleKnights
-      id: hideKnights
-      !tooltip: tr('Hide knights')
-      @onClick: modules.game_battle.onFilterButtonClick(self)
-
-    BattlePaladins
-      id: hidePaladins
-      !tooltip: tr('Hide paladins')
-      @onClick: modules.game_battle.onFilterButtonClick(self)
-
-    BattleDruids
-      id: hideDruids
-      !tooltip: tr('Hide druids')
-      @onClick: modules.game_battle.onFilterButtonClick(self)
-
-    BattleSorcerers
-      id: hideSorcerers
-      !tooltip: tr('Hide sorcerers')
-      @onClick: modules.game_battle.onFilterButtonClick(self)
-
-    BattleMonks
-      id: hideMonks
-      !tooltip: tr('Hide monks')
-      @onClick: modules.game_battle.onFilterButtonClick(self)
-
-    BattleSummons
-      id: hideSummons
-      !tooltip: tr('Hide summons')
-      @onClick: modules.game_battle.onFilterButtonClick(self)
-
-    BattleNPCs
-      id: hideNPCs
-      !tooltip: tr('Hide Npcs')
-      @onClick: modules.game_battle.onFilterButtonClick(self)
-
-    BattleMonsters
+    FiltroEnemigos
       id: hideMonsters
-      !tooltip: tr('Hide monsters')
+      icon: /images/game/hud/iconos/criaturas
+      !tooltip: tr('Criaturas: clic para ocultarlas o mostrarlas')
       @onClick: modules.game_battle.onFilterButtonClick(self)
 
-    BattleSkulls
-      id: hideSkulls
-      !tooltip: tr('Hide non-skull players')
+    FiltroEnemigos
+      id: hideNPCs
+      icon: /images/game/hud/iconos/chat-decir
+      !tooltip: tr('PNJ: clic para ocultarlos o mostrarlos')
       @onClick: modules.game_battle.onFilterButtonClick(self)
 
-    BattleParty
+    FiltroEnemigos
       id: hideParty
-      !tooltip: tr('Hide party members')
+      icon: /images/game/hud/iconos/grupo
+      !tooltip: tr('Tu grupo: clic para ocultarlo o mostrarlo')
       @onClick: modules.game_battle.onFilterButtonClick(self)
 
-    BattleMembersOwnGuild
+    FiltroEnemigos
       id: hideMembersOwnGuild
-      !tooltip: tr('Hide own guild members')
+      icon: /images/game/hud/iconos/gremio
+      !tooltip: tr('Tu gremio: clic para ocultarlo o mostrarlo')
       @onClick: modules.game_battle.onFilterButtonClick(self)
 
-  Panel
-    height: 18
+  UIWidget
+    id: HorizontalSeparator
     anchors.top: filterPanel.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin-top: 0
-
-  HorizontalSeparator
-    id: HorizontalSeparator
-    anchors.top: prev.bottom
-    anchors.left: parent.left
-    anchors.right: parent.right
+    margin-top: 4
+    margin-left: 3
     margin-right: 3
-    margin-top: 0
-    height: 2
-    color: #cccccc
+    height: 1
+    background-color: $otmmo-border
+    phantom: true
 
   MiniWindowContents
     id: contentsPanel
     anchors.top: prev.bottom
-    margin-top: 6
+    margin-top: 0
 
     Panel
       id: battlePanel
       anchors.left: parent.left
       anchors.right: parent.right
       anchors.top: parent.top
-      margin-top: 5
-      padding-right: 5
+      margin-top: 4
+      padding-right: 4
       layout:
         type: verticalBox
         fit-children: true
@@ -305,36 +138,39 @@ MiniWindow
       width: 0
 
 BattleListMenuOption < ThickCheckBox
-  text-offset: 18 1
+  height: 22
+  text-offset: 20 0
   text-align: left
-  color: white
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text
   background-color: alpha
-  font: verdana-11px-rounded
   padding: 3 6
 
   $hover:
-    background-color: #ffffff1a
+    background-color: $otmmo-surface-hover
 
   $disabled:
-    color: #c0c0c0ff
+    color: $otmmo-text-disabled
 
 BattleListMenuButton < UIButton
+  height: 22
+  text-offset: 6 0
   text-align: left
-  color: white
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text
   background-color: alpha
-  font: verdana-11px-rounded
-  padding: 3 6
-  margin-left: 5
 
   $hover:
-    background-color: #ffffff1a
+    background-color: $otmmo-surface-hover
 
   $disabled:
-    color: #c0c0c0ff
+    color: $otmmo-text-disabled
 
 BattleListSubMenu < PopupMenu
   id: battleListSubMenu
-  width: 285
+  width: 236
 
   BattleListMenuButton
     id: editBattleListName
