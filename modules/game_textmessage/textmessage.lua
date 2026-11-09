@@ -321,6 +321,54 @@ local TROZOS = {
     { "(%d+) white pieces of cloth", "%1 telas" }, { "%f[%a]an? white piece of cloth%f[%A]", "una tela" },
 }
 
+-- OT-MMO: el título de un contenedor es el nombre de items.xml que manda Canary (inglés: es la clave del servidor).
+-- Los cadáveres ya llegan en español (server/scripts/idioma/idioma.lua); aquí, los contenedores que se abren
+-- (game_containers y game_hud). Valores con escapes decimales cp1252 (\225 = á).
+local CONTENEDORES = {
+    ["crate"] = "caja de madera",
+    ["box"] = "caja",
+    ["parcel"] = "paquete",
+    ["bag"] = "bolsa",
+    ["present"] = "regalo",
+    ["chest"] = "cofre",
+    ["large trunk"] = "ba\250l grande",
+    ["barrel"] = "barril",
+    ["beer cask"] = "tonel de cerveza",
+    ["backpack"] = "mochila",
+    ["basket"] = "cesta",
+    ["yellow bag"] = "bolsa amarilla",
+    ["red bag"] = "bolsa roja",
+    ["purple bag"] = "bolsa morada",
+    ["blue bag"] = "bolsa azul",
+    ["golden bag"] = "bolsa dorada",
+    ["camouflage bag"] = "bolsa de camuflaje",
+    ["green backpack"] = "mochila verde",
+    ["yellow backpack"] = "mochila amarilla",
+    ["red backpack"] = "mochila roja",
+    ["purple backpack"] = "mochila morada",
+    ["blue backpack"] = "mochila azul",
+    ["grey backpack"] = "mochila gris",
+    ["golden backpack"] = "mochila dorada",
+    ["camouflage backpack"] = "mochila de camuflaje",
+    ["locker"] = "taquilla",
+    ["depot chest"] = "cofre del dep\243sito",
+    ["your inbox"] = "buz\243n de entrada",
+    ["store inbox"] = "buz\243n de la tienda",
+    ["inbox"] = "buz\243n de entrada",
+    ["quiver"] = "carcaj",
+    ["red quiver"] = "carcaj rojo",
+    ["blue quiver"] = "carcaj azul",
+    ["depot"] = "dep\243sito",
+}
+
+function traducirContenedor(nombre)
+    if type(nombre) ~= 'string' then
+        return nombre
+    end
+    local n = nombre:lower()
+    return CONTENEDORES[n] or (n:match('^depot box') and 'caj\243n del dep\243sito') or nombre
+end
+
 function traducirServidor(text)
     if type(text) ~= 'string' then
         return text

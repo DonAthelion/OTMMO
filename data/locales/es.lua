@@ -203,7 +203,7 @@ locale = {
     ["Battle"] = "Batalla",
     ["Battle List"] = "Enemigos",
     ["Browse"] = "Navegar",
-    ["Browse Field"] = "Examinar Campo",
+    ["Browse Field"] = "Examinar casilla",
     ["Bug report sent."] = "Reporte de error enviado.",
     ["Button Assign"] = "Asignar botón",
     ["Buy"] = "Compra",
@@ -1325,6 +1325,14 @@ locale = {
     ["Toggle OTUI Editor"] = "Editor OTUI",
     ["Toggle Sound Debug"] = "Depurar sonido",
     ["show/hide Shader Windows"] = "Mostrar u ocultar ventanas de shaders",
+    -- OT-MMO (9-nov): textos que quedaban en inglés
+    ["Unknown Item"] = "Objeto desconocido",
+    ["0 XP for next level"] = "0 de experiencia para el siguiente nivel",
+    ["Weapons: All"] = "Armas: todas",
+    ["Enter New Character Name"] = "Nuevo nombre del personaje",
+    ["Please enter the new name for your character:"] = "Escribe el nuevo nombre de tu personaje:",
+    ["Next Page"] = "Página siguiente",
+    ["Gift"] = "Regalar",
   }
 }
 

@@ -7,7 +7,9 @@ controller:registerEvents(g_game, {
         -- g_game.enableFeature(GameCreaturePaperdoll)
         -- g_game.enableFeature(GameAllowCustomBotScripts)
 
-        g_game.enableFeature(GameFormatCreatureName)
+        -- OT-MMO: sin GameFormatCreatureName (ponía mayúscula a cada palabra: «Lobo Del Coto»). Los nombres de VALDREN
+        -- ya llegan escritos como van («Lobo del Coto», «Capitán Osario»).
+        -- g_game.enableFeature(GameFormatCreatureName)
 
         -- For Walk
         g_game.enableFeature(GameAllowPreWalk)

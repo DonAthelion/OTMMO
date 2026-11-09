@@ -881,7 +881,7 @@ end
 function refreshContainerPages(container)
     local currentPage = 1 + math.floor(container:getFirstIndex() / container:getCapacity())
     local pages = 1 + math.floor(math.max(0, (container:getSize() - 1)) / container:getCapacity())
-    container.window:recursiveGetChildById('pageLabel'):setText(string.format('Page %i of %i', currentPage, pages))
+    container.window:recursiveGetChildById('pageLabel'):setText(string.format('P\225gina %i de %i', currentPage, pages))
 
     local prevPageButton = container.window:recursiveGetChildById('prevPageButton')
     local nextPageButton = container.window:recursiveGetChildById('nextPageButton')
@@ -1024,6 +1024,8 @@ function onContainerOpen(container, previousContainer)
     end
 
     local name = container:getName()
+    local tm = modules.game_textmessage
+    name = tm and tm.traducirContenedor and tm.traducirContenedor(name) or name
     name = name:sub(1, 1):upper() .. name:sub(2)
 
     if name:len() > 14 then

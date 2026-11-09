@@ -664,7 +664,7 @@ local function pintarBolsas()
         local cap, ocupadas = c:getCapacity(), 0
         local cab = bloque.cabecera
         cab.icono:setItem(c:getContainerItem())
-        cab.titulo:setText(((c:getName() or 'Bolsa'):gsub('^%l', string.upper)))
+        cab.titulo:setText((((modules.game_textmessage and modules.game_textmessage.traducirContenedor and modules.game_textmessage.traducirContenedor(c:getName()) or c:getName()) or 'Bolsa'):gsub('^%l', string.upper)))
         -- plegado / desplegado por contenedor (id del objeto + nombre), recordado entre sesiones; desplegado por defecto
         local clave = claveBolsa(c)
         bloque.clave = clave
