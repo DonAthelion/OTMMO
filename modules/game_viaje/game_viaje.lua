@@ -255,7 +255,8 @@ local function pintar()
         elseif d.estado == 'A' then
             f.nombre:setColor(ORO)
             f.coste:setText('aquí')
-            pcall(function() f.coste:setTTFFont('geist', 11, 0, '#00000000') end)
+            -- geist 12: a 11 px (y en geistmono hasta 12) el acento de la «í» se pintaba como el punto de la i
+            pcall(function() f.coste:setTTFFont('geist', 12, 0, '#00000000') end)
             f.coste:setColor(ORO)
             f:setPhantom(true)
         else
