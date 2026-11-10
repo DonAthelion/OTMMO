@@ -88,3 +88,40 @@ UIWidget
           modules.client_options.hide()
           modules.game_cine.reproducirCinematica('voz')
         end
+
+  // VALDREN: las de El Primer Farero y la Ciudadela del Faro Muerto, igual que la de la Voz (fila aparte: no caben en la de
+  // arriba); la fila solo sale si se vio alguna de las dos
+  SmallReversedQtPanel
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    height: 30
+    margin-top: 5
+    @onSetup: self:setVisible(g_settings.getBoolean('cine-vista-farero') or g_settings.getBoolean('cine-vista-ciudadela'))
+
+    QtButton
+      id: verFarero
+      text: El Primer Farero
+      size: 130 20
+      anchors.left: parent.left
+      anchors.top: parent.top
+      @onSetup: self:setVisible(g_settings.getBoolean('cine-vista-farero'))
+      @onClick: |
+        if modules.game_cine and modules.game_cine.reproducirCinematica then
+          modules.client_options.hide()
+          modules.game_cine.reproducirCinematica('farero')
+        end
+
+    QtButton
+      id: verCiudadela
+      text: La Ciudadela
+      size: 130 20
+      anchors.left: prev.right
+      anchors.top: parent.top
+      margin-left: 5
+      @onSetup: self:setVisible(g_settings.getBoolean('cine-vista-ciudadela'))
+      @onClick: |
+        if modules.game_cine and modules.game_cine.reproducirCinematica then
+          modules.client_options.hide()
+          modules.game_cine.reproducirCinematica('ciudadela')
+        end

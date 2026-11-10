@@ -76,3 +76,49 @@ Cinematicas['voz'] = {
     },
     final = { titulo = 'LA VOZ DEL POZO', sub = 'Raid de 8 a 20 · nivel 100' },
 }
+
+-- El Primer Farero (raid 1; vault OT-MMO/raids/plan-raids.md §1.1): sale una vez por personaje al entrar por primera vez
+-- (server/scripts/raid/farero.lua, F.CINE). Ilustraciones: PixelLab (10-nov-2026, arte/cine/build.py).
+Cinematicas['farero'] = {
+    titulo = 'El Primer Farero',
+    carpeta = '/images/cine/farero',
+    musica = 'startup',
+    escenas = {
+        { img = '01', lugar = 'El faro de Vigilia', cajas = {
+            'Bajo el faro de Vigilia hay una escalera que no sale en ningún plano.',
+            'Solo la abre la Llave del Farero.',
+        } },
+        { img = '02', lugar = 'Los Siete Braseros', cajas = {
+            'Siete fuegos guardan la cámara. Cuando se apagan, el frío del Pozo sube por las losas.',
+            'Hace siglos que nadie cuida los siete a la vez.',
+        } },
+        { img = '03', lugar = 'La primera noche', cajas = {
+            'Aquí se pagó la primera noche, para que el faro no se apagara.',
+            'El que la pagó sigue abajo, cuidando la llama.',
+        } },
+    },
+    final = { titulo = 'EL PRIMER FARERO', sub = 'Raid de 8 a 10 · nivel 100' },
+}
+
+-- La Ciudadela del Faro Muerto (raid final; vault OT-MMO/raids/ciudadela.md, «Trama»): sale una vez por personaje al
+-- entrar por primera vez (server/scripts/raid/ciudadela.lua, E.CINE). Ilustraciones: PixelLab (10-nov-2026).
+Cinematicas['ciudadela'] = {
+    titulo = 'La Ciudadela del Faro Muerto',
+    carpeta = '/images/cine/ciudadela',
+    musica = 'startup',
+    escenas = {
+        { img = '01', lugar = 'El décimo faro', cajas = {
+            'El antiguo reino nunca encendió el décimo faro: pedía un sacrificio por noche.',
+            'El Cónclave lo encendió.',
+        } },
+        { img = '02', lugar = 'Los prisioneros', cajas = {
+            'Lo alimentan con la memoria de sus prisioneros.',
+            'Su luz ya no sella el Pozo. Lo alimenta.',
+        } },
+        { img = '03', lugar = 'La Escollera', cajas = {
+            'Del rompeolas a la linterna: cuatro alas, doce guardianes.',
+            'Hay que apagarla y volver a levantar el sello sin que pague nadie.',
+        } },
+    },
+    final = { titulo = 'LA CIUDADELA DEL FARO MUERTO', sub = 'Raid de 8 a 20 · nivel 100' },
+}
