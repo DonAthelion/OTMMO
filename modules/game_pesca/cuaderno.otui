@@ -116,6 +116,21 @@ MainWindow
     anchors.right: parent.right
     margin-bottom: 12
 
+  GameTextMuted
+    id: cartas
+    anchors.bottom: barra.top
+    anchors.right: parent.right
+    margin-bottom: 4
+
+  Button
+    id: asistidoBoton
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    size: 150 28
+    text: Modo asistido: no
+    tooltip: Ventanas un 40 % más largas, sin señuelos y menos tensión. Sin cofres ni el extra de la captura limpia.
+    @onClick: modules.game_pesca.cambiarAsistido()
+
   Button
     id: cerrarBoton
     anchors.bottom: parent.bottom

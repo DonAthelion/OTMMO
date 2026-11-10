@@ -342,6 +342,19 @@ local function mostrarTension(valor, fase)
     w.texto:setColor(fase == 'tiron' and '#ff6a4a' or '#ffffff')
 end
 
+-- Modo asistido (§7.7) y Cartas del mar: el servidor manda «Q|asistido|cartas|total» tras el Cuaderno; el botón manda «M».
+function cambiarAsistido()
+    enviar('M')
+end
+
+local function estadoCuaderno(partes)
+    if not cuaderno then
+        return
+    end
+    cuaderno.asistidoBoton:setText(partes[2] == '1' and 'Modo asistido: sí' or 'Modo asistido: no')
+    cuaderno.cartas:setText(string.format('Cartas del mar: %d / %d', tonumber(partes[3]) or 0, tonumber(partes[4]) or 20))
+end
+
 -- Opcode ------------------------------------------------------------------------------------------------------------
 local function onOpcode(protocol, opcode, buffer)
     -- split('|') se salta los campos vacíos: se parte a mano
@@ -358,6 +371,8 @@ local function onOpcode(protocol, opcode, buffer)
         else
             terminarModo()
         end
+    elseif c == 'Q' then
+        estadoCuaderno(partes)
     elseif c == 'T' then
         mostrarTension(tonumber(partes[2]) or -1, partes[3] or '')
     elseif c == 'B' then
