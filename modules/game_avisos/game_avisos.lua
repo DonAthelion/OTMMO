@@ -64,6 +64,7 @@ end
 local function verPrincipal(si)
     panel.principal:setVisible(si)
     panel.principal:setHeight(si and 56 or 0)
+    if si then panel:raise() end -- encima de los paneles creados despues (p. ej. el seguimiento de game_invasion)
     if marco then
         marco:setVisible(si)
     end
