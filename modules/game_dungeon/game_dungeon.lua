@@ -82,13 +82,31 @@ local function pintarFicha(texto, miVoc)
         or 'Versión heroica: nivel 100, una vez cada 24 h, enemigos reforzados, mecánicas nuevas y equipo de índice 110. Solo el líder.')
     ventana.heroicaBrillo:setBackgroundColor(heroica and '#FF3B3B70' or '#B3141C38')
 
+    -- 10-nov: con 4 o 5 enemigos las tarjetas de 100 px se salían de su columna (310) y tapaban el botín: ahora se
+    -- reparten el ancho. El nombre completo, también en el tooltip (en las estrechas puede partirse en tres líneas).
     ventana.enemigos:destroyChildren()
+    local lista = {}
     for _, e in ipairs((f[8] or ''):split(',')) do
         local n, look = e:match('^(.-):(.+)$')
         if n then
-            local w = g_ui.createWidget('DgEnemigo', ventana.enemigos)
-            w.cara:setOutfit(outfit(look))
-            w.nombre:setText(n)
+            lista[#lista + 1] = { n, look }
+        end
+    end
+    local ancho = math.min(100, math.floor(ventana.enemigos:getWidth() / math.max(1, #lista)))
+    for _, e in ipairs(lista) do
+        local w = g_ui.createWidget('DgEnemigo', ventana.enemigos)
+        w:setWidth(ancho)
+        w.cara:setOutfit(outfit(e[2]))
+        w.nombre:setText(e[1])
+        w:setTooltip(e[1])
+        if ancho < 70 then
+            -- 5 o más: a 128 los monstruos grandes (cíclope, gólem) se montaban unos sobre otros y salían de la
+            -- columna; a 64 (el búfer tal cual, sin escalar) siguen nítidos y caben, con el nombre en letra de 10.
+            w.cara:setCreatureSize(64)
+            w.cara:setSize({ width = 64, height = 64 })
+            w.cara:setMarginTop(2)
+            w.nombre:setHeight(42)
+            w.nombre:setTTFFont('geist', 10, 0, '#00000000')
         end
     end
 

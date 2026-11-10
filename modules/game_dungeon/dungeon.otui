@@ -1,7 +1,8 @@
 // OT-MMO: ventana de entrada a un dungeon (la abre el servidor cuando el líder usa el portal).
 // Los sprites se dibujan en un búfer de 64 y se escalan al recuadro: 128 = el doble, nítido.
+// Ancho por defecto; game_dungeon.lua lo reparte entre los enemigos (4 o 5 caben en la columna de 310).
 DgEnemigo < Panel
-  size: 100 100
+  size: 100 108
 
   UICreature
     id: cara
@@ -18,8 +19,9 @@ DgEnemigo < Panel
     anchors.bottom: parent.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    height: 30
+    height: 40
     text-wrap: true
+    text-align: top
     ttf-font: geist
     ttf-font-size: 11
     color: $otmmo-text-2
@@ -124,35 +126,44 @@ ValdrenVentana
     anchors.right: parent.right
     height: 112
 
+  // 10-nov: el lema se parte en líneas y el velo crece hacia arriba con él (las raids llegan a ~200 caracteres, tres
+  // líneas); antes era una línea de 16 px y se cortaba. Anclas de abajo arriba: arte -> lema -> meta -> velo
+  // (el velo va antes en el archivo para pintarse debajo del texto).
   ValdrenVelo
     id: velo
+    anchors.top: meta.top
     anchors.bottom: arte.bottom
     anchors.left: arte.left
     anchors.right: arte.right
     margin: 1
-    height: 44
-
-  GameTextMuted
-    id: meta
-    anchors.top: velo.top
-    anchors.left: velo.left
-    margin-top: 6
-    margin-left: 12
-    color: #E8D3A2
-    ttf-stroke: 1 #10161C
+    margin-top: -6
 
   Label
     id: lema
-    anchors.top: meta.bottom
-    anchors.left: velo.left
-    anchors.right: velo.right
-    margin-top: 3
-    margin-left: 12
-    height: 16
+    anchors.bottom: arte.bottom
+    anchors.left: arte.left
+    anchors.right: arte.right
+    margin-bottom: 7
+    margin-left: 13
+    margin-right: 13
+    text-wrap: true
+    text-auto-resize: false
+    text-vertical-auto-resize: true
+    text-align: topLeft
     ttf-stroke: 1 #10161C
     ttf-font: geist
     ttf-font-size: 13
     color: $otmmo-text
+    phantom: true
+
+  GameTextMuted
+    id: meta
+    anchors.bottom: lema.top
+    anchors.left: lema.left
+    margin-bottom: 3
+    color: #E8D3A2
+    ttf-stroke: 1 #10161C
+    phantom: true
 
   GameSection
     id: tEnemigos
@@ -166,7 +177,7 @@ ValdrenVentana
     anchors.top: tEnemigos.bottom
     anchors.left: parent.left
     margin-top: 20
-    size: 310 100
+    size: 310 108
     layout:
       type: horizontalBox
 
