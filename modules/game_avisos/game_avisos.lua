@@ -61,10 +61,51 @@ local function mapa()
     return modules.game_interface.getMapPanel()
 end
 
+-- 10-nov: a 1280 de ancho el aviso (centrado, 400 px) se metía 30 px bajo el seguimiento de la invasión (a la izquierda
+-- del minimapa) y, con su fondo translúcido, se leían las dos cosas a la vez. Si choca con un panel de la derecha, el
+-- aviso se corre a la izquierda lo justo (sin salirse de la pantalla); si no cabe, se queda centrado por encima.
+local LATERALES = { 'seguimientoInvasion', 'seguimientoMisiones', 'marcoMinimapa' }
+local function esquivar()
+    local raiz = panel:getParent()
+    if not raiz then return end
+    local r = raiz:getRect()
+    local ancho = panel:getWidth()
+    local izq = r.x + math.floor((r.width - ancho) / 2)
+    local der = izq + ancho
+    local arriba, abajo = r.y + panel:getMarginTop(), r.y + panel:getMarginTop() + panel:getHeight()
+    local limite = nil
+    for _, id in ipairs(LATERALES) do
+        local w = raiz:getChildById(id)
+        if w and w:isVisible() and w:getWidth() > 0 then
+            local o = w:getRect()
+            if o.x + o.width > izq and o.x < der + 8 and o.y < abajo and o.y + o.height > arriba then
+                limite = math.min(limite or o.x, o.x)
+            end
+        end
+    end
+    local dx = 0
+    if limite then
+        dx = math.min(0, limite - 8 - der)
+        if izq + dx < r.x + 8 then dx = 0 end
+    end
+    if panel:getMarginLeft() ~= dx then
+        panel:setMarginLeft(dx)
+    end
+    -- sin sitio para correrse (pantalla estrecha): fondo opaco, para que al menos no se transparente lo de debajo
+    local opaco = limite ~= nil and dx == 0
+    if panel.opaco ~= opaco then
+        panel.opaco = opaco
+        panel.principal:setBackgroundColor(opaco and '#10161CFF' or '#10161CE0')
+    end
+end
+
 local function verPrincipal(si)
     panel.principal:setVisible(si)
     panel.principal:setHeight(si and 56 or 0)
-    if si then panel:raise() end -- encima de los paneles creados despues (p. ej. el seguimiento de game_invasion)
+    if si then
+        panel:raise() -- encima de los paneles creados despues (p. ej. el seguimiento de game_invasion)
+        esquivar()
+    end
     if marco then
         marco:setVisible(si)
     end
@@ -173,6 +214,7 @@ local function pintar()
     end
     local t = g_clock.millis()
     if principal then
+        esquivar() -- por si el panel de la invasión aparece o se pliega con el aviso ya en pantalla
         local resta = principal.fin - t
         if resta < -GRACIA then
             principal = nil
