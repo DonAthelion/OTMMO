@@ -41,5 +41,5 @@ fantasma(147, 'Bruma 1', 195)
 fantasma(148, 'Bruma 2', 347)
 fantasma(149, 'Bruma 3', 235)
 fantasma(150, 'Bruma 4', 241)
-fantasma(151, 'Bruma 5', 730)
+fantasma(151, 'Bruma 5', 716) -- 716 y no 730: el lobo fantasma de Tibia es casi blanco y el tinte lo dejaba blanco
 fantasma(152, 'Bruma 6', 78)
