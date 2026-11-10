@@ -798,6 +798,7 @@ function EnterGame.loginSuccess(requestId, jsonSession, jsonWorlds, jsonCharacte
     local account = {
         status = '',
         premDays = math.floor((premiumUntil - os.time()) / 86400),
+        premiumUntil = premiumUntil, -- OT-MMO: fin del Portador de Luz (accounts.lastday), lo pinta characterlist.lua
         subStatus = premiumUntil > os.time() and SubscriptionStatus.Premium or SubscriptionStatus.Free
     }
 

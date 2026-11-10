@@ -367,7 +367,7 @@ local function buildCharacters(pinnedLookup)
 end
 
 -- VALDREN (27-oct): icono de clase por el NOMBRE de la vocación que manda el login-server (server/xml/vocations.xml:
--- Guardian, Druida, Hechicero, Cazador, Brujo, Bardo, Gunslinger; las promociones de Tibia caen en su clase base).
+-- Guardian, Druida, Hechicero, Cazador, Brujo, Bardo, Pistolero (antes Gunslinger), Monje; las promociones de Tibia caen en su clase base).
 local ICONOS_CLASE = {
     { 'guard', 'guardian' }, { 'knight', 'guardian' },
     { 'druid', 'druida' },
@@ -375,11 +375,11 @@ local ICONOS_CLASE = {
     { 'caza', 'cazador' }, { 'paladin', 'cazador' },
     { 'bruj', 'brujo' },
     { 'bard', 'bardo' },
-    { 'gunsl', 'gunslinger' },
+    { 'gunsl', 'gunslinger' }, { 'pistol', 'gunslinger' }, -- 10-nov: «Gunslinger» pasó a llamarse «Pistolero»
     { 'monj', 'monje' }, { 'monk', 'monje' },
 }
 
-local NOMBRE_CLASE = { Guardian = 'Guardián' }
+local NOMBRE_CLASE = { Guardian = 'Guardián', ['Guardian Mayor'] = 'Guardián Mayor' }
 local function nombreDeClase(vocacion)
     return NOMBRE_CLASE[vocacion] or vocacion
 end
@@ -825,6 +825,55 @@ function CharacterList.borrarPersonaje()
         end)
 end
 
+-- Estado de la cuenta (11-nov): Portador de Luz con los días que quedan, arriba de la ventana. Antes salía como estado
+-- en el juego (portador_dias); ahora solo aquí y en el aviso de texto al entrar (server/scripts/portador/portador.lua).
+local MESES = { 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic' }
+
+local function finPortador(account)
+    if not account then return 0 end
+    local hasta = tonumber(account.premiumUntil or 0) or 0
+    if hasta <= 0 and (tonumber(account.premDays or 0) or 0) > 0 and account.premDays ~= 65535 then
+        hasta = os.time() + account.premDays * 86400 -- login sin fecha: solo los días
+    end
+    return hasta
+end
+
+local function textoPortador(hasta)
+    local resta = hasta - os.time()
+    local n = math.max(1, math.ceil(resta / 86400)) -- como el aviso al entrar (portador.lua)
+    local f = os.date('*t', hasta)
+    local fecha = ('%02d-%s'):format(f.day, MESES[f.month])
+    if n > 365 then
+        return ('Te queda más de un año (hasta el %s-%d)'):format(fecha, f.year), false
+    end
+    return (n == 1 and 'Te queda 1 día' or ('Te quedan %d días'):format(n)) .. (' (hasta el %s)'):format(fecha), n <= 7
+end
+
+local function pintarPortador(account)
+    local panel = charactersWindow and charactersWindow:getChildById('cuentaPortador')
+    if not panel then return end
+    local farol, titulo = panel:getChildById('portadorFarol'), panel:getChildById('portadorTitulo')
+    local detalle, enlace = panel:getChildById('portadorDetalle'), panel:getChildById('portadorEnlace')
+    local hasta = finPortador(account)
+    if hasta > os.time() then
+        local texto, pronto = textoPortador(hasta)
+        farol:setImageColor('#FFFFFF')
+        titulo:setText('Portador de Luz')
+        titulo:setColor('#C7A86B')
+        detalle:setText(texto)
+        detalle:setColor(pronto and '#D99A45' or '#E2E5E6') -- warn: vence en 7 días o menos
+        enlace:setVisible(false)
+    else
+        farol:setImageColor('#9AA7AE66') -- farol apagado
+        titulo:setText('Sin Portador de Luz')
+        titulo:setColor('#9AA7AE')
+        detalle:setText('Apoya en')
+        detalle:setColor('#9AA7AE')
+        enlace:setText('www.valdren-online.com/apoyar')
+        enlace:setVisible(true)
+    end
+end
+
 local function pintarCupo()
     local etiqueta = charactersWindow and charactersWindow:getChildById('cupo')
     if etiqueta then
@@ -834,7 +883,7 @@ end
 
 function CharacterList.create(characters, account, otui)
     cupo.usados = #characters
-    cupo.maximo = (isPremiumAccount(account) or (account and tonumber(account.type or 0) >= 3)) and 5 or 2
+    cupo.maximo = (isPremiumAccount(account) or (account and tonumber(account.type or 0) >= 3)) and 5 or 3 -- 11-nov: 3 sin Portador (portador.lua P.LIBRES)
     if not otui then
         otui = 'characterlist'
     end
@@ -912,6 +961,7 @@ function CharacterList.create(characters, account, otui)
 
     updatePremiumBenefitsVisibility(account)
     pintarCupo()
+    pintarPortador(account)
 
     CharacterList.rebuildCharactersList()
 

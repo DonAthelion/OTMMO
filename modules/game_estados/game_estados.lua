@@ -64,8 +64,6 @@ local ESTADOS = {
     invisible = { 'Invisible', 'Los monstruos no te ven.', cond('12'), nil, 'Un hechizo o un objeto' },
     zona_segura = { 'Zona segura', 'Aquí nadie puede atacarte.', cond('14'), nil, 'El lugar donde estás' },
     luz_portador = { 'Bono del Portador', '+10 % de experiencia de monstruos para ti y tu grupo. Dura las 2 primeras horas de juego de cada día.', cond('12'), nil, 'El Portador de Luz (bono diario)' },
-    -- 11-nov: los días de Portador de Luz que le quedan a la cuenta (server/scripts/portador/portador.lua, estadoDias)
-    portador_dias = { 'Portador de Luz', 'Gracias por apoyar a Valdren y mantener encendido el faro. Se renueva en «Mi cuenta» de la web.', { objeto = 2915 }, nil, 'Tu apoyo en Ko-fi' },
     templado = { 'Templado', 'Los monstruos del Umbral te hacen un 15 % menos de daño.', { objeto = 22724 }, nil, 'Descargar la brasa en una linterna de contención' },
     tenacidad = { 'Tenacidad', 'Tu gremio tiene menos gente dentro que el más grande: más Templanza (aguantas mejor el control).', cond('12'), nil, 'Prueba de la Llama (Custodias)' },
     -- estandartes del gremio (server/scripts/gremios/valor.lua)

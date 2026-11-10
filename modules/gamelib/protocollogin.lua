@@ -252,6 +252,7 @@ function ProtocolLogin:parseCharacterList(msg)
         account.subStatus = msg:getU8()
 
         account.premDays = msg:getU32()
+        account.premiumUntil = account.premDays -- OT-MMO: en este formato llega la fecha de fin (characterlist.lua)
         if account.premDays ~= 0 and account.premDays ~= 65535 then
             account.premDays = math.floor((account.premDays - os.time()) / 86400)
         end

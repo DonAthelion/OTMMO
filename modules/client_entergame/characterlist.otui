@@ -188,7 +188,7 @@ CLHueco < UIButton
 ValdrenVentana
   id: charactersWindow
   !text: tr('Elige tu personaje')
-  size: 824 460
+  size: 824 508
   visible: false
   @onEnter: CharacterList.doLogin()
   @onEscape: CharacterList.hide(true)
@@ -196,11 +196,77 @@ ValdrenVentana
     g_keyboard.bindKeyPress('Up', function() self:getChildById('characters'):focusPreviousChild(KeyboardFocusReason) end, self)
     g_keyboard.bindKeyPress('Down', function() self:getChildById('characters'):focusNextChild(KeyboardFocusReason) end, self)
 
+  // ---- Estado de la CUENTA (11-nov): Portador de Luz con los días que quedan, o cómo apoyar. characterlist.lua
+  // (pintarPortador) pone los textos con session.premiumuntil del login (= accounts.lastday).
+  UIWidget
+    id: cuentaPortador
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 32
+    phantom: true
+
+    UIWidget
+      id: portadorFarol
+      size: 20 32
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      image-source: /images/login/farolillo
+      image-smooth: false
+      phantom: true
+
+    Label
+      id: portadorTitulo
+      anchors.left: portadorFarol.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 12
+      text-auto-resize: true
+      ttf-font: $otmmo-font-strong
+      ttf-font-size: $otmmo-size-lg
+      color: #C7A86B
+      phantom: true
+
+    Label
+      id: portadorDetalle
+      anchors.left: portadorTitulo.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 12
+      text-auto-resize: true
+      ttf-font: $otmmo-font
+      ttf-font-size: $otmmo-size-md
+      color: #E2E5E6
+      phantom: true
+
+    // Enlace a la web (solo sin Portador de Luz): oro, se aclara al pasar el ratón
+    UIButton
+      id: portadorEnlace
+      anchors.left: portadorDetalle.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 4
+      text-auto-resize: true
+      ttf-font: $otmmo-font-strong
+      ttf-font-size: $otmmo-size-md
+      color: #C7A86B
+      visible: false
+      @onClick: g_platform.openUrl('https://www.valdren-online.com/apoyar')
+      $hover:
+        color: #E8D3A2
+      $pressed:
+        text-offset: 0 1
+
+  ValdrenLinea
+    id: cuentaLinea
+    anchors.top: cuentaPortador.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+
   // ---- Columna izquierda: ordenar, lista, nuevo personaje y cupo
   UIWidget
     id: characterTable
     anchors.left: parent.left
-    anchors.top: parent.top
+    anchors.top: cuentaLinea.bottom
+    margin-top: 16
     width: 300
     height: 20
 
@@ -302,7 +368,8 @@ ValdrenVentana
   // ---- Columna derecha: el personaje elegido
   UIWidget
     id: detalle
-    anchors.top: parent.top
+    anchors.top: cuentaLinea.bottom
+    margin-top: 16
     anchors.left: characterTable.right
     anchors.right: parent.right
     anchors.bottom: buttonOk.top
