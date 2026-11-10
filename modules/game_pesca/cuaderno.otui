@@ -46,7 +46,7 @@ BarraCuaderno < UIWidget
 MainWindow
   id: cuaderno
   text: Cuaderno del pescador
-  size: 420 352
+  size: 420 472
   @onEscape: modules.game_pesca.cerrarCuaderno()
 
   GameTitle
@@ -74,16 +74,31 @@ MainWindow
     anchors.left: parent.left
     margin-top: 4
 
-  Panel
+  // Rejilla de especies (45 en pesca v2): tres filas a la vista y barra para el resto. Una fila horizontal de 388 px solo
+  // dejaba ver 6 (verificación del 10-nov).
+  ScrollablePanel
     id: casillas
     anchors.top: xp.bottom
     anchors.left: parent.left
+    anchors.right: casillasBarra.left
+    margin-top: 16
+    margin-right: 4
+    height: 172
+    vertical-scrollbar: casillasBarra
+    layout:
+      type: grid
+      cell-size: 52 52
+      cell-spacing: 8
+      flow: true
+
+  VerticalScrollBar
+    id: casillasBarra
+    anchors.top: xp.bottom
     anchors.right: parent.right
     margin-top: 16
-    height: 52
-    layout:
-      type: horizontalBox
-      spacing: 8
+    height: 172
+    step: 60
+    pixels-scroll: true
 
   GameTitle
     id: nombre

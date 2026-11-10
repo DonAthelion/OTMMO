@@ -203,7 +203,13 @@ end
 local function ficha(e)
     if e.n > 0 then
         cuaderno.nombre:setText(e.nombre)
-        local donde = table.concat({ e.sitio, e.franja, e.clima }, ' · ')
+        local partes = {} -- solo lo que exista: sin clima quedaba «qa · Día ·» con el punto colgando
+        for _, p in ipairs({ e.sitio, e.franja, e.clima }) do
+            if p ~= '' then
+                partes[#partes + 1] = p
+            end
+        end
+        local donde = #partes > 0 and table.concat(partes, ' · ') or 'sin anotar'
         cuaderno.ficha:setText(string.format('%s · capturas: %d · récord: %d cm · limpias: %d\nLa primera: %s',
             (e.rango:gsub('^%l', string.upper)), e.n, e.talla, e.limpias, donde))
     else
@@ -279,6 +285,54 @@ end
 -- «T|tensión|fase» cada 250 ms (fase «tiron»: el pez se lleva el sedal, no uses la caña) y «T|-1|» al acabar.
 local tension = nil
 
+-- Lo que ya va pegado encima del bloque de vida, maná y experiencia (game_vitals, «vitals»): la franja del Gunslinger,
+-- la tira del Bardo o del Monje. La tensión se pone encima de todo eso; devuelve cuántos px por encima de «vitals».
+local function encimaDeVitals(raiz, vit)
+    local v = vit:getRect()
+    local tope = v.y
+    local otra = true
+    while otra do
+        otra = false
+        for _, w in ipairs(raiz:getChildren()) do
+            if w ~= vit and w ~= tension and w:isVisible() and w:getHeight() > 0 and w:getHeight() < 120 then
+                local r = w:getRect()
+                local bajo = r.y + r.height
+                if r.y < tope and bajo <= tope + 1 and bajo >= tope - 12 and r.x < v.x + v.width and v.x < r.x + r.width then
+                    tope = r.y
+                    otra = true
+                end
+            end
+        end
+    end
+    return v.y - tope
+end
+
+local function colocarTension(w)
+    local raiz = w:getParent()
+    local vit = raiz and raiz:getChildById('vitals')
+    if vit and vit:isVisible() and vit:getHeight() > 0 then
+        local margen = encimaDeVitals(raiz, vit) + 6
+        if w.anclado ~= 'vitals' then
+            w:breakAnchors()
+            w:addAnchor(AnchorHorizontalCenter, 'vitals', AnchorHorizontalCenter)
+            w:addAnchor(AnchorBottom, 'vitals', AnchorTop)
+            w.anclado = 'vitals'
+        end
+        if w:getMarginBottom() ~= margen then
+            w:setMarginBottom(margen)
+        end
+    elseif w.anclado ~= 'raiz' then
+        w:breakAnchors()
+        w:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+        w:addAnchor(AnchorBottom, 'parent', AnchorBottom)
+        w:setMarginBottom(140)
+        w.anclado = 'raiz'
+    end
+end
+
+-- 10-nov: antes iba a 120 px del borde de abajo, montada 3 px sobre la experiencia y con su texto debajo de los avisos
+-- del servidor (game_textmessage). Ahora va pegada encima del bloque de vida (y de lo que ya haya pegado ahí), con el
+-- texto DENTRO de su rectángulo: así game_textmessage la ve y apila los avisos por encima.
 local function barraTension()
     if tension then
         return tension
@@ -289,15 +343,22 @@ local function barraTension()
     end
     local w = g_ui.createWidget('UIWidget', raiz)
     w:setId('pescaTension')
-    w:setSize({ width = 180, height = 14 })
-    w:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
-    w:addAnchor(AnchorBottom, 'parent', AnchorBottom)
-    w:setMarginBottom(120)
-    w:setBackgroundColor('#C7A86B')
+    w:setSize({ width = 190, height = 40 })
+    w:setBackgroundColor('#10161CE0') -- piel oscura de las tarjetas de aviso (game_textmessage): legible sobre cualquier suelo
+    w:setBorderWidth(1)
+    w:setBorderColor('#39444C')
     w:setPhantom(true)
+    local barra = g_ui.createWidget('UIWidget', w)
+    barra:setId('barra')
+    barra:setSize({ width = 180, height = 14 })
+    barra:addAnchor(AnchorBottom, 'parent', AnchorBottom)
+    barra:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+    barra:setMarginBottom(5)
+    barra:setBackgroundColor('#C7A86B')
+    barra:setPhantom(true)
     local zonas = { { 0, 0.55, '#3f8f4a' }, { 0.55, 0.8, '#d08a2a' }, { 0.8, 1.0, '#b83a2e' } }
     for i, z in ipairs(zonas) do
-        local c = g_ui.createWidget('UIWidget', w)
+        local c = g_ui.createWidget('UIWidget', barra)
         c:setSize({ width = math.floor(176 * (z[2] - z[1])), height = 10 })
         c:addAnchor(AnchorTop, 'parent', AnchorTop)
         c:addAnchor(AnchorLeft, 'parent', AnchorLeft)
@@ -306,22 +367,26 @@ local function barraTension()
         c:setBackgroundColor(z[3])
         c:setPhantom(true)
     end
-    local aguja = g_ui.createWidget('UIWidget', w)
+    local aguja = g_ui.createWidget('UIWidget', barra)
     aguja:setId('aguja')
     aguja:setSize({ width = 3, height = 14 })
     aguja:addAnchor(AnchorTop, 'parent', AnchorTop)
     aguja:addAnchor(AnchorLeft, 'parent', AnchorLeft)
     aguja:setBackgroundColor('#ffffff')
     aguja:setPhantom(true)
-    local texto = g_ui.createWidget('UILabel', w)
+    local texto = g_ui.createWidget('GameLabelStrong', w)
     texto:setId('texto')
-    texto:addAnchor(AnchorBottom, 'parent', AnchorTop)
+    texto:addAnchor(AnchorTop, 'parent', AnchorTop)
     texto:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
-    texto:setMarginBottom(2)
+    texto:setMarginTop(4)
     texto:setColor('#ffffff')
     texto:setTextAutoResize(true)
     texto:setPhantom(true)
     tension = w
+    colocarTension(w)
+    if modules.game_textmessage and modules.game_textmessage.recolocar then
+        modules.game_textmessage.recolocar()
+    end
     return w
 end
 
@@ -330,6 +395,9 @@ local function mostrarTension(valor, fase)
         if tension then
             tension:destroy()
             tension = nil
+            if modules.game_textmessage and modules.game_textmessage.recolocar then
+                modules.game_textmessage.recolocar()
+            end
         end
         return
     end
@@ -337,7 +405,8 @@ local function mostrarTension(valor, fase)
     if not w then
         return
     end
-    w.aguja:setMarginLeft(math.floor(176 * math.min(100, valor) / 100))
+    colocarTension(w)
+    w.barra.aguja:setMarginLeft(math.floor(176 * math.min(100, valor) / 100))
     w.texto:setText(fase == 'tiron' and '\161Tira! No uses la ca\241a' or string.format('Tensi\243n %d', valor))
     w.texto:setColor(fase == 'tiron' and '#ff6a4a' or '#ffffff')
 end

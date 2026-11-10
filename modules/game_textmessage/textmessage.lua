@@ -436,13 +436,19 @@ local function base()
         local v = vit:getRect()
         -- 31-oct: por encima también de lo que va pegado encima del bloque (franja del Gunslinger, tira del Bardo):
         -- antes la tarjeta de abajo quedaba tapada por la recámara
+        -- 10-nov: en cadena (lo pegado encima de lo pegado: la tensión de la pesca sobre la franja del Gunslinger)
         local tope = v.y
-        for _, w in ipairs(raiz:getChildren()) do
-            if w ~= vit and w:isVisible() and w ~= avisosPanel and w:getHeight() > 0 and w:getHeight() < 120 then
-                local r = w:getRect()
-                local bajo = r.y + r.height
-                if bajo <= v.y + 1 and bajo >= v.y - 12 and r.x < v.x + v.width and v.x < r.x + r.width then
-                    tope = math.min(tope, r.y)
+        local otra = true
+        while otra do
+            otra = false
+            for _, w in ipairs(raiz:getChildren()) do
+                if w ~= vit and w:isVisible() and w ~= avisosPanel and w:getHeight() > 0 and w:getHeight() < 120 then
+                    local r = w:getRect()
+                    local bajo = r.y + r.height
+                    if r.y < tope and bajo <= tope + 1 and bajo >= tope - 12 and r.x < v.x + v.width and v.x < r.x + r.width then
+                        tope = r.y
+                        otra = true
+                    end
                 end
             end
         end
@@ -562,6 +568,11 @@ local function tipoDe(mode, msgtype, text)
     end
     if text:find('^Tu bot\237n') or text:find('^Bot\237n de') or text:find('^Recoges') then return 'botin' end
     return 'sistema'
+end
+
+-- Para lo que se pega encima de las barras y aparece o se va con avisos ya en pantalla (la tensión de game_pesca)
+function recolocar()
+    apilar()
 end
 
 function displayMessage(mode, text)
