@@ -32,6 +32,8 @@ local hover = nil
 local puestos = {} -- [id de criatura] = { criatura, efecto }
 local ciclo = { hasta = 0, vistos = {}, historia = {} }
 local procesarOriginal = nil
+local destellos = {} -- [id] = evento que lo apaga: aro rojo 1,5 s bajo quien te golpea (ver alCuadrado)
+local DESTELLO_MS = 1500
 local mapa = nil
 
 -- ¿Te ataca a ti o a tu grupo? (lo dice el servidor; también para otros módulos)
@@ -123,7 +125,8 @@ local function marcaDe(c)
     end
 end
 
--- Qué aro le toca a la criatura: objetivo > foco > ratón (el objetivo lleva la marca del pack, sin aro)
+-- Qué aro le toca a la criatura: objetivo > golpe > foco > ratón (el objetivo lleva la marca del pack, sin aro).
+-- «golpe»: te acaba de golpear (el destello rojo que sustituye al cuadrado negro de Tibia).
 local function aroDe(c)
     local objetivo = g_game.getAttackingCreature() or g_game.getFollowingCreature()
     local nombre
@@ -131,6 +134,8 @@ local function aroDe(c)
         return nil
     elseif c == objetivo then
         nombre = colorDe(c, c == g_game.getAttackingCreature())
+    elseif destellos[c:getId()] then
+        nombre = 'rojo'
     elseif c == foco then
         nombre = 'foco'
     elseif c == hover then
@@ -189,6 +194,10 @@ local function ponerMarca()
 end
 
 local function quitarTodos()
+    for _, ev in pairs(destellos) do
+        removeEvent(ev)
+    end
+    destellos = {}
     for _, p in pairs(puestos) do
         p.criatura:detachEffectById(p.efecto)
     end
@@ -419,6 +428,25 @@ local function alCuadrado(protocol, msg)
         return false
     end
     golpes[id] = g_clock.millis()
+    -- destello: el aro rojo bajo quien te golpea (si no es tu objetivo, que ya lleva su marca); uno por atacante, y si
+    -- vuelve a golpear se alarga en vez de sumarse otro. Se apaga a los DESTELLO_MS del último golpe.
+    local c = g_map.getCreatureById(id)
+    if c and not c:isLocalPlayer() then
+        if destellos[id] then
+            removeEvent(destellos[id])
+        end
+        destellos[id] = scheduleEvent(function()
+            destellos[id] = nil
+            local x = g_map.getCreatureById(id)
+            if x then
+                poner(x)
+            elseif puestos[id] then
+                puestos[id].criatura:detachEffectById(puestos[id].efecto)
+                puestos[id] = nil
+            end
+        end, DESTELLO_MS)
+        poner(c)
+    end
     return true
 end
 
@@ -430,6 +458,10 @@ local function alAparecer(c)
 end
 
 local function alMorir(c)
+    if destellos[c:getId()] then
+        removeEvent(destellos[c:getId()])
+        destellos[c:getId()] = nil
+    end
     if c == foco then
         ponerFoco(nil)
     end
