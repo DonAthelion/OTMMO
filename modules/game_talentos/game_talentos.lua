@@ -411,6 +411,21 @@ local function ponerEnBarra(palabras)
     end
 end
 
+local function mismosRangos(a, b)
+    a, b = a or {}, b or {}
+    for id, n in pairs(a) do
+        if (b[id] or 0) ~= n then
+            return false
+        end
+    end
+    for id, n in pairs(b) do
+        if (a[id] or 0) ~= n then
+            return false
+        end
+    end
+    return true
+end
+
 local function onOpcode(protocol, opcode, buffer)
     local tipo, resto = buffer:sub(1, 1), buffer:sub(3)
     if tipo == 'D' then
@@ -419,7 +434,12 @@ local function onOpcode(protocol, opcode, buffer)
             return g_logger.error('[talentos] datos ilegibles: ' .. tostring(d))
         end
         local antes = datos and datos.espec
-        datos, plan = d, {}
+        -- 11-nov: al subir de nivel el servidor manda los puntos nuevos con la ventana abierta (talentos.lua, sin
+        -- «abrir»); si la rama y los rangos no cambiaron (no es la respuesta a «Aplicar» ni a un reinicio), se conserva
+        -- lo que el jugador iba planeando en vez de borrárselo.
+        local seguir = datos and not d.abrir and not abrirAlLlegar and ventana:isVisible() and d.espec ~= nil
+            and d.espec == antes and mismosRangos(datos.rangos, d.rangos)
+        datos, plan = d, seguir and plan or {}
         datos.rangos = datos.rangos or {}
         if d.espec and antes == nil and d.abrir then -- recién elegida
             local r = ramaActual()

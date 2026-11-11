@@ -443,7 +443,16 @@ function toggle()
     ventana:focus()
 end
 
+-- 11-nov: con el libro abierto, al subir de nivel las celdas seguían con el nivel viejo («Nv 20», gris, sin poder
+-- arrastrarlas a la barra) hasta cerrarlo y abrirlo; ahora se repinta al cambiar el nivel o la clase.
+local function alCambiarNivel(_, nivelNuevo, _, nivelViejo)
+    if nivelNuevo ~= nivelViejo then
+        alCambiarRama()
+    end
+end
+
 function libroController:onInit()
+    connect(LocalPlayer, { onLevelChange = alCambiarNivel, onVocationChange = alCambiarRama })
     ventana = g_ui.displayUI('libro')
     OtmmoVentanas.recordar(ventana, 'libro') -- posición entre sesiones (fase 4)
     ventana:hide()
@@ -466,6 +475,7 @@ function libroController:onGameEnd()
 end
 
 function libroController:onTerminate()
+    disconnect(LocalPlayer, { onLevelChange = alCambiarNivel, onVocationChange = alCambiarRama })
     soltarFlotante()
     Keybind.delete('Ventanas', 'Libro de hechizos')
     if ventana then

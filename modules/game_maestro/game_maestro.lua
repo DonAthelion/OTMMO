@@ -2,6 +2,7 @@
 -- (server/scripts/clases/maestro.lua) manda la lista de tu clase con su estado y valida cada compra. Opcode 125:
 --   «A|clase|oro|nivel|fila~fila...» abre o actualiza (fila = nombre^nivel^precio^estado^reemplaza^mision;
 --   estado S sabido · D disponible · N nivel insuficiente · O sin oro) · «R|1|texto» o «R|0|texto» resultado · «X» cierra.
+--   «U|...» (al subir de nivel) es como «A» pero solo repinta si la ventana está abierta; nunca la abre.
 --   El cliente envía «C|nombre» (aprender). Íconos y datos: SpellInfo (gamelib/spells.lua) y LIBRO_DATOS (game_libro).
 local OPCODE = 125
 local C = OtmmoTheme.color
@@ -224,6 +225,12 @@ end
 function recibir(buffer)
     local partes = buffer:split('|')
     local tipo = partes[1]
+    if tipo == 'U' then -- 11-nov: la lista nueva al subir de nivel; solo si la ventana sigue abierta (si no, nada)
+        if not (ventana and ventana:isVisible()) then
+            return
+        end
+        tipo = 'A'
+    end
     if tipo == 'A' then
         local abierta = ventana and ventana:isVisible()
         datos = leer(partes)
