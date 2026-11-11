@@ -289,6 +289,74 @@
       window.addEventListener("unhandledrejection", function (event) {
         reportRuntimeError("unhandledrejection", event.reason || "Promise rejected");
       });
+      // VALDREN: «Actualizar ahora» (modules/client_version). El cliente deja /user/.otclient/actualizar.txt; aquí se
+      // vacía la copia del paquete que Emscripten guarda en IndexedDB (EM_PRELOAD_CACHE, por package_uuid) y se recarga
+      // con ?v= para saltarse cualquier caché. Se vacían los almacenes en vez de borrar la base: el cargador la deja
+      // abierta y un deleteDatabase se quedaría bloqueado. Si la base no existe, no se crea (se aborta la creación).
+      (function () {
+        var ORDEN = "/user/.otclient/actualizar.txt";
+        try {
+          if (/[?&]v=/.test(location.search)) history.replaceState(null, "", location.pathname);
+        } catch (e) {}
+        var enCurso = false;
+        function recargar() {
+          try { sessionStorage.setItem("valdren-actualizado", String(Date.now())); } catch (e) {}
+          location.replace(location.pathname + "?v=" + Date.now());
+        }
+        function vaciarYRecargar() {
+          var carga = document.getElementById("carga");
+          if (carga) {
+            carga.classList.remove("fuera", "error");
+            document.getElementById("carga-estado").textContent = "Actualizando Valdren…";
+          }
+          var hecho = false;
+          function fin() {
+            if (!hecho) { hecho = true; recargar(); }
+          }
+          setTimeout(fin, 4000);
+          try {
+            var r = indexedDB.open("EM_PRELOAD_CACHE");
+            r.onupgradeneeded = function () { r.transaction.abort(); };
+            r.onerror = r.onblocked = fin;
+            r.onsuccess = function () {
+              var db = r.result;
+              var almacenes = Array.prototype.filter.call(db.objectStoreNames, function (n) {
+                return n === "METADATA" || n === "PACKAGES";
+              });
+              if (!almacenes.length) { db.close(); fin(); return; }
+              var tx = db.transaction(almacenes, "readwrite");
+              almacenes.forEach(function (n) { tx.objectStore(n).clear(); });
+              tx.oncomplete = tx.onabort = tx.onerror = function () { db.close(); fin(); };
+            };
+          } catch (e) {
+            fin();
+          }
+        }
+        window.valdrenActualizar = function () {
+          if (!enCurso) { enCurso = true; vaciarYRecargar(); }
+        };
+        // La orden se borra y se guarda en IndexedDB (/user es IDBFS) ANTES de recargar: si no, vuelve con la página
+        // nueva y se recargaría otra vez. Por si acaso, una orden que aparezca justo después de actualizar no recarga.
+        setInterval(function () {
+          if (enCurso || typeof FS === "undefined") return;
+          try {
+            if (!FS.analyzePath(ORDEN).exists) return;
+            enCurso = true;
+            FS.unlink(ORDEN);
+            var reciente = false;
+            try { reciente = Date.now() - Number(sessionStorage.getItem("valdren-actualizado") || 0) < 600000; } catch (e) {}
+            var listo = false;
+            var seguir = function () {
+              if (listo) return;
+              listo = true;
+              if (reciente) enCurso = false;
+              else vaciarYRecargar();
+            };
+            setTimeout(seguir, 2000);
+            FS.syncfs(false, seguir);
+          } catch (e) {}
+        }, 500);
+      })();
     </script>
     <!-- OT-MMO: tocadiscos de las casas (reproductor de YouTube visible encima del lienzo). Si no carga, el juego sigue. -->
     <script src="tocadiscos/puente.js" async></script>

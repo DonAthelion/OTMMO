@@ -1,0 +1,10 @@
+Module
+  name: client_version
+  description: VALDREN - version del cliente en pantalla y actualizacion obligatoria (opcode 195)
+  author: Equipo OT-MMO
+  website: https://valdren-online.com
+  sandboxed: true
+  scripts: [ client_version ]
+  dependencies: [ client_background ]
+  @onLoad: init()
+  @onUnload: terminate()

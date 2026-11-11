@@ -335,3 +335,5 @@ luajit-src/
 CMakeUserPresets.json
 **/.canary-shared-cache/
 data/version-cliente.txt
+# VALDREN: version del cliente (scripts/build-web.sh y publicar-windows.sh), la lee modules/client_version
+data/version.txt

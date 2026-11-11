@@ -1,0 +1,70 @@
+// VALDREN: versión del cliente (abajo a la derecha del login y de la lista de personajes) y aviso de actualización
+// obligatoria (arriba al centro del mapa, con cuenta atrás). Lo llena client_version.lua.
+VersionEtiqueta < Label
+  id: versionCliente
+  anchors.right: parent.right
+  anchors.bottom: parent.bottom
+  margin-right: 12
+  margin-bottom: 8
+  ttf-font: $otmmo-font-num
+  ttf-font-size: $otmmo-size-xs
+  color: $otmmo-text-2
+  ttf-stroke: 1 #10161C
+  text-auto-resize: true
+  phantom: true
+
+VersionOpciones < Label
+  id: versionCliente
+  anchors.left: buttonShowAdvancedOptions.right
+  anchors.verticalCenter: buttonShowAdvancedOptions.verticalCenter
+  margin-left: 12
+  ttf-font: $otmmo-font-num
+  ttf-font-size: $otmmo-size-xs
+  color: $otmmo-text-2
+  text-auto-resize: true
+  phantom: true
+
+VersionAviso < UIWidget
+  id: versionAviso
+  anchors.top: parent.top
+  anchors.horizontalCenter: parent.horizontalCenter
+  margin-top: 56
+  size: 540 58
+  background-color: #192127F0
+  border-width: 1
+  border-color: $otmmo-warn
+  focusable: false
+
+  Label
+    id: titulo
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: boton.left
+    margin: 10 12 0 12
+    height: 17
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-md
+    color: $otmmo-warn
+    text-auto-resize: false
+    phantom: true
+
+  Label
+    id: linea
+    anchors.top: titulo.bottom
+    anchors.left: parent.left
+    anchors.right: boton.left
+    margin: 4 12 0 12
+    height: 16
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text
+    text-auto-resize: false
+    phantom: true
+
+  Button
+    id: boton
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 12
+    size: 124 26
+    @onClick: modules.client_version.actualizarAhora()
