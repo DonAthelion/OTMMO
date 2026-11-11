@@ -25,14 +25,28 @@ if not WST_DATOS then -- datos_wst.lua va antes por orden alfabético; por si ac
 end
 local POR_NOMBRE = {} -- nombre -> { datos, ids = { idCapa… } }
 
+-- Corrimiento extra de algunas capas (px de casilla, se suman al offset: y positivo = más arriba, x negativo = más a la
+-- derecha) para que lo que se lee no quede debajo del nombre y la barra de vida: OTClient los pinta en otra pasada, encima
+-- de todo efecto del mapa, y no hay forma de poner un efecto adjunto por encima. Solo se mueve el cuadro, los píxeles no.
+--   nivel: la capa «front» lleva el rótulo LEVEL UP (y la estela); sube entera y la «back» (anillos) sigue en los pies.
+--   mision*: el «!» queda centrado encima del nombre del NPC.
+-- SUBIR[nombre] = { x, y } para todas sus capas, o { capa = { x, y } } para una sola.
+local SUBIR = {
+    nivel = { front = { -10, 22 } },
+    mision = { -18, 16 }, mision_curso = { -18, 16 }, mision_entrega = { -18, 16 },
+}
+
 for _, e in ipairs(WST_DATOS) do
     local ids = {}
     for k, capa in ipairs(e.capas) do
+        local s = SUBIR[e.nombre] or {}
+        s = s[capa[1]] or s
+        local sx, sy = s[1] or 0, s[2] or 0
         local id = e.ids[k]
         ids[#ids + 1] = id
         AttachedEffectManager.register(id, 'WsT ' .. e.nombre .. ' ' .. capa[1], RUTA .. e.nombre .. '_' .. capa[1],
             ThingExternalTexture, {
-                offset = { e.dx, e.dy, capa[2] },
+                offset = { e.dx + sx, e.dy + sy, capa[2] },
                 followOwner = true,
                 drawOnUI = false,
                 loop = (not e.bucle) and 1 or nil,
