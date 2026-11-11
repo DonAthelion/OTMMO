@@ -1,0 +1,628 @@
+// OT-MMO: Almacén de la Liga (opcode 153, server/scripts/almacen/almacen.lua). Lo abre el servidor al usar una taquilla
+// del depósito (staff y, cuando se apruebe, todos). Misma piel que el resto de Valdren: marco fino de la Liga
+// (ValdrenVentana), suelo pizarra, casillas de la bolsa del HUD, Geist para el texto y Geist Mono para las cifras.
+// Izquierda: tu inventario (las 5 mochilas como en el inventario combinado). Derecha: los estantes. Diseño:
+// vault OT-MMO/diseno/almacen/almacen.md (las maquetas mandan en la disposición, no en el estilo).
+
+AlmPestana < UIButton
+  height: 28
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text-2
+  background-color: alpha
+  text-auto-resize: true
+  padding-left: 8
+  padding-right: 8
+  change-cursor-image: true
+  cursor: pointer
+
+  $hover !on:
+    color: $otmmo-text
+    background-color: $otmmo-hover-overlay
+
+  $on:
+    color: $otmmo-text
+
+  UIWidget
+    id: raya
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 2
+    background-color: $otmmo-accent
+    phantom: true
+    visible: false
+
+  // contador de Recibido: justo a la derecha del texto (es la última pestaña)
+  GameCounter
+    id: contador
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.right
+    margin-left: 4
+
+AlmBoton < UIButton
+  height: 24
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text
+  background-color: $otmmo-surface
+  border-width: 1
+  border-color: $otmmo-border
+  text-auto-resize: true
+  padding-left: 10
+  padding-right: 10
+  click-sound: 2774
+  change-cursor-image: true
+  cursor: pointer
+
+  $hover !disabled:
+    background-color: $otmmo-surface-hover
+    border-color: $otmmo-border-hover
+
+  $pressed !disabled:
+    text-offset: 0 1
+
+  $disabled:
+    color: $otmmo-text-disabled
+    border-color: $otmmo-border
+    change-cursor-image: false
+
+AlmBotonPri < AlmBoton
+  color: $otmmo-accent
+  border-color: $otmmo-accent
+
+  $hover !disabled:
+    background-color: #C1A16B1F
+    border-color: $otmmo-accent
+
+  $disabled:
+    color: $otmmo-text-disabled
+    border-color: $otmmo-border
+
+// Botón de bloque: «Materiales 7». El número en Geist Mono a la derecha.
+AlmBloqueBoton < AlmBoton
+  text-auto-resize: false
+  text-align: left
+  padding-right: 28
+
+  GameNumber
+    id: n
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+    color: $otmmo-text-2
+    phantom: true
+
+AlmLink < UIButton
+  height: 18
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-xs
+  color: $otmmo-accent
+  background-color: alpha
+  text-auto-resize: true
+  change-cursor-image: true
+  cursor: pointer
+
+  $hover !disabled:
+    color: #D6BA80
+
+  $disabled:
+    color: $otmmo-text-disabled
+
+AlmCampo < TextEdit
+  height: 26
+  padding-left: 8
+  padding-right: 24
+  placeholder-color: $otmmo-text-2
+  placeholder-align: left
+
+AlmLimpiar < UIButton
+  size: 18 18
+  text: x
+  text-align: center
+  color: $otmmo-text-2
+  background-color: alpha
+  tooltip: Borrar la búsqueda (Esc)
+  visible: false
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    color: $otmmo-text
+
+// Casilla del almacén y de la mochila: la de la bolsa del HUD (34 px, CasillaBolsa) con la línea de calidad de 2 px
+// dentro, abajo (los colores de subastas). La cuenta la pinta el propio objeto (setDisplayCount: 3,200).
+AlmCasilla < GameItemSlot
+  virtual: true
+  border-width: 1
+  border-color: alpha
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    border-color: $otmmo-border-hover
+
+  UIWidget
+    id: calidad
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin: 2
+    height: 2
+    phantom: true
+    visible: false
+
+  UIWidget
+    id: marca
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin: 2
+    size: 6 6
+    background-color: $otmmo-warn
+    phantom: true
+    visible: false
+
+// Estante (o balda) con sus objetos: superficie bg-2 con borde, cabecera surface como las tarjetas de la bolsa.
+AlmBloque < Panel
+  background-color: $otmmo-bg-2
+  border-width: 1
+  border-color: $otmmo-border
+  border-color-top: $otmmo-border-hover
+  padding: 1
+
+  UIWidget
+    id: cabecera
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 26
+    padding-left: 8
+    padding-right: 8
+    background-color: $otmmo-surface
+    border-width-bottom: 1
+    border-color-bottom: $otmmo-border
+
+    GameLabelStrong
+      id: titulo
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      phantom: true
+
+    GameTextSmall
+      id: detalle
+      anchors.left: titulo.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      phantom: true
+
+    AlmLink
+      id: sacarTodo
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      text: Sacar todo
+
+    AlmLink
+      id: abrir
+      anchors.right: sacarTodo.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 12
+      text: Abrir
+
+  Panel
+    id: rejilla
+    anchors.top: cabecera.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin: 4
+    padding: 3
+    background-color: $otmmo-bg
+    layout:
+      type: grid
+      cell-size: 34 34
+      cell-spacing: 2
+      flow: true
+
+// Fila del buscador: objeto, dónde está, cuántos y la acción que toca.
+AlmFila < UIWidget
+  height: 40
+  padding-left: 4
+  padding-right: 8
+  background-color: alpha
+  border-width-bottom: 1
+  border-color-bottom: $otmmo-border
+  $hover:
+    background-color: $otmmo-surface-hover
+
+  AlmCasilla
+    id: icono
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+
+  GameLabelStrong
+    id: nombre
+    anchors.left: icono.right
+    anchors.top: parent.top
+    margin-left: 8
+    margin-top: 4
+    phantom: true
+
+  GameTextSmall
+    id: donde
+    anchors.left: nombre.left
+    anchors.top: nombre.bottom
+    margin-top: 1
+    phantom: true
+
+  AlmBoton
+    id: accion
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+
+  GameNumber
+    id: cuantos
+    anchors.right: accion.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 12
+    phantom: true
+
+ValdrenVentana
+  id: almacen
+  !text: tr('Almacén de la Liga')
+  size: 1168 628
+  @onEscape: modules.game_almacen.cerrar()
+
+  OtmmoWindowClose
+    id: cerrar
+    @onClick: modules.game_almacen.cerrar()
+
+  // ------------------------------------------------------------------ izquierda: tu inventario
+  Panel
+    id: izq
+    focusable: true
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.bottom: estado.top
+    margin-bottom: 8
+    width: 312
+
+    GameSection
+      id: titulo
+      anchors.top: parent.top
+      anchors.left: parent.left
+      text: Tu inventario
+      color: $otmmo-text
+
+    GameNumber
+      id: carga
+      anchors.verticalCenter: titulo.verticalCenter
+      anchors.right: parent.right
+      color: $otmmo-text-2
+
+    Panel
+      id: ranuras
+      anchors.top: titulo.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8
+      height: 42
+      layout:
+        type: horizontalBox
+        spacing: 8
+
+    AlmCampo
+      id: buscar
+      anchors.top: ranuras.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8
+      !placeholder: tr('Buscar en las mochilas')
+
+    AlmLimpiar
+      id: limpiar
+      anchors.right: buscar.right
+      anchors.verticalCenter: buscar.verticalCenter
+      margin-right: 4
+
+    ScrollablePanel
+      id: rejilla
+      anchors.top: buscar.bottom
+      anchors.left: parent.left
+      anchors.right: scroll.left
+      anchors.bottom: bloqueTitulo.top
+      margin-top: 8
+      margin-bottom: 10
+      padding: 3
+      background-color: $otmmo-bg
+      border-width: 1
+      border-color: $otmmo-border
+      vertical-scrollbar: scroll
+      layout:
+        type: grid
+        cell-size: 34 34
+        cell-spacing: 2
+        num-columns: 8
+        flow: true
+
+    VerticalScrollBar
+      id: scroll
+      anchors.top: buscar.bottom
+      anchors.bottom: bloqueTitulo.top
+      anchors.right: parent.right
+      margin-top: 8
+      margin-bottom: 10
+      step: 36
+      pixels-scroll: true
+
+    GameSection
+      id: bloqueTitulo
+      anchors.left: parent.left
+      anchors.bottom: bloque.top
+      margin-bottom: 6
+      text: Guardar en el almacén
+
+    GameTextSmall
+      id: candados
+      anchors.right: parent.right
+      anchors.verticalCenter: bloqueTitulo.verticalCenter
+      text: no toca lo que tiene candado
+      !tooltip: tr('No se guarda en bloque: lo que está en tu barra de atajos, la Piedra de Hogar, el oro y las mochilas.')
+
+    Panel
+      id: bloque
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      height: 110
+      layout:
+        type: grid
+        cell-size: 154 24
+        cell-spacing: 4
+        num-columns: 2
+        flow: true
+
+  UIWidget
+    id: separador
+    anchors.top: parent.top
+    anchors.bottom: estado.top
+    anchors.left: izq.right
+    margin-left: 12
+    margin-bottom: 8
+    width: 1
+    background-color: $otmmo-border
+
+  // ------------------------------------------------------------------ derecha: el almacén
+  Panel
+    id: der
+    focusable: true
+    anchors.top: parent.top
+    anchors.left: separador.right
+    anchors.right: parent.right
+    anchors.bottom: estado.top
+    margin-left: 12
+    margin-bottom: 8
+
+    Panel
+      id: pestanas
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: -6
+      height: 28
+      layout:
+        type: horizontalBox
+        spacing: 0
+
+    UIWidget
+      id: rayaPestanas
+      anchors.top: pestanas.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      height: 1
+      background-color: $otmmo-border
+
+    AlmCampo
+      id: buscar
+      anchors.top: rayaPestanas.bottom
+      anchors.left: parent.left
+      margin-top: 8
+      width: 280
+      !placeholder: tr('Buscar en el almacén, Recibido y la mochila')
+
+    AlmLimpiar
+      id: limpiar
+      anchors.right: buscar.right
+      anchors.verticalCenter: buscar.verticalCenter
+      margin-right: 4
+
+    AlmBoton
+      id: ordenar
+      anchors.left: buscar.right
+      anchors.verticalCenter: buscar.verticalCenter
+      margin-left: 8
+      text: Ordenar
+      !tooltip: tr('Lleva cada cosa a su estante. «Mío» no se toca.')
+
+    AlmBoton
+      id: sacarEstante
+      anchors.left: ordenar.right
+      anchors.verticalCenter: buscar.verticalCenter
+      margin-left: 6
+      text: Sacar todo de este estante
+
+    AlmBotonPri
+      id: comprar
+      anchors.right: parent.right
+      anchors.verticalCenter: buscar.verticalCenter
+      text: Comprar estante
+
+    ScrollablePanel
+      id: contenido
+      anchors.top: buscar.bottom
+      anchors.left: parent.left
+      anchors.right: scroll.left
+      anchors.bottom: ficha.top
+      margin-top: 8
+      margin-bottom: 8
+      margin-right: 4
+      vertical-scrollbar: scroll
+      layout:
+        type: verticalBox
+        spacing: 6
+
+    VerticalScrollBar
+      id: scroll
+      anchors.top: buscar.bottom
+      anchors.bottom: ficha.top
+      anchors.right: parent.right
+      margin-top: 8
+      margin-bottom: 8
+      step: 38
+      pixels-scroll: true
+
+    GameParagraph
+      id: vacio
+      anchors.top: contenido.top
+      anchors.left: contenido.left
+      anchors.right: contenido.right
+      margin-top: 40
+      text-align: center
+      visible: false
+
+    // Ficha del objeto elegido: sacar o guardar con cantidad (Mayús+clic la abre con la cantidad)
+    Panel
+      id: ficha
+      focusable: true
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      height: 56
+      padding: 6
+      background-color: $otmmo-bg-2
+      border-width: 1
+      border-color: $otmmo-border
+
+      AlmCasilla
+        id: icono
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        size: 42 42
+
+      GameLabelStrong
+        id: nombre
+        anchors.left: icono.right
+        anchors.top: parent.top
+        margin-left: 10
+        margin-top: 4
+
+      GameTextSmall
+        id: detalle
+        anchors.left: nombre.left
+        anchors.top: nombre.bottom
+        margin-top: 3
+
+      AlmBotonPri
+        id: hacer
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+
+      AlmBoton
+        id: todo
+        anchors.right: hacer.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-right: 6
+        text: Todo
+
+      AlmBoton
+        id: diez
+        anchors.right: todo.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-right: 4
+        text: 10
+
+      AlmBoton
+        id: mas
+        anchors.right: diez.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-right: 6
+        width: 24
+        text-auto-resize: false
+        text: +
+
+      TextEdit
+        id: cantidad
+        anchors.right: mas.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-right: 2
+        size: 52 24
+        ttf-font: $otmmo-font-num
+        text-align: center
+
+      AlmBoton
+        id: menos
+        anchors.right: cantidad.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-right: 2
+        width: 24
+        text-auto-resize: false
+        text: -
+
+      AlmBoton
+        id: mio
+        anchors.right: menos.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-right: 12
+        text: A Mío
+
+      GameTextSmall
+        id: pista
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        text: Elige un objeto: Mayús+clic para elegir cuántos.
+
+  // ------------------------------------------------------------------ barra de estado
+  Panel
+    id: estado
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 24
+    border-width-top: 1
+    border-color-top: $otmmo-border
+
+    GameTextSmall
+      id: gestos
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-top: 2
+      text: Doble clic o clic derecho: pasa al otro lado  ·  Mayús+clic: cuántos  ·  Arrastra entre los dos lados
+
+    GameNumber
+      id: banco
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-top: 2
+      color: $otmmo-text-2
+
+    GameNumber
+      id: huecos
+      anchors.right: banco.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-top: 2
+      margin-right: 18
+      color: $otmmo-text-2
+
+    AlmBotonPri
+      id: deshacer
+      anchors.right: huecos.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-top: 2
+      margin-right: 18
+      height: 20
+      visible: false
+
+    GameTextSmall
+      id: hecho
+      anchors.right: deshacer.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-top: 2
+      margin-right: 8
+      color: $otmmo-text

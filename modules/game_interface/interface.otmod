@@ -45,6 +45,7 @@ Module
     - game_maestro
     - game_subastas
     - game_correo
+    - game_almacen
     - game_fotos
     - game_tocadiscos
     - game_bola

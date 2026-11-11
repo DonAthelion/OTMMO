@@ -1,0 +1,9 @@
+Module
+  name: game_almacen
+  description: OT-MMO - Almacen de la Liga: el deposito de Vigilia con inventario y estantes en una sola ventana
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_almacen ]
+  @onLoad: almacenController:init()
+  @onUnload: almacenController:terminate()
