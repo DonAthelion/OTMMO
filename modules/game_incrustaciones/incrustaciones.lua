@@ -106,6 +106,11 @@ function I.texto(pos)
     return table.concat(l, '\n')
 end
 
+--- Lo que se sabe de la pieza en `pos` ({ n, p, g, nm }) o nil si aún no llegó (pestaña Equipo del inventario nuevo).
+function I.de(pos)
+    return datos[clave(pos)]
+end
+
 --- La llama game_hud por cada pieza que pinta (bolsa). Pide sus gemas y dibuja lo que ya sabemos.
 function I.marcar(w, pos)
     local k = clave(pos)
@@ -219,8 +224,10 @@ local function pintarVentana()
             end
         end
     end
-    ventana.pie:setText('Incrustar: arrastra una gema de tu bolsa a un hueco libre (o úsala sobre la pieza).\n'
+    ventana.lista:setVisible(n > 0)
+    ventana.pie:setText(n > 0 and ('Incrustar: arrastra una gema de tu bolsa a un hueco libre (o úsala sobre la pieza).\n'
         .. 'Quitar: Ilda, la joyera de Vigilia. Cuesta oro y la gema puede romperse (20 %).')
+        or 'Los engarces aparecen en piezas de calidad poco común o mejor, según la ranura.')
     -- alto según lo que ocupa: se mide tras el layout (el pie ajusta su alto al texto)
     ventana:setHeight(400)
     scheduleEvent(function()
@@ -231,7 +238,8 @@ local function pintarVentana()
     end, 50)
 end
 
-function I.abrir(item, pos)
+--- `junto` (opcional): ventana a cuyo lado se abre (el inventario nuevo); sin ella, centrada.
+function I.abrir(item, pos, junto)
     if not item then return end
     if not ventana then
         ventana = g_ui.createWidget('VentanaIncrustaciones', modules.game_interface.getRootPanel())
@@ -242,6 +250,15 @@ function I.abrir(item, pos)
     ventana:show()
     ventana:raise()
     ventana:focus()
+    if junto and not junto:isDestroyed() then
+        -- a la izquierda de la ventana; si no cabe, a la derecha; si tampoco, encima, pegada al borde
+        local raiz = ventana:getParent()
+        local x = junto:getX() - ventana:getWidth() - 8
+        if x < 0 then x = junto:getX() + junto:getWidth() + 8 end
+        if x + ventana:getWidth() > raiz:getWidth() then x = math.max(0, raiz:getWidth() - ventana:getWidth()) end
+        ventana:breakAnchors()
+        ventana:setPosition({ x = x, y = junto:getY() + 48 })
+    end
     local protocolo = g_game.getProtocolGame()
     if protocolo then protocolo:sendExtendedOpcode(OPCODE, 'G|' .. abierta.clave) end
 end

@@ -19,7 +19,7 @@
 --   el micromenú (a la izquierda de Enemigos si chocarían). Lo que el jugador arrastra a mano se queda donde lo dejó.
 hudController = Controller:new()
 
-local CLASES = { [1] = 'Guardián', [2] = 'Cazador', [3] = 'Hechicero', [4] = 'Druida', [6] = 'Brujo', [7] = 'Bardo', [8] = 'Gunslinger', [5] = 'Monje del Eco' } -- vocación del cliente
+local CLASES = { [1] = 'Guardián', [2] = 'Cazador', [3] = 'Hechicero', [4] = 'Druida', [6] = 'Brujo', [7] = 'Bardo', [8] = 'Pistolero', [5] = 'Monje del Eco' } -- vocación del cliente
 local MAX_BOLSAS = 6
 
 local personaje, bolsas, micromenu, marcoMapa = nil, nil, nil, nil
@@ -190,7 +190,7 @@ function acomodarDerecha()
         rootWidget:getHeight(), micromenu:getHeight(), micromenu:getY() }, '|')
     if clave == ultimoAcomodo then return end -- cada segundo: solo se reancla si algo cambió
     ultimoAcomodo = clave
-    if personaje and not personaje.movida then
+    if personaje and not personaje.movida and not InventarioNuevo.es(personaje) then -- la nueva va centrada (inventario.lua)
         -- 2-nov (pedido del usuario): columna derecha, pegada al borde, bajo el minimapa y apoyada sobre el micromenú
         -- (8 px). Si no cabe entre los dos (ventana baja / modo compacto), justo bajo el minimapa aunque tape el micromenú.
         personaje:breakAnchors()
@@ -420,6 +420,7 @@ end
 
 -- Carga libre / total (oz), del cliente; en rojo con 20 % libre o menos (como game_skills).
 pintarCarga = function()
+    if InventarioNuevo.pintarCarga(personaje) then return end -- inventario nuevo: peso que llevas / máximo
     local p = g_game.getLocalPlayer()
     local fila = personaje and p and personaje.resumen:getChildById('capacidad')
     if not fila then return end
@@ -452,6 +453,7 @@ local function aplicarDetalle(abierto)
 end
 
 function alternarDetalle()
+    if InventarioNuevo.es(personaje) then return InventarioNuevo.pestana('atributos') end
     local abierto = not g_settings.getBoolean('otmmoPersonajeDetalle', false)
     g_settings.set('otmmoPersonajeDetalle', abierto)
     aplicarDetalle(abierto)
@@ -565,6 +567,59 @@ local function montarEquipo()
     inv:show()
 end
 
+-- La ventana: Personaje de siempre o el inventario nuevo (inventario.lua), según la opción. Se rehace al cambiar de vista:
+-- el panel del equipo (de game_inventory) se muda de una a otra.
+function crearPersonaje()
+    local raiz = modules.game_interface.getRootPanel()
+    local vieja, abierta = personaje, personaje and personaje:isVisible()
+    local nuevo = InventarioNuevo.activo()
+    if vieja then
+        -- la vieja se destruye ANTES de crear la otra: las dos se llaman «personaje» y, al destruir la vieja después, el
+        -- panel del juego olvidaba ese id (getChildById devolvía nil). El equipo sale antes para no destruirse con ella.
+        local ic = modules.game_inventory and modules.game_inventory.inventoryController
+        local inv = ic and ic.ui
+        if inv and inv:getParent() == vieja.equipo then
+            inv:setParent(raiz)
+            inv:hide()
+        end
+        vieja:destroy()
+    end
+    InventarioNuevo.estilos(nuevo)
+    personaje = g_ui.createWidget(nuevo and 'VentanaInventario' or 'VentanaPersonaje', raiz)
+    personaje.cerrar.onClick = togglePersonaje
+    personaje:hide()
+    bolsas = personaje -- la bolsa es una columna de Personaje
+    -- columna de estadísticas por grupos; vida, maná y velocidad ya están en el resumen y no se repiten
+    local tips = {}
+    for _, s in ipairs(STATS) do if s and s[3] then tips[s[1]] = s[3] end end
+    local pozo = personaje.stats.pozo -- un solo bloque; los grupos, separados por un divisor
+    for i, g in ipairs(GRUPOS_STATS) do
+        if i > 1 then g_ui.createWidget('GameDivider', pozo):setMarginTop(4) end
+        for j = 2, #g do
+            local fila = g_ui.createWidget('FilaStat', pozo)
+            fila:setId(g[j])
+            fila.etiqueta:setText(NOMBRE[g[j]])
+            fila.valor:setText('-')
+            if tips[g[j]] then fila:setTooltip(tips[g[j]]) end
+        end
+    end
+    personaje.detalleBoton.onClick = alternarDetalle
+    if nuevo then
+        InventarioNuevo.montar(personaje)
+    else
+        aplicarDetalle(g_settings.getBoolean('otmmoPersonajeDetalle', false))
+        -- 2-nov (pedido del usuario): fija; no se arrastra ni cambia de tamaño. La coloca acomodarDerecha.
+        OtmmoVentanas.olvidar('personaje')
+        personaje.movida = nil
+    end
+    if vieja then
+        montarEquipo() -- muda el equipo a la ventana nueva
+        ultimoAcomodo = nil
+        acomodarDerecha()
+        if abierta then togglePersonaje() end
+    end
+end
+
 function togglePersonaje()
     if not personaje then return end
     if personaje:isVisible() then
@@ -575,6 +630,7 @@ function togglePersonaje()
         personaje:show()
         personaje:raise()
         acomodarDerecha()
+        InventarioNuevo.alAbrir(personaje)
         refrescarPersonaje()
         pedirStats()
         if #contenedores() == 0 then asegurarMochila() else abrirSubBolsas() end
@@ -656,17 +712,25 @@ local function decorarCasilla(w, it)
         return UIItem.onMouseRelease(self, pos, boton)
     end
 end
-HudBolsa = { ORO = ORO, pintar = function() programarPintado() end, decorar = function(w, it)
+HudBolsa = { ORO = ORO, miles = miles, pintar = function() programarPintado() end, decorar = function(w, it)
     ItemsDatabase.setCalidad(w, it)
     if not it:isContainer() then decorarCasilla(w, it) end
-end }
+end, esPieza = function(it) return it ~= nil and catalogo[tostring(it:getId())] ~= nil end }
 
 -- Cambio de vista (opción inventarioCombinado o el rango de staff que llega del servidor).
 function revisarModoInventario()
     local p = modules.client_options and modules.client_options.panels and modules.client_options.panels.interface
     local cb = p and p:recursiveGetChildById('inventarioCombinado')
     if cb and cb:getParent() then cb:getParent():setVisible(MochilasCombinadas.permitido()) end
-    if not MochilasCombinadas.revisarModo() then return end
+    local cn = p and p:recursiveGetChildById('inventarioNuevo')
+    if cn and cn:getParent() then cn:getParent():setVisible(InventarioNuevo.permitido()) end
+    local cambio = MochilasCombinadas.revisarModo()
+    -- la ventana (Personaje de siempre o el inventario nuevo) se rehace si cambió cuál toca
+    if personaje and InventarioNuevo.activo() ~= InventarioNuevo.es(personaje) then
+        crearPersonaje()
+        cambio = true
+    end
+    if not cambio then return end
     if MochilasCombinadas.activa() then
         -- las sub-bolsas de la vista clásica se cierran; la mochila de la espalda la adopta la combinada
         for _, c in pairs(nuestros) do
@@ -693,10 +757,14 @@ local function pintarBolsas()
     -- 11-nov: vista combinada (mochilas.lua): barra de 5 mochilas + una sola cuadrícula
     local combinada = MochilasCombinadas.activa()
     local alto = combinada and MochilasCombinadas.barraAlta() or 0
-    panel:setMarginTop(alto)
-    bolsas.scrollBolsas:setMarginTop(alto)
+    if not InventarioNuevo.es(bolsas) then -- en el inventario nuevo la barra tiene su sitio fijo (inventario.otui)
+        panel:setMarginTop(alto)
+        bolsas.scrollBolsas:setMarginTop(alto)
+    end
     if combinada then
+        InventarioNuevo.antesDePintar(bolsas)
         local u, t, o = MochilasCombinadas.pintar(bolsas)
+        InventarioNuevo.despuesDePintar(bolsas)
         bolsas.vacio:setVisible(u == nil)
         bolsas.vacio:setText(mochilaEspalda() and 'Abriendo tu mochila...' or 'No llevas mochila: suelta una en la casilla 1 de la barra.')
         bolsas.cartera.oro:setText(miles(o or 0))
@@ -1151,6 +1219,8 @@ end
 
 function hudController:onInit()
     g_ui.importStyle('hud')
+    g_ui.importStyle('inventario')
+    InventarioNuevo.iniciar()
     ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
     connect(Container, { onOpen = onOpen, onClose = onClose, onSizeChange = onCambio, onUpdateItem = onCambio,
                          onAddItem = onAgregar, onRemoveItem = onQuitar })
@@ -1171,6 +1241,7 @@ function hudController:onTerminate()
                             onAddItem = onAgregar, onRemoveItem = onQuitar })
     ProtocolGame.unregisterExtendedOpcode(OPCODE)
     quitarCerrarAlUsar()
+    InventarioNuevo.terminar()
     Keybind.delete('Ventanas', 'Personaje')
     Keybind.delete('Ventanas', 'Bolsas')
     removeEvent(contadoresEvento)
@@ -1183,29 +1254,7 @@ function hudController:onGameStart()
     instalarCerrarAlUsar() -- cerrar_al_usar.lua
     local raiz = modules.game_interface.getRootPanel()
     if not personaje then
-        personaje = g_ui.createWidget('VentanaPersonaje', raiz)
-        personaje.cerrar.onClick = togglePersonaje
-        personaje:hide()
-        bolsas = personaje -- la bolsa es la columna derecha de Personaje
-        -- columna de estadísticas por grupos; vida, maná y velocidad ya están en el resumen y no se repiten
-        local tips = {}
-        for _, s in ipairs(STATS) do if s and s[3] then tips[s[1]] = s[3] end end
-        local pozo = personaje.stats.pozo -- un solo bloque; los grupos, separados por un divisor
-        for i, g in ipairs(GRUPOS_STATS) do
-            if i > 1 then g_ui.createWidget('GameDivider', pozo):setMarginTop(4) end
-            for j = 2, #g do
-                local fila = g_ui.createWidget('FilaStat', pozo)
-                fila:setId(g[j])
-                fila.etiqueta:setText(NOMBRE[g[j]])
-                fila.valor:setText('-')
-                if tips[g[j]] then fila:setTooltip(tips[g[j]]) end
-            end
-        end
-        personaje.detalleBoton.onClick = alternarDetalle
-        aplicarDetalle(g_settings.getBoolean('otmmoPersonajeDetalle', false))
-        -- 2-nov (pedido del usuario): fija; no se arrastra ni cambia de tamaño. La coloca acomodarDerecha.
-        OtmmoVentanas.olvidar('personaje')
-        personaje.movida = nil
+        crearPersonaje()
         micromenu = g_ui.createWidget('Micromenu', raiz)
         -- grupo aparte abajo a la derecha, pegado al borde (23-oct) y a la altura de la barra principal
         micromenu:addAnchor(AnchorRight, 'parent', AnchorRight)
@@ -1260,6 +1309,7 @@ function hudController:onGameStart()
     hudController:registerEvents(LocalPlayer, {
         onLevelChange = function() refrescarPersonaje() pedirStats() end,
         onFreeCapacityChange = function() pintarCarga() end, onTotalCapacityChange = function() pintarCarga() end,
+        onHealthChange = function() InventarioNuevo.vitales(personaje) end, onManaChange = function() InventarioNuevo.vitales(personaje) end,
         onInventoryChange = function(_, slot)
             if not (bolsas and bolsas:isVisible()) then return end
             if slot == InventorySlotBack then asegurarMochila() end
@@ -1277,4 +1327,5 @@ function hudController:onGameEnd()
     if personaje then personaje:hide() end
     if bolsas then bolsas:hide() end
     for id in pairs(botones) do marcar(id, false) end
+    InventarioNuevo.reiniciar()
 end

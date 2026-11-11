@@ -235,6 +235,14 @@ return {
             end
         end
     },
+    inventarioNuevo                   = { -- OT-MMO game_hud/inventario.lua: la ventana con pestañas (necesita el combinado)
+        value = true, -- mientras está en pruebas solo cuenta para el staff (InventarioNuevo.permitido)
+        action = function(value, options, controller, panels, extraWidgets)
+            if modules.game_hud and modules.game_hud.revisarModoInventario then
+                modules.game_hud.revisarModoInventario()
+            end
+        end
+    },
     pingsDeOtros                      = true, -- OT-MMO game_pings: ver los avisos (pings) de los demás del grupo
     consejosTutorial                  = { -- OT-MMO game_consejos: la preferencia real la guarda el servidor (por cuenta)
         value = true,

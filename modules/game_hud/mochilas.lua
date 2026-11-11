@@ -31,6 +31,10 @@ local resaltada = nil -- containerId (o 'raiz') cuyas casillas se resaltan al pa
 local nombres = {} -- [x:y:z:id] = nombre en español (respuesta «N» del servidor)
 local pedidosNombre = {} -- [x:y:z:id] = true: ya pedidos
 local ultimoModo = nil
+-- Estilos de la barra, la tarjeta y las casillas, y alto de la tarjeta según sus casillas. El inventario nuevo
+-- (inventario.lua) pone los suyos; lo demás es igual en las dos ventanas.
+MC.estilo = { barra = 'BarraMochilas', bloque = 'BloqueBolsa', casilla = 'CasillaBolsa',
+    alto = function(total) return 44 + math.ceil(total / 8) * 36 end }
 
 local function permitido()
     return PARA_TODOS or (modules.game_staff and modules.game_staff.puede and modules.game_staff.puede()) or false
@@ -297,7 +301,7 @@ local function soltarEnBarra(self, arrastrado, n)
 end
 
 local function crearBarra(personaje)
-    barra = g_ui.createWidget('BarraMochilas', personaje)
+    barra = g_ui.createWidget(MC.estilo.barra, personaje)
     for n = 1, 5 do
         local w = barra.ranuras:getChildByIndex(n)
         w.barraN = n
@@ -407,6 +411,10 @@ local function pedirNombres(lista)
     if #faltan > 0 and protocolo then protocolo:sendExtendedOpcode(BUSCAR_OP, 'N|' .. table.concat(faltan, ';')) end
 end
 
+MC.pedirNombres = pedirNombres
+--- Nombre en español de la casilla, si el servidor ya lo mandó (vista en lista del inventario nuevo).
+function MC.nombre(pos, it) return nombres[clavePos(pos, it)] end
+
 function MC.recibirNombres(d)
     for k, nombre in pairs(d or {}) do
         local x, y, z, id = tostring(k):match('^(%d+),(%d+),(%d+),(%d+)$')
@@ -418,6 +426,7 @@ end
 -- Pintado ---------------------------------------------------------------------------------------------------------------
 -- personaje = la ventana; devuelve usadas, total y oro de lo dibujado (nil si la mochila 1 aún no está abierta).
 function MC.pintar(personaje)
+    if barra and barra:isDestroyed() then barra = nil end -- la ventana se rehizo (cambio de vista)
     if not barra then crearBarra(personaje) end
     barra:show()
     MC.asegurar()
@@ -428,7 +437,7 @@ function MC.pintar(personaje)
     barra.limpiar:setVisible(filtro ~= '')
     if not vivo(raiz) then return nil end
     local usadas, total, oro, conNombre = 0, 0, 0, {}
-    local bloque = g_ui.createWidget('BloqueBolsa', panel)
+    local bloque = g_ui.createWidget(MC.estilo.bloque, panel)
     local cab = bloque.cabecera
     cab.icono:setItem(espalda())
     cab.titulo:setText('Inventario')
@@ -447,7 +456,7 @@ function MC.pintar(personaje)
         for slot = 0, s.c:getCapacity() - 1 do
             if not s.salta[slot] then
                 local it = s.c:getItem(slot)
-                local w = g_ui.createWidget('CasillaBolsa', bloque.rejilla)
+                local w = g_ui.createWidget(MC.estilo.casilla, bloque.rejilla)
                 w.casillaBolsa = true
                 w:setItem(it)
                 w.position = s.c:getSlotPosition(slot)
@@ -484,7 +493,7 @@ function MC.pintar(personaje)
             end
         end
     end
-    bloque:setHeight(44 + math.ceil(total / 8) * 36)
+    bloque:setHeight(MC.estilo.alto(total))
     cab.cuenta:setText(hayFiltro and string.format('%d encontrados', coinciden) or string.format('%d/%d', usadas, total))
     if hayFiltro then pedirNombres(conNombre) end
     return usadas, total, oro

@@ -4,6 +4,6 @@ Module
   author: Equipo OT-MMO
   website: https://cacas.duckhosting.com.mx/ot/
   sandboxed: true
-  scripts: [ game_hud, mochilas, cerrar_al_usar ]
+  scripts: [ game_hud, mochilas, inventario, cerrar_al_usar ]
   @onLoad: hudController:init()
   @onUnload: hudController:terminate()

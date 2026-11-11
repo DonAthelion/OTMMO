@@ -25,7 +25,9 @@ end
 -- Las bolsas NO se cierran en el servidor: el objeto que se está usando vive en una de ellas y el «usar con» que
 -- llega después (al apuntar) manda su casilla; con la bolsa cerrada el servidor ya no lo encontraría.
 function cerrarVentanasAlUsar()
-    local personaje = rootWidget:recursiveGetChildById('personaje')
+    -- hijo directo del panel del juego: una búsqueda recursiva desde la raíz daba antes con la tarjeta «personaje» del
+    -- panel de administración y, para el staff, la ventana no se cerraba
+    local personaje = modules.game_interface.getRootPanel():getChildById('personaje')
     if personaje and personaje:isVisible() and togglePersonaje then togglePersonaje() end
     local espalda = g_game.getLocalPlayer() and g_game.getLocalPlayer():getInventoryItem(InventorySlotBack)
     for id = 0, 31 do

@@ -226,3 +226,16 @@ UIWidget
       id: inventarioCombinado
       !text: tr('Inventario combinado (barra de 5 mochilas)')
       !tooltip: tr('Todas tus mochilas en una sola cuadrícula, con barra de mochilas y buscador. Desmarcado: la vista clásica, una tarjeta por bolsa.')
+
+  // OT-MMO (11-nov): inventario nuevo (game_hud/inventario.lua). En pruebas: el panel solo se ve si eres staff.
+  SmallReversedQtPanel
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 7
+    height: 22
+
+    OptionCheckBox
+      id: inventarioNuevo
+      !text: tr('Inventario nuevo (ventana con pestañas)')
+      !tooltip: tr('La ventana grande con pestañas, acciones y capacidad. Necesita el inventario combinado. Desmarcado: la ventana Personaje de siempre.')

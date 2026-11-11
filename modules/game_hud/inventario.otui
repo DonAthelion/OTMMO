@@ -1,0 +1,833 @@
+// OT-MMO (11-nov): INVENTARIO NUEVO (inventario.lua), según la maqueta del usuario. Una ventana con pestañas
+// (Inventario, Equipo, Atributos, Talentos, Reputación): a la izquierda la barra de mochilas, el buscador, el filtro, la
+// cuadrícula combinada (mochilas.lua), la capacidad y las acciones; a la derecha el personaje con su equipo bajo el arco
+// de la armería (images/arco, arte propio: arte/inventario/arco_build.py), oro, vida, maná y velocidad.
+// Misma piel que Personaje: marco de hierro y oro de game_viaje, tokens pizarra, Geist. Mismos ids que VentanaPersonaje
+// (casillas, scrollBolsas, vacio, cartera, fondo, equipo, nombre, clase, resumen, stats, detalleBoton, cerrar): game_hud
+// pinta en ella sin saber cuál de las dos es. 840 x 600: cabe a 1280 x 720.
+// Anclas SIN ciclos (un ciclo cuelga el cliente al entrar).
+
+// Pestaña: ícono de línea + texto. Elegida: borde y texto de acento sobre surface.
+PestanaInventario < UIButton
+  size: 152 30
+  background-color: $otmmo-bg-2
+  border-width: 1
+  border-color: $otmmo-border
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-md
+  color: $otmmo-text-2
+  text-offset: 12 0
+  icon-color: $otmmo-text-2
+  icon-align: left
+  icon-offset: 30 0
+  change-cursor-image: true
+  cursor: pointer
+  $hover !on:
+    background-color: $otmmo-surface
+    border-color: $otmmo-border-hover
+    color: $otmmo-text
+    icon-color: $otmmo-text
+  $pressed:
+    text-offset: 12 1
+  $on:
+    background-color: $otmmo-surface
+    border-color: $otmmo-accent
+    color: $otmmo-accent
+    icon-color: $otmmo-accent
+
+// Acción sobre el objeto elegido: ícono + texto. La principal (Usar) lleva el borde de acento.
+AccionInventario < Button
+  height: 30
+  text-offset: 10 0
+  icon-color: $otmmo-text-2
+  icon-align: left
+  icon-offset: 10 0
+  $hover !disabled:
+    icon-color: $otmmo-text
+  $pressed !disabled:
+    text-offset: 10 1
+  $disabled:
+    icon-color: $otmmo-text-disabled
+
+CasillaInventario < GameItemSlot
+  size: 52 52
+  padding: 10
+
+// Marca de la casilla elegida (encima del marco de calidad): 2 px de acento.
+MarcaElegida < UIWidget
+  id: elegida
+  anchors.fill: parent
+  margin: -10
+  border-width: 2
+  border-color: $otmmo-accent
+  phantom: true
+  focusable: false
+
+BloqueInventario < Panel
+  height: 30
+  background-color: $otmmo-bg-2
+  border-width: 1
+  border-color: $otmmo-border
+  border-color-top: $otmmo-border-hover
+  padding: 1
+
+  UIWidget
+    id: cabecera
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 28
+    padding-left: 8
+    padding-right: 8
+    background-color: $otmmo-surface
+    border-width-bottom: 1
+    border-color-bottom: $otmmo-border
+
+    UIItem
+      id: icono
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      size: 20 20
+      virtual: true
+      phantom: true
+
+    GameText
+      id: titulo
+      anchors.left: icono.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      ttf-font: $otmmo-font-strong
+      ttf-font-size: $otmmo-size-md
+      phantom: true
+
+    UIWidget
+      id: signo
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      size: 18 18
+      image-source: /images/game/hud/iconos/bolsas
+      image-color: $otmmo-text-2
+      phantom: true
+
+    GameNumber
+      id: cuenta
+      anchors.right: signo.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 8
+      color: $otmmo-text-2
+      phantom: true
+
+  Panel
+    id: rejilla
+    anchors.top: cabecera.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    padding: 4
+    background-color: $otmmo-bg
+    layout:
+      type: grid
+      cell-size: 52 52
+      cell-spacing: 4
+      num-columns: 8
+      flow: true
+
+  Panel
+    id: lista
+    anchors.top: cabecera.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    padding: 4
+    background-color: $otmmo-bg
+    visible: false
+    layout:
+      type: verticalBox
+      spacing: 2
+
+// Fila de la vista en lista: la casilla real del objeto (se arrastra y se usa igual), su nombre y la cantidad.
+FilaInventario < GameRow
+  height: 38
+  padding: 0 8 0 2
+
+  GameItemSlot
+    id: casilla
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+
+  GameText
+    id: nombre
+    anchors.left: casilla.right
+    anchors.right: cantidad.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
+    margin-right: 8
+    text-auto-resize: false
+    height: 16
+    phantom: true
+
+  GameNumber
+    id: cantidad
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    color: $otmmo-text-2
+    phantom: true
+
+// Barra de mochilas del inventario nuevo (la crea mochilas.lua): mismas piezas que BarraMochilas (ranuras, buscar,
+// limpiar) más el filtro, el desplegable de categoría y la vista en cuadrícula / lista.
+RanuraMochilaNueva < GameItemSlot
+  size: 46 46
+  padding: 7
+  border-width: 1
+  border-color: $otmmo-border-hover
+
+  Label
+    id: mas
+    anchors.centerIn: parent
+    text: +
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-xl
+    color: $otmmo-text-2
+    text-auto-resize: true
+    phantom: true
+
+  GameNumber
+    id: cuenta
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin-right: -4
+    margin-bottom: -6
+    ttf-font-size: $otmmo-size-xs
+    ttf-stroke: 1 #10161C
+    color: $otmmo-text
+    phantom: true
+
+BarraMochilasNueva < UIWidget
+  id: barraMochilas
+  anchors.top: pestanas.bottom
+  anchors.left: parent.left
+  margin-top: 10
+  size: 470 82
+  visible: false
+
+  Panel
+    id: ranuras
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 46
+    layout:
+      type: horizontalBox
+      spacing: 8
+
+    RanuraMochilaNueva
+    RanuraMochilaNueva
+    RanuraMochilaNueva
+    RanuraMochilaNueva
+    RanuraMochilaNueva
+
+  TextEdit
+    id: buscar
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: embudo.left
+    margin-right: 8
+    height: 28
+    padding: 6 26 0 30
+    !placeholder: tr('Buscar en las mochilas...')
+    placeholder-color: $otmmo-text-2
+    placeholder-align: left
+    placeholder-font: verdana-11px-antialised
+
+  UIWidget
+    id: lupa
+    anchors.left: parent.left
+    anchors.verticalCenter: buscar.verticalCenter
+    margin-left: 6
+    size: 18 18
+    image-source: images/inv/lupa
+    image-color: $otmmo-text-2
+    phantom: true
+
+  UIButton
+    id: limpiar
+    anchors.right: buscar.right
+    anchors.verticalCenter: buscar.verticalCenter
+    margin-right: 4
+    size: 18 18
+    text: x
+    text-align: center
+    color: $otmmo-text-2
+    tooltip: Borrar la búsqueda
+    visible: false
+    change-cursor-image: true
+    cursor: pointer
+    $hover:
+      color: $otmmo-text
+
+  GameIconButton
+    id: embudo
+    anchors.bottom: parent.bottom
+    anchors.right: categoria.left
+    margin-right: 8
+    icon: images/inv/embudo
+    tooltip: Mostrar solo lo que coincide con la búsqueda y la categoría
+
+  UIButton
+    id: categoria
+    anchors.bottom: parent.bottom
+    anchors.right: vistaRejilla.left
+    margin-right: 8
+    size: 124 28
+    image-source: /images/ui/boton_icono
+    image-clip: 0 0 28 28
+    image-border: 4
+    text: Todo
+    text-align: left
+    text-offset: 10 0
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text
+    icon: images/inv/flecha
+    icon-align: right
+    icon-offset: -6 0
+    icon-color: $otmmo-text-2
+    change-cursor-image: true
+    cursor: pointer
+    tooltip: Categoría
+    $hover:
+      image-clip: 0 28 28 28
+      icon-color: $otmmo-text
+    $on:
+      image-clip: 0 84 28 28
+      color: $otmmo-accent
+
+  GameIconButton
+    id: vistaRejilla
+    anchors.bottom: parent.bottom
+    anchors.right: vistaLista.left
+    icon: images/inv/rejilla
+    tooltip: Ver en cuadrícula
+
+  GameIconButton
+    id: vistaLista
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    icon: images/inv/lista
+    tooltip: Ver en lista
+
+// Vida y maná del resumen: ícono, etiqueta, lo que pone el equipo (verde), el total y la barra con actual / máximo.
+// Mismos ids que FilaStat (etiqueta, extra, valor): los pinta game_hud.pintarStats.
+FilaVital < Panel
+  height: 38
+
+  UIWidget
+    id: icono
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 3
+    size: 12 12
+    phantom: true
+
+  GameText
+    id: etiqueta
+    anchors.top: parent.top
+    anchors.left: icono.right
+    margin-left: 8
+    phantom: true
+
+  GameNumber
+    id: valor
+    anchors.top: parent.top
+    anchors.right: parent.right
+    phantom: true
+
+  GameNumber
+    id: extra
+    anchors.top: parent.top
+    anchors.right: valor.left
+    margin-right: 8
+    color: $otmmo-ok
+    ttf-font-size: $otmmo-size-xs
+    phantom: true
+
+  GameProgressBar
+    id: barra
+    anchors.top: etiqueta.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 3
+    height: 16
+
+// Fila de la pestaña Equipo: la pieza puesta en cada ranura, su nombre y sus incrustaciones.
+FilaEquipo < GameRow
+  height: 52
+  padding: 0 8 0 6
+  change-cursor-image: true
+  cursor: pointer
+
+  GameItemSlot
+    id: casilla
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    virtual: true
+    phantom: true
+
+  GameTextSmall
+    id: ranura
+    anchors.top: parent.top
+    anchors.left: casilla.right
+    margin-top: 8
+    margin-left: 10
+    phantom: true
+
+  GameLabelStrong
+    id: nombre
+    anchors.top: ranura.bottom
+    anchors.left: ranura.left
+    anchors.right: gemas.left
+    margin-top: 2
+    margin-right: 8
+    text-auto-resize: false
+    height: 16
+    phantom: true
+
+  GameTextMuted
+    id: gemas
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    text-align: right
+    phantom: true
+
+VentanaInventario < UIWidget
+  id: personaje
+  size: 840 600
+  image-source: /modules/game_viaje/images/marco-fino
+  image-border: 32
+  image-smooth: false
+  padding: 22
+  focusable: false
+
+  // suelo: hasta la línea dorada interior del marco (a 10 px del borde)
+  UIWidget
+    id: suelo
+    anchors.fill: parent
+    margin: -12
+    background-color: $otmmo-bg
+    phantom: true
+
+  // Cartela del título, montada sobre la línea dorada: de ella se arrastra la ventana
+  UIWidget
+    id: cartela
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: -18
+    size: 220 40
+    background-color: $otmmo-surface
+    border-width: 1
+    border-color: $otmmo-accent
+    tooltip: Arrastra para mover la ventana
+
+    Label
+      id: marca
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 4
+      text: VALDREN
+      ttf-font: $otmmo-font-strong
+      ttf-font-size: $otmmo-size-sm
+      color: $otmmo-accent
+      text-auto-resize: true
+      phantom: true
+
+    Label
+      id: titulo
+      anchors.bottom: parent.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-bottom: 3
+      text: Inventario
+      ttf-font: $otmmo-font-strong
+      ttf-font-size: $otmmo-size-lg
+      color: $otmmo-text
+      text-auto-resize: true
+      phantom: true
+
+  Panel
+    id: pestanas
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 30
+    height: 30
+    layout:
+      type: horizontalBox
+      spacing: 9
+
+  // ---- Derecha: el personaje -------------------------------------------------------------------------------------
+  Panel
+    id: centro
+    anchors.top: pestanas.bottom
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 12
+    width: 310
+    background-color: $otmmo-bg-2
+    border-width: 1
+    border-color: $otmmo-border
+    border-color-top: $otmmo-border-hover
+    phantom: true
+
+  UIWidget
+    id: fondo
+    anchors.top: centro.top
+    anchors.horizontalCenter: centro.horizontalCenter
+    margin-top: 8
+    size: 292 236
+    image-source: images/arco
+    image-smooth: false
+    border-width: 1
+    border-color: $otmmo-border
+    phantom: true
+
+  UIWidget
+    id: equipo
+    anchors.bottom: fondo.bottom
+    anchors.horizontalCenter: fondo.horizontalCenter
+    margin-bottom: 26
+    size: 140 162
+    background-color: #10161CB0
+    border-width: 1
+    border-color: #C1A16B66
+    phantom: true
+
+  GameTitle
+    id: nombre
+    anchors.top: fondo.bottom
+    anchors.left: fondo.left
+    anchors.right: fondo.right
+    margin-top: 8
+    height: 22
+    ttf-font-size: $otmmo-size-xl
+    text-auto-resize: false
+    phantom: true
+
+  GameTextMuted
+    id: clase
+    anchors.top: nombre.bottom
+    anchors.left: fondo.left
+    anchors.right: fondo.right
+    margin-top: 2
+    text-auto-resize: false
+    height: 16
+    phantom: true
+
+  Panel
+    id: pozoResumen
+    anchors.top: cartera.top
+    anchors.bottom: resumen.bottom
+    anchors.left: fondo.left
+    anchors.right: fondo.right
+    margin-bottom: -8
+    background-color: $otmmo-bg
+    border-width-top: 1
+    border-color-top: #0A0F13
+    phantom: true
+
+  Panel
+    id: cartera
+    anchors.top: clase.bottom
+    anchors.left: fondo.left
+    anchors.right: fondo.right
+    margin-top: 8
+    height: 28
+    padding-left: 8
+    padding-right: 8
+
+    UIWidget
+      id: oroIcono
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      size: 16 16
+      image-source: /images/game/hud/iconos/oro
+      image-color: $otmmo-accent
+      phantom: true
+
+    GameNumber
+      id: oro
+      anchors.left: oroIcono.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      ttf-font-size: $otmmo-size-md
+      tooltip: Oro en las mochilas
+
+    UIWidget
+      id: mochilaIcono
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      size: 16 16
+      image-source: /images/game/hud/iconos/bolsas
+      image-color: $otmmo-text-2
+      phantom: true
+
+    GameNumber
+      id: cuenta
+      anchors.right: mochilaIcono.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 8
+      tooltip: Casillas ocupadas / total (incluye bolsas cerradas)
+
+  GameDivider
+    id: divisorCartera
+    anchors.top: cartera.bottom
+    anchors.left: fondo.left
+    anchors.right: fondo.right
+    margin-left: 8
+    margin-right: 8
+
+  Panel
+    id: resumen
+    anchors.top: divisorCartera.bottom
+    anchors.left: fondo.left
+    anchors.right: fondo.right
+    margin-top: 6
+    margin-left: 8
+    margin-right: 8
+    height: 104
+    layout:
+      type: verticalBox
+      spacing: 4
+
+    FilaVital
+      id: vida
+
+    FilaVital
+      id: mana
+
+    FilaStat
+      id: velocidad
+
+  AccionInventario
+    id: gemasBoton
+    anchors.bottom: parent.bottom
+    anchors.left: fondo.left
+    margin-bottom: 9
+    width: 150
+    text: Incrustaciones
+    icon: images/inv/gema
+    tooltip: Engarces y gemas de la pieza elegida
+
+  AccionInventario
+    id: detalleBoton
+    anchors.bottom: parent.bottom
+    anchors.right: fondo.right
+    margin-bottom: 9
+    width: 132
+    text: Detalle
+    icon: images/inv/detalle
+    tooltip: Todas tus estadísticas (pestaña Atributos)
+
+  // ---- Izquierda, pestaña Inventario: barra (BarraMochilasNueva, la crea mochilas.lua), cuadrícula, capacidad y acciones
+  ScrollablePanel
+    id: casillas
+    anchors.top: pestanas.bottom
+    anchors.left: parent.left
+    anchors.bottom: capacidad.top
+    margin-top: 100
+    margin-bottom: 8
+    width: 454
+    vertical-scrollbar: scrollBolsas
+    layout:
+      type: verticalBox
+      spacing: 4
+
+  VerticalScrollBar
+    id: scrollBolsas
+    anchors.top: casillas.top
+    anchors.left: casillas.right
+    anchors.bottom: casillas.bottom
+    margin-left: 4
+    step: 56
+    pixels-scroll: true
+
+  GameParagraph
+    id: vacio
+    anchors.top: casillas.top
+    anchors.left: casillas.left
+    anchors.right: casillas.right
+    text-auto-resize: false
+    height: 40
+    visible: false
+
+  Panel
+    id: capacidad
+    anchors.bottom: acciones.top
+    anchors.left: parent.left
+    margin-bottom: 8
+    size: 470 36
+    padding: 5 8
+    background-color: $otmmo-bg-2
+    border-width: 1
+    border-color: $otmmo-border
+    tooltip: Peso que llevas / peso máximo (oz)
+
+    UIWidget
+      id: icono
+      anchors.left: parent.left
+      anchors.top: parent.top
+      size: 18 18
+      image-source: images/inv/peso
+      image-color: $otmmo-accent
+      phantom: true
+
+    GameText
+      id: etiqueta
+      anchors.left: icono.right
+      anchors.top: parent.top
+      margin-left: 8
+      margin-top: 1
+      text: Capacidad
+      phantom: true
+
+    GameNumber
+      id: valor
+      anchors.right: parent.right
+      anchors.top: parent.top
+      margin-top: 1
+      phantom: true
+
+    UIWidget
+      id: barra
+      anchors.bottom: parent.bottom
+      anchors.left: etiqueta.left
+      anchors.right: parent.right
+      height: 6
+      background-color: $otmmo-bg
+      border-width: 1
+      border-color: $otmmo-border
+      phantom: true
+
+      UIWidget
+        id: lleno
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        margin: 1
+        width: 0
+        background-color: $otmmo-accent
+        phantom: true
+
+  Panel
+    id: acciones
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    size: 470 30
+    layout:
+      type: horizontalBox
+      spacing: 8
+
+    AccionInventario
+      id: usar
+      width: 82
+      text: Usar
+      icon: images/inv/usar
+      border-width: 1
+      border-color: $otmmo-accent
+
+    AccionInventario
+      id: equipar
+      width: 96
+      text: Equipar
+      icon: images/inv/equipar
+
+    AccionInventario
+      id: mover
+      width: 88
+      text: Mover
+      icon: images/inv/mover
+
+    AccionInventario
+      id: dividir
+      width: 92
+      text: Dividir
+      icon: images/inv/dividir
+
+    AccionInventario
+      id: soltar
+      width: 80
+      text: Soltar
+      icon: images/inv/soltar
+
+  // ---- Izquierda, pestaña Equipo: lo que llevas puesto, pieza a pieza, con sus incrustaciones
+  Panel
+    id: listaEquipo
+    anchors.top: pestanas.bottom
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    margin-top: 12
+    width: 470
+    padding: 4
+    background-color: $otmmo-bg-2
+    border-width: 1
+    border-color: $otmmo-border
+    border-color-top: $otmmo-border-hover
+    visible: false
+    layout:
+      type: verticalBox
+      spacing: 2
+
+  // ---- Izquierda, pestaña Atributos: estadísticas por grupos (las pinta game_hud.pintarStats)
+  Panel
+    id: stats
+    anchors.top: pestanas.bottom
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    margin-top: 12
+    width: 470
+    padding: 12
+    background-color: $otmmo-bg-2
+    border-width: 1
+    border-color: $otmmo-border
+    border-color-top: $otmmo-border-hover
+    visible: false
+
+    GameText
+      id: tituloStats
+      anchors.top: parent.top
+      anchors.left: parent.left
+      ttf-font: $otmmo-font-strong
+      ttf-font-size: $otmmo-size-md
+      text: Estadísticas
+      phantom: true
+
+    PozoStats
+      id: pozo
+      anchors.top: tituloStats.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-top: 8
+
+  // la ÚLTIMA: queda encima de los paneles
+  UIButton
+    id: cerrar
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: -12
+    margin-right: -12
+    size: 24 24
+    text: X
+    text-align: center
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-lg
+    color: $otmmo-text
+    background-color: $otmmo-surface
+    border-width: 1
+    border-color: $otmmo-accent
+    change-cursor-image: true
+    cursor: pointer
+    $hover:
+      color: $otmmo-bg
+      background-color: $otmmo-accent
+    $pressed:
+      color: $otmmo-bg
+      background-color: #A88B57
