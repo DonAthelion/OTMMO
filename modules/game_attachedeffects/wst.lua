@@ -106,9 +106,18 @@ local function casilla(x, y, z)
     return t
 end
 
+local fijos = {} -- [nombre] = { {x, y, z}… }: efectos fijos en casillas que manda el servidor al entrar («F»)
+
 local function onOpcode(protocol, opcode, buffer)
     local f = buffer:split('|')
-    if f[1] == 'C' then
+    if f[1] == 'F' then
+        local l = {}
+        for _, q in ipairs((f[3] or ''):split(';')) do
+            local c = q:split(',')
+            if #c == 3 then l[#l + 1] = { x = tonumber(c[1]), y = tonumber(c[2]), z = tonumber(c[3]) } end
+        end
+        fijos[f[2]] = l
+    elseif f[1] == 'C' then
         wstPoner(casilla(f[3], f[4], f[5]), f[2], tonumber(f[6]) or 0)
     elseif f[1] == 'Q' then
         wstQuitar(casilla(f[3], f[4], f[5]), f[2])
@@ -159,6 +168,100 @@ function wstCalavera(creature, calavera)
         wstQuitar(creature, 'calavera')
     end
 end
+
+-- Efectos en bucle que viven en casillas (fase 3, 11-nov). El cliente borra las casillas que salen de la vista, y con
+-- ellas sus efectos: cada segundo se vuelven a poner en las que se ven y no lo tienen.
+--   portal: fx_portal (etapa en bucle) bajo los portales que quedan: las entradas de dungeon (43691, el 1949 convertido;
+--           viaje.lua) y los portales de salida y de paso que crean los scripts (1949).
+--   fijos:  lo que manda el servidor en «F» (vfx/vfx.lua): la baliza (fx_waypoint_beacon) en las paradas de la Liga.
+-- id → casilla del efecto respecto a la del objeto: el 43691 se dibuja una casilla arriba a la izquierda de la suya (2×2),
+-- así el remolino queda debajo de su arco y no al lado; el 1949 es de una casilla
+local PORTALES = { [43691] = { -1, -1 }, [1949] = { 0, 0 } }
+local function revisarCasillas()
+    if not g_game.isOnline() then return end
+    for id, d in pairs(PORTALES) do
+        for pos, _ in pairs(g_map.findItemsById(id, 30) or {}) do
+            local t = g_map.getTile({ x = pos.x + d[1], y = pos.y + d[2], z = pos.z })
+            if t and not wstTiene(t, 'portal') then wstPoner(t, 'portal') end
+        end
+    end
+    local yo = g_game.getLocalPlayer()
+    local p = yo and yo:getPosition()
+    if not p then return end
+    for nombre, l in pairs(fijos) do
+        for _, q in ipairs(l) do
+            if q.z == p.z and math.abs(q.x - p.x) <= 10 and math.abs(q.y - p.y) <= 8 then
+                local t = g_map.getTile(q)
+                if t and not wstTiene(t, nombre) then wstPoner(t, nombre) end
+            end
+        end
+    end
+end
+local cicloCasillas = cycleEvent(revisarCasillas, 1000)
+
+-- MISS / DODGE / BLOCK / IMMUNE (textos del pack, 11-nov). Canary no avisa a Lua, pero el cliente ya recibe lo que pasó:
+-- Game::combatBlockHit manda el efecto de Tibia y, justo detrás, el sonido «sin daño» (NO_DAMAGE, 20) en la misma casilla;
+-- un disparo fallado manda el humo (POFF) y el sonido PHYSICAL_RANGE_MISS (12). Se mira el paquete 0x83 (efecto) y el
+-- siguiente: si es esa pareja, el efecto de Tibia se cambia por el texto del pack sobre quien está en la casilla (o en la
+-- casilla, si el disparo cayó al lado). Si no, el paquete sigue su camino normal (devuelve false: lo lee el C++).
+--   esquiva (DODGE 231) → DODGE · escudo (POFF 3) y armadura (BLOCKHIT 4) → BLOCK · inmune a tierra (GREEN_RINGS 9) y
+--   a sagrado (HOLYDAMAGE 40) → IMMUNE (la inmunidad física o de fuego llega como BLOCKHIT: sale BLOCK) · POFF + fallo → MISS
+-- Como mucho un texto cada TEXTO_MS por criatura o casilla: en un combate cuerpo a cuerpo se bloquea mucho.
+local EF_GRAFICO, EF_SONIDO, EF_FIN = 3, 6, 0
+local SONIDO_SIN_DANIO, SONIDO_FALLO = 20, 12
+local POR_BLOQUEO = { [231] = 't_esquiva', [3] = 't_bloqueo', [4] = 't_bloqueo', [9] = 't_inmune', [40] = 't_inmune' }
+local TEXTO_MS = 1500
+local ultimo = {}
+
+local function atras(msg, n) -- InputMessage no tiene setReadPos en Lua: la posición es de 16 bits y da la vuelta
+    if n > 0 then msg:skipBytes(65536 - n) end
+end
+
+local function onEfecto(protocol, msg)
+    local u16 = g_game.getFeature(GameEffectU16)
+    local fuente = g_game.getFeature(GameEffectSource)
+    local largo = 5 + 1 + (u16 and 2 or 1) + (fuente and 1 or 0) + 1 -- pos, tipo, id, fuente, fin
+    if g_game.getProtocolVersion() < 1203 or msg:getUnreadSize() < largo + 11 then return false end
+    local x, y, z = msg:getU16(), msg:getU16(), msg:getU8()
+    if msg:getU8() ~= EF_GRAFICO then return false end
+    local id = u16 and msg:getU16() or msg:getU8()
+    if fuente then msg:getU8() end
+    if msg:getU8() ~= EF_FIN then return false end
+    if not (POR_BLOQUEO[id] or id == 3) then return false end
+    -- el paquete siguiente: 0x83, la misma casilla, un sonido y fin
+    if msg:getU8() ~= 0x83 or msg:getU16() ~= x or msg:getU16() ~= y or msg:getU8() ~= z or msg:getU8() ~= EF_SONIDO then
+        return false
+    end
+    msg:getU8() -- fuente del sonido
+    local sonido = msg:getU16()
+    if msg:getU8() ~= EF_FIN then return false end
+    local nombre
+    if sonido == SONIDO_SIN_DANIO then
+        nombre = POR_BLOQUEO[id]
+    elseif sonido == SONIDO_FALLO and id == 3 then
+        nombre = 't_fallo'
+    end
+    if not nombre then return false end
+    atras(msg, 11) -- el sonido se queda para el C++ (que lo lee justo después de este paquete)
+    local pos = { x = x, y = y, z = z }
+    local t = g_map.getTile(pos)
+    local c = t and t:getTopCreature()
+    local cosa = c or t
+    if cosa then
+        local k = c and ('c' .. c:getId()) or (x .. ':' .. y .. ':' .. z)
+        local ahora = g_clock.millis()
+        if (ultimo[k] or 0) + TEXTO_MS <= ahora then
+            ultimo[k] = ahora
+            wstPoner(cosa, nombre)
+        end
+    end
+    return true -- el efecto de Tibia no se pinta: lo sustituye el texto (o nada, si acaba de salir otro)
+end
+
+pcall(ProtocolGame.unregisterOpcode, 0x83)
+ProtocolGame.registerOpcode(0x83, onEfecto)
+-- la tabla de «ultimo» no crece sin fin: se vacía al salir
+connect(g_game, { onGameEnd = function() ultimo = {} fijos = {} end })
 
 pcall(ProtocolGame.unregisterExtendedOpcode, OPCODE)
 ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)

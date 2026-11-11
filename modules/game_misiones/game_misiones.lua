@@ -804,8 +804,23 @@ end
 --     se ve.
 -- En el minimapa, la misión marcada usa dos íconos sacados del pack (ver más abajo, «obj-» / minimapa_ruta_).
 local VISTA_X, VISTA_Y = 6, 4 -- casillas desde el jugador hasta la última que se ve entera (mapa de 15x11)
+--   * fx_waypoint_beacon (Â«balizaÂ», en bucle; 11-nov, pedido del usuario) en la casilla del objetivo cuando es un SITIO
+--     (cazar, recoger, llegar) y se ve. AhÃ­ no van la flecha ni el pulso: los tres en la misma casilla se encimaban (la
+--     columna de luz de la baliza pasa por donde estÃ¡ la flecha y su anillo de suelo, por el del pulso). Si el objetivo es
+--     un NPC (hablar, entregar) siguen la flecha y el pulso como antes: la baliza taparÃ­a al NPC y su marca de misiÃ³n.
+--     Fuera de la vista, la flecha del borde. Se quita al cumplir el paso (cambia el destino), al quitar la ruta o al
+--     cambiar de piso.
 local AVISO_MS = 2500
-local mundo = { casilla = nil, clave = nil, aviso = 0 }
+local mundo = { casilla = nil, clave = nil, aviso = 0, baliza = nil, claveBaliza = nil }
+local SIN_BALIZA = { hablar = true, entregar = true } -- objetivos que son un NPC
+
+local function quitarBaliza()
+    local A = modules.game_attachedeffects
+    if mundo.baliza and A and A.wstQuitar then
+        A.wstQuitar(mundo.baliza, 'baliza')
+    end
+    mundo.baliza, mundo.claveBaliza = nil, nil
+end
 
 local function quitarFlecha()
     local A = modules.game_attachedeffects
@@ -813,6 +828,7 @@ local function quitarFlecha()
         A.wstQuitar(mundo.casilla, 'flecha')
     end
     mundo.casilla, mundo.clave = nil, nil
+    quitarBaliza()
 end
 
 local function marcarMundo(d, p)
@@ -824,6 +840,18 @@ local function marcarMundo(d, p)
     local dx, dy = d.x - p.x, d.y - p.y
     local dentro = math.abs(dx) <= VISTA_X and math.abs(dy) <= VISTA_Y
     local x, y = d.x, d.y
+    if dentro and not SIN_BALIZA[d.tipo or ''] then
+        local claveB = d.x .. ':' .. d.y .. ':' .. d.z
+        local t = g_map.getTile({ x = d.x, y = d.y, z = d.z })
+        -- tambiÃ©n si la casilla se rehÃ­zo (el cliente borra las que salen de la vista, con sus efectos)
+        if t and (claveB ~= mundo.claveBaliza or not (A.wstTiene and A.wstTiene(t, 'baliza'))) then
+            quitarFlecha()
+            A.wstPoner(t, 'baliza')
+            mundo.baliza, mundo.claveBaliza = t, claveB
+        end
+        return
+    end
+    quitarBaliza()
     if not dentro then
         local k = math.min(VISTA_X / math.max(math.abs(dx), 0.001), VISTA_Y / math.max(math.abs(dy), 0.001))
         x, y = p.x + math.floor(dx * k + 0.5), p.y + math.floor(dy * k + 0.5)

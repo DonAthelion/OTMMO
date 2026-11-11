@@ -7,7 +7,11 @@ local maxPacketSize = 65000
 function ProtocolGame:onOpcode(opcode, msg)
     for i, callback in pairs(opcodeCallbacks) do
         if i == opcode then
-            callback(self, msg)
+            -- VALDREN: el callback puede devolver false para dejar el paquete al C++ (que vuelve a leerlo desde el
+            -- principio): así un módulo mira un paquete sin quedárselo (game_attachedeffects/wst.lua, efectos 0x83)
+            if callback(self, msg) == false then
+                return false
+            end
             return true
         end
     end
