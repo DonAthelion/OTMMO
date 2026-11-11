@@ -69,4 +69,5 @@ WST_DATOS = {
     { nombre = 'estela_NW', ancho = 96, alto = 96, dx = 32, dy = 32, ms = 667, bucle = false, ids = { 410 }, capas = { { 'main', true } } },
     { nombre = 'estela_N', ancho = 96, alto = 96, dx = 32, dy = 32, ms = 667, bucle = false, ids = { 411 }, capas = { { 'main', true } } },
     { nombre = 'estela_NE', ancho = 96, alto = 96, dx = 32, dy = 32, ms = 667, bucle = false, ids = { 412 }, capas = { { 'main', true } } },
+    { nombre = 'chispas_oro', ancho = 96, alto = 96, dx = 32, dy = 32, ms = 800, bucle = false, ids = { 413, 414 }, capas = { { 'back', false }, { 'front', true } } },
 }
