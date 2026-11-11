@@ -796,12 +796,62 @@ local function pintarRutaSuelo(d, p)
     for i = #rutaPuntos + 1, #rutaSuelo do rutaSuelo[i]:hide() end
 end
 
+-- 11-nov: la ruta marcada también en el mundo, con los efectos del pack WsT (game_attachedeffects/wst.lua):
+--   * marker_objective_arrow («flecha») sobre la casilla del objetivo cuando está a la vista; si está más lejos, en la
+--     casilla del borde de la vista que queda hacia él (el pack no trae la flecha en 8 direcciones y sus píxeles no se
+--     giran). Se mueve con el jugador y con el paso de la misión, y se quita al quitar la ruta o cambiar de piso.
+--   * marker_ping («aviso», un pulso) en la casilla del objetivo (o del NPC que recibe la misión) cada AVISO_MS mientras
+--     se ve.
+-- En el minimapa, la misión marcada usa dos íconos sacados del pack (ver más abajo, «obj-» / minimapa_ruta_).
+local VISTA_X, VISTA_Y = 6, 4 -- casillas desde el jugador hasta la última que se ve entera (mapa de 15x11)
+local AVISO_MS = 2500
+local mundo = { casilla = nil, clave = nil, aviso = 0 }
+
+local function quitarFlecha()
+    local A = modules.game_attachedeffects
+    if mundo.casilla and A and A.wstQuitar then
+        A.wstQuitar(mundo.casilla, 'flecha')
+    end
+    mundo.casilla, mundo.clave = nil, nil
+end
+
+local function marcarMundo(d, p)
+    local A = modules.game_attachedeffects
+    if not A or not A.wstPoner then return end
+    if not d or not p or d.z ~= p.z then
+        return quitarFlecha()
+    end
+    local dx, dy = d.x - p.x, d.y - p.y
+    local dentro = math.abs(dx) <= VISTA_X and math.abs(dy) <= VISTA_Y
+    local x, y = d.x, d.y
+    if not dentro then
+        local k = math.min(VISTA_X / math.max(math.abs(dx), 0.001), VISTA_Y / math.max(math.abs(dy), 0.001))
+        x, y = p.x + math.floor(dx * k + 0.5), p.y + math.floor(dy * k + 0.5)
+    end
+    local clave = x .. ':' .. y .. ':' .. p.z
+    if clave ~= mundo.clave then
+        quitarFlecha()
+        local t = g_map.getTile({ x = x, y = y, z = p.z })
+        if t then
+            A.wstPoner(t, 'flecha')
+            mundo.casilla, mundo.clave = t, clave
+        end
+    end
+    local ahora = g_clock.millis()
+    if dentro and ahora >= mundo.aviso then
+        local t = g_map.getTile({ x = d.x, y = d.y, z = d.z })
+        if t then A.wstPoner(t, 'aviso') end
+        mundo.aviso = ahora + AVISO_MS
+    end
+end
+
 local function pintarRuta()
     local yo = g_game.getLocalPlayer()
     local m = ruta and porId(ruta)
     local d = m and destinoDe(m)
     local p = yo and yo:getPosition()
     pintarRutaSuelo(d, p)
+    marcarMundo(d, p)
     for k, mm in ipairs(minimapas()) do
         if d and p then
             dibujarRuta(mm, mm.esquina == true, d, p)
@@ -1069,7 +1119,12 @@ function pintarZonas()
                     table.insert(zonas, { w = area, mm = mm, z = d.z, r = d.r, redondo = redondo })
                 end
                 local icono = g_ui.createWidget('MiMarcaObjetivo', mm)
-                icono:setImageSource(IMG_OBJ .. 'obj-' .. d.tipo .. (marcada and '-sel' or ''))
+                if marcada then -- 11-nov: la ruta marcada con íconos del pack WsT (recortes de 23×23, scripts/wst_vfx.py):
+                    -- el alfiler dorado de marker_ping para el siguiente paso y el «!» verde para el NPC de entrega
+                    icono:setImageSource('/images/game/wst/minimapa_ruta_' .. (d.tipo == 'entregar' and 'entrega' or 'paso'))
+                else
+                    icono:setImageSource(IMG_OBJ .. 'obj-' .. d.tipo)
+                end
                 local tam = marcada and 23 or 19
                 icono:setSize({ width = tam, height = tam })
                 icono:setTooltip((TIPO[d.tipo] or '') .. ': ' .. m.nombre .. '\n' ..
@@ -1172,6 +1227,7 @@ function misionesController:onGameEnd()
     quitarCapasRuta()
     for _, w in ipairs(rutaSuelo) do w:destroy() end
     rutaSuelo, rutaPuntos, rutaClave = {}, {}, nil
+    mundo.casilla, mundo.clave = nil, nil
     cerrarNpcMisiones()
     activas, marcas, ruta = {}, {}, nil
     cerrarVentana()
