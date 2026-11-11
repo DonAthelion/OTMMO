@@ -70,6 +70,7 @@ Module
     - game_anuncios
     - game_avances
     - game_impacto
+    - game_pings
     - game_consejos
     - game_outfit
     - game_skills

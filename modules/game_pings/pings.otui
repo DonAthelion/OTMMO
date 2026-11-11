@@ -1,0 +1,59 @@
+// OT-MMO: menu radial de avisos (game_pings.lua). La rueda y los iconos los genera scripts/pings_iconos.py.
+// Capa 4 (contextual): ocupa toda la pantalla mientras esta abierto para recibir el raton y Esc; solo se dibuja la rueda.
+PingCapa < UIWidget
+  anchors.fill: parent
+  focusable: true
+  phantom: false
+
+PingRueda < UIWidget
+  size: 232 232
+  image-source: /modules/game_pings/images/rueda
+  phantom: true
+
+  UIWidget
+    id: sel
+    anchors.fill: parent
+    phantom: true
+    visible: false
+
+  Label
+    id: centro
+    anchors.centerIn: parent
+    width: 64
+    height: 18
+    text-align: center
+    text-auto-resize: false
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-md
+    color: $otmmo-text-2
+    phantom: true
+
+PingSector < UIWidget
+  size: 72 70
+  phantom: true
+
+  UIWidget
+    id: icono
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    size: 52 52
+    phantom: true
+
+  Label
+    id: nombre
+    anchors.top: icono.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 0
+    height: 16
+    text-align: center
+    text-auto-resize: false
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text
+    phantom: true
+
+PingMinimapa < UIWidget
+  size: 26 26
+  phantom: true
+  focusable: false

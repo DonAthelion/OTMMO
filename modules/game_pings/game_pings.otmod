@@ -1,0 +1,9 @@
+Module
+  name: game_pings
+  description: OT-MMO - avisos de grupo (pings): clic central en el mapa y menu radial; opcode 192
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_pings ]
+  @onLoad: pingsController:init()
+  @onUnload: pingsController:terminate()

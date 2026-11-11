@@ -34,6 +34,19 @@ UIWidget
       !text: tr('Volver a ver los consejos')
       @onClick: if modules.game_consejos then modules.game_consejos.reiniciar() end
 
+  // OT-MMO: avisos de grupo (game_pings, clic central en el mapa). Los propios se ven siempre.
+  SmallReversedQtPanel
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 7
+    height: 22
+
+    OptionCheckBox
+      id: pingsDeOtros
+      !text: tr('Avisos de otros jugadores')
+      !tooltip: tr('Marcas del grupo hechas con el clic central (Here, Attack, Danger...). Desmarcado, solo ves las tuyas.')
+
   SmallReversedQtPanel
     anchors.left: parent.left
     anchors.right: parent.right

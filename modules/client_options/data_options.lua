@@ -227,6 +227,7 @@ return {
             end
         end
     },
+    pingsDeOtros                      = true, -- OT-MMO game_pings: ver los avisos (pings) de los demás del grupo
     consejosTutorial                  = { -- OT-MMO game_consejos: la preferencia real la guarda el servidor (por cuenta)
         value = true,
         action = function(value, options, controller, panels, extraWidgets)
