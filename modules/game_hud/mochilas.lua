@@ -125,17 +125,29 @@ function MC.asegurar()
             return
         end
     end
-    -- bolsas hijas: las primeras MAX_HIJAS de la mochila 1 que aún no están abiertas, DE UNA EN UNA: el cliente elige el
-    -- id del contenedor nuevo (el primero libre) y dos peticiones seguidas saldrían con el mismo id, así que la segunda
-    -- reemplazaría a la primera en el servidor.
-    for _, p in ipairs(pedidos) do if p.tipo == 'hija' then return end end
-    local n = #orden
-    for s = 0, raiz:getItemsCount() - 1 do
-        if n >= MAX_HIJAS then break end
+    -- Bolsas de la barra: las MAX_HIJAS bolsas MÁS ANTIGUAS de la mochila 1, de cualquier tipo y aunque se repitan.
+    -- Canary mete lo nuevo al principio, así que las más antiguas son las de las últimas casillas: recorrerla de atrás
+    -- adelante da un orden estable (el mismo dentro de la sesión y al volver a entrar). Las que sobran son objetos.
+    -- (11-nov, fallo del usuario: se cogían las primeras casillas, o sea las ÚLTIMAS que entraban, y el orden cambiaba
+    -- al reconectar.)
+    local elegidas = {} -- [casilla] = true
+    local n = 0
+    for s = raiz:getItemsCount() - 1, 0, -1 do
         local it = raiz:getItem(s)
-        local pedida = false
-        for _, p in ipairs(pedidos) do if p.tipo == 'hija' and p.slot == s then pedida = true end end
-        if it and it:isContainer() and not hijaEnSlot(s) and not pedida then
+        if it and it:isContainer() and n < MAX_HIJAS then
+            elegidas[s] = true
+            n = n + 1
+        end
+    end
+    for id, h in pairs(hijas) do
+        if not elegidas[h.slot] then quitarHija(id, true) end -- ya no le toca (p. ej. se movió dentro de la mochila 1)
+    end
+    -- se abren DE UNA EN UNA: el cliente elige el id del contenedor nuevo (el primero libre) y dos peticiones seguidas
+    -- saldrían con el mismo id, así que la segunda reemplazaría a la primera en el servidor.
+    for _, p in ipairs(pedidos) do if p.tipo == 'hija' then return end end
+    for s = raiz:getItemsCount() - 1, 0, -1 do
+        local it = raiz:getItem(s)
+        if elegidas[s] and not hijaEnSlot(s) then
             -- Canary vuelve a abrir al entrar las bolsas que estaban abiertas: si hay una del mismo tipo abierta y sin
             -- dueño, se cierra antes (pedir abrir una bolsa ya abierta la CERRARÍA: el servidor alterna). Cerrar y abrir
             -- van en orden por la misma conexión.
