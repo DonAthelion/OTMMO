@@ -1174,4 +1174,26 @@ do
     end
 end
 
+-- OT-MMO (11-nov): cada cambio de una barra se guarda al momento (medio segundo despues, juntando los seguidos).
+-- Antes solo se escribia al cerrar sesion bien: cerrar la pestana, un cierre del cliente o la recarga por
+-- actualizacion forzada perdian todo lo puesto en esa sesion.
+local guardadoPendiente
+local function guardarPronto()
+    if guardadoPendiente then removeEvent(guardadoPendiente) end
+    guardadoPendiente = scheduleEvent(function()
+        guardadoPendiente = nil
+        ApiJson.saveData()
+    end, 500)
+end
+for _, nombre in ipairs({ 'createOrUpdateText', 'createOrUpdateAction', 'createOrUpdatePassive', 'createOrUpdateSpecialAction',
+    'removeAction', 'createOrUpdateMultiAction', 'createOrUpdateMultiText', 'removeMultiAction', 'removeHotkey',
+    'clearHotkey', 'updateActionBarHotkey' }) do
+    local original = ApiJson[nombre]
+    ApiJson[nombre] = function(...)
+        local r = { original(...) }
+        guardarPronto()
+        return unpack(r)
+    end
+end
+
 return ApiJson
