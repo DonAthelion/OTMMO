@@ -227,6 +227,14 @@ return {
             end
         end
     },
+    inventarioCombinado               = { -- OT-MMO game_hud/mochilas.lua: barra de 5 mochilas + una sola cuadrícula
+        value = true, -- mientras está en pruebas solo cuenta para el staff (MochilasCombinadas.permitido)
+        action = function(value, options, controller, panels, extraWidgets)
+            if modules.game_hud and modules.game_hud.revisarModoInventario then
+                modules.game_hud.revisarModoInventario()
+            end
+        end
+    },
     pingsDeOtros                      = true, -- OT-MMO game_pings: ver los avisos (pings) de los demás del grupo
     consejosTutorial                  = { -- OT-MMO game_consejos: la preferencia real la guarda el servidor (por cuenta)
         value = true,

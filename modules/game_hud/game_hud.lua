@@ -266,6 +266,7 @@ function mostrarStaff(si)
     if botones.staff then
         botones.staff:setVisible(si and true or false)
     end
+    revisarModoInventario() -- la vista combinada, mientras está en pruebas, es solo del staff
 end
 
 -- El borde oro de un botón = su ventana está abierta (estado real, mirando la ventana).
@@ -516,8 +517,12 @@ local function onOpcode(protocol, opcode, buffer)
         pintarStats(d)
     elseif tipo == 'G' then
         if inc() and inc().recibir(d) then programarPintado() end
+    elseif tipo == 'N' then
+        MochilasCombinadas.recibirNombres(d) -- nombres en español para el buscador (mochilas.lua)
     elseif tipo == 'B' and personaje then
-        personaje.cartera.cuenta:setText(string.format('%d/%d', tonumber(d.u) or 0, tonumber(d.t) or 0))
+        -- en la vista combinada las bolsas de la barra no ocupan casilla de la cuadrícula: no se cuentan
+        local b = MochilasCombinadas.activa() and MochilasCombinadas.enBarra() or 0
+        personaje.cartera.cuenta:setText(string.format('%d/%d', (tonumber(d.u) or 0) - b, (tonumber(d.t) or 0) - b))
     end
 end
 
@@ -541,6 +546,8 @@ local function montarEquipo()
     local ic = modules.game_inventory and modules.game_inventory.inventoryController
     local inv = ic and ic.ui
     ocultarTibia(inv) -- cada vez: game_inventory vuelve a mostrar algunos (purse, modos) al refrescar
+    -- 11-nov: en la vista combinada la mochila de la espalda es la 1 de la barra: su casilla del equipo no se ve
+    if inv and inv.onPanel and inv.onPanel.backpack then inv.onPanel.backpack:setVisible(not MochilasCombinadas.activa()) end
     if not inv or not personaje or inv:getParent() == personaje.equipo then
         return
     end
@@ -608,6 +615,7 @@ end
 
 -- Abre las bolsas que hay dentro de las nuestras (una vez cada una).
 function abrirSubBolsas()
+    if MochilasCombinadas.activa() then return MochilasCombinadas.asegurar() end
     local lista = contenedores()
     local total, vivas = #lista, {}
     for _, c in ipairs(lista) do vivas[claveObjeto(c:getContainerItem())] = true end
@@ -630,6 +638,47 @@ end
 
 local mochilaEspalda -- definida más abajo
 
+-- Tooltip de comparar, gemas y clic derecho para equipar de una casilla con una pieza del catálogo (las dos vistas).
+local function decorarCasilla(w, it)
+    if not catalogo[tostring(it:getId())] then return end
+    local gemas = inc() and inc().texto(w.position)
+    w:setTooltip(textoComparar(it) .. (gemas and ('\n' .. gemas) or ''))
+    if inc() then inc().marcar(w, w.position) end
+    w.onMouseRelease = function(self, pos, boton)
+        if boton == MouseRightButton and g_keyboard.isCtrlPressed() and inc() then
+            inc().abrir(it, w.position)
+            return true
+        end
+        if boton == MouseRightButton then
+            g_game.equipItem(it) -- el servidor decide (clase, nivel) y avisa si no puede
+            return true
+        end
+        return UIItem.onMouseRelease(self, pos, boton)
+    end
+end
+HudBolsa = { ORO = ORO, pintar = function() programarPintado() end, decorar = function(w, it)
+    ItemsDatabase.setCalidad(w, it)
+    if not it:isContainer() then decorarCasilla(w, it) end
+end }
+
+-- Cambio de vista (opción inventarioCombinado o el rango de staff que llega del servidor).
+function revisarModoInventario()
+    local p = modules.client_options and modules.client_options.panels and modules.client_options.panels.interface
+    local cb = p and p:recursiveGetChildById('inventarioCombinado')
+    if cb and cb:getParent() then cb:getParent():setVisible(MochilasCombinadas.permitido()) end
+    if not MochilasCombinadas.revisarModo() then return end
+    if MochilasCombinadas.activa() then
+        -- las sub-bolsas de la vista clásica se cierran; la mochila de la espalda la adopta la combinada
+        for _, c in pairs(nuestros) do
+            if c:hasParent() and not c:isClosed() then g_game.close(c) end
+        end
+        nuestros, pendientes, abiertasPorBolsa = {}, {}, {}
+    end
+    montarEquipo()
+    if bolsas and bolsas:isVisible() then asegurarMochila() end
+    programarPintado()
+end
+
 local function pintarBolsas()
     refrescoProgramado = nil
     if not bolsas or not bolsas:isVisible() then return end
@@ -639,6 +688,24 @@ local function pintarBolsas()
     local arrastrada = g_ui.getDraggingWidget()
     if arrastrada and not arrastrada:isDestroyed() and arrastrada.casillaBolsa then
         refrescoProgramado = scheduleEvent(pintarBolsas, 200)
+        return
+    end
+    -- 11-nov: vista combinada (mochilas.lua): barra de 5 mochilas + una sola cuadrícula
+    local combinada = MochilasCombinadas.activa()
+    local alto = combinada and MochilasCombinadas.barraAlta() or 0
+    panel:setMarginTop(alto)
+    bolsas.scrollBolsas:setMarginTop(alto)
+    if combinada then
+        local u, t, o = MochilasCombinadas.pintar(bolsas)
+        bolsas.vacio:setVisible(u == nil)
+        bolsas.vacio:setText(mochilaEspalda() and 'Abriendo tu mochila...' or 'No llevas mochila: suelta una en la casilla 1 de la barra.')
+        bolsas.cartera.oro:setText(miles(o or 0))
+        bolsas.cartera.cuenta:setText(string.format('%d/%d', u or 0, t or 0))
+        if u == nil and mochilaEspalda() then
+            scheduleEvent(function() if bolsas and bolsas:isVisible() then MochilasCombinadas.asegurar() programarPintado() end end, 2100)
+        end
+        pedirCasillas()
+        if inc() then inc().enviar() end
         return
     end
     panel:destroyChildren()
@@ -762,21 +829,8 @@ local function pintarBolsas()
                     w:setBorderWidth(1)
                     w:setBorderColor(abierta and OtmmoTheme.color.accent or OtmmoTheme.color.borderHover)
                     w:setTooltip(abierta and 'Clic derecho: cerrar' or 'Clic derecho: abrir')
-                elseif catalogo[tostring(it:getId())] then
-                    local gemas = inc() and inc().texto(w.position)
-                    w:setTooltip(textoComparar(it) .. (gemas and ('\n' .. gemas) or ''))
-                    if inc() then inc().marcar(w, w.position) end
-                    w.onMouseRelease = function(self, pos, boton)
-                        if boton == MouseRightButton and g_keyboard.isCtrlPressed() and inc() then
-                            inc().abrir(it, w.position)
-                            return true
-                        end
-                        if boton == MouseRightButton then
-                            g_game.equipItem(it) -- el servidor decide (clase, nivel) y avisa si no puede
-                            return true
-                        end
-                        return UIItem.onMouseRelease(self, pos, boton)
-                    end
+                else
+                    decorarCasilla(w, it)
                 end
             else
                 w:setOpacity(0.55)
@@ -829,6 +883,7 @@ end
 -- abierta se adopta; si no, se pide (una vez cada 2 s como mucho, por si el servidor no contesta).
 local ultimoPedido = 0
 function asegurarMochila()
+    if MochilasCombinadas.activa() then return MochilasCombinadas.asegurar() end
     if #contenedores() > 0 then return end
     local espalda = mochilaEspalda()
     if not espalda then return end
@@ -876,6 +931,10 @@ end
 
 local function onOpen(container, previous)
     todos[container:getId()] = container
+    if MochilasCombinadas.activa() then
+        if MochilasCombinadas.onOpen(container, previous) then programarPintado() end
+        return
+    end
     -- el servidor reabre la misma mochila al cambiar su contenido (open con previous = la vieja): sigue siendo nuestra
     local eraNuestra = previous and nuestros[previous:getId()] ~= nil
     if eraNuestra then
@@ -894,6 +953,7 @@ local function onClose(container)
     if todos[container:getId()] == container then
         todos[container:getId()] = nil
     end
+    if MochilasCombinadas.onClose(container) then programarPintado() end
     -- el cierre de la versión vieja llega DESPUÉS de abrir la nueva con el mismo id: no tocar la nueva
     if nuestros[container:getId()] == container then
         nuestros[container:getId()] = nil
@@ -903,10 +963,31 @@ local function onClose(container)
 end
 
 local function onCambio(container)
+    if MochilasCombinadas.activa() then
+        if MochilasCombinadas.esNuestro(container) then programarPintado() end
+        return
+    end
     if nuestros[container:getId()] then
         if container.window and container.window:isVisible() then container.window:hide() end
         programarPintado()
     end
+end
+
+-- Vista combinada: añadir o quitar en la mochila 1 corre las casillas de sus bolsas (mochilas.lua).
+local function onAgregar(container, slot)
+    if MochilasCombinadas.activa() then
+        if MochilasCombinadas.onAddItem(container, slot) then programarPintado() end
+        return
+    end
+    onCambio(container)
+end
+
+local function onQuitar(container, slot)
+    if MochilasCombinadas.activa() then
+        if MochilasCombinadas.onRemoveItem(container, slot) then programarPintado() end
+        return
+    end
+    onCambio(container)
 end
 
 -- Minimapa redondo ------------------------------------------------------------------------------
@@ -1072,7 +1153,7 @@ function hudController:onInit()
     g_ui.importStyle('hud')
     ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
     connect(Container, { onOpen = onOpen, onClose = onClose, onSizeChange = onCambio, onUpdateItem = onCambio,
-                         onAddItem = onCambio, onRemoveItem = onCambio })
+                         onAddItem = onAgregar, onRemoveItem = onQuitar })
     Keybind.new('Ventanas', 'Personaje', { [CHAT_MODE.ON] = '', [CHAT_MODE.OFF] = 'I' }, '')
     -- I/B no deben abrir ventanas mientras se escribe en otra caja (p. ej. la ventana de NPC, que no activa el chat)
     local function escribiendo()
@@ -1087,8 +1168,9 @@ end
 
 function hudController:onTerminate()
     disconnect(Container, { onOpen = onOpen, onClose = onClose, onSizeChange = onCambio, onUpdateItem = onCambio,
-                            onAddItem = onCambio, onRemoveItem = onCambio })
+                            onAddItem = onAgregar, onRemoveItem = onQuitar })
     ProtocolGame.unregisterExtendedOpcode(OPCODE)
+    quitarCerrarAlUsar()
     Keybind.delete('Ventanas', 'Personaje')
     Keybind.delete('Ventanas', 'Bolsas')
     removeEvent(contadoresEvento)
@@ -1098,6 +1180,7 @@ function hudController:onTerminate()
 end
 
 function hudController:onGameStart()
+    instalarCerrarAlUsar() -- cerrar_al_usar.lua
     local raiz = modules.game_interface.getRootPanel()
     if not personaje then
         personaje = g_ui.createWidget('VentanaPersonaje', raiz)
@@ -1189,6 +1272,7 @@ function hudController:onGameEnd()
     removeEvent(contadoresEvento)
     if modules.client_topmenu then modules.client_topmenu.show() end
     nuestros, pendientes, abiertasPorBolsa, todos, bolsasCerradas = {}, {}, {}, {}, {}
+    MochilasCombinadas.reiniciar()
     catalogo, calidades = {}, {} -- el servidor lo manda otra vez en la sesión nueva
     if personaje then personaje:hide() end
     if bolsas then bolsas:hide() end

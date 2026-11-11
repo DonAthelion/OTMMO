@@ -356,7 +356,7 @@ function assignItem(button, itemId, itemTier, dragEvent, multiSlotIndex)
     local titleSuffix = multiSlotIndex and (" (Slot " .. multiSlotIndex .. ")") or ""
     ui:setTitle(tr("Assign Object to Action Button ") .. button:getId() .. titleSuffix)
     local itemWidget = ui:querySelector("#item")
-    local selectButton = ui:querySelector("button[text='Select Object']")
+    local selectButton = ui:querySelector("#selectObject")
     local checkbox1 = ui:querySelector("#UseOnYourself")
     local checkbox2 = ui:querySelector("#UseOnTarget")
     local checkbox3 = ui:querySelector("#UseAtCursorPosition")

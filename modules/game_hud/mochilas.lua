@@ -1,0 +1,511 @@
+-- OT-MMO (11-nov): INVENTARIO COMBINADO (barra de 5 mochilas + una sola cuadrícula). Opción «inventarioCombinado»
+-- (Opciones > Interfaz); mientras está en pruebas solo la ve el staff (PARA_TODOS = false). La vista clásica (tarjetas por
+-- bolsa, game_hud.pintarBolsas) sigue igual para todos los demás.
+--
+-- Diseño (nada cambia en el servidor):
+--   · Mochila 1 = la de la ranura de la espalda. Mochilas 2-5 = las cuatro primeras bolsas que hay DENTRO de la 1. Es la
+--     misma estructura de Tibia de siempre (contenedores dentro de contenedores), así que la regla de muerte no cambia:
+--     al morir se pierde la mochila de la espalda con todo lo que lleva (Blessings.DropLoot, solo CONST_SLOT_BACKPACK,
+--     con su probabilidad por bendiciones / amuleto de pérdida / calavera), es decir, las cinco a la vez.
+--   · La vista es solo presentación: cada casilla es la casilla REAL de su contenedor abierto (getSlotPosition), así
+--     que mover, apilar, usar, soltar al suelo, depositar o comerciar van al servidor exactamente como en las ventanas
+--     clásicas y el servidor decide (meter una mochila dentro de sí misma lo rechaza Canary).
+--   · El cliente no sabe qué contenedor abierto es qué bolsa (containerItem llega sin posición). Por eso cada bolsa hija
+--     se abre a petición con su casilla en la mochila 1 y la casilla se sigue con los avisos del contenedor (añadir en
+--     la casilla k corre las de detrás, quitar las devuelve). Si una bolsa sale de la mochila 1, su contenedor se cierra.
+--   · Si la mochila 1 lleva más de 4 bolsas, la quinta y siguientes son objetos normales en la cuadrícula (clic derecho
+--     las abre en su ventana de siempre).
+local PARA_TODOS = false -- ponytail: cambiar a true cuando el usuario apruebe la vista para todos
+local MAX_HIJAS = 4
+local BUSCAR_OP = 143 -- mismo opcode que game_hud (equipo.lua): «N|x,y,z;x,y,z...» pide nombres en español
+
+MochilasCombinadas = {}
+local MC = MochilasCombinadas
+
+local raiz = nil -- Container de la mochila 1
+local hijas = {} -- [containerId] = { c = Container, slot = casilla en raiz }
+local orden = {} -- containerIds de las hijas en el orden de la barra
+local pedidos = {} -- { tipo = 'raiz'|'hija', id = itemId, slot = n, t = ms }
+local barra = nil -- widget de la barra + buscador
+local resaltada = nil -- containerId (o 'raiz') cuyas casillas se resaltan al pasar por la barra
+local nombres = {} -- [x:y:z:id] = nombre en español (respuesta «N» del servidor)
+local pedidosNombre = {} -- [x:y:z:id] = true: ya pedidos
+local ultimoModo = nil
+
+local function permitido()
+    return PARA_TODOS or (modules.game_staff and modules.game_staff.puede and modules.game_staff.puede()) or false
+end
+MC.permitido = permitido
+
+function MC.activa()
+    if not permitido() then return false end
+    local o = modules.client_options and modules.client_options.getOption and modules.client_options.getOption('inventarioCombinado')
+    return o ~= false
+end
+
+local function vivo(c) return c and not c:isClosed() end
+
+local function espalda()
+    local p = g_game.getLocalPlayer()
+    return p and p:getInventoryItem(InventorySlotBack)
+end
+
+local function ocultarVentana(c)
+    scheduleEvent(function() if c.window and c.window:isVisible() then c.window:hide() end end, 1)
+end
+
+local function limpiarPedidos()
+    local ahora = g_clock.millis()
+    for i = #pedidos, 1, -1 do
+        if ahora - pedidos[i].t > 1500 then table.remove(pedidos, i) end
+    end
+end
+
+local function hijaEnSlot(s)
+    for id, h in pairs(hijas) do
+        if h.slot == s then return id, h end
+    end
+end
+
+local function quitarHija(id, cerrar)
+    local h = hijas[id]
+    hijas[id] = nil
+    for i, o in ipairs(orden) do
+        if o == id then table.remove(orden, i) break end
+    end
+    if cerrar and h and vivo(h.c) then g_game.close(h.c) end
+end
+
+-- Todo lo que abrimos, cerrado (al cambiar de vista o al perder la mochila de la espalda).
+function MC.soltar(cerrarRaiz)
+    for id in pairs(hijas) do quitarHija(id, true) end
+    hijas, orden, pedidos = {}, {}, {}
+    if cerrarRaiz and vivo(raiz) then g_game.close(raiz) end
+    raiz = nil
+end
+
+-- ¿Este contenedor abierto es la mochila de la espalda? (raíz y del mismo tipo de objeto)
+local function pareceRaiz(c, b)
+    local it = c:getContainerItem()
+    return b and it and not c:hasParent() and it:getId() == b:getId()
+end
+
+-- El servidor descarta un «usar» que llega demasiado pronto tras otro (agotamiento de acciones) y entonces no
+-- contesta: si un pedido no llega en 1,5 s se olvida y se vuelve a pedir. Entre una bolsa y la siguiente, 350 ms.
+local vigia, siguiente = nil, nil
+local function vigilar()
+    removeEvent(vigia)
+    vigia = scheduleEvent(function() vigia = nil MC.asegurar() end, 1600)
+end
+local function luego()
+    removeEvent(siguiente)
+    siguiente = scheduleEvent(function() siguiente = nil MC.asegurar() HudBolsa.pintar() end, 350)
+end
+
+function MC.asegurar()
+    if not MC.activa() then return end
+    limpiarPedidos()
+    local b = espalda()
+    if vivo(raiz) and (not b or raiz:getContainerItem():getId() ~= b:getId()) then
+        MC.soltar(true) -- cambió la mochila de la espalda
+    end
+    if not b or not b:isContainer() then return end
+    if not vivo(raiz) then
+        raiz = nil
+        -- ¿ya abierta (por el servidor al entrar o desde la vista clásica)? Pedirla otra vez la CERRARÍA (alterna)
+        for id = 0, 31 do
+            local c = g_game.getContainer(id)
+            if c and vivo(c) and pareceRaiz(c, b) then raiz = c ocultarVentana(c) break end
+        end
+        if not raiz then
+            for _, p in ipairs(pedidos) do if p.tipo == 'raiz' then return end end
+            pedidos[#pedidos + 1] = { tipo = 'raiz', id = b:getId(), t = g_clock.millis() }
+            g_game.open(b, nil)
+            vigilar()
+            return
+        end
+    end
+    -- bolsas hijas: las primeras MAX_HIJAS de la mochila 1 que aún no están abiertas, DE UNA EN UNA: el cliente elige el
+    -- id del contenedor nuevo (el primero libre) y dos peticiones seguidas saldrían con el mismo id, así que la segunda
+    -- reemplazaría a la primera en el servidor.
+    for _, p in ipairs(pedidos) do if p.tipo == 'hija' then return end end
+    local n = #orden
+    for s = 0, raiz:getItemsCount() - 1 do
+        if n >= MAX_HIJAS then break end
+        local it = raiz:getItem(s)
+        local pedida = false
+        for _, p in ipairs(pedidos) do if p.tipo == 'hija' and p.slot == s then pedida = true end end
+        if it and it:isContainer() and not hijaEnSlot(s) and not pedida then
+            -- Canary vuelve a abrir al entrar las bolsas que estaban abiertas: si hay una del mismo tipo abierta y sin
+            -- dueño, se cierra antes (pedir abrir una bolsa ya abierta la CERRARÍA: el servidor alterna). Cerrar y abrir
+            -- van en orden por la misma conexión.
+            for cid = 0, 31 do
+                local o = g_game.getContainer(cid)
+                if o and vivo(o) and o:hasParent() and not MC.esNuestro(o) and o:getContainerItem()
+                    and o:getContainerItem():getId() == it:getId() then
+                    g_game.close(o) -- todas las del mismo tipo: la reabierta puede ser una de dentro de otra
+                end
+            end
+            pedidos[#pedidos + 1] = { tipo = 'hija', id = it:getId(), slot = s, t = g_clock.millis() }
+            g_game.open(it, nil)
+            vigilar()
+            return
+        end
+    end
+end
+
+-- Eventos de contenedor (los conecta game_hud; devuelven true si el contenedor es nuestro) ------------------------------
+function MC.onOpen(c, previo)
+    if previo and previo == raiz then
+        raiz = c
+        ocultarVentana(c)
+        -- el contenido vino entero: las hijas que ya no están en su casilla, fuera
+        for id, h in pairs(hijas) do
+            local it = c:getItem(h.slot)
+            if not it or not it:isContainer() or it:getId() ~= h.c:getContainerItem():getId() then quitarHija(id, true) end
+        end
+        MC.asegurar()
+        return true
+    end
+    if previo and hijas[previo:getId()] then
+        hijas[previo:getId()].c = c
+        ocultarVentana(c)
+        return true
+    end
+    local id = c:getContainerItem() and c:getContainerItem():getId()
+    for i, p in ipairs(pedidos) do
+        if p.id == id and ((p.tipo == 'raiz') == not c:hasParent()) then
+            table.remove(pedidos, i)
+            if p.tipo == 'raiz' then
+                raiz = c
+            else
+                hijas[c:getId()] = { c = c, slot = p.slot }
+                table.insert(orden, c:getId())
+            end
+            ocultarVentana(c)
+            luego()
+            return true
+        end
+    end
+    return false
+end
+
+function MC.onClose(c)
+    if c == raiz then
+        raiz = nil
+        for id in pairs(hijas) do quitarHija(id, true) end
+        return true
+    end
+    local h = hijas[c:getId()]
+    if h and h.c == c then
+        quitarHija(c:getId(), false)
+        return true
+    end
+    return false
+end
+
+function MC.esNuestro(c)
+    return c == raiz or (hijas[c:getId()] ~= nil and hijas[c:getId()].c == c)
+end
+
+function MC.onAddItem(c, slot)
+    if c == raiz then
+        for _, h in pairs(hijas) do if h.slot >= slot then h.slot = h.slot + 1 end end
+        for _, p in ipairs(pedidos) do if p.tipo == 'hija' and p.slot >= slot then p.slot = p.slot + 1 end end
+        luego()
+        return true
+    end
+    return MC.esNuestro(c)
+end
+
+function MC.onRemoveItem(c, slot)
+    if c == raiz then
+        local id = hijaEnSlot(slot)
+        if id then quitarHija(id, true) end -- la bolsa salió de la mochila 1
+        for i = #pedidos, 1, -1 do
+            local p = pedidos[i]
+            if p.tipo == 'hija' and p.slot == slot then table.remove(pedidos, i) end
+        end
+        for _, h in pairs(hijas) do if h.slot > slot then h.slot = h.slot - 1 end end
+        for _, p in ipairs(pedidos) do if p.tipo == 'hija' and p.slot > slot then p.slot = p.slot - 1 end end
+        luego()
+        return true
+    end
+    return MC.esNuestro(c)
+end
+
+-- Barra y buscador ------------------------------------------------------------------------------------------------------
+local function aviso(t) modules.game_textmessage.displayStatusMessage(t) end
+
+local function moverA(item, pos)
+    if item:getCount() > 1 then
+        modules.game_interface.moveStackableItem(item, pos)
+    else
+        g_game.move(item, pos, 1)
+    end
+end
+
+-- Soltar algo en una casilla de la barra. n = 1..5; self.position = la mochila de esa casilla (nil si está vacía).
+local function soltarEnBarra(self, arrastrado, n)
+    local item = arrastrado and arrastrado.currentDragThing
+    if not item or not item:isItem() then return false end
+    -- de una casilla de la barra a otra: solo se reordena (no se mueve nada en el servidor)
+    if arrastrado.barraN and n > 1 and arrastrado.barraN > 1 then
+        local a = orden[arrastrado.barraN - 1]
+        if a then
+            table.remove(orden, arrastrado.barraN - 1)
+            table.insert(orden, math.min(n - 1, #orden + 1), a)
+        end
+        HudBolsa.pintar()
+        return true
+    end
+    if arrastrado.barraN and n == 1 then
+        aviso('La mochila 1 es la de tu espalda.')
+        return true
+    end
+    if self.position then -- casilla con mochila: dentro de ella (el servidor manda)
+        moverA(item, self.position)
+        return true
+    end
+    -- casilla vacía: solo mochilas
+    if not item:isContainer() then
+        aviso('En la barra solo van mochilas.')
+        return true
+    end
+    if n == 1 then
+        g_game.move(item, { x = 65535, y = InventorySlotBack, z = 0 }, 1)
+    elseif vivo(raiz) then
+        local destino = raiz:getSlotPosition(0)
+        destino.z = 255 -- «donde quepa» dentro de la mochila 1 (Container::queryDestination, índice 255)
+        g_game.move(item, destino, 1)
+    else
+        aviso('Primero lleva una mochila en la espalda.')
+    end
+    return true
+end
+
+local function crearBarra(personaje)
+    barra = g_ui.createWidget('BarraMochilas', personaje)
+    for n = 1, 5 do
+        local w = barra.ranuras:getChildByIndex(n)
+        w.barraN = n
+        w.onDrop = function(self, arrastrado) self:setBorderWidth(1) resaltada = nil return soltarEnBarra(self, arrastrado, n) end
+        w.onHoverChange = function(self, hover)
+            UIItem.onHoverChange(self, hover)
+            self:setBorderWidth(1)
+            local nuevo = hover and self.resalta or nil
+            if nuevo ~= resaltada then resaltada = nuevo HudBolsa.pintar() end
+        end
+    end
+    barra.buscar.onTextChange = function() HudBolsa.pintar() end
+    -- La ventana Personaje no toma el foco (para no robar el teclado al juego). Al pulsar el buscador se deja enfocar
+    -- solo mientras se escribe; las teclas de letra/número se quedan en la caja (si no, P abriría el libro, WASD
+    -- caminaría...). Intro o Esc devuelven el teclado al juego.
+    local function soltarFoco()
+        if personaje:isFocusable() then
+            barra.buscar:setFocusable(false)
+            personaje:setFocusable(false)
+            barra.buscar:setFocusable(true)
+            modules.game_interface.getRootPanel():focus()
+        end
+    end
+    local function imprimible(tecla, mods)
+        return (mods == KeyboardNoModifier or mods == KeyboardShiftModifier) and tecla >= KeySpace and tecla <= 126
+    end
+    barra.buscar.onMousePress = function(self)
+        personaje:setFocusable(true)
+        personaje:focus()
+        barra:focus()
+        self:focus()
+        return false
+    end
+    barra.buscar.onKeyDown = function(self, tecla, mods)
+        if tecla == KeyEscape or tecla == KeyEnter then soltarFoco() return true end
+        return imprimible(tecla, mods)
+    end
+    barra.buscar.onKeyPress = function(self, tecla, mods) return imprimible(tecla, mods) end
+    barra.buscar.onFocusChange = function(self, enfocado) if not enfocado then soltarFoco() end end
+    barra.limpiar.onClick = function() barra.buscar:setText('') end
+end
+
+local function contenedorDe(n)
+    if n == 1 then return raiz end
+    local id = orden[n - 1]
+    return id and hijas[id] and hijas[id].c
+end
+
+local function pintarBarra()
+    local b = espalda()
+    for n = 1, 5 do
+        local w = barra.ranuras:getChildByIndex(n)
+        local c = contenedorDe(n)
+        local item, pos
+        if n == 1 then
+            item, pos = b, b and { x = 65535, y = InventorySlotBack, z = 0 } or nil
+        elseif c and vivo(raiz) then
+            pos = raiz:getSlotPosition(hijas[orden[n - 1]].slot)
+            item = raiz:getItem(hijas[orden[n - 1]].slot)
+        end
+        w:setItem(item)
+        w.position = pos
+        w.resalta = c and (n == 1 and 'raiz' or c:getId()) or nil
+        local cap = c and c:getCapacity() or 0
+        local usadas = c and c:getItemsCount() or 0
+        if n == 1 and c then usadas, cap = usadas - #orden, cap - #orden end
+        w.cuenta:setText(c and string.format('%d/%d', usadas, cap) or '')
+        w:setBorderColor(item and OtmmoTheme.color.borderHover or OtmmoTheme.color.border)
+        w:setOpacity(item and 1 or 0.6)
+        if item then
+            w:setTooltip(string.format('Mochila %d%s\nSuelta aquí un objeto para meterlo dentro.%s', n,
+                n == 1 and ' (la de tu espalda)' or '', n > 1 and '\nArrástrala a otra casilla de la barra para ordenar.' or ''))
+        else
+            w:setTooltip(n == 1 and 'Mochila 1: equipa una mochila en la espalda.' or string.format('Mochila %d: suelta aquí una mochila.', n))
+        end
+    end
+end
+
+local function textoBuscar()
+    local t = barra and barra.buscar:getText() or ''
+    t = t:lower():gsub('^%s+', ''):gsub('%s+$', '')
+    return t
+end
+
+local function clavePos(pos, it)
+    return string.format('%d:%d:%d:%d', pos.x, pos.y, pos.z, it:getId())
+end
+
+local function nombreDe(pos, it)
+    local es = nombres[clavePos(pos, it)]
+    local tt = g_things.getThingType(it:getId(), ThingCategoryItem)
+    return ((es or '') .. ' ' .. (tt and tt:getName() or '')):lower()
+end
+
+-- Nombres en español: el servidor los conoce (idioma.lua y nombres propios). Si no contesta, se busca por el nombre
+-- interno del objeto (en inglés).
+local function pedirNombres(lista)
+    local faltan = {}
+    for _, e in ipairs(lista) do
+        local k = clavePos(e.pos, e.it)
+        if not pedidosNombre[k] and #faltan < 120 then
+            pedidosNombre[k] = true
+            faltan[#faltan + 1] = string.format('%d,%d,%d', e.pos.x, e.pos.y, e.pos.z)
+        end
+    end
+    local protocolo = g_game.getProtocolGame()
+    if #faltan > 0 and protocolo then protocolo:sendExtendedOpcode(BUSCAR_OP, 'N|' .. table.concat(faltan, ';')) end
+end
+
+function MC.recibirNombres(d)
+    for k, nombre in pairs(d or {}) do
+        local x, y, z, id = tostring(k):match('^(%d+),(%d+),(%d+),(%d+)$')
+        if x then nombres[string.format('%s:%s:%s:%s', x, y, z, id)] = tostring(nombre) end
+    end
+    HudBolsa.pintar()
+end
+
+-- Pintado ---------------------------------------------------------------------------------------------------------------
+-- personaje = la ventana; devuelve usadas, total y oro de lo dibujado (nil si la mochila 1 aún no está abierta).
+function MC.pintar(personaje)
+    if not barra then crearBarra(personaje) end
+    barra:show()
+    MC.asegurar()
+    pintarBarra()
+    local panel = personaje.casillas
+    panel:destroyChildren()
+    local filtro = textoBuscar()
+    barra.limpiar:setVisible(filtro ~= '')
+    if not vivo(raiz) then return nil end
+    local usadas, total, oro, conNombre = 0, 0, 0, {}
+    local bloque = g_ui.createWidget('BloqueBolsa', panel)
+    local cab = bloque.cabecera
+    cab.icono:setItem(espalda())
+    cab.titulo:setText('Inventario')
+    cab.signo:setText('')
+    cab:setDraggable(false)
+    cab:setTooltip('Tus mochilas juntas: la 1 (espalda) y las de la barra.')
+    -- secciones: mochila 1 (sin las bolsas que están en la barra) y luego cada hija en el orden de la barra
+    local enBarra = {}
+    for _, id in ipairs(orden) do enBarra[hijas[id].slot] = true end
+    local secciones = { { c = raiz, salta = enBarra, clave = 'raiz' } }
+    for _, id in ipairs(orden) do
+        if vivo(hijas[id].c) then secciones[#secciones + 1] = { c = hijas[id].c, salta = {}, clave = id } end
+    end
+    local hayFiltro, coinciden = filtro ~= '', 0
+    for _, s in ipairs(secciones) do
+        for slot = 0, s.c:getCapacity() - 1 do
+            if not s.salta[slot] then
+                local it = s.c:getItem(slot)
+                local w = g_ui.createWidget('CasillaBolsa', bloque.rejilla)
+                w.casillaBolsa = true
+                w:setItem(it)
+                w.position = s.c:getSlotPosition(slot)
+                total = total + 1
+                if it then
+                    usadas = usadas + 1
+                    oro = oro + (HudBolsa.ORO[it:getId()] or 0) * it:getCount()
+                    HudBolsa.decorar(w, it)
+                    if it:isContainer() then
+                        -- quinta bolsa o más (o anidada): se abre en su ventana de siempre
+                        w:setTooltip('Bolsa fuera de la barra. Clic derecho: abrir en su ventana.')
+                        w.onMouseRelease = function(self, pos, boton)
+                            if boton == MouseRightButton then g_game.open(it, nil) return true end
+                            return UIItem.onMouseRelease(self, pos, boton)
+                        end
+                    end
+                    if hayFiltro then
+                        conNombre[#conNombre + 1] = { pos = w.position, it = it }
+                        if nombreDe(w.position, it):find(filtro, 1, true) then
+                            coinciden = coinciden + 1
+                            w:setBorderWidth(1)
+                            w:setBorderColor(OtmmoTheme.color.accent)
+                        else
+                            w:setOpacity(0.25)
+                        end
+                    end
+                else
+                    w:setOpacity(hayFiltro and 0.2 or 0.55)
+                end
+                if resaltada and resaltada == s.clave then
+                    w:setBorderWidth(1)
+                    w:setBorderColor(OtmmoTheme.color.accent)
+                end
+            end
+        end
+    end
+    bloque:setHeight(44 + math.ceil(total / 8) * 36)
+    cab.cuenta:setText(hayFiltro and string.format('%d encontrados', coinciden) or string.format('%d/%d', usadas, total))
+    if hayFiltro then pedirNombres(conNombre) end
+    return usadas, total, oro
+end
+
+-- La vista cambió (opción o permiso): lo de la otra vista se suelta. Devuelve true si cambió.
+function MC.revisarModo()
+    local activa = MC.activa()
+    if activa == ultimoModo then return false end
+    local antes = ultimoModo
+    ultimoModo = activa
+    if antes == nil and not activa then return false end -- al entrar en clásica no hay nada que soltar
+    if not activa then
+        MC.soltar(false) -- la mochila 1 la adopta la vista clásica
+        if barra then barra:hide() end
+    end
+    return true
+end
+
+function MC.reiniciar()
+    removeEvent(vigia) removeEvent(siguiente) vigia, siguiente = nil, nil
+    hijas, orden, pedidos, raiz, resaltada, ultimoModo = {}, {}, {}, nil, nil, nil
+    nombres, pedidosNombre = {}, {}
+    if barra then barra:destroy() barra = nil end
+end
+
+function MC.barraAlta() return 88 end
+function MC.enBarra() return #orden end
+
+-- Para el arnés de pruebas y la consola: qué contenedor es cada mochila.
+function MC.estado()
+    local t = { 'raiz=' .. (raiz and raiz:getId() or '-') }
+    for i, id in ipairs(orden) do t[#t + 1] = string.format('%d:c%d@%d', i + 1, id, hijas[id].slot) end
+    t[#t + 1] = 'pedidos=' .. #pedidos
+    return table.concat(t, ' ')
+end

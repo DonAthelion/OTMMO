@@ -179,6 +179,76 @@ BloqueBolsa < Panel
       num-columns: 8
       flow: true
 
+// 11-nov: inventario combinado (mochilas.lua). Barra de 5 mochilas (la 1 = la de la espalda) y buscador, fijos sobre la
+// cuadrícula única; solo se crea en la vista combinada. Casilla de 42 (un escalón sobre las de 34 de la cuadrícula:
+// son las que mandan), ocupadas/capacidad en pequeño en la esquina.
+RanuraMochila < GameItemSlotLarge
+  border-width: 1
+  border-color: $otmmo-border-hover
+
+  GameNumber
+    id: cuenta
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin-right: 3
+    margin-bottom: 1
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text
+    phantom: true
+
+BarraMochilas < UIWidget
+  id: barraMochilas
+  anchors.top: parent.top
+  anchors.left: parent.left
+  anchors.right: scrollBolsas.right
+  height: 80
+  visible: false
+
+  Panel
+    id: ranuras
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 42
+    layout:
+      type: horizontalBox
+      spacing: 8
+
+    RanuraMochila
+    RanuraMochila
+    RanuraMochila
+    RanuraMochila
+    RanuraMochila
+
+  TextEdit
+    id: buscar
+    anchors.top: ranuras.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+    height: 26
+    padding-left: 8
+    padding-right: 26
+    !placeholder: tr('Buscar en las mochilas')
+    placeholder-color: $otmmo-text-2
+    placeholder-align: left
+
+  UIButton
+    id: limpiar
+    anchors.right: buscar.right
+    anchors.verticalCenter: buscar.verticalCenter
+    margin-right: 4
+    size: 18 18
+    text: x
+    text-align: center
+    color: $otmmo-text-2
+    tooltip: Borrar la búsqueda
+    visible: false
+    change-cursor-image: true
+    cursor: pointer
+    $hover:
+      color: $otmmo-text
+
 // Fila de stat (Armadura 34 +6): etiqueta, lo que pone el equipo en verde y el total en Geist Mono. Tooltip: base + equipo.
 FilaStat < Panel
   height: 20

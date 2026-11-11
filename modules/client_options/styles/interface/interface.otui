@@ -213,3 +213,16 @@ UIWidget
       !text: tr('Show Expiry On Unused Items')
       !tooltip: tr('Check this box to see how much time or how many charges are left\n on items that have not been used yet')
       enabled: false
+
+  // OT-MMO (11-nov): inventario combinado (game_hud/mochilas.lua). En pruebas: el panel solo se ve si eres staff.
+  SmallReversedQtPanel
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 7
+    height: 22
+
+    OptionCheckBox
+      id: inventarioCombinado
+      !text: tr('Inventario combinado (barra de 5 mochilas)')
+      !tooltip: tr('Todas tus mochilas en una sola cuadrícula, con barra de mochilas y buscador. Desmarcado: la vista clásica, una tarjeta por bolsa.')
