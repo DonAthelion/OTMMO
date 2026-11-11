@@ -42,6 +42,11 @@ for _, e in ipairs(WST_DATOS) do
     POR_NOMBRE[e.nombre] = { datos = e, ids = ids }
 end
 
+function wstDatos(nombre)
+    local e = POR_NOMBRE[nombre]
+    return e and e.datos
+end
+
 function wstIds(nombre)
     local e = POR_NOMBRE[nombre]
     return e and e.ids or {}

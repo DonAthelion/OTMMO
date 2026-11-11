@@ -8,12 +8,16 @@
 -- Las marcas las pone este cliente sobre los NPC que ve: el estado es de cada jugador, así que no sirven los íconos de
 -- criatura del servidor, que ven todos.
 local OPCODE = 111
--- 11-nov: marcas animadas del pack WsT (fx_quest_marker, scripts/wst_vfx.py): «!» dorado = disponible, «!» gris = en
--- curso (la marca «~» del servidor), «?» dorado = para entregar. Las PNG de antes quedan para el minimapa (game_mapa).
-local IMAGEN = { ['!'] = '/images/game/wst/mision_ui', ['?'] = '/images/game/wst/mision_entrega_ui',
-                 ['~'] = '/images/game/wst/mision_curso_ui' }
--- recorte de esas imágenes dentro del cuadro del pack (96×96, ancla en la casilla (1,1)): datos_wst.lua, campo ui
-local UI_CAJA = { 12, 1, 43, 40 }
+-- 11-nov: marcas animadas del pack WsT (fx_quest_marker, scripts/wst_vfx.py), tal cual vienen en el pack, en sus tres
+-- colores: dorado = disponible, azul = en curso (la marca «~» del servidor), verde = para entregar. Cada una son dos
+-- imágenes (capa de atrás con el brillo y la de delante con el «!»), recortadas del cuadro del pack; el recorte (ui) está en
+-- datos_wst.lua. Las PNG de antes quedan para el minimapa (game_mapa).
+local IMAGEN = { ['!'] = 'mision', ['~'] = 'mision_curso', ['?'] = 'mision_entrega' }
+local function cajaDe(nombre)
+    local A = modules.game_attachedeffects
+    local d = A and A.wstDatos and A.wstDatos(nombre)
+    return d and d.ui or { 12, 1, 43, 40 }
+end
 -- Tokens (corelib/ui/theme.lua); rareza con los colores comunes de gamelib/items.lua (los mismos del tooltip).
 local T = OtmmoTheme.color
 local ORO, APAGADO, CENIZA = T.accent, T.text2, T.border
@@ -252,7 +256,15 @@ local function pintarMarcas()
                 capas[id] = w
             end
             if w.simbolo ~= quiere then
-                w:setImageSource(IMAGEN[quiere])
+                local n = IMAGEN[quiere]
+                w:setImageSource('/images/game/wst/' .. n .. '_back_ui')
+                if not w.delante then
+                    w.delante = g_ui.createWidget('UIWidget', w)
+                    w.delante:setPhantom(true)
+                    w.delante:fill('parent')
+                end
+                w.delante:setImageSource('/images/game/wst/' .. n .. '_front_ui')
+                w.caja = cajaDe(n)
                 w.simbolo = quiere
             end
         end
@@ -283,7 +295,8 @@ local function colocarMarcas()
             local e = r.width / 32
             local alto_npc = c.getExactSize and c:getExactSize() or 40
             local sube = math.max(0, alto_npc - 40) * e
-            local ancho, alto = math.floor((UI_CAJA[3] - UI_CAJA[1]) * e), math.floor((UI_CAJA[4] - UI_CAJA[2]) * e)
+            local caja = w.caja or cajaDe('mision')
+            local ancho, alto = math.floor((caja[3] - caja[1]) * e), math.floor((caja[4] - caja[2]) * e)
             w:resize(ancho, alto)
             w:setPosition({ x = r.x + math.floor((r.width - ancho) / 2) - math.floor(r.width / 4),
                             y = r.y - alto - math.floor(r.width * 0.42 + sube) })
