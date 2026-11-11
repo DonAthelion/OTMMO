@@ -343,6 +343,13 @@ local function alPulsar(w, pos)
         if antes then return antes(self, mpos, boton) end
         return false
     end
+    -- doble clic: usar (lo detecta UIWidget::onMousePress, 200 ms)
+    w.onDoubleClick = function(self)
+        if not (self:getItem() and N.es(ventana)) then return false end
+        N.elegir(self.position or pos, self)
+        usar()
+        return true
+    end
 end
 
 -- Las casillas del muñeco también se eligen con un clic.
@@ -429,10 +436,12 @@ function N.despuesDePintar(w)
                 f.nombre:setText((nombre:gsub('^%l', string.upper)))
                 f.cantidad:setText(it:getCount() > 1 and ('x' .. it:getCount()) or '')
                 f.onClick = function(self) N.elegir(c.position, self) end
+                f.onDoubleClick = function(self) N.elegir(c.position, self) usar() return true end
                 f.casilla.onMousePress = function(self, mpos, boton)
                     if boton == MouseLeftButton then N.elegir(c.position, f) end
                     return false
                 end
+                f.casilla.onDoubleClick = function() return f:onDoubleClick() end
                 if elegido and mismaPos(elegido.pos, c.position) then marcar(f) end
             end
             if #sinNombre > 0 then MochilasCombinadas.pedirNombres(sinNombre) end
