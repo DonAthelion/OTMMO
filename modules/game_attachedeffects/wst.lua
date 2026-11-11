@@ -142,6 +142,19 @@ local function onAndar(jugador, pasos)
     wstPoner(g_map.getTile({ x = x, y = y, z = p.z }), 'destino')
 end
 
+-- Calavera (marker_skull) sobre los jugadores con calavera de PvP de Canary (blanca, roja, negra…): la misma marca para
+-- todas, por encima del nombre, mientras la lleven. El icono pequeño de Tibia junto al nombre sigue saliendo.
+function wstCalavera(creature, calavera)
+    if not creature or not creature:isPlayer() then return end
+    local tiene = wstTiene(creature, 'calavera')
+    if calavera and calavera ~= SkullNone and calavera ~= 0 then
+        if not tiene then wstPoner(creature, 'calavera') end
+    elseif tiene then
+        wstQuitar(creature, 'calavera')
+    end
+end
+
 pcall(ProtocolGame.unregisterExtendedOpcode, OPCODE)
 ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
 connect(g_game, { onAttackingCreatureChange = onAtacar, onAutoWalk = onAndar, onGameEnd = function() objetivo = nil end })
+connect(Creature, { onSkullChange = wstCalavera })

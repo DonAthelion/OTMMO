@@ -10,7 +10,7 @@ WST_DATOS = {
     { nombre = 'mision', ancho = 96, alto = 96, dx = 32, dy = 32, ms = 1333, bucle = true, ui = { 12, 1, 43, 40 }, ids = { 311, 312 }, capas = { { 'back', false }, { 'front', true } } },
     { nombre = 'mision_curso', ancho = 96, alto = 96, dx = 32, dy = 32, ms = 1333, bucle = true, ui = { 12, 5, 47, 40 }, ids = { 313, 314 }, capas = { { 'back', false }, { 'front', true } } },
     { nombre = 'mision_entrega', ancho = 96, alto = 96, dx = 32, dy = 32, ms = 1333, bucle = true, ui = { 10, 3, 49, 40 }, ids = { 315, 316 }, capas = { { 'back', false }, { 'front', true } } },
-    { nombre = 'charla', ancho = 96, alto = 96, dx = 32, dy = 32, ms = 1333, bucle = true, ids = { 317, 318 }, capas = { { 'back', false }, { 'front', true } } },
+    { nombre = 'charla', ancho = 96, alto = 96, dx = 32, dy = 32, ms = 1333, bucle = true, ui = { 22, 22, 52, 44 }, ids = { 317, 318 }, capas = { { 'back', false }, { 'front', true } } },
     { nombre = 'flecha', ancho = 96, alto = 96, dx = 32, dy = 32, ms = 1333, bucle = true, ids = { 319 }, capas = { { 'main', true } } },
     { nombre = 't_critico', ancho = 160, alto = 96, dx = 54, dy = 78, ms = 1467, bucle = false, ids = { 320 }, capas = { { 'main', true } } },
     { nombre = 't_fallo', ancho = 160, alto = 96, dx = 54, dy = 78, ms = 1467, bucle = false, ids = { 321 }, capas = { { 'main', true } } },

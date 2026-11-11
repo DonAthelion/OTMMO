@@ -123,7 +123,8 @@ end
 function getIconImagePath(iconId)
     local path
     if iconId == NpcIconChat then
-        path = '/images/game/npcicons/icon_chat'
+        -- 11-nov: la burbuja animada del pack WsT (marker_npc_talk, recortada sin tocar los píxeles; scripts/wst_vfx.py)
+        path = '/images/game/wst/charla_front_ui'
     elseif iconId == NpcIconTrade then
         path = '/images/game/npcicons/icon_trade'
     elseif iconId == NpcIconQuest then
