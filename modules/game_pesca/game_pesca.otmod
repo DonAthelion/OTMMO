@@ -1,9 +1,9 @@
 Module
   name: game_pesca
-  description: OT-MMO - pesca v2 en el mapa (clic rapido, color de los bancos, ida y vuelta) y Cuaderno del pescador
+  description: OT-MMO - pesca v2 (minijuego con ESPACIO, clic rapido, color de los bancos, ida y vuelta) y Cuaderno del pescador
   author: Equipo OT-MMO
   website: https://cacas.duckhosting.com.mx/ot/
   sandboxed: true
-  scripts: [ game_pesca ]
+  scripts: [ game_pesca, minijuego ]
   @onLoad: pescaController:init()
   @onUnload: pescaController:terminate()

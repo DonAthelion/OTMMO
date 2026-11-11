@@ -5,6 +5,8 @@
 --     (el mismo «usar con» de siempre: el servidor valida igual);
 --   - el color de los bancos (decisión 7): un efecto de burbujas pegado a cada casilla del banco, teñido con un shader;
 --   - el Cuaderno del pescador (nivel, experiencia, cupo y especies).
+-- 11-nov: el minijuego (minijuego.lua): ESPACIO al picar y la barra vertical. Este módulo contesta «A|2» al
+-- lanzar; así el servidor sabe que el cliente lo trae (sin él, la pesca de los saltos de siempre).
 -- Opcode extendido 152:
 --   «S|1|caña» / «S|0» modo pesca · «L|...» lanzaste (se contesta «A») · «X|...» resultado (los mensajes los manda el servidor)
 --   «B|id|color|x,y,z;...» banco (color vacío = se deshizo) · «C|nivel|xp|xpNivel|cupo|filas» el Cuaderno (se pide con «N»)
@@ -433,12 +435,20 @@ local function onOpcode(protocol, opcode, buffer)
     end
     local c = partes[1]
     if c == 'L' then
-        enviar('A')
+        enviar('A|2')
+        Minijuego.lance(partes)
+    elseif c == 'P' then
+        Minijuego.picada(partes)
+    elseif c == 'J' then
+        Minijuego.empezar(partes)
+    elseif c == 'X' then
+        Minijuego.fin(partes)
     elseif c == 'S' then
         if partes[2] == '1' then
             empezarModo(tonumber(partes[3]) or 3483)
         else
             terminarModo()
+            Minijuego.cerrar()
         end
     elseif c == 'Q' then
         estadoCuaderno(partes)
@@ -457,10 +467,12 @@ function estado()
 end
 
 function pescaController:onInit()
+    Minijuego.iniciar(enviar)
     ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
 end
 
 function pescaController:onTerminate()
+    Minijuego.cerrar()
     terminarModo()
     vaciarBancos()
     ProtocolGame.unregisterExtendedOpcode(OPCODE)
@@ -471,6 +483,7 @@ function pescaController:onTerminate()
 end
 
 function pescaController:onGameEnd()
+    Minijuego.cerrar()
     mostrarTension(-1)
     terminarModo()
     bancos = {}
