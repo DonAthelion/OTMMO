@@ -15,7 +15,7 @@
 --     la casilla k corre las de detrás, quitar las devuelve). Si una bolsa sale de la mochila 1, su contenedor se cierra.
 --   · Si la mochila 1 lleva más de 4 bolsas, la quinta y siguientes son objetos normales en la cuadrícula (clic derecho
 --     las abre en su ventana de siempre).
-local PARA_TODOS = false -- ponytail: cambiar a true cuando el usuario apruebe la vista para todos
+local PARA_TODOS = true -- 12-nov: abierto a todos (antes solo staff)
 local MAX_HIJAS = 4
 local BUSCAR_OP = 143 -- mismo opcode que game_hud (equipo.lua): «N|x,y,z;x,y,z...» pide nombres en español
 

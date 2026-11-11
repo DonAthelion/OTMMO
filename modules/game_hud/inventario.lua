@@ -15,7 +15,7 @@
 InventarioNuevo = {}
 local N = InventarioNuevo
 
-local PARA_TODOS = false -- ponytail: true cuando el usuario apruebe la ventana para todos
+local PARA_TODOS = true -- 12-nov: abierto a todos (antes solo staff)
 local MARGEN_CASILLAS = 100 -- bajo las pestañas: 10 + barra (82) + 8
 local PESTANAS = {
     { 'inventario', 'Inventario', '/images/game/hud/iconos/bolsas' },
