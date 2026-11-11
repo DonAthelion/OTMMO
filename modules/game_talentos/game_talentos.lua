@@ -15,6 +15,20 @@ local TIPOS = { atributo = 'Pasivo', mejora = 'Mejora', critico = 'Pasivo', disp
 talentosController = Controller:new()
 
 local ventana, datos, plan = nil, nil, {}
+-- 11-nov: el contenido (árbol y elección de rama) son dos paneles que viven en la ventana de siempre o, mientras su
+-- pestaña está abierta, dentro del inventario nuevo (game_hud/inventario.lua los pide con incrustar(panel)). La lógica
+-- y el opcode son los mismos en los dos sitios.
+local vArbol, vEleccion, anfitrion = nil, nil, nil
+
+local function aLaVista()
+    return ventana:isVisible() or (anfitrion ~= nil and anfitrion:isVisible())
+end
+
+-- Con el inventario nuevo en uso, Talentos es una de sus pestañas (true = lo atendió él).
+local function enInventario(soloAbrir)
+    local h = modules.game_hud and modules.game_hud.InventarioNuevo
+    return h and h.alternarPestana and h.alternarPestana('talentos', soloAbrir) or false
+end
 local abrirAlLlegar, confirmando = false, nil
 
 local function enviar(texto)
@@ -128,7 +142,7 @@ end
 -- Ficha de la derecha: el talento bajo el ratón o, sin nada, la habilidad propia de la rama.
 local function mostrarFicha(t)
     local r = ramaActual()
-    local f = ventana.arbolVista.ficha
+    local f = vArbol.ficha
     f.requisito:setText('')
     if not t then
         local firma = r.firma
@@ -200,7 +214,7 @@ end
 
 local function pintarArbol()
     local r = ramaActual()
-    local v = ventana.arbolVista
+    local v = vArbol
     v.espec:setText(r.nombre)
     v.rol:setText(r.rol)
     v.raya:setBackgroundColor(r.color or CENIZA) -- el único toque de color de la rama
@@ -244,7 +258,7 @@ end
 -- Construye los cuadros y las vetas (flechas) de la rama elegida; luego pintarArbol les da el estado.
 local function armarArbol()
     local r = ramaActual()
-    local arbol = ventana.arbolVista.arbol
+    local arbol = vArbol.arbol
     arbol:destroyChildren()
     for f = 1, 7 do
         local e = g_ui.createWidget('TlFila', arbol)
@@ -301,7 +315,7 @@ local function armarArbol()
 end
 
 local function pintarEleccion()
-    local e = ventana.eleccion
+    local e = vEleccion
     local falta = datos.nivelEspec - datos.nivel
     e.aviso:setText(falta > 0 and string.format('Eliges tu camino a nivel %d. Te faltan %d niveles.', datos.nivelEspec, falta)
         or 'Tu clase se divide aqu\237. Cambiar despu\233s cuesta oro con el maestro de clase.')
@@ -339,8 +353,8 @@ end
 
 local function pintar()
     local elegir = not datos.espec
-    ventana.eleccion:setVisible(elegir)
-    ventana.arbolVista:setVisible(not elegir)
+    vEleccion:setVisible(elegir)
+    vArbol:setVisible(not elegir)
     ventana:setText(datos.claseNombre .. ': talentos')
     if elegir then
         pintarEleccion()
@@ -437,7 +451,7 @@ local function onOpcode(protocol, opcode, buffer)
         -- 11-nov: al subir de nivel el servidor manda los puntos nuevos con la ventana abierta (talentos.lua, sin
         -- «abrir»); si la rama y los rangos no cambiaron (no es la respuesta a «Aplicar» ni a un reinicio), se conserva
         -- lo que el jugador iba planeando en vez de borrárselo.
-        local seguir = datos and not d.abrir and not abrirAlLlegar and ventana:isVisible() and d.espec ~= nil
+        local seguir = datos and not d.abrir and not abrirAlLlegar and aLaVista() and d.espec ~= nil
             and d.espec == antes and mismosRangos(datos.rangos, d.rangos)
         datos, plan = d, seguir and plan or {}
         datos.rangos = datos.rangos or {}
@@ -448,12 +462,15 @@ local function onOpcode(protocol, opcode, buffer)
         if modules.game_libro and modules.game_libro.alCambiarRama then
             modules.game_libro.alCambiarRama()
         end
-        if abrirAlLlegar or d.abrir or ventana:isVisible() then
+        if abrirAlLlegar or d.abrir or aLaVista() then
             abrirAlLlegar = false
+            if not anfitrion and not ventana:isVisible() then enInventario(true) end -- inventario nuevo: su pestaña
             pintar()
-            ventana:show()
-            ventana:raise()
-            ventana:focus()
+            if not anfitrion then
+                ventana:show()
+                ventana:raise()
+                ventana:focus()
+            end
         end
     elseif tipo == 'M' then
         aviso(resto)
@@ -467,8 +484,25 @@ function toggle()
     if ventana:isVisible() then
         return cerrar()
     end
+    if enInventario() then return end -- inventario nuevo: abre (o cierra) su pestaña Talentos
     abrirAlLlegar = true
     enviar('P')
+end
+
+--- Muda el contenido a `panel` (del inventario nuevo) o, con nil, lo devuelve a la ventana de siempre.
+function incrustar(panel)
+    if not ventana or not vArbol then return end
+    anfitrion = panel
+    if panel then ventana:hide() end
+    for _, w in ipairs({ vArbol, vEleccion }) do
+        w:setParent(panel or ventana)
+        w:fill('parent')
+    end
+    vArbol.arbol:setMarginTop(panel and 6 or 16) -- en la pestaña hay 10 px menos de alto
+    if panel then
+        if datos then pintar() end
+        enviar('P') -- lo último del servidor; llega como «D» y se pinta donde esté el contenido
+    end
 end
 
 function cerrar()
@@ -526,6 +560,7 @@ end
 
 function talentosController:onInit()
     ventana = g_ui.displayUI('talentos')
+    vArbol, vEleccion = ventana.arbolVista, ventana.eleccion
     OtmmoVentanas.recordar(ventana, 'talentos') -- posición entre sesiones (fase 4)
     ventana:hide()
     ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
@@ -567,6 +602,10 @@ function talentosController:onTerminate()
     ProtocolGame.unregisterExtendedOpcode(OPCODE)
     ProtocolGame.unregisterExtendedOpcode(115)
     Keybind.delete('Ventanas', 'Talentos')
+    for _, w in ipairs({ vArbol, vEleccion }) do -- si estaban incrustados, no se destruyen con la ventana
+        if w and not w:isDestroyed() then w:destroy() end
+    end
+    vArbol, vEleccion, anfitrion = nil, nil, nil
     if ventana then
         ventana:destroy()
         ventana = nil

@@ -7,6 +7,9 @@ local OP_REP, OP_TABLON = 156, 157
 reputacionController = Controller:new()
 
 local ventana = nil
+-- 11-nov: el contenido (pestañas, tope y lista) es un panel que vive en la ventana de siempre o, mientras su pestaña
+-- está abierta, dentro del inventario nuevo (game_hud/inventario.lua lo pide con incrustar(panel)).
+local cont, anfitrion = nil, nil
 local pestana = 'facciones'
 local rep = { facciones = {}, recompensas = {}, rangos = {}, tope = 0, fin = 0 }
 local tab = nil -- último «T|…» del tablón
@@ -35,20 +38,26 @@ local function tiempo(s)
 end
 
 local function limpiar()
-    ventana.lista:destroyChildren()
+    cont.lista:destroyChildren()
+end
+
+-- Con el inventario nuevo en uso, Reputación es una de sus pestañas (true = lo atendió él).
+local function enInventario(soloAbrir)
+    local h = modules.game_hud and modules.game_hud.InventarioNuevo
+    return h and h.alternarPestana and h.alternarPestana('reputacion', soloAbrir) or false
 end
 
 local function pintarFacciones()
     limpiar()
-    ventana.tope:setText('Tope semanal ' .. miles(rep.tope) .. ' por facción · reinicia en ' .. tiempo(rep.fin))
+    cont.tope:setText('Tope semanal ' .. miles(rep.tope) .. ' por facción · reinicia en ' .. tiempo(rep.fin))
     for _, f in ipairs(rep.facciones) do
-        local w = g_ui.createWidget('RepFila', ventana.lista)
+        local w = g_ui.createWidget('RepFila', cont.lista)
         w.nombre:setText(f.nombre)
         w.sede:setText(f.sede)
         w.rango:setText(rep.rangos[f.rango] or '')
         local tramo = math.max(1, f.hasta - f.desde)
         local pct = f.hasta > f.desde and math.min(1, (f.puntos - f.desde) / tramo) or 1
-        w.barra.relleno:setWidth(math.floor((ventana.lista:getWidth() - 12) * pct))
+        w.barra.relleno:setWidth(math.floor((cont.lista:getWidth() - 12) * pct))
         w.cifras:setText(miles(f.puntos) .. (f.hasta > f.desde and (' / ' .. miles(f.hasta)) or '') .. '   esta semana ' .. miles(f.ganado) .. ' / ' .. miles(rep.tope))
         local prox = nil
         for _, r in ipairs(rep.recompensas) do
@@ -62,19 +71,19 @@ end
 local function pintarSemana()
     limpiar()
     if not tab then
-        ventana.tope:setText('')
-        local w = g_ui.createWidget('GameTextMuted', ventana.lista)
+        cont.tope:setText('')
+        local w = g_ui.createWidget('GameTextMuted', cont.lista)
         w:setText('Los encargos están en el Tablón del Faro, junto al templo de Vigilia (nivel 100).')
         enviar(OP_TABLON, 'P')
         return
     end
-    ventana.tope:setText('Emblemas esta semana ' .. tab.emSemana .. ' / ' .. tab.topeEm)
-    local cab = g_ui.createWidget('GameText', ventana.lista)
+    cont.tope:setText('Emblemas esta semana ' .. tab.emSemana .. ' / ' .. tab.topeEm)
+    local cab = g_ui.createWidget('GameText', cont.lista)
     cab:setText(tab.destacada ~= '' and ('Heroica destacada: ' .. tab.destacada .. ' (emblemas ×2 y una pieza más)') or 'Heroica destacada: —')
     cab:setColor('#C1A16B')
     cab:setHeight(26)
     for _, e in ipairs(tab.encargos) do
-        local w = g_ui.createWidget('RepEncargo', ventana.lista)
+        local w = g_ui.createWidget('RepEncargo', cont.lista)
         w.texto:setText(e.texto)
         w.texto:setColor(e.hecho and '#9AA7AE' or '#E2E5E6')
         w.info:setText(e.fac .. '   ' .. e.prog .. ' / ' .. e.meta .. (e.hecho and '   cumplido' or ''))
@@ -89,7 +98,7 @@ local function pintarSemana()
             w.accion.onClick = function() enviar(OP_TABLON, 'C|' .. e.i) end
         end
     end
-    local pie = g_ui.createWidget('RepEncargo', ventana.lista)
+    local pie = g_ui.createWidget('RepEncargo', cont.lista)
     pie.texto:setText('Cofre de la Vigía')
     pie.info:setText(tab.hechos .. ' / ' .. tab.meta .. ' encargos esta semana · los de hoy se renuevan en ' .. tiempo(tab.finDia))
     pie.accion:setText(tab.cofre == 1 and 'Abierto' or 'Abrir')
@@ -100,7 +109,7 @@ end
 local function pintar()
     if not ventana then return end
     for _, id in ipairs({ 'facciones', 'semana' }) do
-        local b = ventana.pestanas:getChildById(id)
+        local b = cont.pestanas:getChildById(id)
         if b then b:setOn(id == pestana) end
     end
     if pestana == 'facciones' then pintarFacciones() else pintarSemana() end
@@ -116,6 +125,8 @@ function toggle()
     if not ventana then return end
     if ventana:isVisible() then
         ventana:hide()
+    elseif enInventario() then
+        return -- inventario nuevo: abre (o cierra) su pestaña Reputación
     else
         ventana:show()
         ventana:raise()
@@ -126,11 +137,23 @@ end
 
 local function abrir(id)
     pestana = id
-    if not ventana:isVisible() then
+    if not anfitrion and not ventana:isVisible() and not enInventario(true) then
         ventana:show()
         ventana:raise()
     end
     pintar()
+end
+
+--- Muda el contenido a `panel` (del inventario nuevo) o, con nil, lo devuelve a la ventana de siempre.
+function incrustar(panel)
+    if not ventana or not cont then return end
+    anfitrion = panel
+    if panel then ventana:hide() end
+    cont:setParent(panel or ventana)
+    cont:fill('parent')
+    if panel then irA(pestana) end -- pide lo último y pinta
+    -- el ancho de las barras sale del de la lista: se repinta cuando ya tiene su tamaño nuevo
+    scheduleEvent(function() if ventana and (anfitrion or ventana:isVisible()) then pintar() end end, 50)
 end
 
 local function alRep(protocol, opcode, buffer)
@@ -177,6 +200,7 @@ end
 
 function reputacionController:onInit()
     ventana = g_ui.displayUI('reputacion')
+    cont = ventana.contenido
     tab = nil
     if OtmmoVentanas and OtmmoVentanas.recordar then OtmmoVentanas.recordar(ventana, 'reputacion') end
     ventana:hide()
@@ -190,5 +214,7 @@ function reputacionController:onTerminate()
     ProtocolGame.unregisterExtendedOpcode(OP_REP)
     ProtocolGame.unregisterExtendedOpcode(OP_TABLON)
     Keybind.delete('Ventanas', 'Reputación')
+    if cont and not cont:isDestroyed() then cont:destroy() end -- si estaba incrustado, no se destruye con la ventana
+    cont, anfitrion = nil, nil
     if ventana then ventana:destroy() ventana = nil end
 end

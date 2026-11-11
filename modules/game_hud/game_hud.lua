@@ -582,6 +582,7 @@ function crearPersonaje()
             inv:setParent(raiz)
             inv:hide()
         end
+        InventarioNuevo.soltar() -- Talentos o Reputación incrustados vuelven a su ventana antes de destruirla
         vieja:destroy()
     end
     InventarioNuevo.estilos(nuevo)
@@ -624,6 +625,7 @@ function togglePersonaje()
     if not personaje then return end
     if personaje:isVisible() then
         personaje:hide()
+        InventarioNuevo.alCerrar(personaje)
         acomodarDerecha()
     else
         montarEquipo()
@@ -1241,6 +1243,7 @@ function hudController:onTerminate()
                             onAddItem = onAgregar, onRemoveItem = onQuitar })
     ProtocolGame.unregisterExtendedOpcode(OPCODE)
     quitarCerrarAlUsar()
+    InventarioNuevo.soltar()
     InventarioNuevo.terminar()
     Keybind.delete('Ventanas', 'Personaje')
     Keybind.delete('Ventanas', 'Bolsas')

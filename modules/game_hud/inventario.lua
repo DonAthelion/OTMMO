@@ -9,7 +9,9 @@
 --   · Usar, Equipar, Mover, Dividir y Soltar mandan las órdenes normales del cliente sobre la casilla REAL del objeto
 --     (g_game.use / equipItem / move): el servidor valida todo, igual que al arrastrar o al hacer clic derecho.
 --   · Incrustaciones: la ventana de game_incrustaciones, abierta al lado (botón, o la pestaña Equipo: una fila por pieza).
---   · Pestañas: Inventario, Equipo y Atributos cambian la columna izquierda; Talentos y Reputación abren sus ventanas.
+--   · Pestañas: Inventario, Equipo y Atributos cambian la columna izquierda. Talentos y Reputación ocupan todo el ancho
+--     con el CONTENIDO de sus módulos (game_talentos y game_reputacion lo mudan aquí con incrustar(panel) y lo devuelven
+--     a su ventana de siempre al salir): la lógica y los opcodes son los suyos, aquí solo se les da sitio.
 InventarioNuevo = {}
 local N = InventarioNuevo
 
@@ -232,7 +234,24 @@ local function verIncrustaciones()
 end
 
 -- Pestañas --------------------------------------------------------------------------------------------------------------
-local TITULOS = { inventario = 'Inventario', equipo = 'Equipo', atributos = 'Atributos' }
+local TITULOS = { inventario = 'Inventario', equipo = 'Equipo', atributos = 'Atributos', talentos = 'Talentos', reputacion = 'Reputación' }
+-- Lo de la columna derecha (el personaje): se oculta en las pestañas que ocupan todo el ancho.
+local DERECHA = { 'centro', 'fondo', 'equipo', 'nombre', 'clase', 'pozoResumen', 'cartera', 'divisorCartera', 'resumen',
+    'gemasBoton', 'detalleBoton' }
+local hospedado = nil -- módulo cuyo contenido está ahora dentro de la ventana
+
+-- El módulo de una pestaña incrustada (nil en las demás).
+local function moduloDe(id)
+    for _, t in ipairs(PESTANAS) do
+        if t[1] == id and t[4] then return t[4]() end
+    end
+end
+
+--- Devuelve a su ventana de siempre el contenido que esté incrustado (al cambiar de pestaña, cerrar o rehacer la ventana).
+function N.soltar()
+    if hospedado and hospedado.incrustar then hospedado.incrustar(nil) end
+    hospedado = nil
+end
 
 local function pintarEquipo()
     if not ventana or pestana ~= 'equipo' then return end
@@ -280,13 +299,9 @@ end
 
 function N.pestana(id)
     if not ventana then return end
-    for _, t in ipairs(PESTANAS) do
-        if t[1] == id and t[4] then -- Talentos y Reputación: sus ventanas de siempre
-            local m = t[4]()
-            if m and m.toggle then m.toggle() end
-            return
-        end
-    end
+    local m = moduloDe(id)
+    if m and not m.incrustar then return end -- módulo sin cargar o viejo: la pestaña no hace nada
+    N.soltar()
     pestana = id
     for _, t in ipairs(PESTANAS) do
         local b = ventana.pestanas:getChildById('pest_' .. t[1])
@@ -299,8 +314,32 @@ function N.pestana(id)
     if not inv then ventana.vacio:hide() end
     ventana.listaEquipo:setVisible(id == 'equipo')
     ventana.stats:setVisible(id == 'atributos')
+    for _, d in ipairs(DERECHA) do ventana[d]:setVisible(m == nil) end
+    ventana.anfitrion:setVisible(m ~= nil)
+    if m and ventana:isVisible() then
+        hospedado = m
+        m.incrustar(ventana.anfitrion)
+    end
     if id == 'equipo' then pintarEquipo() end
     HudBolsa.pintar()
+end
+
+--- Para game_talentos y game_reputacion (su tecla, su botón o el servidor piden abrirlos): con el inventario nuevo en
+--- uso, abre la ventana en esa pestaña; si ya estaba abierta en ella, la cierra. false = no se usa el inventario nuevo.
+function N.alternarPestana(id, soloAbrir)
+    if not ventana or ventana:isDestroyed() or not N.es(ventana) or not N.activo() then return false end
+    if ventana:isVisible() and pestana == id then
+        if not soloAbrir then togglePersonaje() end
+        return true
+    end
+    pestana = id
+    if ventana:isVisible() then N.pestana(id) else togglePersonaje() end -- al abrirse se coloca en su pestaña
+    return true
+end
+
+--- game_hud acaba de ocultar la ventana.
+function N.alCerrar(w)
+    if N.es(w) then N.soltar() end
 end
 
 -- Tras cada pintado de la cuadrícula (game_hud.pintarBolsas) -----------------------------------------------------------
@@ -496,12 +535,12 @@ function N.montar(w)
     ventana = w
     w.inventarioNuevo = true
     elegido, marca, pestana = nil, nil, 'inventario'
+    N.soltar()
     for _, t in ipairs(PESTANAS) do
         local b = g_ui.createWidget('PestanaInventario', w.pestanas)
         b:setId('pest_' .. t[1]) -- con prefijo: otros módulos buscan «talentos», «equipo»... desde la raíz
         b:setText(t[2])
         b:setIcon(t[3])
-        if t[4] then b:setTooltip('Abre la ventana de ' .. t[2]) end
         b.onClick = function() N.pestana(t[1]) end
     end
     w.pestanas:getChildById('pest_inventario'):setOn(true)
@@ -551,6 +590,7 @@ function N.alAbrir(w)
         w:setMarginTop(-math.min(40, math.max(0, math.floor((w:getParent():getHeight() - w:getHeight()) / 2))))
     end
     w.casillas:setMarginTop(MARGEN_CASILLAS)
+    N.pestana(pestana) -- lo que toca ver; si es Talentos o Reputación, su contenido se muda aquí
     N.pintarCarga(w)
     N.vitales(w)
     pintarBotones()
@@ -575,6 +615,7 @@ function N.iniciar() connect(LocalPlayer, { onTotalCapacityChange = alCambiarTot
 function N.terminar() disconnect(LocalPlayer, { onTotalCapacityChange = alCambiarTotal }) end
 
 function N.reiniciar()
+    N.soltar()
     elegido, marca, categoria, soloCoinciden, pestana = nil, nil, 'todo', false, 'inventario'
     desplazado, pintando, ultimoTotal = 0, false, 0
     if cajaSoltar then cajaSoltar:destroy() cajaSoltar = nil end

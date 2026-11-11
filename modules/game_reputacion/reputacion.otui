@@ -127,49 +127,55 @@ ValdrenVentana
   text: Reputación
   @onEscape: modules.game_reputacion.toggle()
 
+  // 11-nov: todo el contenido en un panel: es lo que se muda a la pestaña Reputación del inventario nuevo
+  // (game_reputacion.incrustar) y vuelve aquí al salir.
   Panel
-    id: pestanas
-    anchors.top: parent.top
-    anchors.left: parent.left
-    anchors.right: parent.right
-    height: 28
-    layout:
-      type: horizontalBox
-      spacing: 6
+    id: contenido
+    anchors.fill: parent
 
-    RepTab
-      id: facciones
-      text: Facciones
-      @onClick: modules.game_reputacion.irA('facciones')
+    Panel
+      id: pestanas
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      height: 28
+      layout:
+        type: horizontalBox
+        spacing: 6
 
-    RepTab
-      id: semana
-      text: Esta semana
-      @onClick: modules.game_reputacion.irA('semana')
+      RepTab
+        id: facciones
+        text: Facciones
+        @onClick: modules.game_reputacion.irA('facciones')
 
-  GameTextSmall
-    id: tope
-    anchors.right: parent.right
-    anchors.verticalCenter: pestanas.verticalCenter
-    text-auto-resize: true
+      RepTab
+        id: semana
+        text: Esta semana
+        @onClick: modules.game_reputacion.irA('semana')
 
-  VerticalScrollBar
-    id: barraLista
-    anchors.top: pestanas.bottom
-    anchors.bottom: parent.bottom
-    anchors.right: parent.right
-    margin-top: 10
-    step: 32
-    pixels-scroll: true
+    GameTextSmall
+      id: tope
+      anchors.right: parent.right
+      anchors.verticalCenter: pestanas.verticalCenter
+      text-auto-resize: true
 
-  ScrollablePanel
-    id: lista
-    anchors.top: pestanas.bottom
-    anchors.left: parent.left
-    anchors.right: barraLista.left
-    anchors.bottom: parent.bottom
-    margin-top: 10
-    margin-right: 4
-    vertical-scrollbar: barraLista
-    layout:
-      type: verticalBox
+    VerticalScrollBar
+      id: barraLista
+      anchors.top: pestanas.bottom
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      margin-top: 10
+      step: 32
+      pixels-scroll: true
+
+    ScrollablePanel
+      id: lista
+      anchors.top: pestanas.bottom
+      anchors.left: parent.left
+      anchors.right: barraLista.left
+      anchors.bottom: parent.bottom
+      margin-top: 10
+      margin-right: 4
+      vertical-scrollbar: barraLista
+      layout:
+        type: verticalBox

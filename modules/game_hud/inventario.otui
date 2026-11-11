@@ -775,6 +775,17 @@ VentanaInventario < UIWidget
       type: verticalBox
       spacing: 2
 
+  // ---- Pestañas Talentos y Reputación: todo el ancho. Aquí mudan su contenido game_talentos y game_reputacion
+  // (incrustar) mientras la pestaña está a la vista; el personaje de la derecha se oculta.
+  Panel
+    id: anfitrion
+    anchors.top: pestanas.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 10
+    visible: false
+
   // ---- Izquierda, pestaña Atributos: estadísticas por grupos (las pinta game_hud.pintarStats)
   Panel
     id: stats
