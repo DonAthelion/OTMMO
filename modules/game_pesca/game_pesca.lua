@@ -28,12 +28,12 @@ for id = 4680, 4744 do
 end
 
 -- Color de los bancos: las burbujas de Tibia (efecto 26) con la luminancia pasada a una rampa del color (como los espíritus
--- del Monje, game_attachedeffects/espiritus.lua). Ids 140-143 (los 100-123 son de los espíritus).
+-- del Monje, game_attachedeffects/espiritus.lua). Ids 160-163; 140-152 son los fantasmas de Sotavento (fantasmas.lua), 300+ el pack WsT (los 100-132 son de los espíritus).
 local COLORES = {
-    plata = { id = 140, tono = 0.58, sat = 0.10 },
-    verde = { id = 141, tono = 0.36, sat = 1.0 },
-    azul = { id = 142, tono = 0.58, sat = 1.0 },
-    morado = { id = 143, tono = 0.78, sat = 1.0 },
+    plata = { id = 160, tono = 0.58, sat = 0.10 },
+    verde = { id = 161, tono = 0.36, sat = 1.0 },
+    azul = { id = 162, tono = 0.58, sat = 1.0 },
+    morado = { id = 163, tono = 0.78, sat = 1.0 },
 }
 local BURBUJAS = 26
 local registrados = false
