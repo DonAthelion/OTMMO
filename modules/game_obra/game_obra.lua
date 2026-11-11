@@ -21,7 +21,9 @@ local tejados = {}
 local mats = {}          -- [id] = n
 local piezas = {}        -- ["x,y,z"] = { est = { tipo, fam, ori }, suelo = { fam } }
 local deshacibles = 0
-local sel = { grupo = 'muros', fam = 'entramado', clave = 'muro:entramado', tejado = 'paja', herramienta = 'colocar', trazo = 'uno', ori = 'H' }
+local sel = { grupo = 'muros', fam = 'entramado', clave = 'muro:entramado', tejado = 'paja', herramienta = 'colocar', trazo = 'uno', ori = 'H', planta = 0 }
+-- planta: 0 = la de la calle, -1 = planta alta (piso de arriba), 1 = sótano (piso de abajo)
+local PLANTAS = { [0] = 'planta de la calle', [-1] = 'planta alta', [1] = 'sótano' }
 local ancla, hover = nil, nil
 local culpa = {}         -- casillas marcadas en rojo tras un «no se pudo»
 local plan = {}          -- lo que se va a hacer: { { x, y, z, item, ok, motivo } }
@@ -113,14 +115,14 @@ local function estEn(x, y, z, extra)
 end
 
 local function oriMuro(fam, x, y, z, extra)
-    local function une(a, b) local e = estEn(a, b, z, extra) return e and e.fam == fam end
+    local function une(a, b) local e = estEn(a, b, z, extra) return e and e.fam == fam and e.tipo ~= 'escalera' end
     local n, w = une(x, y - 1), une(x - 1, y)
     if n and w then return 'C' elseif w then return 'H' elseif n then return 'V' end
     return 'P'
 end
 
 local function enSolar(x, y, z)
-    return lote and z == lote.z and x >= lote.x0 and x <= lote.x1 and y >= lote.y0 and y <= lote.y1
+    return lote and z >= lote.z - 1 and z <= lote.z + 1 and x >= lote.x0 and x <= lote.x1 and y >= lote.y0 and y <= lote.y1
 end
 local function enFranja(x, y)
     return x == lote.x0 or x == lote.x1 or y == lote.y0 or y == lote.y1
@@ -174,7 +176,9 @@ local function calcularPlan()
     if not e then return end
     local tipo, fam = tipoFam(sel.clave)
     local extra = {}
-    if tipo ~= 'suelo' then
+    local subida = tipo == 'escalera' or tipo == 'trampilla'
+    local yoZ = g_game.getLocalPlayer() and g_game.getLocalPlayer():getPosition().z
+    if tipo ~= 'suelo' and not subida then
         for _, c in ipairs(casillas) do
             local k = k3(c[1], c[2], c[3])
             local ya = piezas[k] and piezas[k].est
@@ -190,6 +194,18 @@ local function calcularPlan()
             p.ok, p.motivo = false, 'Lote embargado: no se construye.'
         elseif not enSolar(x, y, z) then
             p.ok, p.motivo = false, 'Fuera del lote: solo dentro del borde dorado.'
+        elseif sel.planta == 1 and yoZ ~= z then
+            p.ok, p.motivo = false, 'Baja al sótano por la trampilla para construirlo.'
+        elseif sel.planta == 1 and tipo ~= 'suelo' then
+            p.ok, p.motivo = false, 'En el sótano solo se ponen suelos.'
+        elseif subida then
+            p.item = e.h
+            if sel.planta ~= 0 then p.ok, p.motivo = false, 'La escalera y la trampilla van en la planta de la calle.'
+            elseif lote.estado == 'terminada' then p.ok, p.motivo = false, 'Obra terminada: «Reabrir» para cambiarla.'
+            elseif ya.est then p.ok, p.motivo = false, 'Ya hay una pieza aquí.'
+            elseif tipo == 'trampilla' and ya.suelo then p.ok, p.motivo = false, 'Derriba antes el suelo de esa casilla.' end
+        elseif sel.planta == -1 and lote.estado == 'terminada' then
+            p.ok, p.motivo = false, 'Obra terminada: «Reabrir» para construir arriba.'
         elseif tipo == 'suelo' then
             p.item = e.h
             if ya.suelo then p.ok, p.motivo = false, 'Ya hay suelo aquí.' end
@@ -256,7 +272,17 @@ local function rectDe(x, y, z)
     if not p then return nil end
     local r = mapa:getTileRect(p)
     if not r or not r.width or r.width <= 1 then return nil end
-    return { x = r.x + (x - p.x) * r.width, y = r.y + (y - p.y) * r.height, width = r.width, height = r.height }
+    -- un piso más arriba se pinta una casilla arriba y a la izquierda (como el cliente)
+    local dz = z - p.z
+    return { x = r.x + (x - p.x + dz) * r.width, y = r.y + (y - p.y + dz) * r.height, width = r.width, height = r.height }
+end
+
+-- La casilla del piso de la planta elegida que se ve bajo el ratón (pos = casilla del piso del jugador)
+local function objetivo(pos)
+    if not lote then return pos end
+    local tz = lote.z + sel.planta
+    local dz = tz - pos.z
+    return { x = pos.x - dz, y = pos.y - dz, z = tz }
 end
 
 local function recortar(r, m)
@@ -273,12 +299,15 @@ end
 local function pintarOverlay()
     if not abierto or not lote or not mapa then return end
     local yo = g_game.getLocalPlayer()
-    if not yo or yo:getPosition().z ~= lote.z then
+    local tz = lote.z + sel.planta
+    local pzy = yo and yo:getPosition().z
+    -- el sótano solo se ve desde el sótano; la planta alta, desde la calle o desde arriba
+    if not yo or not ((sel.planta ~= 1 and (pzy == lote.z or pzy == tz)) or (sel.planta == 1 and pzy == tz)) then
         if overlay.borde then overlay.borde:hide() end
         ocultarDesde(overlay.lineas, 1) ocultarDesde(overlay.cajas, 1) ocultarDesde(overlay.fantasmas, 1) ocultarDesde(overlay.culpas, 1)
         return
     end
-    local a, b = rectDe(lote.x0, lote.y0, lote.z), rectDe(lote.x1, lote.y1, lote.z)
+    local a, b = rectDe(lote.x0, lote.y0, tz), rectDe(lote.x1, lote.y1, tz)
     local m = mapa:getRect()
     if a and b then
         local r = { x = a.x, y = a.y, width = b.x + b.width - a.x, height = b.y + b.height - a.y }
@@ -403,14 +432,14 @@ end
 -- Catálogo ---------------------------------------------------------------------------------------------------------------
 local function rowsDe()
     local l = {}
-    if sel.grupo == 'muros' then
+    if sel.grupo == 'muros' and sel.planta ~= 1 then
         for _, t in ipairs({ 'muro', 'calle', 'puerta', 'ventana', 'fija' }) do
             local e = porClave[t .. ':' .. sel.fam]
-            if e then l[#l + 1] = e end
+            if e and not (t == 'calle' and sel.planta == -1) then l[#l + 1] = e end
         end
     elseif sel.grupo == 'suelos' then
-        for _, e in ipairs(cat) do if e.grupo == 'Suelos' then l[#l + 1] = e end end
-    elseif sel.grupo == 'vallas' then
+        for _, e in ipairs(cat) do if e.grupo == 'Suelos' or (e.grupo == 'Subidas' and sel.planta == 0) then l[#l + 1] = e end end
+    elseif sel.grupo == 'vallas' and sel.planta == 0 then
         for _, k in ipairs({ 'muro:valla', 'puerta:valla' }) do if porClave[k] then l[#l + 1] = porClave[k] end end
     end
     return l
@@ -438,6 +467,8 @@ local function pintarBarra()
     ui.barra.terminar:setText(lote and lote.estado == 'terminada' and 'Reabrir' or 'Terminar')
     ui.barra.terminar:setEnabled(not emb)
     ui.barra.girar:setText(sel.ori == 'H' and 'Girar  G (horizontal)' or 'Girar  G (vertical)')
+    ui.barra.planta:setText(({ [0] = 'Planta: calle', [-1] = 'Planta: alta', [1] = 'Planta: sótano' })[sel.planta] .. '  Re/Av Pág')
+    ui.barra.planta:setChecked(sel.planta ~= 0)
 end
 
 function pintarCatalogo()
@@ -511,7 +542,7 @@ local function pintarCabecera()
     local h = ui.cabecera
     if not h or not lote then return end
     local est = ({ obras = 'en obras', terminada = 'casa terminada', embargado = 'EMBARGADO' })[lote.estado] or lote.estado
-    h.lote:setText(('Lote %d · %s · %s'):format(lote.id, lote.nombre, est))
+    h.lote:setText(('Lote %d · %s · %s'):format(lote.id, PLANTAS[sel.planta], est))
     h.lote:setColor(lote.estado == 'embargado' and '#D99A45' or '#9AA7AE')
     h.valPiezas:setText(('%d / %d'):format(lote.piezas, lote.tope))
     h.valTechadas:setText(('%d / %d'):format(lote.techadas, lote.topeTechadas))
@@ -569,7 +600,7 @@ local function onOpcode(buffer)
             if x then
                 local k = k3(x, y, z)
                 piezas[k] = piezas[k] or {}
-                if tipo == 'suelo' then piezas[k].suelo = { fam = fam } else piezas[k].est = { tipo = tipo, fam = fam, ori = ori } end
+                if tipo == 'suelo' or tipo == 'trampilla' then piezas[k].suelo = { tipo = tipo, fam = fam } else piezas[k].est = { tipo = tipo, fam = fam, ori = ori } end
             end
         end
         calcularPlan()
@@ -621,7 +652,7 @@ local function clic(menuPosition, mouseButton, autoWalkPos, lookThing, useThing,
                 avisar('Elige una pieza (el tejado se pone con «Terminar»).', '#9AA7AE')
                 return true
             end
-            hover = { x = autoWalkPos.x, y = autoWalkPos.y, z = autoWalkPos.z }
+            hover = objetivo({ x = autoWalkPos.x, y = autoWalkPos.y, z = autoWalkPos.z })
             culpa = {}
             if sel.trazo ~= 'uno' and not ancla then
                 ancla = hover
@@ -642,6 +673,7 @@ end
 local function alMoverRaton(widget, pos)
     if not abierto then return end
     local p = mapa and mapa:getPosition(pos)
+    p = p and objetivo(p)
     if p and (not hover or p.x ~= hover.x or p.y ~= hover.y or p.z ~= hover.z) then
         hover = { x = p.x, y = p.y, z = p.z }
         calcularPlan()
@@ -670,9 +702,21 @@ local function terminar()
     if lote.estado == 'terminada' then enviar('R') else enviar('T|' .. sel.tejado) end
 end
 
+-- d = -1 sube un piso, 1 baja, 0 da la vuelta (calle -> alta -> sótano -> calle)
+function cambiarPlanta(d)
+    local orden = { [0] = -1, [-1] = 1, [1] = 0 }
+    if d == 0 then sel.planta = orden[sel.planta]
+    else sel.planta = math.max(-1, math.min(1, sel.planta + d)) end
+    ancla = nil
+    culpa = {}
+    pintarCatalogo()
+    pintarCabecera()
+    calcularPlan()
+end
+
 local TECLAS = {
     { 'L', function() cambiarTrazo('linea') end }, { 'R', function() cambiarTrazo('rect') end },
-    { 'G', girar }, { 'Ctrl+Z', function() enviar('U') end }, { 'Escape', function() if ancla then ancla = nil calcularPlan() else cerrar() end end },
+    { 'G', girar }, { 'PageUp', function() cambiarPlanta(-1) end }, { 'PageDown', function() cambiarPlanta(1) end }, { 'Ctrl+Z', function() enviar('U') end }, { 'Escape', function() if ancla then ancla = nil calcularPlan() else cerrar() end end },
 }
 
 local function barra()
@@ -689,6 +733,7 @@ local function barra()
     boton('linea', 'Línea  L', function() cambiarTrazo('linea') end).trazo = 'linea'
     boton('rect', 'Rectángulo  R', function() cambiarTrazo('rect') end).trazo = 'rect'
     boton('girar', 'Girar', girar)
+    boton('planta', 'Planta: calle', function() cambiarPlanta(0) end)
     boton('deshacer', 'Deshacer', function() enviar('U') end)
     boton('terminar', 'Terminar', terminar, 'ObraBotonOro')
     boton('salir', 'Salir', function() cerrar() end)
