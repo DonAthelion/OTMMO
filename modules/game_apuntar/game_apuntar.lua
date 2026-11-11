@@ -397,6 +397,31 @@ local function onOpcode(protocol, opcode, buffer)
     end
 end
 
+-- Cuadrado negro de Tibia (11-nov): Canary (Player::blockHit) manda 0x93 «cuadrado temporal negro» sobre quien te
+-- golpea, en cada golpe; se encimaba con la marca del pack del objetivo. Se mira el paquete aquí y, si es ese, no llega
+-- al C++ (no se pinta). Se leen exactamente sus 6 bytes (id U32, tipo U8, color U8), así el resto del paquete sigue en
+-- su sitio. Cualquier otro (el fijo de tipo 2, el de quitar de tipo 0, otros colores) devuelve false: lo lee el C++.
+-- Lo que daba el cuadrado (quién te acaba de golpear) se guarda: golpeDe(id), para game_battle (atacantes arriba).
+local OP_CUADRADO, CUADRADO_TEMPORAL, CUADRADO_NEGRO = 0x93, 1, 0
+local golpes = {} -- [id de criatura] = g_clock.millis() del último golpe
+
+function golpeDe(id)
+    return golpes[id]
+end
+
+local function alCuadrado(protocol, msg)
+    if g_game.getClientVersion() < 1076 or msg:getUnreadSize() < 6 then
+        return false
+    end
+    local id = msg:getU32()
+    local tipo, color = msg:getU8(), msg:getU8()
+    if tipo ~= CUADRADO_TEMPORAL or color ~= CUADRADO_NEGRO then
+        return false
+    end
+    golpes[id] = g_clock.millis()
+    return true
+end
+
 -- vuelve a entrar en pantalla (o el cliente la recrea): si es el objetivo, el foco o el ratón, su aro otra vez
 local function alAparecer(c)
     if puestos[c:getId()] or c == foco or c == g_game.getAttackingCreature() or c == g_game.getFollowingCreature() then
@@ -444,6 +469,8 @@ end
 function apuntarController:onInit()
     registrarAros()
     ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
+    pcall(ProtocolGame.unregisterOpcode, OP_CUADRADO)
+    ProtocolGame.registerOpcode(OP_CUADRADO, alCuadrado)
     procesarOriginal = modules.game_interface.processMouseAction
     modules.game_interface.processMouseAction = procesar
     connect(g_game, { onAttackingCreatureChange = alCambiarObjetivo, onFollowingCreatureChange = alCambiarObjetivo })
@@ -474,13 +501,14 @@ function apuntarController:onGameEnd()
         disconnect(mapa, { onMouseMove = alMoverRaton, onHoverChange = alCambiarHover })
     end
     quitarTodos()
-    atacan, foco, hover = {}, nil, nil
+    atacan, foco, hover, golpes = {}, nil, nil, {}
     ciclo = { hasta = 0, vistos = {}, historia = {} }
 end
 
 function apuntarController:onTerminate()
     self:onGameEnd()
     ProtocolGame.unregisterExtendedOpcode(OPCODE)
+    ProtocolGame.unregisterOpcode(OP_CUADRADO)
     if procesarOriginal then
         modules.game_interface.processMouseAction = procesarOriginal
         procesarOriginal = nil

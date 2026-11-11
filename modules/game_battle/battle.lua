@@ -1407,6 +1407,11 @@ local function marcarAtacantes()
                 if c and c:isTimedSquareVisible() then
                     ultimoGolpe[id] = ahora
                 end
+                -- el cuadrado negro ya no se pinta (game_apuntar se lo queda): la hora del golpe viene de allí
+                local golpe = modules.game_apuntar and modules.game_apuntar.golpeDe and modules.game_apuntar.golpeDe(id)
+                if golpe and golpe > (ultimoGolpe[id] or 0) then
+                    ultimoGolpe[id] = golpe
+                end
                 local ataca = ultimoGolpe[id] ~= nil and ahora - ultimoGolpe[id] < ATACA_MS
                 if ataca then
                     arriba[#arriba + 1] = { b, ultimoGolpe[id] }
