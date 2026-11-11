@@ -3,7 +3,7 @@
 --   · golpe fuerte recibido (>= 12 % de tu vida de una vez): borde rojo que se apaga en ~0,4 s;
 --     con >= 20 %, además un temblor leve del mapa (180 ms). Con poca vida (< 25 %) queda un borde rojo quieto.
 --   · opcode extendido 110, lo manda el servidor:
---       «K|idCriatura|valor»  golpe crítico: rótulo grande donde cayó + destello más largo
+--       «K|idCriatura|valor»  golpe crítico: «¡CRÍTICO!» del pack WsT sobre la criatura + destello más largo
 --       «T|fuerza»            temblor pedido por el servidor (golpe de jefe), fuerza 1-3
 -- Opciones (Opciones > Gráficos > Efectos): impactoTemblor e impactoDestellos (g_settings, por defecto sí).
 -- Los números de daño siguen siendo los del cliente (AnimatedText en C++, ya coloreados por tipo de daño):
@@ -144,6 +144,12 @@ local function critico(creature, valor)
     if not m or not creature then return end
     local pos = creature:getPosition()
     destello(creature, 160)
+    -- 11-nov: el rótulo es el «¡CRÍTICO!» del pack WsT (game_attachedeffects/wst.lua), pegado a la criatura; el número
+    -- ya lo pinta el cliente. El widget de antes queda solo si no está ese módulo.
+    local wst = modules.game_attachedeffects
+    if wst and wst.wstPoner then
+        return wst.wstPoner(creature, 't_critico')
+    end
     local w = g_ui.createWidget('ImCritico', m)
     w.valor:setText(tostring(valor))
     local function colocar(subida)

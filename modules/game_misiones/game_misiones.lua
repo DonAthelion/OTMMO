@@ -8,7 +8,12 @@
 -- Las marcas las pone este cliente sobre los NPC que ve: el estado es de cada jugador, así que no sirven los íconos de
 -- criatura del servidor, que ven todos.
 local OPCODE = 111
-local IMAGEN = { ['!'] = '/modules/game_misiones/images/marca-mision', ['?'] = '/modules/game_misiones/images/marca-entrega' }
+-- 11-nov: marcas animadas del pack WsT (fx_quest_marker, scripts/wst_vfx.py): «!» dorado = disponible, «!» gris = en
+-- curso (la marca «~» del servidor), «?» dorado = para entregar. Las PNG de antes quedan para el minimapa (game_mapa).
+local IMAGEN = { ['!'] = '/images/game/wst/mision_ui', ['?'] = '/images/game/wst/mision_entrega_ui',
+                 ['~'] = '/images/game/wst/mision_curso_ui' }
+-- recorte de esas imágenes dentro del cuadro del pack (96×96, ancla en la casilla (1,1)): datos_wst.lua, campo ui
+local UI_CAJA = { 12, 1, 43, 40 }
 -- Tokens (corelib/ui/theme.lua); rareza con los colores comunes de gamelib/items.lua (los mismos del tooltip).
 local T = OtmmoTheme.color
 local ORO, APAGADO, CENIZA = T.accent, T.text2, T.border
@@ -265,7 +270,6 @@ local function colocarMarcas()
     if not mapa then
         return
     end
-    local vaiven = math.sin(g_clock.millis() / 380) * 2
     for id, w in pairs(capas) do
         -- tras un teletransporte el NPC sigue en la caché pero sin posición (nil): getTileRect(nil) lanzaba un error (en el
         -- cliente web, «Lua exception:» sin mensaje) cada 40 ms hasta que pintarMarcas quitaba la marca
@@ -273,11 +277,16 @@ local function colocarMarcas()
         local p = c and c:getPosition()
         local r = p and mapa:getTileRect(p)
         if r and r.width > 0 then
-            local ancho = math.floor(r.width * 0.3) -- era 0.6: el usuario la vio muy grande (22-oct)
-            local alto = math.floor(ancho * 1.6)
+            -- Encima del nombre y la barra de vida (donde la pone el pack la tapaban), centrada sobre la cabeza como la
+            -- de antes; en los NPC altos sube lo que el dibujo pase de 40 px (un humano de Tibia). El vaivén y el brillo
+            -- ya vienen en la animación.
+            local e = r.width / 32
+            local alto_npc = c.getExactSize and c:getExactSize() or 40
+            local sube = math.max(0, alto_npc - 40) * e
+            local ancho, alto = math.floor((UI_CAJA[3] - UI_CAJA[1]) * e), math.floor((UI_CAJA[4] - UI_CAJA[2]) * e)
             w:resize(ancho, alto)
             w:setPosition({ x = r.x + math.floor((r.width - ancho) / 2) - math.floor(r.width / 4),
-                            y = r.y - alto - math.floor(r.width * 0.5) + math.floor(vaiven) })
+                            y = r.y - alto - math.floor(r.width * 0.42 + sube) })
             w:show()
         else
             w:hide()
