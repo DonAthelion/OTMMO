@@ -15,7 +15,7 @@
           «C|nombre|x|y|z|ms»  pone el efecto en la casilla (ms = cuánto dura; 0 = lo que dura la animación)
           «Q|nombre|x|y|z»     lo quita
           «E|nombre|idCriatura» lo pone en una criatura solo para este jugador
-      * otros módulos del cliente (misiones, crítico, objetivo): modules.game_attachedeffects.wstPoner(...)
+      * otros módulos del cliente (misiones, crítico, game_apuntar): modules.game_attachedeffects.wstPoner(...)
 ]]
 
 local OPCODE = 190
@@ -30,10 +30,12 @@ local POR_NOMBRE = {} -- nombre -> { datos, ids = { idCapa… } }
 -- de todo efecto del mapa, y no hay forma de poner un efecto adjunto por encima. Solo se mueve el cuadro, los píxeles no.
 --   nivel: la capa «front» lleva el rótulo LEVEL UP (y la estela); sube entera y la «back» (anillos) sigue en los pies.
 --   mision*: el «!» queda centrado encima del nombre del NPC.
+--   flecha: un poco más arriba a la izquierda (sigue apuntando a la casilla).
 -- SUBIR[nombre] = { x, y } para todas sus capas, o { capa = { x, y } } para una sola.
 local SUBIR = {
     nivel = { front = { -10, 22 } },
     mision = { -18, 16 }, mision_curso = { -18, 16 }, mision_entrega = { -18, 16 },
+    flecha = { 8, 4 }, -- la flecha de la ruta en la casilla de un NPC: que su punta no toque el nombre
 }
 
 for _, e in ipairs(WST_DATOS) do
@@ -127,18 +129,8 @@ function wstProbar(nombre, dx, dy)
     wstPoner(yo, nombre)
 end
 
--- Marca de objetivo (marker_target_select) en la criatura que atacas; sale al dejar de atacarla.
-local objetivo = nil
-local function onAtacar(creature, anterior)
-    if objetivo then
-        wstQuitar(objetivo, 'objetivo')
-        objetivo = nil
-    end
-    if creature and not creature:isLocalPlayer() then
-        wstPoner(creature, 'objetivo')
-        objetivo = creature
-    end
-end
+-- La marca del objetivo (marker_target_select: «objetivo», «objetivo_jefe», «seguir») la pone game_apuntar, que lleva
+-- también los aros de foco y ratón y quita el cuadrado de color de OTClient.
 
 -- Clic para andar (marker_move_click): en la casilla de destino del camino automático.
 local PASO = { [North] = { 0, -1 }, [East] = { 1, 0 }, [South] = { 0, 1 }, [West] = { -1, 0 },
@@ -170,5 +162,5 @@ end
 
 pcall(ProtocolGame.unregisterExtendedOpcode, OPCODE)
 ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
-connect(g_game, { onAttackingCreatureChange = onAtacar, onAutoWalk = onAndar, onGameEnd = function() objetivo = nil end })
+connect(g_game, { onAutoWalk = onAndar })
 connect(Creature, { onSkullChange = wstCalavera })

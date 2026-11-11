@@ -5,6 +5,10 @@
 --     rivales en la arena (game_pvp). Esc ya quita el objetivo («Stop All Actions» de game_interface).
 --   · Aro bajo los pies del objetivo: rojo enemigo, dorado élite o jefe, verde aliado; uno claro y fino bajo la criatura
 --     que tiene el ratón encima, y uno a trazos azules bajo el foco. Sustituye al cuadrado rojo de Tibia.
+--     11-nov: el objetivo ya no lleva aro sino la marca del pack WsT (marker_target_select, game_attachedeffects/wst.lua),
+--     porque las dos juntas se encimaban: roja («objetivo») si lo atacas, dorada («objetivo_jefe») si además es élite o
+--     jefe, azul («seguir») si lo sigues (aliados incluidos). Los aros siguen para el foco y el ratón. Si wst.lua no
+--     está, el objetivo vuelve a llevar su aro.
 --     Son efectos adjuntos con textura propia (g_attachedEffects.registerByImage): los dibuja el propio cliente justo
 --     antes que la criatura (debajo de ella) y la siguen al andar. No hace falta C++. Con el orden de dibujo SECOND
 --     (el de los bordes) el suelo los tapaba: se quedan en el de siempre (THIRD).
@@ -101,11 +105,31 @@ local function desfase(c, grande)
     return math.floor(m[1] / 2 - cx), math.floor(m[2] / 2 - pies)
 end
 
--- Qué aro le toca a la criatura: objetivo > foco > ratón
+local function wst()
+    local A = modules.game_attachedeffects
+    return A and A.wstPoner and A or nil
+end
+
+-- Marca del pack para el objetivo (nil si c no es tu objetivo)
+local function marcaDe(c)
+    if not c then
+        return nil
+    end
+    if c == g_game.getAttackingCreature() then
+        return colorDe(c, true) == 'oro' and 'objetivo_jefe' or 'objetivo'
+    end
+    if c == g_game.getFollowingCreature() then
+        return 'seguir'
+    end
+end
+
+-- Qué aro le toca a la criatura: objetivo > foco > ratón (el objetivo lleva la marca del pack, sin aro)
 local function aroDe(c)
     local objetivo = g_game.getAttackingCreature() or g_game.getFollowingCreature()
     local nombre
-    if c == objetivo then
+    if c == objetivo and wst() then
+        return nil
+    elseif c == objetivo then
         nombre = colorDe(c, c == g_game.getAttackingCreature())
     elseif c == foco then
         nombre = 'foco'
@@ -141,11 +165,38 @@ local function poner(c)
     end
 end
 
+-- La marca del pack en el objetivo: { criatura, nombre }
+local marca = nil
+local function ponerMarca()
+    local A = wst()
+    if not A then
+        return
+    end
+    local c = g_game.getAttackingCreature() or g_game.getFollowingCreature()
+    local quiere = marcaDe(c)
+    -- comprobado en la criatura, como los aros: al volver a crearla el cliente la deja sin efectos
+    if marca and marca.criatura == c and marca.nombre == quiere and A.wstTiene(c, quiere) then
+        return
+    end
+    if marca then
+        A.wstQuitar(marca.criatura, marca.nombre)
+        marca = nil
+    end
+    if c and quiere and not c:isLocalPlayer() then
+        A.wstPoner(c, quiere)
+        marca = { criatura = c, nombre = quiere }
+    end
+end
+
 local function quitarTodos()
     for _, p in pairs(puestos) do
         p.criatura:detachEffectById(p.efecto)
     end
     puestos = {}
+    if marca and wst() then
+        wst().wstQuitar(marca.criatura, marca.nombre)
+    end
+    marca = nil
 end
 
 -- Repasa los aros puestos (alguno dejó de tocarle) y los de objetivo, foco y ratón.
@@ -157,6 +208,7 @@ function refrescar()
     poner(objetivo)
     poner(foco)
     poner(hover)
+    ponerMarca()
 end
 
 local function alCambiarObjetivo(c)
@@ -363,6 +415,10 @@ local function alMorir(c)
     if p then
         c:detachEffectById(p.efecto)
         puestos[c:getId()] = nil
+    end
+    if marca and marca.criatura == c then
+        if wst() then wst().wstQuitar(c, marca.nombre) end
+        marca = nil
     end
 end
 

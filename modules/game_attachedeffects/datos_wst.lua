@@ -47,4 +47,6 @@ WST_DATOS = {
     { nombre = 'carga_arco', ancho = 96, alto = 96, dx = 32, dy = 32, ms = 1067, bucle = false, ids = { 375, 376 }, capas = { { 'back', false }, { 'front', true } } },
     { nombre = 'humo_poof', ancho = 96, alto = 96, dx = 32, dy = 32, ms = 800, bucle = false, ids = { 377, 378 }, capas = { { 'back', false }, { 'front', true } } },
     { nombre = 'baliza', ancho = 96, alto = 96, dx = 32, dy = 32, ms = 1333, bucle = true, ids = { 379, 380 }, capas = { { 'back', false }, { 'front', true } } },
+    { nombre = 'seguir', ancho = 96, alto = 96, dx = 32, dy = 32, ms = 1333, bucle = true, ids = { 381, 382, 383, 384 }, capas = { { 'ground', false }, { 'back', false }, { 'front', true }, { 'air', true } } },
+    { nombre = 'objetivo_jefe', ancho = 96, alto = 96, dx = 32, dy = 32, ms = 1333, bucle = true, ids = { 385, 386, 387, 388 }, capas = { { 'ground', false }, { 'back', false }, { 'front', true }, { 'air', true } } },
 }
