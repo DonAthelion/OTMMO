@@ -1,0 +1,363 @@
+// OT-MMO: modo construcción (game_obra.lua; servidor server/scripts/obra/, opcode 198). Maqueta aprobada:
+// vault OT-MMO/diseno/granjas-y-construccion/maquetas/maqueta-modo-construccion.png. Piel pizarra, bordes de 1 px, el oro
+// #C1A16B solo en lo seleccionado y en el borde del lote; números en Geist Mono.
+
+ObraPanel < UIWidget
+  background-color: #10161CEB
+  border-width: 1
+  border-color: #39444C
+  padding: 10 12 10 12
+  focusable: false
+
+ObraTexto < Label
+  ttf-font: geist
+  ttf-font-size: 12
+  color: #E2E5E6
+  text-auto-resize: true
+  phantom: true
+
+ObraSecundario < ObraTexto
+  ttf-font-size: 11
+  color: #9AA7AE
+
+ObraTitulo < ObraTexto
+  ttf-font: geistsemibold
+  ttf-font-size: 13
+
+ObraNumero < ObraTexto
+  ttf-font: geistmono
+  ttf-font-size: 13
+
+ObraPestana < UIButton
+  height: 24
+  ttf-font: geistsemibold
+  ttf-font-size: 12
+  color: #9AA7AE
+  background-color: alpha
+  text-auto-resize: true
+  padding: 0 6 0 6
+  click-sound: 2774
+
+  $hover !checked:
+    color: #E2E5E6
+
+  $checked:
+    color: #E8D3A2
+
+  UIWidget
+    id: raya
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 1
+    background-color: alpha
+    phantom: true
+
+ObraFila < UIWidget
+  height: 46
+  background-color: alpha
+  border-width: 1
+  border-color: alpha
+  focusable: false
+
+  $hover !checked:
+    background-color: #E2E5E60D
+
+  $checked:
+    background-color: #C1A16B1A
+    border-color: #C1A16B
+
+  UIItem
+    id: icono
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    size: 34 34
+    virtual: true
+    phantom: true
+    draggable: false
+    background-color: #192127
+    border-width: 1
+    border-color: #39444C
+
+  Label
+    id: nombre
+    anchors.left: icono.right
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-left: 10
+    margin-top: 6
+    margin-right: 8
+    ttf-font: geist
+    ttf-font-size: 13
+    color: #E2E5E6
+    text-auto-resize: false
+    height: 16
+    phantom: true
+
+  Label
+    id: coste
+    anchors.left: nombre.left
+    anchors.top: nombre.bottom
+    anchors.right: parent.right
+    margin-top: 2
+    margin-right: 8
+    ttf-font: geist
+    ttf-font-size: 11
+    color: #9AA7AE
+    height: 14
+    phantom: true
+
+ObraBoton < UIButton
+  height: 28
+  ttf-font: geistsemibold
+  ttf-font-size: 12
+  color: #E2E5E6
+  background-color: #192127
+  border-width: 1
+  border-color: #39444C
+  text-auto-resize: true
+  padding: 0 12 0 12
+  click-sound: 2774
+
+  $hover !disabled !checked:
+    border-color: #6E5B37
+
+  $pressed !disabled:
+    text-offset: 0 1
+
+  $checked:
+    color: #E8D3A2
+    background-color: #C1A16B1F
+    border-color: #C1A16B
+
+  $disabled:
+    color: #9AA7AE60
+    border-color: #39444C80
+
+ObraBotonOro < ObraBoton
+  color: #E8D3A2
+  border-color: #C1A16B
+
+  $hover !disabled:
+    background-color: #C1A16B26
+
+ObraCabecera < ObraPanel
+  size: 420 52
+
+  ObraTitulo
+    id: titulo
+    anchors.left: parent.left
+    anchors.top: parent.top
+    text: Modo construcción
+
+  ObraSecundario
+    id: lote
+    anchors.left: parent.left
+    anchors.top: titulo.bottom
+    margin-top: 3
+    text-auto-resize: false
+    width: 230
+    height: 14
+
+  ObraSecundario
+    id: rotPiezas
+    anchors.right: rotTechadas.left
+    anchors.top: parent.top
+    margin-right: 16
+    text: Piezas
+
+  ObraNumero
+    id: valPiezas
+    anchors.right: rotPiezas.right
+    anchors.top: rotPiezas.bottom
+    margin-top: 2
+
+  ObraSecundario
+    id: rotTechadas
+    anchors.right: parent.right
+    anchors.top: parent.top
+    text: Casillas techadas
+
+  ObraNumero
+    id: valTechadas
+    anchors.right: parent.right
+    anchors.top: rotTechadas.bottom
+    margin-top: 2
+
+ObraCatalogo < ObraPanel
+  width: 320
+  height: 60
+  padding: 10 8 8 8
+
+  ObraTitulo
+    id: titulo
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 4
+    text: Piezas
+
+  ObraSecundario
+    id: subtitulo
+    anchors.right: parent.right
+    anchors.top: parent.top
+    margin-right: 4
+
+  UIWidget
+    id: grupos
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: titulo.bottom
+    margin-top: 8
+    height: 24
+    layout:
+      type: horizontalBox
+      spacing: 8
+
+  UIWidget
+    id: familias
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: grupos.bottom
+    margin-top: 4
+    height: 24
+    layout:
+      type: horizontalBox
+      spacing: 8
+
+  UIWidget
+    id: sep
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: familias.bottom
+    margin-top: 2
+    height: 1
+    background-color: #39444C
+
+  UIWidget
+    id: filas
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: sep.bottom
+    margin-top: 6
+    height: 10
+    layout:
+      type: verticalBox
+      spacing: 2
+      fit-children: true
+
+  ObraSecundario
+    id: nota
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: filas.bottom
+    margin: 6 4 0 4
+    text-wrap: true
+    text-auto-resize: true
+
+ObraMateriales < ObraPanel
+  width: 320
+  height: 80
+
+  ObraTitulo
+    id: titulo
+    anchors.left: parent.left
+    anchors.top: parent.top
+    text: Lo que llevas
+
+  ObraSecundario
+    id: sub
+    anchors.right: parent.right
+    anchors.top: parent.top
+    text: mochila y banco
+
+  UIWidget
+    id: lista
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: titulo.bottom
+    margin-top: 6
+    height: 10
+    layout:
+      type: grid
+      cell-size: 146 22
+      cell-spacing: 4
+      flow: true
+      fit-children: true
+
+ObraMaterial < UIWidget
+  size: 146 22
+  phantom: true
+
+  UIItem
+    id: icono
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    size: 20 20
+    virtual: true
+    phantom: true
+    draggable: false
+
+  Label
+    id: nombre
+    anchors.left: icono.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    ttf-font: geist
+    ttf-font-size: 12
+    color: #E2E5E6
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: cuenta
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 4
+    ttf-font: geistmono
+    ttf-font-size: 12
+    color: #E2E5E6
+    text-auto-resize: true
+    phantom: true
+
+ObraBarra < ObraPanel
+  height: 48
+  padding: 9 10 9 10
+  layout:
+    type: horizontalBox
+    spacing: 6
+    fit-children: true
+
+ObraAviso < ObraPanel
+  height: 30
+  padding: 6 12 6 12
+
+  ObraTexto
+    id: texto
+    anchors.centerIn: parent
+
+ObraFicha < ObraPanel
+  width: 250
+  height: 40
+  phantom: true
+  padding: 8 10 8 10
+
+  ObraTitulo
+    id: titulo
+    anchors.left: parent.left
+    anchors.top: parent.top
+    ttf-font-size: 12
+
+  ObraSecundario
+    id: estado
+    anchors.right: parent.right
+    anchors.top: parent.top
+
+  ObraSecundario
+    id: texto
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: titulo.bottom
+    margin-top: 4
+    text-wrap: true
+    text-auto-resize: true

@@ -1,0 +1,9 @@
+Module
+  name: game_obra
+  description: OT-MMO - modo construcción de los lotes: catálogo, vista previa, rejilla, derribar y terminar
+  author: Equipo OT-MMO
+  website: https://valdren-online.com
+  sandboxed: true
+  scripts: [ game_obra ]
+  @onLoad: obraController:init()
+  @onUnload: obraController:terminate()
