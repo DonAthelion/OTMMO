@@ -27,7 +27,7 @@ ImCritico < UIWidget
     ttf-stroke-width: 2
     ttf-stroke-color: $otmmo-bg
     color: $otmmo-accent
-    text: Crítico
+    text: CRITICAL!
     phantom: true
 
   Label
