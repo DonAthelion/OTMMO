@@ -19,6 +19,10 @@ function controllerNpcTrader:onGameStart()
     self.legacyMode = not g_game.getFeature(GameNpcWindowRedesign)
     if self:isLegacyMode() then
         self:legacy_init()
+    else
+        -- VALDREN (12-nov): se escucha a los NPC toda la sesión, no solo con la ventana abierta: el saludo puede llegar
+        -- antes que el aviso que la abre (npc_dialog.lua lo guarda y lo pinta al montarla).
+        self:connectNpcTalkEvent()
     end
 
     self:registerEvents(g_game, {
@@ -89,6 +93,7 @@ function controllerNpcTrader:onTerminate()
         self:legacy_terminate()
     else
         self:onCloseNpcTrade()
+        self:disconnectNpcTalkEvent()
     end
 end
 
@@ -97,6 +102,7 @@ function controllerNpcTrader:onGameEnd()
         self:legacy_hide()
     else
         self:onCloseNpcTrade()
+        self:disconnectNpcTalkEvent()
     end
 end
 
@@ -105,7 +111,7 @@ function controllerNpcTrader:onCloseNpcTrade()
     if self:isLegacyMode() then
         self:legacy_hide()
     else
-        self:disconnectNpcTalkEvent()
+        if self.olvidarConversacion then self:olvidarConversacion() end -- la siguiente empieza limpia
         if controllerNpcTrader.ui and controllerNpcTrader.ui:isVisible() then
             controllerNpcTrader:unloadHtml()
         end

@@ -106,12 +106,35 @@ function controllerNpcTrader:onConsoleTextClicked(widget, text)
     end
 end
 
+-- VALDREN (12-nov): lo dicho en la conversación se guarda aquí además de pintarse. La ventana se rehace (o se vuelve a
+-- inicializar: el servidor manda los botones otra vez) y antes eso vaciaba la pestaña Conversación; y el saludo puede
+-- llegar ANTES de que la ventana exista (en el navegador casi siempre). Al montar la ventana se vuelve a pintar lo
+-- guardado desde que empezó esta conversación (con un margen para el saludo que se adelantó).
+local MARGEN_SALUDO = 800 -- ms antes de abrirse la ventana que aún cuentan como esta conversación
+local historial = {} -- { t = ms, npc = nombre del NPC o nil si lo dijo el jugador, entry = ... }
+local desde = 0 -- ms: principio de la conversación en curso
+
+local function recordarLinea(npc, entry)
+    historial[#historial + 1] = { t = g_clock.millis(), npc = npc, entry = entry }
+    if #historial > 80 then table.remove(historial, 1) end
+end
+
+function controllerNpcTrader:olvidarConversacion()
+    historial = {}
+end
+
 function controllerNpcTrader:cloneConsoleMessages()
     local consoleBuffer = self:findWidget("#consoleBuffer")
 
     if consoleBuffer then
         consoleBuffer:destroyChildren()
         self:ensureDialogHeader(consoleBuffer)
+        for _, h in ipairs(historial) do
+            -- lo del jugador, y lo de ESTE NPC (otro que hable cerca tiene su propia conversación)
+            if h.t >= desde and (h.npc == nil or h.npc == self.creatureName or self.creatureName == 'Unknown') then
+                createDialogLabel(consoleBuffer, h.entry)
+            end
+        end
     end
 end
 
@@ -126,6 +149,7 @@ function controllerNpcTrader:setupWindowDragBehavior()
     end
     dragHandle:setDraggable(true)
     dragHandle.onDragEnter = function(widget, mousePos)
+        self.ui.npcArrastrando = true
         return self.ui:onDragEnter(mousePos)
     end
     dragHandle.onDragMove = function(widget, mousePos, mouseMoved)
@@ -136,6 +160,8 @@ function controllerNpcTrader:setupWindowDragBehavior()
         -- VALDREN: signalcall y no self.ui:onDragLeave(): OtmmoVentanas.recordar (connect) lo convierte en una lista
         -- de manejadores, y así también corre el que guarda la posición.
         signalcall(self.ui.onDragLeave, self.ui, droppedWidget, mousePos)
+        self.ui.npcArrastrando = nil
+        self.ui.npcSitio = { x = self.ui:getX(), y = self.ui:getY(), w = self.ui:getWidth(), h = self.ui:getHeight() }
         return true
     end
 end
@@ -289,6 +315,12 @@ function controllerNpcTrader:initNpcWindow(creature, buttons)
         return
     end
     self:connectNpcTalkEvent()
+    -- ¿sigue la misma conversación? (el servidor repite este aviso con la ventana abierta: botones nuevos)
+    local abierta = self.ui and not self.ui:isDestroyed() and self.ui:isVisible()
+    local mismo = abierta and creature and self.creatureId == creature:getId()
+    if not mismo then
+        desde = g_clock.millis() - MARGEN_SALUDO
+    end
     self.widthConsole = self.DEFAULT_CONSOLE_WIDTH
     self.isTradeOpen = false
     if creature then
@@ -307,13 +339,34 @@ function controllerNpcTrader:initNpcWindow(creature, buttons)
     self:setupWindowDragBehavior()
     self:montarCabecera()
     -- VALDREN: recuerda dónde la dejó el jugador (corelib/ui/ventanas.lua; se guarda al soltar la cabecera)
-    if OtmmoVentanas and self.ui then
+    if OtmmoVentanas and self.ui and not self.ui.npcVigilada then
         OtmmoVentanas.recordar(self.ui, 'npc', { controles = false })
-        -- el motor HTML centra la ventana (placement="center") después de crearla: se recoloca un instante después
+        -- 12-nov: el motor HTML vuelve a CENTRAR la ventana (placement="center") cada vez que recalcula su maqueta: al
+        -- crearla (uno o varios cuadros después: en el navegador más de los 50 ms que se esperaban antes) y cuando
+        -- cambia el ancho enlazado (abrir el comercio). En vez de adivinar cuándo, se vigila: si la ventana se mueve
+        -- sin que el jugador la arrastre, vuelve a su sitio guardado. Sin sitio guardado se queda centrada.
         local ui = self.ui
-        scheduleEvent(function()
-            if ui and not ui:isDestroyed() and ui:isVisible() then OtmmoVentanas.aplicar(ui) end
-        end, 50)
+        ui.npcVigilada = true
+        local function recolocar()
+            if ui:isDestroyed() or not ui:isVisible() or ui.npcArrastrando then return end
+            -- desde el sitio GUARDADO y encajada en la pantalla: con el comercio abierto (más ancha) se corre lo justo
+            -- para caber y al cerrarlo vuelve a donde estaba
+            if OtmmoVentanas.aplicar(ui) then
+                ui.npcSitio = { x = ui:getX(), y = ui:getY(), w = ui:getWidth(), h = ui:getHeight() }
+            end
+        end
+        connect(ui, { onGeometryChange = function(w)
+            if w.npcArrastrando or w.npcPendiente then return end
+            local s = w.npcSitio
+            if s and s.x == w:getX() and s.y == w:getY() and s.w == w:getWidth() and s.h == w:getHeight() then return end
+            w.npcPendiente = true -- una vez por cuadro, fuera de la maqueta en curso
+            addEvent(function()
+                w.npcPendiente = nil
+                recolocar()
+            end)
+        end })
+        recolocar()
+        scheduleEvent(recolocar, 50)
     end
     local creatureOutfit = self:findWidget("#creatureOutfit")
     if creatureOutfit then
@@ -361,33 +414,40 @@ function controllerNpcTrader:onConsoleKeyPress(event)
 end
 
 function onNpcTalk(name, level, mode, text, channelId, creaturePos)
-    if not controllerNpcTrader.ui or not controllerNpcTrader.ui:isVisible() then
+    if mode ~= MessageModes.NpcTo and mode ~= MessageModes.NpcFrom and mode ~= MessageModes.NpcFromStartBlock then
         return
     end
+    local color = mode == MessageModes.NpcTo and PLAYER_TEXT_COLOR or NPC_TEXT_COLOR
+    local fullText = text
+    if mode == MessageModes.NpcFrom or mode == MessageModes.NpcFromStartBlock then
+        fullText = name .. " dice: " .. text
+    elseif mode == MessageModes.NpcTo then
+        fullText = name .. ": " .. text
+    end
+    local entry = {
+        text = fullText,
+        color = color,
+        name = mode == MessageModes.NpcTo and g_game.getCharacterName() or name,
+        clickable = true
+    }
+    if getHighlightedText then
+        entry.coloredData = getHighlightedText(fullText, color, KEYWORD_COLOR)
+    end
+    -- se guarda siempre (la ventana puede no existir todavía: cloneConsoleMessages lo pinta al montarla)
+    recordarLinea(mode ~= MessageModes.NpcTo and name or nil, entry)
 
-    if mode == MessageModes.NpcTo or mode == MessageModes.NpcFrom or mode == MessageModes.NpcFromStartBlock then
-        local consoleBuffer = controllerNpcTrader:findWidget("#consoleBuffer")
-        if consoleBuffer then
-            controllerNpcTrader:ensureDialogHeader(consoleBuffer)
-            local color = mode == MessageModes.NpcTo and PLAYER_TEXT_COLOR or NPC_TEXT_COLOR
-            local fullText = text
-            if mode == MessageModes.NpcFrom or mode == MessageModes.NpcFromStartBlock then
-                fullText = name .. " dice: " .. text
-            elseif mode == MessageModes.NpcTo then
-                fullText = name .. ": " .. text
-            end
-            local entry = {
-                text = fullText,
-                color = color,
-                name = mode == MessageModes.NpcTo and g_game.getCharacterName() or name,
-                clickable = true
-            }
-            if getHighlightedText then
-                entry.coloredData = getHighlightedText(fullText, color, KEYWORD_COLOR)
-            end
-            createDialogLabel(consoleBuffer, entry)
-            controllerNpcTrader:enfocarEntrada()
-        end
+    local c = controllerNpcTrader
+    if not c.ui or c.ui:isDestroyed() or not c.ui:isVisible() then
+        return
+    end
+    if mode ~= MessageModes.NpcTo and name ~= c.creatureName and c.creatureName ~= 'Unknown' then
+        return -- otro NPC hablando cerca: no es esta conversación
+    end
+    local consoleBuffer = c:findWidget("#consoleBuffer")
+    if consoleBuffer then
+        c:ensureDialogHeader(consoleBuffer)
+        createDialogLabel(consoleBuffer, entry)
+        c:enfocarEntrada()
     end
 end
 
