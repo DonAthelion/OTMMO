@@ -106,6 +106,17 @@ function controllerNpcTrader:onGameEnd()
     end
 end
 
+-- VALDREN (12-nov): la X y Esc se despiden del NPC («bye»). Antes solo cerraban la ventana y el NPC seguía en
+-- conversación: lo escrito salía solo en el chat de abajo y saludar no reabría la ventana hasta que el NPC te soltaba.
+-- onConsoleTextClicked("bye") lo manda y cierra; cuando cierra el servidor (el NPC se despide) se sigue usando onCloseNpcTrade.
+function controllerNpcTrader:cerrarDespidiendo()
+    if not self:isLegacyMode() and self.ui and self.ui:isVisible() then
+        self:onConsoleTextClicked("bye")
+    else
+        self:onCloseNpcTrade()
+    end
+end
+
 function controllerNpcTrader:onCloseNpcTrade()
     modules.game_misiones.cerrarNpcMisiones()
     if self:isLegacyMode() then
