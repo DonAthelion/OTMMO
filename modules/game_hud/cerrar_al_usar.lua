@@ -12,6 +12,7 @@ CERRAR_AL_USAR = {
     [3483] = 'caña de junco', [9306] = 'caña de fresno / ribera', [29950] = 'caña de raíz / de la Puerta',
     [36605] = 'caña de basalto', [60297] = 'caña dorada',
     [650] = 'regadera', -- granjas (server/scripts/granjas/huerta.lua)
+    [8827] = 'Piedra de Hogar', -- server/scripts/hogar.lua (12-nov: que se vea la carga)
 }
 
 local originales = {}
