@@ -775,6 +775,14 @@ local function pintarRutaSuelo(d, p)
                 if i <= 32 then rutaPuntos[#rutaPuntos + 1] = {x=x,y=y,z=p.z} end
             end
         end
+        -- 12-nov: sin camino (objetivo lejos: el cliente solo conoce las casillas cercanas), puntos en línea recta hacia él
+        if #rutaPuntos == 0 then
+            local dx, dy = d.x - p.x, d.y - p.y
+            local n = math.max(math.abs(dx), math.abs(dy))
+            for i = 1, math.min(n, 32) do
+                rutaPuntos[#rutaPuntos + 1] = { x = p.x + math.floor(dx * i / n + 0.5), y = p.y + math.floor(dy * i / n + 0.5), z = p.z }
+            end
+        end
     end
     local area = mapa:getRect()
     for i, pos in ipairs(rutaPuntos) do
@@ -852,10 +860,9 @@ local function marcarMundo(d, p)
         return
     end
     quitarBaliza()
-    if not dentro then
-        local k = math.min(VISTA_X / math.max(math.abs(dx), 0.001), VISTA_Y / math.max(math.abs(dy), 0.001))
-        x, y = p.x + math.floor(dx * k + 0.5), p.y + math.floor(dy * k + 0.5)
-    end
+    -- 12-nov (pedido del usuario): fuera de la vista ya no va la flecha del borde con su aro; la ruta la marcan solo
+    -- los puntos del suelo (pintarRutaSuelo), como antes.
+    if not dentro then return quitarFlecha() end
     local clave = x .. ':' .. y .. ':' .. p.z
     if clave ~= mundo.clave then
         quitarFlecha()
