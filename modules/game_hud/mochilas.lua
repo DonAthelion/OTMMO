@@ -649,6 +649,9 @@ end
 -- Organizar (lo hace el servidor) -----------------------------------------------------------------------------------------
 function MC.organizar()
     if not espalda() then return aviso('Primero lleva una mochila en la espalda.') end
+    -- con un intercambio abierto Canary lo cancelaria al mover el objeto ofrecido (y el otro jugador lo ve): no se hace
+    local pt = modules.game_playertrade
+    if pt and pt.tradeWindow then return aviso('Cierra la ventana de intercambio antes de organizar.') end
     local ks = {} -- los puestos 2-5 en el orden de la barra que ve el jugador
     for n = 2, 1 + #orden do
         local k = puestoCanonico(n)
@@ -658,7 +661,7 @@ function MC.organizar()
 end
 
 -- La respuesta, unos segundos en el propio botón (en el inventario nuevo la ventana tapa la línea de estado).
-local RESULTADO = { ['1'] = 'Organizado', combate = 'En combate', espera = 'Espera', nada = 'Vacío', ignoradas = 'Ignoradas',
+local RESULTADO = { ['1'] = 'Organizado', combate = 'En combate', espera = 'Espera', nada = 'Vacío', ignoradas = 'Ignoradas', lleno = 'Sin sitio',
     mochila = 'Sin mochila', error = 'No se pudo' }
 local avisoBoton = nil
 local function avisarEnBoton(clave, bien)

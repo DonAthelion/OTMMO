@@ -351,10 +351,10 @@ local CONTENEDORES = {
     ["golden backpack"] = "mochila dorada",
     ["camouflage backpack"] = "mochila de camuflaje",
     ["locker"] = "taquilla",
-    ["depot chest"] = "cofre del dep\243sito",
-    ["your inbox"] = "buz\243n de entrada",
+    ["depot chest"] = "cofre del almac\233n",
+    ["your inbox"] = "buz\243n de entregas",
     ["store inbox"] = "buz\243n de la tienda",
-    ["inbox"] = "buz\243n de entrada",
+    ["inbox"] = "buz\243n de entregas",
     ["quiver"] = "carcaj",
     ["red quiver"] = "carcaj rojo",
     ["blue quiver"] = "carcaj azul",
@@ -366,7 +366,8 @@ function traducirContenedor(nombre)
         return nombre
     end
     local n = nombre:lower()
-    return CONTENEDORES[n] or (n:match('^depot box') and 'caj\243n del dep\243sito') or nombre
+    local caja = nombre:match('^[Dd]epot box (%u+)$')
+    return CONTENEDORES[n] or (caja and ('caja ' .. caja)) or (n:match('^depot box') and 'caj\243n del dep\243sito') or nombre
 end
 
 function traducirServidor(text)

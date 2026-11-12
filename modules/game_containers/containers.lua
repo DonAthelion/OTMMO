@@ -1,5 +1,35 @@
 containerSettings = nil
 
+-- OT-MMO (12-nov): los sprites de la taquilla traen el rotulo en ingles dibujado (DEPOT, MAIL, STASH): no es texto y no
+-- se puede traducir. Se tapa la placa con una etiqueta en espanol (fantasma: los clics pasan al objeto) y la despensa
+-- (stashMoving = false en el servidor) no se muestra. y = donde cae la placa en la casilla de 34 px.
+local ROTULOS = { [3502] = { 'Cofre', 11 }, [12902] = { 'Buz\243n', 9 }, [28750] = false }
+local function rotuloEs(w, item)
+    local r = item and ROTULOS[item:getId()]
+    local et = w:getChildById('rotuloEs')
+    if r == false then w:setVisible(false) return end
+    w:setVisible(true)
+    if not r then
+        if et then et:setVisible(false) end
+        return
+    end
+    if not et then
+        et = g_ui.createWidget('UILabel', w)
+        et:setId('rotuloEs')
+        et:setPhantom(true)
+        et:setFont('small-9px')
+        et:setTextAlign(AlignCenter)
+        et:setBackgroundColor('#34363c')
+        et:setColor('#d8d8d8')
+        et:setSize({ width = 28, height = 9 })
+        et:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+        et:addAnchor(AnchorTop, 'parent', AnchorTop)
+    end
+    et:setMarginTop(r[2])
+    et:setText(r[1])
+    et:setVisible(true)
+end
+
 function init()
     g_ui.importStyle('container')
 
@@ -602,6 +632,7 @@ function sortContainerItems(container, sortMode)
             if itemWidget then
                 -- Set the visual item (this doesn't change the actual container data)
                 itemWidget:setItem(itemData.item)
+                rotuloEs(itemWidget, itemData.item)
                 -- Preserve the original slot position for drag-and-drop operations
                 itemWidget.position = container:getSlotPosition(itemData.slot)
                 
@@ -745,6 +776,7 @@ function refreshContainerItems(container)
     for slot = 0, container:getCapacity() - 1 do
         local itemWidget = container.itemsPanel:getChildById('item' .. slot)
         itemWidget:setItem(container:getItem(slot))
+        rotuloEs(itemWidget, container:getItem(slot))
         ItemsDatabase.setRarityItem(itemWidget, container:getItem(slot))
         ItemsDatabase.setTier(itemWidget, container:getItem(slot))
         itemWidget:setShowDuration(g_game.getFeature(GameThingClock) and modules.client_options.getOption('showExpiryInContainers'))
@@ -1028,8 +1060,8 @@ function onContainerOpen(container, previousContainer)
     name = tm and tm.traducirContenedor and tm.traducirContenedor(name) or name
     name = name:sub(1, 1):upper() .. name:sub(2)
 
-    if name:len() > 14 then
-        name = name:sub(1, 14) .. "..."
+    if name:len() > 18 then
+        name = name:sub(1, 18) .. "..."
     end
 
     -- Set the title in the new miniwindowTitle element
@@ -1049,6 +1081,7 @@ function onContainerOpen(container, previousContainer)
         local itemWidget = g_ui.createWidget('Item', containerPanel)
         itemWidget:setId('item' .. slot)
         itemWidget:setItem(container:getItem(slot))
+        rotuloEs(itemWidget, container:getItem(slot))
         ItemsDatabase.setRarityItem(itemWidget, container:getItem(slot))
         ItemsDatabase.setTier(itemWidget, container:getItem(slot))
         itemWidget:setShowDuration(g_game.getFeature(GameThingClock) and modules.client_options.getOption('showExpiryInContainers'))
@@ -1165,6 +1198,7 @@ function onContainerUpdateItem(container, slot, item, oldItem)
     end
     local itemWidget = container.itemsPanel:getChildById('item' .. slot)
     itemWidget:setItem(item)
+    rotuloEs(itemWidget, item)
     ItemsDatabase.setRarityItem(itemWidget, item)
     ItemsDatabase.setTier(itemWidget, item)
     itemWidget:setShowDuration(g_game.getFeature(GameThingClock) and modules.client_options.getOption('showExpiryInContainers'))

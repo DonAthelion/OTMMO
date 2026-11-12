@@ -340,7 +340,8 @@ end
 
 local function pedirStats()
     local protocolo = g_game.getProtocolGame()
-    if protocolo and personaje and personaje:isVisible() then protocolo:sendExtendedOpcode(OPCODE, 'P') end
+    -- 12-nov: «PC» si no tenemos catálogo (cliente nuevo tras una caída: el servidor cree que ya lo mandó)
+    if protocolo and personaje and personaje:isVisible() then protocolo:sendExtendedOpcode(OPCODE, next(catalogo) and 'P' or 'PC') end
 end
 
 local function pintarFila(fila, col, v)
