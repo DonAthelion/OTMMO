@@ -5,8 +5,9 @@
 -- onClickStartPlaying (entergame.otui y entergame.lua).
 
 local ventana = nil
-local valido = { email = false, password = false, repetir = false }
+local valido = { email = false, password = false, repetir = false, llave = true }
 local pendiente = {}
+local requiereLlave = false -- Beta Cerrada: lo dice server/cuentas (getaccountcreationstatus -> BetaKeyRequired)
 
 -- Espejo de los tokens de data/styles/0-vars.otui (Lua no lee $otmmo-*)
 local OK, BORDE, TEXTO, TEXTO2 = '#52A674', '#39444C', '#E2E5E6', '#9AA7AE'
@@ -22,7 +23,8 @@ end
 
 local function actualizarBoton()
     if not ventana then return end
-    ventana.siguiente:setEnabled(valido.email and valido.password and valido.repetir and ventana.reglas:isChecked())
+    ventana.siguiente:setEnabled(valido.email and valido.password and valido.repetir and valido.llave
+        and ventana.reglas:isChecked())
 end
 
 -- Error de un campo: borde hp ($on del GameInput) y texto debajo. mensaje nil = sin error.
@@ -95,16 +97,52 @@ local function conectar()
 
     ventana.repetir.onTextChange = revisarRepetir
     ventana.reglas.onCheckChange = actualizarBoton
+
+    ventana.llaveCaja.llave.onTextChange = function(_, texto)
+        if not requiereLlave then return end
+        valido.llave = false
+        errorDe(ventana.llaveCaja.llave, ventana.llaveCaja.llaveError, nil)
+        actualizarBoton()
+        if #texto:trim() == 0 then return end
+        tras('llave', function()
+            post({ type = 'checkbetakey', BetaKey = texto }, function(r)
+                if not ventana or ventana.llaveCaja.llave:getText() ~= texto then return end
+                if not r then
+                    errorDe(ventana.llaveCaja.llave, ventana.llaveCaja.llaveError, tr('No se pudo contactar al servidor.'))
+                    return
+                end
+                valido.llave = r.IsValid == true
+                errorDe(ventana.llaveCaja.llave, ventana.llaveCaja.llaveError, not valido.llave and (r.errorMessage or tr('Llave no válida.')) or nil)
+                actualizarBoton()
+            end)
+        end)
+    end
+end
+
+-- Pregunta al servidor si hace falta llave (el interruptor se cambia en caliente desde el panel). Sin respuesta, no se
+-- enseña el campo: si luego hiciera falta, el servidor lo dice al crear.
+local function consultarLlave()
+    post({ type = 'getaccountcreationstatus' }, function(r)
+        if not ventana then return end
+        requiereLlave = r and r.BetaKeyRequired == true or false
+        ventana.llaveCaja:setVisible(requiereLlave)
+        valido.llave = not requiereLlave
+        actualizarBoton()
+        local campo = ventana.llaveCaja.llave
+        if requiereLlave and #campo:getText() > 0 then campo.onTextChange(campo, campo:getText()) end
+    end)
 end
 
 function createWidgetAccount()
     if not ventana then
         ventana = g_ui.displayUI('createAccount')
-        valido = { email = false, password = false, repetir = false }
+        valido = { email = false, password = false, repetir = false, llave = true }
+        requiereLlave = false
         for _, fila in ipairs(ventana.requisitos:getChildren()) do
             fila:getChildById('texto'):setText(fila.etiqueta)
         end
         conectar()
+        consultarLlave()
     end
     EnterGame.hide()
     ventana:show()
@@ -138,9 +176,10 @@ end
 function onClickStartPlaying()
     if not ventana or not ventana.siguiente:isEnabled() then return end
     local email, clave = ventana.email:getText():trim():lower(), ventana.password:getText()
+    local llave = requiereLlave and ventana.llaveCaja.llave:getText():trim() or nil
     ventana:hide()
     CrearPersonaje.abrir({
-        modo = 'cuenta', email = email, password = clave,
+        modo = 'cuenta', email = email, password = clave, llave = llave,
         alVolver = function()
             if ventana then
                 ventana:show()

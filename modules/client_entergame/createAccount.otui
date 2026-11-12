@@ -1,6 +1,6 @@
 // OT-MMO (22-oct): «Crear cuenta» con los componentes base, misma familia que «Iniciar sesión».
 // Columna única con layout vertical (fit-children): el alto sale del contenido, no se ajusta a mano.
-// Solo email y contraseña; «Siguiente» abre la pantalla de crear personaje (crearPersonaje.lua).
+// Solo email y contraseña (y la llave de Beta Cerrada si el servidor la pide); «Siguiente» abre la pantalla de crear personaje (crearPersonaje.lua).
 Requisito < UIWidget
   height: 16
   margin-top: 4
@@ -32,6 +32,29 @@ MainWindow
     fit-children: true
   @onEscape: toggleCreateAccount(true)
   @onEnter: onClickStartPlaying()
+
+  // Beta Cerrada (12-nov): solo se ve si server/cuentas responde BetaKeyRequired (interruptor del panel, /beta).
+  UIWidget
+    id: llaveCaja
+    visible: false
+    margin-bottom: 12
+    layout:
+      type: verticalBox
+      fit-children: true
+
+    FieldLabel
+      !text: tr('Llave de Beta Cerrada')
+
+    GameInput
+      id: llave
+      margin-top: 4
+      max-length: 32
+      placeholder: VALD-XXXX-XXXX
+
+    FieldError
+      id: llaveError
+      visible: false
+      margin-top: 4
 
   FieldLabel
     !text: tr('Email')

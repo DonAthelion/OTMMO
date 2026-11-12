@@ -383,7 +383,7 @@ function CrearPersonaje.sugerir()
     end)
 end
 
--- opts = { modo = 'cuenta'|'personaje', email, password, cupo = 'Personaje 2 de 2', alCrear = fn(), alVolver = fn() }
+-- opts = { modo = 'cuenta'|'personaje', email, password, llave (Beta Cerrada, opcional), cupo = 'Personaje 2 de 2', alCrear = fn(), alVolver = fn() }
 function CrearPersonaje.abrir(opts)
     CrearPersonaje.cerrar()
     opciones = opts
@@ -473,7 +473,7 @@ function CrearPersonaje.crear()
     boton:disable()
     post({
         type = o.modo == 'cuenta' and 'createaccountandcharacter' or 'createcharacter',
-        EMail = o.email, Password = o.password,
+        EMail = o.email, Password = o.password, BetaKey = o.llave, -- llave de Beta Cerrada (solo modo 'cuenta')
         CharacterName = nombre, CharacterSex = sexo, CharacterVocation = elegida.id, CharacterRace = raza.id,
         CharacterProfession = oficio.id,
         LookType = atuendos()[look.atuendo][1],
