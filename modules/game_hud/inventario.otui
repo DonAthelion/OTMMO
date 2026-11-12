@@ -202,6 +202,19 @@ RanuraMochilaNueva < GameItemSlot
     color: $otmmo-text
     phantom: true
 
+  // 12-nov: mochila que «Organizar» no toca (clic derecho en la casilla)
+  UIWidget
+    id: candado
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: -5
+    margin-right: -5
+    size: 10 10
+    image-source: images/inv/candado
+    image-color: $otmmo-text-2
+    phantom: true
+    visible: false
+
 BarraMochilasNueva < UIWidget
   id: barraMochilas
   anchors.top: pestanas.bottom
@@ -225,6 +238,17 @@ BarraMochilasNueva < UIWidget
     RanuraMochilaNueva
     RanuraMochilaNueva
     RanuraMochilaNueva
+
+  // 12-nov: «Organizar» (lo hace el servidor, server/scripts/organizar.lua); a la derecha de las mochilas
+  AccionInventario
+    id: organizar
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 8
+    width: 116
+    text: Organizar
+    icon: images/inv/organizar
+    tooltip: Junta los montones y ordena tus mochilas por tipo y nombre
 
   TextEdit
     id: buscar

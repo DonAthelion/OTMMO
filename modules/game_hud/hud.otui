@@ -196,6 +196,18 @@ RanuraMochila < GameItemSlotLarge
     color: $otmmo-text
     phantom: true
 
+  UIWidget
+    id: candado
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 2
+    margin-right: 2
+    size: 10 10
+    image-source: images/inv/candado
+    image-color: $otmmo-text-2
+    phantom: true
+    visible: false
+
 BarraMochilas < UIWidget
   id: barraMochilas
   anchors.top: parent.top
@@ -224,8 +236,9 @@ BarraMochilas < UIWidget
     id: buscar
     anchors.top: ranuras.bottom
     anchors.left: parent.left
-    anchors.right: parent.right
+    anchors.right: organizar.left
     margin-top: 8
+    margin-right: 6
     height: 26
     padding-left: 8
     padding-right: 26
@@ -248,6 +261,76 @@ BarraMochilas < UIWidget
     cursor: pointer
     $hover:
       color: $otmmo-text
+
+  // 12-nov: «Organizar» (lo hace el servidor, server/scripts/organizar.lua)
+  GameIconButton
+    id: organizar
+    anchors.right: parent.right
+    anchors.top: ranuras.bottom
+    margin-top: 8
+    size: 26 26
+    icon: images/inv/organizar
+    tooltip: Organizar: junta los montones y ordena tus mochilas por tipo y nombre
+
+// 12-nov: barra de mochilas del HUD (mochilas.lua), abajo a la derecha sobre el micromenú, como las bolsas de WoW. Las
+// mismas 5 mochilas que la barra del inventario; solo con el inventario combinado y mientras el inventario está cerrado.
+RanuraMochilaHud < GameItemSlot
+  size: 40 40
+  padding: 4
+  border-width: 1
+  border-color: $otmmo-border-hover
+
+  Label
+    id: mas
+    anchors.centerIn: parent
+    text: +
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-lg
+    color: $otmmo-text-2
+    text-auto-resize: true
+    phantom: true
+    visible: false
+
+  GameNumber
+    id: cuenta
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-bottom: -5
+    ttf-font-size: $otmmo-size-xs
+    ttf-stroke: 1 #10161C
+    color: $otmmo-text
+    phantom: true
+
+  UIWidget
+    id: candado
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: -2
+    margin-right: -2
+    size: 10 10
+    image-source: images/inv/candado
+    image-color: $otmmo-text-2
+    phantom: true
+    visible: false
+
+BarraMochilasHud < GameHudPanel
+  id: barraMochilasHud
+  size: 226 50
+  padding: 5
+  visible: false
+
+  Panel
+    id: ranuras
+    anchors.fill: parent
+    layout:
+      type: horizontalBox
+      spacing: 4
+
+    RanuraMochilaHud
+    RanuraMochilaHud
+    RanuraMochilaHud
+    RanuraMochilaHud
+    RanuraMochilaHud
 
 // Fila de stat (Armadura 34 +6): etiqueta, lo que pone el equipo en verde y el total en Geist Mono. Tooltip: base + equipo.
 FilaStat < Panel

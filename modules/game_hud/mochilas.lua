@@ -15,9 +15,20 @@
 --     la casilla k corre las de detrás, quitar las devuelve). Si una bolsa sale de la mochila 1, su contenedor se cierra.
 --   · Si la mochila 1 lleva más de 4 bolsas, la quinta y siguientes son objetos normales en la cuadrícula (clic derecho
 --     las abre en su ventana de siempre).
+-- 12-nov:
+--   · Barra del HUD (abajo a la derecha, sobre el micromenú, como las bolsas de WoW): las mismas 5 casillas, siempre a la
+--     vista con el inventario combinado y oculta mientras el inventario está abierto. Por eso las bolsas se abren (ocultas)
+--     al entrar aunque no se abra el inventario. Soltar en una mochila = meterlo dentro, el montón entero sin diálogo; en el
+--     «+», solo mochilas (soltarEnBarra, la misma regla que la barra del inventario). Clic = abrir el inventario con esa
+--     mochila resaltada.
+--   · «Organizar» (botón de la barra del inventario): lo hace el servidor (server/scripts/organizar.lua, opcode 128).
+--     Clic derecho en una casilla de cualquiera de las dos barras: «Organizar: ignorar / incluir esta mochila» (la marca
+--     la guarda el servidor por personaje y por PUESTO canónico: 1 = espalda, 2-5 = las bolsas de la mochila 1 contadas
+--     desde la más antigua, aunque el jugador haya reordenado la barra a mano). Ignorada: candado y casilla atenuada.
 local PARA_TODOS = true -- 12-nov: abierto a todos (antes solo staff)
 local MAX_HIJAS = 4
 local BUSCAR_OP = 143 -- mismo opcode que game_hud (equipo.lua): «N|x,y,z;x,y,z...» pide nombres en español
+local ORGANIZAR_OP = 128 -- server/scripts/organizar.lua: «O|k,k...» organizar, «I|k|1/0» ignorar, «E» estado
 
 MochilasCombinadas = {}
 local MC = MochilasCombinadas
@@ -31,6 +42,10 @@ local resaltada = nil -- containerId (o 'raiz') cuyas casillas se resaltan al pa
 local nombres = {} -- [x:y:z:id] = nombre en español (respuesta «N» del servidor)
 local pedidosNombre = {} -- [x:y:z:id] = true: ya pedidos
 local ultimoModo = nil
+local barraHud = nil -- barra del HUD (abajo a la derecha)
+local ignoradas = 0 -- del servidor: bit k-1 = la mochila del puesto canónico k no se toca al organizar
+local estadoPedido = false
+local irA = nil -- clave de la sección a la que llevar la cuadrícula al abrir desde la barra del HUD
 -- Estilos de la barra, la tarjeta y las casillas, y alto de la tarjeta según sus casillas. El inventario nuevo
 -- (inventario.lua) pone los suyos; lo demás es igual en las dos ventanas.
 MC.estilo = { barra = 'BarraMochilas', bloque = 'BloqueBolsa', casilla = 'CasillaBolsa',
@@ -253,16 +268,23 @@ end
 -- Barra y buscador ------------------------------------------------------------------------------------------------------
 local function aviso(t) modules.game_textmessage.displayStatusMessage(t) end
 
-local function moverA(item, pos)
-    if item:getCount() > 1 then
+-- entero = el montón entero, sin el diálogo de cantidad (la barra del HUD).
+local function moverA(item, pos, entero)
+    if item:getCount() > 1 and not entero then
         modules.game_interface.moveStackableItem(item, pos)
     else
-        g_game.move(item, pos, 1)
+        g_game.move(item, pos, item:getCount())
     end
 end
 
--- Soltar algo en una casilla de la barra. n = 1..5; self.position = la mochila de esa casilla (nil si está vacía).
-local function soltarEnBarra(self, arrastrado, n)
+local function enviar(texto)
+    local protocolo = g_game.getProtocolGame()
+    if protocolo then protocolo:sendExtendedOpcode(ORGANIZAR_OP, texto) end
+end
+
+-- Soltar algo en una casilla de una barra (la del inventario o la del HUD). n = 1..5; self.position = la mochila de esa
+-- casilla (nil si está vacía); entero = mover el montón entero (HUD).
+local function soltarEnBarra(self, arrastrado, n, entero)
     local item = arrastrado and arrastrado.currentDragThing
     if not item or not item:isItem() then return false end
     -- de una casilla de la barra a otra: solo se reordena (no se mueve nada en el servidor)
@@ -280,7 +302,7 @@ local function soltarEnBarra(self, arrastrado, n)
         return true
     end
     if self.position then -- casilla con mochila: dentro de ella (el servidor manda)
-        moverA(item, self.position)
+        moverA(item, self.position, entero)
         return true
     end
     -- casilla vacía: solo mochilas
@@ -300,12 +322,88 @@ local function soltarEnBarra(self, arrastrado, n)
     return true
 end
 
+local function contenedorDe(n)
+    if n == 1 then return raiz end
+    local id = orden[n - 1]
+    return id and hijas[id] and hijas[id].c
+end
+
+-- Puesto canónico de la casilla n de la barra (el que usa el servidor): 1 = espalda; 2-5 = la k-1.ª bolsa de la mochila 1
+-- contando desde la última casilla (la más antigua), aunque el jugador haya reordenado la barra.
+local function puestoCanonico(n)
+    if n == 1 then return 1 end
+    local id = orden[n - 1]
+    if not id or not hijas[id] or not vivo(raiz) then return nil end
+    local k = 1
+    for s = raiz:getItemsCount() - 1, hijas[id].slot, -1 do
+        local it = raiz:getItem(s)
+        if it and it:isContainer() then k = k + 1 end
+    end
+    return k <= 1 + MAX_HIJAS and k or nil
+end
+
+local function esIgnorada(k) return k ~= nil and math.floor(ignoradas / 2 ^ (k - 1)) % 2 == 1 end
+
+local function pedirEstado()
+    if estadoPedido then return end
+    estadoPedido = true
+    enviar('E')
+end
+
+-- Clic derecho en una casilla de una barra: mirar y ignorar / incluir al organizar.
+local function menuRanura(w, n, pos)
+    local item = w:getItem()
+    if not item then return false end
+    local k = puestoCanonico(n)
+    local menu = g_ui.createWidget('PopupMenu')
+    menu:setGameMenu(true)
+    menu:addOption('Mirar', function() g_game.look(item) end)
+    if k then
+        local ign = esIgnorada(k)
+        menu:addSeparator()
+        menu:addOption(ign and 'Organizar: incluir esta mochila' or 'Organizar: ignorar esta mochila', function()
+            enviar(string.format('I|%d|%d', k, ign and 0 or 1))
+        end)
+    end
+    menu:display(pos)
+    return true
+end
+
+-- Lo común a las casillas de las dos barras: soltar, clic derecho y (HUD) clic para abrir el inventario.
+local function cablearRanura(w, n, hud)
+    w.barraN = n
+    w.onDrop = function(self, arrastrado)
+        self:setBorderWidth(1)
+        if not hud then resaltada = nil end
+        return soltarEnBarra(self, arrastrado, n, hud)
+    end
+    w.onMouseRelease = function(self, pos, boton)
+        if self.huboArrastre then self.huboArrastre = false return false end
+        if boton == MouseRightButton and self:containsPoint(pos) then return menuRanura(self, n, pos) end
+        if hud and boton == MouseLeftButton and self:containsPoint(pos) then
+            MC.abrirEn(n)
+            return true
+        end
+        return UIItem.onMouseRelease(self, pos, boton)
+    end
+    w.onDragEnter = function(self, pos)
+        self.huboArrastre = true
+        return UIItem.onDragEnter(self, pos)
+    end
+    w.onDragLeave = function(self, soltado, pos)
+        local r = UIItem.onDragLeave(self, soltado, pos)
+        self:setBorderWidth(1)
+        scheduleEvent(function() if not self:isDestroyed() then self.huboArrastre = false end end, 100)
+        return r
+    end
+end
+
 local function crearBarra(personaje)
     barra = g_ui.createWidget(MC.estilo.barra, personaje)
+    if barra.organizar then barra.organizar.onClick = function() MC.organizar() end end
     for n = 1, 5 do
         local w = barra.ranuras:getChildByIndex(n)
-        w.barraN = n
-        w.onDrop = function(self, arrastrado) self:setBorderWidth(1) resaltada = nil return soltarEnBarra(self, arrastrado, n) end
+        cablearRanura(w, n, false)
         w.onHoverChange = function(self, hover)
             UIItem.onHoverChange(self, hover)
             self:setBorderWidth(1)
@@ -344,16 +442,11 @@ local function crearBarra(personaje)
     barra.limpiar.onClick = function() barra.buscar:setText('') end
 end
 
-local function contenedorDe(n)
-    if n == 1 then return raiz end
-    local id = orden[n - 1]
-    return id and hijas[id] and hijas[id].c
-end
-
-local function pintarBarra()
+-- Pinta una barra (la del inventario o la del HUD, hud = true): mochila, ocupadas/capacidad, «+», candado.
+local function pintarBarra(widget, hud)
     local b = espalda()
     for n = 1, 5 do
-        local w = barra.ranuras:getChildByIndex(n)
+        local w = widget.ranuras:getChildByIndex(n)
         local c = contenedorDe(n)
         local item, pos
         if n == 1 then
@@ -369,11 +462,16 @@ local function pintarBarra()
         local usadas = c and c:getItemsCount() or 0
         if n == 1 and c then usadas, cap = usadas - #orden, cap - #orden end
         w.cuenta:setText(c and string.format('%d/%d', usadas, cap) or '')
-        w:setBorderColor(item and OtmmoTheme.color.borderHover or OtmmoTheme.color.border)
-        w:setOpacity(item and 1 or 0.6)
+        local ign = item ~= nil and esIgnorada(puestoCanonico(n))
+        w:setBorderColor(item and not ign and OtmmoTheme.color.borderHover or OtmmoTheme.color.border)
+        w:setOpacity(item and (ign and 0.55 or 1) or 0.6)
+        if w.candado then w.candado:setVisible(ign) end
+        if hud and w.mas then w.mas:setVisible(item == nil) end
         if item then
-            w:setTooltip(string.format('Mochila %d%s\nSuelta aquí un objeto para meterlo dentro.%s', n,
-                n == 1 and ' (la de tu espalda)' or '', n > 1 and '\nArrástrala a otra casilla de la barra para ordenar.' or ''))
+            w:setTooltip(string.format('Mochila %d%s%s\nSuelta aquí un objeto para meterlo dentro.%s%s', n,
+                n == 1 and ' (la de tu espalda)' or '', ign and ' · Organizar la ignora' or '',
+                hud and '\nClic: abrir el inventario.' or (n > 1 and '\nArrástrala a otra casilla de la barra para ordenar.' or ''),
+                ign and '\nClic derecho: incluirla al organizar.' or '\nClic derecho: ignorarla al organizar.'))
         else
             w:setTooltip(n == 1 and 'Mochila 1: equipa una mochila en la espalda.' or string.format('Mochila %d: suelta aquí una mochila.', n))
         end
@@ -430,7 +528,8 @@ function MC.pintar(personaje)
     if not barra then crearBarra(personaje) end
     barra:show()
     MC.asegurar()
-    pintarBarra()
+    pedirEstado()
+    pintarBarra(barra, false)
     local panel = personaje.casillas
     panel:destroyChildren()
     local filtro = textoBuscar()
@@ -452,6 +551,7 @@ function MC.pintar(personaje)
         if vivo(hijas[id].c) then secciones[#secciones + 1] = { c = hijas[id].c, salta = {}, clave = id } end
     end
     local hayFiltro, coinciden = filtro ~= '', 0
+    local primera = {} -- [clave de la sección] = su primera casilla
     for _, s in ipairs(secciones) do
         for slot = 0, s.c:getCapacity() - 1 do
             if not s.salta[slot] then
@@ -460,6 +560,7 @@ function MC.pintar(personaje)
                 w.casillaBolsa = true
                 w:setItem(it)
                 w.position = s.c:getSlotPosition(slot)
+                primera[s.clave] = primera[s.clave] or w
                 total = total + 1
                 if it then
                     usadas = usadas + 1
@@ -496,7 +597,93 @@ function MC.pintar(personaje)
     bloque:setHeight(MC.estilo.alto(total))
     cab.cuenta:setText(hayFiltro and string.format('%d encontrados', coinciden) or string.format('%d/%d', usadas, total))
     if hayFiltro then pedirNombres(conNombre) end
+    if irA and primera[irA] then -- abierto desde la barra del HUD: la mochila elegida a la vista
+        local w = primera[irA]
+        irA = nil
+        scheduleEvent(function() -- su primera fila arriba del todo
+            if w:isDestroyed() or panel:isDestroyed() then return end
+            local sb = panel.verticalScrollBar
+            if sb then sb:setValue(sb:getValue() + w:getY() - panel:getPaddingRect().y) else panel:ensureChildVisible(w) end
+        end, 60)
+    end
     return usadas, total, oro
+end
+
+-- Barra del HUD ---------------------------------------------------------------------------------------------------------
+local function crearBarraHud(padre)
+    barraHud = g_ui.createWidget('BarraMochilasHud', padre)
+    barraHud:addAnchor(AnchorRight, 'parent', AnchorRight)
+    barraHud:addAnchor(AnchorBottom, 'micromenu', AnchorTop)
+    barraHud:setMarginRight(0)
+    barraHud:setMarginBottom(6)
+    for n = 1, 5 do cablearRanura(barraHud.ranuras:getChildByIndex(n), n, true) end
+end
+
+--- La pinta game_hud en cada repintado de la bolsa (también con la ventana cerrada). abierto = el inventario a la vista.
+function MC.pintarHud(abierto)
+    if barraHud and barraHud:isDestroyed() then barraHud = nil end
+    local padre = modules.game_interface.getRootPanel()
+    local mostrar = MC.activa() and g_game.isOnline() and not abierto and padre and padre:getChildById('micromenu') ~= nil
+    if not mostrar then
+        if barraHud then barraHud:hide() end
+        return
+    end
+    if not abierto then resaltada = nil end
+    if not barraHud then crearBarraHud(padre) end
+    MC.asegurar()
+    pedirEstado()
+    pintarBarra(barraHud, true)
+    barraHud:show()
+end
+
+--- Clic en una casilla de la barra del HUD: el inventario abierto (en su pestaña Inventario) con esa mochila resaltada.
+function MC.abrirEn(n)
+    local c = contenedorDe(n)
+    resaltada = c and vivo(c) and (n == 1 and 'raiz' or c:getId()) or nil
+    irA = resaltada
+    if InventarioNuevo and InventarioNuevo.irAInventario then InventarioNuevo.irAInventario() end
+    local ventana = modules.game_interface.getRootPanel():getChildById('personaje')
+    if ventana and not ventana:isVisible() then togglePersonaje() else HudBolsa.pintar() end
+end
+
+-- Organizar (lo hace el servidor) -----------------------------------------------------------------------------------------
+function MC.organizar()
+    if not espalda() then return aviso('Primero lleva una mochila en la espalda.') end
+    local ks = {} -- los puestos 2-5 en el orden de la barra que ve el jugador
+    for n = 2, 1 + #orden do
+        local k = puestoCanonico(n)
+        if k then ks[#ks + 1] = k end
+    end
+    enviar('O|' .. table.concat(ks, ','))
+end
+
+-- La respuesta, unos segundos en el propio botón (en el inventario nuevo la ventana tapa la línea de estado).
+local RESULTADO = { ['1'] = 'Organizado', combate = 'En combate', espera = 'Espera', nada = 'Vacío', ignoradas = 'Ignoradas',
+    mochila = 'Sin mochila', error = 'No se pudo' }
+local avisoBoton = nil
+local function avisarEnBoton(clave, bien)
+    local b = barra and not barra:isDestroyed() and barra.organizar
+    if not b or b:getText() == '' then return end -- el botón de solo ícono (vista combinada): basta el mensaje de estado
+    b.colorBase = b.colorBase or b:getColor()
+    removeEvent(avisoBoton)
+    b:setText(RESULTADO[clave] or RESULTADO.error)
+    b:setColor(bien and OtmmoTheme.color.accent or OtmmoTheme.color.hp)
+    avisoBoton = scheduleEvent(function()
+        avisoBoton = nil
+        if not b:isDestroyed() then b:setText('Organizar') b:setColor(b.colorBase) end
+    end, 2500)
+end
+
+--- Opcode 128 (lo registra game_hud): «E|máscara» de mochilas ignoradas; «R|1|n» organizado, «R|0|motivo» si no.
+function MC.alOpcode(protocolo, opcode, buffer)
+    local tipo, resto = buffer:match('^(%a)|?(.*)$')
+    if tipo == 'E' then
+        ignoradas = tonumber(resto) or 0
+        HudBolsa.pintar()
+    elseif tipo == 'R' then
+        local bien, motivo = resto:match('^(%d)|(.*)$')
+        avisarEnBoton(bien == '1' and '1' or motivo, bien == '1')
+    end
 end
 
 -- La vista cambió (opción o permiso): lo de la otra vista se suelta. Devuelve true si cambió.
@@ -509,6 +696,7 @@ function MC.revisarModo()
     if not activa then
         MC.soltar(false) -- la mochila 1 la adopta la vista clásica
         if barra then barra:hide() end
+        if barraHud then barraHud:hide() end
     end
     return true
 end
@@ -517,7 +705,9 @@ function MC.reiniciar()
     removeEvent(vigia) removeEvent(siguiente) vigia, siguiente = nil, nil
     hijas, orden, pedidos, raiz, resaltada, ultimoModo = {}, {}, {}, nil, nil, nil
     nombres, pedidosNombre = {}, {}
+    ignoradas, estadoPedido, irA = 0, false, nil
     if barra then barra:destroy() barra = nil end
+    if barraHud then barraHud:destroy() barraHud = nil end
 end
 
 function MC.barraAlta() return 88 end
@@ -528,5 +718,7 @@ function MC.estado()
     local t = { 'raiz=' .. (raiz and raiz:getId() or '-') }
     for i, id in ipairs(orden) do t[#t + 1] = string.format('%d:c%d@%d', i + 1, id, hijas[id].slot) end
     t[#t + 1] = 'pedidos=' .. #pedidos
+    t[#t + 1] = 'ignoradas=' .. ignoradas
+    t[#t + 1] = 'hud=' .. tostring(barraHud ~= nil and barraHud:isVisible())
     return table.concat(t, ' ')
 end

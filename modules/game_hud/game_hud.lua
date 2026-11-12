@@ -627,6 +627,7 @@ function togglePersonaje()
         personaje:hide()
         InventarioNuevo.alCerrar(personaje)
         acomodarDerecha()
+        programarPintado() -- vuelve la barra de mochilas del HUD
     else
         montarEquipo()
         personaje:show()
@@ -747,6 +748,7 @@ end
 
 local function pintarBolsas()
     refrescoProgramado = nil
+    MochilasCombinadas.pintarHud(bolsas ~= nil and bolsas:isVisible()) -- 12-nov: la barra de mochilas del HUD
     if not bolsas or not bolsas:isVisible() then return end
     local panel = bolsas.casillas
     -- 23-oct: no se rehace la cuadrícula con una casilla arrastrándose (se destruiría a medio arrastre y el ícono podía
@@ -1224,6 +1226,8 @@ function hudController:onInit()
     g_ui.importStyle('inventario')
     InventarioNuevo.iniciar()
     ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
+    -- 12-nov: «Organizar» y mochilas ignoradas (mochilas.lua, server/scripts/organizar.lua)
+    ProtocolGame.registerExtendedOpcode(128, function(...) MochilasCombinadas.alOpcode(...) end)
     connect(Container, { onOpen = onOpen, onClose = onClose, onSizeChange = onCambio, onUpdateItem = onCambio,
                          onAddItem = onAgregar, onRemoveItem = onQuitar })
     Keybind.new('Ventanas', 'Personaje', { [CHAT_MODE.ON] = '', [CHAT_MODE.OFF] = 'I' }, '')
@@ -1242,6 +1246,7 @@ function hudController:onTerminate()
     disconnect(Container, { onOpen = onOpen, onClose = onClose, onSizeChange = onCambio, onUpdateItem = onCambio,
                             onAddItem = onAgregar, onRemoveItem = onQuitar })
     ProtocolGame.unregisterExtendedOpcode(OPCODE)
+    ProtocolGame.unregisterExtendedOpcode(128)
     quitarCerrarAlUsar()
     InventarioNuevo.soltar()
     InventarioNuevo.terminar()
@@ -1309,11 +1314,17 @@ function hudController:onGameStart()
     -- (no se vacía «todos»: la mochila puede abrirse antes de onGameStart)
     scheduleEvent(montar, 300)
     scheduleEvent(montar, 1500) -- algunos módulos rehacen su panel al arrancar
+    -- 12-nov: la barra de mochilas del HUD necesita las bolsas abiertas (ocultas) aunque no se abra el inventario
+    scheduleEvent(function() if MochilasCombinadas.activa() then MochilasCombinadas.asegurar() programarPintado() end end, 1600)
     hudController:registerEvents(LocalPlayer, {
         onLevelChange = function() refrescarPersonaje() pedirStats() end,
         onFreeCapacityChange = function() pintarCarga() end, onTotalCapacityChange = function() pintarCarga() end,
         onHealthChange = function() InventarioNuevo.vitales(personaje) end, onManaChange = function() InventarioNuevo.vitales(personaje) end,
         onInventoryChange = function(_, slot)
+            if slot == InventorySlotBack and MochilasCombinadas.activa() then -- también con la ventana cerrada (HUD)
+                MochilasCombinadas.asegurar()
+                programarPintado()
+            end
             if not (bolsas and bolsas:isVisible()) then return end
             if slot == InventorySlotBack then asegurarMochila() end
             programarPintado() -- la comparación de los tooltips depende de lo equipado

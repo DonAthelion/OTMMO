@@ -337,6 +337,15 @@ function N.alternarPestana(id, soloAbrir)
     return true
 end
 
+--- La barra de mochilas del HUD (mochilas.lua) abre el inventario en la pestaña Inventario.
+function N.irAInventario()
+    if ventana and not ventana:isDestroyed() and N.es(ventana) and ventana:isVisible() then
+        if pestana ~= 'inventario' then N.pestana('inventario') end
+    else
+        pestana = 'inventario'
+    end
+end
+
 --- game_hud acaba de ocultar la ventana.
 function N.alCerrar(w)
     if N.es(w) then N.soltar() end
