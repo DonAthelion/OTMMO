@@ -95,7 +95,18 @@ ticks_t Platform::getFileModificationTime(std::string file)
 
 bool Platform::openUrl(std::string url, bool now)
 {
-    return true;
+    // OT-MMO (12-nov): en el navegador, pestaña nueva (antes no hacía nada). Solo http(s); sin «opener» para que la
+    // página abierta no pueda tocar la del juego. false si el navegador la bloqueó (ventana emergente): el Lua avisa.
+    if (url.find("http://") != 0 && url.find("https://") != 0)
+        url.insert(0, "https://");
+    // clang-format off
+    return MAIN_THREAD_EM_ASM_INT({
+        var w = window.open(UTF8ToString($0), '_blank');
+        if (!w) return 0;
+        try { w.opener = null; } catch (e) {}
+        return 1;
+    }, url.c_str()) == 1;
+    // clang-format on
 }
 
 bool Platform::openDir(std::string path, bool now)

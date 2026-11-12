@@ -799,7 +799,11 @@ function EnterGame.loginSuccess(requestId, jsonSession, jsonWorlds, jsonCharacte
         status = '',
         premDays = math.floor((premiumUntil - os.time()) / 86400),
         premiumUntil = premiumUntil, -- OT-MMO: fin del Portador de Luz (accounts.lastday), lo pinta characterlist.lua
-        subStatus = premiumUntil > os.time() and SubscriptionStatus.Premium or SubscriptionStatus.Free
+        subStatus = premiumUntil > os.time() and SubscriptionStatus.Premium or SubscriptionStatus.Free,
+        -- OT-MMO (12-nov): vínculo con Discord ({ ligado, nombre }), lo pinta characterlist.lua (pintarDiscord)
+        discord = type(session.discord) == 'table' and {
+            ligado = session.discord.ligado == true, nombre = utf8ACp1252(session.discord.nombre or ''),
+            desconocido = session.discord.desconocido == true } or nil,
     }
 
     -- set session key

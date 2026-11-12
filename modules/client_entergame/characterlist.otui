@@ -254,6 +254,79 @@ ValdrenVentana
       $pressed:
         text-offset: 0 1
 
+  // ---- Discord de la CUENTA (12-nov), a la derecha de la cabecera: «Discord: ligado (nombre)» o «sin ligar» con
+  // «Ligar Discord». characterlist.lua (pintarDiscord) usa session.discord del login; los botones van a server/cuentas.
+  UIWidget
+    id: cuentaDiscord
+    anchors.top: cuentaPortador.top
+    anchors.right: parent.right
+    size: 400 32
+    phantom: true
+    visible: false
+    layout:
+      type: horizontalBox
+      align-right: true
+      // sin «spacing»: con align-right el motor lo suma hacia el lado contrario; la separación va en margin-left
+
+    UIWidget
+      id: discordIcono
+      size: 15 17
+      fixed-size: true
+      image-source: /images/icons/icon_discord
+      image-smooth: true
+      image-color: #9AA7AE
+      phantom: true
+
+    Label
+      id: discordTitulo
+      margin-left: 6
+      text: Discord:
+      text-auto-resize: true
+      fixed-size: true
+      ttf-font: $otmmo-font
+      ttf-font-size: $otmmo-size-md
+      color: #9AA7AE
+      phantom: true
+
+    Label
+      id: discordEstado
+      margin-left: 4
+      text-auto-resize: true
+      fixed-size: true
+      ttf-font: $otmmo-font-strong
+      ttf-font-size: $otmmo-size-md
+      color: #9AA7AE
+      phantom: true
+
+    ValdrenBotonSec
+      id: discordLigar
+      !text: tr('Ligar Discord')
+      size: 104 26
+      fixed-size: true
+      margin-left: 10
+      visible: false
+      @onClick: CharacterList.ligarDiscord()
+
+    UIButton
+      id: discordActualizar
+      margin-left: 6
+      !text: tr('Actualizar')
+      !tooltip: tr('Volver a comprobar si tu cuenta ya está ligada')
+      text-auto-resize: true
+      fixed-size: true
+      padding-left: 4
+      padding-right: 4
+      ttf-font: $otmmo-font
+      ttf-font-size: $otmmo-size-sm
+      color: #9AA7AE
+      @onClick: CharacterList.actualizarDiscord()
+      $hover !disabled:
+        color: #E8D3A2
+      $pressed !disabled:
+        text-offset: 0 1
+      $disabled:
+        color: #9AA7AE66
+
   ValdrenLinea
     id: cuentaLinea
     anchors.top: cuentaPortador.bottom

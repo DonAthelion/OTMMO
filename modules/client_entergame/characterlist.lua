@@ -874,6 +874,97 @@ local function pintarPortador(account)
     end
 end
 
+-- Discord de la cuenta (12-nov): el login (server/login/login.py) manda session.discord = { ligado, nombre } (el nombre
+-- visible, nunca el id). «Ligar Discord» pide a server/cuentas (discordligar) un enlace de un solo uso a la web y lo
+-- abre en el navegador; se autentica con la llave de sesión del login, no con la contraseña, y el enlace no lleva
+-- ninguna de las dos. «Actualizar» vuelve a preguntar (discordestado) al volver de la web.
+local discordOcupado = false
+
+local function pintarDiscord(estado)
+    local panel = charactersWindow and charactersWindow:getChildById('cuentaDiscord')
+    if not panel then return end
+    if type(estado) ~= 'table' or estado.desconocido then
+        panel:setVisible(false) -- login viejo o la BD sin la tabla: mejor nada que un «sin ligar» falso
+        return
+    end
+    panel:setVisible(true)
+    local icono, texto = panel:getChildById('discordIcono'), panel:getChildById('discordEstado')
+    local ligar, actualizar = panel:getChildById('discordLigar'), panel:getChildById('discordActualizar')
+    if estado.ligado then
+        local nombre = tostring(estado.nombre or '')
+        if #nombre > 18 then nombre = nombre:sub(1, 16) .. '...' end -- cabe junto al Portador de Luz
+        texto:setText(nombre ~= '' and ('ligado (%s)'):format(nombre) or 'ligado')
+        texto:setColor('#C7A86B')
+        icono:setImageColor('#C7A86B')
+        ligar:setVisible(false)
+        actualizar:setVisible(false) -- ya no hay nada que esperar
+    else
+        texto:setText('sin ligar')
+        texto:setColor('#E2E5E6')
+        icono:setImageColor('#9AA7AE')
+        ligar:setVisible(true)
+        actualizar:setVisible(true)
+    end
+    ligar:setEnabled(not discordOcupado)
+    actualizar:setEnabled(not discordOcupado)
+    -- los textos cambian de ancho (text-auto-resize) después de colocarse: recolocar la fila en el siguiente cuadro
+    addEvent(function()
+        if panel and not panel:isDestroyed() and panel:getLayout() then panel:getLayout():update() end
+    end)
+end
+
+-- POST a server/cuentas con la llave de sesión; responde(r) con la tabla o nil si no hubo respuesta válida.
+local function pedirDiscord(tipo, responde)
+    if discordOcupado then return end
+    if not G.sessionKey or G.sessionKey == '' or not Services or not Services.createAccount then
+        displayErrorBox(tr('Discord'), tr('Vuelve a entrar para usar esta opción.'))
+        return
+    end
+    discordOcupado = true
+    pintarDiscord(G.characterAccount and G.characterAccount.discord)
+    HTTP.post(Services.createAccount, json.encode({ type = tipo, SessionKey = G.sessionKey }), function(message, err)
+        discordOcupado = false
+        local parte = not err and message and message:match('{.*}')
+        local ok, r = pcall(json.decode, parte or '')
+        r = ok and type(r) == 'table' and r or nil
+        if r and r.Ligado ~= nil and G.characterAccount then
+            G.characterAccount.discord = { ligado = r.Ligado == true, nombre = r.Nombre or '' }
+        end
+        if charactersWindow then
+            pintarDiscord(G.characterAccount and G.characterAccount.discord)
+        end
+        responde(r)
+    end, false)
+end
+
+function CharacterList.actualizarDiscord()
+    pedirDiscord('discordestado', function(r)
+        if not r then
+            displayErrorBox(tr('Discord'), tr('No se pudo contactar al servidor. Intenta de nuevo.'))
+        elseif not r.Success then
+            displayErrorBox(tr('Discord'), r.errorMessage or tr('No se pudo comprobar tu Discord.'))
+        end
+    end)
+end
+
+function CharacterList.ligarDiscord()
+    pedirDiscord('discordligar', function(r)
+        if not r then
+            displayErrorBox(tr('Discord'), tr('No se pudo contactar al servidor. Intenta de nuevo.'))
+        elseif not r.Success then
+            if r.Ligado ~= true then -- ya ligada: basta con el estado nuevo, sin aviso
+                displayErrorBox(tr('Discord'), r.errorMessage or tr('No se pudo preparar el enlace.'))
+            end
+        elseif type(r.Url) == 'string' and r.Url:find('^https://') then
+            if g_platform.openUrl(r.Url) == false then -- navegador: ventana emergente bloqueada
+                displayInfoBox(tr('Ligar Discord'), tr('Tu navegador bloqueó la pestaña nueva. Permite las ventanas emergentes de esta página y vuelve a pulsar «Ligar Discord».'))
+            else
+                displayInfoBox(tr('Ligar Discord'), tr('Se abrió la web de Valdren en tu navegador. Autoriza con Discord y, al terminar, vuelve aquí y pulsa «Actualizar».\n\nEl enlace sirve una sola vez y caduca en 10 minutos.'))
+            end
+        end
+    end)
+end
+
 local function pintarCupo()
     local etiqueta = charactersWindow and charactersWindow:getChildById('cupo')
     if etiqueta then
@@ -962,6 +1053,7 @@ function CharacterList.create(characters, account, otui)
     updatePremiumBenefitsVisibility(account)
     pintarCupo()
     pintarPortador(account)
+    pintarDiscord(account and account.discord)
 
     CharacterList.rebuildCharactersList()
 
