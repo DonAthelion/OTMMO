@@ -1,0 +1,9 @@
+Module
+  name: game_ladron
+  description: OT-MMO - Ladron: Ventaja (5 rombos), sigilo y robos (opcode 181)
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_ladron ]
+  @onLoad: ladronController:init()
+  @onUnload: ladronController:terminate()

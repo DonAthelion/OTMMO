@@ -1,0 +1,51 @@
+// OT-MMO: el Ladrón (server/scripts/clases/ladron.lua, opcode 181). Franja fina pegada encima del bloque de vida,
+// maná y experiencia (game_vitals, «vitals»), como la del Monje: «Ventaja» con cinco rombos (forma además de
+// color), a la derecha el sigilo que queda o los robos de esta hora.
+LadronRombo < UIWidget
+  size: 13 13
+  image-source: images/rombo_off
+  image-smooth: false
+  phantom: true
+
+LadronHud < UIWidget
+  id: ladronHud
+  height: 26
+  background-color: #192127E6
+  border-width: 1
+  border-color: $otmmo-border
+  focusable: false
+
+  Label
+    id: titulo
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    text: Ventaja
+    text-auto-resize: true
+    phantom: true
+
+  UIWidget
+    id: rombos
+    anchors.left: titulo.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
+    size: 85 13
+    phantom: true
+    layout:
+      type: horizontalBox
+      spacing: 5
+
+  Label
+    id: estado
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+    width: 160
+    ttf-font: $otmmo-font
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    text-align: right
+    phantom: true

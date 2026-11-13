@@ -31,6 +31,7 @@ VocationsServer = {
     Bardo = 12, -- OT-MMO
     Gunslinger = 13, -- OT-MMO
     Velador = 14, -- OT-MMO (13-nov)
+    Ladron = 15, -- OT-MMO (13-nov)
 }
 
 VocationsClient = {
@@ -50,6 +51,7 @@ VocationsClient = {
     Bardo = 7, -- OT-MMO (clientid de vocations.xml)
     Gunslinger = 8, -- OT-MMO (clientid de vocations.xml)
     Velador = 9, -- OT-MMO (13-nov, clientid de vocations.xml)
+    Ladron = 10, -- OT-MMO (13-nov, clientid de vocations.xml)
 }
 -- @}
 

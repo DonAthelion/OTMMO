@@ -6,7 +6,7 @@
 -- Posición y forma se guardan en los ajustes.
 local OPCODE = 105
 local ANCHO, ALTO, HUECO = 190, 44, 3
-local ICONOS_CLASE = { [4] = 0, [3] = 9, [1] = 18, [2] = 27, [11] = 36, [12] = 45, [13] = 54, [9] = 63, [10] = 63, [14] = 72 } -- 45: laúd del Bardo, 54: pistola del Gunslinger (añadidos a icons-vocations.png)
+local ICONOS_CLASE = { [4] = 0, [3] = 9, [1] = 18, [2] = 27, [11] = 36, [12] = 45, [13] = 54, [9] = 63, [10] = 63, [14] = 72, [15] = 81 } -- 45: laúd del Bardo, 54: pistola del Gunslinger (añadidos a icons-vocations.png)
 local marcasMapa = {}
 local cicloMapa
 local plegado = false
@@ -25,6 +25,7 @@ local CLASES = {
     [13] = { nombre = 'Gunslinger', rol = 'Daño', color = VIDA, fondo = FONDO, simbolo = 'D' },
     [9] = { nombre = 'Monje del Eco', rol = 'Daño', color = VIDA, fondo = FONDO, simbolo = 'D' }, -- el de Amparo del Eco cura (rol por rama)
     [14] = { nombre = 'Velador', rol = 'Sanador', color = VIDA, fondo = FONDO, simbolo = '+' }, -- el de Juicio hace daño (rol por rama)
+    [15] = { nombre = 'Ladrón', rol = 'Daño', color = VIDA, fondo = FONDO, simbolo = 'D' },
 }
 local FORMAS = { 'columna', 'fila', 'cuadricula' }
 local ETIQUETA = { columna = 'Columna', fila = 'Fila', cuadricula = 'Rejilla' }

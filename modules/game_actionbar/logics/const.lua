@@ -86,6 +86,8 @@ function translateVocation(id)
         return VocationsServer.Gunslinger -- OT-MMO: Gunslinger (no tiene promoción)
     elseif id == VocationsClient.Velador then
         return VocationsServer.Velador -- OT-MMO: Velador (13-nov)
+    elseif id == VocationsClient.Ladron then
+        return VocationsServer.Ladron -- OT-MMO: Ladrón (13-nov)
     end
     return 0
 end

@@ -12,8 +12,8 @@ local OP_VENTANA, OP_LISTA, OP_HUD, OP_FIN = 133, 134, 135, 136
 local C = OtmmoTheme.color
 local ORO = '#C7A86B'
 local BRASA = '#D99A45'
-local CLASE = { [1] = 'Hechicero', [2] = 'Druida', [3] = 'Cazador', [4] = 'Guardián', [11] = 'Brujo', [12] = 'Bardo', [13] = 'Gunslinger', [9] = 'Monje del Eco', [14] = 'Velador' }
-local LETRA = { [1] = 'H', [2] = 'D', [3] = 'C', [4] = 'G', [11] = 'B', [12] = 'T', [13] = 'P', [14] = 'V' } -- T: trovador (la B ya es del Brujo); P: pistolero (la G es del Guardián)
+local CLASE = { [1] = 'Hechicero', [2] = 'Druida', [3] = 'Cazador', [4] = 'Guardián', [11] = 'Brujo', [12] = 'Bardo', [13] = 'Gunslinger', [9] = 'Monje del Eco', [14] = 'Velador', [15] = 'Ladrón' }
+local LETRA = { [1] = 'H', [2] = 'D', [3] = 'C', [4] = 'G', [11] = 'B', [12] = 'T', [13] = 'P', [14] = 'V', [15] = 'L' } -- T: trovador (la B ya es del Brujo); P: pistolero (la G es del Guardián)
 local PESTANAS = { { 'A', 'Arenas' }, { 'C', 'Campos de batalla' }, { 'T', 'Temporada' } }
 local ELITE = 1800
 

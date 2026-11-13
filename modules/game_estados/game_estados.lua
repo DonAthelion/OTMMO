@@ -161,6 +161,13 @@ local ESTADOS = {
     turno_guardia = { 'Turno de Guardia', 'Ningún golpe te quita más del 15 % de tu vida: el resto lo reparte un Velador.', { hab = 'Turno de Guardia' }, nil, 'Habilidad de un Velador' },
     absolver = { 'Absolver', 'Tu próximo golpe fuerte se reparte entre el grupo.', { hab = 'Absolver' }, nil, 'Habilidad de un Velador' },
     constelacion = { 'Constelación', 'El daño que recibes se reparte entre los enlazados.', { hab = 'Constelación' }, nil, 'Habilidad de un Velador' },
+    -- Ladrón (server/scripts/clases/ladron.lua)
+    paso_gato = { 'Paso de Gato', 'Te mueves un 45 % más rápido.', { hab = 'Paso de Gato' }, nil, 'Habilidad del Ladrón' },
+    sigilo = { 'Sigilo', 'Los monstruos no te ven. Dejas huellas de ceniza.', { hab = 'Sigilo' }, nil, 'Habilidad del Ladrón' },
+    veneno_cenagal = { 'Veneno de Cenagal', 'Tus golpes pueden envenenar.', { hab = 'Veneno de Cenagal' }, nil, 'Habilidad del Ladrón' },
+    danza_filos = { 'Danza de Filos', 'Cada ataque son tres golpes.', { hab = 'Danza de Filos' }, nil, 'Habilidad del Ladrón' },
+    golpe_siglo = { 'Golpe del Siglo', 'Cada golpe roba.', { hab = 'Golpe del Siglo' }, nil, 'Habilidad del Ladrón' },
+    noche_sin_luna = { 'Noche Sin Luna', 'Tu sigilo no se rompe y cada golpe es una emboscada.', { hab = 'Noche Sin Luna' }, nil, 'Habilidad del Ladrón' },
     -- Activas raciales (server/scripts/razas/razas.lua)
     furia_hondahierro = { 'Furia de Hondahierro', 'Haces un 10 % más de daño a los monstruos.', { hab = 'Furia de Hondahierro' }, nil, 'Activa racial del orco' },
     forma_piedra = { 'Forma de Piedra', 'Recibes un 10 % menos de daño.', { hab = 'Forma de Piedra' }, nil, 'Activa racial del enano' },

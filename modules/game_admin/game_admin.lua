@@ -196,6 +196,7 @@ local CLASES_PJ = {
     { 4, 'Guardián', 'guardian' }, { 3, 'Cazador', 'cazador' }, { 1, 'Hechicero', 'hechicero' }, { 2, 'Druida', 'druida' },
     { 11, 'Brujo', 'brujo' }, { 12, 'Bardo', 'bardo' }, { 13, 'Gunslinger', 'gunslinger' }, { 9, 'Monje del Eco', 'monje' },
     { 14, 'Velador', 'velador' },
+    { 15, 'Ladrón', 'ladron' },
 }
 local claseActual = nil
 
