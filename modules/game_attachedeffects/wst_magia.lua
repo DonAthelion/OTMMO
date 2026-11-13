@@ -126,6 +126,10 @@ local function terminarEtapas(clave, conFin)
     etapas[clave] = nil
     removeEvent(r.evLoop)
     removeEvent(r.evFin)
+    if r.suelto then -- sin etapas: el bucle solo, sin end
+        wstQuitar(r.cosa, r.nombre)
+        return
+    end
     wstQuitar(r.cosa, r.nombre .. '_start')
     wstQuitar(r.cosa, r.nombre .. '_loop')
     if conFin then
@@ -139,11 +143,15 @@ local function ponerEtapas(clave, cosa, nombre, ms)
     if not cosa then
         return
     end
-    local r = { cosa = cosa, nombre = nombre }
+    local r = { cosa = cosa, nombre = nombre, suelto = not wstDatos(nombre .. '_start') }
     etapas[clave] = r
-    wstPoner(cosa, nombre .. '_start')
-    local msStart = msDe(nombre .. '_start')
-    if ms == 0 or ms > msStart then
+    if r.suelto then -- un efecto en bucle sin etapas (estado o aura) hace de �c�rculo� mientras dura
+        wstPoner(cosa, nombre)
+    else
+        wstPoner(cosa, nombre .. '_start')
+    end
+    local msStart = r.suelto and ms or msDe(nombre .. '_start')
+    if not r.suelto and (ms == 0 or ms > msStart) then
         r.evLoop = scheduleEvent(function()
             r.evLoop = nil
             if etapas[clave] == r then
@@ -164,7 +172,7 @@ end
 
 -- ── Círculo de lanzamiento (game_vitals, opcode 101) ──────────────────────────────────────────────────────────────
 function wstMagiaCirculo(cid, circulo, ms)
-    if not wstDatos(circulo .. '_start') or not mostrar(cid, cid, false, ms) then
+    if not (wstDatos(circulo .. '_start') or wstDatos(circulo)) or not mostrar(cid, cid, false, ms) then
         return
     end
     local c = g_map.getCreatureById(cid)
