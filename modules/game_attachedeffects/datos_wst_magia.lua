@@ -224,4 +224,8 @@ WST_MAGIA_DATOS = {
     { nombre = 'e_escudo_arcano_start', ancho = 96, alto = 96, dx = 32, dy = 32, px = 56, py = 56, ms = 833, bucle = false, ids = { 901, 902 }, capas = { { 'back', false }, { 'front', true } } },
     { nombre = 'e_escudo_arcano_loop', ancho = 96, alto = 96, dx = 32, dy = 32, px = 56, py = 56, ms = 1333, bucle = true, ids = { 903, 904 }, capas = { { 'back', false }, { 'front', true } } },
     { nombre = 'e_escudo_arcano_end', ancho = 96, alto = 96, dx = 32, dy = 32, px = 56, py = 56, ms = 833, bucle = false, ids = { 905, 906 }, capas = { { 'back', false }, { 'front', true } } },
+    { nombre = 'p_bomba', proyectil = true, ancho = 64, alto = 64, ms = 667 },
+    { nombre = 'e_poder', ancho = 96, alto = 96, dx = 32, dy = 32, px = 56, py = 56, ms = 1333, bucle = true, ids = { 907, 908 }, capas = { { 'back', false }, { 'front', true } } },
+    { nombre = 'e_gatillo', ancho = 96, alto = 96, dx = 32, dy = 32, px = 56, py = 56, ms = 1333, bucle = true, ids = { 909, 910 }, capas = { { 'back', false }, { 'front', true } } },
+    { nombre = 'e_armadura_rota', ancho = 96, alto = 96, dx = 32, dy = 32, px = 56, py = 56, ms = 1333, bucle = true, ids = { 911, 912 }, capas = { { 'back', false }, { 'front', true } } },
 }
