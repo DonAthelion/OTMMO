@@ -351,10 +351,19 @@ local function ajustar()
     ventana.lista:setWidth(d.lista)
     ventana.tituloLista:setWidth(d.lista)
     ventana.ficha:setWidth(d.ficha)
+    -- 13-nov: con 10 clases, las filas de 56 px pisaban el pie a 720 de alto. La fila mide lo que cabe entre el título
+    -- de la lista y el pie (como mucho 56); por debajo de 40 px se esconde el resumen (sale en el tooltip).
+    local n = math.max(1, #(botones or {}))
+    local cabe = ventana:getHeight() - ventana.barra:getHeight() - ventana.pie:getHeight()
+        - ventana.tituloLista:getHeight() - 24 - 8 - 16
+    local alto = math.max(28, math.min(56, math.floor((cabe - 2) / n)))
+    local conResumen = not d.compacta and alto >= 40
     for _, b in ipairs(botones or {}) do
+        b:setHeight(alto)
         b.nombre:setVisible(not d.compacta)
-        b.resumen:setVisible(not d.compacta)
-        if d.compacta then b:setTooltip(b.clase.nombre .. '\n' .. b.clase.resumen) else b:removeTooltip() end
+        b.resumen:setVisible(conResumen)
+        b.nombre:setMarginTop(conResumen and math.max(2, math.floor((alto - 37) / 2)) or math.floor((alto - 18) / 2))
+        if not conResumen then b:setTooltip(b.clase.nombre .. '\n' .. b.clase.resumen) else b:removeTooltip() end
     end
     local escala = d.escala
     local baldosa = 32 * escala
