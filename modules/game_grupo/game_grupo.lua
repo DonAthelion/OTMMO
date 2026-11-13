@@ -22,7 +22,7 @@ local CLASES = {
     [3] = { nombre = 'Cazador', rol = 'Daño', color = VIDA, fondo = FONDO, simbolo = 'D' },
     [11] = { nombre = 'Brujo', rol = 'Daño', color = VIDA, fondo = FONDO, simbolo = 'D' },
     [12] = { nombre = 'Bardo', rol = 'Daño', color = VIDA, fondo = FONDO, simbolo = 'D' }, -- el de Himno cura: el rol lo fija la rama en el buscador
-    [13] = { nombre = 'Gunslinger', rol = 'Daño', color = VIDA, fondo = FONDO, simbolo = 'D' },
+    [13] = { nombre = 'Pistolero', rol = 'Daño', color = VIDA, fondo = FONDO, simbolo = 'D' },
     [9] = { nombre = 'Monje del Eco', rol = 'Daño', color = VIDA, fondo = FONDO, simbolo = 'D' }, -- el de Amparo del Eco cura (rol por rama)
     [14] = { nombre = 'Velador', rol = 'Sanador', color = VIDA, fondo = FONDO, simbolo = '+' }, -- el de Juicio hace daño (rol por rama)
     [15] = { nombre = 'Ladrón', rol = 'Daño', color = VIDA, fondo = FONDO, simbolo = 'D' },

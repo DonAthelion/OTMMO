@@ -76,7 +76,7 @@ local CLASES = {
       habs = { { 'Saeta de Ceniza', 'Proyectil de muerte; quieto', 'c_necropolis_loop' },
                { 'Beber Aliento', 'Sorbes vida y te curas', 'i_drenar' },
                { 'Llamar al Tizón', 'Un Tizón del Pozo a tu lado', 'c_invocacion_loop' } } },
-    { id = 'gunslinger', nombre = 'Gunslinger', resumen = 'Pistolas, rifle o metralleta de ceniza.',
+    { id = 'gunslinger', nombre = 'Pistolero', resumen = 'Pistolas, rifle o metralleta de ceniza.',
       roles = { 'Daño' }, dificultad = 3, vida = 220, mana = 100, cap = 440,
       frase = '«Seis balas. Cuéntalas.»',
       texto = 'Dispara la pólvora de ceniza que inventó la Fundición. Cuenta las balas y recarga con R: si vuelves a pulsar en la franja dorada, la recámara pega más; si fallas, se encasquilla.',

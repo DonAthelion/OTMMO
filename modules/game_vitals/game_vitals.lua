@@ -2,7 +2,7 @@
 -- barra de habilidades. Se actualiza por eventos del jugador, no por ciclo (en WebAssembly no hay LuaJIT).
 -- El servidor envía el «clientid» de server/xml/vocations.xml, no el id interno:
 -- Guardian (id 4) -> 1, Cazador (id 3) -> 2, Hechicero (id 1) -> 3, Druida (id 2) -> 4.
-local CLASES = { [0] = 'Sin clase', [1] = 'Guardián', [2] = 'Cazador', [3] = 'Hechicero', [4] = 'Druida', [6] = 'Brujo', [7] = 'Bardo', [8] = 'Gunslinger', [5] = 'Monje del Eco', [9] = 'Velador', [10] = 'Ladrón' }
+local CLASES = { [0] = 'Sin clase', [1] = 'Guardián', [2] = 'Cazador', [3] = 'Hechicero', [4] = 'Druida', [6] = 'Brujo', [7] = 'Bardo', [8] = 'Pistolero', [5] = 'Monje del Eco', [9] = 'Velador', [10] = 'Ladrón' }
 
 vitalsController = Controller:new()
 vitalsController:setUI('vitals', modules.game_interface.getRootPanel())

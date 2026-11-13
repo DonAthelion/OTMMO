@@ -4,7 +4,7 @@
 --   El cliente envía «L» (listo), «N» (no / salir) o «H» (el líder cambia entre normal y HEROICA; el servidor responde con
 --   otra «A» cuya dificultad es «Heroica» o «Normal»).
 local OPCODE = 108
-local CLASES = { [4] = 'Guardián', [2] = 'Druida', [1] = 'Hechicero', [3] = 'Cazador', [11] = 'Brujo', [12] = 'Bardo', [13] = 'Gunslinger', [9] = 'Monje del Eco', [14] = 'Velador', [15] = 'Ladrón' }
+local CLASES = { [4] = 'Guardián', [2] = 'Druida', [1] = 'Hechicero', [3] = 'Cazador', [11] = 'Brujo', [12] = 'Bardo', [13] = 'Pistolero', [9] = 'Monje del Eco', [14] = 'Velador', [15] = 'Ladrón' }
 local ORDEN = { 4, 2, 1, 3 }
 -- Rareza: común en borde neutro; poco común ok, rara mana, épica púrpura (el color de rareza es de los pocos fuertes que la guía permite).
 local C = OtmmoTheme.color

@@ -45,7 +45,7 @@ ConsejosCatalogo = {
           titulo = 'Tus canciones',
           texto = 'Mantén Ctrl, marca las flechas al pulso y suelta Ctrl: suena la canción. Si aciertas el pulso, sale «Afinada» y pega más. J abre tu libro de canciones.',
           teclas = { 'Ctrl', 'Flechas' } },
-        { id = 'gunslinger', grupo = 'Combate', icono = 'habilidades', cuando = 'En el primer combate de un Gunslinger',
+        { id = 'gunslinger', grupo = 'Combate', icono = 'habilidades', cuando = 'En el primer combate de un Pistolero',
           titulo = 'Recargar',
           texto = 'Cada disparo gasta una bala. Pulsa R para recargar y otra vez R cuando la marca pase por la zona blanca; en la dorada, pegas más. Fuera, el arma se encasquilla.',
           teclas = { 'R' }, teclasTexto = 'Recargar' },

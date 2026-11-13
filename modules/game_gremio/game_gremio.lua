@@ -13,7 +13,7 @@ local OPCODE = 142 -- 30-oct: el 140 es del Admin Panel (game_admin)
 local INVITAR, EXPULSAR, RANGOS, CARTA = 1, 2, 4, 8
 local DEPOSITAR, SACAR_OBJ, SACAR_ORO, ESTANDARTE = 16, 32, 64, 128
 local PERMISOS = { 1, 2, 4, 8, 16, 32, 64, 128, 256 }
-local CLASE = { [1] = 'Hechicero', [2] = 'Druida', [3] = 'Cazador', [4] = 'Guardián', [11] = 'Brujo', [12] = 'Bardo', [13] = 'Gunslinger', [9] = 'Monje del Eco', [14] = 'Velador', [15] = 'Ladrón' }
+local CLASE = { [1] = 'Hechicero', [2] = 'Druida', [3] = 'Cazador', [4] = 'Guardián', [11] = 'Brujo', [12] = 'Bardo', [13] = 'Pistolero', [9] = 'Monje del Eco', [14] = 'Velador', [15] = 'Ladrón' }
 local VERDE, GRIS = '#52A674', '#52606A'
 local MESES = { 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic' }
 

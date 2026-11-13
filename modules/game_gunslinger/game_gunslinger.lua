@@ -352,8 +352,8 @@ function gunslingerController:onInit()
         w:hide()
     end
     ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
-    Keybind.new('Combate', 'Recargar (Gunslinger)', { [CHAT_MODE.ON] = 'Alt+R', [CHAT_MODE.OFF] = 'R' }, '')
-    Keybind.bind('Combate', 'Recargar (Gunslinger)', { { type = KEY_DOWN, callback = pulsarR } })
+    Keybind.new('Combate', 'Recargar (Pistolero)', { [CHAT_MODE.ON] = 'Alt+R', [CHAT_MODE.OFF] = 'R' }, '')
+    Keybind.bind('Combate', 'Recargar (Pistolero)', { { type = KEY_DOWN, callback = pulsarR } })
     if g_game.isOnline() then
         self:onGameStart()
     end
@@ -382,7 +382,7 @@ end
 function gunslingerController:onTerminate()
     self:onGameEnd()
     ProtocolGame.unregisterExtendedOpcode(OPCODE)
-    Keybind.delete('Combate', 'Recargar (Gunslinger)')
+    Keybind.delete('Combate', 'Recargar (Pistolero)')
     if barra then barra:destroy() end
     if hud then hud:destroy() end
     hud, barra = nil, nil

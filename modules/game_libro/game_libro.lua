@@ -3,7 +3,7 @@
 -- van al primer hueco libre (mismo camino que ponerEnBarra de game_talentos: ApiJson.createOrUpdateText + updateButton).
 -- La barra de OTClient solo acepta soltar objetos, así que el arrastre es propio: al soltar se busca la casilla bajo
 -- el ratón (id «barra.botón») y se le asignan las palabras del hechizo.
-local CLASES = { [8] = 'Guardián', [7] = 'Cazador', [5] = 'Hechicero', [6] = 'Druida', [11] = 'Brujo', [12] = 'Bardo', [13] = 'Gunslinger', [10] = 'Monje del Eco', [14] = 'Velador', [15] = 'Ladrón' } -- translateVocation()
+local CLASES = { [8] = 'Guardián', [7] = 'Cazador', [5] = 'Hechicero', [6] = 'Druida', [11] = 'Brujo', [12] = 'Bardo', [13] = 'Pistolero', [10] = 'Monje del Eco', [14] = 'Velador', [15] = 'Ladrón' } -- translateVocation()
 -- Tokens (corelib/ui/theme.lua): acento = elegida o en la barra; borde = reposo; borde claro = hover.
 local ORO, CENIZA, APAGADO = OtmmoTheme.color.accent, OtmmoTheme.color.border, OtmmoTheme.color.text2
 local HOVER, BLOQUEADA = OtmmoTheme.color.borderHover, OtmmoTheme.color.textDisabled
