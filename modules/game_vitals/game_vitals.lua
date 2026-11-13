@@ -70,8 +70,9 @@ local function pintarBarras(ui)
     pcall(function() ui.exp.text:setTTFFont(OtmmoTheme.font.num, OtmmoTheme.size.xs, 1, OtmmoTheme.color.bg) end)
 end
 
--- Barra de lanzamiento sobre la cabeza: el servidor (server/scripts/lanzamiento.lua) avisa por el opcode 101
--- a todos los que ven al lanzador: «C|idCriatura|nombre|ms» al empezar y «X|idCriatura|ok» o «|x» al terminar.
+-- Barra de lanzamiento: el servidor (server/scripts/lanzamiento.lua) avisa por el opcode 101 a todos los que ven al
+-- lanzador: «C|idCriatura|nombre|ms[|circulo]» al empezar y «X|idCriatura|ok» o «|x» al terminar. Desde el 13-nov solo
+-- quien lanza ve la barra (HUD); los demás ven el círculo de lanzamiento si el hechizo lo tiene.
 -- La barra va en el panel del mapa y se recoloca en cada paso sobre la casilla del lanzador (moverse interrumpe
 -- la carga, así que no hace falta seguir el paso). attachWidget daba coordenadas inválidas en la versión web.
 local OPCODE_LANZAMIENTO = 101
@@ -136,7 +137,7 @@ end
 
 -- 13-nov: tu propio lanzamiento va en el HUD, encima del bloque de vitales (opción B de la maqueta
 -- cliente/barra-lanzamiento-2026-11-13 del vault): icono del hechizo, pozo oscuro, marcas cada 25 %, nombre y
--- «1,2 / 2,0 s». Los demás siguen con la barra sobre la cabeza hasta que entren los círculos de lanzamiento.
+-- «1,2 / 2,0 s». Los demás no ven barra: ven el círculo de lanzamiento (13-nov).
 local HUD_ANCHO, HUD_ALTO = 290, 22
 
 local function iconoHechizo(nombre)
@@ -285,15 +286,27 @@ local function onLanzamiento(protocol, opcode, buffer)
     if not id then
         return
     end
+    local ae = modules.game_attachedeffects
     if partes[1] == 'C' then
         cerrarCarga(id, true)
         local criatura = g_map.getCreatureById(id)
         if not criatura then
             return
         end
+        -- 13-nov: círculo de lanzamiento bajo quien carga (quinto campo; game_attachedeffects/wst_magia.lua). Lo ven todos.
+        if partes[5] and ae and ae.wstMagiaCirculo then
+            ae.wstMagiaCirculo(id, partes[5], tonumber(partes[4]) or 1000)
+        end
         local nombre = NOMBRES[partes[3]] or partes[3]
         local yo = g_game.getLocalPlayer()
-        local hud = yo and yo:getId() == id and vitalsController.ui and vitalsController.ui:isVisible()
+        local mio = yo and yo:getId() == id
+        -- 13-nov (decisión del usuario): sobre la cabeza de los demás ya no hay barra (la placa se veía fea): con
+        -- círculo se ve el círculo y sin él (campana, recolectar...) nada; el marco del objetivo (game_objetivo) tiene la
+        -- suya. Tu barra va en el HUD (o sobre tu cabeza si el HUD está oculto).
+        if not mio then
+            return
+        end
+        local hud = vitalsController.ui and vitalsController.ui:isVisible()
         local barra, ancho
         if hud then
             barra, ancho = crearBarraHud(nombre)
@@ -324,6 +337,9 @@ local function onLanzamiento(protocol, opcode, buffer)
         c.evento = cycleEvent(paso, 30)
         cargas[id] = c
     elseif partes[1] == 'X' then
+        if ae and ae.wstMagiaCirculoFin then
+            ae.wstMagiaCirculoFin(id, partes[3] == 'ok')
+        end
         cerrarCarga(id, partes[3] == 'ok')
     end
 end

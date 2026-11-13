@@ -15,6 +15,7 @@
           «C|nombre|x|y|z|ms»  pone el efecto en la casilla (ms = cuánto dura; 0 = lo que dura la animación)
           «Q|nombre|x|y|z»     lo quita
           «E|nombre|idCriatura» lo pone en una criatura solo para este jugador
+          «M…»                  efectos de magia del Hechicero (wst_magia.lua: proyectiles, impactos, auras, círculos)
       * otros módulos del cliente (misiones, crítico, game_apuntar): modules.game_attachedeffects.wstPoner(...)
 ]]
 
@@ -38,25 +39,30 @@ local SUBIR = {
     flecha = { 8, 4 }, -- la flecha de la ruta en la casilla de un NPC: que su punta no toque el nombre
 }
 
-for _, e in ipairs(WST_DATOS) do
-    local ids = {}
-    for k, capa in ipairs(e.capas) do
-        local s = SUBIR[e.nombre] or {}
-        s = s[capa[1]] or s
-        local sx, sy = s[1] or 0, s[2] or 0
-        local id = e.ids[k]
-        ids[#ids + 1] = id
-        AttachedEffectManager.register(id, 'WsT ' .. e.nombre .. ' ' .. capa[1], RUTA .. e.nombre .. '_' .. capa[1],
-            ThingExternalTexture, {
-                offset = { e.dx + sx, e.dy + sy, capa[2] },
-                followOwner = true,
-                drawOnUI = false,
-                loop = (not e.bucle) and 1 or nil,
-                duration = (not e.bucle) and (e.ms + 60) or nil,
-            })
+-- Registra una lista generada (WST_DATOS aquí; WST_MAGIA_DATOS en wst_magia.lua) con las imágenes en `ruta`. Las
+-- entradas sin capas (proyectiles de la magia) no son efectos adjuntos: solo se guardan sus datos.
+function wstRegistrar(lista, ruta)
+    for _, e in ipairs(lista) do
+        local ids = {}
+        for k, capa in ipairs(e.capas or {}) do
+            local s = SUBIR[e.nombre] or {}
+            s = s[capa[1]] or s
+            local sx, sy = s[1] or 0, s[2] or 0
+            local id = e.ids[k]
+            ids[#ids + 1] = id
+            AttachedEffectManager.register(id, 'WsT ' .. e.nombre .. ' ' .. capa[1], ruta .. e.nombre .. '_' .. capa[1],
+                ThingExternalTexture, {
+                    offset = { e.dx + sx, e.dy + sy, capa[2] },
+                    followOwner = true,
+                    drawOnUI = false,
+                    loop = (not e.bucle) and 1 or nil,
+                    duration = (not e.bucle) and (e.ms + 60) or nil,
+                })
+        end
+        POR_NOMBRE[e.nombre] = { datos = e, ids = ids }
     end
-    POR_NOMBRE[e.nombre] = { datos = e, ids = ids }
 end
+wstRegistrar(WST_DATOS, RUTA)
 
 function wstDatos(nombre)
     local e = POR_NOMBRE[nombre]
@@ -123,6 +129,8 @@ local function onOpcode(protocol, opcode, buffer)
         wstQuitar(casilla(f[3], f[4], f[5]), f[2])
     elseif f[1] == 'E' then
         wstPoner(g_map.getCreatureById(tonumber(f[3]) or 0), f[2])
+    elseif f[1]:sub(1, 1) == 'M' and wstMagiaOpcode then -- magia del Hechicero (MP, MI, MA, MZ, MC): wst_magia.lua
+        wstMagiaOpcode(f)
     end
 end
 

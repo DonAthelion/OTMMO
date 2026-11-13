@@ -207,6 +207,25 @@ UIWidget
       !text: tr('Temblor con golpes fuertes')
       !tooltip: tr('El mapa tiembla un instante al recibir un golpe muy fuerte.')
 
+  // OT-MMO: efectos de magia WsT (game_attachedeffects/wst_magia.lua): Todos / Reducidos / Mínimos
+  SmallReversedQtPanel
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 7
+    height: 30
+
+    OptionScaleScroll
+      id: efectosMagia
+      &minimumScrollValue: 0
+      &maximumScrollValue: 2
+      &scrollSize: 21
+      !tooltip: tr('Todos: todos los efectos de magia. Reducidos: sin auras ni estados de otros jugadores y con un tope de efectos a la vez (recomendado en el navegador). Mínimos: solo los tuyos y los de tu objetivo.')
+      @onSetup: |
+        local nombres = { [0] = 'Todos', 'Reducidos', 'Mínimos' }
+        local value = modules.client_options.getOption('efectosMagia')
+        self:setText('Efectos de magia: ' .. (nombres[value] or tostring(value)))
+
   // OT-MMO: game_clima (lluvia, nieve, niebla... sobre el mapa). Los efectos de juego del clima siguen aunque se apague.
   SmallReversedQtPanel
     anchors.left: parent.left

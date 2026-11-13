@@ -216,6 +216,19 @@ return {
     enableAudio                       = true,
     impactoDestellos                  = true, -- OT-MMO game_impacto: destello sobre la criatura golpeada
     impactoTemblor                    = true, -- OT-MMO game_impacto: temblor del mapa con golpes fuertes
+    efectosMagia                      = { -- OT-MMO game_attachedeffects/wst_magia.lua (13-nov): 0 Todos, 1 Reducidos, 2 Mínimos
+        -- Reducidos: sin auras ni estados de otros y con tope de efectos a la vez; Mínimos: solo los tuyos y los de tu objetivo.
+        -- Por defecto Todos en escritorio y Reducidos en el cliente web (sin LuaJIT).
+        value = g_platform.isBrowser() and 1 or 0,
+        action = function(value, options, controller, panels, extraWidgets)
+            local nombres = { [0] = 'Todos', 'Reducidos', 'Mínimos' }
+            local w = panels.graphicsEffectsPanel and panels.graphicsEffectsPanel:recursiveGetChildById('efectosMagia')
+            if w then w:setText('Efectos de magia: ' .. (nombres[value] or tostring(value))) end
+            if modules.game_attachedeffects and modules.game_attachedeffects.wstMagiaNivel then
+                modules.game_attachedeffects.wstMagiaNivel(value)
+            end
+        end
+    },
     climaIntensidad                   = { -- OT-MMO game_clima: 0 apagado, 1 bajo, 2 medio, 3 alto (solo lo que se ve y se oye)
         value = 2,
         action = function(value, options, controller, panels, extraWidgets)
