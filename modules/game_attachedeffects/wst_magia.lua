@@ -344,6 +344,8 @@ function wstMagiaOpcode(f)
         if pos and mostrar(lanz, 0, false, ms) then
             ponerEtapas('t' .. f[4] .. f[3], g_map.getTile(pos), f[3], math.max(1, ms))
         end
+    elseif tipo == 'MQ' then -- 13-nov: quita antes de tiempo un círculo de casilla (faroles del Velador)
+        terminarEtapas('t' .. f[4] .. f[3], true)
     end
 end
 

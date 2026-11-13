@@ -613,6 +613,7 @@ vocationNamesByClientId = {
     [6] = "Brujo", -- OT-MMO
     [7] = "Bardo", -- OT-MMO
     [8] = "Pistolero", -- OT-MMO
+    [9] = "Velador", -- OT-MMO (13-nov)
 }
 
 function Player:isPartyLeader()

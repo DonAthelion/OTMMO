@@ -1,0 +1,9 @@
+Module
+  name: game_velador
+  description: OT-MMO - Velador de la Llama: barra de Llama, faroles y reparto (opcode 180)
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_velador ]
+  @onLoad: veladorController:init()
+  @onUnload: veladorController:terminate()

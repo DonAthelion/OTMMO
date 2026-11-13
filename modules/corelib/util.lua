@@ -484,6 +484,8 @@ function translateVocation(id)
     return 12 -- OT-MMO: Bardo
   elseif id == 8 then
     return 13 -- OT-MMO: Gunslinger
+  elseif id == 9 then
+    return 14 -- OT-MMO: Velador (13-nov)
 	end
   return 0
 end

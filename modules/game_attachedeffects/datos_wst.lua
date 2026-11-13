@@ -70,4 +70,9 @@ WST_DATOS = {
     { nombre = 'estela_N', ancho = 96, alto = 96, dx = 32, dy = 32, ms = 667, bucle = false, ids = { 411 }, capas = { { 'main', true } } },
     { nombre = 'estela_NE', ancho = 96, alto = 96, dx = 32, dy = 32, ms = 667, bucle = false, ids = { 412 }, capas = { { 'main', true } } },
     { nombre = 'chispas_oro', ancho = 96, alto = 96, dx = 32, dy = 32, ms = 800, bucle = false, ids = { 413, 414 }, capas = { { 'back', false }, { 'front', true } } },
+    { nombre = 'robo', ancho = 96, alto = 96, dx = 32, dy = 32, ms = 1067, bucle = false, ids = { 415, 416 }, capas = { { 'back', false }, { 'front', true } } },
+    { nombre = 'huella_N', ancho = 32, alto = 32, dx = 0, dy = 0, ms = 6000, bucle = false, ids = { 417 }, capas = { { 'ground', false } } },
+    { nombre = 'huella_E', ancho = 32, alto = 32, dx = 0, dy = 0, ms = 6000, bucle = false, ids = { 418 }, capas = { { 'ground', false } } },
+    { nombre = 'huella_S', ancho = 32, alto = 32, dx = 0, dy = 0, ms = 6000, bucle = false, ids = { 419 }, capas = { { 'ground', false } } },
+    { nombre = 'huella_W', ancho = 32, alto = 32, dx = 0, dy = 0, ms = 6000, bucle = false, ids = { 420 }, capas = { { 'ground', false } } },
 }

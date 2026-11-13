@@ -154,6 +154,13 @@ local ESTADOS = {
     orbita_piedras = { 'Órbita de Piedras', 'Cada 2 segundos una piedra golpea al enemigo más cercano a 5 casillas; el primero que llega a tu lado sale empujado.', { hab = 'Órbita de Piedras' }, nil, 'Habilidad del Monje del Eco' },
     cubierto = { 'Cubierto', 'El espíritu de un Monje recibe tus golpes.', { hab = 'Cubrir' }, nil, 'Habilidad de un Monje del Eco' },
     alas_djinn = { 'Alas del Djinn', 'El espíritu de un Monje recibe la mitad de tus golpes y cura a los que tiene cerca.', { hab = 'Alas del Djinn' }, nil, 'Habilidad de un Monje del Eco' },
+    -- Velador de la Llama (server/scripts/clases/velador.lua)
+    paso_ronda = { 'Paso de Ronda', 'Te mueves un 45 % más rápido.', { hab = 'Paso de Ronda' }, nil, 'Habilidad del Velador' },
+    carga_compartida = { 'Carga Compartida', 'El daño que reciben los de tu luz se reparte entre todos.', { hab = 'Carga Compartida' }, nil, 'Habilidad del Velador' },
+    pacto_voluntario = { 'Pacto Voluntario', 'El daño de tu grupo se reparte entre todos y baja un 25 %.', { hab = 'Pacto Voluntario' }, nil, 'Habilidad del Velador (Velo)' },
+    turno_guardia = { 'Turno de Guardia', 'Ningún golpe te quita más del 15 % de tu vida: el resto lo reparte un Velador.', { hab = 'Turno de Guardia' }, nil, 'Habilidad de un Velador' },
+    absolver = { 'Absolver', 'Tu próximo golpe fuerte se reparte entre el grupo.', { hab = 'Absolver' }, nil, 'Habilidad de un Velador' },
+    constelacion = { 'Constelación', 'El daño que recibes se reparte entre los enlazados.', { hab = 'Constelación' }, nil, 'Habilidad de un Velador' },
     -- Activas raciales (server/scripts/razas/razas.lua)
     furia_hondahierro = { 'Furia de Hondahierro', 'Haces un 10 % más de daño a los monstruos.', { hab = 'Furia de Hondahierro' }, nil, 'Activa racial del orco' },
     forma_piedra = { 'Forma de Piedra', 'Recibes un 10 % menos de daño.', { hab = 'Forma de Piedra' }, nil, 'Activa racial del enano' },

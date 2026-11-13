@@ -377,6 +377,7 @@ local ICONOS_CLASE = {
     { 'bard', 'bardo' },
     { 'gunsl', 'gunslinger' }, { 'pistol', 'gunslinger' }, -- 10-nov: «Gunslinger» pasó a llamarse «Pistolero»
     { 'monj', 'monje' }, { 'monk', 'monje' },
+    { 'velad', 'velador' }, -- 13-nov
 }
 
 local NOMBRE_CLASE = { Guardian = 'Guardián', ['Guardian Mayor'] = 'Guardián Mayor' }

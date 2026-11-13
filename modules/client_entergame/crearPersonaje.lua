@@ -54,6 +54,12 @@ local CLASES = {
       texto = 'Entrena el recuerdo de sí mismo hasta que toma forma: su Reflejo. Pelea con los puños y saca al espíritu para el momento fuerte; fuera gasta Concentración y guardado la recupera. Viste tela y no usa escudo.',
       specs = { { 'Ira', 'Daño cuerpo a cuerpo' }, { 'Alcance', 'Daño a distancia' }, { 'Amparo del Eco', 'Curación' } },
       habs = { 'Manifestar', 'Golpe de Palma', 'Barrido de Pierna' } },
+    { id = 'velador', nombre = 'Velador', resumen = 'Faroles que curan y queman la Ceniza.',
+      roles = 'Sanador · Apoyo · Daño sagrado', dificultad = 3,
+      vida = 205, mana = 150, cap = 420,
+      texto = 'Vela la llama del Último Faro. Pone faroles en el suelo: su luz cura al grupo y quema a los no-muertos. Cuando el grupo aguanta golpes en su luz gana Llama, y con ella aviva los faroles o reparte la carga para que nadie la lleve solo.',
+      specs = { { 'Candil', 'Curación con faroles' }, { 'Velo', 'Repartir el daño' }, { 'Juicio', 'Daño sagrado' } },
+      habs = { 'Encender Farol', 'Candela', 'Destello' } },
 }
 -- Atuendos por clase (22-oct): Ciudadano para todos + 2 de la clase. Misma tabla que ATUENDOS_CLASE de
 -- server/cuentas/cuentas.py y server/scripts/apariencias.lua. El resto se desbloquea jugando. El primero es el de por defecto.
@@ -67,6 +73,7 @@ local ATUENDOS_CLASE = {
     bardo = { hombre = { { 273, 'Bufón' }, { 2100, 'Trovador' } }, mujer = { { 270, 'Bufona' }, { 2101, 'Trovadora' } } },
     gunslinger = { hombre = { { 151, 'Pirata' }, { 2102, 'Pistolero' } }, mujer = { { 155, 'Pirata' }, { 2103, 'Pistolera' } } },
     monje = { hombre = { { 146, 'Oriental' }, { 1837, 'Artista marcial' } }, mujer = { { 150, 'Oriental' }, { 1838, 'Artista marcial' } } },
+    velador = { hombre = { { 1023, 'Sacerdote del Sol' }, { 695, 'Ceremonial' } }, mujer = { { 1024, 'Sacerdotisa del Sol' }, { 694, 'Ceremonial' } } },
 }
 -- Razas (25-oct, pruebas; server/scripts/razas/razas.lua). El Humano viste los de clase; Orco, Elfo y Enano, los suyos
 -- (los mismos para hombre y mujer). Misma tabla que RAZAS de server/cuentas/cuentas.py y Razas.DATOS de razas.lua.
