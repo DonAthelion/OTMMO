@@ -1,6 +1,8 @@
+// OT-MMO 13-nov: el texto se parte en líneas (antes se salía de la ventana al borrar un personaje de nombre largo)
 InputBoxLabel < Label
-  fixed-size: true
   text-align: left
+  text-wrap: true
+  text-auto-resize: true
 InputBoxLineEdit < TextEdit
 InputBoxTextEdit < MultilineTextEdit
   text-wrap: true
@@ -11,6 +13,7 @@ InputBoxComboBoxPopupMenu < ComboBoxPopupMenu
 InputBoxComboBoxPopupMenuButton < ComboBoxPopupMenuButton
 InputBoxButton < Button
   margin-left: 10
+  width: 86
   fixed-size: true
 
 InputBoxButtonsPanel < Panel
@@ -23,7 +26,7 @@ InputBoxButtonsPanel < Panel
 
 InputBoxWindow < MainWindow
   __class: UIInputBox
-  width: 260
+  width: 340
   layout:
     type: verticalBox
     fit-children: true
