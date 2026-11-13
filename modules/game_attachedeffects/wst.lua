@@ -82,6 +82,15 @@ end
 -- y la montura 437; otras monturas pueden quedar algo distintas). Al montar o desmontar, wst_magia.lua recoloca las auras.
 -- En una casilla, como si hubiera alguien de pie.
 local PIES = { x = 24, y = 24 }
+-- 13-nov (noche), medido con capturas en el arnés (atuendo 128 mirando al sur, el mismo anillo puesto de las dos formas):
+-- en la criatura el pivote cae ~6 px de arte por encima de los pies; en la casilla de la esquina, ~2 px. Los círculos (c_*)
+-- y los impactos (i_*) tienen la capa de suelo en la casilla y las demás en la criatura, así que esas otras capas quedaban
+-- 4 px más altas que su suelo: se bajan CAPA_BAJA px. Las auras y estados (e_*) siguen igual: rodean el cuerpo.
+local CAPA_BAJA = 4
+local function bajar(nombre)
+    local p = nombre:sub(1, 2)
+    return (p == 'c_' or p == 'i_') and CAPA_BAJA or 0
+end
 local MONTADO = { x = 11, y = 21 }
 -- Capa Â«groundÂ» de la magia (suelo de cÃ­rculos, campos e impactos): se pega a la casilla de la ESQUINA de arriba a la
 -- izquierda de lo que ocupa (5Ã—5: dos casillas arriba y dos a la izquierda), no a la criatura. El mapa se pinta por
@@ -136,7 +145,7 @@ function wstPoner(cosa, nombre, ms)
             end
             local donde = cosa
             if d.px then
-                local offX, offY = d.px - (PIES.x - ox), d.py - (PIES.y - oy)
+                local offX, offY = d.px - (PIES.x - ox), d.py - (PIES.y + bajar(nombre) - oy)
                 -- suelo: a la casilla de la esquina, salvo las auras en bucle de una criatura (la siguen al andar)
                 if d.capas[k][1] == 'ground' and not (esCriatura and d.bucle and nombre:sub(1, 2) == 'e_') then
                     local p = cosa:getPosition()

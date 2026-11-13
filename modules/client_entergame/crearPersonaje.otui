@@ -371,7 +371,7 @@ CPAtuendo < UIWidget
 
 // Profesión (paso 3): la estación de trabajo, el nombre y una línea.
 CPOficio < UIWidget
-  height: 46
+  height: 58
   focusable: false
   background-color: alpha
   border-width: 1
@@ -396,7 +396,7 @@ CPOficio < UIWidget
     anchors.left: icono.right
     anchors.top: parent.top
     margin-left: 12
-    margin-top: 7
+    margin-top: 6
     ttf-font: $otmmo-font-strong
     ttf-font-size: $otmmo-size-sm
     color: $otmmo-text
@@ -407,6 +407,16 @@ CPOficio < UIWidget
     id: linea
     anchors.left: nombre.left
     anchors.top: nombre.bottom
+    margin-top: 1
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: para
+    anchors.left: nombre.left
+    anchors.top: linea.bottom
     margin-top: 1
     ttf-font-size: $otmmo-size-xs
     color: $otmmo-text-2
@@ -1040,9 +1050,17 @@ UIWidget
       margin: 10 12 0 12
       !text: tr('Profesión')
 
+    CPTexto
+      id: intro
+      anchors.top: cab.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 4 12 0 12
+      color: $otmmo-text
+
     UIWidget
       id: lista
-      anchors.top: cab.bottom
+      anchors.top: intro.bottom
       anchors.left: parent.left
       anchors.right: parent.right
       margin: 6 6 0 6
@@ -1052,17 +1070,12 @@ UIWidget
         fit-children: true
         spacing: 2
 
-    Label
+    CPTexto
       id: nota
       anchors.top: lista.bottom
       anchors.left: parent.left
+      anchors.right: parent.right
       margin: 8 12 0 12
-      ttf-font-size: $otmmo-size-xs
-      color: $otmmo-text-2
-      text-auto-resize: true
-      !text: tr('Una por personaje. La Cocina es libre.')
-      !tooltip: tr('Se cambia con Telmo, en los Talleres de Vigilia,\npagando oro y perdiendo el nivel de la anterior.')
-      phantom: false
 
   // Paso 3, centro: el nombre, bajo el personaje
   CPPanel
@@ -1074,19 +1087,24 @@ UIWidget
     width: 420
     height: 128
 
-    GameInput
-      id: campo
+    CPCab
+      id: cab
       anchors.top: parent.top
       anchors.left: parent.left
+      margin: 10 14 0 14
+      !text: tr('Nombre del personaje')
+
+    GameInput
+      id: campo
+      anchors.top: cab.bottom
+      anchors.left: parent.left
       anchors.right: parent.right
-      margin: 12 14 0 14
+      margin: 6 14 0 14
       height: 40
       padding-left: 12
       padding-right: 104
       ttf-font-size: $otmmo-size-lg
       max-length: 25
-      !placeholder: tr('Nombre del personaje')
-      placeholder-color: $otmmo-text-2
       @onEnter: CrearPersonaje.crear()
 
     Label

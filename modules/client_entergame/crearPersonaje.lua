@@ -17,23 +17,23 @@ local CLASES = {
       frase = '«Detrás de mí, nadie cae.»',
       texto = 'Acero y escudo entre el grupo y lo que viene. Atrae los golpes, los aguanta y no deja que nadie de los suyos caiga. Si prefieres el hacha a dos manos, también sabe terminar peleas.',
       specs = { { 'Protector', 'Tanque' }, { 'Verdugo', 'Daño cuerpo a cuerpo' } },
-      habs = { { 'Golpe Aturdidor', 'Deja al enemigo inmóvil 2 s', 'i_golpe_romo' },
-               { 'Provocación', 'Los de alrededor te atacan a ti', 'e_provocado' },
+      habs = { { 'Golpe Aturdidor', 'Deja al enemigo inmóvil 2 s', 'i_golpe_romo', 'objetivo' },
+               { 'Provocación', 'Los de alrededor te atacan a ti', 'e_provocado', 'objetivo' },
                { 'Muro de Escudos', 'La mitad de daño durante 6 s', 'e_guardia' } } },
     { id = 'cazador', nombre = 'Cazador', resumen = 'Arco y lobo. La más fácil.',
       roles = { 'Daño' }, dificultad = 1, vida = 210, mana = 120, cap = 440,
       frase = '«El lobo ve lo que el arco no alcanza.»',
       texto = 'Arco, flechas y un lobo que no se separa de él. Caza solo con comodidad y en grupo pone el daño desde atrás. La clase más amable para empezar.',
       specs = { { 'Bestias', 'Daño con bestias' }, { 'Puntería', 'Daño a distancia' } },
-      habs = { { 'Disparo Certero', 'Flecha potente a distancia', 'i_flecha' },
-               { 'Lluvia de Flechas', 'Daña y frena en 3×3', 'i_lluvia_flechas' },
-               { 'Llamar al Lobo', 'Tu lobo compañero aparece', 'i_naturaleza' } } },
+      habs = { { 'Disparo Certero', 'Flecha potente a distancia', 'i_flecha', 'objetivo' },
+               { 'Lluvia de Flechas', 'Daña y frena en 3×3', 'i_lluvia_flechas', 'objetivo' },
+               { 'Llamar al Lobo', 'Tu lobo compañero aparece', 'i_naturaleza', 'objetivo' } } },
     { id = 'hechicero', nombre = 'Hechicero', resumen = 'Fuego, hielo y maná desde lejos.',
       roles = { 'Daño' }, dificultad = 2, vida = 180, mana = 180, cap = 400,
       frase = '«El maná no perdona a quien duda.»',
       texto = 'Fuego, hielo o maná puro. Frágil de cerca, devastador desde lejos: quema, congela o guarda el maná para una sola ráfaga que lo decide todo.',
       specs = { { 'Fuego', 'Daño y quemaduras' }, { 'Hielo', 'Daño y control' }, { 'Arcano', 'Ráfagas de daño' } },
-      habs = { { 'Proyectil Arcano', 'Energía contra un enemigo', 'i_arcano' },
+      habs = { { 'Proyectil Arcano', 'Energía contra un enemigo', 'i_arcano', 'objetivo' },
                { 'Nova de Hielo', 'Daña y frena a los de cerca', 'i_nova' },
                { 'Escudo Arcano', 'El daño se paga con maná', 'e_escudo_arcano_loop' } } },
     { id = 'druida', nombre = 'Druida', resumen = 'Cura al grupo o trae la tormenta.',
@@ -43,7 +43,7 @@ local CLASES = {
       specs = { { 'Sanación', 'Curación' }, { 'Amparo', 'Apoyo' }, { 'Tormenta', 'Daño a distancia' } },
       habs = { { 'Curación Directa', 'Cura a un aliado o a ti', 'i_gran_cura' },
                { 'Regeneración', 'Vida poco a poco al grupo', 'c_crecimiento_loop' },
-               { 'Raíces', 'El enemigo no se mueve 3 s', 'e_raiz_verde_loop' } } },
+               { 'Raíces', 'El enemigo no se mueve 3 s', 'e_raiz_verde_loop', 'objetivo' } } },
     { id = 'velador', nombre = 'Velador de la Llama', resumen = 'Faroles que curan y queman la Ceniza.',
       roles = { 'Sanador', 'Apoyo', 'Daño' }, dificultad = 3, vida = 205, mana = 150, cap = 420,
       frase = '«Nadie sostiene la luz solo.»',
@@ -51,21 +51,21 @@ local CLASES = {
       specs = { { 'Candil', 'Curación con faroles' }, { 'Velo', 'Repartir el daño' }, { 'Juicio', 'Daño sagrado' } },
       habs = { { 'Encender Farol', 'Farol que cura durante 60 s', 'c_luz_farol_peq_loop' },
                { 'Candela', 'Cura a un aliado y da Llama', 'i_cura_luz' },
-               { 'Destello', 'Quema; más a los no-muertos', 'i_destello' } } },
+               { 'Destello', 'Quema; más a los no-muertos', 'i_destello', 'objetivo' } } },
     { id = 'monje', nombre = 'Monje del Eco', resumen = 'Puños y un espíritu a su lado.',
       roles = { 'Daño', 'Sanador' }, dificultad = 3, vida = 210, mana = 130, cap = 430,
       frase = '«Lo que fui pelea a mi lado.»',
       texto = 'Entrena el recuerdo de sí mismo hasta que toma forma: su Reflejo. Pelea con los puños y saca al espíritu para el momento fuerte; fuera gasta Concentración y guardado la recupera.',
       specs = { { 'Ira', 'Daño cuerpo a cuerpo' }, { 'Alcance', 'Daño a distancia' }, { 'Amparo del Eco', 'Curación' } },
       habs = { { 'Manifestar', 'Tu espíritu sale o se guarda', 'i_pilar_espiritu' },
-               { 'Golpe de Palma', 'Golpe al de al lado', 'i_puno' },
+               { 'Golpe de Palma', 'Golpe al de al lado', 'i_puno', 'objetivo' },
                { 'Barrido de Pierna', 'Barres a los 8 de alrededor', 'i_torbellino' } } },
     { id = 'bardo', nombre = 'Bardo', resumen = 'Canta para golpear, herir o curar.',
       roles = { 'Daño', 'Sanador' }, dificultad = 3, vida = 200, mana = 140, cap = 420,
       frase = '«Si pierdes el pulso, pierdes la canción.»',
       texto = 'Toca la guerra, la disonancia o el himno. Sus hechizos son canciones: mantén Ctrl y marca las flechas al pulso; si caen a tiempo, la canción sale Afinada.',
       specs = { { 'Canción de Guerra', 'Cuerpo a cuerpo' }, { 'Disonancia', 'Daño a distancia' }, { 'Himno', 'Curación' } },
-      habs = { { 'Acorde Hiriente', 'Nota afilada a distancia', 'i_platillo' },
+      habs = { { 'Acorde Hiriente', 'Nota afilada a distancia', 'i_platillo', 'objetivo' },
                { 'Tonada de Ánimo', 'Cura un poco a tu grupo', 'e_inspirado' },
                { 'Marcha Ligera', 'El grupo corre un 25 % más', 'e_prisa_ritmo' } } },
     { id = 'brujo', nombre = 'Brujo', resumen = 'Roba vida y la da a sus invocaciones.',
@@ -74,23 +74,23 @@ local CLASES = {
       texto = 'Firmó un contrato con las manifestaciones del Pozo. Roba la vida del enemigo, la guarda como Reserva de Ceniza y la gasta en sus invocaciones o en ráfagas de fuego gris.',
       specs = { { 'Marchitez', 'Daño en el tiempo' }, { 'Vínculo', 'Invocaciones' }, { 'Brasa', 'Ráfagas del Pozo' } },
       habs = { { 'Saeta de Ceniza', 'Proyectil de muerte; quieto', 'c_necropolis_loop' },
-               { 'Beber Aliento', 'Sorbes vida y te curas', 'i_drenar' },
+               { 'Beber Aliento', 'Sorbes vida y te curas', 'i_drenar', 'objetivo' },
                { 'Llamar al Tizón', 'Un Tizón del Pozo a tu lado', 'c_invocacion_loop' } } },
-    { id = 'gunslinger', nombre = 'Pistolero', resumen = 'Pistolas, rifle o metralleta de ceniza.',
+    { id = 'gunslinger', nombre = 'Gunslinger', resumen = 'Pistolas, rifle o metralleta de ceniza.',
       roles = { 'Daño' }, dificultad = 3, vida = 220, mana = 100, cap = 440,
       frase = '«Seis balas. Cuéntalas.»',
       texto = 'Dispara la pólvora de ceniza que inventó la Fundición. Cuenta las balas y recarga con R: si vuelves a pulsar en la franja dorada, la recámara pega más; si fallas, se encasquilla.',
       specs = { { 'Pistolero', 'Distancia corta' }, { 'Tirador', 'Gran distancia' }, { 'Ráfaga', 'Área cercana' } },
       habs = { { 'Disparo Rápido', 'Disparo fuerte; gasta 1 bala', 'e_gatillo' },
-               { 'Granada de Ceniza', 'Fuego en 3×3', 'i_explosion' },
-               { 'Culatazo', 'Golpe que aturde 1,5 s', 'i_golpe_pesado' } } },
+               { 'Granada de Ceniza', 'Fuego en 3×3', 'i_explosion', 'objetivo' },
+               { 'Culatazo', 'Golpe que aturde 1,5 s', 'i_golpe_pesado', 'objetivo' } } },
     { id = 'ladron', nombre = 'Ladrón', resumen = 'Dagas en pares, robo y sigilo.',
       roles = { 'Daño', 'Utilidad' }, dificultad = 3, vida = 215, mana = 100, cap = 430,
       frase = '«Lo que llevas ya no es tuyo.»',
       texto = 'Pega con dos dagas: cada ataque son dos golpes y cada golpe puede robarle algo al monstruo. Se esconde en las sombras, pero sus pasos dejan huellas de ceniza.',
       specs = { { 'Rapiña', 'Robo y utilidad' }, { 'Sombra', 'Sigilo y emboscada' }, { 'Filos Gemelos', 'Daño y veneno' } },
-      habs = { { 'Corte Doble', 'Dos golpes al de al lado', 'i_punalada' },
-               { 'Hurtar', 'Le robas algo al monstruo', 'robo' },
+      habs = { { 'Corte Doble', 'Dos golpes al de al lado', 'i_punalada', 'objetivo' },
+               { 'Hurtar', 'Le robas algo al monstruo', 'robo', 'objetivo' },
                { 'Sigilo', 'Los monstruos dejan de verte', 'e_sigilo' } } },
 }
 -- Atuendos por clase (22-oct): Ciudadano para todos + 2 de la clase. Misma tabla que ATUENDOS_CLASE de
@@ -110,10 +110,11 @@ local ATUENDOS_CLASE = {
 }
 -- Profesión (30-oct): una por personaje; server/cuentas/cuentas.py la guarda y crafteo.lua la hace cumplir.
 local OFICIOS = {
-    { id = 'herreria', nombre = 'Herrería', estacion = 3458, texto = 'Placas, armas y lingotes' },
-    { id = 'alquimia', nombre = 'Alquimia', estacion = 8995, texto = 'Pociones y esencias' },
-    { id = 'carpinteria', nombre = 'Carpintería', estacion = 2743, texto = 'Arcos, varas y armas de fuego' },
-    { id = 'sastreria', nombre = 'Sastrería', estacion = 24414, texto = 'Túnicas y jubones de cuero' },
+-- Textos comprobados con las recetas de server/scripts/crafteo/crafteo.lua (13-nov).
+    { id = 'herreria', nombre = 'Herrería', estacion = 3458, texto = 'Armas, yelmos y armaduras de metal', para = 'Sobre todo para el cuerpo a cuerpo' },
+    { id = 'alquimia', nombre = 'Alquimia', estacion = 8995, texto = 'Pociones de vida y maná, y frascos', para = 'Las usan todas las clases' },
+    { id = 'carpinteria', nombre = 'Carpintería', estacion = 2743, texto = 'Arcos, flechas, lanzas y cañas', para = 'Para el Cazador y para pescar' },
+    { id = 'sastreria', nombre = 'Sastrería', estacion = 24414, texto = 'Túnicas, gorros y armaduras de cuero', para = 'Sobre todo Druida y Hechicero' },
 }
 local ZONAS = { { 'atuendo', 'Atuendo' }, { 'head', 'Cabeza' }, { 'body', 'Cuerpo' }, { 'legs', 'Piernas' },
                 { 'feet', 'Pies' }, { 'accesorios', 'Accesorios' } }
@@ -138,8 +139,10 @@ local T = { acento = '#C1A16B', borde = '#39444C', texto = '#E2E5E6', texto2 = '
             mana = '#347CCD', ok = '#52A674', error = '#DC6B6B', aviso = '#D99A45' }
 local PASOS = { 'Clase', 'Apariencia', 'Nombre' }
 local TICK = 250
--- Pies del personaje dentro de las 3x3 baldosas (px de arte): ahí va el pivote de los efectos (px, py del pack).
-local PIE = { x = 40, y = 40 }
+-- Centro de la casilla del personaje dentro de las 3x3 baldosas (px de arte): ahí va el pivote de los efectos (px, py del
+-- pack), igual que en el mapa (wst.lua: offset = px - (PIES - desplazamiento), dibujado en la casilla - offset). Los que en
+-- el juego caen en el objetivo (golpes, proyectiles, raíces…) van a la casilla de delante (mira al sur): DELANTE.
+local PIE = { x = 48, y = 48 }
 local GIRO_MS, HAB_PAUSA_MS, FX_BUCLE_MS = 2000, 1400, 2600
 
 local ventana, opciones, evento, chequeo, sello
@@ -258,12 +261,15 @@ local function quitarFx()
 end
 
 -- El pivote del efecto (px, py: los pies) va a los pies del personaje: la casilla central, como en el mapa.
-local function lanzarFx(nombre)
+local DELANTE = 32
+local function lanzarFx(nombre, enObjetivo)
     quitarFx()
     local f = efecto(nombre)
     if not f then return 0 end
     local e, k = f.e, D.k
-    local pieX, pieY = PIE.x, PIE.y -- en px de arte dentro de las 3x3 baldosas
+    -- círculos e impactos, a los pies (8 px bajo el centro del cuerpo); auras y estados, al cuerpo: como wst.lua (bajar)
+    local p2 = nombre:sub(1, 2)
+    local pieX, pieY = PIE.x, PIE.y + ((p2 == 'c_' or p2 == 'i_') and 8 or 0) + (enObjetivo and DELANTE or 0)
     local px, py = e.px or (e.dx + 16), e.py or (e.dy + 16)
     for _, capa in ipairs(e.capas or {}) do
         local w = g_ui.createWidget('CPFx', capa[2] and ventana.escena.fxDelante or ventana.escena.fxAtras)
@@ -311,7 +317,7 @@ local function tick()
         if t >= proxHab then
             habActual = habActual % 3 + 1
             local h = elegida.habs[habActual]
-            local dura = lanzarFx(h[3]) or 0
+            local dura = lanzarFx(h[3], h[4] == 'objetivo') or 0
             pintarHabActiva()
             proxHab = t + dura + HAB_PAUSA_MS
         end
@@ -720,8 +726,8 @@ local function ajustar()
     if not ventana then return end
     local W, H = ventana:getWidth(), ventana:getHeight()
     local grande = W >= 1600 and H >= 900
-    D = grande and { m = 24, izq = 288, col = 176, ficha = 300, fila = 46, k = 5, sel = 392, celda = 18, nombre = 480, resumen = 300 }
-        or { m = 16, izq = 256, col = 140, ficha = 268, fila = 42, k = 4, sel = 352, celda = 16, nombre = 420, resumen = 272 }
+    D = grande and { m = 24, izq = 288, col = 176, ficha = 300, fila = 46, k = 6, sel = 392, celda = 18, nombre = 480, resumen = 300 }
+        or { m = 16, izq = 256, col = 140, ficha = 268, fila = 42, k = 5, sel = 352, celda = 16, nombre = 420, resumen = 272 }
     local m = D.m
     local v = ventana
     v.pasos:setMarginTop(m)
@@ -731,6 +737,10 @@ local function ajustar()
     end
     v.izq:setWidth(D.izq)
     v.oficios:setWidth(D.izq)
+    local of = v.oficios
+    envolver(of.intro, 'CPMedidaSm', tr('Lo que sabrás fabricar. Lo demás se compra o se cambia con otros jugadores.'), D.izq - 24, 18)
+    envolver(of.nota, 'CPMedidaSm', tr('Una por personaje. Se cambia con Telmo, en los Talleres, pagando oro y perdiendo el nivel de la anterior. La Cocina es para todos.'), D.izq - 24, 18)
+    of:setHeight(10 + 16 + 4 + of.intro:getHeight() + 6 + #OFICIOS * 60 + 8 + of.nota:getHeight() + 12)
     v.zonas:setWidth(D.izq - 8)
     v.izq.hombre:setWidth(math.floor((D.izq - 24 - 4) / 2))
     v.izq.mujer:setWidth(math.floor((D.izq - 24 - 4) / 2))
@@ -759,7 +769,7 @@ local function ajustar()
     v.selector.accesorios:setHeight(v.selector.accesorios.texto:getHeight() + 10 + 28)
     v.nombre:setMarginBottom(m + 36 + 12)
     v.nombre:setWidth(D.nombre)
-    v.nombre:setHeight(12 + 40 + 6 + 16 + 8 + 28 + 12)
+    v.nombre:setHeight(10 + 16 + 6 + 40 + 6 + 16 + 8 + 28 + 12)
     v.resumen:setMarginRight(m)
     v.resumen:setMarginBottom(m + 36 + 12)
     v.resumen:setWidth(D.resumen)
@@ -774,16 +784,16 @@ local function ajustar()
     local abajo = H - m - 36 - 12
     if paso == 3 then abajo = H - v.nombre:getMarginBottom() - v.nombre:getHeight() - 8 end
     local k = D.k
+    local libreIzq = m + (paso == 1 and D.izq or (D.izq - 8)) + 8
+    local libreDer = W - m - (paso == 1 and (D.col + 8 + D.ficha) or (paso == 2 and D.sel or 0)) - 8
     local function cabe(kk)
         local lado = 96 * kk
         local alto = lado + (paso == 3 and 40 or 0) -- nombre y barra encima de la cabeza
-        local libreIzq = m + (paso == 1 and D.izq or (D.izq - 8)) + 8
-        local libreDer = W - m - (paso == 1 and (D.col + 8 + D.ficha) or (paso == 2 and D.sel or D.resumen)) - 8
-        local ancho = paso == 3 and (W - 2 * libreIzq) or math.min(libreDer - libreIzq, 2 * math.min(W / 2 - libreIzq, libreDer - W / 2))
-        return lado <= ancho and alto <= abajo - arriba
+        return lado <= libreDer - libreIzq and alto <= abajo - arriba
     end
     while k > 2 and not cabe(k) do k = k - 1 end
     local cambia = D.kEscena ~= k
+    D.kEscena = k
     D.k = k
     local lado = 96 * k
     local esc = v.escena
@@ -791,7 +801,10 @@ local function ajustar()
     esc.suelo:getLayout():setCellSize({ width = 32 * k, height = 32 * k })
     local top = math.floor(arriba + (abajo - arriba - lado) / 2)
     if paso == 3 then top = math.floor(abajo - lado) end
-    esc:setMarginLeft(math.floor((W - lado) / 2))
+    -- centrado en la pantalla si cabe entre los paneles; si no, en el hueco que dejan
+    local x = math.floor((W - lado) / 2)
+    if x < libreIzq or x + lado > libreDer then x = math.floor((libreIzq + libreDer - lado) / 2) end
+    esc:setMarginLeft(x)
     esc:setMarginTop(top)
     -- el atuendo (2x2 con desplazamiento 8,8) sobre la baldosa central
     esc.figura:setSize({ width = 64 * k, height = 64 * k })
@@ -967,10 +980,11 @@ local function construir()
         w.icono:setItemId(o.estacion)
         w.nombre:setText(o.nombre)
         w.linea:setText(o.texto)
+        w.para:setText(o.para)
         w.onClick = function() elegirOficio(o) end
         table.insert(filasOficio, w)
     end
-    v.oficios:setHeight(10 + 16 + 6 + #OFICIOS * 48 + 8 + 14 + 12)
+
     v.nombre.campo.onTextChange = alEscribir
 end
 
