@@ -134,10 +134,112 @@ local function crearBarra(nombreTexto)
     return barra, ancho
 end
 
+-- 13-nov: tu propio lanzamiento va en el HUD, encima del bloque de vitales (opción B de la maqueta
+-- cliente/barra-lanzamiento-2026-11-13 del vault): icono del hechizo, pozo oscuro, marcas cada 25 %, nombre y
+-- «1,2 / 2,0 s». Los demás siguen con la barra sobre la cabeza hasta que entren los círculos de lanzamiento.
+local HUD_ANCHO, HUD_ALTO = 290, 22
+
+local function iconoHechizo(nombre)
+    local ok, sp = pcall(Spells.getSpellByName, nombre)
+    if not ok or not sp or not sp.clientId then
+        return nil
+    end
+    return SpelllistSettings.Default.iconsForGameCooldown, Spells.getImageClipCooldown(sp.clientId)
+end
+
+local function fuente(l, cual, tam)
+    pcall(function() l:setTTFFont(cual, tam, 1, OtmmoTheme.color.bg) end)
+end
+
+local function crearBarraHud(nombreTexto)
+    local vit = vitalsController.ui
+    local barra = g_ui.createWidget('UIWidget', modules.game_interface.getRootPanel())
+    barra:setPhantom(true)
+    barra:setSize({ width = HUD_ANCHO, height = HUD_ALTO })
+    barra:addAnchor(AnchorBottom, vit:getId(), AnchorTop)
+    barra:addAnchor(AnchorHorizontalCenter, vit:getId(), AnchorHorizontalCenter)
+    barra:setMarginBottom(8)
+    local archivo, clip = iconoHechizo(nombreTexto)
+    local izq = 0
+    if archivo then
+        local ic = g_ui.createWidget('UIWidget', barra)
+        ic:setPhantom(true)
+        ic:setSize({ width = HUD_ALTO, height = HUD_ALTO })
+        ic:addAnchor(AnchorTop, 'parent', AnchorTop)
+        ic:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+        ic:setBackgroundColor(OtmmoTheme.color.bg)
+        ic:setBorderWidth(1)
+        ic:setBorderColor(OtmmoTheme.color.borderHover)
+        ic:setImageSource(archivo)
+        ic:setImageClip(clip)
+        ic:setImageRect({ x = 1, y = 1, width = HUD_ALTO - 2, height = HUD_ALTO - 2 })
+        izq = HUD_ALTO
+    end
+    local pozo = g_ui.createWidget('UIWidget', barra)
+    pozo:setPhantom(true)
+    pozo:addAnchor(AnchorTop, 'parent', AnchorTop)
+    pozo:addAnchor(AnchorBottom, 'parent', AnchorBottom)
+    pozo:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+    pozo:addAnchor(AnchorRight, 'parent', AnchorRight)
+    pozo:setMarginLeft(izq)
+    pozo:setBackgroundColor(OtmmoTheme.color.bg)
+    pozo:setBorderWidth(1)
+    pozo:setBorderColor(OtmmoTheme.color.border)
+    local anchoPozo = HUD_ANCHO - izq
+    local fill = g_ui.createWidget('UIWidget', pozo)
+    fill:setPhantom(true)
+    fill:addAnchor(AnchorTop, 'parent', AnchorTop)
+    fill:addAnchor(AnchorBottom, 'parent', AnchorBottom)
+    fill:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+    fill:setMargin(1)
+    fill:setWidth(1)
+    fill:setBackgroundColor(ORO)
+    -- hilo claro de 1 px arriba del relleno (no es brillo: marca el borde, como en las barras de vida)
+    local hilo = g_ui.createWidget('UIWidget', fill)
+    hilo:setPhantom(true)
+    hilo:addAnchor(AnchorTop, 'parent', AnchorTop)
+    hilo:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+    hilo:addAnchor(AnchorRight, 'parent', AnchorRight)
+    hilo:setHeight(1)
+    hilo:setBackgroundColor(OtmmoTheme.color.text .. '55')
+    for i = 1, 3 do
+        local m = g_ui.createWidget('UIWidget', pozo)
+        m:setPhantom(true)
+        m:addAnchor(AnchorTop, 'parent', AnchorTop)
+        m:addAnchor(AnchorBottom, 'parent', AnchorBottom)
+        m:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+        m:setMarginTop(1)
+        m:setMarginBottom(1)
+        m:setMarginLeft(math.floor(anchoPozo * i / 4))
+        m:setWidth(1)
+        m:setBackgroundColor(OtmmoTheme.color.bg .. '66')
+    end
+    local punta = g_ui.createWidget('UIWidget', pozo) -- sin uso visible; cerrarCarga la oculta igual que en la placa
+    punta:setPhantom(true)
+    punta:setVisible(false)
+    local nombre = texto(pozo, 'nombre', AlignLeft)
+    nombre:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+    nombre:addAnchor(AnchorRight, 'parent', AnchorRight)
+    nombre:setMarginLeft(8)
+    nombre:setMarginRight(108)
+    fuente(nombre, OtmmoTheme.font.strong, OtmmoTheme.size.md)
+    nombre:setText(nombreTexto)
+    local tiempo = texto(pozo, 'tiempo', AlignRight)
+    tiempo:addAnchor(AnchorRight, 'parent', AnchorRight)
+    tiempo:setMarginRight(8)
+    tiempo:setWidth(104)
+    fuente(tiempo, OtmmoTheme.font.num, OtmmoTheme.size.xs)
+    barra.fill, barra.punta, barra.nombre, barra.tiempo = fill, punta, nombre, tiempo
+    barra:raise()
+    return barra, anchoPozo
+end
+
 local function pintar(c, frac)
     local w = math.max(1, math.floor((c.ancho - 2) * frac))
     c.barra.fill:setWidth(w)
-    c.barra.punta:setMarginLeft(math.max(1, w - 1))
+    if not c.hud then
+        c.barra.punta:setMarginLeft(math.max(1, w - 1))
+    end
 end
 
 local function cerrarCarga(id, ok)
@@ -157,6 +259,12 @@ local function cerrarCarga(id, ok)
         return
     end
     c.barra.nombre:setText('Interrumpido')
+    if c.hud then
+        pintar(c, 1)
+        c.barra.fill:setBackgroundColor(ROJO)
+        scheduleEvent(function() c.barra:destroy() end, 650)
+        return
+    end
     -- la barra se calculó para el nombre de la habilidad («Montar» es más corto): que quepa el aviso
     local necesita = c.barra.nombre:getTextSize().width + 34 + 18
     if necesita > c.ancho then
@@ -183,10 +291,24 @@ local function onLanzamiento(protocol, opcode, buffer)
         if not criatura then
             return
         end
-        local barra, ancho = crearBarra(NOMBRES[partes[3]] or partes[3])
-        local c = { barra = barra, ancho = ancho, inicio = g_clock.millis(), ms = tonumber(partes[4]) or 1000 }
+        local nombre = NOMBRES[partes[3]] or partes[3]
+        local yo = g_game.getLocalPlayer()
+        local hud = yo and yo:getId() == id and vitalsController.ui and vitalsController.ui:isVisible()
+        local barra, ancho
+        if hud then
+            barra, ancho = crearBarraHud(nombre)
+        else
+            barra, ancho = crearBarra(nombre)
+        end
+        local c = { barra = barra, ancho = ancho, hud = hud, inicio = g_clock.millis(), ms = tonumber(partes[4]) or 1000 }
         local mapa = modules.game_interface.getMapPanel()
         local function paso()
+            if c.hud then
+                local pasado = g_clock.millis() - c.inicio
+                pintar(c, math.min(1, pasado / c.ms))
+                c.barra.tiempo:setText((string.format('%.1f / %.1f s', math.max(0, (c.ms - pasado) / 1000), c.ms / 1000):gsub('%.', ',')))
+                return
+            end
             local p = criatura:getPosition() -- nil si la criatura ya no está a la vista
             local r = p and mapa:getTileRect(p)
             if r then
