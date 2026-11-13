@@ -1616,6 +1616,19 @@ function sendCurrentMessageImpl()
     end
     consoleTextEdit:clearText()
 
+    -- OT-MMO (14-nov, pedido del usuario): las habilidades solo se usan con la barra de acción (o sus teclas), no
+    -- escribiendo sus palabras en el chat. Se mira la palabra entera y, si lleva parámetro («palabras "Nombre»), lo de
+    -- antes de la comilla. Las teclas y la barra no pasan por aquí.
+    local base = message:lower():trim()
+    base = base:match('^(.-)%s*"') or base
+    local okHechizo, hechizo = pcall(Spells.getSpellByWords, base)
+    if okHechizo and hechizo then
+        if modules.game_textmessage and modules.game_textmessage.displayFailureMessage then
+            modules.game_textmessage.displayFailureMessage(tr('Las habilidades se usan desde la barra de acci\243n.'))
+        end
+        return
+    end
+
     -- send message
     sendMessage(message)
 end
@@ -1867,7 +1880,8 @@ function onTalk(name, level, mode, message, channelId, creaturePos)
         channelId = violationsChannelId
     end
 
-    if (mode == MessageModes.Say or mode == MessageModes.Whisper or mode == MessageModes.Yell or mode == MessageModes.Spell or
+    -- OT-MMO (14-nov): las palabras de los hechizos ya no salen sobre la cabeza (MessageModes.Spell fuera)
+    if (mode == MessageModes.Say or mode == MessageModes.Whisper or mode == MessageModes.Yell or
         mode == MessageModes.MonsterSay or mode == MessageModes.MonsterYell or mode == MessageModes.NpcFrom or mode ==
         MessageModes.BarkLow or mode == MessageModes.BarkLoud or mode == MessageModes.NpcFromStartBlock) and creaturePos then
         local staticText = StaticText.create()
