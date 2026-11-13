@@ -222,7 +222,7 @@ end
 
 function CrearPersonaje.raza(r)
     raza = r
-    look.atuendo = 1
+    look.atuendo = raza.atuendos and 1 or math.min(2, #atuendos())
     pintarFigura()
 end
 
@@ -410,7 +410,7 @@ end
 function CrearPersonaje.abrir(opts)
     CrearPersonaje.cerrar()
     opciones = opts
-    look = { atuendo = 1, head = 78, body = 106, legs = 116, feet = 95 }
+    look = { atuendo = 2, head = 78, body = 106, legs = 116, feet = 95 } -- el primero de la clase (1 = Ciudadano)
     parte = 'head'
     raza = RAZAS[1]
     medidores = {}
@@ -427,7 +427,8 @@ function CrearPersonaje.abrir(opts)
         b.resumen:setText(c.resumen)
         b.onClick = function()
             elegida = c
-            look.atuendo = math.min(look.atuendo, #atuendos())
+            -- 13-nov: al elegir clase se ve su primer atuendo (antes el Ciudadano: parecía que la clase no tenía)
+            look.atuendo = math.min(2, #atuendos())
             pintarClase()
             pintarFigura()
         end

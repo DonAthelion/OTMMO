@@ -122,8 +122,17 @@ local function conRango(texto, rango)
     end))
 end
 
+-- 13-nov: los íconos 1000+ son de la tira propia de los talentos del Velador y del Ladrón
+-- (arte/clases-nuevas/iconos_talentos.py); los demás, de la de Tibia.
 local function clip(w, icono)
-    w:setImageClip({ x = (icono or 0) * 32, y = 0, width = 32, height = 32 })
+    icono = icono or 0
+    if icono >= 1000 then
+        w:setImageSource('/images/game/spells/otmmo-talentos-32x32')
+        icono = icono - 1000
+    else
+        w:setImageSource('/images/game/spells/spell-icons-32x32')
+    end
+    w:setImageClip({ x = icono * 32, y = 0, width = 32, height = 32 })
 end
 
 local function datosActiva(a)

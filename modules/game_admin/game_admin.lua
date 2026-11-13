@@ -907,8 +907,10 @@ local function ramasT()
     return g and g.getRamas and g.getRamas()
 end
 
-local function clipT(w, icono)
-    w:setImageClip({ x = (icono or 0) * 32, y = 0, width = 32, height = 32 })
+local function clipT(w, icono) -- 1000+: tira propia de talentos del Velador y del Ladrón (game_talentos)
+    icono = icono or 0
+    w:setImageSource(icono >= 1000 and '/images/game/spells/otmmo-talentos-32x32' or '/images/game/spells/spell-icons-32x32')
+    w:setImageClip({ x = (icono % 1000) * 32, y = 0, width = 32, height = 32 })
 end
 
 local function conRangoT(texto, rango)
