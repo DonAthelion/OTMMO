@@ -60,7 +60,9 @@ function controllerNpcTrader:onGameStart()
             if self:isLegacyMode() then
                 self:legacy_hide()
             else
-                self:onCloseNpcTrade()
+                -- NPC 2.0 (13-nov): cerrar la tienda no termina la conversación (el servidor la sigue: closeShopWindow);
+                -- solo se recoge el comercio. La conversación entera se cierra con onNpcChatWindowClose.
+                self:cerrarSoloTienda()
             end
         end
     })
@@ -123,6 +125,7 @@ function controllerNpcTrader:onCloseNpcTrade()
         self:legacy_hide()
     else
         if self.olvidarConversacion then self:olvidarConversacion() end -- la siguiente empieza limpia
+        if self.atarEsc then self:atarEsc(false) end
         if controllerNpcTrader.ui and controllerNpcTrader.ui:isVisible() then
             controllerNpcTrader:unloadHtml()
         end

@@ -1,5 +1,5 @@
 function controllerNpcTrader:onOpenNpcTrade(items, currencyId, currencyName)
-    modules.game_misiones.ocultarNpcMisiones()
+    modules.game_misiones.cerrarNpc2() -- NPC 2.0: Tienda y Misiones no se abren a la vez (las dos van a la derecha)
     local ui = controllerNpcTrader.ui
     if not ui or not ui:isVisible() then
         controllerNpcTrader:initNpcWindow()
@@ -95,6 +95,7 @@ function controllerNpcTrader:onOpenNpcTrade(items, currencyId, currencyName)
         controllerNpcTrader:filterTradeList(controllerNpcTrader.searchText or "")
         controllerNpcTrader:refreshPlayerGoods(true)
     end
+    if controllerNpcTrader.marcarVista then controllerNpcTrader:marcarVista() end
 end
 
 function controllerNpcTrader:setTradeMode(mode)

@@ -4,6 +4,6 @@ Module
   author: Equipo OT-MMO
   website: https://cacas.duckhosting.com.mx/ot/
   sandboxed: true
-  scripts: [ game_misiones ]
+  scripts: [ game_misiones, npc2 ]
   @onLoad: misionesController:init()
   @onUnload: misionesController:terminate()

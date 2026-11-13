@@ -1,101 +1,172 @@
-local showHighlightedUnderline = false
--- OT-MMO (fase 4): tokens del Design System (OtmmoTheme, corelib/ui/theme.lua). Palabras clave en acento, no el azul
--- de Tibia; lo que dice el NPC en text, lo que dice el jugador y la cabecera en text-2.
-local NPC_DIALOG_HEADER_COLOR = OtmmoTheme.color.text2
-local NPC_TEXT_COLOR = OtmmoTheme.color.text
-local PLAYER_TEXT_COLOR = OtmmoTheme.color.text2
-local KEYWORD_COLOR = OtmmoTheme.color.accent
+-- VALDREN NPC 2.0 (13-nov-2026): conversación con NPC rehecha según la maqueta del usuario (bóveda,
+-- OT-MMO/cliente/npc-dialogo-misiones-2026-11-13). La ventana sigue siendo la HTML de siempre (game_npctrader.html: el
+-- comercio vive en ella), pero su lado izquierdo es un panel OTUI (templates/npc_dialogo.otui: Npc2Dialogo) que se crea
+-- aquí: nombre y oficio del NPC, retrato con su atuendo, burbuja con la conversación, respuestas clicables (las palabras
+-- clave {...} que dice el NPC), botones Conversar / Tienda / Misiones / Salir y la entrada de texto.
+-- Misiones abre la ventana secundaria «Misiones de <NPC>» de game_misiones (ventana_npc.otui), que depende de esta
+-- conversación: se cierra con ella, al cambiar de NPC y al desconectarse.
 
-local function getHighlightedText(text, color, highlightColor)
-    color = color or NPC_TEXT_COLOR
-    highlightColor = highlightColor or KEYWORD_COLOR
-    local firstBrace = text:find("{", 1, true)
-    if not firstBrace then
-        return string.format("{%s, %s}", text, color)
-    end
-    local parts = {}
-    local lastPos = 1
-    for startPos, content, endPos in text:gmatch("()%{([^}]*)%}()") do
-        if startPos > lastPos then
-            parts[#parts + 1] = string.format("{%s, %s}", text:sub(lastPos, startPos - 1), color)
-        end
-        local textPart = content:match("([^,]+)") or content
-        local trimmed = textPart
-        local highlighted = trimmed
-        if showHighlightedUnderline then
-            highlighted = string.format("[text-event]%s[/text-event]", trimmed)
-        else
-            highlighted = string.format("[text-event]%s%s[/text-event]", string.char(1), trimmed)
-        end
-        parts[#parts + 1] = string.format("{%s, %s}", highlighted, highlightColor)
-        lastPos = endPos
-    end
-    if lastPos <= #text then
-        parts[#parts + 1] = string.format("{%s, %s}", text:sub(lastPos), color)
-    end
-    return table.concat(parts)
+-- Colores del texto (pergamino, oro): los mismos de npc_dialogo.otui
+local COLOR_NPC = '#eadfc8'
+local COLOR_YO = '#b59c6a'
+local COLOR_CLAVE = '#f0c96a'
+local MAX_OPCIONES = 8
+
+local function vivo(w)
+    return w and not w:isDestroyed()
 end
 
-local function createDialogLabel(consoleBuffer, entry)
-    local label = g_ui.createWidget('ConsoleLabel', consoleBuffer)
-    label:setId("consoleLabel" .. consoleBuffer:getChildCount())
-    -- OT-MMO (fase 4): texto del diálogo en Geist 12 como el resto de ventanas (ConsoleLabel trae la bitmap de Tibia)
-    pcall(function() label:setTTFFont(OtmmoTheme.font.text, OtmmoTheme.size.sm, 0, OtmmoTheme.color.bg) end)
+-- «Saludos, ¿quieres medir tu daño contra el {Centinela}?» -> texto con la palabra clave en oro (sin llaves)
+local function colorear(texto, base)
+    local partes, ultimo = {}, 1
+    for ini, clave, fin in texto:gmatch("()%{([^}]*)%}()") do
+        if ini > ultimo then
+            partes[#partes + 1] = string.format("{%s, %s}", texto:sub(ultimo, ini - 1), base)
+        end
+        partes[#partes + 1] = string.format("{%s, %s}", clave:match("([^,]+)") or clave, COLOR_CLAVE)
+        ultimo = fin
+    end
+    if ultimo <= #texto then
+        partes[#partes + 1] = string.format("{%s, %s}", texto:sub(ultimo), base)
+    end
+    return table.concat(partes)
+end
 
-    if entry.coloredData then
-        label:setColoredText(entry.coloredData)
-        label.coloredData = entry.coloredData
+-- Lo dicho en la conversación se guarda además de pintarse: la ventana se rehace (el servidor repite el aviso con
+-- botones nuevos) y el saludo puede llegar ANTES de que la ventana exista (en el navegador casi siempre). Al montarla se
+-- vuelve a pintar lo guardado desde que empezó esta conversación (con un margen para el saludo que se adelantó).
+local MARGEN_SALUDO = 800 -- ms antes de abrirse la ventana que aún cuentan como esta conversación
+local historial = {} -- { t = ms, npc = nombre del NPC o nil si lo dijo el jugador, texto = ... }
+local desde = 0 -- ms: principio de la conversación en curso
+
+local function recordarLinea(npc, texto)
+    historial[#historial + 1] = { t = g_clock.millis(), npc = npc, texto = texto }
+    if #historial > 80 then table.remove(historial, 1) end
+end
+
+function controllerNpcTrader:olvidarConversacion()
+    historial = {}
+end
+
+local function deEstaConversacion(c, h)
+    return h.t >= desde and (h.npc == nil or h.npc == c.creatureName or c.creatureName == 'Unknown')
+end
+
+function controllerNpcTrader:pintarLinea(h)
+    local d = self.dialogo
+    if not vivo(d) then return end
+    local w = g_ui.createWidget('Npc2Linea', d.historial)
+    if h.npc then
+        w:setColoredText(colorear(h.texto, COLOR_NPC))
     else
-        label:setText(entry.text or "")
+        w:setText('T\250: ' .. h.texto)
+        w:setColor(COLOR_YO)
     end
-
-    if entry.color then
-        label:setColor(entry.color)
+    -- lo anterior se apaga un poco: lo último que dijo el NPC es lo que se lee primero
+    for _, hijo in ipairs(d.historial:getChildren()) do
+        hijo:setOpacity(hijo == w and 1 or 0.72)
     end
-
-    if entry.name then
-        label.name = entry.name
-    end
-
-    if entry.clickable and not label:hasEventListener(EVENT_TEXT_CLICK) then
-        label:setEventListener(EVENT_TEXT_CLICK)
-        connect(label, {
-            onTextClick = function(w, t)
-                controllerNpcTrader:onConsoleTextClicked(w, t)
-            end
-        })
-    end
-
-    return label
+    scheduleEvent(function()
+        if vivo(d) and d.historialBarra then
+            d.historialBarra:setValue(d.historialBarra:getMaximum())
+            d.historialBarra:setVisible(d.historialBarra:getMaximum() > 0)
+        end
+    end, 30)
 end
 
-local function buildTalkingToEntry(npcName, timestamp)
-    local prefix = timestamp and (timestamp .. " ") or ""
-    return {
-        text = prefix .. "hablando con " .. npcName,
-        color = NPC_DIALOG_HEADER_COLOR
-    }
+-- Respuestas: las palabras clave de lo último que dijo el NPC primero, luego las de antes (sin repetir), y Sí / No si lo
+-- último fue una pregunta. Los botones del servidor que no son Sí/No/Adiós/Comerciar (banco, viajar) van también aquí.
+local RESPUESTA_SERVIDOR = {
+    [KeywordButtonIcon.KEYWORDBUTTONICON_SAIL] = 'Viajar',
+    [KeywordButtonIcon.KEYWORDBUTTONICON_DEPOSITALL] = 'Depositar todo',
+    [KeywordButtonIcon.KEYWORDBUTTONICON_WITHDRAW] = 'Retirar',
+    [KeywordButtonIcon.KEYWORDBUTTONICON_BALANCE] = 'Saldo',
+    [KeywordButtonIcon.KEYWORDBUTTONICON_POTIONTRADE] = 'Pociones',
+    [KeywordButtonIcon.KEYWORDBUTTONICON_EQUIPMENTTRADE] = 'Equipo',
+}
+local COMERCIO = {
+    [KeywordButtonIcon.KEYWORDBUTTONICON_GENERALTRADE] = true,
+}
+
+local function mayuscula(s)
+    return s:sub(1, 1):upper() .. s:sub(2)
 end
 
-function controllerNpcTrader:ensureDialogHeader(consoleBuffer)
-    if not consoleBuffer or consoleBuffer:getChildCount() > 0 or not self.creatureName or self.creatureName == "" then
-        return
+function controllerNpcTrader:opcionesDeLaConversacion()
+    local lineas = {}
+    for _, h in ipairs(historial) do
+        if h.npc and deEstaConversacion(self, h) then lineas[#lineas + 1] = h.texto end
     end
-
-    createDialogLabel(consoleBuffer, buildTalkingToEntry(self.creatureName, os.date('%H:%M')))
+    local lista, vistas = {}, {}
+    local function poner(texto, palabra)
+        local k = palabra:lower()
+        if vistas[k] or #lista >= MAX_OPCIONES then return end
+        vistas[k] = true
+        lista[#lista + 1] = { texto = texto, palabra = palabra }
+    end
+    local ultima = lineas[#lineas]
+    if ultima and ultima:find('?', 1, true) then
+        poner('S\237', 'si')
+        poner('No', 'no')
+    end
+    for i = #lineas, 1, -1 do
+        for clave in lineas[i]:gmatch("%{([^}]*)%}") do
+            clave = clave:match("([^,]+)") or clave
+            poner(mayuscula(clave), clave:lower())
+        end
+    end
+    for _, b in ipairs(self.buttons or {}) do
+        if RESPUESTA_SERVIDOR[b.id] then poner(RESPUESTA_SERVIDOR[b.id], b.text) end
+    end
+    return lista
 end
 
+function controllerNpcTrader:montarOpciones()
+    local d = self.dialogo
+    if not vivo(d) then return end
+    d.opciones:destroyChildren()
+    scheduleEvent(function()
+        if vivo(d) then d.opcionesBarra:setVisible(d.opcionesBarra:getMaximum() > 0) end
+    end, 30)
+    for _, o in ipairs(self:opcionesDeLaConversacion()) do
+        local w = g_ui.createWidget('Npc2Opcion', d.opciones)
+        w.texto:setText(o.texto)
+        local palabra = o.palabra
+        w.palabra = palabra
+        w.onClick = function()
+            w:setChecked(true) -- se ve elegida hasta que el NPC conteste (y se rehacen las opciones)
+            self:onConsoleTextClicked(nil, palabra)
+        end
+    end
+end
+
+-- ¿El NPC comercia? (el servidor manda «trade» en los botones si npc:isMerchant(): canary npc_dialog.lua)
+function controllerNpcTrader:tieneTienda()
+    for _, b in ipairs(self.buttons or {}) do
+        if COMERCIO[b.id] then return b.text end
+    end
+    return nil
+end
+
+function controllerNpcTrader:cloneConsoleMessages()
+    local d = self.dialogo
+    if not vivo(d) then return end
+    d.historial:destroyChildren()
+    for _, h in ipairs(historial) do
+        if deEstaConversacion(self, h) then self:pintarLinea(h) end
+    end
+    self:montarOpciones()
+end
+
+-- Clic en una respuesta o Enter en la entrada: se dice en el canal de NPC (como escribirlo en el chat).
 function controllerNpcTrader:onConsoleTextClicked(widget, text)
     if type(widget) == "string" and not text then
         text = widget
         widget = nil
     end
-
     if not text or text == "" then
         return
     end
-
-    modules.game_misiones.ocultarNpcMisiones()
     local npcTab = modules.game_console.consoleTabBar:getTab("NPCs")
     if npcTab then
         modules.game_console.sendMessage(text, npcTab)
@@ -106,73 +177,43 @@ function controllerNpcTrader:onConsoleTextClicked(widget, text)
     end
 end
 
--- VALDREN (12-nov): lo dicho en la conversación se guarda aquí además de pintarse. La ventana se rehace (o se vuelve a
--- inicializar: el servidor manda los botones otra vez) y antes eso vaciaba la pestaña Conversación; y el saludo puede
--- llegar ANTES de que la ventana exista (en el navegador casi siempre). Al montar la ventana se vuelve a pintar lo
--- guardado desde que empezó esta conversación (con un margen para el saludo que se adelantó).
-local MARGEN_SALUDO = 800 -- ms antes de abrirse la ventana que aún cuentan como esta conversación
-local historial = {} -- { t = ms, npc = nombre del NPC o nil si lo dijo el jugador, entry = ... }
-local desde = 0 -- ms: principio de la conversación en curso
-
-local function recordarLinea(npc, entry)
-    historial[#historial + 1] = { t = g_clock.millis(), npc = npc, entry = entry }
-    if #historial > 80 then table.remove(historial, 1) end
-end
-
-function controllerNpcTrader:olvidarConversacion()
-    historial = {}
-end
-
-function controllerNpcTrader:cloneConsoleMessages()
-    local consoleBuffer = self:findWidget("#consoleBuffer")
-
-    if consoleBuffer then
-        consoleBuffer:destroyChildren()
-        self:ensureDialogHeader(consoleBuffer)
-        for _, h in ipairs(historial) do
-            -- lo del jugador, y lo de ESTE NPC (otro que hable cerca tiene su propia conversación)
-            if h.t >= desde and (h.npc == nil or h.npc == self.creatureName or self.creatureName == 'Unknown') then
-                createDialogLabel(consoleBuffer, h.entry)
-            end
-        end
+-- Mover la ventana desde la cabecera del panel (la ventana HTML no se arrastra sola desde un hijo OTUI).
+function controllerNpcTrader:arrastrarCon(asa)
+    if not vivo(asa) or not self.ui then return end
+    local ui = self.ui
+    asa:setDraggable(true)
+    asa.onDragEnter = function(widget, mousePos)
+        ui.npcArrastrando = true
+        return ui:onDragEnter(mousePos)
     end
-end
-
--- temp fix. can't drag the left panel to move the window.
-function controllerNpcTrader:setupWindowDragBehavior()
-    if not self.ui then
-        return
-    end
-    local dragHandle = self:findWidget("#dragHandle")
-    if not dragHandle then
-        return
-    end
-    dragHandle:setDraggable(true)
-    dragHandle.onDragEnter = function(widget, mousePos)
-        self.ui.npcArrastrando = true
-        return self.ui:onDragEnter(mousePos)
-    end
-    dragHandle.onDragMove = function(widget, mousePos, mouseMoved)
-        self.ui:onDragMove(mousePos, mouseMoved)
+    asa.onDragMove = function(widget, mousePos, mouseMoved)
+        ui:onDragMove(mousePos, mouseMoved)
         return true
     end
-    dragHandle.onDragLeave = function(widget, droppedWidget, mousePos)
-        -- VALDREN: signalcall y no self.ui:onDragLeave(): OtmmoVentanas.recordar (connect) lo convierte en una lista
-        -- de manejadores, y así también corre el que guarda la posición.
-        signalcall(self.ui.onDragLeave, self.ui, droppedWidget, mousePos)
-        self.ui.npcArrastrando = nil
-        self.ui.npcSitio = { x = self.ui:getX(), y = self.ui:getY(), w = self.ui:getWidth(), h = self.ui:getHeight() }
+    asa.onDragLeave = function(widget, droppedWidget, mousePos)
+        -- signalcall y no ui:onDragLeave(): OtmmoVentanas.recordar (connect) lo convierte en una lista de manejadores,
+        -- y así también corre el que guarda la posición.
+        signalcall(ui.onDragLeave, ui, droppedWidget, mousePos)
+        ui.npcArrastrando = nil
+        ui.npcDx = 0 -- el jugador la puso donde quiere: deja de correrse para hacer sitio a Misiones
+        ui.npcSitio = { x = ui:getX(), y = ui:getY(), w = ui:getWidth(), h = ui:getHeight() }
+        if modules.game_misiones.alMoverDialogo then modules.game_misiones.alMoverDialogo() end
         return true
     end
 end
+function controllerNpcTrader:setupWindowDragBehavior() end -- compatibilidad: la cabecera la monta montarDialogo
 
--- OT-MMO: el cursor va a la caja de la ventana del NPC al abrirla y tras cada respuesta. Si no, lo que se escribia
--- sin hacer clic iba al juego y las letras abrian ventanas por sus atajos (B bolsas, M mapa, O buscador; 22-oct).
--- focus() solo no basta: hay que enfocar toda la cadena de padres hasta la raiz.
+-- El cursor va a la entrada al abrir la ventana y tras cada respuesta. Si no, lo que se escribía sin hacer clic iba al
+-- juego y las letras abrían ventanas por sus atajos (B bolsas, M mapa; 22-oct). focus() solo no basta: hay que enfocar
+-- toda la cadena de padres hasta la raíz. Con el chat apagado (movimiento con WASD) no se le quita el teclado al juego.
 function controllerNpcTrader:enfocarEntrada()
     scheduleEvent(function()
-        local input = self.ui and self.ui:isVisible() and self:findWidget(".inputConsole")
+        local d = self.dialogo
+        local input = vivo(d) and self.ui and self.ui:isVisible() and d.entrada
         if not input or not input:isVisible() or not input:isEnabled() then
+            return
+        end
+        if modules.game_console.isChatEnabled and not modules.game_console.isChatEnabled() then
             return
         end
         local hijo, padre = input, input:getParent()
@@ -183,84 +224,111 @@ function controllerNpcTrader:enfocarEntrada()
     end, 50)
 end
 
--- VALDREN (23-oct, 2): cabecera en el Design System (templates/npc_dialogo.otui). Respuestas rápidas en botones de
--- texto (fuera los íconos de Tibia de palomita, X y mano) y pestañas Conversación | Misiones con GameTab. El panel de
--- misiones lo pinta game_misiones dentro de la misma caja que la consola; la entrada de texto queda siempre a la vista.
-local ETIQUETA_RESPUESTA = {
-    [KeywordButtonIcon.KEYWORDBUTTONICON_YES] = 'S\237',
-    [KeywordButtonIcon.KEYWORDBUTTONICON_NO] = 'No',
-    [KeywordButtonIcon.KEYWORDBUTTONICON_BYE] = 'Adi\243s',
-    [KeywordButtonIcon.KEYWORDBUTTONICON_GENERALTRADE] = 'Comerciar',
-    [KeywordButtonIcon.KEYWORDBUTTONICON_POTIONTRADE] = 'Pociones',
-    [KeywordButtonIcon.KEYWORDBUTTONICON_EQUIPMENTTRADE] = 'Equipo',
-    [KeywordButtonIcon.KEYWORDBUTTONICON_SAIL] = 'Viajar',
-    [KeywordButtonIcon.KEYWORDBUTTONICON_DEPOSITALL] = 'Depositar todo',
-    [KeywordButtonIcon.KEYWORDBUTTONICON_WITHDRAW] = 'Retirar',
-    [KeywordButtonIcon.KEYWORDBUTTONICON_BALANCE] = 'Saldo',
-}
--- Íconos 32x32 (scripts/generar-iconos-npc.py) y tooltip de las cuatro respuestas de siempre.
-local ICONO_RESPUESTA = {
-    [KeywordButtonIcon.KEYWORDBUTTONICON_YES] = { '/images/game/npc/si', 'S\237' },
-    [KeywordButtonIcon.KEYWORDBUTTONICON_NO] = { '/images/game/npc/no', 'No' },
-    [KeywordButtonIcon.KEYWORDBUTTONICON_GENERALTRADE] = { '/images/game/npc/comerciar', 'Comerciar' },
-    [KeywordButtonIcon.KEYWORDBUTTONICON_BYE] = { '/images/game/npc/adios', 'Adi\243s' },
-}
-local RESPUESTAS_ANCHO, RESPUESTAS_ALTO, RESPUESTA_ALTO, HUECO = 287, 64, 32, 8
-local estilosCargados = false
-
-local function vivo(w)
-    return w and not w:isDestroyed()
+-- Vista en uso: Conversar (solo la charla), Tienda (el comercio a la derecha) o Misiones (la ventana secundaria).
+function controllerNpcTrader:marcarVista()
+    local d = self.dialogo
+    if not vivo(d) then return end
+    local misiones = modules.game_misiones.npc2Abierta and modules.game_misiones.npc2Abierta()
+    d.tienda:setChecked(self.isTradeOpen == true)
+    d.misiones:setChecked(misiones == true and not self.isTradeOpen)
+    d.conversar:setChecked(not self.isTradeOpen and not misiones)
 end
 
--- Botones de texto en filas (con salto si no caben), centrados en vertical con el retrato. «Adiós» siempre al final.
--- El botón manda la palabra del servidor (yes, no, bye, trade...): solo cambia lo que se lee.
-function controllerNpcTrader:montarRespuestas()
-    local panel = self.respuestas
-    if not vivo(panel) then
+-- Esc: primero cierra la ventana de Misiones; si no está abierta, se despide (como la X)
+local ultimoEsc = 0
+function controllerNpcTrader:escapar()
+    -- una pulsación puede llegar dos veces (onescape de la ventana y el atajo global): solo cuenta la primera
+    if g_clock.millis() - ultimoEsc < 150 then return end
+    ultimoEsc = g_clock.millis()
+    if modules.game_misiones.npc2Abierta and modules.game_misiones.npc2Abierta() then
+        modules.game_misiones.cerrarNpc2()
         return
     end
-    panel:destroyChildren()
-    local lista, adios = {}, nil
-    for _, b in ipairs(self.buttons or {}) do
-        if b.id == KeywordButtonIcon.KEYWORDBUTTONICON_BYE then adios = b else lista[#lista + 1] = b end
-    end
-    if adios then lista[#lista + 1] = adios end
-    local filas, x, y = 1, 0, 0
-    local botones = {}
-    for _, b in ipairs(lista) do
-        local icono = ICONO_RESPUESTA[b.id]
-        local w, ancho
-        if icono then
-            w = g_ui.createWidget('NpcRespuestaIcono', panel)
-            w:setIcon(icono[1])
-            w.tooltip = icono[2] -- lo muestra g_tooltip (corelib/ui/tooltip.lua) al pasar el ratón
-            ancho = 32
-        else
-            w = g_ui.createWidget('NpcRespuesta', panel)
-            local texto = ETIQUETA_RESPUESTA[b.id] or (b.text:sub(1, 1):upper() .. b.text:sub(2))
-            w:setText(texto)
-            ancho = math.max(56, w:getTextSize().width + 24)
-            w:setWidth(ancho)
-        end
-        if x > 0 and x + ancho > RESPUESTAS_ANCHO then
-            x, y, filas = 0, y + RESPUESTA_ALTO + HUECO, filas + 1
-        end
-        botones[#botones + 1] = { w = w, x = x, y = y }
-        x = x + ancho + HUECO
-        local palabra = b.text
-        w.onClick = function() self:onConsoleTextClicked(nil, palabra) end
-    end
-    local alto = filas * RESPUESTA_ALTO + (filas - 1) * HUECO
-    local arriba = math.max(0, math.floor((RESPUESTAS_ALTO - alto) / 2))
-    for _, e in ipairs(botones) do
-        e.w:addAnchor(AnchorLeft, 'parent', AnchorLeft)
-        e.w:addAnchor(AnchorTop, 'parent', AnchorTop)
-        e.w:setMarginLeft(e.x)
-        e.w:setMarginTop(arriba + e.y)
-    end
+    self:cerrarDespidiendo()
 end
 
-function controllerNpcTrader:montarCabecera()
+function controllerNpcTrader:verConversacion()
+    modules.game_misiones.cerrarNpc2()
+    if self.isTradeOpen then g_game.closeNpcTrade() end
+    self:cerrarSoloTienda()
+    self:marcarVista()
+    self:enfocarEntrada()
+end
+
+function controllerNpcTrader:verTienda()
+    local palabra = self:tieneTienda()
+    if not palabra then return end
+    if self.isTradeOpen then -- segundo clic: vuelve a la charla
+        return self:verConversacion()
+    end
+    modules.game_misiones.cerrarNpc2()
+    self:onConsoleTextClicked(nil, palabra)
+end
+
+function controllerNpcTrader:verMisiones()
+    if modules.game_misiones.npc2Abierta() then
+        modules.game_misiones.cerrarNpc2()
+    else
+        if self.isTradeOpen then
+            g_game.closeNpcTrade()
+            self:cerrarSoloTienda()
+        end
+        modules.game_misiones.abrirNpc2(self)
+    end
+    self:marcarVista()
+    self:enfocarEntrada()
+end
+
+-- Aviso del botón Misiones (lo pone game_misiones con lo que dice el servidor): «?» hay algo para entregar, «!» hay
+-- algo que aceptar, nada si no.
+function controllerNpcTrader:avisoMisiones(simbolo)
+    local d = self.dialogo
+    if not vivo(d) then return end
+    local img = simbolo == '?' and 'insignia_entregar' or simbolo == '!' and 'insignia_disponible' or nil
+    d.misiones.aviso:setVisible(img ~= nil)
+    if img then d.misiones.aviso:setImageSource('/images/ui/npc2/' .. img) end
+end
+
+-- Sin misiones con este NPC (lo dice el servidor): el botón se apaga, como Tienda cuando no comercia
+function controllerNpcTrader:hayMisiones(si)
+    local d = self.dialogo
+    if not vivo(d) then return end
+    if not si and modules.game_misiones.npc2Abierta() then return end -- abierta: que se lea el «no tiene misiones»
+    d.misiones:setEnabled(si)
+    d.misiones.tooltip = not si and ((self.creatureName or '') .. ' no tiene misiones para ti') or nil
+end
+
+function controllerNpcTrader:ponerOficio(oficio)
+    local d = self.dialogo
+    if not vivo(d) then return end
+    local hay = oficio and oficio ~= ''
+    d.oficio:setText(hay and oficio or '')
+    d.adornoIzq:setVisible(hay)
+    d.adornoDer:setVisible(hay)
+end
+
+-- Esc con la conversación abierta aunque el foco no esté en ella (chat apagado: el teclado sigue en el juego para
+-- andar con WASD). Si la entrada tiene el foco, el onescape de la ventana HTML llega antes y hace lo mismo.
+local function escGlobal()
+    local c = controllerNpcTrader
+    if c.ui and not c.ui:isDestroyed() and c.ui:isVisible() then
+        c:escapar()
+        return true
+    end
+    return false
+end
+local escAtado = false
+function controllerNpcTrader:atarEsc(si)
+    if si and not escAtado then
+        g_keyboard.bindKeyDown('Escape', escGlobal, rootWidget)
+    elseif not si and escAtado then
+        g_keyboard.unbindKeyDown('Escape', escGlobal, rootWidget)
+    end
+    escAtado = si
+end
+
+local estilosCargados = false
+function controllerNpcTrader:montarDialogo()
     if not self.ui then
         return
     end
@@ -268,46 +336,55 @@ function controllerNpcTrader:montarCabecera()
         g_ui.importStyle('/modules/game_npctrade/templates/npc_dialogo')
         estilosCargados = true
     end
-    if not vivo(self.respuestas) or self.respuestas:getParent() ~= self.ui then
-        self.respuestas = g_ui.createWidget('NpcRespuestas', self.ui)
+    local d = self.dialogo
+    local mismoNpc = vivo(d) and d.npcId == self.creatureId
+    if not vivo(d) or d:getParent() ~= self.ui then
+        d = g_ui.createWidget('Npc2Dialogo', self.ui)
+        d:addAnchor(AnchorTop, 'parent', AnchorTop)
+        d:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+        self.dialogo = d
+        local function boton(w, icono, texto, accion)
+            w.icono:setImageSource('/images/ui/npc2/' .. icono)
+            if texto then w.texto:setText(texto) else
+                w.icono:breakAnchors()
+                w.icono:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+                w.icono:addAnchor(AnchorVerticalCenter, 'parent', AnchorVerticalCenter)
+            end
+            w.onClick = accion
+        end
+        boton(d.conversar, 'ic_conversar', 'Conversar', function() self:verConversacion() end)
+        boton(d.tienda, 'ic_tienda', 'Tienda', function() self:verTienda() end)
+        boton(d.misiones, 'ic_misiones', 'Misiones', function() self:verMisiones() end)
+        boton(d.salir, 'ic_salir', 'Salir', function() self:cerrarDespidiendo() end)
+        boton(d.enviar, 'ic_enviar', nil, function() self:decirEntrada() end)
+        d.cerrar.onClick = function() self:cerrarDespidiendo() end
+        d.entrada.onKeyPress = function(w, code)
+            if code == KeyEnter then
+                self:decirEntrada()
+                return true
+            end
+            return false
+        end
+        self:arrastrarCon(d.cabecera)
     end
-    if not vivo(self.pestanas) or self.pestanas:getParent() ~= self.ui then
-        self.pestanas = g_ui.createWidget('NpcPestanas', self.ui)
-        self.pestanas.conversacion.onClick = function() self:elegirPestana('conversacion') end
-        self.pestanas.misiones.onClick = function() self:elegirPestana('misiones') end
-        self:marcarPestana('conversacion')
-        self:contarMisiones(0)
-    end
-    self:montarRespuestas()
+    self:atarEsc(true)
+    d.npcId = self.creatureId
+    d.nombre:setText(self.creatureName or '')
+    d.tienda:setEnabled(self:tieneTienda() ~= nil)
+    if not mismoNpc then d.misiones:setEnabled(true) end
+    d.tienda.tooltip = self:tieneTienda() and nil or 'Este NPC no comercia'
+    self:marcarVista()
 end
 
--- Clic en una pestaña. Misiones pide al servidor la lista de ESTE NPC (N|id, validado allí por cercanía).
-function controllerNpcTrader:elegirPestana(cual)
-    if cual == 'misiones' then
-        modules.game_misiones.solicitarNpcMisiones()
-    else
-        modules.game_misiones.ocultarNpcMisiones()
+function controllerNpcTrader:decirEntrada()
+    local d = self.dialogo
+    if not vivo(d) then return end
+    local texto = d.entrada:getText()
+    if texto and #texto > 0 then
+        self:onConsoleTextClicked(nil, texto)
+        d.entrada:clearText()
     end
     self:enfocarEntrada()
-end
-
--- Solo dibuja el estado; lo llama game_misiones al mostrar u ocultar su panel.
-function controllerNpcTrader:marcarPestana(cual)
-    local p = self.pestanas
-    if not vivo(p) then
-        return
-    end
-    p.conversacion:setChecked(cual ~= 'misiones')
-    p.misiones:setChecked(cual == 'misiones')
-end
-
-function controllerNpcTrader:contarMisiones(n)
-    local p = self.pestanas
-    if not vivo(p) then
-        return
-    end
-    p.contador:setText(tostring(n))
-    p.contador:setVisible(n > 0)
 end
 
 function controllerNpcTrader:initNpcWindow(creature, buttons)
@@ -321,40 +398,34 @@ function controllerNpcTrader:initNpcWindow(creature, buttons)
     if not mismo then
         desde = g_clock.millis() - MARGEN_SALUDO
     end
-    self.widthConsole = self.DEFAULT_CONSOLE_WIDTH
-    self.isTradeOpen = false
+    if not abierta then
+        self.widthConsole = self.DEFAULT_CONSOLE_WIDTH
+        self.isTradeOpen = false
+    end
     if creature then
         self.creatureId = creature:getId()
         self.creatureName = creature:getName() or "Unknown"
         self.outfit = creature:getOutfit()
-    else
+    elseif not abierta then
         self.creatureName = "Unknown"
         self.outfit = "/game_npctrade/assets/images/icon-npcdialog-multiplenpcs"
     end
     self.buttons = buttons or self.buttons or self.buttonsDefault
-    self:updateChatButton()
-    if not self.ui or not self.ui:isVisible() then
+    if not abierta then
         self:loadHtml('templates/game_npctrader.html')
     end
-    self:setupWindowDragBehavior()
-    self:montarCabecera()
-    -- VALDREN: recuerda dónde la dejó el jugador (corelib/ui/ventanas.lua; se guarda al soltar la cabecera)
+    self:montarDialogo()
+    if not mismo then self:ponerOficio('') end
+    -- recuerda dónde la dejó el jugador (corelib/ui/ventanas.lua; se guarda al soltar la cabecera)
     if OtmmoVentanas and self.ui and not self.ui.npcVigilada then
         OtmmoVentanas.recordar(self.ui, 'npc', { controles = false })
         -- 12-nov: el motor HTML vuelve a CENTRAR la ventana (placement="center") cada vez que recalcula su maqueta: al
-        -- crearla (uno o varios cuadros después: en el navegador más de los 50 ms que se esperaban antes) y cuando
-        -- cambia el ancho enlazado (abrir el comercio). En vez de adivinar cuándo, se vigila: si la ventana se mueve
-        -- sin que el jugador la arrastre, vuelve a su sitio guardado. Sin sitio guardado se queda centrada.
+        -- crearla (uno o varios cuadros después) y cuando cambia el ancho enlazado (abrir el comercio). En vez de
+        -- adivinar cuándo, se vigila: si la ventana se mueve sin que el jugador la arrastre, vuelve a su sitio (el
+        -- guardado o, si no hay, el centro), corrida npcDx píxeles si la ventana de Misiones le pidió sitio.
         local ui = self.ui
         ui.npcVigilada = true
-        local function recolocar()
-            if ui:isDestroyed() or not ui:isVisible() or ui.npcArrastrando then return end
-            -- desde el sitio GUARDADO y encajada en la pantalla: con el comercio abierto (más ancha) se corre lo justo
-            -- para caber y al cerrarlo vuelve a donde estaba
-            if OtmmoVentanas.aplicar(ui) then
-                ui.npcSitio = { x = ui:getX(), y = ui:getY(), w = ui:getWidth(), h = ui:getHeight() }
-            end
-        end
+        ui.npcDx = 0
         connect(ui, { onGeometryChange = function(w)
             if w.npcArrastrando or w.npcPendiente then return end
             local s = w.npcSitio
@@ -362,25 +433,66 @@ function controllerNpcTrader:initNpcWindow(creature, buttons)
             w.npcPendiente = true -- una vez por cuadro, fuera de la maqueta en curso
             addEvent(function()
                 w.npcPendiente = nil
-                recolocar()
+                self:recolocar()
             end)
         end })
-        recolocar()
-        scheduleEvent(recolocar, 50)
+        self:recolocar()
+        scheduleEvent(function() self:recolocar() end, 50)
     end
-    local creatureOutfit = self:findWidget("#creatureOutfit")
-    if creatureOutfit then
-        creatureOutfit:setCreatureSize(64) -- dentro de la casilla de 64 del retrato, centrado (fase 4)
-        creatureOutfit:setCenter(true)
+    local criatura = vivo(self.dialogo) and self.dialogo.retrato.criatura
+    if criatura then
+        criatura:setCreatureSize(192)
+        criatura:setCenter(true)
         if type(self.outfit) == "string" then
-            creatureOutfit:setImageSource(self.outfit)
+            criatura:setImageSource(self.outfit)
         else
-            creatureOutfit:setOutfit(self.outfit)
+            criatura:setOutfit(self.outfit)
         end
     end
     modules.game_misiones.onNpcDialog(self)
     self:cloneConsoleMessages()
     self:enfocarEntrada()
+end
+
+-- Sitio de la ventana: el guardado (o el centro), más el corrimiento que pide la ventana de Misiones, dentro de pantalla.
+function controllerNpcTrader:recolocar()
+    local ui = self.ui
+    if not ui or ui:isDestroyed() or not ui:isVisible() or ui.npcArrastrando then return end
+    if not OtmmoVentanas.aplicar(ui) then
+        local p = ui:getParent()
+        if not p then return end
+        ui:breakAnchors()
+        ui:setPosition({ x = p:getX() + math.floor((p:getWidth() - ui:getWidth()) / 2),
+            y = p:getY() + math.floor((p:getHeight() - ui:getHeight()) / 2) })
+    end
+    if (ui.npcDx or 0) ~= 0 then
+        ui:setPosition({ x = ui:getX() + ui.npcDx, y = ui:getY() })
+    end
+    ui:bindRectToParent()
+    ui.npcSitio = { x = ui:getX(), y = ui:getY(), w = ui:getWidth(), h = ui:getHeight() }
+    if modules.game_misiones.alMoverDialogo then modules.game_misiones.alMoverDialogo() end
+end
+
+-- La ventana de Misiones pide sitio: dx píxeles a la izquierda (negativo) respecto del sitio de siempre; 0 lo devuelve.
+function controllerNpcTrader:desplazar(dx)
+    local ui = self.ui
+    if not ui or ui:isDestroyed() then return end
+    if (ui.npcDx or 0) == dx then return end
+    ui.npcDx = dx
+    self:recolocar()
+end
+
+-- La tienda se cierra (servidor o botón) y la conversación sigue: solo se encoge la ventana.
+function controllerNpcTrader:cerrarSoloTienda()
+    if not self.isTradeOpen then return end
+    self.isTradeOpen = false
+    self.widthConsole = self.DEFAULT_CONSOLE_WIDTH
+    if self.sellAllWithDelayEvent then
+        removeEvent(self.sellAllWithDelayEvent)
+        self.sellAllWithDelayEvent = nil
+    end
+    self.selectedItem = nil
+    self:marcarVista()
 end
 
 function onNpcChatWindow(data)
@@ -401,66 +513,30 @@ function onNpcChatWindow(data)
 end
 
 function controllerNpcTrader:onConsoleKeyPress(event)
-    if event.value == KeyEnter then
-        local input = controllerNpcTrader:findWidget(".inputConsole")
-        if input then
-            local text = input:getText()
-            if text and #text > 0 then
-                controllerNpcTrader:onConsoleTextClicked(nil, text)
-                input:clearText()
-            end
-        end
-    end
+    -- la entrada del panel OTUI se ocupa de Enter (montarDialogo); la ventana HTML ya no tiene entrada propia
 end
 
 function onNpcTalk(name, level, mode, text, channelId, creaturePos)
     if mode ~= MessageModes.NpcTo and mode ~= MessageModes.NpcFrom and mode ~= MessageModes.NpcFromStartBlock then
         return
     end
-    local color = mode == MessageModes.NpcTo and PLAYER_TEXT_COLOR or NPC_TEXT_COLOR
-    local fullText = text
-    if mode == MessageModes.NpcFrom or mode == MessageModes.NpcFromStartBlock then
-        fullText = name .. " dice: " .. text
-    elseif mode == MessageModes.NpcTo then
-        fullText = name .. ": " .. text
-    end
-    local entry = {
-        text = fullText,
-        color = color,
-        name = mode == MessageModes.NpcTo and g_game.getCharacterName() or name,
-        clickable = true
-    }
-    if getHighlightedText then
-        entry.coloredData = getHighlightedText(fullText, color, KEYWORD_COLOR)
-    end
+    local h = { t = g_clock.millis(), npc = mode ~= MessageModes.NpcTo and name or nil, texto = text }
     -- se guarda siempre (la ventana puede no existir todavía: cloneConsoleMessages lo pinta al montarla)
-    recordarLinea(mode ~= MessageModes.NpcTo and name or nil, entry)
-
+    recordarLinea(h.npc, text)
     local c = controllerNpcTrader
     if not c.ui or c.ui:isDestroyed() or not c.ui:isVisible() then
         return
     end
-    if mode ~= MessageModes.NpcTo and name ~= c.creatureName and c.creatureName ~= 'Unknown' then
+    if h.npc and name ~= c.creatureName and c.creatureName ~= 'Unknown' then
         return -- otro NPC hablando cerca: no es esta conversación
     end
-    local consoleBuffer = c:findWidget("#consoleBuffer")
-    if consoleBuffer then
-        c:ensureDialogHeader(consoleBuffer)
-        createDialogLabel(consoleBuffer, entry)
-        c:enfocarEntrada()
-    end
+    c:pintarLinea(h)
+    if h.npc then c:montarOpciones() end
+    c:enfocarEntrada()
 end
 
-function controllerNpcTrader:updateChatButton()
-    local isChatEnabled = modules.game_console.isChatEnabled()
-    self.chatMode = isChatEnabled and tr('Chat On') or tr('Chat Off')
-    local inputConsole = self:findWidget(".inputConsole")
-    if inputConsole then
-        inputConsole:setEnabled(isChatEnabled)
-    end
-end
+function controllerNpcTrader:updateChatButton() end -- compatibilidad (ya no hay botón Chat en la ventana)
 
 function controllerNpcTrader:toggleChatMode()
     modules.game_console.toggleChat()
-    self:updateChatButton()
 end

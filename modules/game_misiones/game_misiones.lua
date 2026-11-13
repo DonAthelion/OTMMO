@@ -31,7 +31,7 @@ misionesController = Controller:new()
 
 local ventana, diario, seguimiento = nil, nil, nil
 local listaNpc = nil
-local ventanaBase, detalleNpc, npcHost, npcController, npcDatos, npcDetalle = nil, nil, nil, nil, nil, nil
+local ventanaBase = nil
 local activas, marcas = {}, {}
 local abierta, elegida = nil, nil
 local premioElegido = nil -- n de la recompensa a elegir marcada en la ventana
@@ -48,57 +48,16 @@ local function enviar(texto)
     end
 end
 
--- Misiones dentro de la conversacion: el servidor sigue validando cada seleccion (N|idNpc, V|id, A|id, C|id).
--- 23-oct (2): pestaña «Misiones» del diálogo (game_npctrade/templates/npc_dialogo.otui). El panel ocupa la caja de la
--- consola (top 147, 363 x 291); la entrada de texto sigue visible y escribir vuelve a Conversación. Al saludar solo se
--- abre solo si hay algo que hacer (aceptar o entregar) o si el jugador lo pidió; si no, el contador de la pestaña avisa.
-local NPC_CAJA = { top = 147, left = 16 }
-local npcPidio, npcAbrir = false, false
-local ORDEN_NPC = { entregar = 1, ofrecer = 2, progreso = 3 }
-local GRUPO_NPC = { entregar = 'Lista para entregar', ofrecer = 'Disponible', progreso = 'En curso' }
-local ESTADO_NPC = { entregar = 'lista para entregar', ofrecer = 'disponible', progreso = 'en curso' }
-
-local function accionables(datos)
-    local n = 0
-    for _, m in ipairs(datos and datos.misiones or {}) do
-        if m.modo ~= 'progreso' then n = n + 1 end
-    end
-    return n
-end
-
-local function avisarPestana(cual)
-    if npcController and npcController.marcarPestana then npcController:marcarPestana(cual) end
-end
-
-function ocultarNpcMisiones()
-    if npcHost and not npcHost:isDestroyed() then npcHost:hide() end
-    if npcController and npcController.ui and not npcController.ui:isDestroyed() then
-        local w = npcController:findWidget('#consoleBuffer')
-        if w then
-            w:show()
-            if w.verticalScrollBar then w.verticalScrollBar:show() end
-        end
-        avisarPestana('conversacion')
-    end
-    if ventana == detalleNpc then ventana = ventanaBase end
-end
-
-function cerrarNpcMisiones()
-    ocultarNpcMisiones()
-    if npcHost and not npcHost:isDestroyed() then npcHost:destroy() end
-    npcHost, detalleNpc, npcController, npcDatos, npcDetalle = nil, nil, nil, nil, nil
-    npcPidio, npcAbrir = false, false
-    ventana = ventanaBase or ventana
-end
-
-function solicitarNpcMisiones()
-    npcPidio = true
-    mostrarNpcMisiones()
-    if npcController and npcController.creatureId then enviar('N|' .. npcController.creatureId) end
+-- NPC 2.0 (13-nov): las misiones de la conversación van en la ventana «Misiones de <NPC>» (npc2.lua, ventana_npc.otui),
+-- que sustituye a la pestaña Misiones del diálogo (23-oct). npc2.lua envía con esto:
+function npc2Enviar(texto)
+    enviar(texto)
 end
 
 -- Lista por prioridad (entregar > disponibles > en curso): una fila GameRow por misión con su marca («!» o «?»; en
--- curso, el «?» apagado), el nombre y el estado debajo. La usan la pestaña del NPC y la ventana de los tablones.
+-- curso, el «?» apagado), el nombre y el estado debajo. Ventana de los tablones (y de los clientes sin la ventana nueva).
+local ORDEN_NPC = { entregar = 1, ofrecer = 2, progreso = 3 }
+local GRUPO_NPC = { entregar = 'Lista para entregar', ofrecer = 'Disponible', progreso = 'En curso' }
 local function pintarListaNpc(panel, datos)
     local orden = {}
     for i, m in ipairs(datos.misiones) do orden[#orden + 1] = { m = m, i = i } end
@@ -117,80 +76,25 @@ local function pintarListaNpc(panel, datos)
         f.marca:setOpacity(m.modo == 'progreso' and 0.4 or 1)
         f.nombre:setColor(m.modo == 'progreso' and APAGADO or T.text)
         f.onClick = function()
-            npcPidio = true
             enviar('V|' .. m.id)
         end
     end
 end
 
-function mostrarNpcMisiones()
-    local c = npcController
-    if not c or not c.ui or c.ui:isDestroyed() then return end
-    if not npcHost or npcHost:isDestroyed() then
-        npcHost = g_ui.loadUI('npc_panel', c.ui)
-        npcHost:addAnchor(AnchorTop, 'parent', AnchorTop)
-        npcHost:addAnchor(AnchorLeft, 'parent', AnchorLeft)
-        npcHost:setMarginTop(NPC_CAJA.top)
-        npcHost:setMarginLeft(NPC_CAJA.left)
-        detalleNpc = nil
-    end
-    local consola = c:findWidget('#consoleBuffer')
-    if consola then
-        consola:hide()
-        if consola.verticalScrollBar then consola.verticalScrollBar:hide() end -- la barra del HTML va aparte
-    end
-    avisarPestana('misiones')
-    npcHost:show() npcHost:raise()
-    npcHost.scroll:hide() npcHost.detalleBar:hide() npcHost.volver:hide() npcHost.principal:hide()
-    npcHost.lista:show() npcHost.listaBar:show()
-    npcHost.lista:destroyChildren()
-    if detalleNpc then detalleNpc:hide() end
-    if ventana == detalleNpc then ventana = ventanaBase end
-    if not npcDatos or npcDatos.npc ~= c.creatureName or #npcDatos.misiones == 0 then
-        local w = g_ui.createWidget('GameParagraph', npcHost.lista)
-        w:setText(npcDatos and npcDatos.npc == c.creatureName and (c.creatureName .. ' no tiene misiones para ti ahora.')
-            or 'Buscando misiones...')
-        w:setHeight(40)
-        return
-    end
-    pintarListaNpc(npcHost.lista, npcDatos)
-end
-
-function onNpcDialog(c)
-    if npcController and npcController ~= c then cerrarNpcMisiones() end
-    npcController = c
-    if npcDatos and npcDatos.npc ~= c.creatureName then npcDatos, npcDetalle = nil, nil end
-    if npcHost and npcHost:isDestroyed() then npcHost, detalleNpc = nil, nil end
-    if c.contarMisiones then c:contarMisiones(accionables(npcDatos)) end
-    if npcDatos and npcAbrir then
-        npcAbrir = false
-        mostrarNpcMisiones()
-        if npcDetalle then abrirVentana(npcDetalle) end
-    elseif npcHost and npcHost:isVisible() then
-        mostrarNpcMisiones() -- ya estaba en la pestaña: refresca (p. ej. tras aceptar o entregar)
-    end
-end
-
+-- «L» (lista) y «V» (ficha) que manda el servidor al saludar o tras aceptar/entregar. Con la conversación NPC 2.0 abierta
+-- con ese NPC no se abre nada: solo se pide la lista nueva para la ventana de Misiones y el aviso del botón. Sin ella
+-- (tablones), la ventana suelta de siempre.
 local function recibirNpcMisiones(d, detalle)
-    if detalle then
-        if not npcDatos or npcDatos.npc ~= d.npc then npcDatos = {npc=d.npc,misiones={}} end
-        local found = false
-        for _, m in ipairs(npcDatos.misiones) do
-            if m.id == d.id then m.modo=d.modo found=true end
-        end
-        if not found then table.insert(npcDatos.misiones,{id=d.id,nombre=d.nombre,modo=d.modo}) end
-        npcDetalle=d
-    else npcDatos=d npcDetalle=nil end
-    -- se abre si el jugador lo pidió (pestaña o fila) o, al saludar, si hay algo que aceptar o entregar
-    npcAbrir = npcPidio or (detalle and d.modo ~= 'progreso') or (not detalle and accionables(d) > 0)
-    npcPidio = false
     scheduleEvent(function()
         local c = modules.game_npctrade.controllerNpcTrader
-        if c and c.ui and c.ui:isVisible() and c.creatureName == d.npc then
-            onNpcDialog(c)
-        elseif detalle then
-            abrirVentana(d) -- tablones sin ventana de conversacion
-        elseif d.npc:find('^Tabl') or (c and c:isLegacyMode()) then
+        local tablon = d.npc:find('^Tabl') or d.npc:find('^Atril')
+        if not tablon and not (c and c:isLegacyMode()) then
+            return npc2Refrescar() -- NPC con conversación: lo enseña su ventana de Misiones (aunque llegue antes)
+        end
+        if detalle then
+            abrirVentana(d)
+        else
+            if #(d.misiones or {}) == 0 then return end
             if listaNpc then listaNpc:destroy() end
             listaNpc = g_ui.displayUI('lista_npc')
             OtmmoVentanas.recordar(listaNpc, 'misiones-tablon')
@@ -339,32 +243,10 @@ end
 
 -- Ventana de misión ----------------------------------------------------------------------------------------------------
 function abrirVentana(d)
-    if npcController and npcController.ui and npcController.ui:isVisible() and npcController.creatureName == d.npc then
-        mostrarNpcMisiones()
-        npcHost.lista:hide()
-        npcHost.scroll:show()
-        npcHost.detalleBar:show()
-        npcHost.listaBar:hide()
-        npcHost.volver:show()
-        if not detalleNpc then
-            detalleNpc = g_ui.loadUI('detalle_npc', npcHost.scroll)
-            -- los botones van fijos al pie del panel (npc_panel.otui), fuera del scroll
-            detalleNpc.principal = npcHost.principal
-            detalleNpc.secundario = npcHost.volver
-        end
-        ventana = detalleNpc
-        ventana:setWidth(333) -- 363 - relleno 16 - barra 12 - 2
-        ventana:breakAnchors()
-        ventana:addAnchor(AnchorTop, 'parent', AnchorTop)
-        ventana:addAnchor(AnchorLeft, 'parent', AnchorLeft)
-    else
-        ventana = ventanaBase or ventana
-    end
+    ventana = ventanaBase or ventana
     abierta = d
-    if ventana ~= detalleNpc then ventana:setText(d.npc) end
-    local integrada = ventana == detalleNpc and detalleNpc ~= nil
-    ventana.meta:setText(meta(d) .. (d.nivel and ('  \183  nivel ' .. d.nivel) or '') .. (d.repetible == 'diaria' and '  \183  diaria' or '')
-        .. (integrada and ESTADO_NPC[d.modo] and ('  \183  ' .. ESTADO_NPC[d.modo]) or ''))
+    ventana:setText(d.npc)
+    ventana.meta:setText(meta(d) .. (d.nivel and ('  \183  nivel ' .. d.nivel) or '') .. (d.repetible == 'diaria' and '  \183  diaria' or ''))
     ventana.nombre:setText(d.nombre)
     ventana.nombre:setColor(DIFICULTAD[d.color] or T.text)
     ventana.texto:setText(d.texto)
@@ -420,13 +302,7 @@ function abrirVentana(d)
     local hayPremio = #partes > 0 or #r.objetos > 0 or #opciones > 0
     ventana.tRecompensa:setVisible(hayPremio)
     ventana.exp:setVisible(hayPremio)
-    if integrada then
-        -- en la pestaña: «Volver» a la lista siempre a la izquierda; la acción (Aceptar / Entregar) a la derecha
-        ventana.secundario:setText('Volver')
-        ventana.secundario:show()
-        ventana.principal:setVisible(d.modo ~= 'progreso')
-        ventana.principal:setText(d.modo == 'entregar' and 'Entregar' or 'Aceptar')
-    elseif d.modo == 'ofrecer' then
+    if d.modo == 'ofrecer' then
         ventana.principal:setText('Aceptar')
         ventana.secundario:setText('Rechazar')
         ventana.secundario:show()
@@ -440,17 +316,13 @@ function abrirVentana(d)
     end
     ventana:show()
     ventana:raise()
-    if not integrada then ventana:focus() end -- en el diálogo, el foco sigue en la entrada de texto
+    ventana:focus()
     -- la altura sigue al contenido: el texto y los premios varían mucho entre misiones
     scheduleEvent(function()
         if not ventana or not ventana:isVisible() then return end
         local abajo = (hayPremio and ventana.premios or ventana.objetivos)
         local fin = abajo:getY() + abajo:getHeight() - ventana:getY()
-        if ventana == detalleNpc then
-            ventana:setHeight(fin + 4) -- los botones no van dentro: el scroll solo aparece si el texto no cabe
-        else
-            ventana:setHeight(math.max(300, fin + 26 + 22 + ventana:getPaddingBottom()))
-        end
+        ventana:setHeight(math.max(300, fin + 26 + 22 + ventana:getPaddingBottom()))
     end, 50)
     scheduleEvent(function() -- el diálogo del NPC se abre justo después del saludo
         if ventana and ventana:isVisible() then ventana:raise() end
@@ -458,14 +330,9 @@ function abrirVentana(d)
 end
 
 function cerrarVentana()
-    local integrada = ventana == detalleNpc and detalleNpc ~= nil
     abierta = nil
     if ventana then
         ventana:hide()
-    end
-    if integrada then
-        mostrarNpcMisiones()
-        if npcController and npcController.enfocarEntrada then npcController:enfocarEntrada() end
     end
 end
 
@@ -998,7 +865,7 @@ function pintarSeguimiento()
         n:setColor(m.completa and ORO or DIFICULTAD[m.color] or T.text)
         if m.completa then
             local l = g_ui.createWidget('MiSegObjetivo', b)
-            l:setText('Entrega a ' .. m.recibe)
+            l:setText('Entrega ' .. m.recibe) -- recibe ya trae «a X» o «en el tablón» (aQuien)
             l:setColor(ORO)
             l.casilla:setBackgroundColor(ORO)
             l.casilla:setBorderColor(ORO)
@@ -1065,6 +932,9 @@ local function onOpcode(protocol, opcode, buffer)
         if modules.game_mapa and modules.game_mapa.pintarMisiones then
             modules.game_mapa.pintarMisiones()
         end
+        npc2Refrescar() -- el progreso cambió: la ventana «Misiones de <NPC>» se pone al día
+    elseif tipo == 'Q' or tipo == 'R' then
+        npc2Recibir(tipo, d)
     elseif tipo == 'L' then
         recibirNpcMisiones(d, false)
     elseif tipo == 'V' then
@@ -1273,6 +1143,7 @@ end
 
 function misionesController:onTerminate()
     self:onGameEnd()
+    npc2Terminar()
     ProtocolGame.unregisterExtendedOpcode(OPCODE)
     Keybind.delete('Ventanas', 'Misiones')
     for _, w in ipairs({ ventana, diario, seguimiento }) do
