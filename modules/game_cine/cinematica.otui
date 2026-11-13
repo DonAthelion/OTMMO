@@ -126,6 +126,61 @@ CinematicaCapa < UIWidget
     phantom: true
     opacity: 1
 
+  // 13-nov: cartel final con el logo (intro de Vigilia, «final = { logo = true, sub = ... }»): el logo dorado del
+  // login y debajo el lema en Cinzel dorado entre dos filetes. Entra el logo y, un instante después, el lema.
+  UIWidget
+    id: finalLogo
+    anchors.centerIn: parent
+    size: 640 360
+    phantom: true
+    visible: false
+
+    UIWidget
+      id: logo
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      size: 502 268
+      image-source: /images/login/logo
+      image-smooth: true
+      phantom: true
+
+    UIWidget
+      id: lema
+      anchors.top: logo.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 6
+      size: 560 40
+      phantom: true
+
+      Label
+        id: texto
+        anchors.centerIn: parent
+        ttf-font: cinzel
+        ttf-font-size: 28
+        color: $otmmo-accent
+        text-auto-resize: true
+        phantom: true
+
+      UIWidget
+        id: filIzq
+        anchors.right: texto.left
+        anchors.verticalCenter: texto.verticalCenter
+        margin-right: 18
+        size: 90 1
+        background-color: $otmmo-accent
+        opacity: 0.6
+        phantom: true
+
+      UIWidget
+        id: filDer
+        anchors.left: texto.right
+        anchors.verticalCenter: texto.verticalCenter
+        margin-left: 18
+        size: 90 1
+        background-color: $otmmo-accent
+        opacity: 0.6
+        phantom: true
+
   // Cartel final: separador fino, título y subtítulo (como el «T|» de game_cine).
   UIWidget
     id: final

@@ -45,7 +45,7 @@ Cinematicas['creacion'] = {
             'Por ahora.',
         } },
     },
-    final = { titulo = 'VALDREN', sub = 'El último faro' },
+    final = { logo = true, titulo = 'VALDREN', sub = 'El último faro' },
 }
 
 -- La Voz del Pozo (raid 3; vault OT-MMO/raids/voz-del-pozo.md §11): sale una vez por personaje al cruzar por primera vez la
