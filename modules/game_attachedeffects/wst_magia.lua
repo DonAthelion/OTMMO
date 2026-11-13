@@ -376,6 +376,31 @@ end
 
 connect(g_game, { onGameEnd = limpiar })
 
+-- Montar, desmontar o cambiar de atuendo mueve el cuerpo (wst.lua coloca cada capa seg�n el displacement y la montura
+-- al ponerla): las auras y estados que lleva la criatura se vuelven a poner para que sigan centrados en ella.
+local function reubicar(creature, outfit, viejo)
+    if not creature or not outfit or not viejo or ((outfit.mount or 0) == (viejo.mount or 0) and outfit.type == viejo.type) then
+        return
+    end
+    local pre = creature:getId() .. ':'
+    for k, a in pairs(auras) do
+        if k:sub(1, #pre) == pre then
+            if etapas[k] then
+                removeEvent(etapas[k].evLoop) -- ya va al bucle
+                etapas[k].evLoop = nil
+                wstQuitar(a.cosa, a.nombre .. '_start')
+                wstQuitar(a.cosa, a.nombre .. '_loop')
+                wstPoner(a.cosa, a.nombre .. '_loop')
+            else
+                wstQuitar(a.cosa, a.nombre)
+                wstPoner(a.cosa, a.nombre)
+            end
+        end
+    end
+end
+connect(Creature, { onOutfitChange = reubicar })
+connect(LocalPlayer, { onOutfitChange = reubicar })
+
 -- la opción guardada (client_options la aplica al arrancar; aquí por si este módulo se recarga después)
 if modules.client_options and modules.client_options.getOption then
     local ok, v = pcall(modules.client_options.getOption, 'efectosMagia')

@@ -74,20 +74,88 @@ function wstIds(nombre)
     return e and e.ids or {}
 end
 
+-- Magia (13-nov, arreglo): el pivot del pack (px, py) va donde se dibuja la criatura, no a la esquina de la casilla +
+-- anchor_tile. Tibia pinta el cuerpo desplazado arriba a la izquierda (displacement de su sprite, 8 px) y con
+-- anchor_tile las auras de 3×3 (pivot a ¾ de casilla) quedaban abajo a la derecha del cuerpo.
+-- Punto = esquina de la casilla + PIES − displacement (medido en el arnés: a pie, el escudo queda centrado en el cuerpo).
+-- Montado, el cuerpo (la montura) queda más arriba a la izquierda: MONTADO más (medido en el arnés con el Escudo Arcano
+-- y la montura 437; otras monturas pueden quedar algo distintas). Al montar o desmontar, wst_magia.lua recoloca las auras.
+-- En una casilla, como si hubiera alguien de pie.
+local PIES = { x = 24, y = 24 }
+local MONTADO = { x = 11, y = 21 }
+-- Capa «ground» de la magia (suelo de círculos, campos e impactos): se pega a la casilla de la ESQUINA de arriba a la
+-- izquierda de lo que ocupa (5×5: dos casillas arriba y dos a la izquierda), no a la criatura. El mapa se pinta por
+-- diagonales y con la capa en la criatura un círculo de 5×5 se pintaba después de las criaturas del norte y del oeste
+-- y las tapaba; desde la esquina sale antes que todas las de su área (sigue en la pasada de las criaturas, así que los
+-- bordes del suelo no lo cortan y los árboles y muros sí lo tapan, como debe ser). Las auras y estados en bucle siguen
+-- pegados a la criatura (la acompañan al andar).
+local enEsquina = {} -- [clave de cosa:nombre] = { casilla… } donde quedó la capa de suelo (para quitarla)
+
+local function claveCosa(cosa, nombre)
+    if cosa.isCreature and cosa:isCreature() then
+        return 'c' .. cosa:getId() .. ':' .. nombre
+    end
+    local p = cosa:getPosition()
+    return ('t%d,%d,%d:%s'):format(p.x, p.y, p.z, nombre)
+end
+
+-- displacement con el que se coloca (el del atuendo; montado, más MONTADO)
+local function desplazamientos(cosa)
+    local dx, dy = 8, 8
+    if cosa and cosa.isCreature and cosa:isCreature() then
+        local o = cosa:getOutfit() or {}
+        local t = o.type and o.type > 0 and g_things.getThingType(o.type, ThingCategoryCreature)
+        if t then
+            dx, dy = t:getDisplacementX(), t:getDisplacementY()
+        end
+        if o.mount and o.mount > 0 then
+            dx, dy = dx + MONTADO.x, dy + MONTADO.y
+        end
+    end
+    return dx, dy
+end
+
 -- Pone el efecto `nombre` en una criatura o una casilla (cosa con attachEffect). ms: duración (bucles con fin).
 function wstPoner(cosa, nombre, ms)
     local e = POR_NOMBRE[nombre]
     if not cosa or not e then
         return
     end
-    for _, id in ipairs(e.ids) do
+    local d = e.datos
+    local ox, oy
+    if d.px then
+        ox, oy = desplazamientos(cosa)
+    end
+    local esCriatura = cosa.isCreature and cosa:isCreature()
+    for k, id in ipairs(e.ids) do
         local base = g_attachedEffects.getById(id)
         if base then
             local ef = base:clone()
             if ms and ms > 0 then
                 ef:setDuration(ms)
             end
-            cosa:attachEffect(ef)
+            local donde = cosa
+            if d.px then
+                local offX, offY = d.px - (PIES.x - ox), d.py - (PIES.y - oy)
+                -- suelo: a la casilla de la esquina, salvo las auras en bucle de una criatura (la siguen al andar)
+                if d.capas[k][1] == 'ground' and not (esCriatura and d.bucle and nombre:sub(1, 2) == 'e_') then
+                    local p = cosa:getPosition()
+                    local ax, ay = math.floor(d.dx / 32), math.floor(d.dy / 32)
+                    local t = p and g_map.getTile({ x = p.x - ax, y = p.y - ay, z = p.z })
+                    if t then
+                        donde = t -- en el suelo: donde pisa, como alguien de pie aunque vaya montado
+                        offX, offY = d.px - (PIES.x - 8) - ax * 32, d.py - (PIES.y - 8) - ay * 32
+                        local c = claveCosa(cosa, nombre)
+                        enEsquina[c] = enEsquina[c] or {}
+                        table.insert(enEsquina[c], t)
+                        if #enEsquina[c] > 8 then -- los de una pasada se quitan solos: no se guardan para siempre
+                            table.remove(enEsquina[c], 1)
+                        end
+                    end
+                end
+                ef:setOffset(offX, offY)
+            end
+            donde:attachEffect(ef)
         end
     end
 end
@@ -99,6 +167,15 @@ function wstQuitar(cosa, nombre)
     end
     for _, id in ipairs(e.ids) do
         while cosa:detachEffectById(id) do end
+    end
+    local c = e.datos.px and claveCosa(cosa, nombre)
+    if c and enEsquina[c] then
+        for _, t in ipairs(enEsquina[c]) do
+            for _, id in ipairs(e.ids) do
+                while t:detachEffectById(id) do end
+            end
+        end
+        enEsquina[c] = nil
     end
 end
 
