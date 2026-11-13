@@ -1,103 +1,117 @@
-// OT-MMO: pantalla completa para crear personaje. La usan «Crear cuenta» y «Nuevo personaje» de la lista.
-// Composición aprobada el 22-oct (clases a la izquierda, personaje al centro, ficha a la derecha, nombre abajo),
-// rehecha el 22-oct con el Design System: tokens pizarra, Geist / Geist Mono, escala de 4 px, componentes base.
+// OT-MMO: crear personaje (v2, 13-nov). Escena a pantalla completa como WoW (clase) y FFXIV (apariencia): el faro del
+// login (client_background) se ve detrás con un velo, el personaje grande en el centro sobre sus 3×3 baldosas y paneles
+// pequeños flotando (GameHudPanel: bg-2, borde 1 px, radio 4). Tres pasos: Clase -> Apariencia -> Nombre.
+// Diseño: vault OT-MMO/cliente/creacion-personaje-2026-11-13 (README §7, maqueta/v2.html). Tamaños y posiciones los
+// pone crearPersonaje.lua (ajustar), según 1280×720 o 1920×1080.
 
-// Fila de la lista de clases: ícono de su primera habilidad (asset real del juego), nombre y papel.
-CPClase < UIWidget
-  height: 56
-  focusable: false
-  background-color: alpha
-  border-width: 0
-  border-width-bottom: 1
-  border-color: $otmmo-border
-  $hover !checked:
-    background-color: $otmmo-surface
-  $checked:
-    background-color: $otmmo-surface
-    border-width: 1
-    border-color: $otmmo-accent
+// Medidores ocultos: Lua parte las líneas midiendo con la misma fuente que el texto (text-wrap mide distinto).
+CPMedidaXs < Label
+  ttf-font-size: $otmmo-size-xs
+  visible: false
+  phantom: true
 
-  UIWidget
-    id: icono
-    size: 32 32
-    anchors.left: parent.left
-    anchors.verticalCenter: parent.verticalCenter
-    margin-left: 12
-    phantom: true
-
-  Label
-    id: nombre
-    anchors.left: icono.right
-    anchors.right: parent.right
-    anchors.top: parent.top
-    margin-left: 12
-    margin-top: 10
-    height: 18
-    ttf-font: $otmmo-font-strong
-    ttf-font-size: $otmmo-size-md
-    color: $otmmo-text
-    phantom: true
-
-  Label
-    id: resumen
-    anchors.left: nombre.left
-    anchors.right: parent.right
-    anchors.top: nombre.bottom
-    margin-top: 2
-    height: 17
-    color: $otmmo-text-2
-    phantom: true
-
-// Medidores ocultos (7-nov): el ajuste de línea del motor (text-wrap) calcula con otros anchos que los del dibujo y a
-// veces corta antes de tiempo o se pasa del borde (el texto del Brujo se salía de la ficha). Lua parte las líneas
-// midiendo con estos dos, que usan la misma fuente que el texto a partir.
 CPMedidaSm < Label
   visible: false
   phantom: true
 
 CPMedidaMd < Label
-  ttf-font: $otmmo-font
   ttf-font-size: $otmmo-size-md
   visible: false
   phantom: true
 
-CPSeccion < Label
+CPMedidaFuerte < Label
+  ttf-font: $otmmo-font-strong
+  visible: false
+  phantom: true
+
+CPPanel < GameHudPanel
+  phantom: false
+
+CPCab < Label
   ttf-font: $otmmo-font-strong
   ttf-font-size: $otmmo-size-sm
   color: $otmmo-text-2
   height: 16
+  phantom: true
 
-CPEspecialidad < UIWidget
-  height: 32
-  border-width-bottom: 1
-  border-color-bottom: $otmmo-border
+CPLinea < UIWidget
+  height: 1
+  background-color: $otmmo-border
+  phantom: true
+
+CPTexto < Label
+  text-align: topLeft
+  color: $otmmo-text-2
+  phantom: true
+
+// Botón de un grupo segmentado (Hombre/Mujer, Pose, Equipo): elegido = borde de acento (estado checked de Button).
+CPSeg < Button
+  height: 28
+  padding: 0 12
+  text-horizontal-auto-resize: true
+
+// Paso de la barra de arriba: número en Geist Mono y nombre. Hecho = text; activo = acento con raya de 2 px; por hacer
+// = text-2 y no se puede pulsar.
+CPPaso < UIButton
+  height: 38
+  focusable: false
+  border-width-bottom: 2
+  border-color-bottom: alpha
 
   Label
-    id: n
+    id: num
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
-    ttf-font: $otmmo-font
-    ttf-font-size: $otmmo-size-md
-    color: $otmmo-text
+    margin-left: 12
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-sm
     text-auto-resize: true
+    phantom: true
 
   Label
-    id: r
+    id: texto
+    anchors.left: num.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-sm
+    text-auto-resize: true
+    phantom: true
+
+CPGuion < UIWidget
+  size: 16 38
+  phantom: true
+
+  UIWidget
+    anchors.left: parent.left
     anchors.right: parent.right
     anchors.verticalCenter: parent.verticalCenter
-    color: $otmmo-text-2
-    text-auto-resize: true
+    height: 1
+    background-color: $otmmo-border
+    phantom: true
 
-CPHabilidad < UIWidget
-  size: 112 64
+// Fila de la columna de clases: ícono de la clase en su marco y el nombre (una o dos líneas).
+CPClase < UIWidget
+  focusable: false
+  background-color: alpha
+  border-width: 1
+  border-color: alpha
+  $hover !checked:
+    background-color: $otmmo-surface-hover
+  $checked:
+    background-color: $otmmo-surface
+    border-color: $otmmo-accent
 
   UIWidget
     id: marco
     size: 36 36
-    anchors.top: parent.top
     anchors.left: parent.left
-    image-source: /images/ui/item
-    image-border: 1
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    background-color: $otmmo-bg
+    border-width: 1
+    border-color: $otmmo-border
+    phantom: true
 
     UIWidget
       id: icono
@@ -105,55 +119,182 @@ CPHabilidad < UIWidget
       anchors.centerIn: parent
       phantom: true
 
-  // Nombre partido en líneas desde Lua (envolver): en fichas estrechas «Granada de Ceniza» ocupa dos.
   Label
     id: nombre
-    anchors.top: marco.bottom
-    anchors.left: parent.left
+    anchors.left: marco.right
     anchors.right: parent.right
-    margin-top: 6
-    height: 17
-    text-align: topLeft
-    color: $otmmo-text-2
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    text-align: left
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text
+    phantom: true
 
-// Cifra de la ficha: etiqueta pequeña arriba, número en Geist Mono debajo.
+// Etiqueta de rol de la ficha (Sanador, Daño...): borde 1 px; el principal con borde de acento.
+CPRol < Label
+  height: 20
+  padding: 0 7
+  text-horizontal-auto-resize: true
+  text-align: center
+  ttf-font-size: $otmmo-size-xs
+  color: $otmmo-text
+  border-width: 1
+  border-color: $otmmo-border
+  margin-right: 4
+  phantom: true
+
+// Habilidad de la ficha: ícono, nombre, una línea de qué hace y la tecla que tendrá en la barra.
+CPHab < UIWidget
+  height: 40
+  phantom: true
+
+  UIWidget
+    id: marco
+    size: 34 34
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    background-color: $otmmo-bg
+    border-width: 1
+    border-color: $otmmo-border
+    phantom: true
+
+    UIWidget
+      id: icono
+      size: 32 32
+      anchors.centerIn: parent
+      phantom: true
+
+  Label
+    id: nombre
+    anchors.left: marco.right
+    anchors.top: marco.top
+    margin-left: 10
+    margin-top: 1
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: linea
+    anchors.left: nombre.left
+    anchors.top: nombre.bottom
+    margin-top: 1
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: tecla
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    size: 20 20
+    text-align: center
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    border-width: 1
+    border-color: $otmmo-border
+    phantom: true
+
+// Cifra de la ficha: etiqueta arriba, número en Geist Mono debajo.
 CPCifra < UIWidget
-  size: 96 40
+  size: 48 34
+  phantom: true
 
   Label
     id: etiqueta
     anchors.top: parent.top
     anchors.left: parent.left
+    ttf-font-size: $otmmo-size-xs
     color: $otmmo-text-2
     text-auto-resize: true
+    phantom: true
 
   Label
     id: valor
     anchors.top: etiqueta.bottom
     anchors.left: parent.left
-    margin-top: 4
+    margin-top: 2
     ttf-font: $otmmo-font-num
-    ttf-font-size: $otmmo-size-lg
+    ttf-font-size: $otmmo-size-md
     color: $otmmo-text
     text-auto-resize: true
+    phantom: true
 
-// Parte del cuerpo a colorear (Cabeza, Torso, Piernas, Pies): botón base con su color actual a la izquierda.
-CPParte < Button
-  text-align: left
-  text-offset: 28 0
+// Especialización (panel izquierdo del paso 1): nombre a la izquierda, qué hace a la derecha.
+CPEspecialidad < UIWidget
+  height: 26
+  phantom: true
+
+  Label
+    id: n
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: r
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    text-auto-resize: true
+    phantom: true
+
+// Zona de la apariencia (paso 2, estilo FFXIV): muestra de color, nombre y valor.
+CPZona < UIWidget
+  height: 34
+  focusable: false
+  background-color: alpha
+  border-width: 1
+  border-color: alpha
+  $hover !checked:
+    background-color: $otmmo-surface-hover
+  $checked:
+    background-color: $otmmo-surface
+    border-color: $otmmo-accent
 
   UIWidget
     id: muestra
     size: 12 12
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
+    margin-left: 12
     border-width: 1
     border-color: $otmmo-border
     phantom: true
 
-// Casilla de la paleta de atuendos de Tibia (133 colores, getOutfitColor). Elegida: borde text de 1 px.
+  Label
+    id: nombre
+    anchors.left: muestra.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
+    ttf-font-size: $otmmo-size-md
+    color: $otmmo-text
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: valor
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 12
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    text-auto-resize: true
+    phantom: true
+
+// Casilla de la paleta de atuendos de Tibia (133 colores, getOutfitColor). Elegida: borde text.
 CPColor < UIWidget
-  size: 13 13
+  size: 16 16
   border-width: 1
   border-color: alpha
   $hover:
@@ -161,214 +302,456 @@ CPColor < UIWidget
   $checked:
     border-color: $otmmo-text
 
-// Profesión (30-oct): una de las cuatro, elegida al crear (la Cocina es libre). Botón conmutable con el icono de su estación.
-// El dibujo de las estaciones (objetos de 2x2) cae a la derecha de su caja: el texto empieza en 44 para no pisarlo.
-CPOficio < Button
-  size: 124 32
-  text-align: left
-  text-offset: 44 0
-  margin-right: 8
+// Combinación de colores: cuatro muestras y su nombre.
+CPCombo < UIWidget
+  height: 38
+  focusable: false
+  border-width: 1
+  border-color: $otmmo-border
+  $hover !checked:
+    border-color: $otmmo-border-hover
   $checked:
     border-color: $otmmo-accent
-    color: $otmmo-accent
+
+  UIWidget
+    id: muestras
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 5 5 0 5
+    height: 9
+    phantom: true
+    layout:
+      type: horizontalBox
+      spacing: 2
+
+  Label
+    id: nombre
+    anchors.top: muestras.bottom
+    anchors.left: parent.left
+    margin-top: 4
+    margin-left: 5
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    text-auto-resize: true
+    phantom: true
+
+// Atuendo en miniatura (paso 2): el atuendo de verdad, con los colores elegidos, y su nombre.
+CPAtuendo < UIWidget
+  height: 96
+  focusable: false
+  background-color: $otmmo-bg
+  border-width: 1
+  border-color: $otmmo-border
+  $hover !checked:
+    border-color: $otmmo-border-hover
+  $checked:
+    background-color: $otmmo-surface
+    border-color: $otmmo-accent
+
+  UICreature
+    id: figura
+    size: 64 64
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 4
+    creature-center: true
+    phantom: true
+
+  Label
+    id: nombre
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-bottom: 6
+    text-align: center
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    phantom: true
+
+// Profesión (paso 3): la estación de trabajo, el nombre y una línea.
+CPOficio < UIWidget
+  height: 46
+  focusable: false
+  background-color: alpha
+  border-width: 1
+  border-color: alpha
+  $hover !checked:
+    background-color: $otmmo-surface-hover
+  $checked:
+    background-color: $otmmo-surface
+    border-color: $otmmo-accent
 
   UIItem
     id: icono
+    size: 32 32
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
-    margin-left: 2
-    size: 28 28
+    margin-left: 6
     virtual: true
     phantom: true
 
-// Baldosa del suelo bajo el personaje (ver CrearPersonaje.pintarSuelo).
+  Label
+    id: nombre
+    anchors.left: icono.right
+    anchors.top: parent.top
+    margin-left: 12
+    margin-top: 7
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-sm
+    color: $otmmo-text
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: linea
+    anchors.left: nombre.left
+    anchors.top: nombre.bottom
+    margin-top: 1
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-text-2
+    text-auto-resize: true
+    phantom: true
+
+// Sugerencia de nombre: un clic la escribe en el campo.
+CPSugerencia < Button
+  height: 28
+  padding: 0 10
+  text-horizontal-auto-resize: true
+  ttf-font: $otmmo-font
+  color: $otmmo-text-2
+  $hover !disabled:
+    color: $otmmo-text
+
+// Fila del resumen del paso 3: dato a la izquierda (text-2) y valor.
+CPDato < UIWidget
+  height: 22
+  phantom: true
+
+  Label
+    id: d
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    size: 72 18
+    color: $otmmo-text-2
+    phantom: true
+
+  Label
+    id: v
+    anchors.left: d.right
+    anchors.verticalCenter: parent.verticalCenter
+    color: $otmmo-text
+    text-auto-resize: true
+    phantom: true
+
+  UIWidget
+    id: muestras
+    anchors.left: v.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    size: 50 10
+    phantom: true
+    layout:
+      type: horizontalBox
+      spacing: 3
+
+CPMuestra < UIWidget
+  size: 10 10
+  border-width: 1
+  border-color: $otmmo-border
+  phantom: true
+
 CPBaldosa < UIItem
-  size: 96 96
+  size: 128 128
   virtual: true
   phantom: true
+
+// Capa de un efecto WsT (APNG): el motor la anima solo; Lua la pone, la coloca y la quita.
+CPFx < UIWidget
+  anchors.top: parent.top
+  anchors.left: parent.left
+  image-smooth: false
+  image-individual-animation: false
+  phantom: true
+  focusable: false
 
 UIWidget
   id: crearPersonaje
   anchors.fill: parent
-  background-color: $otmmo-bg
+  background-color: alpha
   focusable: true
-  @onEscape: CrearPersonaje.volver()
+  @onEscape: CrearPersonaje.atras()
 
+  // Velo plano sobre el faro del login (client_background, que sigue detrás): el arte no compite con el personaje.
   UIWidget
-    id: barra
+    id: velo
+    anchors.fill: parent
+    background-color: $otmmo-bg
+    opacity: 0.45
+    phantom: true
+
+  // Escena: 3×3 baldosas, efectos detrás, el personaje, efectos delante y su nombre. Tamaño y lugar: ajustar().
+  UIWidget
+    id: escena
     anchors.top: parent.top
     anchors.left: parent.left
-    anchors.right: parent.right
-    height: 56
-    border-width-bottom: 1
-    border-color-bottom: $otmmo-border
+    size: 384 384
+    phantom: true
 
-    Button
-      id: volver
+    UIWidget
+      id: suelo
+      anchors.fill: parent
+      phantom: true
+      border-width: 1
+      border-color: $otmmo-border
+      layout:
+        type: grid
+        cell-size: 128 128
+        num-columns: 3
+        flow: true
+
+    UIWidget
+      id: fxAtras
+      anchors.fill: parent
+      phantom: true
+
+    UICreature
+      id: figura
+      anchors.top: parent.top
       anchors.left: parent.left
-      anchors.verticalCenter: parent.verticalCenter
-      margin-left: 24
-      size: 88 28
-      !text: tr('Volver')
-      @onClick: CrearPersonaje.volver()
+      size: 256 256
+      creature-center: false
+      phantom: true
 
+    UIWidget
+      id: fxDelante
+      anchors.fill: parent
+      phantom: true
+
+    // Nombre en verde y barra de vida sobre la cabeza, como en el mapa (paso 3).
     Label
-      id: titulo
-      anchors.left: volver.right
-      anchors.verticalCenter: parent.verticalCenter
-      margin-left: 16
-      ttf-font: $otmmo-font-strong
-      ttf-font-size: $otmmo-size-lg
-      color: $otmmo-text
+      id: placa
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
       text-auto-resize: true
+      ttf-font: verdana-bold
+      ttf-font-size: $otmmo-size-xl
+      ttf-stroke: 1 #000000
+      color: #2EC22E
+      visible: false
+      phantom: true
 
-    Label
-      id: cupo
-      anchors.right: parent.right
-      anchors.verticalCenter: parent.verticalCenter
-      margin-right: 24
-      color: $otmmo-text-2
-      text-auto-resize: true
+    UIWidget
+      id: vida
+      anchors.top: placa.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 4
+      size: 108 12
+      background-color: #000000
+      padding: 1
+      visible: false
+      phantom: true
 
-  CPSeccion
-    id: tituloLista
-    anchors.top: barra.bottom
-    anchors.left: parent.left
-    margin-top: 24
-    margin-left: 24
-    width: 280
-    !text: tr('Clase')
+      UIWidget
+        anchors.fill: parent
+        background-color: #00BC00
+        phantom: true
 
-  UIWidget
-    id: lista
-    anchors.top: tituloLista.bottom
-    anchors.left: tituloLista.left
-    margin-top: 8
-    width: 280
-    image-source: /images/ui/3pixel-frame-borderimage
-    image-border: 3
-    padding: 1
+  // Pasos arriba al centro
+  CPPanel
+    id: pasos
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 16
+    height: 40
+    width: 360
+    padding: 1 4 0 4
     layout:
-      type: verticalBox
+      type: horizontalBox
       fit-children: true
 
-  UIWidget
-    id: ficha
-    anchors.top: barra.bottom
+
+  // Paso 1, izquierda: cuerpo y cómo juega la clase (su texto y sus especializaciones)
+  CPPanel
+    id: izq
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin: 16 0 0 16
+    width: 256
+    height: 300
+
+    CPCab
+      id: cabCuerpo
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 10 12 0 12
+      !text: tr('Cuerpo')
+
+    CPSeg
+      id: hombre
+      text-horizontal-auto-resize: false
+      anchors.top: cabCuerpo.bottom
+      anchors.left: parent.left
+      margin-top: 8
+      margin-left: 12
+      !text: tr('Hombre')
+      @onClick: CrearPersonaje.sexo('hombre')
+
+    CPSeg
+      id: mujer
+      text-horizontal-auto-resize: false
+      anchors.top: hombre.top
+      anchors.right: parent.right
+      margin-right: 12
+      !text: tr('Mujer')
+      @onClick: CrearPersonaje.sexo('mujer')
+
+    CPLinea
+      id: sep
+      anchors.top: hombre.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 12
+
+    CPCab
+      id: cabJuego
+      anchors.top: sep.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 12 12 0 12
+      !text: tr('Cómo juega')
+
+    CPTexto
+      id: texto
+      anchors.top: cabJuego.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 6 12 0 12
+      color: $otmmo-text
+
+    CPCab
+      id: cabSpecs
+      anchors.top: texto.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 14 12 0 12
+      !text: tr('Especializaciones a nivel 10')
+
+    UIWidget
+      id: specs
+      anchors.top: cabSpecs.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 4 12 0 12
+      phantom: true
+      layout:
+        type: verticalBox
+        fit-children: true
+
+  // Paso 1, derecha: las 10 clases
+  CPPanel
+    id: clases
+    anchors.top: parent.top
     anchors.right: parent.right
-    anchors.bottom: pie.top
-    width: 400
-    border-width-left: 1
-    border-color-left: $otmmo-border
-    padding: 24 24 24 32
+    margin: 72 16 0 0
+    width: 152
+    height: 400
+
+    CPCab
+      id: cab
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin: 10 12 0 12
+      !text: tr('Clase')
+
+    UIWidget
+      id: lista
+      anchors.top: cab.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 6 4 0 4
+      layout:
+        type: verticalBox
+        fit-children: true
+        spacing: 2
+
+  // Paso 1: ficha de la clase, a la izquierda de la columna y a la altura de la clase elegida (ajustar)
+  CPPanel
+    id: ficha
+    anchors.top: parent.top
+    anchors.right: clases.left
+    margin-right: 8
+    width: 268
+    height: 340
 
     Label
       id: nombre
       anchors.top: parent.top
       anchors.left: parent.left
+      margin: 12 14 0 14
       ttf-font: $otmmo-font-strong
       ttf-font-size: $otmmo-size-xl
       color: $otmmo-text
       text-auto-resize: true
+      phantom: true
 
     Label
-      id: roles
+      id: resumen
       anchors.top: nombre.bottom
       anchors.left: parent.left
-      margin-top: 4
+      margin: 2 14 0 14
       color: $otmmo-text-2
       text-auto-resize: true
+      phantom: true
 
     UIWidget
-      id: dificultad
-      anchors.right: parent.right
-      anchors.verticalCenter: nombre.verticalCenter
-      size: 152 16
+      id: roles
+      anchors.top: resumen.bottom
+      anchors.left: parent.left
+      margin: 10 14 0 14
+      size: 160 20
+      phantom: true
+      layout:
+        type: horizontalBox
 
-      Label
-        id: texto
-        anchors.right: barras.left
-        anchors.verticalCenter: parent.verticalCenter
-        margin-right: 8
-        color: $otmmo-text-2
-        text-auto-resize: true
-
-      UIWidget
-        id: barras
-        anchors.right: parent.right
-        anchors.verticalCenter: parent.verticalCenter
-        size: 44 6
-        layout:
-          type: horizontalBox
-          spacing: 4
-
-        UIWidget
-          size: 12 6
-        UIWidget
-          size: 12 6
-        UIWidget
-          size: 12 6
-
-    // Líneas y alto los pone Lua (envolver), no text-wrap: ver CPMedidaMd.
-    Label
-      id: texto
+    CPTexto
+      id: frase
       anchors.top: roles.bottom
       anchors.left: parent.left
       anchors.right: parent.right
-      margin-top: 16
-      text-align: topLeft
-      ttf-font: $otmmo-font
-      ttf-font-size: $otmmo-size-md
+      margin: 10 14 0 14
       color: $otmmo-text
 
-    CPSeccion
-      id: tituloSpecs
-      anchors.top: texto.bottom
-      anchors.left: parent.left
-      margin-top: 24
-      !text: tr('Especializaciones a nivel 10')
-
-    UIWidget
-      id: specs
-      anchors.top: tituloSpecs.bottom
+    CPLinea
+      id: sep
+      anchors.top: frase.bottom
       anchors.left: parent.left
       anchors.right: parent.right
-      margin-top: 4
+      margin: 10 14 0 14
+
+    UIWidget
+      id: habs
+      anchors.top: sep.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 6 14 0 14
+      phantom: true
       layout:
         type: verticalBox
         fit-children: true
 
-    CPSeccion
-      id: tituloHab
-      anchors.top: specs.bottom
-      anchors.left: parent.left
-      margin-top: 24
-      !text: tr('Habilidades iniciales')
-
-    UIWidget
-      id: habs
-      anchors.top: tituloHab.bottom
-      anchors.left: parent.left
-      anchors.right: parent.right
-      margin-top: 12
-      height: 64
-      layout:
-        type: horizontalBox
-        spacing: 8
-
     UIWidget
       id: cifras
       anchors.top: habs.bottom
-      margin-top: 24
       anchors.left: parent.left
       anchors.right: parent.right
-      height: 57
-      border-width-top: 1
-      border-color-top: $otmmo-border
-      padding-top: 16
+      margin: 10 14 0 14
+      height: 34
+      phantom: true
       layout:
         type: horizontalBox
-        spacing: 24
+        spacing: 12
 
       CPCifra
         id: vida
@@ -377,293 +760,521 @@ UIWidget
       CPCifra
         id: carga
 
-  UIWidget
-    id: escena
-    anchors.top: barra.bottom
-    anchors.left: lista.right
-    anchors.right: ficha.left
-    anchors.bottom: pie.top
+      UIWidget
+        id: dificultad
+        size: 64 34
+        phantom: false
 
-    // Figura y apariencia lado a lado, centradas en la escena. Los tamaños (escala 3x o 4x) los fija ajustar().
+        Label
+          id: etiqueta
+          anchors.top: parent.top
+          anchors.left: parent.left
+          ttf-font-size: $otmmo-size-xs
+          color: $otmmo-text-2
+          text-auto-resize: true
+          !text: tr('Dificultad')
+          phantom: true
+
+        Label
+          id: valor
+          anchors.top: etiqueta.bottom
+          anchors.left: parent.left
+          margin-top: 2
+          ttf-font: $otmmo-font-strong
+          ttf-font-size: $otmmo-size-md
+          color: $otmmo-text
+          text-auto-resize: true
+          phantom: true
+
+    Label
+      id: aviso
+      anchors.top: cifras.bottom
+      anchors.left: parent.left
+      margin: 10 14 0 14
+      color: $otmmo-text-2
+      text-auto-resize: true
+      !text: tr('La clase no se cambia después.')
+      phantom: true
+
+  // Paso 2, izquierda: zonas de la apariencia (FFXIV)
+  CPPanel
+    id: zonas
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin: 16 0 0 16
+    width: 248
+    height: 320
+
+    Button
+      id: azar
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 10 12 0 12
+      height: 28
+      !text: tr('Apariencia al azar')
+      @onClick: CrearPersonaje.azar()
+
+    CPCab
+      id: cab
+      anchors.top: azar.bottom
+      anchors.left: parent.left
+      margin: 12 12 0 12
+      !text: tr('Apariencia')
+
     UIWidget
-      id: grupo
-      anchors.centerIn: parent
-      size: 608 344
+      id: lista
+      anchors.top: cab.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 6 6 0 6
+      phantom: true
+      layout:
+        type: verticalBox
+        fit-children: true
+        spacing: 2
+
+    CPLinea
+      id: sep
+      anchors.top: lista.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8
+
+    Label
+      id: nota
+      anchors.top: sep.bottom
+      anchors.left: parent.left
+      margin: 10 12 0 12
+      ttf-font-size: $otmmo-size-xs
+      color: $otmmo-text-2
+      text-auto-resize: true
+      phantom: true
+
+  // Paso 2, derecha: selector de la zona elegida
+  CPPanel
+    id: selector
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin: 0 16 64 0
+    width: 352
+    height: 360
+
+    Label
+      id: titulo
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin: 12 14 0 14
+      ttf-font: $otmmo-font-strong
+      ttf-font-size: $otmmo-size-lg
+      color: $otmmo-text
+      text-auto-resize: true
+      phantom: true
+
+    // Colores
+    UIWidget
+      id: colores
+      anchors.top: titulo.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 10 14 0 14
+      height: 300
+      phantom: true
 
       UIWidget
-        id: suelo
-        size: 288 288
+        id: actual
+        anchors.top: parent.top
         anchors.left: parent.left
-        anchors.verticalCenter: parent.verticalCenter
+        size: 28 28
+        border-width: 1
+        border-color: $otmmo-border
         phantom: true
+
+      Label
+        id: actualTexto
+        anchors.left: actual.right
+        anchors.verticalCenter: actual.verticalCenter
+        margin-left: 10
+        color: $otmmo-text-2
+        text-auto-resize: true
+        phantom: true
+
+      UIWidget
+        id: paleta
+        anchors.top: actual.bottom
+        anchors.left: parent.left
+        margin-top: 10
+        size: 322 118
         layout:
           type: grid
-          cell-size: 96 96
+          cell-size: 16 16
+          cell-spacing: 1
+          num-columns: 19
+          flow: true
+
+      Button
+        id: deshacer
+        anchors.top: paleta.bottom
+        anchors.left: parent.left
+        margin-top: 10
+        height: 28
+        padding: 0 12
+        text-horizontal-auto-resize: true
+        !text: tr('Deshacer')
+        @onClick: CrearPersonaje.deshacer()
+
+      Button
+        id: copiar
+        anchors.top: deshacer.top
+        anchors.left: deshacer.right
+        margin-left: 4
+        height: 28
+        padding: 0 12
+        text-horizontal-auto-resize: true
+        !text: tr('Copiar a todo')
+        !tooltip: tr('Pone este color en las cuatro zonas')
+        @onClick: CrearPersonaje.copiarATodo()
+
+      Button
+        id: restablecer
+        anchors.top: deshacer.top
+        anchors.right: parent.right
+        height: 28
+        padding: 0 12
+        text-horizontal-auto-resize: true
+        !text: tr('Restablecer')
+        !tooltip: tr('Vuelve a los colores de Vigilia')
+        @onClick: CrearPersonaje.restablecer()
+
+      CPCab
+        id: cabCombos
+        anchors.top: deshacer.bottom
+        anchors.left: parent.left
+        margin-top: 14
+        !text: tr('Combinaciones')
+
+      UIWidget
+        id: combos
+        anchors.top: cabCombos.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 6
+        height: 38
+        layout:
+          type: grid
+          cell-size: 78 38
+          cell-spacing: 4
+          num-columns: 4
+          flow: true
+
+    // Atuendos
+    UIWidget
+      id: atuendos
+      anchors.top: titulo.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 10 14 0 14
+      height: 140
+      phantom: true
+
+      CPTexto
+        id: texto
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+
+      UIWidget
+        id: lista
+        anchors.top: texto.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 10
+        height: 96
+        layout:
+          type: grid
+          cell-size: 104 96
+          cell-spacing: 6
           num-columns: 3
           flow: true
 
-      UICreature
-        id: figura
-        size: 192 192
-        anchors.right: suelo.right
-        anchors.bottom: suelo.bottom
-        margin-right: 120
-        margin-bottom: 120
-        creature-center: false
-        phantom: true
-
-      // Alto = lo que ocupa de verdad (Cuerpo, Atuendo y Colores). Con 520 el grupo no cabía en 1020x644 y se montaba en la barra.
-      UIWidget
-        id: apariencia
-        anchors.right: parent.right
-        anchors.verticalCenter: parent.verticalCenter
-        size: 280 344
-
-        // Razas (25-oct): solo Humano desde el 25-oct (las otras no pueden montar); la seccion queda oculta.
-        CPSeccion
-          id: tituloRaza
-          visible: false
-          anchors.top: parent.top
-          anchors.left: parent.left
-          !text: tr('Raza')
-
-        UIWidget
-          id: razas
-          visible: false
-          anchors.top: tituloRaza.bottom
-          anchors.left: parent.left
-          anchors.right: parent.right
-          margin-top: 8
-          height: 60
-          layout:
-            type: grid
-            cell-size: 138 28
-            cell-spacing: 4
-            num-columns: 2
-            flow: true
-
-        Label
-          id: razaTexto
-          visible: false
-          anchors.top: razas.bottom
-          anchors.left: parent.left
-          anchors.right: parent.right
-          margin-top: 8
-          height: 72
-          text-wrap: true
-          color: $otmmo-text-2
-
-        CPSeccion
-          id: tituloSexo
-          anchors.top: parent.top
-          anchors.left: parent.left
-          !text: tr('Cuerpo')
-
-        UIWidget
-          id: sexo
-          anchors.top: tituloSexo.bottom
-          anchors.left: parent.left
-          anchors.right: parent.right
-          margin-top: 8
-          height: 28
-
-          Button
-            id: hombre
-            anchors.left: parent.left
-            anchors.top: parent.top
-            size: 138 28
-            !text: tr('Hombre')
-            @onClick: CrearPersonaje.sexo('hombre')
-
-          Button
-            id: mujer
-            anchors.right: parent.right
-            anchors.top: parent.top
-            size: 138 28
-            !text: tr('Mujer')
-            @onClick: CrearPersonaje.sexo('mujer')
-
-        CPSeccion
-          id: tituloAtuendo
-          anchors.top: sexo.bottom
-          anchors.left: parent.left
-          margin-top: 24
-          !text: tr('Atuendo')
-
-        UIWidget
-          id: atuendo
-          anchors.top: tituloAtuendo.bottom
-          anchors.left: parent.left
-          anchors.right: parent.right
-          margin-top: 8
-          height: 28
-          image-source: /images/ui/input
-          image-clip: 0 0 32 24
-          image-border: 3
-
-          Button
-            id: anterior
-            anchors.left: parent.left
-            anchors.top: parent.top
-            size: 28 28
-            icon-source: /images/ui/chevron
-            icon-clip: 0 0 8 12
-            !tooltip: tr('Atuendo anterior')
-            @onClick: CrearPersonaje.atuendo(-1)
-
-          Label
-            id: nombre
-            anchors.left: anterior.right
-            anchors.right: siguiente.left
-            anchors.verticalCenter: parent.verticalCenter
-            height: 18
-            text-align: center
-            ttf-font-size: $otmmo-size-md
-
-          Button
-            id: siguiente
-            anchors.right: parent.right
-            anchors.top: parent.top
-            size: 28 28
-            icon-source: /images/ui/chevron
-            icon-clip: 8 0 8 12
-            !tooltip: tr('Atuendo siguiente')
-            @onClick: CrearPersonaje.atuendo(1)
-
-        CPSeccion
-          id: tituloColores
-          anchors.top: atuendo.bottom
-          anchors.left: parent.left
-          margin-top: 24
-          text-auto-resize: true
-          !text: tr('Colores')
-
-        UIButton
-          id: azar
-          anchors.right: parent.right
-          anchors.verticalCenter: tituloColores.verticalCenter
-          ttf-font: $otmmo-font
-          ttf-font-size: $otmmo-size-sm
-          color: $otmmo-text-2
-          text-auto-resize: true
-          !text: tr('Al azar')
-          @onClick: CrearPersonaje.azar()
-          $hover:
-            color: $otmmo-text
-
-        UIWidget
-          id: partes
-          anchors.top: tituloColores.bottom
-          anchors.left: parent.left
-          anchors.right: parent.right
-          margin-top: 8
-          height: 60
-          layout:
-            type: grid
-            cell-size: 138 28
-            cell-spacing: 4
-            num-columns: 2
-            flow: true
-
-        UIWidget
-          id: paleta
-          anchors.top: partes.bottom
-          anchors.left: parent.left
-          margin-top: 8
-          size: 266 98
-          layout:
-            type: grid
-            cell-size: 13 13
-            cell-spacing: 1
-            num-columns: 19
-            flow: true
-
-  UIWidget
-    id: pie
-    anchors.left: parent.left
-    anchors.right: parent.right
-    anchors.bottom: parent.bottom
-    height: 88
-    border-width-top: 1
-    border-color-top: $otmmo-border
-
+    // Accesorios (solo vista previa: se ganan jugando)
     UIWidget
-      id: oficio
+      id: accesorios
+      anchors.top: titulo.bottom
       anchors.left: parent.left
-      anchors.verticalCenter: parent.verticalCenter
-      margin-left: 24
-      size: 528 52
+      anchors.right: parent.right
+      margin: 10 14 0 14
+      height: 120
+      phantom: true
 
-      FieldLabel
-        id: etiqueta
-        anchors.left: parent.left
+      CPTexto
+        id: texto
         anchors.top: parent.top
-        text-auto-resize: true
-        phantom: false
-        !text: tr('Profesión')
-        !tooltip: tr('Una por personaje. La Cocina es libre para todos.\nSe cambia con Telmo, en los Talleres de Vigilia,\npagando oro y perdiendo el nivel de la anterior.')
+        anchors.left: parent.left
+        anchors.right: parent.right
 
       UIWidget
         id: botones
+        anchors.top: texto.bottom
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.bottom: parent.bottom
-        height: 32
+        margin-top: 10
+        height: 28
         layout:
           type: horizontalBox
+          spacing: 4
 
-    // Anchos de centro, nombre, dado y crear: los ajusta ajustar() según el ancho de la ventana. El error va junto a
-    // «Nombre» y llega hasta el borde derecho; si no cabe en una línea, Lua lo parte y crece hacia arriba (hay 34 px).
+  // Paso 3, izquierda: profesión
+  CPPanel
+    id: oficios
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin: 16 0 0 16
+    width: 256
+    height: 260
+
+    CPCab
+      id: cab
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin: 10 12 0 12
+      !text: tr('Profesión')
+
     UIWidget
-      id: centro
+      id: lista
+      anchors.top: cab.bottom
+      anchors.left: parent.left
       anchors.right: parent.right
-      anchors.bottom: parent.bottom
-      margin-right: 24
-      margin-bottom: 18
-      size: 680 70
+      margin: 6 6 0 6
+      phantom: true
+      layout:
+        type: verticalBox
+        fit-children: true
+        spacing: 2
 
-      FieldLabel
-        id: etiqueta
-        anchors.left: parent.left
-        anchors.bottom: nombre.top
-        margin-bottom: 4
-        text-auto-resize: true
-        !text: tr('Nombre')
+    Label
+      id: nota
+      anchors.top: lista.bottom
+      anchors.left: parent.left
+      margin: 8 12 0 12
+      ttf-font-size: $otmmo-size-xs
+      color: $otmmo-text-2
+      text-auto-resize: true
+      !text: tr('Una por personaje. La Cocina es libre.')
+      !tooltip: tr('Se cambia con Telmo, en los Talleres de Vigilia,\npagando oro y perdiendo el nivel de la anterior.')
+      phantom: false
 
-      FieldError
-        id: error
-        anchors.left: etiqueta.right
-        anchors.right: parent.right
-        anchors.bottom: nombre.top
-        margin-left: 12
-        margin-bottom: 4
-        text-wrap: false
-        text-auto-resize: false
-        text-align: bottomLeft
-        height: 16
+  // Paso 3, centro: el nombre, bajo el personaje
+  CPPanel
+    id: nombre
+    focusable: true
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-bottom: 64
+    width: 420
+    height: 128
 
-      GameInput
-        id: nombre
-        anchors.left: parent.left
-        anchors.bottom: parent.bottom
-        size: 296 32
-        max-length: 25
-        @onEnter: CrearPersonaje.crear()
+    GameInput
+      id: campo
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 12 14 0 14
+      height: 40
+      padding-left: 12
+      padding-right: 104
+      ttf-font-size: $otmmo-size-lg
+      max-length: 25
+      !placeholder: tr('Nombre del personaje')
+      placeholder-color: $otmmo-text-2
+      @onEnter: CrearPersonaje.crear()
+
+    Label
+      id: estado
+      anchors.right: campo.right
+      anchors.verticalCenter: campo.verticalCenter
+      margin-right: 12
+      text-auto-resize: true
+      phantom: true
+
+    Label
+      id: ayuda
+      anchors.top: campo.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 6 14 0 14
+      height: 16
+      text-align: topLeft
+      ttf-font-size: $otmmo-size-xs
+      color: $otmmo-text-2
+      phantom: true
+
+    UIWidget
+      id: sugerencias
+      anchors.top: ayuda.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 8 14 0 14
+      height: 28
+      layout:
+        type: horizontalBox
+        spacing: 4
 
       Button
-        id: dado
-        anchors.left: nombre.right
-        anchors.bottom: parent.bottom
-        margin-left: 8
-        size: 96 32
+        id: sugerir
+        height: 28
+        padding: 0 12
+        text-horizontal-auto-resize: true
         !text: tr('Sugerir')
-        !tooltip: tr('Sugerir un nombre')
+        !tooltip: tr('Otros tres nombres libres')
         @onClick: CrearPersonaje.sugerir()
 
-      PrimaryButton
-        id: crear
-        anchors.right: parent.right
-        anchors.bottom: parent.bottom
-        size: 248 32
-        ttf-font-size: $otmmo-size-md
-        @onClick: CrearPersonaje.crear()
+  // Paso 3, derecha: resumen
+  CPPanel
+    id: resumen
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin: 0 16 64 0
+    width: 280
+    height: 200
+
+    CPCab
+      id: cab
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin: 10 12 0 12
+      !text: tr('Tu personaje')
+
+    UIWidget
+      id: datos
+      anchors.top: cab.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 6 12 0 12
+      phantom: true
+      layout:
+        type: verticalBox
+        fit-children: true
+
+    Label
+      id: nota
+      anchors.top: datos.bottom
+      anchors.left: parent.left
+      margin: 8 12 0 12
+      ttf-font-size: $otmmo-size-xs
+      color: $otmmo-text-2
+      text-auto-resize: true
+      !text: tr('Al entrar por primera vez verás la introducción.')
+      phantom: true
+
+  // Abajo: Volver/Atrás, controles de la vista y la acción del paso
+  Button
+    id: atras
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    margin: 0 0 16 16
+    height: 36
+    padding: 0 16
+    text-horizontal-auto-resize: true
+    @onClick: CrearPersonaje.atras()
+
+  Label
+    id: cupo
+    anchors.left: atras.right
+    anchors.verticalCenter: atras.verticalCenter
+    margin-left: 8
+    height: 36
+    padding: 0 12
+    text-horizontal-auto-resize: true
+    text-align: center
+    color: $otmmo-text-2
+    image-source: /images/ui/hud_marco
+    image-border: 5
+
+  UIWidget
+    id: vista
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-bottom: 16
+    height: 38
+    width: 600
+    layout:
+      type: horizontalBox
+      spacing: 8
+      fit-children: true
+
+    CPPanel
+      id: giro
+      height: 38
+      width: 70
+      padding: 5
+      layout:
+        type: horizontalBox
+        spacing: 4
+
+      Button
+        id: izq
+        size: 28 28
+        icon-source: /images/ui/chevron
+        icon-clip: 0 0 8 12
+        !tooltip: tr('Girar a la izquierda')
+        @onClick: CrearPersonaje.girar(-1)
+
+      Button
+        id: der
+        size: 28 28
+        icon-source: /images/ui/chevron
+        icon-clip: 8 0 8 12
+        !tooltip: tr('Girar a la derecha')
+        @onClick: CrearPersonaje.girar(1)
+
+    CPPanel
+      id: pose
+      height: 38
+      width: 300
+      padding: 5
+      layout:
+        type: horizontalBox
+        spacing: 4
+        fit-children: true
+
+      Label
+        id: etq
+        height: 28
+        width: 40
+        text-align: center
+        ttf-font: $otmmo-font-strong
+        ttf-font-size: $otmmo-size-xs
+        color: $otmmo-text-2
+        !text: tr('Pose')
+
+    CPPanel
+      id: equipo
+      height: 38
+      width: 200
+      padding: 5
+      layout:
+        type: horizontalBox
+        spacing: 4
+        fit-children: true
+
+      Label
+        id: etq
+        height: 28
+        width: 52
+        text-align: center
+        ttf-font: $otmmo-font-strong
+        ttf-font-size: $otmmo-size-xs
+        color: $otmmo-text-2
+        !text: tr('Equipo')
+
+  PrimaryButton
+    id: siguiente
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin: 0 16 16 0
+    height: 36
+    padding: 0 20
+    ttf-font-size: $otmmo-size-md
+    text-horizontal-auto-resize: true
+    @onClick: CrearPersonaje.siguiente()

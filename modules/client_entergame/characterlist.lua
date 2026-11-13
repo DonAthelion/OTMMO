@@ -780,12 +780,19 @@ function CharacterList.nuevoPersonaje()
         return
     end
     local cuenta, clave = G.account, G.password
+    -- 13-nov: al volver a la lista queda elegido el personaje nuevo (mismo mundo que los demás de la cuenta)
+    local actual = characterList and characterList:getFocusedChild()
+    local mundo = actual and actual.worldName or g_settings.get('last-used-world')
     CharacterList.hide()
     CrearPersonaje.abrir({
         modo = 'personaje', email = cuenta, password = clave,
         cupo = ('Personaje %d de %d'):format(cupo.usados + 1, cupo.maximo),
         alVolver = CharacterList.show,
-        alCrear = function()
+        alCrear = function(nombre)
+            if nombre and mundo then
+                g_settings.set('last-used-character', nombre)
+                g_settings.set('last-used-world', mundo)
+            end
             EnterGame.setAccountName(g_crypt.encrypt(cuenta))
             EnterGame.setPassword(g_crypt.encrypt(clave))
             EnterGame.doLogin()
