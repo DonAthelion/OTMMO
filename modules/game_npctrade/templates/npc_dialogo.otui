@@ -1,267 +1,155 @@
-// VALDREN NPC 2.0 (13-nov-2026): conversación con NPC según la maqueta del usuario (bóveda,
-// OT-MMO/cliente/npc-dialogo-misiones-2026-11-13/mockup-dialogo.webp). Estilo pedido en persona: marco medieval oscuro,
-// oro viejo y ornamentos discretos; manda sobre la guía general SOLO en esta ventana y en «Misiones de <NPC>».
-// Piezas: data/images/ui/npc2 (scripts/generar-npc2.py). Lo crea npc_dialog.lua (montarDialogo) dentro de la ventana
-// HTML (game_npctrader.html), que sigue siendo la del comercio: el lado izquierdo es esto (620 x 410); la tienda se
-// abre a su derecha en la misma ventana.
-// Tipografía: Cinzel solo en el nombre del NPC (mayúsculas romanas grabadas: se lee bien a 20 px y da el tono de
-// rótulo); todo lo demás en Geist, la letra del cliente (12-13 px), para leer párrafos sin esfuerzo.
+// VALDREN NPC 2.0: conversación con NPC (13-nov-2026; 14-nov: en el Design System, como el resto de ventanas).
+// La crea npc_dialog.lua (montarDialogo) dentro de la ventana HTML (game_npctrader.html), que sigue siendo la del
+// comercio: el lado izquierdo es esto (640 x 416); la tienda se abre a su derecha en la misma ventana.
+// Mismo sistema que Talentos, Inventario o Tiendas: marco /images/ui/window (cabecera de 27 con el título en Geist
+// SemiBold 15 centrado), relleno de 16, paneles GamePanel (bg y borde de 1 px), filas GameRow, botones Button y
+// PrimaryButton, tokens de data/styles/0-vars.otui. Sin piezas propias de marco.
+// Rejilla (múltiplos de 4; márgenes de 16 como Window):
+//   cabecera  título (nombre del NPC) en la barra; X de ventana a la derecha
+//   fila 0    top 36: oficio (texto apagado), alto 24; raya a 68
+//   fila 1    top 80, alto 112: retrato 112 (x 16) · burbuja 324 (x 144) · Conversar / Tienda / Misiones 140 x 32 (x 484),
+//             columnas separadas por 16
+//   fila 2    top 204, alto 140: respuestas (x 16 - 456, barra hasta 468), cinco filas de 28; Salir abajo a la derecha
+//   pie       raya a 356; entrada y Decir de 32 de alto (top 368); Decir del ancho de la columna de botones
 
-Npc2Texto < Label
-  ttf-font: geist
-  ttf-font-size: 13
-  color: #eadfc8
-  text-auto-resize: true
+Npc2Texto < GameText
   phantom: true
 
-Npc2Fuerte < Npc2Texto
-  ttf-font: geistsemibold
-
-// Fila del historial dentro de la burbuja (lo dicho por el NPC y por el jugador)
+// Línea del historial dentro de la burbuja (lo dicho por el NPC y por el jugador). Con relleno a la derecha: en la web
+// la letra mide un poco más al pintarse que al partir las líneas y el final se cortaba contra el borde.
 Npc2Linea < UILabel
-  ttf-font: geist
-  ttf-font-size: 13
-  color: #eadfc8
+  ttf-font: $otmmo-font
+  ttf-font-size: $otmmo-size-sm
+  color: $otmmo-text
   text-wrap: true
   text-auto-resize: true
+  padding-right: 8
   focusable: false
 
-// Respuesta clicable: rombo dorado y la palabra. Estados de opcion.png (28 px por estado): normal, encima, elegida.
+// Respuesta clicable: fila de lista (GameRow) con la palabra; elegida = surface con borde de acento.
 Npc2Opcion < UIButton
   height: 28
-  image-source: /images/ui/npc2/opcion
-  image-clip: 0 0 40 28
-  image-border: 6
+  padding: 0 8
+  background-color: alpha
+  border-width: 1
+  border-color: alpha
   focusable: false
   click-sound: 2774
-  $hover !disabled:
-    image-clip: 0 28 40 28
-  $pressed:
-    image-clip: 0 56 40 28
+  $hover !checked:
+    background-color: $otmmo-surface-hover
   $checked:
-    image-clip: 0 56 40 28
+    background-color: $otmmo-surface
+    border-color: $otmmo-accent
+  $pressed:
+    background-color: $otmmo-surface
+    border-color: $otmmo-accent
 
   UIWidget
     id: vineta
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
-    margin-left: 10
-    size: 9 9
-    image-source: /images/ui/npc2/vineta
+    size: 4 4
+    background-color: $otmmo-accent
     phantom: true
 
   Npc2Texto
     id: texto
     anchors.left: vineta.right
     anchors.verticalCenter: parent.verticalCenter
-    margin-left: 10
+    margin-left: 8
 
-// Botón lateral (Conversar, Tienda, Misiones): boton.png con 5 estados de 36 px. checked = la vista en uso.
-Npc2Boton < UIButton
-  size: 126 42
-  image-source: /images/ui/npc2/boton
-  image-clip: 0 0 48 36
-  image-border: 8
+// Botón de la columna derecha: el Button del cliente a 140 x 32; checked = la vista en uso (borde de acento).
+Npc2Boton < Button
+  size: 140 32
   focusable: false
-  click-sound: 2774
-  $hover !disabled:
-    image-clip: 0 36 48 36
-  $pressed !disabled:
-    image-clip: 0 72 48 36
-  $checked !disabled:
-    image-clip: 0 108 48 36
-  $disabled:
-    image-clip: 0 144 48 36
 
-  UIWidget
-    id: icono
-    anchors.left: parent.left
-    anchors.verticalCenter: parent.verticalCenter
-    margin-left: 12
-    size: 20 20
-    phantom: true
-
-  Npc2Fuerte
-    id: texto
-    anchors.left: icono.right
-    anchors.verticalCenter: parent.verticalCenter
-    margin-left: 10
-    ttf-font-size: 14
-    color: #f0dfb4
-
-  // misiones del NPC que piden algo (aceptar o entregar): ícono de estado en la esquina
-  UIWidget
+  // misiones del NPC que piden algo (aceptar o entregar): contador de acento con «!» o «?»
+  GameCounter
     id: aviso
     anchors.right: parent.right
     anchors.top: parent.top
-    margin-right: -6
-    margin-top: -8
-    size: 20 20
-    phantom: true
-    visible: false
+    margin-right: -5
+    margin-top: -5
+    size: 16 16
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-xs
 
-Npc2BotonRojo < Npc2Boton
-  image-source: /images/ui/npc2/boton_rojo
-
-Npc2Cerrar < UIButton
-  size: 24 24
-  image-source: /images/ui/npc2/cerrar
-  image-clip: 0 0 24 24
-  focusable: false
-  $hover:
-    image-clip: 0 24 24 24
-  $pressed:
-    image-clip: 0 48 24 24
-
-Npc2Separador < UIWidget
-  height: 5
-  image-source: /images/ui/npc2/separador
-  image-border-left: 12
-  image-border-right: 12
+Npc2Raya < UIWidget
+  height: 1
+  background-color: $otmmo-border
   phantom: true
-
-  UIWidget
-    anchors.centerIn: parent
-    size: 11 11
-    image-source: /images/ui/npc2/rombo
-    phantom: true
-
-Npc2Entrada < TextEdit
-  height: 32
-  ttf-font: geist
-  ttf-font-size: 13
-  color: #eadfc8
-  image-source: /images/ui/npc2/hueco
-  image-clip: 0 0 24 24
-  image-border: 6
-  padding-left: 34
-  padding-right: 8
-  padding-top: 9
-  placeholder: Escribe aquí para hablar...
-  placeholder-color: #8a7c66
-  $hover !disabled:
-    image-clip: 0 0 24 24
-  $focus !disabled:
-    image-clip: 0 0 24 24
-  $disabled:
-    image-clip: 0 0 24 24
 
 Npc2Dialogo < Panel
-  size: 620 410
+  size: 640 416
   phantom: true
 
-  UIWidget
-    id: escudo
-    anchors.top: parent.top
-    anchors.horizontalCenter: parent.horizontalCenter
-    margin-top: 2
-    size: 28 30
-    image-source: /images/ui/npc2/escudo
-    phantom: true
-
-  // asa para mover la ventana: toda la cabecera (npc_dialog.lua: arrastrarCon)
+  // asa para mover la ventana: la cabecera (npc_dialog.lua: arrastrarCon)
   UIWidget
     id: cabecera
     anchors.top: parent.top
     anchors.left: parent.left
     anchors.right: parent.right
-    height: 70
+    height: 27
     focusable: false
 
   Label
     id: nombre
     anchors.top: parent.top
     anchors.horizontalCenter: parent.horizontalCenter
-    margin-top: 28
-    ttf-font: cinzel
-    ttf-font-size: 22
-    color: #f0d99a
+    margin-top: 5
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-lg
+    color: $otmmo-text
     text-auto-resize: true
     phantom: true
 
-  Npc2Texto
-    id: oficio
-    anchors.top: nombre.bottom
-    anchors.horizontalCenter: parent.horizontalCenter
-    margin-top: 2
-    ttf-font-size: 13
-    color: #c9b48a
-
-  UIWidget
-    id: adornoIzq
-    anchors.right: oficio.left
-    anchors.verticalCenter: oficio.verticalCenter
-    margin-right: 8
-    size: 40 7
-    image-source: /images/ui/npc2/adorno_izq
-    phantom: true
-
-  UIWidget
-    id: adornoDer
-    anchors.left: oficio.right
-    anchors.verticalCenter: oficio.verticalCenter
-    margin-left: 8
-    size: 40 7
-    image-source: /images/ui/npc2/adorno_der
-    phantom: true
-
-  Npc2Cerrar
+  OtmmoWindowClose
     id: cerrar
     anchors.top: parent.top
     anchors.right: parent.right
-    margin-top: 14
-    margin-right: 14
-    tooltip: Despedirse (Esc)
+    margin-top: 2
+    margin-right: 6
+    !tooltip: 'Despedirse (Esc)'
 
-  Npc2Separador
-    id: sep1
+  GameTextMuted
+    id: oficio
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 40
+    margin-left: 16
+    phantom: true
+
+  Npc2Raya
+    id: raya1
     anchors.top: parent.top
     anchors.left: parent.left
     anchors.right: parent.right
-    margin-top: 76
-    margin-left: 18
-    margin-right: 18
+    margin-top: 68
+    margin-left: 16
+    margin-right: 16
 
-  // retrato: el atuendo real del NPC (UICreature) en su marco
-  UIWidget
+  GamePanel
     id: retrato
     anchors.top: parent.top
     anchors.left: parent.left
-    margin-top: 90
-    margin-left: 18
-    size: 138 150
-    image-source: /images/ui/npc2/retrato
-    image-border: 14
+    margin-top: 80
+    margin-left: 16
+    size: 112 112
     phantom: true
 
-    // el atuendo se dibuja en un lienzo de 2x2 casillas (64 px) con la criatura en el centro: a 192 (x3 exacto, sin
-    // emborronar) la figura mide 96 px y el resto del lienzo, transparente, sobresale sin verse
+    // el atuendo se dibuja en un lienzo de 2x2 casillas con la figura en el centro: a 192 (x3 exacto) mide 96 px
     UICreature
       id: criatura
       anchors.centerIn: parent
       size: 192 192
       phantom: true
 
-  // burbuja con la conversación (lo último abajo); la cola apunta al retrato
-  UIWidget
+  GamePanel
     id: burbuja
-    anchors.top: parent.top
+    anchors.top: retrato.top
     anchors.left: parent.left
-    margin-top: 90
-    margin-left: 170
-    size: 294 118
-    image-source: /images/ui/npc2/burbuja
-    image-border: 10
-    phantom: true
-
-  UIWidget
-    id: cola
-    anchors.top: burbuja.top
-    anchors.right: burbuja.left
-    margin-top: 22
-    margin-right: -2
-    size: 10 18
-    image-source: /images/ui/npc2/cola
+    margin-left: 144
+    size: 324 112
     phantom: true
 
   ScrollablePanel
@@ -270,7 +158,7 @@ Npc2Dialogo < Panel
     anchors.left: burbuja.left
     anchors.right: burbuja.right
     anchors.bottom: burbuja.bottom
-    margin: 10 18 10 12
+    margin: 8 16 8 8
     vertical-scrollbar: historialBarra
     layout:
       type: verticalBox
@@ -281,94 +169,92 @@ Npc2Dialogo < Panel
     anchors.top: burbuja.top
     anchors.bottom: burbuja.bottom
     anchors.right: burbuja.right
-    margin: 8 4 8 0
-    width: 10
+    margin: 4 2 4 0
+    width: 8
     step: 16
     pixels-scroll: true
-    image-color: #c9a45c
+
+  Npc2Boton
+    id: conversar
+    anchors.top: retrato.top
+    anchors.right: parent.right
+    margin-right: 16
+    text: Conversar
+
+  Npc2Boton
+    id: tienda
+    anchors.top: conversar.bottom
+    anchors.right: conversar.right
+    margin-top: 8
+    text: Tienda
+
+  Npc2Boton
+    id: misiones
+    anchors.top: tienda.bottom
+    anchors.right: conversar.right
+    margin-top: 8
+    text: Misiones
 
   // respuestas: las palabras clave que dijo el NPC ({...}) y Sí / No cuando pregunta
   ScrollablePanel
     id: opciones
-    anchors.top: burbuja.bottom
-    anchors.left: burbuja.left
+    anchors.top: retrato.bottom
+    anchors.left: retrato.left
     anchors.right: burbuja.right
-    margin-top: 10
+    margin-top: 12
     margin-right: 12
-    height: 122
+    height: 140
     vertical-scrollbar: opcionesBarra
     layout:
       type: verticalBox
-      spacing: 2
+      spacing: 0
 
   VerticalScrollBar
     id: opcionesBarra
     anchors.top: opciones.top
     anchors.bottom: opciones.bottom
     anchors.left: opciones.right
-    margin-left: 2
-    width: 10
-    step: 30
+    margin-left: 4
+    width: 8
+    step: 28
     pixels-scroll: true
-    image-color: #c9a45c
 
   Npc2Boton
-    id: conversar
-    anchors.top: parent.top
-    anchors.right: parent.right
-    margin-top: 90
-    margin-right: 18
-
-  Npc2Boton
-    id: tienda
-    anchors.top: conversar.bottom
-    anchors.right: conversar.right
-    margin-top: 10
-
-  Npc2Boton
-    id: misiones
-    anchors.top: tienda.bottom
-    anchors.right: conversar.right
-    margin-top: 10
-
-  Npc2BotonRojo
     id: salir
     anchors.bottom: opciones.bottom
     anchors.right: conversar.right
+    text: Salir
 
-  Npc2Separador
-    id: sep2
-    anchors.top: opciones.bottom
+  Npc2Raya
+    id: raya2
+    anchors.top: parent.top
     anchors.left: parent.left
     anchors.right: parent.right
-    margin-top: 10
-    margin-left: 18
-    margin-right: 18
+    margin-top: 356
+    margin-left: 16
+    margin-right: 16
 
-  Npc2Entrada
+  TextEdit
     id: entrada
-    anchors.top: sep2.bottom
+    anchors.top: parent.top
     anchors.left: parent.left
     anchors.right: enviar.left
-    margin-top: 10
-    margin-left: 18
-    margin-right: 8
+    margin-top: 368
+    margin-left: 16
+    margin-right: 16
+    height: 32
+    padding-left: 8
+    text-offset: 0 8
+    placeholder: Escribe aquí para hablar
+    placeholder-color: $otmmo-text-2
 
-  UIWidget
-    id: entradaIcono
-    anchors.left: entrada.left
-    anchors.verticalCenter: entrada.verticalCenter
-    margin-left: 8
-    size: 20 20
-    image-source: /images/ui/npc2/ic_conversar
-    opacity: 0.55
-    phantom: true
-
-  Npc2Boton
+  PrimaryButton
     id: enviar
-    anchors.top: sep2.bottom
+    anchors.top: parent.top
     anchors.right: parent.right
-    margin-top: 10
-    margin-right: 18
-    size: 46 32
+    margin-top: 368
+    margin-right: 16
+    size: 140 32
+    text: Decir
+    focusable: false
     tooltip: Decir (Enter)

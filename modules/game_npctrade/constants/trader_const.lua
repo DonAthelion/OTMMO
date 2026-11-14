@@ -9,8 +9,8 @@ controllerNpcTrader.SELL = 2
 -- ==============================================================================================
 -- UI LAYOUT CONSTANTS
 -- ==============================================================================================
-controllerNpcTrader.DEFAULT_CONSOLE_WIDTH = 620 -- NPC 2.0 (13-nov): conversación de 620 x 410
-controllerNpcTrader.TRADE_CONSOLE_WIDTH = 836 -- + comercio de 195 a su derecha
+controllerNpcTrader.DEFAULT_CONSOLE_WIDTH = 640 -- NPC 2.0 (14-nov): conversación de 640 x 416
+controllerNpcTrader.TRADE_CONSOLE_WIDTH = 851 -- + comercio de 195 a su derecha (y 16 de margen)
 
 -- ==============================================================================================
 -- VIRTUAL SCROLLING CONSTANTS

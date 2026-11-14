@@ -9,8 +9,7 @@
 -- Mismo módulo que game_misiones.lua (sandbox compartido): usa enviar y marcas a través de npc2Enviar / getMarcas.
 
 local NPC2_V = 1 -- versión del mensaje «Q» que entiende este cliente
-local ANCHO = 560 -- ancho de la ventana al lado de la conversación
-local HUECO = 8 -- px entre la conversación y esta ventana
+local ANCHO = 640 -- el de la conversación (npc_dialogo.otui: Npc2Dialogo)
 local ESPERA = 6000 -- ms sin respuesta a A / C: se avisa y se puede volver a intentar
 
 local win = nil
@@ -21,20 +20,19 @@ local elegida = nil -- id de la misión elegida en la lista
 local pendiente = nil -- { accion, id, evento } mientras se espera el «R»
 local premio = nil -- n de la recompensa a elegir marcada
 local pedirEvento = nil
-local superpuesta = false
 local barras -- (más abajo)
 
 local ICONO = { disponible = 'est_disponible', entregar = 'est_entregar', curso = 'est_curso', hecha = 'est_hecha',
     bloqueada = 'est_bloqueada' }
 local ESTADO = { disponible = 'Disponible', entregar = 'Lista para entregar', curso = 'En progreso', hecha = 'Completada',
     bloqueada = 'Bloqueada' }
-local COLOR_ESTADO = { disponible = '#e0b04a', entregar = '#ffd866', curso = '#8fbde6', hecha = '#8fcf7a',
-    bloqueada = '#9a9184' }
+local COLOR_ESTADO = { disponible = '#C1A16B', entregar = '#D99A45', curso = '#5B9BE0', hecha = '#52A674',
+    bloqueada = '#9AA7AE' }
 local TIPO = { historia = 'Historia', diaria = 'Diaria', encargo = 'Encargo', secundaria = 'Secundaria' }
 local OBJ = { matar = 'obj_matar', botin = 'obj_botin', recoger = 'obj_recoger', llegar = 'obj_llegar',
     hablar = 'obj_hablar', traer = 'obj_traer' }
 -- dificultad por nivel (misiones.lua: colorDe), en tonos que se leen sobre el marco oscuro
-local NIVEL = { gris = '#9a9184', verde = '#8fcf7a', amarillo = '#f0c96a', naranja = '#e8954a', rojo = '#e26a5a' }
+local NIVEL = { gris = '#9AA7AE', verde = '#52A674', amarillo = '#C8A34B', naranja = '#D99A45', rojo = '#DC6B6B' }
 local CAL = (ItemsDatabase and ItemsDatabase.calidadColor) or {}
 local CALIDAD = { [1] = { 'Poco com\250n', CAL['1'] or '#52A674' }, [2] = { 'Rara', CAL['2'] or '#347CCD' },
     [3] = { '\201pica', CAL['3'] or '#C1A16B' } }
@@ -79,36 +77,15 @@ local function avisarBoton()
     npcC:avisoMisiones(s)
 end
 
--- Sitio: a la derecha de la conversación, alineada arriba. Si no cabe, la conversación se corre a la izquierda lo
--- justo para que quepan las dos; si ni así, esta ventana se superpone a la conversación (con «Conversación» para volver).
 local function colocar()
+    -- 14-nov (pedido del usuario): las misiones se abren en la MISMA ventana que la conversación: encima, mismo sitio y
+    -- mismo tamaño (640 x 416), con «Conversación» para volver; la charla queda debajo tal cual. Antes iban a la derecha.
     if not npc2Abierta() or not npcC or not vivo(npcC.ui) then return end
-    local ui, raiz = npcC.ui, rootWidget
-    local W = raiz:getWidth()
-    local dw, mw = ui:getWidth(), ANCHO
-    local bx = ui:getX() - (ui.npcDx or 0)
-    local dx
-    if bx + dw + HUECO + mw <= W - 8 then
-        dx, superpuesta = 0, false
-    elseif dw + HUECO + mw <= W - 16 then
-        dx, superpuesta = (W - 8 - mw - HUECO - dw) - bx, false
-    else
-        dx, superpuesta = 0, true
-    end
-    if (ui.npcDx or 0) ~= dx then
-        npcC:desplazar(dx) -- recoloca la conversación y vuelve aquí por alMoverDialogo
-        return
-    end
-    win.volver:setVisible(superpuesta)
+    local ui = npcC.ui
+    if (ui.npcDx or 0) ~= 0 then npcC:desplazar(0) end
     win:breakAnchors()
-    -- superpuesta: del tamaño exacto de la conversación, encima, para que no asomen dos marcos
-    win:setWidth(superpuesta and dw or ANCHO)
-    if superpuesta then
-        win:setPosition({ x = ui:getX(), y = ui:getY() })
-    else
-        win:setPosition({ x = ui:getX() + dw + HUECO, y = ui:getY() })
-    end
-    win:setHeight(math.max(360, ui:getHeight()))
+    win:setPosition({ x = ui:getX(), y = ui:getY() })
+    win:resize(ANCHO, ui:getHeight())
     win:bindRectToParent()
     win:raise()
 end
@@ -133,8 +110,8 @@ local function pintarDetalle()
     if m.tipo == 'historia' and m.cadena ~= '' then tipo = 'Historia \183 ' .. m.cadena end
     if tipo ~= '' then meta = meta .. '   \183   ' .. tipo end
     det.meta:setText(meta)
-    det.meta:setColoredText(string.format('{Nivel recomendado: , #c9b48a}{%d, %s}{%s, #c9b48a}', m.nivel,
-        NIVEL[m.color] or '#c9b48a', tipo ~= '' and ('   \183   ' .. tipo) or ''))
+    det.meta:setColoredText(string.format('{Nivel recomendado: , #9AA7AE}{%d, %s}{%s, #9AA7AE}', m.nivel,
+        NIVEL[m.color] or '#9AA7AE', tipo ~= '' and ('   \183   ' .. tipo) or ''))
     local est = ESTADO[m.estado]
     if m.estado == 'hecha' and m.manana then est = 'Completada hoy \183 vuelve ma\241ana' end
     if m.estado == 'hecha' and m.repetible == '' then est = 'Completada' end
@@ -142,27 +119,26 @@ local function pintarDetalle()
         est = est .. '   \183   se entrega a ' .. m.recibe
     end
     det.estado:setText(est)
-    det.estado:setColor(COLOR_ESTADO[m.estado] or '#eadfc8')
+    det.estado:setColor(COLOR_ESTADO[m.estado] or '#E2E5E6')
 
     local cuerpo = det.cuerpo
     cuerpo:destroyChildren()
     if m.estado == 'bloqueada' or m.estado == 'disponible' then
         local partes = {}
         for _, r in ipairs(m.requisitos or {}) do
-            partes[#partes + 1] = string.format('{%s, %s}', r.texto, r.ok and '#8fcf7a' or '#e26a5a')
+            partes[#partes + 1] = string.format('{%s, %s}', r.texto, r.ok and '#52A674' or '#DC6B6B')
         end
         if m.estado == 'bloqueada' and #partes > 0 then
             local w = g_ui.createWidget('MiNpcParrafo', cuerpo)
-            w:setColoredText('{Requisitos:  , #c9b48a}' .. table.concat(partes, '{  \183  , #c9b48a}'))
+            w:setColoredText('{Requisitos:  , #9AA7AE}' .. table.concat(partes, '{  \183  , #9AA7AE}'))
         end
     end
     local texto = g_ui.createWidget('MiNpcParrafo', cuerpo)
     texto:setText(m.texto)
-    texto:setColor(m.estado == 'bloqueada' and '#a99a80' or '#eadfc8')
+    texto:setColor(m.estado == 'bloqueada' and '#9AA7AE' or '#E2E5E6')
 
     -- Objetivos (los del servidor, con su tipo y su progreso real)
     local s = g_ui.createWidget('MiNpcSeccion', cuerpo)
-    s.icono:setImageSource(IMG .. 'obj_llegar')
     s.texto:setText('Objetivos')
     local conProgreso = m.estado == 'curso' or m.estado == 'entregar' or m.estado == 'hecha'
     for _, o in ipairs(m.objetivos or {}) do
@@ -171,13 +147,13 @@ local function pintarDetalle()
         w.icono:setImageSource(IMG .. (hecho and 'est_hecha' or OBJ[o.tipo] or 'obj_llegar'))
         if hecho then w.icono:setSize({ width = 14, height = 14 }) end
         w.texto:setText(o.texto)
-        w.texto:setColor(hecho and '#a99a80' or '#eadfc8')
+        w.texto:setColor(hecho and '#9AA7AE' or '#E2E5E6')
         if o.total > 1 then
             w.cuenta:setText(conProgreso and (o.actual .. '/' .. o.total) or ('\215' .. o.total))
         elseif conProgreso then
             w.cuenta:setText(hecho and 'Hecho' or '')
         end
-        w.cuenta:setColor(hecho and '#8fcf7a' or '#c9b48a')
+        w.cuenta:setColor(hecho and '#52A674' or '#9AA7AE')
         local barra = o.total > 1 and (m.estado == 'curso' or m.estado == 'entregar')
         w.barra:setVisible(barra)
         scheduleEvent(function()
@@ -187,7 +163,7 @@ local function pintarDetalle()
             if barra then
                 local ancho = w.barra:getWidth() - 2
                 w.barra.lleno:setWidth(math.floor(ancho * math.min(1, o.actual / o.total)))
-                w.barra.lleno:setBackgroundColor(hecho and '#6fae5f' or '#c9a45c')
+                w.barra.lleno:setBackgroundColor(hecho and '#52A674' or '#C1A16B')
             end
         end, 1)
     end
@@ -200,20 +176,17 @@ local function pintarDetalle()
     if hay then
         local t = g_ui.createWidget('MiNpcSeccion', premios)
         t:setMarginTop(0)
-        t.icono:setImageSource(IMG .. 'obj_botin')
         t.texto:setText('Recompensas')
         local fila = nil
         local ancho, usado = premios:getWidth(), 0
         local function poner(w)
-            if not fila or usado + w:getWidth() > ancho then
+            if not fila or #fila:getChildren() >= 3 then -- tres casillas iguales por fila
                 fila = g_ui.createWidget('Panel', premios)
                 fila:setHeight(40)
                 fila:setLayout(UIHorizontalLayout.create(fila))
-                fila:getLayout():setSpacing(6)
-                usado = 0
+                fila:getLayout():setSpacing(4)
             end
             fila:addChild(w)
-            usado = usado + w:getWidth() + 6
         end
         local function cifra(icono, item, texto, tooltip, etiqueta, cuantos)
             local w = g_ui.createWidget('MiNpcPremio')
@@ -227,7 +200,6 @@ local function pintarDetalle()
             end
             w.texto:setText(texto)
             w.etiqueta:setText(etiqueta)
-            w:setWidth(math.max(w.texto:getTextSize().width, w.etiqueta:getTextSize().width) + 50)
             w:setTooltip(tooltip)
             poner(w)
         end
@@ -237,12 +209,26 @@ local function pintarDetalle()
             cifra('ic_reputacion', nil, '+' .. miles(r.reputacion.puntos),
                 '+' .. miles(r.reputacion.puntos) .. ' de reputaci\243n con ' .. r.reputacion.faccion, 'Reputaci\243n')
         end
-        local function objeto(o, elegible)
-            local w = g_ui.createWidget('MiNpcObjeto')
+        local function objeto(o)
+            local w = g_ui.createWidget('MiNpcPremio')
+            w.icono:hide() w.item:show()
             w.item:setItemId(o.id)
             if (o.n or 1) > 1 then w.item:setItemCount(o.n) end
             local c = CALIDAD[o.calidad or 0]
             if c then w:setBorderWidth(1) w:setBorderColor(c[2]) end
+            -- el nombre en dos líneas de 12 px; si ni así cabe, se acorta con «...» (entero en el tooltip)
+            w.texto:setTextWrap(true)
+            w.texto:setHeight(32)
+            w.texto:setFont('verdana-11px-antialised')
+            pcall(function() w.texto:setTTFFont('geist', 12, 0, '#10161C') end)
+            local nombre = o.nombre
+            w.texto:setText(nombre)
+            while #nombre > 4 and w.texto:getTextSize().height > 32 do
+                nombre = nombre:sub(1, -2)
+                w.texto:setText(nombre .. '...')
+            end
+            w.texto:setColor(c and c[2] or '#E2E5E6')
+            w.etiqueta:hide()
             w:setTooltip(((o.n or 1) > 1 and (o.n .. ' \215 ') or '') .. o.nombre .. (c and (' (' .. c[1] .. ')') or ''))
             poner(w)
             return w, c
@@ -251,7 +237,7 @@ local function pintarDetalle()
         if #(r.elegir or {}) > 0 then
             local e = g_ui.createWidget('MiNpcTexto', premios)
             e:setText(m.estado == 'entregar' and 'Elige una (clic):' or 'Podr\225s elegir una al entregarla:')
-            e:setColor('#c9b48a')
+            e:setColor('#9AA7AE')
             fila = nil
             local marcos = {}
             for _, o in ipairs(r.elegir) do
@@ -262,7 +248,7 @@ local function pintarDetalle()
                         premio = o.n
                         for _, mk in ipairs(marcos) do
                             mk.w:setBorderWidth(mk.w == w and 2 or (mk.c and 1 or 0))
-                            mk.w:setBorderColor(mk.w == w and '#f6e3a9' or (mk.c and mk.c[2] or '#00000000'))
+                            mk.w:setBorderColor(mk.w == w and '#C1A16B' or (mk.c and mk.c[2] or '#00000000'))
                         end
                     end
                     if premio == o.n then w.onClick() end
@@ -292,8 +278,8 @@ local function pintarLista()
         local f = g_ui.createWidget('MiNpcFila', l)
         f.icono:setImageSource(IMG .. ICONO[m.estado])
         f.nombre:setText(m.nombre)
-        f.nombre:setColor(m.estado == 'bloqueada' and '#a99a80' or m.estado == 'hecha' and '#c9bfae' or '#f0dfb4')
-        f.sub:setColoredText(string.format('{Nivel %d, %s}{  \183  %s, %s}', m.nivel, NIVEL[m.color] or '#c9b48a',
+        f.nombre:setColor(m.estado == 'bloqueada' and '#9AA7AE' or m.estado == 'hecha' and '#9AA7AE' or '#E2E5E6')
+        f.sub:setColoredText(string.format('{Nivel %d, %s}{  \183  %s, %s}', m.nivel, NIVEL[m.color] or '#9AA7AE',
             ESTADO[m.estado], COLOR_ESTADO[m.estado]))
         f:setChecked(m.id == elegida)
         f.onClick = function()
@@ -326,27 +312,27 @@ end
 
 local function pintar()
     if not npc2Abierta() then return end
-    win.placa.titulo:setText('Misiones de ' .. ((datos and datos.npc) or (npcC and npcC.creatureName) or ''))
-    win.placa:setWidth(math.max(220, win.placa.titulo:getTextSize().width + 84))
+    win.titulo:setText('Misiones de ' .. ((datos and datos.npc) or (npcC and npcC.creatureName) or ''))
+    win.subtitulo:setText(datos and datos.oficio or '')
     win.listaBarra:hide()
     if not datos then
         win.lista:destroyChildren()
-        win.detalle:hide() win.sepV:hide()
+        win.detalle:hide() win.listaMarco:hide()
         return mostrarAviso('Consultando las misiones...')
     end
     if datos.error then
         win.lista:destroyChildren()
-        win.detalle:hide() win.sepV:hide()
+        win.detalle:hide() win.listaMarco:hide()
         return mostrarAviso('La conversaci\243n termin\243. Vuelve a saludar a ' .. (npcC and npcC.creatureName or 'este NPC')
             .. ' para ver sus misiones.')
     end
     if #datos.misiones == 0 then
         win.lista:destroyChildren()
-        win.detalle:hide() win.sepV:hide()
+        win.detalle:hide() win.listaMarco:hide()
         return mostrarAviso(datos.npc .. ' no tiene misiones para ti.')
     end
     mostrarAviso(nil)
-    win.sepV:show()
+    win.listaMarco:show()
     barras()
     if not porId(elegida) then elegida = datos.misiones[1].id premio = nil end
     pintarLista()
@@ -364,7 +350,7 @@ local function accion()
     elseif m.estado == 'entregar' then
         if #(m.recompensa.elegir or {}) > 0 and not premio then
             win.detalle.resultado:setText('Elige primero una de las recompensas.')
-            win.detalle.resultado:setColor('#e8954a')
+            win.detalle.resultado:setColor('#D99A45')
             return
         end
         tipo = 'C'
@@ -379,7 +365,7 @@ local function accion()
             pendiente = nil
             if npc2Abierta() then
                 win.detalle.resultado:setText('El servidor no contest\243. Int\233ntalo de nuevo.')
-                win.detalle.resultado:setColor('#e26a5a')
+                win.detalle.resultado:setColor('#DC6B6B')
                 pintarDetalle()
             end
         end
@@ -402,6 +388,8 @@ function abrirNpc2(c)
     win.detalle.resultado:setText('') -- lo de otra vez (u otro NPC) no se arrastra
     win:show()
     win:raise()
+    -- la conversación queda debajo tal cual, pero oculta: el marco del cliente es algo translúcido y se transparentaba
+    if npcC.dialogo and not npcC.dialogo:isDestroyed() then npcC.dialogo:hide() end
     pintar()
     colocar()
     npc2Enviar('Q|' .. cid)
@@ -411,6 +399,7 @@ end
 function cerrarNpc2()
     local abierta = npc2Abierta()
     if vivo(win) then win:hide() end
+    if npcC and npcC.dialogo and not npcC.dialogo:isDestroyed() then npcC.dialogo:show() end
     if npcC and npcC.desplazar then npcC:desplazar(0) end
     if abierta and npcC then
         if npcC.marcarVista then npcC:marcarVista() end
@@ -465,7 +454,7 @@ function npc2Recibir(tipo, d)
         pendiente = nil
         if npc2Abierta() then
             win.detalle.resultado:setText(d.texto)
-            win.detalle.resultado:setColor(d.ok and '#8fcf7a' or '#e26a5a')
+            win.detalle.resultado:setColor(d.ok and '#52A674' or '#DC6B6B')
             if d.ok then premio = nil end
             pintarDetalle()
         end

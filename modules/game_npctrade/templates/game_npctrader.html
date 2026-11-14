@@ -12,11 +12,9 @@
     .inlineBlock { display: inline-block; }
     .fullWidth { width: 100%; }
     
-    /* VALDREN NPC 2.0 (13-nov): el comercio toma los tonos del marco medieval (oro viejo, hierro, pergamino) que pidio el
-       usuario para esta ventana; antes (23-oct) era el Design System gris.
-       VALDREN (apertura, 23-oct): comercio en el Design System. Tokens de 0-vars.otui en hex (el CSS no lee $otmmo-*):
-       bg #0d0b09, bg-2 #192127, surface #3a2a15, surface-hover #261e15, border #5a4425, text #eadfc8, text-2 #a99a80,
-       text-disabled #a99a8080, accent #c9a45c. Geist 12 para texto, Geist Mono 12 para cifras (precio, cantidad, oro).
+    /* VALDREN (apertura, 23-oct): comercio en el Design System. Tokens de 0-vars.otui en hex (el CSS no lee $otmmo-*):
+       bg #10161C, bg-2 #192127, surface #232C32, surface-hover #2C373E, border #39444C, text #E2E5E6, text-2 #9AA7AE,
+       text-disabled #9AA7AE80, accent #C1A16B. Geist 12 para texto, Geist Mono 12 para cifras (precio, cantidad, oro).
        Filas como GameRow (hover surface-hover; elegida surface + borde de acento), pestañas Comprar/Vender como botones
        base con $checked (borde de acento), acción principal con la pieza de PrimaryButton (button_primary). */
     /* Typography */
@@ -25,26 +23,26 @@
     .fontNum { --ttf-font: geistmono; --ttf-font-size: 12; }
 
     /* Color Palette */
-    .colorGrey { color: #a99a80; }
-    .colorWhite { color: #eadfc8; }
-    .colorLightGrey { color: #a99a80; }
-    .colorItemGrey { color: #eadfc8; }
-    .bgDark { background: #0d0b09; }
+    .colorGrey { color: #9AA7AE; }
+    .colorWhite { color: #E2E5E6; }
+    .colorLightGrey { color: #9AA7AE; }
+    .colorItemGrey { color: #E2E5E6; }
+    .bgDark { background: #10161C; }
 
     /* Borders & Box Models */
     .iconBox { width: 40px; height: 40px; flex-shrink: 0; min-width: 40px; --virtual: true}
-    .borderGrey { border: 1 #5a4425; }
-    .sunkenBorder { --border-width: 1; --border-color: #5a4425; background-color: #0d0b09; }
+    .borderGrey { border: 1 #39444C; }
+    .sunkenBorder { --border-width: 1; --border-color: #39444C; background-color: #10161C; }
     .panelBase { width: 347px; display: block; margin-left: 16px; } /* + relleno 4/12 = caja de 363 */
     .windowBtn { width: 12px; height: 12px; --image-source: /images/ui/miniwindow_buttons; --image-size: 14 14; margin-top: 7px; }
 
     /* ==============================================================================================
        MAIN WINDOW & STRUCTURE
        ============================================================================================== */
-    .modal-message { width: 620px; height: 410px; display: block; --image-source: /images/ui/npc2/marco; --image-border: 16; }
-    .leftPanel {width: 620px; height: 410px; float: left;}
-    .rightPanel { width: 195px; height: 378px; margin-top: 16px; margin-left: 6px; float: left;}
-    .verticalSep { width: 5px; height: 378px; margin-top: 16px; float: left; margin-left: -12px; --image-source: /images/ui/npc2/separador_v; --image-border-top: 12; --image-border-bottom: 12; }
+    .modal-message { width: 640px; height: 416px; display: block; --image-source: /images/ui/window; --image-border: 6; --image-border-top: 27; }
+    .leftPanel {width: 640px; height: 416px; float: left;}
+    .rightPanel { width: 195px; height: 364px; margin-top: 36px; margin-left: 0px; float: left;}
+    .verticalSep { width: 1px; height: 364px; margin-top: 36px; float: left; margin-left: -8px; background-color: #39444C; }
     .dragHandle { height: 27px; background-color: alpha; }
     .closeButton { --image-clip: 28 0 14 14; margin-right: 10px; }
     .closeButton:hover { --image-clip: 28 14 14 14; }
@@ -57,17 +55,17 @@
        NPC INTERACTION (LEFT PANEL)
        ============================================================================================== */
     /* Header & Visuals (OT-MMO, fase 4: sin el estandarte azul y oro ni el pedestal de Tibia).
-       Tokens de data/styles/0-vars.otui en hex (el CSS no lee $otmmo-*): bg #0d0b09, border #5a4425,
-       text #eadfc8, text-2 #a99a80, accent #c9a45c. Título en la cabecera de 27 px, como NewWindow. */
-    .title { margin-left: 12px; margin-top: 6px; display: block; width: 300px; height: 16px; --ttf-font: geistsemibold; --ttf-font-size: 12; color: #eadfc8; }
-    .portrait { width: 64px; height: 64px; margin-left: 16px; margin-top: 39px; background-color: #0d0b09; --border-width: 1; --border-color: #5a4425; }
+       Tokens de data/styles/0-vars.otui en hex (el CSS no lee $otmmo-*): bg #10161C, border #39444C,
+       text #E2E5E6, text-2 #9AA7AE, accent #C1A16B. Título en la cabecera de 27 px, como NewWindow. */
+    .title { margin-left: 12px; margin-top: 6px; display: block; width: 300px; height: 16px; --ttf-font: geistsemibold; --ttf-font-size: 12; color: #E2E5E6; }
+    .portrait { width: 64px; height: 64px; margin-left: 16px; margin-top: 39px; background-color: #10161C; --border-width: 1; --border-color: #39444C; }
     .creature-display { width: 62px; height: 62px; margin-left: 1px; margin-top: 1px; --phantom: true; }
 
     /* Chat & Console. 23-oct (2): debajo del retrato van las pestañas Conversación | Misiones (templates/npc_dialogo.otui,
        las crea npc_dialog.lua); la consola y el panel de misiones ocupan la misma caja (top 147, 363 x 291) y la entrada
        queda SIEMPRE visible: escribir vuelve a Conversación. Gutter de 16 a ambos lados (antes 15 / 35). */
-    .panelConsole { margin-top: 147px; padding: 4; padding-right: 12; height: 291px; background-color: #0d0b09; --border-width: 1; --border-color: #5a4425; }
-    .inputConsole { margin-bottom: 12px; display: inline-block; width: 287px; margin-left: 16px; margin-top: 5px; --placeholder: "Escribe aquí para hablar"; --placeholder-color: #a99a80}
+    .panelConsole { margin-top: 147px; padding: 4; padding-right: 12; height: 291px; background-color: #10161C; --border-width: 1; --border-color: #39444C; }
+    .inputConsole { margin-bottom: 12px; display: inline-block; width: 287px; margin-left: 16px; margin-top: 5px; --placeholder: "Escribe aquí para hablar"; --placeholder-color: #9AA7AE}
     .bottonChat { display: inline; width: 48px; margin-left: 311px; margin-bottom: 12px; } /* 48 + relleno 20 = 68: acaba en 379, el borde de la caja */
     
     /* Respuestas rápidas (Sí, No, Comerciar, Adiós...): botones de texto a la derecha del retrato. Ya no son los
@@ -86,31 +84,29 @@
     .bottonTrade:active { --image-clip: 28 28 14 14; }
 
     /* Item List */
-    .tradeListScroll { height: 206; margin: 4 0; background-color: #0d0b09; overflow: scroll; }
-    .tradeScrollBar { width: 12px; height: 215px; margin-right: 2px; background-color: #0d0b09; }
+    .tradeListScroll { height: 192; margin: 4 0; background-color: #10161C; overflow: scroll; }
+    .tradeScrollBar { width: 12px; height: 215px; margin-right: 2px; background-color: #10161C; }
     .itemListContainer { width: 175px; height: 215px; }
-    .tradeListItem { height: 48; padding: 4 4; border: 1 #0d0b09; margin-left: 2px; margin-top: 2px; }
-    .tradeListItem:hover { background-color: #261e15; }
-    .tradeListItem:focus { background-color: #3a2a15; border: 1 #c9a45c; }
-    .tradeListItemSelected { background-color: #3a2a15; border: 1 #c9a45c; }
+    .tradeListItem { height: 48; padding: 4 4; border: 1 #10161C; margin-left: 2px; margin-top: 2px; }
+    .tradeListItem:hover { background-color: #2C373E; }
+    .tradeListItem:focus { background-color: #232C32; border: 1 #C1A16B; }
+    .tradeListItemSelected { background-color: #232C32; border: 1 #C1A16B; }
     .itemInfoBlock { display: block; margin-left: 8px; flex-grow: 1; flex-shrink: 1; overflow: hidden; }
     .tradeItemName { display: block; width: 100%; height: 18px; --text-offset: 0 2; --ttf-font: geistsemibold; --ttf-font-size: 12; }
     .tradeItemInfo { display: block; width: 100%; height: 16px; --ttf-font: geistmono; --ttf-font-size: 11; }
 
     /* Search Bar */
     .tradeSearchRow { height: 22px; margin: 0 0 4px 0; }
-    .tradeSearchInput { --placeholder: "Buscar"; --placeholder-color: #a99a80; width: 100%; height: 22px; display: block; float: left; padding-left: 8px; }
-    .tradeSearchClear { --image-source: /images/game/hud/iconos/chat-cerrar; --image-color: #a99a80; width: 18px; height: 18px; float: right; margin-right: 2px; margin-top: 2px; }
-    .tradeSearchClear:hover { --image-color: #eadfc8; }
+    .tradeSearchInput { --placeholder: "Buscar"; --placeholder-color: #9AA7AE; width: 100%; height: 22px; display: block; float: left; padding-left: 8px; }
+    .tradeSearchClear { --image-source: /images/game/hud/iconos/chat-cerrar; --image-color: #9AA7AE; width: 18px; height: 18px; float: right; margin-right: 2px; margin-top: 2px; }
+    .tradeSearchClear:hover { --image-color: #E2E5E6; }
 
     /* Trade Footer & Controls */
     .tradeFooter { height: 98px; padding: 0; position: relative; }
     .tradeTopRow { padding-right: 48px; height: 14px; }
     #amountScrollBar { width: 140px; }
     .tradePreviewBox { position: absolute; right: 0px; top: 0px; }
-    .tradeBuyButton { display: block; width: 100%; height: 24px; padding: 0; margin-top: 4px; text-align: center; --image-source: /images/ui/npc2/boton_oro; --image-clip: 0 0 48 36; --image-border: 8; color: #1a1209; }
-    .tradeBuyButton:hover { --image-clip: 0 36 48 36; }
-    .tradeBuyButton:active { --image-clip: 0 72 48 36; }
+    .tradeBuyButton { display: block; width: 100%; height: 22px; padding: 0; margin-top: 4px; text-align: center; --image-source: /images/ui/button_primary; color: #10161C; }
     .tradeRows { margin-top: 4px; padding-right: 48px; }
     .tradeRow { height: 18px; }
     .tradeFooterLabel { width: 56px; }

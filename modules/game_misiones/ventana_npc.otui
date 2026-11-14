@@ -1,101 +1,91 @@
-// VALDREN NPC 2.0 (13-nov-2026): ventana secundaria «Misiones de <NPC>», junto a la conversación (maqueta del usuario:
-// bóveda, OT-MMO/cliente/npc-dialogo-misiones-2026-11-13/mockup-misiones.webp). Mismo marco, oro y tipografía que el
-// diálogo (game_npctrade/templates/npc_dialogo.otui; piezas en data/images/ui/npc2). La pinta npc2.lua con lo que manda
-// el servidor (misiones.lua, «Q»): a la izquierda todas las misiones de ese NPC con su estado; a la derecha la elegida.
+// VALDREN NPC 2.0: «Misiones de <NPC>» (13-nov-2026; 14-nov: en el Design System, como el resto de ventanas, y en la
+// MISMA ventana que la conversación: encima, mismo sitio y tamaño, con «Conversación» para volver). La pinta npc2.lua
+// con lo que manda el servidor (misiones.lua, «Q»): a la izquierda las misiones de ese NPC con su estado; a la
+// derecha la elegida. Marco /images/ui/window, GamePanel, GameRow, GameCell, Button y PrimaryButton; tokens de
+// data/styles/0-vars.otui.
+// Rejilla (la de la conversación, 640 x 416, márgenes de 16, múltiplos de 4):
+//   cabecera  «Misiones de X» en la barra; X de ventana a la derecha
+//   fila 0    top 36, alto 24: «Conversación» (132 x 24) y el oficio; raya a 68
+//   cuerpo    top 80 hasta 16 del borde: lista 200 (x 16) · detalle 392 (x 232), columnas separadas por 16
+//   detalle   título, datos y estado; texto y objetivos con scroll; recompensas en casillas iguales de 128 x 40 (tres
+//             por fila: 3 x 128 + 2 x 4 = 392); pie: el botón principal de 160 x 32 abajo a la derecha y el resultado a
+//             su izquierda
 
-MiNpcTexto < Label
-  ttf-font: geist
-  ttf-font-size: 13
-  color: #eadfc8
-  text-auto-resize: true
+MiNpcParrafo < GameParagraph
+  color: $otmmo-text
+  padding-right: 8
   phantom: true
 
-MiNpcFuerte < MiNpcTexto
-  ttf-font: geistsemibold
-
-MiNpcParrafo < MiNpcTexto
-  text-wrap: true
-
-// Fila de la lista: ícono de estado, nombre y debajo nivel y estado. Estados de opcion.png (normal, encima, elegida).
+// Fila de la lista (GameRow): ícono de estado, nombre (SemiBold 12, se parte en líneas) y nivel · estado debajo.
 MiNpcFila < UIButton
-  height: 48
-  image-source: /images/ui/npc2/opcion
-  image-clip: 0 0 40 28
-  image-border: 6
+  height: 44
+  background-color: alpha
+  border-width: 1
+  border-color: alpha
   focusable: false
   click-sound: 2774
   $hover !checked:
-    image-clip: 0 28 40 28
+    background-color: $otmmo-surface-hover
   $checked:
-    image-clip: 0 56 40 28
+    background-color: $otmmo-surface
+    border-color: $otmmo-accent
 
   UIWidget
     id: icono
     anchors.left: parent.left
     anchors.top: parent.top
-    margin-left: 7
+    margin-left: 8
     margin-top: 7
     size: 18 18
     phantom: true
 
-  MiNpcFuerte
+  GameLabelStrong
     id: nombre
     anchors.top: parent.top
     anchors.left: icono.right
     anchors.right: parent.right
     margin-top: 6
     margin-left: 8
-    margin-right: 6
+    margin-right: 8
     text-wrap: true
+    phantom: true
 
-  MiNpcTexto
+  GameTextSmall
     id: sub
     anchors.top: nombre.bottom
     anchors.left: nombre.left
-    margin-top: 1
-    ttf-font-size: 12
-    color: #a99a80
-
-// Cabecera de sección (Objetivos, Recompensas): ícono, título y una línea que se apaga
-MiNpcSeccion < Panel
-  height: 24
-  margin-top: 8
-
-  UIWidget
-    id: icono
-    anchors.left: parent.left
-    anchors.verticalCenter: parent.verticalCenter
-    size: 14 14
+    margin-top: 2
     phantom: true
 
-  MiNpcFuerte
+// Cabecera de sección (Objetivos, Recompensas): rótulo GameSection y raya de 1 px hasta el borde
+MiNpcSeccion < Panel
+  height: 20
+  margin-top: 8
+
+  GameSection
     id: texto
-    anchors.left: icono.right
+    anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
-    margin-left: 6
-    ttf-font-size: 14
-    color: #e6c77f
+    phantom: true
 
   UIWidget
     anchors.left: texto.right
     anchors.right: parent.right
     anchors.verticalCenter: parent.verticalCenter
     margin-left: 8
-    height: 7
-    image-source: /images/ui/npc2/adorno_der
-    image-border-left: 12
-    image-border-right: 4
+    height: 1
+    background-color: $otmmo-border
     phantom: true
 
 // Objetivo: ícono del tipo (matar, recoger, llegar, hablar, botín, traer), texto, cuenta y barra si hay más de uno
 MiNpcObjetivo < Panel
-  height: 24
+  height: 20
 
   UIWidget
     id: icono
     anchors.left: parent.left
     anchors.top: parent.top
-    margin-top: 3
+    margin-top: 1
     size: 14 14
     phantom: true
 
@@ -105,26 +95,25 @@ MiNpcObjetivo < Panel
     anchors.left: icono.right
     anchors.right: cuenta.left
     margin-left: 8
-    margin-right: 6
+    margin-right: 4
 
-  MiNpcFuerte
+  GameNumber
     id: cuenta
     anchors.top: parent.top
     anchors.right: parent.right
-    ttf-font: geistmono
-    ttf-font-size: 12
-    color: #c9b48a
+    color: $otmmo-text-2
+    phantom: true
 
   UIWidget
     id: barra
     anchors.left: texto.left
     anchors.right: parent.right
     anchors.top: texto.bottom
-    margin-top: 3
+    margin-top: 4
     height: 4
-    background-color: #0d0b09
+    background-color: $otmmo-bg
     border-width: 1
-    border-color: #3b2c18
+    border-color: $otmmo-border
     phantom: true
     visible: false
 
@@ -134,14 +123,16 @@ MiNpcObjetivo < Panel
       anchors.top: parent.top
       anchors.bottom: parent.bottom
       width: 0
-      background-color: #c9a45c
+      background-color: $otmmo-accent
       phantom: true
 
-// Recompensa con número (experiencia, oro, reputación): ícono o sprite real y la cifra
+// Recompensa: casilla GameCell de 128 x 40, todas iguales. Experiencia, oro y reputación: ícono o sprite real, cifra
+// (Geist Mono) y qué es; objeto: sprite real y su nombre (y la calidad en el color del borde).
 MiNpcPremio < UIWidget
-  height: 40
-  image-source: /images/ui/npc2/celda
-  image-border: 6
+  size: 128 40
+  background-color: $otmmo-bg
+  border-width: 1
+  border-color: $otmmo-border
   focusable: false
 
   UIWidget
@@ -162,204 +153,145 @@ MiNpcPremio < UIWidget
     phantom: true
     visible: false
 
-  MiNpcFuerte
+  GameNumber
     id: texto
     anchors.left: parent.left
+    anchors.right: parent.right
     anchors.top: parent.top
     margin-left: 40
-    margin-top: 5
-    ttf-font-size: 14
-    color: #f6e3a9
-
-  // qué es la cifra (Experiencia, Oro, la facción): sin esto, un ícono suelto no se entiende
-  MiNpcTexto
-    id: etiqueta
-    anchors.left: texto.left
-    anchors.top: texto.bottom
-    ttf-font-size: 11
-    color: #a99a80
-
-// Objeto de recompensa: casilla con el sprite real (UIItem); nombre y calidad en el tooltip y debajo, si cabe
-MiNpcObjeto < UIWidget
-  size: 40 40
-  image-source: /images/ui/npc2/celda
-  image-border: 6
-  focusable: false
-
-  UIItem
-    id: item
-    anchors.centerIn: parent
-    size: 32 32
-    virtual: true
+    margin-right: 4
+    margin-top: 4
+    text-auto-resize: false
+    height: 16
     phantom: true
 
-MiNpcAccion < UIButton
-  size: 220 38
-  image-source: /images/ui/npc2/boton_verde
-  image-clip: 0 0 48 36
-  image-border: 8
-  ttf-font: geistsemibold
-  ttf-font-size: 15
-  color: #f6ecd2
-  focusable: false
-  click-sound: 2774
-  $hover !disabled:
-    image-clip: 0 36 48 36
-  $pressed !disabled:
-    image-clip: 0 72 48 36
-    text-offset: 0 1
-  $disabled:
-    image-clip: 0 144 48 36
-    color: #8a8174
-
-MiNpcVolver < UIButton
-  size: 132 28
-  image-source: /images/ui/npc2/boton
-  image-clip: 0 0 48 36
-  image-border: 8
-  ttf-font: geistsemibold
-  ttf-font-size: 12
-  color: #f0dfb4
-  text: Conversación
-  focusable: false
-  $hover:
-    image-clip: 0 36 48 36
-  $pressed:
-    image-clip: 0 72 48 36
+  GameTextSmall
+    id: etiqueta
+    anchors.left: texto.left
+    anchors.right: parent.right
+    anchors.top: texto.bottom
+    margin-right: 4
+    text-auto-resize: false
+    height: 16
+    phantom: true
 
 UIWidget
   id: misionesNpc
-  size: 560 410
-  image-source: /images/ui/npc2/marco
-  image-border: 16
-  focusable: true
+  size: 640 416
+  image-source: /images/ui/window
+  image-border: 6
+  image-border-top: 27
+  focusable: false
   @onEscape: modules.game_misiones.cerrarNpc2()
 
-  UIWidget
-    id: placa
+  Label
+    id: titulo
     anchors.top: parent.top
     anchors.horizontalCenter: parent.horizontalCenter
-    margin-top: 12
-    size: 260 30
-    image-source: /images/ui/npc2/placa
-    image-border-left: 14
-    image-border-right: 14
-    image-border-top: 6
-    image-border-bottom: 6
+    margin-top: 5
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-lg
+    color: $otmmo-text
+    text-auto-resize: true
     phantom: true
 
-    Label
-      id: titulo
-      anchors.centerIn: parent
-      ttf-font: cinzel
-      ttf-font-size: 16
-      color: #f6e3a9
-      text-auto-resize: true
-      phantom: true
-
-  // solo en la vista superpuesta (pantallas estrechas): vuelve a la conversación, que sigue debajo tal cual
-  MiNpcVolver
-    id: volver
-    anchors.top: parent.top
-    anchors.left: parent.left
-    margin-top: 14
-    margin-left: 14
-    visible: false
-    @onClick: modules.game_misiones.cerrarNpc2()
-
-  UIButton
+  OtmmoWindowClose
     id: cerrar
     anchors.top: parent.top
     anchors.right: parent.right
-    margin-top: 14
-    margin-right: 14
-    size: 24 24
-    image-source: /images/ui/npc2/cerrar
-    image-clip: 0 0 24 24
-    focusable: false
-    tooltip: Cerrar misiones (Esc)
+    margin-top: 2
+    margin-right: 6
+    !tooltip: 'Cerrar misiones (Esc)'
     @onClick: modules.game_misiones.cerrarNpc2()
-    $hover:
-      image-clip: 0 24 24 24
-    $pressed:
-      image-clip: 0 48 24 24
+
+  Button
+    id: volver
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 36
+    margin-left: 16
+    size: 132 24
+    text: < Conversación
+    focusable: false
+    @onClick: modules.game_misiones.cerrarNpc2()
+
+  GameTextMuted
+    id: subtitulo
+    anchors.left: volver.right
+    anchors.verticalCenter: volver.verticalCenter
+    margin-left: 12
+    phantom: true
 
   UIWidget
-    id: sep
+    id: raya
     anchors.top: parent.top
     anchors.left: parent.left
     anchors.right: parent.right
-    margin-top: 52
+    margin-top: 68
     margin-left: 16
     margin-right: 16
-    height: 5
-    image-source: /images/ui/npc2/separador
-    image-border-left: 12
-    image-border-right: 12
+    height: 1
+    background-color: $otmmo-border
+    phantom: true
+
+  GamePanel
+    id: listaMarco
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    margin-top: 80
+    margin-left: 16
+    margin-bottom: 16
+    width: 200
     phantom: true
 
   ScrollablePanel
     id: lista
-    anchors.top: sep.bottom
-    anchors.left: parent.left
-    anchors.bottom: parent.bottom
-    margin-top: 10
-    margin-left: 16
-    margin-bottom: 16
-    width: 196
+    anchors.top: listaMarco.top
+    anchors.left: listaMarco.left
+    anchors.right: listaMarco.right
+    anchors.bottom: listaMarco.bottom
+    margin: 4 14 4 4
     vertical-scrollbar: listaBarra
     layout:
       type: verticalBox
-      spacing: 4
+      spacing: 2
 
   VerticalScrollBar
     id: listaBarra
-    anchors.top: lista.top
-    anchors.bottom: lista.bottom
-    anchors.left: lista.right
-    margin-left: 2
+    anchors.top: listaMarco.top
+    anchors.bottom: listaMarco.bottom
+    anchors.right: listaMarco.right
+    margin: 4 2 4 0
     width: 8
     step: 40
     pixels-scroll: true
-    image-color: #c9a45c
 
-  UIWidget
-    id: sepV
-    anchors.top: lista.top
-    anchors.bottom: lista.bottom
-    anchors.left: lista.right
-    margin-left: 14
-    width: 5
-    image-source: /images/ui/npc2/separador_v
-    image-border-top: 12
-    image-border-bottom: 12
-    phantom: true
-
-  // vacío, cargando o conversación caducada: mensaje en el centro
+  // vacío, cargando o conversación caducada: mensaje en el centro del cuerpo
   MiNpcParrafo
     id: aviso
-    anchors.centerIn: parent
-    margin-top: 20
-    width: 360
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 200
+    width: 440
     text-align: center
-    color: #c9b48a
+    color: $otmmo-text-2
     visible: false
 
   Panel
     id: detalle
-    anchors.top: lista.top
-    anchors.left: sepV.right
+    anchors.top: listaMarco.top
+    anchors.bottom: listaMarco.bottom
+    anchors.left: parent.left
     anchors.right: parent.right
-    anchors.bottom: parent.bottom
-    margin-left: 12
+    margin-left: 232
     margin-right: 16
-    margin-bottom: 16
 
     UIWidget
       id: icono
       anchors.top: parent.top
       anchors.left: parent.left
-      margin-top: 2
+      margin-top: 1
       size: 18 18
       phantom: true
 
@@ -369,27 +301,25 @@ UIWidget
       anchors.left: icono.right
       anchors.right: parent.right
       margin-left: 8
-      ttf-font: geistsemibold
-      ttf-font-size: 16
-      color: #f0d99a
+      ttf-font: $otmmo-font-strong
+      ttf-font-size: $otmmo-size-lg
 
     MiNpcParrafo
       id: meta
       anchors.top: nombre.bottom
       anchors.left: nombre.left
       anchors.right: parent.right
-      margin-top: 2
-      ttf-font-size: 12
-      color: #c9b48a
+      margin-top: 4
+      ttf-font-size: $otmmo-size-xs
+      color: $otmmo-text-2
 
     MiNpcParrafo
       id: estado
       anchors.top: meta.bottom
       anchors.left: nombre.left
       anchors.right: parent.right
-      margin-top: 2
-      ttf-font: geistsemibold
-      ttf-font-size: 12
+      margin-top: 4
+      ttf-font: $otmmo-font-strong
 
     ScrollablePanel
       id: cuerpo
@@ -397,9 +327,9 @@ UIWidget
       anchors.left: parent.left
       anchors.right: parent.right
       anchors.bottom: premios.top
-      margin-top: 8
+      margin-top: 12
       margin-right: 12
-      margin-bottom: 4
+      margin-bottom: 12
       vertical-scrollbar: cuerpoBarra
       layout:
         type: verticalBox
@@ -414,31 +344,34 @@ UIWidget
       width: 8
       step: 24
       pixels-scroll: true
-      image-color: #c9a45c
 
-    // recompensas fijas al pie (siempre a la vista, como en la maqueta); crece con lo que haya
+    // recompensas fijas encima del pie, siempre a la vista; crece con lo que haya
     Panel
       id: premios
-      anchors.bottom: resultado.top
+      anchors.bottom: accion.top
       anchors.left: parent.left
       anchors.right: parent.right
-      margin-bottom: 6
+      margin-bottom: 12
       height: 0
       layout:
         type: verticalBox
         spacing: 4
         fit-children: true
 
-    MiNpcParrafo
+    GameTextSmall
       id: resultado
-      anchors.bottom: accion.top
       anchors.left: parent.left
-      anchors.right: parent.right
-      margin-bottom: 4
-      text-align: center
-      ttf-font-size: 12
+      anchors.right: accion.left
+      anchors.verticalCenter: accion.verticalCenter
+      margin-right: 12
+      text-auto-resize: false
+      text-wrap: true
+      height: 32
+      text-align: left
 
-    MiNpcAccion
+    PrimaryButton
       id: accion
       anchors.bottom: parent.bottom
-      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.right: parent.right
+      size: 160 32
+      focusable: false

@@ -6,10 +6,11 @@
 -- Misiones abre la ventana secundaria «Misiones de <NPC>» de game_misiones (ventana_npc.otui), que depende de esta
 -- conversación: se cierra con ella, al cambiar de NPC y al desconectarse.
 
--- Colores del texto (pergamino, oro): los mismos de npc_dialogo.otui
-local COLOR_NPC = '#eadfc8'
-local COLOR_YO = '#b59c6a'
-local COLOR_CLAVE = '#f0c96a'
+-- 14-nov: Design System, como el resto de ventanas (corelib/ui/theme.lua): lo del NPC en text, lo del jugador en
+-- text-2 y las palabras clave en acento.
+local COLOR_NPC = OtmmoTheme.color.text
+local COLOR_YO = OtmmoTheme.color.text2
+local COLOR_CLAVE = OtmmoTheme.color.accent
 local MAX_OPCIONES = 8
 
 local function vivo(w)
@@ -284,9 +285,8 @@ end
 function controllerNpcTrader:avisoMisiones(simbolo)
     local d = self.dialogo
     if not vivo(d) then return end
-    local img = simbolo == '?' and 'insignia_entregar' or simbolo == '!' and 'insignia_disponible' or nil
-    d.misiones.aviso:setVisible(img ~= nil)
-    if img then d.misiones.aviso:setImageSource('/images/ui/npc2/' .. img) end
+    d.misiones.aviso:setVisible(simbolo ~= nil)
+    d.misiones.aviso:setText(simbolo or '')
 end
 
 -- Sin misiones con este NPC (lo dice el servidor): el botón se apaga, como Tienda cuando no comercia
@@ -303,8 +303,6 @@ function controllerNpcTrader:ponerOficio(oficio)
     if not vivo(d) then return end
     local hay = oficio and oficio ~= ''
     d.oficio:setText(hay and oficio or '')
-    d.adornoIzq:setVisible(hay)
-    d.adornoDer:setVisible(hay)
 end
 
 -- Esc con la conversación abierta aunque el foco no esté en ella (chat apagado: el teclado sigue en el juego para
@@ -343,20 +341,11 @@ function controllerNpcTrader:montarDialogo()
         d:addAnchor(AnchorTop, 'parent', AnchorTop)
         d:addAnchor(AnchorLeft, 'parent', AnchorLeft)
         self.dialogo = d
-        local function boton(w, icono, texto, accion)
-            w.icono:setImageSource('/images/ui/npc2/' .. icono)
-            if texto then w.texto:setText(texto) else
-                w.icono:breakAnchors()
-                w.icono:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
-                w.icono:addAnchor(AnchorVerticalCenter, 'parent', AnchorVerticalCenter)
-            end
-            w.onClick = accion
-        end
-        boton(d.conversar, 'ic_conversar', 'Conversar', function() self:verConversacion() end)
-        boton(d.tienda, 'ic_tienda', 'Tienda', function() self:verTienda() end)
-        boton(d.misiones, 'ic_misiones', 'Misiones', function() self:verMisiones() end)
-        boton(d.salir, 'ic_salir', 'Salir', function() self:cerrarDespidiendo() end)
-        boton(d.enviar, 'ic_enviar', nil, function() self:decirEntrada() end)
+        d.conversar.onClick = function() self:verConversacion() end
+        d.tienda.onClick = function() self:verTienda() end
+        d.misiones.onClick = function() self:verMisiones() end
+        d.salir.onClick = function() self:cerrarDespidiendo() end
+        d.enviar.onClick = function() self:decirEntrada() end
         d.cerrar.onClick = function() self:cerrarDespidiendo() end
         d.entrada.onKeyPress = function(w, code)
             if code == KeyEnter then
