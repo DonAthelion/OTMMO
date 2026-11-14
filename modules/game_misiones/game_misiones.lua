@@ -712,6 +712,9 @@ local function marcarMundo(d, p)
     if not d or not p or d.z ~= p.z then
         return quitarFlecha()
     end
+    -- 14-nov (pedido del usuario): la caza no se marca en el mundo; su punto es el centro de la zona de spawn y la baliza
+    -- quedaba como una luz en medio de la nada. Los monstruos ya llevan su destello (brillo.lua) y la ruta sigue en el mapa.
+    if d.tipo == 'caza' then return quitarFlecha() end
     local dx, dy = d.x - p.x, d.y - p.y
     local dentro = math.abs(dx) <= VISTA_X and math.abs(dy) <= VISTA_Y
     local x, y = d.x, d.y
