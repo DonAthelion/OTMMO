@@ -84,6 +84,18 @@ MainWindow
       text: Abandonar
       @onClick: modules.game_misiones.abandonar()
 
+    // 14-nov: compartir con el grupo (solo en grupo y si la misión se puede compartir)
+    Button
+      id: compartir
+      anchors.bottom: parent.bottom
+      anchors.right: ruta.left
+      margin-right: 8
+      size: 100 24
+      text: Compartir
+      tooltip: Compartir con el grupo
+      visible: false
+      @onClick: modules.game_misiones.compartirDesdeDiario()
+
     // 23-oct: la ruta en el minimapa y el mapa (M), como el clic en el seguimiento
     Button
       id: ruta

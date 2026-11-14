@@ -1,0 +1,142 @@
+// 14-nov: invitación de una misión compartida por alguien del grupo (compartir.lua). Mismo marco y sistema que la
+// ventana de NPC (game_npctrade/templates/npc_dialogo.otui: marco fino con esquineras doradas, cartela VALDREN,
+// GamePanel, Button / PrimaryButton, tokens de 0-vars.otui). 480 x 420, relleno 22, múltiplos de 4.
+UIWidget
+  id: compartirMision
+  size: 480 420
+  image-source: /modules/game_viaje/images/marco-fino
+  image-border: 32
+  image-smooth: false
+  padding: 22
+  focusable: false
+  anchors.top: parent.top
+  anchors.horizontalCenter: parent.horizontalCenter
+  margin-top: 120
+  @onEscape: modules.game_misiones.rechazarInvitacion()
+
+  UIWidget
+    id: suelo
+    anchors.fill: parent
+    margin: -12
+    background-color: $otmmo-bg
+    phantom: true
+
+  UIWidget
+    id: cartela
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: -18
+    size: 240 40
+    background-color: $otmmo-surface
+    border-width: 1
+    border-color: $otmmo-accent
+    phantom: true
+
+    Label
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 4
+      text: VALDREN
+      ttf-font: $otmmo-font-strong
+      ttf-font-size: $otmmo-size-sm
+      color: $otmmo-accent
+      text-auto-resize: true
+      phantom: true
+
+    Label
+      anchors.bottom: parent.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-bottom: 3
+      text: Misión compartida
+      ttf-font: $otmmo-font-strong
+      ttf-font-size: $otmmo-size-lg
+      color: $otmmo-text
+      text-auto-resize: true
+      phantom: true
+
+  // «Ana comparte «Ratas en el linde» (nivel 2)»
+  GameParagraph
+    id: quien
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 32
+    color: $otmmo-text
+    text-auto-resize: true
+
+  GameTitle
+    id: nombre
+    anchors.top: quien.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+    text-wrap: true
+    text-auto-resize: true
+
+  GameTextSmall
+    id: meta
+    anchors.top: nombre.bottom
+    anchors.left: parent.left
+    margin-top: 2
+
+  GamePanel
+    id: marco
+    anchors.top: meta.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: pie.top
+    margin-top: 12
+    margin-bottom: 12
+
+  ScrollablePanel
+    id: cuerpo
+    anchors.top: marco.top
+    anchors.left: marco.left
+    anchors.right: marco.right
+    anchors.bottom: marco.bottom
+    margin: 8 18 8 8
+    vertical-scrollbar: barra
+    layout:
+      type: verticalBox
+      spacing: 4
+
+  VerticalScrollBar
+    id: barra
+    anchors.top: marco.top
+    anchors.bottom: marco.bottom
+    anchors.right: marco.right
+    margin: 4 4 4 0
+    width: 8
+    step: 24
+    pixels-scroll: true
+
+  Panel
+    id: pie
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 32
+
+    GameTextSmall
+      id: caduca
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+
+    PrimaryButton
+      id: aceptar
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      size: 140 32
+      text: Aceptar
+      focusable: false
+      @onClick: modules.game_misiones.aceptarInvitacion()
+
+    Button
+      id: rechazar
+      anchors.right: aceptar.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 8
+      size: 140 32
+      text: Rechazar
+      focusable: false
+      @onClick: modules.game_misiones.rechazarInvitacion()

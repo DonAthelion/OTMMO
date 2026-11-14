@@ -388,6 +388,7 @@ local function pintarDiario()
     det.entrega:setText('Se entrega ' .. m.recibe .. '.')
     det.entrega:setColor(m.completa and ORO or APAGADO)
     det.ruta:setText(m.id == ruta and 'Quitar ruta' or 'Marcar ruta')
+    det.compartir:setVisible(puedeCompartir(m))
 end
 
 function toggleDiario()
@@ -401,6 +402,26 @@ function toggleDiario()
     diario:show()
     diario:raise()
     diario:focus()
+end
+
+-- Compartir con el grupo (14-nov, como WoW). El servidor decide a quién le llega (misiones.lua: compartir) y le dice al
+-- que comparte quién no puede y por qué. En grupo = escudo de miembro o líder (los blancos son invitaciones).
+local function enGrupo()
+    local p = g_game.getLocalPlayer()
+    local s = p and p:getShield() or ShieldNone
+    return s >= ShieldBlue and s <= ShieldYellowNoSharedExp
+end
+
+function puedeCompartir(m)
+    return m ~= nil and m.compartible == true and enGrupo()
+end
+
+function compartir(id)
+    enviar('S|' .. (id or elegida or ''))
+end
+
+function compartirDesdeDiario()
+    if elegida then compartir(elegida) end
 end
 
 function abandonar()
@@ -866,6 +887,18 @@ function pintarSeguimiento()
         b.onClick = function()
             setRuta(m.id)
         end
+        -- 14-nov: clic derecho, menú con la ruta y «Compartir con el grupo» (si estás en grupo y se puede compartir)
+        b.onMouseRelease = function(self, pos, boton)
+            if boton ~= MouseRightButton then return false end
+            local menu = g_ui.createWidget('PopupMenu')
+            menu:setGameMenu(true)
+            menu:addOption(marcada and 'Quitar la ruta' or 'Marcar la ruta', function() setRuta(m.id) end)
+            if puedeCompartir(m) then
+                menu:addOption('Compartir con el grupo', function() compartir(m.id) end)
+            end
+            menu:display(pos)
+            return true
+        end
         local n = g_ui.createWidget('MiSegNombre', b)
         n:setText(m.nombre)
         n:setColor(m.completa and ORO or DIFICULTAD[m.color] or T.text)
@@ -939,6 +972,8 @@ local function onOpcode(protocol, opcode, buffer)
             modules.game_mapa.pintarMisiones()
         end
         npc2Refrescar() -- el progreso cambió: la ventana «Misiones de <NPC>» se pone al día
+    elseif tipo == 'I' then
+        recibirInvitacion(d) -- compartir.lua
     elseif tipo == 'Q' or tipo == 'R' then
         npc2Recibir(tipo, d)
     elseif tipo == 'L' then
@@ -1140,6 +1175,7 @@ function misionesController:onGameEnd()
     rutaSuelo, rutaPuntos, rutaClave = {}, {}, nil
     mundo.casilla, mundo.clave = nil, nil
     cerrarNpcMisiones()
+    cerrarInvitaciones()
     activas, marcas, ruta = {}, {}, nil
     cerrarVentana()
     if listaNpc then listaNpc:destroy() listaNpc = nil end
