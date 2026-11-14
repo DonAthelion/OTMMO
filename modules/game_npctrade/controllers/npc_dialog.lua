@@ -217,6 +217,12 @@ function controllerNpcTrader:enfocarEntrada()
         if modules.game_console.isChatEnabled and not modules.game_console.isChatEnabled() then
             return
         end
+        -- 14-nov: si el jugador escribe en otra caja (la del chat), no se le quita el teclado: lo que seguía tecleando
+        -- caía en la entrada del NPC («se pierde el foco», «el cursor vuelve al principio»)
+        local caja = g_keyboard.cajaConFoco and g_keyboard.cajaConFoco()
+        if caja and caja ~= input then
+            return
+        end
         local hijo, padre = input, input:getParent()
         while padre do
             padre:focusChild(hijo, ActiveFocusReason)
