@@ -286,6 +286,9 @@ end
 --- Utility functions for binding and unbinding keys.
 function bindWalkKey(key, dir)
     local gameRootPanel = modules.game_interface.getRootPanel()
+    -- OT-MMO (14-nov): volver a enlazar una tecla ya enlazada (p. ej. al entrar con otro personaje) sumaba otro
+    -- smartWalk y cada pulsación daba dos pasos. Se quita lo anterior antes de enlazar.
+    unbindWalkKey(key)
 
     g_keyboard.bindKeyDown(key, function()
         g_keyboard.setKeyDelay(key, 1)
@@ -302,6 +305,7 @@ end
 
 function bindTurnKey(key, dir)
     local gameRootPanel = modules.game_interface.getRootPanel()
+    unbindTurnKey(key)
 
     g_keyboard.bindKeyDown(key, function() turn(dir, false) end, gameRootPanel)
     g_keyboard.bindKeyPress(key, function() turn(dir, true) end, gameRootPanel)
@@ -316,6 +320,9 @@ function unbindWalkKey(key)
     g_keyboard.unbindKeyDown(key, gameRootPanel)
     g_keyboard.unbindKeyUp(key, gameRootPanel)
     g_keyboard.unbindKeyPress(key, gameRootPanel)
+    -- ponytail: unbindKeyDown/Up no tocan las tablas "alone" que usa bindWalkKey; se limpian aquí (teclas simples).
+    if gameRootPanel.boundAloneKeyDownCombos then gameRootPanel.boundAloneKeyDownCombos[key] = nil end
+    if gameRootPanel.boundAloneKeyUpCombos then gameRootPanel.boundAloneKeyUpCombos[key] = nil end
 end
 
 function unbindTurnKey(key)
