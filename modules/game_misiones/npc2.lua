@@ -82,11 +82,26 @@ local function colocar() end -- 14-nov (2): la pestaña va dentro de la ventana d
 function alMoverDialogo() end
 
 -- Pintado -------------------------------------------------------------------------------------------------------------
+-- Botón del pie del detalle: solo lo que el estado permite; el resultado lo dice el servidor («R»). Siempre con texto.
+local function ponerAccion(det, m)
+    local a = det.accion
+    -- Aceptar y Completar: la misma pieza verde (la acción fuerte del ciclo); lo demás, el estado desactivado
+    local texto = ({ disponible = 'Aceptar misi\243n', entregar = 'Completar misi\243n', curso = 'En progreso',
+        hecha = 'Completada', bloqueada = 'Bloqueada' })[m.estado]
+    local activa = (m.estado == 'disponible' or m.estado == 'entregar') and not pendiente and not datos.error
+    if pendiente and pendiente.id == m.id then
+        texto = pendiente.accion == 'A' and 'Aceptando...' or 'Entregando...'
+    end
+    a:setText(texto or 'Misi\243n')
+    a:setEnabled(activa)
+end
+
 local function pintarDetalle()
     local det = win.detalle
     local m = porId(elegida)
     det:setVisible(m ~= nil)
     if not m then return end
+    ponerAccion(det, m)
     det.icono:setImageSource(IMG .. ICONO[m.estado])
     det.nombre:setText(m.nombre)
     local meta = 'Nivel recomendado: ' .. m.nivel
@@ -224,8 +239,8 @@ local function pintarDetalle()
             return w, c
         end
         for _, o in ipairs(r.objetos or {}) do objeto(o) end
-        if #(r.elegir or {}) > 0 then
-            local e = g_ui.createWidget('MiNpcTexto', premios)
+        if #(r.elegir or {}) > 0 and m.estado ~= 'hecha' then -- ya entregada: no se ofrece elegir
+            local e = g_ui.createWidget('GameTextMuted', premios) -- 14-nov: era MiNpcTexto, borrado al pasar al Design System
             e:setText(m.estado == 'entregar' and 'Elige una (clic):' or 'Podr\225s elegir una al entregarla:')
             e:setColor('#9AA7AE')
             fila = nil
@@ -248,17 +263,7 @@ local function pintarDetalle()
     end
     scheduleEvent(function() if vivo(det) then det.cuerpoBarra:setValue(0) end end, 5)
 
-    -- Acción: solo lo que el estado permite; el resultado lo dice el servidor («R»)
-    local a = det.accion
-    -- Aceptar y Completar: la misma pieza verde (la acción fuerte del ciclo); lo demás, el estado desactivado
-    local texto = ({ disponible = 'Aceptar misi\243n', entregar = 'Completar misi\243n', curso = 'En progreso',
-        hecha = 'Completada', bloqueada = 'Bloqueada' })[m.estado]
-    local activa = (m.estado == 'disponible' or m.estado == 'entregar') and not pendiente and not datos.error
-    if pendiente and pendiente.id == m.id then
-        texto = pendiente.accion == 'A' and 'Aceptando...' or 'Entregando...'
-    end
-    a:setText(texto)
-    a:setEnabled(activa)
+    ponerAccion(det, m)
 end
 
 local function pintarLista()
@@ -380,9 +385,12 @@ function abrirNpc2(c)
     end
     win.detalle.resultado:setText('') -- lo de otra vez (u otro NPC) no se arrastra
     win:show()
-    pintar()
-    npc2Enviar('Q|' .. cid)
+    -- primero la pestaña (oculta la charla); luego se pinta. Si pintar fallara, la charla no queda encima (bug del
+    -- 14-nov: «El carro hundido» cortaba pintarDetalle y la charla se quedaba visible sobre la lista)
     if npcC.marcarVista then npcC:marcarVista() end
+    local ok, err = pcall(pintar)
+    if not ok then g_logger.error('[misiones] pintar: ' .. tostring(err)) end
+    npc2Enviar('Q|' .. cid)
     if npcC.enfocarEntrada then npcC:enfocarEntrada() end -- el teclado sigue en la conversación (Esc vuelve a Conversar)
 end
 
@@ -435,7 +443,8 @@ function npc2Recibir(tipo, d)
         datos.misiones = d.misiones or {}
         if npcC and npcC.ponerOficio and not d.error then npcC:ponerOficio(d.oficio) end
         avisarBoton()
-        pintar()
+        local ok, err = pcall(pintar)
+        if not ok then g_logger.error('[misiones] pintar: ' .. tostring(err)) end
     elseif tipo == 'R' then
         if not pendiente or pendiente.id ~= d.id then return end
         removeEvent(pendiente.evento)

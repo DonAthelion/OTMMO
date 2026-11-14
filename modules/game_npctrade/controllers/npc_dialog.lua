@@ -237,7 +237,12 @@ function controllerNpcTrader:marcarVista()
     d.barberia:setOn(barberia)
     d.conversar:setOn(not tienda and not misiones and not barberia)
     -- una sola vista en la zona de contenido; el comercio es HTML y se pinta encima (este panel va debajo)
-    d.charla:setVisible(not tienda and not misiones and not barberia)
+    local charla = not tienda and not misiones and not barberia
+    d.charla:setVisible(charla)
+    if charla and self.charlaPendiente then -- lo que dijo el NPC mientras se miraba otra pestaña
+        self.charlaPendiente = false
+        self:cloneConsoleMessages()
+    end
     local nombre = self.creatureName or ''
     self:ponerTitulo(misiones and ('Misiones de ' .. nombre) or tienda and ('Tienda de ' .. nombre)
         or barberia and ('Barber\237a de ' .. nombre) or nombre)
@@ -292,7 +297,8 @@ function controllerNpcTrader:verMisiones()
             g_game.closeNpcTrade()
             self:cerrarSoloTienda()
         end
-        modules.game_misiones.abrirNpc2(self)
+        local ok, err = pcall(modules.game_misiones.abrirNpc2, self)
+        if not ok then g_logger.error('[npc] abrir misiones: ' .. tostring(err)) end
     end
     self:marcarVista()
     self:enfocarEntrada()
@@ -545,6 +551,13 @@ function onNpcTalk(name, level, mode, text, channelId, creaturePos)
     end
     if h.npc and name ~= c.creatureName and c.creatureName ~= 'Unknown' then
         return -- otro NPC hablando cerca: no es esta conversación
+    end
+    -- 14-nov: con otra pestaña activa (Misiones, Tienda, Barbería) lo dicho se guarda (historial) y se pinta al volver
+    -- a Conversar (marcarVista -> cloneConsoleMessages); antes se pintaba en la charla oculta
+    local d = c.dialogo
+    if vivo(d) and d.charla and not d.charla:isVisible() then
+        c.charlaPendiente = true
+        return
     end
     c:pintarLinea(h)
     if h.npc then c:montarOpciones() end

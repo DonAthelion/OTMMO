@@ -405,7 +405,8 @@ function controllerNpcTrader:verBarberia()
             g_game.closeNpcTrade()
             self:cerrarSoloTienda()
         end
-        abrirBarberia(self)
+        local ok, err = pcall(abrirBarberia, self) -- 14-nov: un fallo al pintar no deja la charla encima de la pestaña
+        if not ok then g_logger.error('[npc] abrir barberia: ' .. tostring(err)) end
     end
     self:marcarVista()
     self:enfocarEntrada()
