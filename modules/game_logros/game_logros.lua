@@ -145,46 +145,152 @@ local function siguienteAviso()
 end
 
 -- Perfil -------------------------------------------------------------------------------------------------------------
+-- 14-nov: ventana con el marco de Talentos/Monturas (perfil.otui). Cabecera (retrato girando, nombre, título, nivel y
+-- clase, gremio), franja de cifras y abajo el equipo como muñeco por ranura y los últimos logros. Todo sale del paquete
+-- «F»: el equipo trae «slot» = posición en SLOTS del servidor (1 cabeza ... 10 munición).
+local RANURAS = { -- slot del servidor: rótulo y silueta de game_inventory (data/images/inventory/inventory_*)
+    [1] = { 'Cabeza', 'head' }, [2] = { 'Collar', 'neck' }, [3] = { 'Mochila', 'back' }, [4] = { 'Torso', 'torso' },
+    [5] = { 'Mano izquierda', 'right_hand' }, [6] = { 'Arma', 'left_hand' }, [7] = { 'Piernas', 'legs' },
+    [8] = { 'Pies', 'feet' }, [9] = { 'Anillo', 'finger' }, [10] = { 'Munición', 'hip' },
+}
+-- Muñeco de 3 x 4 como el Personaje de siempre (game_inventory); false = hueco
+local MUNECO = { 2, 1, 3, 6, 4, 5, 9, 7, 10, false, 8, false }
+local CALIDAD = { [1] = 'Poco común', [2] = 'Rara', [3] = 'Épica', [4] = 'Legendaria' }
+local giro, giroDir = nil, 2
+
+local function caber(w, s, ancho) -- recorta con «...» lo que no cabe en el ancho dado
+    w:setText(s)
+    if w:getTextSize().width <= ancho then return end
+    while #s > 1 and w:getTextSize().width > ancho do
+        s = s:sub(1, -2)
+        w:setText(s .. '...')
+    end
+    w:setTooltip(nil)
+end
+
+local function pararGiro()
+    if giro then removeEvent(giro) end
+    giro = nil
+end
+
+local function girar()
+    giro = nil
+    if not perfil or not perfil:isVisible() then return end
+    giroDir = (giroDir + 1) % 4 -- norte, este, sur, oeste: da la vuelta entera
+    perfil.retrato.criatura:setDirection(giroDir)
+    giro = scheduleEvent(girar, giroDir == 2 and 4000 or 1500) -- de frente se queda un poco más
+end
+
+local function escPerfil()
+    if perfil and perfil:isVisible() then
+        cerrarPerfil()
+        return true
+    end
+end
+
 function cerrarPerfil()
-    if perfil then perfil:hide() end
+    pararGiro()
+    if perfil and perfil:isVisible() then
+        g_keyboard.unbindKeyDown('Escape', escPerfil, rootWidget)
+        perfil:hide()
+    end
+end
+
+local function cifra(w, valor, etiqueta, tip)
+    w.valor:setText(valor)
+    w.etiqueta:setText(etiqueta)
+    w:setTooltip(tip)
+end
+
+local function pintarEquipo(d)
+    perfil.equipo:destroyChildren()
+    local puestos = {}
+    for _, it in ipairs(d.equipo or {}) do puestos[it.slot] = it end
+    for _, slot in ipairs(MUNECO) do
+        if not slot then
+            g_ui.createWidget('UIWidget', perfil.equipo):setPhantom(true)
+        else
+            local r, it = RANURAS[slot], puestos[slot]
+            local c = g_ui.createWidget('LgRanura', perfil.equipo)
+            if it then
+                c.item:setItemId(it.id)
+                local q = tonumber(it.calidad) or 0
+                c:setTooltip(it.nombre .. '\n' .. r[1] .. (CALIDAD[q] and ('  \183  ' .. CALIDAD[q]) or ''))
+                if colorCalidad(q) then c:setBorderColor(colorCalidad(q)) end
+            else
+                c.silueta:setImageSource('/images/inventory/inventory_' .. r[2])
+                c:setTooltip(r[1] .. ': vacía')
+            end
+        end
+    end
+end
+
+local function pintarLogros(d)
+    perfil.logros:destroyChildren()
+    local hay = #d.logros > 0
+    perfil.logros:setVisible(hay)
+    perfil.vacio:setVisible(not hay)
+    if not hay then
+        perfil.vacio.texto:setText(d.propio and 'Todavía no tienes logros.' or 'Todavía no tiene logros.')
+        perfil.vacio.pista:setText(d.propio and 'Abre Logros (Y) para ver cómo conseguirlos.'
+            or 'Aparecerán aquí a medida que los consiga.')
+        return
+    end
+    for _, l in ipairs(d.logros) do
+        local f = g_ui.createWidget('LgLogroPerfil', perfil.logros)
+        f.medalla:setText(tostring(l.puntos))
+        f.fecha:setText(fecha(l.fecha))
+        caber(f.nombre, l.nombre, 176)
+        caber(f.texto, l.texto, 248)
+        f:setTooltip(l.nombre .. '\n' .. l.texto .. '\n' .. l.puntos .. ' puntos  \183  ' .. fecha(l.fecha))
+    end
 end
 
 local function abrirPerfil(d)
     if not perfil then
         return
     end
-    perfil:setText(d.propio and 'Tu perfil' or 'Perfil')
+    perfil.cartela.titulo:setText(d.propio and 'Tu perfil' or 'Perfil')
     perfil.nombre:setText(d.nombre)
-    perfil.titulo:setText(d.titulo ~= '' and ('«' .. d.titulo .. '»') or '')
-    perfil.linea:setText('Nivel ' .. d.nivel .. '  \183  ' .. d.clase .. (d.rama ~= '' and ('  \183  ' .. d.rama) or '')
-        .. (d.puntuacion and ('  \183  Equipo ' .. d.puntuacion) or '')) -- puntuación: solo si muestra su equipo (opcode 141)
-    perfil.puntos:setText(d.puntos .. ' puntos de logro  \183  ' .. d.total .. ' de ' .. d.de)
+    perfil.tituloLogro:setText(d.titulo ~= '' and ('\171' .. d.titulo .. '\187') or '')
+    perfil.tituloLogro:setVisible(d.titulo ~= '')
+    -- sin título, la línea de nivel sube a su sitio: la cabecera no deja huecos
+    perfil.linea:setMarginTop(d.titulo ~= '' and 8 or -12)
+    perfil.linea:setText('Nivel ' .. d.nivel .. '  \183  ' .. d.clase .. (d.rama ~= '' and ('  \183  ' .. d.rama) or ''))
+    local gremio = d.gremio or ''
+    perfil.gremio:setText(gremio ~= '' and ('Gremio: ' .. gremio) or 'Sin gremio')
     local a = d.atuendo or {}
-    perfil.retrato.criatura:setCreatureSize(88)
+    pararGiro()
+    giroDir = 2
     perfil.retrato.criatura:setOutfit({ type = a[1], head = a[2], body = a[3], legs = a[4], feet = a[5], addons = a[6], mount = 0 })
-    perfil.logros:destroyChildren()
-    if #d.logros == 0 then
-        local t = g_ui.createWidget('GameTextMuted', perfil.logros)
-        t:setText('Todavía ninguno.')
+    perfil.retrato.criatura:setDirection(giroDir)
+
+    -- cifras: la puntuación de equipo solo llega si muestra su equipo (opcode 141)
+    if d.puntuacion then
+        cifra(perfil.cEquipo, tostring(d.puntuacion), 'Puntuación de equipo', 'Suma de lo que lleva puesto')
+    else
+        cifra(perfil.cEquipo, '-', 'Puntuación de equipo', 'Oculta: no muestra su equipo')
     end
-    for _, l in ipairs(d.logros) do
-        local t = g_ui.createWidget('GameText', perfil.logros)
-        t:setText(fecha(l.fecha) .. '   ' .. l.nombre .. '  (' .. l.puntos .. ')')
-        t:setTooltip(l.texto)
-    end
-    perfil.equipo:destroyChildren()
+    cifra(perfil.cPuntos, tostring(d.puntos), 'Puntos de logro', nil)
+    cifra(perfil.cLogros, d.total .. ' / ' .. d.de, 'Logros conseguidos', nil)
+    perfil.cLogros.barra:show()
+    perfil.cLogros.barra.fill:setWidth(d.de > 0 and math.floor(150 * d.total / d.de) or 0)
+
     perfil.equipo:setVisible(d.mostrar)
     perfil.oculto:setVisible(not d.mostrar)
-    for _, it in ipairs(d.equipo or {}) do
-        local c = g_ui.createWidget('LgCasilla', perfil.equipo)
-        c.item:setItemId(it.id)
-        c:setTooltip(it.nombre)
-        if colorCalidad(it.calidad) then
-            c:setBorderColor(colorCalidad(it.calidad))
-        end
+    if d.mostrar then pintarEquipo(d) else perfil.equipo:destroyChildren() end
+    -- en el propio: si los demás lo ven o no (la casilla «Mostrar mi equipo» de la ventana de logros)
+    perfil.visibilidad:setVisible(d.propio)
+    perfil.visibilidad:setText(estado.equipo and 'Visible para los demás' or 'Solo lo ves tú')
+    perfil.visibilidad:setTooltip('Se cambia en Logros (Y): «Mostrar mi equipo»')
+    pintarLogros(d)
+
+    if not perfil:isVisible() then
+        g_keyboard.bindKeyDown('Escape', escPerfil, rootWidget)
     end
     perfil:show()
     perfil:raise()
+    giro = scheduleEvent(girar, 4000)
 end
 
 function verPerfil(nombre)
@@ -274,9 +380,10 @@ function logrosController:onInit()
     aviso:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
     aviso:setMarginTop(70)
     aviso:hide()
-    perfil = g_ui.displayUI('perfil')
-    OtmmoVentanas.recordar(perfil, 'perfil') -- posición entre sesiones (fase 4)
+    g_ui.importStyle('perfil')
+    perfil = g_ui.createWidget('VentanaPerfil', rootWidget)
     perfil:hide()
+    OtmmoVentanas.moverCon(perfil, perfil.cartela, 'perfil') -- se arrastra por la cartela; posición entre sesiones
     ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
     connect(Creature, { onAppear = alAparecer })
     Keybind.new('Ventanas', 'Logros', { [CHAT_MODE.ON] = '', [CHAT_MODE.OFF] = 'Y' }, '')
@@ -296,11 +403,12 @@ end
 
 function logrosController:onGameEnd()
     if ventana then ventana:hide() end
-    if perfil then perfil:hide() end
+    cerrarPerfil()
     colaAvisos = {}
 end
 
 function logrosController:onTerminate()
+    cerrarPerfil()
     ProtocolGame.unregisterExtendedOpcode(OPCODE)
     disconnect(Creature, { onAppear = alAparecer })
     Keybind.delete('Ventanas', 'Logros')

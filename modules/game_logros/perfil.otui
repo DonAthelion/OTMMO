@@ -1,24 +1,90 @@
-MainWindow
+// OT-MMO (14-nov): perfil de un jugador al mirarlo (o «Ver perfil» del menú). Mismo marco que Talentos, Inventario,
+// Monturas y la ventana del NPC: marco-fino de game_viaje con esquineras, suelo bg, cartela «VALDREN» + título y X en caja.
+// Lo pinta game_logros.lua con el paquete «F» del servidor (server/scripts/logros/logros.lua, opcode 118).
+// Rejilla (524 x 476; relleno 22 => contenido 480 x 432; múltiplos de 4):
+//   cabecera  top 36, alto 96: retrato 96 x 96 (personaje girando) · nombre, título, nivel/clase/rama y gremio
+//   cifras    top 148, alto 56: tres casillas de 152 con 12 entre ellas (equipo · puntos · logros N de 73)
+//   abajo     rótulos top 220; paneles top 240, alto 192: equipo 160 (muñeco 3 x 4 de casillas de 40) · logros 304
+// Estilos de las piezas (LgRanura, LgCifra, LgLogroPerfil): estilos.otui.
+
+VentanaPerfil < UIWindow
   id: ventanaPerfil
-  size: 460 384
-  text: Perfil
+  size: 524 476
+  anchors.centerIn: parent
+  image-source: /modules/game_viaje/images/marco-fino
+  image-border: 32
+  image-smooth: false
+  padding: 22
+  focusable: true
+  draggable: false
   @onEscape: modules.game_logros.cerrarPerfil()
 
+  UIWidget
+    id: suelo
+    anchors.fill: parent
+    margin: -12
+    background-color: $otmmo-bg
+    phantom: true
+
+  UIWidget
+    id: cartela
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: -18
+    size: 220 40
+    background-color: $otmmo-surface
+    border-width: 1
+    border-color: $otmmo-accent
+    tooltip: Arrastra para mover la ventana
+
+    Label
+      id: marca
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 4
+      text: VALDREN
+      ttf-font: $otmmo-font-strong
+      ttf-font-size: $otmmo-size-sm
+      color: $otmmo-accent
+      text-auto-resize: true
+      phantom: true
+
+    Label
+      id: titulo
+      anchors.bottom: parent.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-bottom: 3
+      text: Perfil
+      ttf-font: $otmmo-font-strong
+      ttf-font-size: $otmmo-size-lg
+      color: $otmmo-text
+      text-auto-resize: true
+      phantom: true
+
+  // ---- Cabecera ----------------------------------------------------------------------------------------------------
   GamePanel
     id: retrato
     anchors.top: parent.top
     anchors.left: parent.left
-    size: 112 112
+    margin-top: 36
+    size: 96 96
+    clipping: true
 
-    Creature
+    // el arte del atuendo va en el cuarto de abajo a la derecha de su cuadro: el cuadro (160) se corre para centrarlo
+    UICreature
       id: criatura
-      anchors.centerIn: parent
-      size: 96 96
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin-top: -72
+      margin-left: -72
+      size: 160 160
+      creature-size: 160
+      creature-center: false
       phantom: true
 
   GameTitle
     id: nombre
-    anchors.top: parent.top
+    anchors.top: retrato.top
     anchors.left: retrato.right
     anchors.right: parent.right
     margin-left: 16
@@ -28,7 +94,7 @@ MainWindow
     text-auto-resize: false
 
   GameText
-    id: titulo
+    id: tituloLogro
     anchors.top: nombre.bottom
     anchors.left: nombre.left
     anchors.right: parent.right
@@ -36,58 +102,175 @@ MainWindow
     color: $otmmo-accent
     text-auto-resize: false
 
-  GameTextMuted
+  GameText
     id: linea
-    anchors.top: titulo.bottom
+    anchors.top: tituloLogro.bottom
     anchors.left: nombre.left
+    anchors.right: parent.right
     margin-top: 8
+    height: 16
+    text-auto-resize: false
 
   GameTextMuted
-    id: puntos
+    id: gremio
     anchors.top: linea.bottom
     anchors.left: nombre.left
+    anchors.right: parent.right
     margin-top: 4
+    height: 16
+    text-auto-resize: false
 
-  GameSection
-    id: tLogros
+  // ---- Cifras --------------------------------------------------------------------------------------------------------
+  LgCifra
+    id: cEquipo
     anchors.top: retrato.bottom
     anchors.left: parent.left
     margin-top: 16
+
+  LgCifra
+    id: cPuntos
+    anchors.top: cEquipo.top
+    anchors.left: cEquipo.right
+    margin-left: 12
+
+  LgCifra
+    id: cLogros
+    anchors.top: cEquipo.top
+    anchors.left: cPuntos.right
+    margin-left: 12
+
+  // ---- Equipo ---------------------------------------------------------------------------------------------------------
+  GameSection
+    id: tEquipo
+    anchors.top: cEquipo.bottom
+    anchors.left: parent.left
+    margin-top: 16
+    text: Equipo
+
+  GamePanel
+    id: equipoMarco
+    anchors.top: tEquipo.bottom
+    anchors.left: parent.left
+    margin-top: 4
+    size: 160 192
+
+  // muñeco: tres columnas de 40 con 4 entre ellas, las ranuras como el Personaje de siempre (game_inventory)
+  UIWidget
+    id: equipo
+    anchors.centerIn: equipoMarco
+    size: 128 172
+    phantom: true
+    layout:
+      type: grid
+      cell-size: 40 40
+      cell-spacing: 4
+      num-columns: 3
+      flow: true
+
+  GameParagraph
+    id: oculto
+    anchors.verticalCenter: equipoMarco.verticalCenter
+    anchors.left: equipoMarco.left
+    anchors.right: equipoMarco.right
+    margin: 0 16
+    text-align: center
+    text: Prefiere no mostrar su equipo.
+    visible: false
+
+  GameTextSmall
+    id: visibilidad
+    anchors.verticalCenter: tEquipo.verticalCenter
+    anchors.right: equipoMarco.right
+    visible: false
+
+  // ---- Últimos logros -------------------------------------------------------------------------------------------------
+  GameSection
+    id: tLogros
+    anchors.top: tEquipo.top
+    anchors.left: equipoMarco.right
+    margin-left: 16
     text: Últimos logros
+
+  GamePanel
+    id: logrosMarco
+    anchors.top: equipoMarco.top
+    anchors.left: equipoMarco.right
+    anchors.right: parent.right
+    margin-left: 16
+    height: 192
 
   Panel
     id: logros
-    anchors.top: tLogros.bottom
-    anchors.left: parent.left
-    anchors.right: parent.right
-    margin-top: 8
-    height: 84
+    anchors.fill: logrosMarco
+    margin: 6 4
     layout:
       type: verticalBox
-      spacing: 4
-
-  GameSection
-    id: tEquipo
-    anchors.top: logros.bottom
-    anchors.left: parent.left
-    margin-top: 12
-    text: Equipo
+      spacing: 0
 
   Panel
-    id: equipo
-    anchors.top: tEquipo.bottom
-    anchors.left: parent.left
-    anchors.right: parent.right
-    margin-top: 8
-    height: 40
-    layout:
-      type: horizontalBox
-      spacing: 4
-
-  GameTextMuted
-    id: oculto
-    anchors.top: tEquipo.bottom
-    anchors.left: parent.left
-    margin-top: 12
-    text: Prefiere no mostrar su equipo.
+    id: vacio
+    anchors.centerIn: logrosMarco
+    size: 272 72
     visible: false
+
+    UIWidget
+      id: medalla
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      size: 28 28
+      border-width: 1
+      border-color: $otmmo-border
+      background-color: $otmmo-bg-2
+      text: 0
+      text-align: center
+      ttf-font: $otmmo-font-num
+      ttf-font-size: $otmmo-size-xs
+      color: $otmmo-text-disabled
+      phantom: true
+
+    GameText
+      id: texto
+      anchors.top: medalla.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8
+      height: 16
+      text-align: center
+      text-auto-resize: false
+
+    GameTextSmall
+      id: pista
+      anchors.top: texto.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 4
+      height: 16
+      text-align: center
+      text-auto-resize: false
+
+  UIButton
+    id: cerrar
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: -12
+    margin-right: -12
+    size: 24 24
+    text: X
+    text-align: center
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-lg
+    color: $otmmo-text
+    background-color: $otmmo-surface
+    border-width: 1
+    border-color: $otmmo-accent
+    focusable: false
+    tooltip: Cerrar (Esc)
+    change-cursor-image: true
+    cursor: pointer
+    @onClick: modules.game_logros.cerrarPerfil()
+    $hover:
+      color: $otmmo-bg
+      background-color: $otmmo-accent
+    $pressed:
+      color: $otmmo-bg
+      background-color: #A88B57

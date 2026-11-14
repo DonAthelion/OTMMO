@@ -84,13 +84,115 @@ LgFila < UIWidget
       background-color: $otmmo-xp
       phantom: true
 
-// Pieza de equipo en el perfil: marco sin estados (el borde lleva el color de calidad desde Lua).
-LgCasilla < GamePanel
-  size: 40 40
+// ---- Perfil (perfil.otui) ----------------------------------------------------------------------------------------------
+// Ranura del muñeco: casilla de 40 con la silueta de la ranura (las de game_inventory) cuando está vacía y la pieza
+// encima cuando la hay; el borde lleva el color de calidad desde Lua. Sin estados de clic: solo tooltip.
+LgRanura < GameCell
+  UIWidget
+    id: silueta
+    anchors.centerIn: parent
+    size: 32 32
+    opacity: 0.5
+    phantom: true
 
   UIItem
     id: item
     anchors.centerIn: parent
     size: 32 32
     virtual: true
+    phantom: true
+
+// Una cifra de la franja: el número grande en Geist Mono y debajo qué es. «barra» (opcional): progreso fino abajo.
+LgCifra < GamePanel
+  size: 152 56
+
+  GameNumber
+    id: valor
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 8
+    margin-left: 12
+    height: 20
+    ttf-font-size: $otmmo-size-xl
+    phantom: true
+
+  GameTextSmall
+    id: etiqueta
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-bottom: 8
+    margin-left: 12
+    height: 14
+    text-auto-resize: false
+    phantom: true
+
+  UIWidget
+    id: barra
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin: 0 1 1 1
+    height: 2
+    background-color: $otmmo-surface
+    visible: false
+    phantom: true
+
+    UIWidget
+      id: fill
+      anchors.left: parent.left
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      width: 0
+      background-color: $otmmo-accent
+      phantom: true
+
+// Un logro del perfil: medalla con los puntos, nombre y texto, y la fecha a la derecha.
+LgLogroPerfil < GameRow
+  height: 36
+  padding: 0 8 0 4
+
+  UIWidget
+    id: medalla
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    size: 28 28
+    border-width: 1
+    border-color: $otmmo-accent
+    background-color: $otmmo-bg-2
+    text-align: center
+    ttf-font: $otmmo-font-num
+    ttf-font-size: $otmmo-size-xs
+    color: $otmmo-accent
+    phantom: true
+
+  GameLabelStrong
+    id: nombre
+    anchors.top: medalla.top
+    anchors.left: medalla.right
+    anchors.right: fecha.left
+    margin-left: 8
+    margin-top: -1
+    height: 16
+    text-auto-resize: false
+    phantom: true
+
+  GameTextSmall
+    id: texto
+    anchors.top: nombre.bottom
+    anchors.left: nombre.left
+    anchors.right: parent.right
+    height: 14
+    text-auto-resize: false
+    phantom: true
+
+  GameTextSmall
+    id: fecha
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 3
+    width: 72
+    text-align: right
+    ttf-font: $otmmo-font-num
+    text-auto-resize: false
     phantom: true
