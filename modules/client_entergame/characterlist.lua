@@ -674,6 +674,28 @@ function onPremiumButtonClick(widget)
 end
 
 -- public functions
+-- 14-nov: el nivel de la lista se lee una vez al entrar (server/login/login.py, players.level) y al salir del juego
+-- se vuelve a la misma lista sin pedirla otra vez: quien subió jugando seguía viendo el nivel de antes (1 en vez de 9).
+-- Se sigue el nivel del personaje en juego y se corrige su entrada (G.characters) y su fila.
+local function nivelVivo(localPlayer, nivel)
+    if not localPlayer or not G.characters or not nivel or nivel <= 0 then return end
+    local nombre = localPlayer:getName()
+    for _, info in ipairs(G.characters) do
+        if info.name == nombre and info.level ~= nivel then
+            info.level = nivel
+            if characterList then
+                for _, fila in ipairs(characterList:getChildren()) do
+                    if fila.characterInfo == info then
+                        local dato = fila:getChildById('level')
+                        if dato then dato:setText(string.format(dato.baseText or '%s', nivel)) end
+                        if characterList:getFocusedChild() == fila then pintarDetalle(fila) end
+                    end
+                end
+            end
+        end
+    end
+end
+
 function CharacterList.init()
     connect(g_game, {
         onLoginError = onGameLoginError
@@ -699,6 +721,8 @@ function CharacterList.init()
     connect(g_game, {
         onLogout = onLogout
     })
+
+    connect(LocalPlayer, { onLevelChange = nivelVivo })
 
     if G.characters then
         CharacterList.create(G.characters, G.characterAccount)
@@ -730,6 +754,7 @@ function CharacterList.terminate()
     disconnect(g_game, {
         onLogout = onLogout
     })
+    disconnect(LocalPlayer, { onLevelChange = nivelVivo })
 
     if charactersWindow then
         resetUIReferences()
