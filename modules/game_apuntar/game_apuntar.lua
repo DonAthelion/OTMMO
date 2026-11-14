@@ -498,8 +498,38 @@ local function quitarAros()
     end
 end
 
+-- 14-nov: la cruz de «usar con» (game_interface.startUseWith: cuerda, caña, runas, objetos de la barra con «Apuntar con la
+-- cruz»...) se cancela también con Esc. Antes solo la quitaba un clic; Esc paraba el personaje y la cruz se quedaba.
+-- Mientras haya cruz se mira Esc cada 50 ms (otro onKeyDown de Esc puede quedarse la tecla antes que un connect nuestro).
+local usarConOriginal, vigiaCruz = nil, nil
+local function cancelarCruz()
+    local gi = modules.game_interface
+    if gi and gi.selectedThing and gi.mouseGrabberWidget and gi.onMouseGrabberRelease then
+        gi.onMouseGrabberRelease(gi.mouseGrabberWidget, g_window.getMousePosition(), MouseRightButton)
+    end
+end
+local function vigilarCruz()
+    if vigiaCruz then removeEvent(vigiaCruz) end
+    vigiaCruz = cycleEvent(function()
+        local gi = modules.game_interface
+        if not (gi and gi.selectedThing) then
+            removeEvent(vigiaCruz)
+            vigiaCruz = nil
+        elseif g_keyboard.isKeyPressed(KeyEscape) then
+            cancelarCruz()
+        end
+    end, 50)
+end
+local function usarCon(...)
+    local r = { usarConOriginal(...) }
+    if modules.game_interface.selectedThing then vigilarCruz() end
+    return unpack(r)
+end
+
 function apuntarController:onInit()
     registrarAros()
+    usarConOriginal = modules.game_interface.startUseWith
+    modules.game_interface.startUseWith = usarCon
     ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
     pcall(ProtocolGame.unregisterOpcode, OP_CUADRADO)
     ProtocolGame.registerOpcode(OP_CUADRADO, alCuadrado)
@@ -545,6 +575,11 @@ function apuntarController:onTerminate()
         modules.game_interface.processMouseAction = procesarOriginal
         procesarOriginal = nil
     end
+    if usarConOriginal then
+        modules.game_interface.startUseWith = usarConOriginal
+        usarConOriginal = nil
+    end
+    if vigiaCruz then removeEvent(vigiaCruz) vigiaCruz = nil end
     disconnect(g_game, { onAttackingCreatureChange = alCambiarObjetivo, onFollowingCreatureChange = alCambiarObjetivo })
     disconnect(Creature, { onDeath = alMorir, onAppear = alAparecer })
     Keybind.delete('Combate', 'Objetivo siguiente')

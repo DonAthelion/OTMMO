@@ -458,7 +458,10 @@ function assignItem(button, itemId, itemTier, dragEvent, multiSlotIndex)
     end
 
     -- UseTypes: Use=5 (items usables no-multiuso)
-    if (item:isUsable() and not item:isMultiUse()) or item:isContainer() then
+    -- OT-MMO (14-nov): los objetos propios sin la bandera «usable» de las apariencias (Piedra de hogar, cartas, kits...)
+    -- se usan igual en el servidor: si no hay otra opción, «Usar» queda disponible (antes no se podía aceptar nada).
+    local sinOpcion = not item:isMultiUse() and not canEquipItem(item)
+    if (item:isUsable() and not item:isMultiUse()) or item:isContainer() or sinOpcion then
         checkbox6:setEnabled(true)
 
         if not selectedCheckbox then
@@ -555,6 +558,74 @@ function assignItem(button, itemId, itemTier, dragEvent, multiSlotIndex)
         ActionBarController:unloadHtml()
     end
 end
+-- OT-MMO (14-nov): arrastrar un objeto del inventario a una casilla la asigna YA, con el uso de siempre (como en Tibia):
+-- pociones y demás «usar con», sobre ti; herramientas que apuntan al mundo (CERRAR_AL_USAR de game_hud: cuerda, pala,
+-- caña...), con la cruz; lo que se viste, equipar; el resto, usar. Clic derecho en la casilla sigue abriendo la ventana
+-- para cambiarlo. Antes salía siempre esa ventana y, con los objetos sin opción marcada, no se podía aceptar.
+function usoPorDefecto(item)
+    if not item then
+        return nil
+    end
+    if item:isMultiUse() or item:isFluidContainer() then
+        local apuntan = modules.game_hud and modules.game_hud.CERRAR_AL_USAR
+        if apuntan and apuntan[item:getId()] then
+            return 'SelectUseTarget'
+        end
+        return 'UseOnYourself'
+    end
+    if canEquipItem(item) then
+        return 'Equip'
+    end
+    return 'Use'
+end
+
+function assignItemDirect(button, itemId, itemTier)
+    if not isLoaded or not button then
+        return false
+    end
+    if not button.item then
+        local parent = button:getParent()
+        local id = button:getId()
+        updateButton(button)
+        button = parent and parent:getChildById(id)
+        if not button or not button.item then
+            return false
+        end
+    end
+    local actionbar = button:getParent():getParent()
+    if actionbar and actionbar.locked then
+        if modules.game_textmessage then
+            modules.game_textmessage.displayFailureMessage('La barra está bloqueada: desbloquéala para asignar objetos.')
+        end
+        return true
+    end
+    local barID, buttonID = string.match(button:getId(), "^(%d+)%.(%d+)$")
+    if not barID or not buttonID then
+        return false
+    end
+    local item = Item.create(itemId, 1)
+    local useType = usoPorDefecto(item)
+    if not useType then
+        return false
+    end
+    if (item:getClassification() or 0) == 0 then
+        itemTier = 0
+    end
+    local cache = getButtonCache(button)
+    local cachedItem = cache and cachedItemWidget[cache.itemId]
+    if cachedItem then
+        for index, widget in pairs(cachedItem) do
+            if button == widget then
+                table.remove(cachedItem, index)
+                break
+            end
+        end
+    end
+    ApiJson.createOrUpdateAction(tonumber(barID), tonumber(buttonID), useType, itemId, itemTier or 0)
+    updateButton(button)
+    return true
+end
+
 -- /*=============================================
 -- =            Passive html Windows          =
 -- =============================================*/

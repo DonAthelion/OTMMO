@@ -1397,6 +1397,10 @@ function tryAssignActionButtonFromDrop(mousePos, draggedWidget, item)
         return false
     end
 
+    -- OT-MMO (14-nov): se asigna sin ventana, con el uso por defecto (ActionAssignmentWindows.assignItemDirect)
+    if assignItemDirect then
+        return assignItemDirect(button, itemId, itemTier)
+    end
     assignItem(button, itemId, itemTier)
     return true
 end

@@ -25,6 +25,7 @@ local pulso, tolerancia = 500, 110
 local canciones = {} -- { id, nombre, seq, nivel, mana, espera, rama, sabe, texto }
 local marca = nil -- { flechas = { 'U', ... }, tiempos = { ms }, t0 }
 local esperando = false -- soltó Ctrl, falta la respuesta
+local preparado = false -- Ctrl pulsado sin flechas todavía (ver preparar); arriba para que lo vean flecha y cancelar
 local ocultarEn, destelloEvento = nil, nil
 local ciclo = nil
 local elegida = nil
@@ -288,9 +289,31 @@ soltar = function()
     end, 1500)
 end
 
+-- 14-nov (bug «la retícula del arpa se queda pegada»): la tira con su aro del ritmo se quita SIEMPRE. Esc o el clic
+-- derecho la cancelan (sin tocar: se manda «X» y el servidor no lanza nada); y si Ctrl se queda marcado como pulsado
+-- (la ventana pierde el foco con Ctrl abajo y el motor no ve soltarlo), se cancela sola al pasar el tiempo de la canción
+-- más larga. El resultado («R») y el aviso de entrada se siguen viendo y se apagan solos como antes.
+local function cancelar()
+    if not hud then return end
+    local habia = marca ~= nil or preparado or esperando
+    if marca and #marca.flechas > 0 then
+        enviar('X')
+    end
+    marca, preparado, esperando = nil, false, false
+    pintarPulso(false)
+    hud.aro:setVisible(false)
+    if habia or hud:isVisible() then
+        ocultarEn = ahora()
+    end
+end
+
 local function onTecla(widget, keyCode, mods)
     if not conectado or not esBardo() then
         return false
+    end
+    if keyCode == KeyEscape then
+        if marca or preparado or esperando or (hud and hud:isVisible()) then cancelar() end
+        return false -- Esc sigue haciendo lo suyo (parar, cerrar ventanas)
     end
     local dir = FLECHAS[keyCode]
     if dir and bit.band(mods, KeyboardCtrlModifier) ~= 0 and not g_keyboard.escribiendo() then
@@ -476,7 +499,6 @@ function cerrarLibro()
 end
 
 -- Ctrl pulsado sin flechas todavía: la tira aparece YA, bien a la vista, esperando la primera nota (27-oct).
-local preparado = false
 local function ctrlPulsado()
     return bit.band(g_window.getKeyboardModifiers(), KeyboardCtrlModifier) ~= 0
 end
@@ -543,6 +565,12 @@ local function tic()
             preparado = false
             ocultarEn = ahora()
         end
+    end
+    -- Esc o clic derecho (se miran aquí también: otro onKeyDown de Esc puede quedarse la tecla antes que onTecla) o una
+    -- tira que ya dura más que la canción más larga (MAX notas + margen): fuera
+    if (marca or preparado) and (g_mouse.isPressed(MouseRightButton) or g_keyboard.isKeyPressed(KeyEscape)
+        or (marca and ahora() - marca.t0 > pulso * (MAX + 1) + tolerancia + 1500)) then
+        cancelar()
     end
     if marca then
         local fase = (ahora() - marca.t0) % pulso
