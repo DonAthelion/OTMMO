@@ -463,10 +463,10 @@ function alternarDetalle()
 end
 
 -- Lo que da una pieza con su calidad (igual que bonusDe/ajustarPieza del servidor: entero, redondeo, sin agrandar castigos).
-local function valoresDe(item)
-    local f = item and catalogo[tostring(item:getId())]
+local function valoresDeId(id, calidad)
+    local f = catalogo[tostring(id)]
     if not f then return nil end
-    local c = calidades[tostring(item:getTier() or 0)]
+    local c = calidades[tostring(calidad or 0)]
     local m = c and c.m or 100
     local t = {}
     for col, v in pairs(f.b) do t[col] = v > 0 and math.floor((v * m + 50) / 100) or v end
@@ -475,6 +475,10 @@ local function valoresDe(item)
         if v ~= 0 then t[col] = v end
     end
     return t, f
+end
+local function valoresDe(item)
+    if not item then return nil end
+    return valoresDeId(item:getId(), item:getTier() or 0)
 end
 
 -- Lo que lleva puesto en la ranura de esa pieza. En las manos: la que suma a lo mismo (arma con arma, escudo con escudo).
@@ -721,7 +725,15 @@ end
 HudBolsa = { ORO = ORO, miles = miles, pintar = function() programarPintado() end, decorar = function(w, it)
     ItemsDatabase.setCalidad(w, it)
     if not it:isContainer() then decorarCasilla(w, it) end
-end, esPieza = function(it) return it ~= nil and catalogo[tostring(it:getId())] ~= nil end }
+end, esPieza = function(it) return it ~= nil and catalogo[tostring(it:getId())] ~= nil end,
+    -- 14-nov (NPC 2.0, ficha de las recompensas de misión; game_misiones/npc2.lua): los mismos cálculos de comparar que el
+    -- tooltip de la bolsa. pieza(id, calidad) -> stats con la calidad, fila del catálogo; puesto(f) -> lo equipado en esa
+    -- ranura; valores(item) -> sus stats; STATS / NOMBRE: orden y etiquetas; pedirCatalogo() si aún no llegó.
+    pieza = valoresDeId, puesto = puestoPara, valores = valoresDe, STATS = STATS, NOMBRE = NOMBRE,
+    pedirCatalogo = function()
+        local protocolo = g_game.getProtocolGame()
+        if protocolo and not next(catalogo) then protocolo:sendExtendedOpcode(OPCODE, 'PC') end
+    end }
 
 -- Cambio de vista (opción inventarioCombinado o el rango de staff que llega del servidor).
 function revisarModoInventario()

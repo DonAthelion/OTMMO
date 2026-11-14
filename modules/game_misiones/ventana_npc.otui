@@ -172,6 +172,59 @@ MiNpcPremio < UIWidget
     height: 16
     phantom: true
 
+// 14-nov (2): ficha de una recompensa al pasar el ratón: la del objeto y, al lado, «Equipado» (lo que llevas en esa
+// ranura), como el GameTooltip / la ficha del cliente (corelib/ui/tooltip.lua): surface, borde de 1 px, Geist.
+// La rellena npc2.lua (fichaRecompensa) con los stats del catálogo de equipo (game_hud: HudBolsa.pieza / puesto).
+MiNpcFicha < UIWidget
+  width: 236
+  background-color: $otmmo-surface
+  border-width: 1
+  border-color: $otmmo-border
+  padding: 10 12 10 12
+  phantom: true
+  layout:
+    type: verticalBox
+    spacing: 3
+    fit-children: true
+
+// las dos fichas lado a lado (npc2.lua las ancla y le da el tamaño: un horizontalBox estira a los hijos a su alto)
+MiNpcFichaPar < UIWidget
+  id: comparar
+  phantom: true
+  focusable: false
+
+// Fila de stat: etiqueta a la izquierda, valor y diferencia (verde mejor, rojo peor) a la derecha
+MiNpcFichaFila < UIWidget
+  height: 16
+  phantom: true
+
+  GameText
+    id: etiqueta
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    color: $otmmo-text-2
+    phantom: true
+
+  GameNumber
+    id: dif
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    phantom: true
+
+  GameNumber
+    id: valor
+    anchors.right: dif.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 6
+    phantom: true
+
+// Flecha de mejora junto a la casilla de una recompensa a elegir (verde: mejora lo que llevas puesto)
+MiNpcMejora < UIWidget
+  size: 14 14
+  image-source: /images/game/hud/iconos/flecha-arriba
+  image-color: $otmmo-ok
+  phantom: true
+
 // 14-nov (2): dentro de la ventana de la conversación, en la pestaña Misiones (npc_dialogo.otui, «contenido», 636 x 384):
 // lista de 200 a la izquierda y detalle de 420 (x 216) con su barra en los últimos 12.
 Panel

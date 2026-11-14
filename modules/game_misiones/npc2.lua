@@ -34,7 +34,7 @@ local OBJ = { matar = 'obj_matar', botin = 'obj_botin', recoger = 'obj_recoger',
 local NIVEL = { gris = '#9AA7AE', verde = '#52A674', amarillo = '#C8A34B', naranja = '#D99A45', rojo = '#DC6B6B' }
 local CAL = (ItemsDatabase and ItemsDatabase.calidadColor) or {}
 local CALIDAD = { [1] = { 'Poco com\250n', CAL['1'] or '#52A674' }, [2] = { 'Rara', CAL['2'] or '#347CCD' },
-    [3] = { '\201pica', CAL['3'] or '#C1A16B' } }
+    [3] = { '\201pica', CAL['3'] or '#C1A16B' }, [4] = { 'Legendaria', CAL['4'] or '#e6b23a' } }
 local IMG = '/images/ui/npc2/'
 
 local function vivo(w) return w and not w:isDestroyed() end
@@ -82,6 +82,166 @@ local function colocar() end -- 14-nov (2): la pestaña va dentro de la ventana d
 function alMoverDialogo() end
 
 -- Pintado -------------------------------------------------------------------------------------------------------------
+-- Ficha de recompensa (14-nov, pedido del usuario: «que muestren los stats y que te deje comparar los equipos»).
+-- Al pasar el ratón por un objeto de recompensa: su ficha (stats reales con la calidad, del catálogo de equipo que ya usa
+-- la bolsa: game_hud, HudBolsa.pieza) y, al lado, «Equipado» (lo que llevas en esa ranura: HudBolsa.puesto), con la
+-- diferencia en verde (mejor) o rojo (peor). Sin nada en la ranura, todo cuenta como mejora. Tipo, huecos y peso llegan
+-- del servidor en «info» (misiones.lua: infoDe).
+local fichaW = nil
+local RANURA_NOMBRE = { cabeza = 'Cabeza', collar = 'Collar', cuerpo = 'Cuerpo', piernas = 'Piernas', pies = 'Pies',
+    anillo = 'Anillo', mano = 'Mano', municion = 'Munici\243n' }
+local CLASE_NOMBRE = { ['1'] = 'Hechicero', ['2'] = 'Druida', ['3'] = 'Cazador', ['4'] = 'Guardi\225n', ['9'] = 'Monje del Eco',
+    ['11'] = 'Brujo', ['12'] = 'Bardo', ['13'] = 'Pistolero', ['14'] = 'Velador', ['15'] = 'Ladr\243n' }
+
+local function hud()
+    return modules.game_hud and modules.game_hud.HudBolsa
+end
+
+-- Stats de la recompensa y de lo que llevas puesto en esa ranura (o nil si no es una pieza del catálogo)
+local function compararPieza(id, calidad)
+    local H = hud()
+    if not H or not H.pieza then return nil end
+    local t, f = H.pieza(id, calidad or 0)
+    if not t then return nil end
+    local puesto = H.puesto(f)
+    local otro = puesto and H.valores(puesto) or {}
+    return t, f, puesto, otro
+end
+
+-- ¿Mejora lo que llevas puesto? (la suma de las diferencias; sin nada puesto, cualquier stat es mejora)
+local function esMejora(id, calidad)
+    local t, f, puesto, otro = compararPieza(id, calidad)
+    if not t then return false end
+    local suma, hay = 0, false
+    for col, v in pairs(t) do suma = suma + v - (otro[col] or 0) hay = true end
+    for col, v in pairs(otro) do if t[col] == nil then suma = suma - v end end
+    return hay and suma > 0
+end
+
+local function nombreDe(item)
+    local MC = modules.game_hud and modules.game_hud.MochilasCombinadas
+    local pos = item.getPosition and item:getPosition()
+    local n = MC and MC.nombre and pos and MC.nombre(pos, item)
+    if n and n ~= '' then return n end
+    local md = item.getMarketData and item:getMarketData()
+    return md and md.name ~= '' and md.name or 'Pieza equipada'
+end
+
+local function linea(panel, texto, estilo, color)
+    local l = g_ui.createWidget(estilo or 'GameText', panel)
+    l:setText(texto)
+    if color then l:setColor(color) end
+    l:setTextWrap(true)
+    l:setTextAutoResize(true)
+    return l
+end
+
+local function filaStat(panel, nombre, valor, dif)
+    local w = g_ui.createWidget('MiNpcFichaFila', panel)
+    w.etiqueta:setText(nombre)
+    w.valor:setText(tostring(valor))
+    if dif and dif ~= 0 then
+        w.dif:setText(string.format('%+d', dif))
+        w.dif:setColor(dif > 0 and '#52A674' or '#DC6B6B')
+    else
+        w.dif:setText('')
+        w.valor:setMarginRight(0)
+    end
+end
+
+local function ocultarFicha()
+    if fichaW and not fichaW:isDestroyed() then fichaW:destroy() end
+    fichaW = nil
+end
+
+-- o = { id, n, nombre, calidad, info = { tipo, huecos, prisma, peso } } (recompensaDe del servidor)
+local function mostrarFicha(o, ancla)
+    ocultarFicha()
+    local H = hud()
+    if H and H.pedirCatalogo then H.pedirCatalogo() end
+    fichaW = g_ui.createWidget('MiNpcFichaPar', rootWidget)
+    local yo = g_game.getLocalPlayer()
+    local info = o.info or {}
+    local c = CALIDAD[o.calidad or 0]
+    local t, f, puesto, otro = compararPieza(o.id, o.calidad)
+
+    -- la recompensa
+    local a = g_ui.createWidget('MiNpcFicha', fichaW)
+    a:addAnchor(AnchorTop, 'parent', AnchorTop)
+    a:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+    linea(a, o.nombre, 'GameLabelStrong', c and c[2] or '#E2E5E6')
+    local sub = {}
+    if c then sub[#sub + 1] = c[1] end
+    if f and RANURA_NOMBRE[f.r] then sub[#sub + 1] = RANURA_NOMBRE[f.r] end
+    if (info.tipo or '') ~= '' then sub[#sub + 1] = info.tipo end
+    if #sub > 0 then linea(a, table.concat(sub, ' \183 '), 'GameTextSmall', '#C1A16B') end
+    if t then
+        local H2 = hud()
+        for _, s in ipairs(H2.STATS) do
+            local col = s and s[1]
+            if col and ((t[col] or 0) ~= 0 or (otro[col] or 0) ~= 0) then
+                -- sin nada puesto, la diferencia es el valor entero (todo es mejora)
+                filaStat(a, s[2], t[col] or 0, (t[col] or 0) - (otro[col] or 0))
+            end
+        end
+        if (f.n or 0) > 0 then
+            linea(a, 'Nivel ' .. f.n, 'GameTextSmall', (yo and yo:getLevel() < f.n) and '#DC6B6B' or '#9AA7AE')
+        end
+        if (f.k or '') ~= '' then
+            local cl = {}
+            for k in tostring(f.k):gmatch('[^,]+') do if CLASE_NOMBRE[k] then cl[#cl + 1] = CLASE_NOMBRE[k] end end
+            table.sort(cl)
+            if #cl > 0 then linea(a, table.concat(cl, ', '), 'GameTextSmall') end
+        end
+    end
+    if (info.huecos or 0) > 0 then
+        linea(a, string.format('Huecos de gema: %d%s', info.huecos, info.prisma and ' (el \250ltimo, prism\225tico)' or ''),
+            'GameTextSmall')
+    end
+    if (info.peso or 0) > 0 then
+        linea(a, string.format('Peso: %s oz', string.format('%.2f', info.peso / 100):gsub('%.', ',')), 'GameTextSmall')
+    end
+    if t and not puesto then
+        linea(a, 'No llevas nada en esa ranura: todo es mejora.', 'GameTextSmall', '#52A674')
+    end
+
+    -- lo que llevas puesto en esa ranura
+    if t and puesto then
+        local b = g_ui.createWidget('MiNpcFicha', fichaW)
+        b:addAnchor(AnchorTop, 'parent', AnchorTop)
+        b:addAnchor(AnchorLeft, 'prev', AnchorRight)
+        b:setMarginLeft(8)
+        linea(b, 'Equipado', 'GameTextSmall', '#9AA7AE')
+        local cp = CALIDAD[puesto:getTier() or 0]
+        -- el nombre en español si es la misma pieza que la recompensa (el cliente solo trae el de Tibia, en inglés)
+        linea(b, puesto:getId() == o.id and o.nombre or nombreDe(puesto), 'GameLabelStrong', cp and cp[2] or '#E2E5E6')
+        if cp then linea(b, cp[1], 'GameTextSmall', '#C1A16B') end
+        for _, s in ipairs(hud().STATS) do
+            local col = s and s[1]
+            if col and ((t[col] or 0) ~= 0 or (otro[col] or 0) ~= 0) then
+                filaStat(b, s[2], otro[col] or 0, nil)
+            end
+        end
+    end
+
+    -- junto a la casilla (a la derecha; si no cabe, a la izquierda), dentro de la pantalla
+    scheduleEvent(function()
+        if not fichaW or fichaW:isDestroyed() or not ancla or ancla:isDestroyed() then return end
+        local ancho, alto = 0, 0
+        for _, h in ipairs(fichaW:getChildren()) do
+            ancho = ancho + h:getWidth() + (ancho > 0 and 8 or 0)
+            alto = math.max(alto, h:getHeight())
+        end
+        fichaW:resize(ancho, alto)
+        local W, Hh = rootWidget:getWidth(), rootWidget:getHeight()
+        local x = ancla:getX() + ancla:getWidth() + 8
+        if x + fichaW:getWidth() > W - 8 then x = ancla:getX() - fichaW:getWidth() - 8 end
+        local y = math.min(ancla:getY(), Hh - fichaW:getHeight() - 8)
+        fichaW:setPosition({ x = math.max(8, x), y = math.max(8, y) })
+        fichaW:raise()
+    end, 40) -- tras la maqueta de las fichas (su alto sale del contenido)
+end
+
 -- Botón del pie del detalle: solo lo que el estado permite; el resultado lo dice el servidor («R»). Siempre con texto.
 local function ponerAccion(det, m)
     local a = det.accion
@@ -214,7 +374,7 @@ local function pintarDetalle()
             cifra('ic_reputacion', nil, '+' .. miles(r.reputacion.puntos),
                 '+' .. miles(r.reputacion.puntos) .. ' de reputaci\243n con ' .. r.reputacion.faccion, 'Reputaci\243n')
         end
-        local function objeto(o)
+        local function objeto(o, aElegir)
             local w = g_ui.createWidget('MiNpcPremio')
             w.icono:hide() w.item:show()
             w.item:setItemId(o.id)
@@ -234,7 +394,19 @@ local function pintarDetalle()
             end
             w.texto:setColor(c and c[2] or '#E2E5E6')
             w.etiqueta:hide()
-            w:setTooltip(((o.n or 1) > 1 and (o.n .. ' \215 ') or '') .. o.nombre .. (c and (' (' .. c[1] .. ')') or ''))
+            -- ficha con stats y comparación con lo equipado (en lugar del tooltip con solo el nombre)
+            w.onHoverChange = function(self, dentro)
+                if dentro then mostrarFicha(o, self) else ocultarFicha() end
+            end
+            w.onDestroy = function() ocultarFicha() end
+            if aElegir and esMejora(o.id, o.calidad) then -- mejora lo que llevas puesto: flecha verde en la esquina
+                local fl = g_ui.createWidget('MiNpcMejora', w)
+                fl:addAnchor(AnchorTop, 'parent', AnchorTop)
+                fl:addAnchor(AnchorRight, 'parent', AnchorRight)
+                fl:setMarginTop(2)
+                fl:setMarginRight(2)
+                fl:setTooltip('Mejora lo que llevas puesto')
+            end
             poner(w)
             return w, c
         end
@@ -246,7 +418,7 @@ local function pintarDetalle()
             fila = nil
             local marcos = {}
             for _, o in ipairs(r.elegir) do
-                local w, c = objeto(o)
+                local w, c = objeto(o, true)
                 marcos[#marcos + 1] = { w = w, c = c }
                 if m.estado == 'entregar' then
                     w.onClick = function()
@@ -384,6 +556,8 @@ function abrirNpc2(c)
         cid, datos, elegida, premio = npcC.creatureId, nil, nil, nil
     end
     win.detalle.resultado:setText('') -- lo de otra vez (u otro NPC) no se arrastra
+    local H = hud()
+    if H and H.pedirCatalogo then H.pedirCatalogo() end -- para las fichas y flechas de las recompensas
     win:show()
     -- primero la pestaña (oculta la charla); luego se pinta. Si pintar fallara, la charla no queda encima (bug del
     -- 14-nov: «El carro hundido» cortaba pintarDetalle y la charla se quedaba visible sobre la lista)
@@ -396,6 +570,7 @@ end
 
 function cerrarNpc2()
     local abierta = npc2Abierta()
+    ocultarFicha()
     if vivo(win) then win:hide() end
     if abierta and npcC then
         if npcC.marcarVista then npcC:marcarVista() end
