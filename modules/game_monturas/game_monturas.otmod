@@ -1,0 +1,9 @@
+Module
+  name: game_monturas
+  description: OT-MMO - ventana Monturas (U): las monturas desbloqueadas, la favorita y Montar
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ monturas ]
+  @onLoad: init()
+  @onUnload: terminate()

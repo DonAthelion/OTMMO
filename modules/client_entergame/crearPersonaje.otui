@@ -44,12 +44,6 @@ CPTexto < Label
   color: $otmmo-text-2
   phantom: true
 
-// Botón de un grupo segmentado (Hombre/Mujer, Pose, Equipo): elegido = borde de acento (estado checked de Button).
-CPSeg < Button
-  height: 28
-  padding: 0 12
-  text-horizontal-auto-resize: true
-
 // Paso de la barra de arriba: número en Geist Mono y nombre. Hecho = text; activo = acento con raya de 2 px; por hacer
 // = text-2 y no se puede pulsar.
 CPPaso < UIButton
@@ -249,126 +243,6 @@ CPEspecialidad < UIWidget
     text-auto-resize: true
     phantom: true
 
-// Zona de la apariencia (paso 2, estilo FFXIV): muestra de color, nombre y valor.
-CPZona < UIWidget
-  height: 34
-  focusable: false
-  background-color: alpha
-  border-width: 1
-  border-color: alpha
-  $hover !checked:
-    background-color: $otmmo-surface-hover
-  $checked:
-    background-color: $otmmo-surface
-    border-color: $otmmo-accent
-
-  UIWidget
-    id: muestra
-    size: 12 12
-    anchors.left: parent.left
-    anchors.verticalCenter: parent.verticalCenter
-    margin-left: 12
-    border-width: 1
-    border-color: $otmmo-border
-    phantom: true
-
-  Label
-    id: nombre
-    anchors.left: muestra.right
-    anchors.verticalCenter: parent.verticalCenter
-    margin-left: 10
-    ttf-font-size: $otmmo-size-md
-    color: $otmmo-text
-    text-auto-resize: true
-    phantom: true
-
-  Label
-    id: valor
-    anchors.right: parent.right
-    anchors.verticalCenter: parent.verticalCenter
-    margin-right: 12
-    ttf-font-size: $otmmo-size-xs
-    color: $otmmo-text-2
-    text-auto-resize: true
-    phantom: true
-
-// Casilla de la paleta de atuendos de Tibia (133 colores, getOutfitColor). Elegida: borde text.
-CPColor < UIWidget
-  size: 16 16
-  border-width: 1
-  border-color: alpha
-  $hover:
-    border-color: $otmmo-text-2
-  $checked:
-    border-color: $otmmo-text
-
-// Combinación de colores: cuatro muestras y su nombre.
-CPCombo < UIWidget
-  height: 38
-  focusable: false
-  border-width: 1
-  border-color: $otmmo-border
-  $hover !checked:
-    border-color: $otmmo-border-hover
-  $checked:
-    border-color: $otmmo-accent
-
-  UIWidget
-    id: muestras
-    anchors.top: parent.top
-    anchors.left: parent.left
-    anchors.right: parent.right
-    margin: 5 5 0 5
-    height: 9
-    phantom: true
-    layout:
-      type: horizontalBox
-      spacing: 2
-
-  Label
-    id: nombre
-    anchors.top: muestras.bottom
-    anchors.left: parent.left
-    margin-top: 4
-    margin-left: 5
-    ttf-font-size: $otmmo-size-xs
-    color: $otmmo-text-2
-    text-auto-resize: true
-    phantom: true
-
-// Atuendo en miniatura (paso 2): el atuendo de verdad, con los colores elegidos, y su nombre.
-CPAtuendo < UIWidget
-  height: 96
-  focusable: false
-  background-color: $otmmo-bg
-  border-width: 1
-  border-color: $otmmo-border
-  $hover !checked:
-    border-color: $otmmo-border-hover
-  $checked:
-    background-color: $otmmo-surface
-    border-color: $otmmo-accent
-
-  UICreature
-    id: figura
-    size: 64 64
-    anchors.top: parent.top
-    anchors.horizontalCenter: parent.horizontalCenter
-    margin-top: 4
-    creature-center: true
-    phantom: true
-
-  Label
-    id: nombre
-    anchors.bottom: parent.bottom
-    anchors.left: parent.left
-    anchors.right: parent.right
-    margin-bottom: 6
-    text-align: center
-    ttf-font-size: $otmmo-size-xs
-    color: $otmmo-text-2
-    phantom: true
-
 // Profesión (paso 3): la estación de trabajo, el nombre y una línea.
 CPOficio < UIWidget
   height: 58
@@ -469,11 +343,6 @@ CPMuestra < UIWidget
   size: 10 10
   border-width: 1
   border-color: $otmmo-border
-  phantom: true
-
-CPBaldosa < UIItem
-  size: 128 128
-  virtual: true
   phantom: true
 
 // Capa de un efecto WsT (APNG): el motor la anima solo; Lua la pone, la coloca y la quita.

@@ -12,7 +12,7 @@ function controllerNpcTrader:isLegacyMode()
 end
 
 function controllerNpcTrader:onInit()
-
+    barberiaIniciar() -- 14-nov: opcode de la Barbería (controllers/npc_barberia.lua)
 end
 
 function controllerNpcTrader:onGameStart()
@@ -91,6 +91,7 @@ function controllerNpcTrader:disconnectNpcTalkEvent()
 end
 
 function controllerNpcTrader:onTerminate()
+    barberiaTerminar()
     if self:isLegacyMode() then
         self:legacy_terminate()
     else
@@ -121,6 +122,7 @@ end
 
 function controllerNpcTrader:onCloseNpcTrade()
     modules.game_misiones.cerrarNpcMisiones()
+    barberiaTerminarConversacion()
     if self:isLegacyMode() then
         self:legacy_hide()
     else

@@ -1,0 +1,237 @@
+// VALDREN (14-nov): pestaña Barbería de la conversación con el barbero (Fabio, Plaza del Faro). La única forma de
+// cambiar el atuendo (server/scripts/barberia/barberia.lua). Reutiliza el paso «Apariencia» de la creación de personaje:
+// las mismas piezas (client_entergame/apariencia.otui: CPZona, CPColor, CPAtuendo, CPSeg, CPBaldosa), la misma paleta
+// de 133 colores y la figura que gira sobre sus baldosas. La pinta controllers/npc_barberia.lua.
+// Rejilla, dentro de la zona de contenido de la ventana (636 x 384, múltiplos de 4):
+//   escena 194 x 194 (x 0; baldosas de 64 = el doble del juego) y «Girar» debajo · zonas 180 (x 206) · selector 238
+//   (x 398, relleno 5): la paleta de 133 en las mismas 19 columnas que la creación (casillas de 11), combinaciones
+//   pie: raya a 12 de los botones; el aviso a la izquierda, «Cancelar» 120 y «Aceptar · N de oro» 180 de 32 a la derecha
+
+Npc2Barberia < Panel
+  anchors.fill: parent
+
+  GamePanel
+    id: escena
+    anchors.top: parent.top
+    anchors.left: parent.left
+    size: 194 194
+
+    UIWidget
+      id: suelo
+      anchors.centerIn: parent
+      size: 192 192
+      phantom: true
+      layout:
+        type: grid
+        cell-size: 64 64
+        num-columns: 3
+        flow: true
+
+    // lienzo de 2 x 2 casillas con la figura en la de abajo a la derecha = la del centro de las 3 x 3 baldosas
+    UICreature
+      id: figura
+      anchors.top: suelo.top
+      anchors.left: suelo.left
+      size: 128 128
+      creature-center: false
+      phantom: true
+
+  Button
+    id: girar
+    anchors.top: escena.bottom
+    anchors.left: escena.left
+    anchors.right: escena.right
+    margin-top: 8
+    height: 28
+    text: Girar
+    tooltip: Gira la figura (se para el giro solo)
+
+  GameTextMuted
+    id: nota
+    anchors.top: girar.bottom
+    anchors.left: escena.left
+    anchors.right: escena.right
+    margin-top: 12
+    text-wrap: true
+
+  // zonas: Atuendo, Cabeza, Cuerpo, Piernas, Pies, Accesorios
+  UIWidget
+    id: zonas
+    anchors.top: parent.top
+    anchors.left: escena.right
+    margin-left: 12
+    width: 180
+    phantom: true
+    layout:
+      type: verticalBox
+      fit-children: true
+      spacing: 2
+
+  GamePanel
+    id: selector
+    anchors.top: parent.top
+    anchors.left: zonas.right
+    anchors.right: parent.right
+    anchors.bottom: raya.top
+    margin-left: 12
+    margin-bottom: 12
+    padding: 5
+
+    GameLabelStrong
+      id: titulo
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin-top: 5
+      ttf-font-size: $otmmo-size-md
+
+    // Colores: la paleta de 133 en 19 columnas como en la creación (19 x 11 + 18 = 227)
+    UIWidget
+      id: colores
+      anchors.top: titulo.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-top: 10
+      phantom: true
+
+      UIWidget
+        id: paleta
+        anchors.top: parent.top
+        anchors.left: parent.left
+        size: 227 83
+        layout:
+          type: grid
+          cell-size: 11 11
+          cell-spacing: 1
+          num-columns: 19
+          flow: true
+
+      Button
+        id: deshacer
+        anchors.top: paleta.bottom
+        anchors.left: parent.left
+        margin-top: 8
+        height: 28
+        padding: 0 12
+        text-horizontal-auto-resize: true
+        text: Deshacer
+
+      Button
+        id: copiar
+        anchors.top: deshacer.top
+        anchors.right: parent.right
+        height: 28
+        padding: 0 12
+        text-horizontal-auto-resize: true
+        text: Copiar a todo
+        tooltip: Pone este color en las cuatro zonas
+
+      GameSection
+        id: cabCombos
+        anchors.top: deshacer.bottom
+        anchors.left: parent.left
+        margin-top: 14
+        text: Combinaciones
+
+      UIWidget
+        id: combos
+        anchors.top: cabCombos.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 6
+        height: 80
+        layout:
+          type: grid
+          cell-size: 112 38
+          cell-spacing: 4
+          num-columns: 2
+          flow: true
+
+    // Atuendos de tu clase: miniaturas en dos columnas (2 x 111 + 6 = 228; el nombre entero cabe)
+    UIWidget
+      id: atuendos
+      anchors.top: titulo.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-top: 10
+      phantom: true
+
+      UIWidget
+        id: lista
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        height: 198
+        layout:
+          type: grid
+          cell-size: 111 96
+          cell-spacing: 6
+          num-columns: 2
+          flow: true
+
+      GameParagraph
+        id: texto
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+
+    // Accesorios: solo los que ya tienes; los demás, apagados
+    UIWidget
+      id: accesorios
+      anchors.top: titulo.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-top: 10
+      phantom: true
+
+      UIWidget
+        id: botones
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        height: 124
+        layout:
+          type: verticalBox
+          spacing: 4
+
+      GameParagraph
+        id: texto
+        anchors.top: botones.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 8
+
+  Npc2Raya
+    id: raya
+    anchors.bottom: aceptar.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-bottom: 12
+
+  GameText
+    id: pie
+    anchors.left: parent.left
+    anchors.right: cancelar.left
+    anchors.verticalCenter: aceptar.verticalCenter
+    margin-right: 16
+    text-auto-resize: false
+    height: 32
+    text-wrap: true
+    text-align: left
+
+  Button
+    id: cancelar
+    anchors.bottom: parent.bottom
+    anchors.right: aceptar.left
+    margin-right: 8
+    size: 120 32
+    text: Cancelar
+    tooltip: Deja el atuendo como estaba (Esc)
+
+  PrimaryButton
+    id: aceptar
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    size: 180 32

@@ -231,13 +231,16 @@ function controllerNpcTrader:marcarVista()
     if not vivo(d) then return end
     local misiones = modules.game_misiones.npc2Abierta and modules.game_misiones.npc2Abierta()
     local tienda = self.isTradeOpen == true
+    local barberia = barberiaAbierta() and not tienda and not misiones -- 14-nov: npc_barberia.lua
     d.tienda:setOn(tienda)
     d.misiones:setOn(misiones == true and not tienda)
-    d.conversar:setOn(not tienda and not misiones)
+    d.barberia:setOn(barberia)
+    d.conversar:setOn(not tienda and not misiones and not barberia)
     -- una sola vista en la zona de contenido; el comercio es HTML y se pinta encima (este panel va debajo)
-    d.charla:setVisible(not tienda and not misiones)
+    d.charla:setVisible(not tienda and not misiones and not barberia)
     local nombre = self.creatureName or ''
-    self:ponerTitulo(misiones and ('Misiones de ' .. nombre) or tienda and ('Tienda de ' .. nombre) or nombre)
+    self:ponerTitulo(misiones and ('Misiones de ' .. nombre) or tienda and ('Tienda de ' .. nombre)
+        or barberia and ('Barber\237a de ' .. nombre) or nombre)
 end
 
 -- Título de la cartela (como Inventario / Talentos): el nombre del NPC o «Misiones de X» / «Tienda de X»
@@ -258,11 +261,16 @@ function controllerNpcTrader:escapar()
         modules.game_misiones.cerrarNpc2()
         return
     end
+    if barberiaAbierta() then -- Esc en la Barbería = Cancelar: vuelve a Conversar sin cambiar nada
+        self:verConversacion()
+        return
+    end
     self:cerrarDespidiendo()
 end
 
 function controllerNpcTrader:verConversacion()
     modules.game_misiones.cerrarNpc2()
+    cerrarBarberia()
     if self.isTradeOpen then g_game.closeNpcTrade() end
     self:cerrarSoloTienda()
     self:marcarVista()
@@ -273,11 +281,13 @@ function controllerNpcTrader:verTienda()
     local palabra = self:tieneTienda()
     if not palabra or self.isTradeOpen then return end
     modules.game_misiones.cerrarNpc2()
+    cerrarBarberia()
     self:onConsoleTextClicked(nil, palabra)
 end
 
 function controllerNpcTrader:verMisiones()
     if not modules.game_misiones.npc2Abierta() then
+        cerrarBarberia()
         if self.isTradeOpen then
             g_game.closeNpcTrade()
             self:cerrarSoloTienda()
@@ -359,6 +369,7 @@ function controllerNpcTrader:montarDialogo()
         d.conversar.onClick = function() self:verConversacion() end
         d.tienda.onClick = function() self:verTienda() end
         d.misiones.onClick = function() self:verMisiones() end
+        d.barberia.onClick = function() self:verBarberia() end
         d.salir.onClick = function() self:cerrarDespidiendo() end
         d.enviar.onClick = function() self:decirEntrada() end
         d.cerrar.onClick = function() self:cerrarDespidiendo() end
@@ -375,6 +386,7 @@ function controllerNpcTrader:montarDialogo()
     d.npcId = self.creatureId
     d.tienda:setEnabled(self:tieneTienda() ~= nil)
     if not mismoNpc then d.misiones:setEnabled(true) end
+    self:ponerBarberia(barberiaOfrecida(self.creatureId)) -- solo con el barbero (npc_barberia.lua)
     d.tienda.tooltip = self:tieneTienda() and nil or 'Este NPC no comercia'
     self:marcarVista()
 end
@@ -400,6 +412,7 @@ function controllerNpcTrader:initNpcWindow(creature, buttons)
     local mismo = abierta and creature and self.creatureId == creature:getId()
     if not mismo then
         desde = g_clock.millis() - MARGEN_SALUDO
+        cerrarBarberia() -- otro NPC: la Barbería del anterior no sigue abierta
     end
     if not abierta then
         self.widthConsole = self.DEFAULT_CONSOLE_WIDTH

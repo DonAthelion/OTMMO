@@ -4,7 +4,8 @@
 // en ella). Este panel va DEBAJO de lo HTML (lowerChild): el comercio se pinta encima, en la zona de contenido.
 // Mismo marco que VentanaInventario (game_hud/inventario.otui): marco-fino de game_viaje con esquineras doradas, suelo
 // bg, cartela «VALDREN» + título montada sobre la línea dorada, X en caja de acento y pestañas arriba (mismo estilo
-// que PestanaInventario). Pestañas: Conversar · Tienda · Misiones; Salir a la derecha de la fila.
+// que PestanaInventario). Pestañas: Conversar · Tienda · Misiones (· Barbería con el barbero); Salir a la
+// derecha de la fila.
 // Rejilla (680 x 500; relleno 22 como VentanaInventario; múltiplos de 4 dentro):
 //   pestañas   top 30 (del relleno), alto 30
 //   contenido  top 72, 636 x 384 (zona común de las tres pestañas: «contenido»)
@@ -103,6 +104,14 @@ Npc2Pestana < UIButton
     ttf-font: $otmmo-font-strong
     ttf-font-size: $otmmo-size-xs
 
+// La misma pestaña, más estrecha: con el barbero hay cuatro (Conversar · Tienda · Misiones · Barbería) y Salir.
+Npc2PestanaEstrecha < Npc2Pestana
+  size: 116 30
+  text-offset: 10 0
+  icon-offset: 10 0
+  $pressed:
+    text-offset: 10 1
+
 Npc2Raya < UIWidget
   height: 1
   background-color: $otmmo-border
@@ -183,6 +192,17 @@ Npc2Dialogo < UIWidget
     margin-left: 8
     text: Misiones
     icon: /images/game/hud/iconos/misiones
+
+  // Barbería (14-nov): solo con el barbero (lo dice el servidor al saludar, opcode 207). Con ella visible las cuatro
+  // pestañas pasan a 116 de ancho (npc_barberia.lua: ponerBarberia) para que quepan con Salir: 4 x 116 + 3 x 8 + 8 + 140.
+  Npc2PestanaEstrecha
+    id: barberia
+    anchors.top: conversar.top
+    anchors.left: misiones.right
+    margin-left: 8
+    text: Barbería
+    icon: /images/game/hud/iconos/barberia
+    visible: false
 
   // Salir (se despide, como la X), a la derecha de la fila de pestañas
   Button

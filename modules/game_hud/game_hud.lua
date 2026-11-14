@@ -52,6 +52,7 @@ local BOTONES = {
     { 'personaje', 'Personaje (I / B)', 'personaje', function() togglePersonaje() end },
     { 'hechizos', 'Hechizos (P)', 'hechizos', function() modules.game_libro.toggle() end },
     { 'talentos', 'Talentos (N)', 'talentos', function() modules.game_talentos.toggle() end },
+    { 'monturas', 'Monturas (U)', 'montura', function() if modules.game_monturas then modules.game_monturas.toggle() end end },
     { 'enemigos', 'Enemigos (Ctrl+B)', 'enemigos', function() modules.game_battle.toggle() end },
     { 'bloqueo', 'Bloquear / desbloquear UI', 'ajustes', function() OtmmoVentanas.alternarBloqueo() end },
     { 'pvp', 'Activar / desactivar ataques PvP', 'enemigos', function()
@@ -283,6 +284,7 @@ function refrescarEstados()
     marcar('bolsas', bolsas and bolsas:isVisible() or false)
     marcar('admin', modules.game_admin and modules.game_admin.abierta() or false)
     marcar('staff', modules.game_staff and modules.game_staff.abierta() or false)
+    marcar('monturas', modules.game_monturas and modules.game_monturas.abierta() or false)
 end
 
 -- Personaje -------------------------------------------------------------------------------------

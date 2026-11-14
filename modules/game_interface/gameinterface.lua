@@ -778,9 +778,11 @@ function createThingMenu(menuPosition, lookThing, useThing, creatureThing)
         menu:addSeparator()
 
         if creatureThing:isLocalPlayer() then
-            menu:addOption(tr(g_game.getClientVersion() >= 1000 and "Customise Character" or "Set Outfit"), function()
-                g_game.requestOutfit()
-            end)
+            -- OT-MMO (14-nov): sin «Cambiar atuendo»: el atuendo se cambia en la barbería de Vigilia (Fabio, Plaza del
+            -- Faro) y el servidor ignora la ventana de atuendo (allowChangeOutfit = false). Monturas: ventana propia.
+            if modules.game_monturas then
+                menu:addOption('Monturas', function() modules.game_monturas.toggle() end, 'U')
+            end
 
             if g_game.getFeature(GamePrey) and modules.game_prey then
                 menu:addOption(tr('Prey Dialog'), function()
@@ -789,14 +791,11 @@ function createThingMenu(menuPosition, lookThing, useThing, creatureThing)
             end
 
             if g_game.getFeature(GamePlayerMounts) then
+                -- OT-MMO: montar es la habilidad «Montar» con la montura favorita (game_monturas); montado, la misma la baja
                 if not localPlayer:isMounted() then
-                    menu:addOption(tr('Mount'), function()
-                        localPlayer:mount()
-                    end)
+                    menu:addOption('Montar', function() g_game.talk('montar') end)
                 else
-                    menu:addOption(tr('Dismount'), function()
-                        localPlayer:dismount()
-                    end)
+                    menu:addOption('Desmontar', function() g_game.talk('montar') end)
                 end
             end
 

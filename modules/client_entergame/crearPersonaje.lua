@@ -8,6 +8,8 @@
 -- Rendimiento (cliente web, sin LuaJIT): un solo cycleEvent de 250 ms para toda la escena; los efectos WsT son APNG que
 -- anima el motor (image-individual-animation), Lua solo los pone y los quita.
 CrearPersonaje = {}
+-- 14-nov: las piezas del paso Apariencia viven en apariencia.otui (las usa también la Barbería de game_npctrade)
+g_ui.importStyle('/modules/client_entergame/apariencia')
 
 -- Orden de lo conocido a lo complejo (WoW). habs = las de nivel 1 de gamelib/spells.lua (el ícono sale de ahí) con una
 -- línea de qué hacen (game_libro/datos.lua) y el efecto WsT que se ve en la pose «Habilidades» (game_attachedeffects).
@@ -138,6 +140,20 @@ local SUELO = 410
 local T = { acento = '#C1A16B', borde = '#39444C', texto = '#E2E5E6', texto2 = '#9AA7AE', hp = '#C94242',
             mana = '#347CCD', ok = '#52A674', error = '#DC6B6B', aviso = '#D99A45' }
 local PASOS = { 'Clase', 'Apariencia', 'Nombre' }
+-- Lo que la Barbería (game_npctrade/controllers/npc_barberia.lua) reutiliza del paso Apariencia: la misma paleta, las
+-- mismas zonas y los nombres de los atuendos de clase.
+CrearPersonaje.APARIENCIA = { ZONAS = ZONAS, TITULO_ZONA = TITULO_ZONA, PARTES = PARTES, ES_PARTE = ES_PARTE,
+    NUM_COLORES = NUM_COLORES, ACCESORIOS = ACCESORIOS, COMBOS = COMBOS, SUELO = SUELO, T = T }
+-- Nombre de un atuendo por su looktype ('hombre' o 'mujer'): Ciudadano o los de las clases; nil si no es de ahí.
+function CrearPersonaje.nombreAtuendo(lt, sx)
+    if CIUDADANO[sx] and CIUDADANO[sx][1] == lt then return CIUDADANO[sx][2] end
+    for _, c in pairs(ATUENDOS_CLASE) do
+        for _, a in ipairs(c[sx] or {}) do
+            if a[1] == lt then return a[2] end
+        end
+    end
+    return nil
+end
 local TICK = 250
 -- Centro de la casilla del personaje dentro de las 3x3 baldosas (px de arte): ahí va el pivote de los efectos (px, py del
 -- pack), igual que en el mapa (wst.lua: offset = px - (PIES - desplazamiento), dibujado en la casilla - offset). Los que en
@@ -164,6 +180,7 @@ local function sinMovimiento()
     local ok, txt = pcall(g_resources.readFileContents, '/reducir-movimiento.txt')
     return ok and type(txt) == 'string' and txt:sub(1, 1) == '1'
 end
+CrearPersonaje.sinMovimiento = sinMovimiento -- también para la Barbería (game_npctrade)
 
 local function anchoDe(estilo, texto)
     local m = medidores[estilo]

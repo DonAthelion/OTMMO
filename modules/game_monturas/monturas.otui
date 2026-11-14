@@ -1,0 +1,274 @@
+// OT-MMO (14-nov): ventana Monturas, como la colección de monturas de WoW (pedido del usuario). Mismo marco que la
+// conversación con NPC y el Inventario (marco-fino de game_viaje, suelo bg, cartela «VALDREN» + título, X de acento).
+// La pinta monturas.lua con lo que manda el servidor (server/scripts/monturas/monturas.lua, opcode 208).
+// Rejilla (680 x 500; relleno 22; múltiplos de 4 dentro):
+//   resumen   top 30, alto 30 (donde las otras ventanas tienen las pestañas)
+//   lista     top 72, 280 x 384 (filas GameRow de 48 con la montura en miniatura)
+//   detalle   x 296, 340 x 384: escena 340 x 216 con la montura sobre sus baldosas, nombre, cómo se consigue, estado y
+//             abajo «Elegir como favorita» y «Montar» (PrimaryButton), 32 de alto
+
+MonturaFila < UIButton
+  height: 48
+  padding: 0 8
+  background-color: alpha
+  border-width: 1
+  border-color: alpha
+  focusable: false
+  click-sound: 2774
+  $hover !checked:
+    background-color: $otmmo-surface-hover
+  $checked:
+    background-color: $otmmo-surface
+    border-color: $otmmo-accent
+
+  GameCell
+    id: marco
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    size: 40 40
+    phantom: true
+
+  // la montura (64 x 64 de arte) reducida a la casilla: monturas.lua le pone creature-size 40
+  UICreature
+    id: figura
+    anchors.centerIn: marco
+    size: 40 40
+    creature-center: true
+    phantom: true
+
+  GameLabelStrong
+    id: nombre
+    anchors.top: marco.top
+    anchors.left: marco.right
+    anchors.right: favorita.left
+    margin-left: 10
+    margin-top: 3
+    text-auto-resize: false
+    height: 16
+    phantom: true
+
+  GameTextSmall
+    id: sub
+    anchors.top: nombre.bottom
+    anchors.left: nombre.left
+    anchors.right: parent.right
+    margin-top: 3
+    text-auto-resize: false
+    height: 14
+    phantom: true
+
+  GameBadge
+    id: favorita
+    anchors.right: parent.right
+    anchors.top: marco.top
+    text: Favorita
+    color: $otmmo-accent
+    visible: false
+
+VentanaMonturas < UIWindow
+  id: ventanaMonturas
+  size: 680 500
+  anchors.centerIn: parent
+  image-source: /modules/game_viaje/images/marco-fino
+  image-border: 32
+  image-smooth: false
+  padding: 22
+  focusable: true
+  draggable: false
+  @onEscape: modules.game_monturas.cerrar()
+
+  UIWidget
+    id: suelo
+    anchors.fill: parent
+    margin: -12
+    background-color: $otmmo-bg
+    phantom: true
+
+  UIWidget
+    id: cartela
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: -18
+    size: 220 40
+    background-color: $otmmo-surface
+    border-width: 1
+    border-color: $otmmo-accent
+    tooltip: Arrastra para mover la ventana
+
+    Label
+      id: marca
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 4
+      text: VALDREN
+      ttf-font: $otmmo-font-strong
+      ttf-font-size: $otmmo-size-sm
+      color: $otmmo-accent
+      text-auto-resize: true
+      phantom: true
+
+    Label
+      id: titulo
+      anchors.bottom: parent.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-bottom: 3
+      text: Monturas
+      ttf-font: $otmmo-font-strong
+      ttf-font-size: $otmmo-size-lg
+      color: $otmmo-text
+      text-auto-resize: true
+      phantom: true
+
+  GameText
+    id: resumen
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 36
+
+  GameTextMuted
+    id: tecla
+    anchors.top: resumen.top
+    anchors.right: parent.right
+
+  GamePanel
+    id: listaMarco
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 72
+    size: 280 384
+
+  ScrollablePanel
+    id: lista
+    anchors.fill: listaMarco
+    margin: 4 16 4 4
+    vertical-scrollbar: listaBarra
+    layout:
+      type: verticalBox
+      spacing: 2
+
+  VerticalScrollBar
+    id: listaBarra
+    anchors.top: listaMarco.top
+    anchors.bottom: listaMarco.bottom
+    anchors.right: listaMarco.right
+    margin: 4 4 4 0
+    width: 8
+    step: 50
+    pixels-scroll: true
+
+  // ---- Detalle ---------------------------------------------------------------------------------------------------
+  GamePanel
+    id: escena
+    anchors.top: listaMarco.top
+    anchors.left: listaMarco.right
+    anchors.right: parent.right
+    margin-left: 16
+    height: 216
+
+    UIWidget
+      id: suelo
+      anchors.centerIn: parent
+      size: 192 192
+      phantom: true
+      layout:
+        type: grid
+        cell-size: 64 64
+        num-columns: 3
+        flow: true
+
+    UICreature
+      id: figura
+      anchors.top: suelo.top
+      anchors.left: suelo.left
+      size: 128 128
+      creature-center: false
+      phantom: true
+
+  GameTitle
+    id: nombre
+    anchors.top: escena.bottom
+    anchors.left: escena.left
+    margin-top: 12
+
+  GameBadge
+    id: rara
+    anchors.left: nombre.right
+    anchors.verticalCenter: nombre.verticalCenter
+    margin-left: 8
+    text: Rara
+    color: $otmmo-accent
+
+  GameTextMuted
+    id: como
+    anchors.top: nombre.bottom
+    anchors.left: escena.left
+    anchors.right: escena.right
+    margin-top: 4
+    text-auto-resize: false
+    height: 16
+
+  GameText
+    id: estado
+    anchors.top: como.bottom
+    anchors.left: escena.left
+    anchors.right: escena.right
+    margin-top: 8
+    text-auto-resize: false
+    height: 16
+
+  GameParagraph
+    id: nota
+    anchors.top: estado.bottom
+    anchors.left: escena.left
+    anchors.right: escena.right
+    margin-top: 8
+
+  GameText
+    id: resultado
+    anchors.bottom: elegir.top
+    anchors.left: escena.left
+    anchors.right: escena.right
+    margin-bottom: 8
+    text-auto-resize: false
+    height: 16
+
+  Button
+    id: elegir
+    anchors.bottom: listaMarco.bottom
+    anchors.left: escena.left
+    size: 162 32
+    text: Elegir como favorita
+
+  PrimaryButton
+    id: montar
+    anchors.bottom: listaMarco.bottom
+    anchors.right: escena.right
+    size: 162 32
+    text: Montar
+
+  UIButton
+    id: cerrar
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: -12
+    margin-right: -12
+    size: 24 24
+    text: X
+    text-align: center
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-lg
+    color: $otmmo-text
+    background-color: $otmmo-surface
+    border-width: 1
+    border-color: $otmmo-accent
+    focusable: false
+    tooltip: Cerrar (Esc)
+    change-cursor-image: true
+    cursor: pointer
+    @onClick: modules.game_monturas.cerrar()
+    $hover:
+      color: $otmmo-bg
+      background-color: $otmmo-accent
+    $pressed:
+      color: $otmmo-bg
+      background-color: #A88B57
