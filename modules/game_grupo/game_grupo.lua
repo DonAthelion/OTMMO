@@ -74,9 +74,24 @@ end
 
 local dibujar
 
+-- Cuadro verde sobre el aliado elegido en el mapa (el mismo de batalla, en verde); se quita del anterior.
+local marcado = nil
+local function marcarEnMapa()
+    local c = nil
+    if aliado then
+        for _, m in ipairs(miembros) do
+            if m.nombre == aliado and m.id then c = g_map.getCreatureById(m.id) end
+        end
+    end
+    if marcado and marcado ~= c then pcall(function() marcado:hideStaticSquare() end) end
+    if c then c:showStaticSquare('#3FD15C') end
+    marcado = c
+end
+
 local function elegir(nombre)
     aliado = aliado ~= nombre and nombre or nil
     dibujar()
+    marcarEnMapa()
 end
 
 local function curar(nombre)
@@ -122,9 +137,12 @@ dibujar = function()
             marco:setBorderColor(C.hp)
         end
         if m.nombre == aliado then
+            -- 14-nov (pedido del usuario): el aliado elegido, en verde y bien visible (marco grueso y fondo verdoso)
             sigue = true
-            marco:setBorderWidth(2)
-            marco:setBorderColor(C.accent)
+            marco:setBorderWidth(3)
+            marco:setBorderColor('#3FD15C')
+            marco:setBackgroundColor('#1F4A2A')
+            marco.nombre:setText('> ' .. marco.nombre:getText())
         end
         local nombre = m.nombre
         marco.onMouseRelease = function(w, pos, boton)
@@ -166,6 +184,7 @@ local function onOpcode(protocol, opcode, buffer)
         end
     end
     dibujar()
+    marcarEnMapa()
 end
 
 function cambiarForma()
