@@ -39,11 +39,9 @@
     /* ==============================================================================================
        MAIN WINDOW & STRUCTURE
        ============================================================================================== */
-    .modal-message { width: 640px; height: 416px; display: block; background-color: #10161C; --image-source: /images/ui/window; --image-border: 6; --image-border-top: 27; }
-    .leftPanel {width: 640px; height: 416px; float: left;}
-    .rightPanel { width: 195px; height: 364px; margin-top: 36px; margin-left: 0px; float: left;}
-    .verticalSep { width: 1px; height: 364px; margin-top: 36px; float: left; margin-left: -8px; background-color: #39444C; }
-    .dragHandle { height: 27px; background-color: alpha; }
+    .modal-message { width: 680px; height: 500px; display: block; } /* NPC 2.0 (14-nov): el marco, la cartela y las pestanas los pinta npc_dialogo.otui (Npc2Dialogo), debajo de esto */
+        .rightPanel { width: 636px; height: 384px; margin-top: 94px; margin-left: 22px; float: left;} /* la zona de contenido de las pestanas */
+        .dragHandle { height: 27px; background-color: alpha; }
     .closeButton { --image-clip: 28 0 14 14; margin-right: 10px; }
     .closeButton:hover { --image-clip: 28 14 14 14; }
     .closeButton:active { --image-clip: 28 28 14 14; }
@@ -84,7 +82,7 @@
     .bottonTrade:active { --image-clip: 28 28 14 14; }
 
     /* Item List */
-    .tradeListScroll { height: 192; margin: 4 0; background-color: #10161C; overflow: scroll; }
+    .tradeListScroll { height: 212; margin: 4 0; background-color: #10161C; overflow: scroll; }
     .tradeScrollBar { width: 12px; height: 215px; margin-right: 2px; background-color: #10161C; }
     .itemListContainer { width: 175px; height: 215px; }
     .tradeListItem { height: 48; padding: 4 4; border: 1 #10161C; margin-left: 2px; margin-top: 2px; }
@@ -130,9 +128,7 @@
 
     <!-- VALDREN NPC 2.0 (13-nov): el lado izquierdo (conversacion) lo crea npc_dialog.lua (montarDialogo) con
          templates/npc_dialogo.otui encima de este hueco; aqui solo queda el comercio, que se abre a su derecha. -->
-    <div class="leftPanel"></div>
 
-    <div class="verticalSep" *visible="self.isTradeOpen"></div>
 
     <!-- Right Panel (Trade) -->
     <div class="rightPanel" *visible="self.isTradeOpen">
@@ -202,7 +198,7 @@
 
     </div>
 
-    <UIButton class="bottonOptions windowBtn" placement="top-right" *visible="self.isTradeOpen" onclick="self:onOptionsClick()"></UIButton>
+    <!-- NPC 2.0 (14-nov): sin el boton de opciones de orden (iba sobre el marco); la lista sale por nombre -->
 
 </uiwindow>
 

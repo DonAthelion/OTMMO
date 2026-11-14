@@ -230,9 +230,22 @@ function controllerNpcTrader:marcarVista()
     local d = self.dialogo
     if not vivo(d) then return end
     local misiones = modules.game_misiones.npc2Abierta and modules.game_misiones.npc2Abierta()
-    d.tienda:setChecked(self.isTradeOpen == true)
-    d.misiones:setChecked(misiones == true and not self.isTradeOpen)
-    d.conversar:setChecked(not self.isTradeOpen and not misiones)
+    local tienda = self.isTradeOpen == true
+    d.tienda:setOn(tienda)
+    d.misiones:setOn(misiones == true and not tienda)
+    d.conversar:setOn(not tienda and not misiones)
+    -- una sola vista en la zona de contenido; el comercio es HTML y se pinta encima (este panel va debajo)
+    d.charla:setVisible(not tienda and not misiones)
+    local nombre = self.creatureName or ''
+    self:ponerTitulo(misiones and ('Misiones de ' .. nombre) or tienda and ('Tienda de ' .. nombre) or nombre)
+end
+
+-- Título de la cartela (como Inventario / Talentos): el nombre del NPC o «Misiones de X» / «Tienda de X»
+function controllerNpcTrader:ponerTitulo(texto)
+    local d = self.dialogo
+    if not vivo(d) then return end
+    d.nombre:setText(texto)
+    d.cartela:setWidth(math.max(220, d.nombre:getTextSize().width + 48))
 end
 
 -- Esc: primero cierra la ventana de Misiones; si no está abierta, se despide (como la X)
@@ -258,18 +271,13 @@ end
 
 function controllerNpcTrader:verTienda()
     local palabra = self:tieneTienda()
-    if not palabra then return end
-    if self.isTradeOpen then -- segundo clic: vuelve a la charla
-        return self:verConversacion()
-    end
+    if not palabra or self.isTradeOpen then return end
     modules.game_misiones.cerrarNpc2()
     self:onConsoleTextClicked(nil, palabra)
 end
 
 function controllerNpcTrader:verMisiones()
-    if modules.game_misiones.npc2Abierta() then
-        modules.game_misiones.cerrarNpc2()
-    else
+    if not modules.game_misiones.npc2Abierta() then
         if self.isTradeOpen then
             g_game.closeNpcTrade()
             self:cerrarSoloTienda()
@@ -340,7 +348,14 @@ function controllerNpcTrader:montarDialogo()
         d = g_ui.createWidget('Npc2Dialogo', self.ui)
         d:addAnchor(AnchorTop, 'parent', AnchorTop)
         d:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+        self.ui:lowerChild(d) -- debajo de lo HTML: el comercio se pinta encima, en la zona de contenido
         self.dialogo = d
+        -- lo de la pestaña Conversar vive en «charla»; el título, en la cartela
+        for _, k in ipairs({ 'oficio', 'retrato', 'burbuja', 'historial', 'historialBarra', 'opciones', 'opcionesBarra',
+            'entrada', 'enviar' }) do
+            d[k] = d.charla[k]
+        end
+        d.nombre = d.cartela.nombre
         d.conversar.onClick = function() self:verConversacion() end
         d.tienda.onClick = function() self:verTienda() end
         d.misiones.onClick = function() self:verMisiones() end
@@ -354,11 +369,10 @@ function controllerNpcTrader:montarDialogo()
             end
             return false
         end
-        self:arrastrarCon(d.cabecera)
+        self:arrastrarCon(d.cartela)
     end
     self:atarEsc(true)
     d.npcId = self.creatureId
-    d.nombre:setText(self.creatureName or '')
     d.tienda:setEnabled(self:tieneTienda() ~= nil)
     if not mismoNpc then d.misiones:setEnabled(true) end
     d.tienda.tooltip = self:tieneTienda() and nil or 'Este NPC no comercia'

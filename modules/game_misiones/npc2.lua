@@ -1,4 +1,4 @@
--- VALDREN NPC 2.0 (13-nov-2026): ventana «Misiones de <NPC>» junto a la conversación (ventana_npc.otui). Solo dibuja y
+-- VALDREN NPC 2.0 (13-nov-2026): pestaña «Misiones» de la ventana de conversación con NPC (ventana_npc.otui). Solo dibuja y
 -- pide; el servidor (server/scripts/misiones/misiones.lua) decide disponibilidad, requisitos, progreso, final,
 -- recompensas y repetibilidad. Opcode 111:
 --   cliente -> «Q|idCriatura» (misiones de ese NPC) · «A|id» aceptar · «C|id|elección» completar
@@ -9,7 +9,6 @@
 -- Mismo módulo que game_misiones.lua (sandbox compartido): usa enviar y marcas a través de npc2Enviar / getMarcas.
 
 local NPC2_V = 1 -- versión del mensaje «Q» que entiende este cliente
-local ANCHO = 640 -- el de la conversación (npc_dialogo.otui: Npc2Dialogo)
 local ESPERA = 6000 -- ms sin respuesta a A / C: se avisa y se puede volver a intentar
 
 local win = nil
@@ -77,25 +76,10 @@ local function avisarBoton()
     npcC:avisoMisiones(s)
 end
 
-local function colocar()
-    -- 14-nov (pedido del usuario): las misiones se abren en la MISMA ventana que la conversación: encima, mismo sitio y
-    -- mismo tamaño (640 x 416), con «Conversación» para volver; la charla queda debajo tal cual. Antes iban a la derecha.
-    if not npc2Abierta() or not npcC or not vivo(npcC.ui) then return end
-    local ui = npcC.ui
-    if (ui.npcDx or 0) ~= 0 then npcC:desplazar(0) end
-    win:breakAnchors()
-    win:setPosition({ x = ui:getX(), y = ui:getY() })
-    win:resize(ANCHO, ui:getHeight())
-    win:bindRectToParent()
-    win:raise()
-end
+local function colocar() end -- 14-nov (2): la pestaña va dentro de la ventana de la conversación; no hay que colocarla
 
 -- la conversación se movió (arrastre, tienda, cambio de pantalla): la ventana la sigue
-function alMoverDialogo()
-    if npc2Abierta() then
-        scheduleEvent(colocar, 1)
-    end
-end
+function alMoverDialogo() end
 
 -- Pintado -------------------------------------------------------------------------------------------------------------
 local function pintarDetalle()
@@ -318,8 +302,6 @@ end
 
 local function pintar()
     if not npc2Abierta() then return end
-    win.titulo:setText('Misiones de ' .. ((datos and datos.npc) or (npcC and npcC.creatureName) or ''))
-    win.subtitulo:setText(datos and datos.oficio or '')
     win.listaBarra:hide()
     if not datos then
         win.lista:destroyChildren()
@@ -382,34 +364,31 @@ end
 
 function abrirNpc2(c)
     npcC = c or npcC
-    if not npcC or not npcC.creatureId then return end
+    if not npcC or not npcC.creatureId or not vivo(npcC.dialogo) then return end
+    -- 14-nov (2): la pestaña Misiones de la ventana de la conversación (npc_dialogo.otui, zona «contenido»)
+    local zona = npcC.dialogo.contenido
+    if vivo(win) and win:getParent() ~= zona then win:destroy() win = nil end -- la ventana se rehízo (otra charla)
     if not vivo(win) then
-        win = g_ui.displayUI('ventana_npc')
+        win = g_ui.loadUI('ventana_npc', zona)
         win.detalle.accion.onClick = accion
-        -- 14-nov: la cabecera de la misión va dentro del scroll del detalle; se sigue usando como det.nombre, etc.
+        -- la cabecera de la misión va dentro del scroll del detalle; se sigue usando como det.nombre, etc.
         local cab = win.detalle.cuerpo.cabeza
         win.detalle.icono, win.detalle.nombre, win.detalle.meta, win.detalle.estado = cab.icono, cab.nombre, cab.meta, cab.estado
-        connect(rootWidget, { onGeometryChange = function() alMoverDialogo() end })
     end
     if cid ~= npcC.creatureId then
         cid, datos, elegida, premio = npcC.creatureId, nil, nil, nil
     end
     win.detalle.resultado:setText('') -- lo de otra vez (u otro NPC) no se arrastra
     win:show()
-    win:raise()
-    -- la conversación queda debajo tal cual, pero oculta: el marco del cliente es algo translúcido y se transparentaba
-    if npcC.dialogo and not npcC.dialogo:isDestroyed() then npcC.dialogo:hide() end
     pintar()
-    colocar()
     npc2Enviar('Q|' .. cid)
-    if npcC.enfocarEntrada then npcC:enfocarEntrada() end -- el teclado sigue en la conversación (Esc cierra esto primero)
+    if npcC.marcarVista then npcC:marcarVista() end
+    if npcC.enfocarEntrada then npcC:enfocarEntrada() end -- el teclado sigue en la conversación (Esc vuelve a Conversar)
 end
 
 function cerrarNpc2()
     local abierta = npc2Abierta()
     if vivo(win) then win:hide() end
-    if npcC and npcC.dialogo and not npcC.dialogo:isDestroyed() then npcC.dialogo:show() end
-    if npcC and npcC.desplazar then npcC:desplazar(0) end
     if abierta and npcC then
         if npcC.marcarVista then npcC:marcarVista() end
         if npcC.enfocarEntrada then npcC:enfocarEntrada() end

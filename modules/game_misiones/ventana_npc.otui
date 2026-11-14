@@ -1,15 +1,12 @@
-// VALDREN NPC 2.0: «Misiones de <NPC>» (13-nov-2026; 14-nov: en el Design System, como el resto de ventanas, y en la
-// MISMA ventana que la conversación: encima, mismo sitio y tamaño, con «Conversación» para volver). La pinta npc2.lua
-// con lo que manda el servidor (misiones.lua, «Q»): a la izquierda las misiones de ese NPC con su estado; a la
-// derecha la elegida. Marco /images/ui/window, GamePanel, GameRow, GameCell, Button y PrimaryButton; tokens de
-// data/styles/0-vars.otui.
-// Rejilla (la de la conversación, 640 x 416, márgenes de 16, múltiplos de 4):
-//   cabecera  «Misiones de X» en la barra; X de ventana a la derecha
-//   fila 0    «< Conversación» (140 x 32, como los demás botones, top 32) y el oficio; raya a 68
-//   cuerpo    top 80 hasta 16 del borde: lista 200 (x 16) · detalle 392 (x 232), columnas separadas por 16
-//   detalle   título, datos y estado; texto y objetivos con scroll; recompensas en casillas iguales de 124 x 40 (tres
-//             por fila: 3 x 124 + 2 x 4 = 380, el ancho del detalle sin la barra); pie: el botón principal de 160 x 32 abajo a la derecha y el resultado a
-//             su izquierda
+// VALDREN NPC 2.0: pestaña Misiones de la ventana de conversación con NPC (13-nov-2026; 14-nov: con el marco y las
+// pestañas de las ventanas del cliente, como Inventario / Talentos). La pinta npc2.lua con lo que manda el servidor
+// (misiones.lua, «Q»): a la izquierda las misiones de ese NPC con su estado; a la derecha la elegida. Clases del
+// Design System (GamePanel, GameRow, GameCell, PrimaryButton) y tokens de data/styles/0-vars.otui.
+// Rejilla, dentro de la zona de contenido de la ventana (636 x 384, múltiplos de 4):
+//   lista 200 (x 0) · detalle 420 (x 216), columnas separadas por 16, mismo borde superior
+//   detalle   título, datos, texto y objetivos en un solo scroll; recompensas en casillas iguales de 132 x 40 (tres por
+//             fila: 3 x 132 + 2 x 4 = 404, el ancho del detalle sin su barra de 12); pie: el botón principal de
+//             160 x 32 abajo a la derecha y el resultado a su izquierda
 
 MiNpcParrafo < GameParagraph
   color: $otmmo-text
@@ -126,10 +123,10 @@ MiNpcObjetivo < Panel
       background-color: $otmmo-accent
       phantom: true
 
-// Recompensa: casilla GameCell de 124 x 40, todas iguales. Experiencia, oro y reputación: ícono o sprite real, cifra
+// Recompensa: casilla GameCell de 132 x 40, todas iguales. Experiencia, oro y reputación: ícono o sprite real, cifra
 // (Geist Mono) y qué es; objeto: sprite real y su nombre (y la calidad en el color del borde).
 MiNpcPremio < UIWidget
-  size: 124 40
+  size: 132 40
   background-color: $otmmo-bg
   border-width: 1
   border-color: $otmmo-border
@@ -175,75 +172,17 @@ MiNpcPremio < UIWidget
     height: 16
     phantom: true
 
-UIWidget
+// 14-nov (2): dentro de la ventana de la conversación, en la pestaña Misiones (npc_dialogo.otui, «contenido», 636 x 384):
+// lista de 200 a la izquierda y detalle de 420 (x 216) con su barra en los últimos 12.
+Panel
   id: misionesNpc
-  size: 640 416
-  // 14-nov: con fondo debajo del marco (algo translúcido): no se transparenta el texto del mundo
-  background-color: $otmmo-bg
-  image-source: /images/ui/window
-  image-border: 6
-  image-border-top: 27
-  focusable: false
-  @onEscape: modules.game_misiones.cerrarNpc2()
-
-  Label
-    id: titulo
-    anchors.top: parent.top
-    anchors.horizontalCenter: parent.horizontalCenter
-    margin-top: 5
-    ttf-font: $otmmo-font-strong
-    ttf-font-size: $otmmo-size-lg
-    color: $otmmo-text
-    text-auto-resize: true
-    phantom: true
-
-  OtmmoWindowClose
-    id: cerrar
-    anchors.top: parent.top
-    anchors.right: parent.right
-    margin-top: 2
-    margin-right: 6
-    !tooltip: 'Cerrar misiones (Esc)'
-    @onClick: modules.game_misiones.cerrarNpc2()
-
-  Button
-    id: volver
-    anchors.top: parent.top
-    anchors.left: parent.left
-    margin-top: 32
-    margin-left: 16
-    size: 140 32
-    text: < Conversación
-    focusable: false
-    @onClick: modules.game_misiones.cerrarNpc2()
-
-  GameTextMuted
-    id: subtitulo
-    anchors.left: volver.right
-    anchors.verticalCenter: volver.verticalCenter
-    margin-left: 12
-    phantom: true
-
-  UIWidget
-    id: raya
-    anchors.top: parent.top
-    anchors.left: parent.left
-    anchors.right: parent.right
-    margin-top: 68
-    margin-left: 16
-    margin-right: 16
-    height: 1
-    background-color: $otmmo-border
-    phantom: true
+  anchors.fill: parent
 
   GamePanel
     id: listaMarco
     anchors.top: parent.top
     anchors.left: parent.left
     anchors.bottom: parent.bottom
-    margin-top: 80
-    margin-left: 16
-    margin-bottom: 16
     width: 200
     phantom: true
 
@@ -274,7 +213,7 @@ UIWidget
     id: aviso
     anchors.top: parent.top
     anchors.horizontalCenter: parent.horizontalCenter
-    margin-top: 200
+    margin-top: 160
     width: 440
     text-align: center
     color: $otmmo-text-2
@@ -286,8 +225,7 @@ UIWidget
     anchors.bottom: listaMarco.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin-left: 232
-    margin-right: 16
+    margin-left: 216
 
     // 14-nov: el scroll abarca todo el detalle (título, datos, texto y objetivos); recompensas y botón quedan fijos.
     // Todo lo del detalle acaba en el mismo borde (12 antes del de la ventana); la barra va en esos 12.

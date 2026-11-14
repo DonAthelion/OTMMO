@@ -1,22 +1,23 @@
-// VALDREN NPC 2.0: conversación con NPC (13-nov-2026; 14-nov: en el Design System, como el resto de ventanas).
-// La crea npc_dialog.lua (montarDialogo) dentro de la ventana HTML (game_npctrader.html), que sigue siendo la del
-// comercio: el lado izquierdo es esto (640 x 416); la tienda se abre a su derecha en la misma ventana.
-// Mismo sistema que Talentos, Inventario o Tiendas: marco /images/ui/window (cabecera de 27 con el título en Geist
-// SemiBold 15 centrado), relleno de 16, paneles GamePanel (bg y borde de 1 px), filas GameRow, botones Button y
-// PrimaryButton, tokens de data/styles/0-vars.otui. Sin piezas propias de marco.
-// Rejilla (múltiplos de 4; márgenes de 16 como Window):
-//   cabecera  título (nombre del NPC) en la barra; X de ventana a la derecha
-//   fila 0    top 36: oficio (texto apagado), alto 24; raya a 68
-//   fila 1    top 80, alto 112: retrato 112 (x 16) · burbuja 324 (x 144) · Conversar / Tienda / Misiones 140 x 32 (x 484),
-//             columnas separadas por 16
-//   fila 2    top 204, alto 140: respuestas (x 16 - 456, barra hasta 468), cinco filas de 28; Salir a la derecha, arriba de la fila
-//   pie       raya a 356; entrada y Decir de 32 de alto (top 368); Decir del ancho de la columna de botones
+// VALDREN NPC 2.0: ventana de conversación con NPC (13-nov-2026; 14-nov: el marco de las ventanas con pestañas del
+// cliente, como Inventario / Talentos, aprobado por el usuario).
+// La crea npc_dialog.lua (montarDialogo) dentro de la ventana HTML de siempre (game_npctrader.html: el comercio vive
+// en ella). Este panel va DEBAJO de lo HTML (lowerChild): el comercio se pinta encima, en la zona de contenido.
+// Mismo marco que VentanaInventario (game_hud/inventario.otui): marco-fino de game_viaje con esquineras doradas, suelo
+// bg, cartela «VALDREN» + título montada sobre la línea dorada, X en caja de acento y pestañas arriba (mismo estilo
+// que PestanaInventario). Pestañas: Conversar · Tienda · Misiones; Salir a la derecha de la fila.
+// Rejilla (680 x 500; relleno 22 como VentanaInventario; múltiplos de 4 dentro):
+//   pestañas   top 30 (del relleno), alto 30
+//   contenido  top 72, 636 x 384 (zona común de las tres pestañas: «contenido»)
+//   Conversar  oficio arriba (16); retrato 112 y burbuja de 508 a la misma altura (top 28); respuestas a lo ancho
+//              (top 152, 176 de alto); raya a 340; entrada y «Decir» de 32 abajo (top 352), «Decir» de 140 a la derecha
+//   Misiones   game_misiones/ventana_npc.otui dentro de «contenido»
+//   Tienda     el panel HTML del comercio, colocado por CSS sobre «contenido»
 
 Npc2Texto < GameText
   phantom: true
 
-// Línea del historial dentro de la burbuja (lo dicho por el NPC y por el jugador). Con relleno a la derecha: en la web
-// la letra mide un poco más al pintarse que al partir las líneas y el final se cortaba contra el borde.
+// Línea del historial dentro de la burbuja. Relleno a la derecha: en la web la letra mide un poco más al pintarse
+// que al partir las líneas y el final se cortaba contra el borde.
 Npc2Linea < UILabel
   ttf-font: $otmmo-font
   ttf-font-size: $otmmo-size-sm
@@ -26,7 +27,7 @@ Npc2Linea < UILabel
   padding-right: 8
   focusable: false
 
-// Respuesta clicable: fila de lista (GameRow) con la palabra; elegida = surface con borde de acento.
+// Respuesta clicable: fila de lista (como GameRow); elegida = surface con borde de acento.
 Npc2Opcion < UIButton
   height: 28
   padding: 0 8
@@ -58,10 +59,38 @@ Npc2Opcion < UIButton
     anchors.verticalCenter: parent.verticalCenter
     margin-left: 8
 
-// Botón de la columna derecha: el Button del cliente a 140 x 32; checked = la vista en uso (borde de acento).
-Npc2Boton < Button
-  size: 140 32
+// Pestaña: la de Inventario / Talentos (PestanaInventario): ícono de línea + texto; elegida con borde y texto de acento.
+Npc2Pestana < UIButton
+  size: 152 30
+  background-color: $otmmo-bg-2
+  border-width: 1
+  border-color: $otmmo-border
+  ttf-font: $otmmo-font-strong
+  ttf-font-size: $otmmo-size-md
+  color: $otmmo-text-2
+  text-offset: 12 0
+  icon-color: $otmmo-text-2
+  icon-align: left
+  icon-offset: 30 0
   focusable: false
+  change-cursor-image: true
+  cursor: pointer
+  $hover !on !disabled:
+    background-color: $otmmo-surface
+    border-color: $otmmo-border-hover
+    color: $otmmo-text
+    icon-color: $otmmo-text
+  $pressed:
+    text-offset: 12 1
+  $on:
+    background-color: $otmmo-surface
+    border-color: $otmmo-accent
+    color: $otmmo-accent
+    icon-color: $otmmo-accent
+  $disabled:
+    color: $otmmo-text-disabled
+    icon-color: $otmmo-text-disabled
+    change-cursor-image: false
 
   // misiones del NPC que piden algo (aceptar o entregar): contador de acento con «!» o «?»
   GameCounter
@@ -79,183 +108,233 @@ Npc2Raya < UIWidget
   background-color: $otmmo-border
   phantom: true
 
-Npc2Dialogo < Panel
-  size: 640 416
+Npc2Dialogo < UIWidget
+  size: 680 500
+  image-source: /modules/game_viaje/images/marco-fino
+  image-border: 32
+  image-smooth: false
+  padding: 22
+  focusable: false
   phantom: true
 
-  // asa para mover la ventana: la cabecera (npc_dialog.lua: arrastrarCon)
+  // suelo: hasta la línea dorada interior del marco (a 10 px del borde), opaco
   UIWidget
-    id: cabecera
-    anchors.top: parent.top
-    anchors.left: parent.left
-    anchors.right: parent.right
-    height: 27
-    focusable: false
-
-  Label
-    id: nombre
-    anchors.top: parent.top
-    anchors.horizontalCenter: parent.horizontalCenter
-    margin-top: 5
-    ttf-font: $otmmo-font-strong
-    ttf-font-size: $otmmo-size-lg
-    color: $otmmo-text
-    text-auto-resize: true
+    id: suelo
+    anchors.fill: parent
+    margin: -12
+    background-color: $otmmo-bg
     phantom: true
 
-  OtmmoWindowClose
+  // Cartela del título sobre la línea dorada: de ella se arrastra la ventana (npc_dialog.lua: arrastrarCon)
+  UIWidget
+    id: cartela
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: -18
+    size: 220 40
+    background-color: $otmmo-surface
+    border-width: 1
+    border-color: $otmmo-accent
+    tooltip: Arrastra para mover la ventana
+
+    Label
+      id: marca
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 4
+      text: VALDREN
+      ttf-font: $otmmo-font-strong
+      ttf-font-size: $otmmo-size-sm
+      color: $otmmo-accent
+      text-auto-resize: true
+      phantom: true
+
+    Label
+      id: nombre
+      anchors.bottom: parent.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-bottom: 3
+      ttf-font: $otmmo-font-strong
+      ttf-font-size: $otmmo-size-lg
+      color: $otmmo-text
+      text-auto-resize: true
+      phantom: true
+
+  Npc2Pestana
+    id: conversar
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 30
+    text: Conversar
+    icon: /images/game/hud/iconos/chat-decir
+
+  Npc2Pestana
+    id: tienda
+    anchors.top: conversar.top
+    anchors.left: conversar.right
+    margin-left: 8
+    text: Tienda
+    icon: /images/game/hud/iconos/oro
+
+  Npc2Pestana
+    id: misiones
+    anchors.top: conversar.top
+    anchors.left: tienda.right
+    margin-left: 8
+    text: Misiones
+    icon: /images/game/hud/iconos/misiones
+
+  // Salir (se despide, como la X), a la derecha de la fila de pestañas
+  Button
+    id: salir
+    anchors.top: conversar.top
+    anchors.right: parent.right
+    size: 140 30
+    text: Salir
+    focusable: false
+
+  // la zona común de las tres pestañas
+  Panel
+    id: contenido
+    anchors.top: conversar.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 12
+
+  // ---- Conversar ------------------------------------------------------------------------------------------------
+  Panel
+    id: charla
+    anchors.fill: contenido
+
+    GameTextMuted
+      id: oficio
+      anchors.top: parent.top
+      anchors.left: parent.left
+      height: 16
+      phantom: true
+
+    GamePanel
+      id: retrato
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin-top: 28
+      size: 112 112
+      phantom: true
+
+      // el atuendo se dibuja en un lienzo de 2x2 casillas con la figura en el centro: a 192 (x3 exacto) mide 96 px
+      UICreature
+        id: criatura
+        anchors.centerIn: parent
+        size: 192 192
+        phantom: true
+
+    GamePanel
+      id: burbuja
+      anchors.top: retrato.top
+      anchors.left: retrato.right
+      anchors.right: parent.right
+      margin-left: 16
+      height: 112
+      phantom: true
+
+    ScrollablePanel
+      id: historial
+      anchors.top: burbuja.top
+      anchors.left: burbuja.left
+      anchors.right: burbuja.right
+      anchors.bottom: burbuja.bottom
+      margin: 8 16 8 8
+      vertical-scrollbar: historialBarra
+      layout:
+        type: verticalBox
+        spacing: 4
+
+    VerticalScrollBar
+      id: historialBarra
+      anchors.top: burbuja.top
+      anchors.bottom: burbuja.bottom
+      anchors.right: burbuja.right
+      margin: 4 2 4 0
+      width: 8
+      step: 16
+      pixels-scroll: true
+
+    // respuestas: las palabras clave que dijo el NPC ({...}) y Sí / No cuando pregunta
+    ScrollablePanel
+      id: opciones
+      anchors.top: retrato.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 12
+      margin-right: 12
+      height: 176
+      vertical-scrollbar: opcionesBarra
+      layout:
+        type: verticalBox
+        spacing: 0
+
+    VerticalScrollBar
+      id: opcionesBarra
+      anchors.top: opciones.top
+      anchors.bottom: opciones.bottom
+      anchors.left: opciones.right
+      margin-left: 4
+      width: 8
+      step: 28
+      pixels-scroll: true
+
+    Npc2Raya
+      id: raya2
+      anchors.bottom: entrada.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-bottom: 12
+
+    TextEdit
+      id: entrada
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      anchors.right: enviar.left
+      margin-right: 16
+      height: 32
+      padding-left: 8
+      text-offset: 0 8
+      placeholder: Escribe aquí para hablar
+      placeholder-color: $otmmo-text-2
+
+    PrimaryButton
+      id: enviar
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      size: 140 32
+      text: Decir
+      focusable: false
+      tooltip: Decir (Enter)
+
+  // la ÚLTIMA: queda encima de todo (como en VentanaInventario)
+  UIButton
     id: cerrar
     anchors.top: parent.top
     anchors.right: parent.right
-    margin-top: 2
-    margin-right: 6
-    !tooltip: 'Despedirse (Esc)'
-
-  GameTextMuted
-    id: oficio
-    anchors.top: parent.top
-    anchors.left: parent.left
-    margin-top: 40
-    margin-left: 16
-    phantom: true
-
-  Npc2Raya
-    id: raya1
-    anchors.top: parent.top
-    anchors.left: parent.left
-    anchors.right: parent.right
-    margin-top: 68
-    margin-left: 16
-    margin-right: 16
-
-  GamePanel
-    id: retrato
-    anchors.top: parent.top
-    anchors.left: parent.left
-    margin-top: 80
-    margin-left: 16
-    size: 112 112
-    phantom: true
-
-    // el atuendo se dibuja en un lienzo de 2x2 casillas con la figura en el centro: a 192 (x3 exacto) mide 96 px
-    UICreature
-      id: criatura
-      anchors.centerIn: parent
-      size: 192 192
-      phantom: true
-
-  GamePanel
-    id: burbuja
-    anchors.top: retrato.top
-    anchors.left: parent.left
-    margin-left: 144
-    size: 324 112
-    phantom: true
-
-  ScrollablePanel
-    id: historial
-    anchors.top: burbuja.top
-    anchors.left: burbuja.left
-    anchors.right: burbuja.right
-    anchors.bottom: burbuja.bottom
-    margin: 8 16 8 8
-    vertical-scrollbar: historialBarra
-    layout:
-      type: verticalBox
-      spacing: 4
-
-  VerticalScrollBar
-    id: historialBarra
-    anchors.top: burbuja.top
-    anchors.bottom: burbuja.bottom
-    anchors.right: burbuja.right
-    margin: 4 2 4 0
-    width: 8
-    step: 16
-    pixels-scroll: true
-
-  Npc2Boton
-    id: conversar
-    anchors.top: retrato.top
-    anchors.right: parent.right
-    margin-right: 16
-    text: Conversar
-
-  Npc2Boton
-    id: tienda
-    anchors.top: conversar.bottom
-    anchors.right: conversar.right
-    margin-top: 8
-    text: Tienda
-
-  Npc2Boton
-    id: misiones
-    anchors.top: tienda.bottom
-    anchors.right: conversar.right
-    margin-top: 8
-    text: Misiones
-
-  // respuestas: las palabras clave que dijo el NPC ({...}) y Sí / No cuando pregunta
-  ScrollablePanel
-    id: opciones
-    anchors.top: retrato.bottom
-    anchors.left: retrato.left
-    anchors.right: burbuja.right
-    margin-top: 12
-    margin-right: 12
-    height: 140
-    vertical-scrollbar: opcionesBarra
-    layout:
-      type: verticalBox
-      spacing: 0
-
-  VerticalScrollBar
-    id: opcionesBarra
-    anchors.top: opciones.top
-    anchors.bottom: opciones.bottom
-    anchors.left: opciones.right
-    margin-left: 4
-    width: 8
-    step: 28
-    pixels-scroll: true
-
-  // 14-nov: arriba de su fila, a la altura de la primera respuesta (antes colgaba a media altura, al pie de la lista)
-  Npc2Boton
-    id: salir
-    anchors.top: opciones.top
-    anchors.right: conversar.right
-    text: Salir
-
-  Npc2Raya
-    id: raya2
-    anchors.top: parent.top
-    anchors.left: parent.left
-    anchors.right: parent.right
-    margin-top: 356
-    margin-left: 16
-    margin-right: 16
-
-  TextEdit
-    id: entrada
-    anchors.top: parent.top
-    anchors.left: parent.left
-    anchors.right: enviar.left
-    margin-top: 368
-    margin-left: 16
-    margin-right: 16
-    height: 32
-    padding-left: 8
-    text-offset: 0 8
-    placeholder: Escribe aquí para hablar
-    placeholder-color: $otmmo-text-2
-
-  PrimaryButton
-    id: enviar
-    anchors.top: parent.top
-    anchors.right: parent.right
-    margin-top: 368
-    margin-right: 16
-    size: 140 32
-    text: Decir
+    margin-top: -12
+    margin-right: -12
+    size: 24 24
+    text: X
+    text-align: center
+    ttf-font: $otmmo-font-strong
+    ttf-font-size: $otmmo-size-lg
+    color: $otmmo-text
+    background-color: $otmmo-surface
+    border-width: 1
+    border-color: $otmmo-accent
     focusable: false
-    tooltip: Decir (Enter)
+    tooltip: Despedirse (Esc)
+    change-cursor-image: true
+    cursor: pointer
+    $hover:
+      color: $otmmo-bg
+      background-color: $otmmo-accent
+    $pressed:
+      color: $otmmo-bg
+      background-color: #A88B57
