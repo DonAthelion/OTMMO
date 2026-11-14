@@ -11,6 +11,8 @@ local VOC_BARDO = 7 -- clientid de vocations.xml
 local C = OtmmoTheme.color
 local ORO = '#C7A86B'
 local FLECHAS = { [KeyUp] = 'U', [KeyRight] = 'R', [KeyDown] = 'D', [KeyLeft] = 'L' }
+-- 14-nov (pedido del usuario): también con Ctrl + W/A/S/D, como quien camina con WASD
+FLECHAS[KeyW], FLECHAS[KeyD], FLECHAS[KeyS], FLECHAS[KeyA] = 'U', 'R', 'D', 'L'
 local RAMAS = { cancion_guerra = 'Canción de Guerra', disonancia = 'Disonancia', himno = 'Himno' }
 local RAMAS_CORTAS = { cancion_guerra = 'Guerra', disonancia = 'Disonancia', himno = 'Himno' } -- la columna de la lista es estrecha
 local CLIP = { vacia = 0, llena = 34, atiempo = 68, fuera = 102, mal = 136 }

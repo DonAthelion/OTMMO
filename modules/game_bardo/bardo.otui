@@ -354,4 +354,4 @@ MainWindow
       height: 46
       text-wrap: true
       text-auto-resize: false
-      text: Mantén Ctrl y marca una flecha por pulso (cada medio segundo). Al completar la secuencia, la canción suena sola. Si todas caen a tiempo, sale Afinada: un 15 % más de efecto.
+      text: Mantén Ctrl y marca una flecha (o W/A/S/D) por pulso (cada medio segundo). Al completar la secuencia, la canción suena sola. Si todas caen a tiempo, sale Afinada: un 15 % más de efecto.
