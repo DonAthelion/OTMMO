@@ -349,7 +349,8 @@ function show()
             gameMapPanel:setLimitVisibleRange(true)
         end
         -- OT-MMO: arrancar con la vista lo mas abierta posible; UIMap la recorta al rango que manda el servidor
-        gameMapPanel:setZoom(15)
+        -- 14-nov (pedido del usuario): sprites algo más pequeños: 17 filas en vez de 15 (el servidor manda 19)
+        gameMapPanel:setZoom(17)
     end)
 end
 
