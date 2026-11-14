@@ -256,7 +256,8 @@ end
 function wstCalavera(creature, calavera)
     if not creature or not creature:isPlayer() then return end
     local tiene = wstTiene(creature, 'calavera')
-    if calavera and calavera ~= SkullNone and calavera ~= 0 then
+    -- 14-nov: la verde es la de grupo (no PvP): esa no lleva calavera encima, solo la marca dorada junto al nombre
+    if calavera and calavera ~= SkullNone and calavera ~= 0 and calavera ~= SkullGreen then
         if not tiene then wstPoner(creature, 'calavera') end
     elseif tiene then
         wstQuitar(creature, 'calavera')
