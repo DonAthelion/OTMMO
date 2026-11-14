@@ -22,7 +22,7 @@ local OPACIDAD = 0.65
 -- tono (H de HLS, 0-1) y saturación relativa de cada rama; la chispa es gris (saturación casi nula)
 local SHADERS = {
     { nombre = 'Espiritu - Morado', tono = 0.78, sat = 1.0 },
-    { nombre = 'Espiritu - Azul', tono = 0.58, sat = 1.0 },
+    { nombre = 'Espiritu - Ambar', tono = 0.10, sat = 0.8 }, -- Baluarte (14-nov; antes Azul, la rama Alcance)
     { nombre = 'Espiritu - Verde', tono = 0.38, sat = 1.0 },
     { nombre = 'Espiritu - Gris', tono = 0.60, sat = 0.12 },
 }
@@ -75,6 +75,15 @@ end
 -- escala = 1 + crece/100 (pulse: el motor suma minimo/100 a la escala, más una respiración de «alto»/100, aquí 2 %)
 -- o.suelto: el espíritu separado (criatura «Reflejo» del servidor): sin desplazamiento y tapando a esa criatura.
 -- o.luz: { color, intensity } (el Ascenso brilla); o.alto y o.ritmo: la respiración (% de escala y ms).
+-- Baluarte (14-nov): el espíritu va DELANTE del monje y a un lado; mirando al norte queda detrás en pantalla (debajo).
+local function delante(desp)
+    local r = {}
+    for dir, d in pairs(desp) do
+        r[dir] = { -d[1], -d[2], dir ~= North }
+    end
+    return r
+end
+
 local function espiritu(id, nombre, looktype, shader, crece, desp, o)
     o = o or {}
     local config = {
@@ -91,7 +100,7 @@ local function espiritu(id, nombre, looktype, shader, crece, desp, o)
     if o.suelto then
         config.hideOwner = true
     else
-        config.dirOffset = detras(desp)
+        config.dirOffset = o.delante and delante(desp) or detras(desp)
     end
     AttachedEffectManager.register(id, nombre, looktype, ThingCategoryCreature, config)
 end
@@ -101,6 +110,18 @@ local DETRAS = {
     [East] = { -15, -14 },
     [South] = { -2, -16 },
     [North] = { 22, -16 },
+}
+local DELANTE = {
+    [West] = { -20, 16 },
+    [East] = { 26, 16 },
+    [South] = { 40, 34 },
+    [North] = { -12, -22 },
+}
+local DELANTE_1X1 = {
+    [West] = { -24, 10 },
+    [East] = { 14, 10 },
+    [South] = { 20, 20 },
+    [North] = { -10, -20 },
 }
 -- el fantasma pequeño (y los de 1x1 casilla) los dibuja el motor más abajo y a la derecha que los de 2x2
 local DETRAS_1X1 = {
@@ -113,15 +134,15 @@ local DETRAS_1X1 = {
 -- Etapas (servidor: Monje.EF en server/scripts/clases/monje.lua). 100-102 Plenitud (los adultos aprobados: demonio,
 -- marid y djinn), 103 Chispa, 104-106 Despertar, 107-109 Forma, 110-112 Ascenso (el adulto un 15 % más grande, con
 -- luz). Los sueltos son el mismo id + 20.
-local SHADER = { 'Espiritu - Morado', 'Espiritu - Azul', 'Espiritu - Verde' }
-local RAMA = { 'Ira', 'Alcance', 'Amparo' }
-local LUZ = { 199, 89, 30 } -- color de la luz del Ascenso por rama (paleta de 8 bits de Tibia)
+local SHADER = { 'Espiritu - Morado', 'Espiritu - Ambar', 'Espiritu - Verde' }
+local RAMA = { 'Ira', 'Baluarte', 'Amparo' }
+local LUZ = { 199, 206, 30 } -- color de la luz del Ascenso por rama (paleta de 8 bits de Tibia)
 local ETAPAS = {
     -- id base, nombre, looktype por rama, crecimiento, desplazamiento, opciones
     { 104, 'Despertar', { 235, 78, 241 }, 0, DETRAS_1X1 },
     { 107, 'Forma', { 1068, 1068, 1068 }, 20, DETRAS }, -- el asura es menudo: un 20 % más grande que su sprite
-    { 100, 'Plenitud', { 35, 104, 51 }, 0, DETRAS },
-    { 110, 'Ascenso', { 35, 104, 51 }, 15, DETRAS, { alto = 4, ritmo = 4000 } },
+    { 100, 'Plenitud', { 35, 67, 51 }, 0, DETRAS }, -- Baluarte: gólem de piedra (decisión 14-nov)
+    { 110, 'Ascenso', { 35, 67, 51 }, 15, DETRAS, { alto = 4, ritmo = 4000 } },
 }
 for _, e in ipairs(ETAPAS) do
     for r = 1, 3 do
@@ -129,18 +150,23 @@ for _, e in ipairs(ETAPAS) do
         for k, v in pairs(e[6] or {}) do o[k] = v end
         if e[2] == 'Ascenso' then o.luz = { color = LUZ[r], intensity = 3 } end
         local id = e[1] + r - 1
-        espiritu(id, 'Espiritu - ' .. RAMA[r] .. ' ' .. e[2], e[3][r], SHADER[r], e[4], e[5], o)
+        local desp = e[5]
+        if r == 2 then -- Baluarte: delante
+            o.delante = true
+            desp = e[5] == DETRAS_1X1 and DELANTE_1X1 or DELANTE
+        end
+        espiritu(id, 'Espiritu - ' .. RAMA[r] .. ' ' .. e[2], e[3][r], SHADER[r], e[4], desp, o)
         o.suelto = true
-        espiritu(id + 20, 'Espiritu suelto - ' .. RAMA[r] .. ' ' .. e[2], e[3][r], SHADER[r], e[4], e[5], o)
+        espiritu(id + 20, 'Espiritu suelto - ' .. RAMA[r] .. ' ' .. e[2], e[3][r], SHADER[r], e[4], desp, o)
     end
 end
 espiritu(103, 'Espiritu - Chispa', 48, 'Espiritu - Gris', 0, DETRAS_1X1)
 espiritu(123, 'Espiritu suelto - Chispa', 48, 'Espiritu - Gris', 0, DETRAS_1X1, { suelto = true })
 
 -- Para el HUD de Concentración (modules/game_monje): looktype y shader de cada forma.
-EspiritusMonje = { shader = { ira = SHADER[1], alcance = SHADER[2], amparo_eco = SHADER[3], chispa = 'Espiritu - Gris' } }
+EspiritusMonje = { shader = { ira = SHADER[1], baluarte = SHADER[2], amparo_eco = SHADER[3], chispa = 'Espiritu - Gris' } }
 EspiritusMonje.look = { chispa = { [0] = 48 } }
-for i, k in ipairs({ 'ira', 'alcance', 'amparo_eco' }) do
+for i, k in ipairs({ 'ira', 'baluarte', 'amparo_eco' }) do
     EspiritusMonje.look[k] = {}
     for et, e in ipairs({ ETAPAS[1], ETAPAS[2], ETAPAS[3], ETAPAS[4] }) do
         EspiritusMonje.look[k][et] = e[3][i]

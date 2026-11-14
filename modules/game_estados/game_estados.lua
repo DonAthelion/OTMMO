@@ -77,6 +77,8 @@ local ESTADOS = {
     frasco_claridad = { 'Frasco de Claridad', '+5 % de maná máximo y más regeneración de maná. Se conserva al morir.', { objeto = 6558 }, nil, 'Frasco de alquimia' },
     frasco_acierto = { 'Frasco del Acierto', '+1 a tu habilidad principal. Se conserva al morir.', { objeto = 9112 }, nil, 'Frasco de alquimia' },
     descanso = { 'Descansado', '+50 % de experiencia de monstruos hasta gastar la reserva.', { objeto = 2394 }, nil, 'Estar desconectado en una ciudad o en tu casa' },
+    -- tabernas y posadas (server/scripts/taberna.lua)
+    taberna = { 'Descansado junto al fuego', '+25 % de experiencia de monstruos (no de misiones). Dura 1 hora real, también desconectado. Se puede obtener una vez cada 4 horas.', { objeto = 1998 }, nil, 'Pasar 3 minutos en una taberna o posada' },
     montado = { 'Montado', 'Vas un 20 % más rápido. No puedes atacar ni lanzar hechizos.', hechizo(23), nil, 'Tu montura' },
     escudo_arcano = { 'Escudo Arcano', 'El daño se descuenta de tu maná en vez de tu vida.', hechizo(8), nil, 'Hechizo del Hechicero' },
     muro_escudos = { 'Muro de Escudos', 'Recibes la mitad del daño.', hechizo(2), nil, 'Hechizo del Guardián' },
@@ -151,7 +153,10 @@ local ESTADOS = {
     eco_protector = { 'Eco Protector', 'Si un golpe te iba a matar, tu espíritu lo recibe, se dispersa y te deja con un 20 % de vida.', { hab = 'Eco Protector' }, nil, 'Habilidad del Monje del Eco' },
     espiritu_firme = { 'Espíritu Firme', 'Tu espíritu no gasta Concentración.', { hab = 'Espíritu Firme' }, nil, 'Habilidad del Monje del Eco' },
     colera_eco = { 'Cólera del Eco', 'El golpe extra del espíritu pasa del 40 al 80 % y tus golpes de puño cargan la mitad de Concentración.', { hab = 'Cólera del Eco' }, nil, 'Habilidad del Monje del Eco' },
-    orbita_piedras = { 'Órbita de Piedras', 'Cada 2 segundos una piedra golpea al enemigo más cercano a 5 casillas; el primero que llega a tu lado sale empujado.', { hab = 'Órbita de Piedras' }, nil, 'Habilidad del Monje del Eco' },
+    memoria_herida = { 'Memoria de la Herida', 'Tu espíritu te devuelve en vida el 30 % de cada golpe que recibes.', { hab = 'Memoria de la Herida' }, nil, 'Habilidad del Monje del Eco' },
+    otro_yo = { 'El Otro Yo', 'Tu espíritu se planta a tu lado y los enemigos cercanos lo atacan a él; el Lazo te pasa una parte.', { hab = 'El Otro Yo' }, nil, 'Habilidad del Monje del Eco' },
+    recuerdo_inquebrantable = { 'Recuerdo Inquebrantable', 'Recibes un 40 % menos de daño y tu vida máxima sube un 20 %.', { hab = 'Recuerdo Inquebrantable' }, nil, 'Habilidad del Monje del Eco' },
+    relevo = { 'Relevo', 'Un Monje recibe la mitad de tus golpes.', { hab = 'Relevo' }, nil, 'Habilidad de un Monje del Eco' },
     cubierto = { 'Cubierto', 'El espíritu de un Monje recibe tus golpes.', { hab = 'Cubrir' }, nil, 'Habilidad de un Monje del Eco' },
     alas_djinn = { 'Alas del Djinn', 'El espíritu de un Monje recibe la mitad de tus golpes y cura a los que tiene cerca.', { hab = 'Alas del Djinn' }, nil, 'Habilidad de un Monje del Eco' },
     -- Velador de la Llama (server/scripts/clases/velador.lua)
@@ -362,7 +367,7 @@ local function categoria(clave)
     if clave:sub(1, 7) == 'frasco_' then return 2 end
     if clave:sub(1, 7) == 'gremio_' then return 3 end
     if clave == 'luz_portador' then return 4 end
-    if clave == 'descanso' then return 5 end
+    if clave == 'descanso' or clave == 'taberna' then return 5 end
     if clave:sub(1, 4) == 'set_' then return 6 end
     return 7
 end

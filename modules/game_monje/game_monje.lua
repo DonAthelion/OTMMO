@@ -8,8 +8,8 @@ local OPCODE = 177
 local VOC = 5 -- clientid de vocations.xml
 local C = OtmmoTheme.color
 -- Color de la barra por rama: los tonos del espíritu (shader de espiritus.lua), apagados para la pizarra
-local COLOR = { ira = '#8F6BC4', alcance = '#5F8FC9', amparo_eco = '#5FA86F', chispa = '#9AA7AE' }
-local RAMA = { ira = 'Ira', alcance = 'Alcance', amparo_eco = 'Amparo del Eco' }
+local COLOR = { ira = '#8F6BC4', baluarte = '#C9A25F', amparo_eco = '#5FA86F', chispa = '#9AA7AE' }
+local RAMA = { ira = 'Ira', baluarte = 'Baluarte', amparo_eco = 'Amparo del Eco' }
 local ETAPA = { [0] = 'Chispa', 'Despertar', 'Forma', 'Plenitud', 'Ascenso' }
 local NIVEL_ETAPA = { 10, 30, 60, 90 }
 
