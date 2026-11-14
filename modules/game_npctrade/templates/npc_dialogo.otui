@@ -9,7 +9,7 @@
 //   fila 0    top 36: oficio (texto apagado), alto 24; raya a 68
 //   fila 1    top 80, alto 112: retrato 112 (x 16) · burbuja 324 (x 144) · Conversar / Tienda / Misiones 140 x 32 (x 484),
 //             columnas separadas por 16
-//   fila 2    top 204, alto 140: respuestas (x 16 - 456, barra hasta 468), cinco filas de 28; Salir abajo a la derecha
+//   fila 2    top 204, alto 140: respuestas (x 16 - 456, barra hasta 468), cinco filas de 28; Salir a la derecha, arriba de la fila
 //   pie       raya a 356; entrada y Decir de 32 de alto (top 368); Decir del ancho de la columna de botones
 
 Npc2Texto < GameText
@@ -219,9 +219,10 @@ Npc2Dialogo < Panel
     step: 28
     pixels-scroll: true
 
+  // 14-nov: arriba de su fila, a la altura de la primera respuesta (antes colgaba a media altura, al pie de la lista)
   Npc2Boton
     id: salir
-    anchors.bottom: opciones.bottom
+    anchors.top: opciones.top
     anchors.right: conversar.right
     text: Salir
 

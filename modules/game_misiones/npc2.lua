@@ -122,7 +122,13 @@ local function pintarDetalle()
     det.estado:setColor(COLOR_ESTADO[m.estado] or '#E2E5E6')
 
     local cuerpo = det.cuerpo
-    cuerpo:destroyChildren()
+    for _, hijo in ipairs(cuerpo:getChildren()) do -- todo menos la cabecera de la misión, que va dentro del scroll
+        if hijo ~= cuerpo.cabeza then hijo:destroy() end
+    end
+    scheduleEvent(function() -- su alto sigue al título y al estado (se parten en líneas)
+        local cab = vivo(cuerpo) and cuerpo.cabeza
+        if cab then cab:setHeight(det.estado:getY() + det.estado:getHeight() - cab:getY() + 8) end
+    end, 1)
     if m.estado == 'bloqueada' or m.estado == 'disponible' then
         local partes = {}
         for _, r in ipairs(m.requisitos or {}) do
@@ -380,6 +386,9 @@ function abrirNpc2(c)
     if not vivo(win) then
         win = g_ui.displayUI('ventana_npc')
         win.detalle.accion.onClick = accion
+        -- 14-nov: la cabecera de la misión va dentro del scroll del detalle; se sigue usando como det.nombre, etc.
+        local cab = win.detalle.cuerpo.cabeza
+        win.detalle.icono, win.detalle.nombre, win.detalle.meta, win.detalle.estado = cab.icono, cab.nombre, cab.meta, cab.estado
         connect(rootWidget, { onGeometryChange = function() alMoverDialogo() end })
     end
     if cid ~= npcC.creatureId then

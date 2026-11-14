@@ -5,10 +5,10 @@
 // data/styles/0-vars.otui.
 // Rejilla (la de la conversación, 640 x 416, márgenes de 16, múltiplos de 4):
 //   cabecera  «Misiones de X» en la barra; X de ventana a la derecha
-//   fila 0    top 36, alto 24: «Conversación» (132 x 24) y el oficio; raya a 68
+//   fila 0    «< Conversación» (140 x 32, como los demás botones, top 32) y el oficio; raya a 68
 //   cuerpo    top 80 hasta 16 del borde: lista 200 (x 16) · detalle 392 (x 232), columnas separadas por 16
-//   detalle   título, datos y estado; texto y objetivos con scroll; recompensas en casillas iguales de 128 x 40 (tres
-//             por fila: 3 x 128 + 2 x 4 = 392); pie: el botón principal de 160 x 32 abajo a la derecha y el resultado a
+//   detalle   título, datos y estado; texto y objetivos con scroll; recompensas en casillas iguales de 124 x 40 (tres
+//             por fila: 3 x 124 + 2 x 4 = 380, el ancho del detalle sin la barra); pie: el botón principal de 160 x 32 abajo a la derecha y el resultado a
 //             su izquierda
 
 MiNpcParrafo < GameParagraph
@@ -126,10 +126,10 @@ MiNpcObjetivo < Panel
       background-color: $otmmo-accent
       phantom: true
 
-// Recompensa: casilla GameCell de 128 x 40, todas iguales. Experiencia, oro y reputación: ícono o sprite real, cifra
+// Recompensa: casilla GameCell de 124 x 40, todas iguales. Experiencia, oro y reputación: ícono o sprite real, cifra
 // (Geist Mono) y qué es; objeto: sprite real y su nombre (y la calidad en el color del borde).
 MiNpcPremio < UIWidget
-  size: 128 40
+  size: 124 40
   background-color: $otmmo-bg
   border-width: 1
   border-color: $otmmo-border
@@ -178,6 +178,8 @@ MiNpcPremio < UIWidget
 UIWidget
   id: misionesNpc
   size: 640 416
+  // 14-nov: con fondo debajo del marco (algo translúcido): no se transparenta el texto del mundo
+  background-color: $otmmo-bg
   image-source: /images/ui/window
   image-border: 6
   image-border-top: 27
@@ -208,9 +210,9 @@ UIWidget
     id: volver
     anchors.top: parent.top
     anchors.left: parent.left
-    margin-top: 36
+    margin-top: 32
     margin-left: 16
-    size: 132 24
+    size: 140 32
     text: < Conversación
     focusable: false
     @onClick: modules.game_misiones.cerrarNpc2()
@@ -287,53 +289,60 @@ UIWidget
     margin-left: 232
     margin-right: 16
 
-    UIWidget
-      id: icono
-      anchors.top: parent.top
-      anchors.left: parent.left
-      margin-top: 1
-      size: 18 18
-      phantom: true
-
-    MiNpcParrafo
-      id: nombre
-      anchors.top: parent.top
-      anchors.left: icono.right
-      anchors.right: parent.right
-      margin-left: 8
-      ttf-font: $otmmo-font-strong
-      ttf-font-size: $otmmo-size-lg
-
-    MiNpcParrafo
-      id: meta
-      anchors.top: nombre.bottom
-      anchors.left: nombre.left
-      anchors.right: parent.right
-      margin-top: 4
-      ttf-font-size: $otmmo-size-xs
-      color: $otmmo-text-2
-
-    MiNpcParrafo
-      id: estado
-      anchors.top: meta.bottom
-      anchors.left: nombre.left
-      anchors.right: parent.right
-      margin-top: 4
-      ttf-font: $otmmo-font-strong
-
+    // 14-nov: el scroll abarca todo el detalle (título, datos, texto y objetivos); recompensas y botón quedan fijos.
+    // Todo lo del detalle acaba en el mismo borde (12 antes del de la ventana); la barra va en esos 12.
     ScrollablePanel
       id: cuerpo
-      anchors.top: estado.bottom
+      anchors.top: parent.top
       anchors.left: parent.left
       anchors.right: parent.right
       anchors.bottom: premios.top
-      margin-top: 12
       margin-right: 12
       margin-bottom: 12
       vertical-scrollbar: cuerpoBarra
       layout:
         type: verticalBox
         spacing: 4
+
+      // cabecera de la misión (npc2.lua le da el alto al pintar)
+      Panel
+        id: cabeza
+        height: 60
+
+        UIWidget
+          id: icono
+          anchors.top: parent.top
+          anchors.left: parent.left
+          margin-top: 1
+          size: 18 18
+          phantom: true
+
+        MiNpcParrafo
+          id: nombre
+          anchors.top: parent.top
+          anchors.left: icono.right
+          anchors.right: parent.right
+          margin-left: 8
+          ttf-font: $otmmo-font-strong
+          ttf-font-size: $otmmo-size-lg
+
+        MiNpcParrafo
+          id: meta
+          anchors.top: nombre.bottom
+          anchors.left: nombre.left
+          anchors.right: parent.right
+          margin-top: 4
+          ttf-font-size: $otmmo-size-xs
+          color: $otmmo-text-2
+
+        MiNpcParrafo
+          id: estado
+          anchors.top: meta.bottom
+          anchors.left: nombre.left
+          anchors.right: parent.right
+          margin-top: 4
+          ttf-font: $otmmo-font-strong
+
 
     VerticalScrollBar
       id: cuerpoBarra
@@ -352,6 +361,7 @@ UIWidget
       anchors.left: parent.left
       anchors.right: parent.right
       margin-bottom: 12
+      margin-right: 12
       height: 0
       layout:
         type: verticalBox
@@ -373,5 +383,6 @@ UIWidget
       id: accion
       anchors.bottom: parent.bottom
       anchors.right: parent.right
+      margin-right: 12
       size: 160 32
       focusable: false
