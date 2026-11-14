@@ -41,8 +41,16 @@ local SUBIR = {
 
 -- Registra una lista generada (WST_DATOS aquÃ­; WST_MAGIA_DATOS en wst_magia.lua) con las imÃ¡genes en `ruta`. Las
 -- entradas sin capas (proyectiles de la magia) no son efectos adjuntos: solo se guardan sus datos.
-function wstRegistrar(lista, ruta)
+-- 14-nov (pedido del usuario): las marcas y avisos (WST_DATOS: misión, charla, flecha, objetivo, baliza, textos...) se veían
+-- demasiado grandes; se dibujan al 75 %, escalados alrededor de su anclaje (centro de la casilla, o px/py) para que no se
+-- muevan de sitio. Las magias (WST_MAGIA_DATOS) quedan a su tamaño.
+WST_ESCALA = 0.75
+local function escalar(v, f) return math.floor((v + 16) * f - 16 + 0.5) end
+
+function wstRegistrar(lista, ruta, escala)
+    escala = escala or 1
     for _, e in ipairs(lista) do
+        e.escala = escala
         local ids = {}
         for k, capa in ipairs(e.capas or {}) do
             local s = SUBIR[e.nombre] or {}
@@ -52,7 +60,8 @@ function wstRegistrar(lista, ruta)
             ids[#ids + 1] = id
             AttachedEffectManager.register(id, 'WsT ' .. e.nombre .. ' ' .. capa[1], ruta .. e.nombre .. '_' .. capa[1],
                 ThingExternalTexture, {
-                    offset = { e.dx + sx, e.dy + sy, capa[2] },
+                    offset = { escalar(e.dx + sx, escala), escalar(e.dy + sy, escala), capa[2] },
+                    size = (escala ~= 1 and e.ancho) and { math.floor(e.ancho * escala), math.floor((e.alto or e.ancho) * escala) } or nil,
                     followOwner = true,
                     drawOnUI = false,
                     loop = (not e.bucle) and 1 or nil,
@@ -62,7 +71,7 @@ function wstRegistrar(lista, ruta)
         POR_NOMBRE[e.nombre] = { datos = e, ids = ids }
     end
 end
-wstRegistrar(WST_DATOS, RUTA)
+wstRegistrar(WST_DATOS, RUTA, WST_ESCALA)
 
 function wstDatos(nombre)
     local e = POR_NOMBRE[nombre]
@@ -145,7 +154,8 @@ function wstPoner(cosa, nombre, ms)
             end
             local donde = cosa
             if d.px then
-                local offX, offY = d.px - (PIES.x - ox), d.py - (PIES.y + bajar(nombre) - oy)
+                local px, py = d.px * (d.escala or 1), d.py * (d.escala or 1)
+                local offX, offY = px - (PIES.x - ox), py - (PIES.y + bajar(nombre) - oy)
                 -- suelo: a la casilla de la esquina, salvo las auras en bucle de una criatura (la siguen al andar)
                 if d.capas[k][1] == 'ground' and not (esCriatura and d.bucle and nombre:sub(1, 2) == 'e_') then
                     local p = cosa:getPosition()
@@ -153,7 +163,7 @@ function wstPoner(cosa, nombre, ms)
                     local t = p and g_map.getTile({ x = p.x - ax, y = p.y - ay, z = p.z })
                     if t then
                         donde = t -- en el suelo: donde pisa, como alguien de pie aunque vaya montado
-                        offX, offY = d.px - (PIES.x - 8) - ax * 32, d.py - (PIES.y - 8) - ay * 32
+                        offX, offY = px - (PIES.x - 8) - ax * 32, py - (PIES.y - 8) - ay * 32
                         local c = claveCosa(cosa, nombre)
                         enEsquina[c] = enEsquina[c] or {}
                         table.insert(enEsquina[c], t)

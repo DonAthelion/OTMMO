@@ -692,9 +692,9 @@ local SIN_BALIZA = { hablar = true, entregar = true } -- objetivos que son un NP
 local function quitarBaliza()
     local A = modules.game_attachedeffects
     if mundo.baliza and A and A.wstQuitar then
-        A.wstQuitar(mundo.baliza, 'baliza')
+        A.wstQuitar(mundo.baliza, mundo.marcaBaliza or 'baliza')
     end
-    mundo.baliza, mundo.claveBaliza = nil, nil
+    mundo.baliza, mundo.claveBaliza, mundo.marcaBaliza = nil, nil, nil
 end
 
 local function quitarFlecha()
@@ -716,13 +716,16 @@ local function marcarMundo(d, p)
     local dentro = math.abs(dx) <= VISTA_X and math.abs(dy) <= VISTA_Y
     local x, y = d.x, d.y
     if dentro and not SIN_BALIZA[d.tipo or ''] then
-        local claveB = d.x .. ':' .. d.y .. ':' .. d.z
+        -- 14-nov (pedido del usuario): lo que hay que recoger se marca con la flecha de objetivo (marker_objective_arrow)
+        local marca = d.tipo == 'recoger' and 'flecha' or 'baliza'
+        local claveB = d.x .. ':' .. d.y .. ':' .. d.z .. ':' .. marca
         local t = g_map.getTile({ x = d.x, y = d.y, z = d.z })
         -- también si la casilla se rehízo (el cliente borra las que salen de la vista, con sus efectos)
-        if t and (claveB ~= mundo.claveBaliza or not (A.wstTiene and A.wstTiene(t, 'baliza'))) then
+        if t and (claveB ~= mundo.claveBaliza or not (A.wstTiene and A.wstTiene(t, marca))) then
             quitarFlecha()
-            A.wstPoner(t, 'baliza')
-            mundo.baliza, mundo.claveBaliza = t, claveB
+            quitarBaliza()
+            A.wstPoner(t, marca)
+            mundo.baliza, mundo.claveBaliza, mundo.marcaBaliza = t, claveB, marca
         end
         return
     end
