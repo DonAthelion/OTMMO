@@ -1,0 +1,9 @@
+Module
+  name: game_cuerpo
+  description: OT-MMO - marca de tu cuerpo al morir (minimapa, mapa M y flecha WsT en la casilla; opcode 213)
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_cuerpo ]
+  @onLoad: cuerpoController:init()
+  @onUnload: cuerpoController:terminate()

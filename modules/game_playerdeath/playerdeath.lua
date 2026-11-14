@@ -41,7 +41,7 @@ end
 -- OT-MMO: sin ventana modal. A 0 de vida se queda abatido (modules/game_abatido, server/scripts/abatido.lua); la muerte
 -- de verdad llega cuando se acepta («Ir al templo»), se acaba el tiempo o hay un wipe: solo el aviso y vuelta a entrar.
 function display(deathType, penalty)
-    displayDeadMessage()
+    pcall(displayDeadMessage) -- un fallo del aviso no puede impedir volver a entrar
     deathController:scheduleEvent(function()
         deathController.ui = destroyWindows()
         g_game.cancelLogin()
@@ -50,8 +50,10 @@ function display(deathType, penalty)
 end
 
 function displayDeadMessage()
+    -- OT-MMO (14-nov): el HUD propio no tiene 'middleCenterLabel'; sin esta guarda display() fallaba aqui y no se
+    -- volvia a entrar tras morir (el personaje quedaba tirado a 0 de vida).
     local advanceLabel = modules.game_interface.getRootPanel():recursiveGetChildById('middleCenterLabel')
-    if advanceLabel:isVisible() then
+    if advanceLabel and advanceLabel:isVisible() then
         return
     end
 

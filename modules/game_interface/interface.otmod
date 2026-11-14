@@ -66,6 +66,7 @@ Module
     - game_botin
     - game_autobotin
     - game_abatido
+    - game_cuerpo
     - game_cine
     - game_zonas
     - game_clima
