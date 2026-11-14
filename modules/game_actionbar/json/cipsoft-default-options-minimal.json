@@ -206,6 +206,14 @@
                             "actionBar": 1,
                             "actionButton": 4,
                             "actionsetting": {
+                                "chatText": "zarza",
+                                "sendAutomatically": true
+                            }
+                        },
+                        {
+                            "actionBar": 1,
+                            "actionButton": 5,
+                            "actionsetting": {
                                 "useObject": 268,
                                 "useType": "UseOnYourself"
                             }
