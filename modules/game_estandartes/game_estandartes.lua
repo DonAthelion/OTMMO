@@ -15,8 +15,8 @@ local OPCODE = 216
 local IMG = '/game_estandartes/images/'
 local CONCEJO = IMG .. 'concejo'
 -- puntos del arte (arte/estandartes/vistas/puntos.json): centro del emblema en el lienzo
-local EMBLEMA = { x = 52, y = 57, lado = 18 }                 -- estandarte, lienzo de 96 (la casilla, abajo a la derecha)
-local EMBLEMA_COL = { h = { x = 32, y = 44 }, v = { x = 46, y = 26 }, lado = 14 } -- colgante, lienzo de 96
+local EMBLEMA = { x = 80, y = 47, lado = 18 }                 -- estandarte, lienzo de 96 (la casilla, abajo a la derecha)
+local EMBLEMA_COL = { h = { x = 80, y = 77 }, v = { x = 76, y = 75 }, lado = 12 } -- colgante (vertical, sobre la cara del muro), lienzo de 96
 local CUADRO_MS = 180
 local TRANSPARENTE = 0.35
 
