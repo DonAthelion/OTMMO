@@ -1,0 +1,9 @@
+Module
+  name: game_estandartes
+  description: OT-MMO - emblema del gremio dueño sobre los estandartes de las fortalezas de las Custodias
+  author: Equipo OT-MMO
+  website: https://cacas.duckhosting.com.mx/ot/
+  sandboxed: true
+  scripts: [ game_estandartes ]
+  @onLoad: estandartesController:init()
+  @onUnload: estandartesController:terminate()

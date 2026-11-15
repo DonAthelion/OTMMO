@@ -55,6 +55,7 @@ Module
     - game_obra
     - game_gremio
     - game_tiendas
+    - game_estandartes
     - game_avisos
     - game_raid
     - game_invasion
