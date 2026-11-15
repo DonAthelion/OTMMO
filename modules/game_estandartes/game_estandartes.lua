@@ -1,13 +1,15 @@
 -- OT-MMO: el EMBLEMA del gremio dueño sobre los estandartes de las fortalezas de las Custodias (16-nov).
 -- Servidor: server/scripts/custodias/fortalezas.lua, opcode 216. Al entrar en una fortaleza (y al cambiar su dueño):
---   «E|clave|url|x,y,z;x,y,z;...»  clave del emblema aprobado (vacía = nada que dibujar) y las casillas de los estandartes
+--   «E|clave|url|x,y,z;x,y,z;...»  clave del emblema aprobado (vacía = nada que dibujar; «@concejo» = el sello del
+--                                   Concejo, imagen local images/concejo.png sacada del logo) y las casillas de los estandartes
 --   «X»                             saliste de la fortaleza: se quita todo
 -- La imagen es la del servicio de fotos (como game_gremio): url .. '/emblema/' .. clave .. '-64.png', guardada en
 -- /gremios/ (la misma cache que la ventana G). Cada emblema es un widget del HUD que se recoloca en cada fotograma sobre
 -- su casilla con UIMap:getTileRect (attachWidget da coordenadas malas en el cliente web), escala con el zoom y se oculta
 -- si la casilla no se ve o esta en otro piso.
 local OPCODE = 216
-local LADO = 22 -- px del emblema a zoom 1 (una casilla son 32)
+local LADO = 20 -- px del emblema a zoom 1 (una casilla son 32)
+local CONCEJO = '/game_estandartes/images/concejo'
 
 estandartesController = Controller:new()
 
@@ -35,7 +37,11 @@ local function quitar()
 end
 
 local function ruta(k)
+    if k == '@concejo' then return CONCEJO end
     return '/gremios/' .. k .. '-64.png'
+end
+local function existe(k)
+    return k == '@concejo' or g_resources.fileExists(ruta(k))
 end
 
 local function recolocar()
@@ -51,9 +57,10 @@ local function recolocar()
             local k = r.width / 32
             local lado = math.max(8, math.floor(LADO * k))
             w:setSize({ width = lado, height = lado })
-            -- sobre la tela del estandarte (el dibujo sube una casilla por encima de la suya)
-            local x = math.floor(r.x + r.width / 2 - lado / 2 - 6 * k)
-            local y = math.floor(r.y - 18 * k)
+            -- sobre la tela del estandarte: el dibujo (64 px) sube y se va a la izquierda; el centro de la tela queda
+            -- unos 22 px a la izquierda y 24 px por encima del centro de su casilla (medido en el render de los sprites)
+            local x = math.floor(r.x + r.width / 2 - 22 * k - lado / 2)
+            local y = math.floor(r.y + r.height / 2 - 24 * k - lado / 2)
             w:setPosition({ x = x, y = y })
             w:setVisible(x >= area.x and y >= area.y and x + lado <= area.x + area.width and y + lado <= area.y + area.height)
         else
@@ -64,7 +71,7 @@ end
 
 local function pintar()
     quitar()
-    if clave == '' or #puntos == 0 or not g_resources.fileExists(ruta(clave)) then return end
+    if clave == '' or #puntos == 0 or not existe(clave) then return end
     local raiz = modules.game_interface.getRootPanel()
     local mapa = modules.game_interface.getMapPanel()
     if not raiz or not mapa then return end
@@ -84,8 +91,8 @@ local function pintar()
 end
 
 local function bajar()
-    if clave == '' or url == '' then return pintar() end
-    if g_resources.fileExists(ruta(clave)) then return pintar() end
+    if clave == '' or clave == '@concejo' or url == '' then return pintar() end
+    if existe(clave) then return pintar() end
     if bajando[clave] then return end
     local k = clave
     bajando[k] = true
@@ -109,7 +116,7 @@ local function onOpcode(protocol, opcode, buffer)
     end
     if tipo ~= 'E' then return end
     local c = partir(buffer, '|')
-    clave = (c[2] or ''):gsub('[^%w%-]', '')
+    clave = (c[2] or ''):gsub('[^%w%-@]', '')
     url = c[3] or ''
     puntos = {}
     for _, t in ipairs(partir(c[4] or '', ';')) do
