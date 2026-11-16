@@ -4,7 +4,8 @@
 -- nuevos). Archivo cp1252.
 local OPCODE, CADA = 148, 8000
 local ICONO = '/images/game/minimap/recurso_'
-local NOMBRE = { veta = 'Veta de hierro', hierba = 'Hierba estrella', tronco = 'Tronco para leña', fibra = 'Fibra para tela' }
+local NOMBRE = { veta = 'Veta de hierro', hierba = 'Hierba estrella', tronco = 'Tronco para leña', fibra = 'Fibra para tela',
+    forraje = 'Forraje (Cocina)' } -- 16-nov: el forraje de la Cocina llega a todos («BF»)
 local encendido, evento, puestas = false, nil, {}
 
 recursosController = Controller:new()
@@ -23,7 +24,7 @@ end
 
 local function pedir()
     local protocol = g_game.getProtocolGame()
-    if protocol and g_game.isOnline() then protocol:sendExtendedOpcode(OPCODE, 'B') end
+    if protocol and g_game.isOnline() then protocol:sendExtendedOpcode(OPCODE, 'BF') end -- 'BF': con el forraje
 end
 
 local function ciclo()
