@@ -78,7 +78,7 @@ local ESTADOS = {
     frasco_acierto = { 'Frasco del Acierto', '+1 a tu habilidad principal. Se conserva al morir.', { objeto = 9112 }, nil, 'Frasco de alquimia' },
     descanso = { 'Descansado', '+50 % de experiencia de monstruos hasta gastar la reserva.', { objeto = 2394 }, nil, 'Estar desconectado en una ciudad o en tu casa' },
     -- tabernas y posadas (server/scripts/taberna.lua)
-    taberna = { 'Descansado junto al fuego', '+25 % de experiencia de monstruos (no de misiones). Dura 1 hora real, también desconectado. Se puede obtener una vez cada 4 horas.', { objeto = 1998 }, nil, 'Pasar 3 minutos en una taberna o posada' },
+    taberna = { 'Descansado junto al fuego', '+50 % de experiencia de monstruos (no de misiones). Dura 2 horas reales, también desconectado.', { objeto = 1998 }, nil, 'Pasar 5 minutos en una taberna o posada, o salir del juego en un templo y volver tras 1 hora' },
     montado = { 'Montado', 'Vas un 20 % más rápido. No puedes atacar ni lanzar hechizos.', hechizo(23), nil, 'Tu montura' },
     escudo_arcano = { 'Escudo Arcano', 'El daño se descuenta de tu maná en vez de tu vida.', hechizo(8), nil, 'Hechizo del Hechicero' },
     muro_escudos = { 'Muro de Escudos', 'Recibes la mitad del daño.', hechizo(2), nil, 'Hechizo del Guardián' },
